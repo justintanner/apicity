@@ -6,6 +6,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kling O3 Pro image-to-video", () => {
   let ctx: PollyContext;
@@ -23,7 +24,7 @@ describe("fal Kling O3 Pro image-to-video", () => {
     // The prompt and the committed cat1.jpg fixture are reused together from
     // fal-wan3p0-image-to-video. Three seconds is the shortest duration.
     const result = await provider.run.klingVideo.o3.pro.imageToVideo({
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString("base64")}`,
       prompt: "the cat blinks",
       duration: "3",
       generate_audio: false,

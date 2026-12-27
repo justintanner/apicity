@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { type FalBriaFiboEdit1p5ExpandRequest } from "@apicity/fal";
 import { FalBriaFiboEdit1p5ExpandRequestSchema as schema } from "@apicity/fal/zod";
@@ -11,6 +10,7 @@ import {
   MODEL_DISPLAY,
   MODEL_SLUGS,
 } from "../../packages/provider/cost/src/slugs";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Pinned against the live queue OpenAPI read on 2026-10-15
 // (sha256 d9b32415819fc7e1e7b4cee205718e2a16343e07a0b4fd5e4245736ae738b505).
@@ -19,16 +19,7 @@ const endpoint = "bria/fibo-edit-1.5/expand";
 // 16:9 with no prompt, so the model only extends the image.
 const recorded = {
   image_url: `data:image/jpeg;base64,${fs
-    .readFileSync(
-      path.resolve(
-        import.meta.dirname,
-        "..",
-        "fixtures",
-        "legacy",
-        "2026-12",
-        "cat2.jpg"
-      )
-    )
+    .readFileSync(retiredInputPath("legacy/2026-12/cat2.jpg"))
     .toString("base64")}`,
   aspect_ratio: "16:9",
 } satisfies FalBriaFiboEdit1p5ExpandRequest;

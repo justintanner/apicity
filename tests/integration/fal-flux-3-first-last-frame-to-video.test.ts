@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
@@ -8,9 +7,10 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFlux3FirstLastFrameToVideoRequestSchema } from "@apicity/fal/zod";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 function imageDataUrl(name: string): string {
-  const fixturePath = path.resolve(import.meta.dirname, "..", "fixtures", name);
+  const fixturePath = fixtureInputPath(name);
   return `data:image/jpeg;base64,${fs
     .readFileSync(fixturePath)
     .toString("base64")}`;

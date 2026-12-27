@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("kie bytedance/seedance-2 multimodal reference integration", () => {
   let ctx: PollyContext;
@@ -29,11 +30,7 @@ describe("kie bytedance/seedance-2 multimodal reference integration", () => {
       });
 
       const imageBlob = new Blob(
-        [
-          readFileSync(
-            resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-          ),
-        ],
+        [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
         { type: "image/jpeg" }
       );
       const videoBlob = new Blob(

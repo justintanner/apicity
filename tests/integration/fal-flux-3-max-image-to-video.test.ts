@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
@@ -8,6 +7,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFlux3MaxImageToVideoRequestSchema } from "@apicity/fal/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Pinned against the live queue OpenAPI read on 2026-10-21.
 describe("fal FLUX 3 Max image-to-video integration", () => {
@@ -26,14 +26,7 @@ describe("fal FLUX 3 Max image-to-video integration", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "2026-12",
-      "cat1.jpg"
-    );
+    const fixturePath = retiredInputPath("legacy/2026-12/cat1.jpg");
     const imageDataUrl = `data:image/jpeg;base64,${fs
       .readFileSync(fixturePath)
       .toString("base64")}`;

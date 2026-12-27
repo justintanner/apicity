@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { createB2 } from "@apicity/b2";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 function sha256(bytes: Uint8Array): string {
   return createHash("sha256").update(bytes).digest("hex");
@@ -36,9 +36,7 @@ describe("b2 real asset e2e integration", () => {
     const b2 = createProvider();
     const bucket = process.env.B2_BUCKET ?? "apicity";
     const key = "apicity-tests/real-assets/cat1.jpg";
-    const asset = readFileSync(
-      resolve(__dirname, "../fixtures/legacy/cat1.jpg")
-    );
+    const asset = readFileSync(retiredInputPath("legacy/cat1.jpg"));
     const assetHash = sha256(asset);
     let uploaded = false;
     let versionId: string | undefined;

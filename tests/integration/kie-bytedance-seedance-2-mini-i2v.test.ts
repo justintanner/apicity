@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -10,6 +9,7 @@ import {
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Seedance2MiniTaskResultJsonSchema } from "@apicity/kie/zod";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("kie bytedance/seedance-2-mini i2v integration", () => {
   let ctx: PollyContext;
@@ -30,11 +30,7 @@ describe("kie bytedance/seedance-2-mini i2v integration", () => {
       });
 
       const imageBlob = new Blob(
-        [
-          readFileSync(
-            resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-          ),
-        ],
+        [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
         { type: "image/jpeg" }
       );
 

@@ -6,6 +6,7 @@ import {
   NunchuxError,
   isNunchuxErrorBody,
 } from "@apicity/nunchux";
+import { retiredInputPath } from "../retired-input-helpers";
 
 function capture(body: unknown, status = 200) {
   const requests: { url: string; init: RequestInit }[] = [];
@@ -719,7 +720,7 @@ describe("nunchux", () => {
     };
     // The harness stores the image as a size summary; restore the bytes of
     // the fixture it summarizes, which the test sent.
-    const cat = readFileSync("tests/fixtures/legacy/2026-12/cat1.jpg");
+    const cat = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"));
     expect(recorded.input[1]).toEqual({
       type: "image",
       data: `<inline base64 data; ${cat.byteLength} bytes>`,

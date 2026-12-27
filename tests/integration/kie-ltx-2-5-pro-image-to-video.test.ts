@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -10,6 +9,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // ac-kevvtj: one paid generation under the operator's pre-approval of
 // 2026-11-19 (survey ac-vmq3cy). The minimal request: the uploaded cat1.jpg as
@@ -36,11 +36,7 @@ describe("kie ltx/2-5-pro-image-to-video integration", () => {
       });
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

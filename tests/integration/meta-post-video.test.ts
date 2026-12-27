@@ -1,7 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   setupPollyForFileUploads,
   teardownPolly,
@@ -14,8 +12,8 @@ import {
   createFreeMediaUpload,
   uploadToAnyHost,
 } from "@apicity/free-media-upload";
+import { retiredInputPath } from "../retired-input-helpers";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const recordingName = "meta/post-video";
 
 describe("meta post video end-to-end", () => {
@@ -42,7 +40,7 @@ describe("meta post video end-to-end", () => {
 
     // Step 1: upload jump.mp4 to a public URL via @apicity/free-media-upload
     // (litterbox/uguu/tflink fallback).
-    const videoPath = resolve(__dirname, "../fixtures/jump.mp4");
+    const videoPath = retiredInputPath("jump.mp4");
     const bytes = readFileSync(videoPath);
     const blob = new Blob([bytes], { type: "video/mp4" });
 

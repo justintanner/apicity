@@ -1,7 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   setupPollyForFileUploads,
   teardownPolly,
@@ -10,8 +8,8 @@ import {
   type PollyContext,
 } from "../harness";
 import { createX } from "@apicity/x";
+import { retiredInputPath } from "../retired-input-helpers";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const recordingName = "x/post-video";
 
 describe("x post video end-to-end", () => {
@@ -35,7 +33,7 @@ describe("x post video end-to-end", () => {
       accessToken: process.env.X_ACCESS_TOKEN ?? "x-test-token",
     });
 
-    const videoPath = resolve(__dirname, "../fixtures/jump.mp4");
+    const videoPath = retiredInputPath("jump.mp4");
     const bytes = readFileSync(videoPath);
     const blob = new Blob([bytes], { type: "video/mp4" });
 

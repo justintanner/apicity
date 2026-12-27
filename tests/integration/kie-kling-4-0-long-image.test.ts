@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -11,6 +10,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Kling40LongImageRequestSchema } from "@apicity/kie/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // ac-zakqnf: one paid generation under the operator's KIE pre-approval of
 // 2026-11-19. The cheapest page: ecommerce, Short, 1K, from one product
@@ -35,11 +35,7 @@ describe("kie kling-4-0/long-image integration", () => {
       });
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

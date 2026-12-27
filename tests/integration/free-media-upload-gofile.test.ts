@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -7,6 +6,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFreeMediaUpload } from "@apicity/free-media-upload";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("free-media-upload gofile upload", () => {
   let ctx: PollyContext | undefined;
@@ -21,7 +21,7 @@ describe("free-media-upload gofile upload", () => {
   it("should upload a video", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/gofile-upload-video");
     const provider = createFreeMediaUpload();
-    const vidBuffer = readFileSync(resolve(__dirname, "../fixtures/jump.mp4"));
+    const vidBuffer = readFileSync(retiredInputPath("jump.mp4"));
     const file = new Blob([vidBuffer], { type: "video/mp4" });
 
     const result = await provider.gofile.upload({

@@ -1,7 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createAlibaba } from "@apicity/alibaba";
 import {
   setupPolly,
@@ -9,8 +7,7 @@ import {
   getPollyMode,
   type PollyContext,
 } from "../harness";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("alibaba wan i2v integration", () => {
   let ctx: PollyContext | undefined;
@@ -29,9 +26,7 @@ describe("alibaba wan i2v integration", () => {
       apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
     });
 
-    const imgBuffer = readFileSync(
-      resolve(__dirname, "../fixtures/legacy/cat1.jpg")
-    );
+    const imgBuffer = readFileSync(retiredInputPath("legacy/cat1.jpg"));
     const imgDataUrl = `data:image/jpeg;base64,${imgBuffer.toString("base64")}`;
 
     const submit =

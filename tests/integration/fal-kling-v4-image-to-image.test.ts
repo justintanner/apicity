@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kling Image 4.0 image-to-image", () => {
   let ctx: PollyContext | undefined;
@@ -18,9 +19,7 @@ describe("fal Kling Image 4.0 image-to-image", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const cat = readFileSync(
-      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
-    );
+    const cat = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"));
     const result = await provider.run.kling.v4.imageToImage({
       prompt: "Add a small red bow tie to the cat in @Image1.",
       image_urls: [`data:image/jpeg;base64,${cat.toString("base64")}`],

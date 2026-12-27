@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -9,6 +8,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 const PROMPT =
   "The two reference images show the same white cat with mismatched yellow and blue eyes in close-up and full-body views. Preserve that cat's identity as it bats a small red ball across a sunlit floor, chases it, and catches it between its front paws.";
@@ -25,7 +25,7 @@ async function uploadFixture(
   filename: string
 ): Promise<string> {
   const blob = new Blob(
-    [readFileSync(resolve(__dirname, "../fixtures/legacy/2026-12", filename))],
+    [readFileSync(fixtureInputPath(`legacy/2026-12/${filename}`))],
     { type: "image/jpeg" }
   );
   const upload = await provider.post.api.fileStreamUpload({

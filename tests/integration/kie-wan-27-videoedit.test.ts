@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -9,6 +8,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("kie wan/2-7-videoedit integration", () => {
   let ctx: PollyContext;
@@ -29,7 +29,7 @@ describe("kie wan/2-7-videoedit integration", () => {
       });
 
       // Upload local jump.mp4 fixture
-      const videoPath = resolve(__dirname, "../fixtures/jump.mp4");
+      const videoPath = retiredInputPath("jump.mp4");
       const videoBuffer = readFileSync(videoPath);
       const videoBlob = new Blob([videoBuffer], { type: "video/mp4" });
 

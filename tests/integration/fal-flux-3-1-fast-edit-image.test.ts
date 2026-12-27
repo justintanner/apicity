@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal FLUX 3.1 Image (Fast) edit-image", () => {
   let ctx: PollyContext | undefined;
@@ -18,9 +19,7 @@ describe("fal FLUX 3.1 Image (Fast) edit-image", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const cat = readFileSync(
-      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
-    );
+    const cat = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"));
     const result = await provider.run.blackforestlabs.flux3p1.fast.editImage({
       prompt: "Add a small blue collar to the cat.",
       image_urls: [`data:image/jpeg;base64,${cat.toString("base64")}`],

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -11,6 +10,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Kling40TaskResultJsonSchema } from "@apicity/kie/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Sweep recording (ac-3gah9x C14, ac-xfuy6c): one 3 s 720p clip from the
 // cat1.jpg reference image and no video input, 3 x 17 = 51 credits ($0.255).
@@ -34,11 +34,7 @@ describe("kie kling-4.0/flash-reference-to-video integration", () => {
       });
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

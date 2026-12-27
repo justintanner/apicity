@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   getPollyMode,
@@ -15,15 +14,13 @@ import {
   type GoogleInteractionContent,
   type GoogleInteractionResponse,
 } from "@apicity/google";
+import { retiredInputPath } from "../retired-input-helpers";
 
 const RECORDING_NOT_FOUND = "google/omni-interactions-not-found";
 const RECORDING_OMNI_1_2 = "google/omni-1-2-flash-t2v";
 const RECORDING_OMNI_1_1_EDIT = "google/omni-1-1-flash-edit";
 const DEFAULT_PROJECT = "apicity-youtube";
-const FIXTURE_VIDEO = path.resolve(
-  import.meta.dirname,
-  "../fixtures/cat1-kling-o3-3s.mp4"
-);
+const FIXTURE_VIDEO = retiredInputPath("cat1-kling-o3-3s.mp4");
 
 let cachedAuth: Promise<{ oauthToken: string; project: string }> | undefined;
 

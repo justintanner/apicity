@@ -5,6 +5,7 @@ import {
   type FalFlux3KleinEditImageLoraRequest,
 } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Owned LoRA from P2 (ac-9uj0pi), request 01a18185-bfa3-7c02-866e-293095f9557b.
 const LORA_URL =
@@ -23,7 +24,7 @@ describe("fal FLUX 3 Klein edit-image LoRA", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 300000,
     });
-    const imageDataUrl = `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`;
+    const imageDataUrl = `data:image/jpeg;base64,${readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString("base64")}`;
     const input = {
       image_urls: [imageDataUrl],
       loras: [{ path: LORA_URL, scale: 1 }],

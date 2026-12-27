@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPolly,
@@ -11,6 +10,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Contract: https://docs.kie.ai/market/pixverse/v7-image-to-video
 // (read 2026-12-16). PixVerse V7 on createTask, billed per second of output
@@ -62,11 +62,7 @@ describe("kie pixverse-v7/image-to-video integration", () => {
       });
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

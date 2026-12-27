@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal HappyWan Prime US image-to-video", () => {
   let ctx: PollyContext;
@@ -31,7 +32,7 @@ describe("fal HappyWan Prime US image-to-video", () => {
       timeout: 900000,
     });
     const firstFrame = readFileSync(
-      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
+      retiredInputPath("legacy/2026-12/cat1.jpg")
     );
     const result = await fal.run.alibaba.happyWan.us.prime.imageToVideo({
       prompt: "The cat slowly blinks.",

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -9,6 +8,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("kie bytedance/seedance-2 first-frame integration", () => {
   let ctx: PollyContext;
@@ -28,10 +28,7 @@ describe("kie bytedance/seedance-2 first-frame integration", () => {
         apiKey: process.env.KIE_API_KEY ?? "test-key",
       });
 
-      const imagePath = resolve(
-        __dirname,
-        "../fixtures/legacy/2026-12/cat1.jpg"
-      );
+      const imagePath = retiredInputPath("legacy/2026-12/cat1.jpg");
       const imageBlob = new Blob([readFileSync(imagePath)], {
         type: "image/jpeg",
       });

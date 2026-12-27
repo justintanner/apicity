@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import fs from "fs";
-import path from "path";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalAlibabaQwenImage3EditRequestSchema } from "@apicity/fal/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal alibaba qwen-image-3 edit integration", () => {
   let ctx: PollyContext;
@@ -21,13 +21,7 @@ describe("fal alibaba qwen-image-3 edit integration", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 300000,
     });
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "cat1.jpg"
-    );
+    const fixturePath = retiredInputPath("legacy/cat1.jpg");
     const imageDataUrl = `data:image/jpeg;base64,${fs
       .readFileSync(fixturePath)
       .toString("base64")}`;

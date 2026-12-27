@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Weights from the already-billed H3 ref2va trainer recording. No new training.
 const LORA_URL =
@@ -21,9 +22,7 @@ describe("fal MiniMax H3 reference-to-video LoRA", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const image = readFileSync(
-      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
-    );
+    const image = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"));
     const result = await provider.run.minimax.h3.referenceToVideo.lora({
       prompt:
         "Image 1 is the apct cat. The cat blinks slowly and tilts its head.",

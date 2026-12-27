@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
 import { createNunchux } from "@apicity/nunchux";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("nunchux v2.openai.images.edits gpt-image-2", () => {
   let ctx: PollyContext;
@@ -17,9 +18,7 @@ describe("nunchux v2.openai.images.edits gpt-image-2", () => {
       apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
       timeout: 120_000,
     });
-    const cat = readFileSync(
-      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
-    );
+    const cat = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"));
     const payload = {
       model: "gpt-image-2",
       prompt: "add a small red bow tie",

@@ -1,12 +1,12 @@
 import { describe, it, expect, afterEach } from "vitest";
 import fs from "fs";
-import path from "path";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
   type PollyContext,
 } from "../harness";
 import { createAlibaba } from "@apicity/alibaba";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("alibaba native uploads (OSS policy) integration", () => {
   let ctx: PollyContext | undefined;
@@ -41,14 +41,7 @@ describe("alibaba native uploads (OSS policy) integration", () => {
     expect(data.policy.length).toBeGreaterThan(0);
     expect(data.signature.length).toBeGreaterThan(0);
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "2026-12",
-      "cat1.jpg"
-    );
+    const fixturePath = retiredInputPath("legacy/2026-12/cat1.jpg");
     const bytes = fs.readFileSync(fixturePath);
     const key = `${data.upload_dir}/cat1.jpg`;
 

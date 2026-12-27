@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "fs";
-import path from "path";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
@@ -8,6 +7,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalStorageUploadInitiateRequestSchema } from "@apicity/fal/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal storage upload initiate integration", () => {
   let ctx: PollyContext;
@@ -26,14 +26,7 @@ describe("fal storage upload initiate integration", () => {
       timeout: 120000,
     });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "2026-12",
-      "cat1.jpg"
-    );
+    const fixturePath = retiredInputPath("legacy/2026-12/cat1.jpg");
     const bytes = fs.readFileSync(fixturePath);
 
     const initiated = await provider.storage.upload.initiate({

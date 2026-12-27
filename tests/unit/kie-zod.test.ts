@@ -973,9 +973,28 @@ const MEDIA_MODEL_FAMILIES = [
       "kling-4.0/keyframe-to-video",
       "kling-4.0/flash-keyframe-to-video",
       "kling-4.0/flash-reference-to-video",
+      "kling-4.5-preview/image-to-video",
     ],
-    aliases: ["kling-3.5/video", "kling/v4-turbo-text-to-video"],
-    rejected: ["kling", "kling-3.0", "kling3.0/video", "Kling-3.0/video"],
+    aliases: [
+      "kling-3.5/video",
+      "kling/v4-turbo-text-to-video",
+      // KIE documents this task; apicity has no schema for it yet.
+      "kling-4.5-preview/draft-to-video",
+      "kling-5.0-preview/image-to-video",
+    ],
+    // A version takes the literal `-preview` and no other suffix.
+    rejected: [
+      "kling",
+      "kling-3.0",
+      "kling3.0/video",
+      "Kling-3.0/video",
+      "kling-4.5-preview",
+      "kling-4.5-previw/image-to-video",
+      "kling-4.5preview/image-to-video",
+      "kling-4.5-preview-2/image-to-video",
+      "kling-preview/image-to-video",
+      "kling-4-5-preview/image-to-video",
+    ],
   },
   {
     family: "Kling Omni",

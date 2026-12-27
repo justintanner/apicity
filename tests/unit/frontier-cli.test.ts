@@ -609,6 +609,9 @@ describe("apicity frontier", () => {
       /^1\s+Kling 4\.5 Preview\s+1246\s+fal\s+kling\.v4p5Preview\.imageToVideo\s/m
     );
     expect(text).toMatch(
+      /^1\s+Kling 4\.5 Preview\s+1246\s+kie\s+api\.v1\.jobs\.createTask\s.*kling-4\.5-preview\/image-to-video/m
+    );
+    expect(text).toMatch(
       /^2\s+Dreamina Seedance 2\.6\s+1217\s+nunchux\s+v2\.bytedance\.contents\.generations\.tasks\s+dreamina-seedance-2-6-261215\s/m
     );
     expect(text).toMatch(

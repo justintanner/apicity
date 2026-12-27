@@ -1863,6 +1863,36 @@ describe("KIE feed drift", () => {
       ]);
     });
 
+    // ac-a6gs26 wraps kling-4.5-preview/image-to-video. Its rows write the
+    // resolution as "480P" and "1080P", and the generic resolution parser
+    // reads each into its own cell.
+    it("compares Kling 4.5 Preview image-to-video rows with their own cells", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/kling-4-5-preview-image-to-video-2026-12-27.json"
+      );
+      expect(rows).toHaveLength(2);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(2);
+      expect(result.same).toBe(2);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "kling 4.5 preview, image-to-video, 480P"
+            ? { ...row, creditPrice: "13.2", usdPrice: "0.066" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "kling-4.5-preview/image-to-video",
+          variant: "480p",
+          tableUsd: 0.059,
+        }),
+      ]);
+    });
+
     // ac-zhzaxp wraps muse/video-2-0. Its one feed row, "Muse Video 2.0,
     // video generation, 720p", prices a generated second at 720p, the
     // model's only resolution, and compares with the 720p cell through the

@@ -212,6 +212,13 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["meta/muse-video-2/video-edit"]).toBe(
       MODEL_DISPLAY.fal["meta/muse-video-2/video-to-video"]
     );
+    // KIE's Kling 4.5 Preview is the model fal and MachGen sell.
+    expect(MODEL_SLUGS.kie["kling-4.5-preview/image-to-video"]).toBe(
+      MODEL_SLUGS.fal["kling/v4.5-preview/image-to-video"]
+    );
+    expect(MODEL_DISPLAY.kie["kling-4.5-preview/image-to-video"]).toBe(
+      MODEL_DISPLAY.fal["kling/v4.5-preview/image-to-video"]
+    );
     // KIE sells the same model as one muse/video-2-0 id for every usage.
     expect(MODEL_SLUGS.kie["muse/video-2-0"]).toBe(
       MODEL_SLUGS.fal["meta/muse-video-2/image-to-video"]

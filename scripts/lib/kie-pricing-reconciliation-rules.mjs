@@ -384,6 +384,16 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
       "Kling 4.0 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (docs callback examples are non-Flash copies), and the billed recording confirms the no-video cell.",
   })),
 
+  ...["480p", "1080p"].map((variant) => ({
+    key: "kling-4.5-preview/image-to-video",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/kling-4-5-preview-image-to-video-2026-12-27.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the product page read 2026-12-27: 11.8 / 44.2 credits = 0.059 / 0.221 USD per output second at 480p / 1080p, sound included",
+    rationale:
+      "Kling 4.5 Preview was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture, and the billed recording confirms the 480p cell.",
+  })),
+
   ...["2K", "4K", "8K"].map((variant) => ({
     key: "kie/image-upscale",
     variant,

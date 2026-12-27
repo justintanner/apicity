@@ -492,6 +492,9 @@ export const KIE_MEDIA_MODELS = [
   // Muse (Meta) — enum-only vendor (one model id for every usage). Docs under
   // https://docs.kie.ai/market/muse/.
   "muse/video-2-0",
+  // MAGI-2 (Sand.ai) — enum-only vendor (one version, no alias grammar). Docs
+  // under https://docs.kie.ai/market/magi-2/.
+  "magi-2/image-to-video",
   // LongCat (Meituan) — enum-only vendor (single-sample vendor; no alias hatch).
   // Docs: https://docs.kie.ai/market/longcat/avatar-1-6
   "longcat/avatar-1-6",
@@ -5912,6 +5915,70 @@ export const MuseVideo20RequestSchema = z
       });
     }
   });
+
+// ---------------------------------------------------------------------------
+// MAGI-2 (Sand.ai) createTask models
+// Docs: https://docs.kie.ai/market/magi-2/image-to-video
+// ---------------------------------------------------------------------------
+
+// What every MAGI-2 id shares, read on 2026-12-27 from the image-, text- and
+// reference-to-video docs pages: a required prompt, `duration`, `resolution`
+// (1080p only), `generate_audio` and `seed`. KIE bills each second of output
+// video at one rate, with or without sound. The fields are KIE's own: fal and
+// WaveSpeed name the frames differently, and fal takes a larger seed.
+export const Magi2ResolutionSchema = z.enum(["1080p"]);
+export const Magi2DurationSchema = z.number().int().min(4).max(30);
+
+const Magi2MediaUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/.+/i, "Expected a public http(s) URL");
+
+const magi2PromptField = z.string().min(1).max(15000);
+const magi2DurationField = Magi2DurationSchema.default(5).describe(
+  "Output length in whole seconds, 4-30 (default 5). Billed per second"
+);
+const magi2ResolutionField = Magi2ResolutionSchema.default("1080p").describe(
+  "Output resolution; only 1080p (the default)"
+);
+const magi2GenerateAudioField = z
+  .boolean()
+  .default(true)
+  .describe(
+    "Generate sound with the video: dialogue, sound effects, ambience (default true). false gives a silent video at the same price"
+  );
+const magi2SeedField = z
+  .number()
+  .int()
+  .min(0)
+  .max(2147483647)
+  .optional()
+  .describe("Optional random seed (0-2147483647); random if omitted");
+
+// Docs: https://docs.kie.ai/market/magi-2/image-to-video
+// The free GET /api/v1/models/magi-2/image-to-video/schema lists the same
+// fields (2026-12-27).
+export const Magi2ImageToVideoInputSchema = z.object({
+  first_frame_url: Magi2MediaUrlSchema.describe(
+    "First frame, a public http(s) URL. Required. JPG, PNG or WEBP, up to 30 MB. The output follows its aspect ratio (a 4:5 frame came back 3:4 on 2026-12-27); there is no aspect_ratio field"
+  ),
+  last_frame_url: Magi2MediaUrlSchema.optional().describe(
+    "Optional last frame, a public http(s) URL (JPG, PNG or WEBP, up to 30 MB); the video ends on it"
+  ),
+  prompt: magi2PromptField.describe(
+    "The motion, camera moves and sound, 1-15,000 characters. Put dialogue in quotes"
+  ),
+  duration: magi2DurationField,
+  resolution: magi2ResolutionField,
+  generate_audio: magi2GenerateAudioField,
+  seed: magi2SeedField,
+});
+
+export const Magi2ImageToVideoRequestSchema = z.object({
+  model: z.literal("magi-2/image-to-video"),
+  callBackUrl: z.string().url().optional(),
+  input: Magi2ImageToVideoInputSchema,
+});
 
 // Docs: https://docs.kie.ai/market/google/nanobanana-2-1
 // Same knobs as Nano Banana 2, except image_input accepts at most 10 URLs.
@@ -12855,6 +12922,7 @@ export const MediaGenerationRequestSchema = z.union([
   HappyWanVideoRequestSchema,
   HappyWanVideoPrimeRequestSchema,
   MuseVideo20RequestSchema,
+  Magi2ImageToVideoRequestSchema,
   LongcatAvatar16RequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
@@ -15175,6 +15243,20 @@ export type MuseVideo20Request = z.input<typeof MuseVideo20RequestSchema>;
 export type MuseVideo20RequestInput = MuseVideo20Request;
 export type MuseVideo20ParsedRequest = z.output<
   typeof MuseVideo20RequestSchema
+>;
+export type Magi2Resolution = z.infer<typeof Magi2ResolutionSchema>;
+export type Magi2ImageToVideoInput = z.input<
+  typeof Magi2ImageToVideoInputSchema
+>;
+export type Magi2ImageToVideoParsedInput = z.output<
+  typeof Magi2ImageToVideoInputSchema
+>;
+export type Magi2ImageToVideoRequest = z.input<
+  typeof Magi2ImageToVideoRequestSchema
+>;
+export type Magi2ImageToVideoRequestInput = Magi2ImageToVideoRequest;
+export type Magi2ImageToVideoParsedRequest = z.output<
+  typeof Magi2ImageToVideoRequestSchema
 >;
 
 export type ViduQ4ReferenceAspectRatio = z.infer<

@@ -206,6 +206,7 @@ import {
   HappyWanVideoRequestSchema,
   HappyWanVideoPrimeRequestSchema,
   MuseVideo20RequestSchema,
+  Magi2ImageToVideoRequestSchema,
   LongcatAvatar16RequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
@@ -564,6 +565,7 @@ export const CREATE_TASK_GUARDS = {
   "happywan/video": HappyWanVideoRequestSchema,
   "happywan/video-prime": HappyWanVideoPrimeRequestSchema,
   "muse/video-2-0": MuseVideo20RequestSchema,
+  "magi-2/image-to-video": Magi2ImageToVideoRequestSchema,
   "longcat/avatar-1-6": LongcatAvatar16RequestSchema,
 } as const satisfies Record<KieMediaModel, z.ZodType>;
 

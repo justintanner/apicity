@@ -1740,6 +1740,28 @@ const kling45PreviewVideo = (
   };
 };
 
+// MAGI-2 (Sand.ai, ac-q90ngj) bills each second of output video at 17.6
+// credits ($0.088) at 1080p, its only resolution, with or without sound. The
+// feed rows "MAGI-2, <task>, 1080p", the models API pricingDesc,
+// GET /api/v1/models/{model}/price and https://kie.ai/magi-2 agree, read
+// 2026-12-27
+// (tests/fixtures/kie-pricing-evidence/magi-2-image-to-video-2026-12-27.json).
+// An omitted duration is KIE's documented 5 s; a malformed one (including
+// null) fails closed.
+const MAGI_2_AS_OF = "2026-12-27";
+const magi2Video = (model: string): ModelPricing =>
+  tieredVideoPage(
+    "resolution",
+    { "1080p": 0.088 },
+    `https://kie.ai/magi-2?model=${encodeURIComponent(model)}`,
+    "1080p",
+    MAGI_2_AS_OF,
+    (p) => {
+      const wire = asObject(p.input)?.duration;
+      return wire === undefined ? 5 : coerceSeconds(wire);
+    }
+  );
+
 // Flat per-second video rate for the families whose evidence is a kie pricing
 // page URL rather than a /market/ slug.
 const flatVideoPage = (
@@ -2817,6 +2839,9 @@ export const kie: Record<string, ModelPricing> = {
     "2026-12-19",
     museVideo20Seconds
   ),
+
+  // MAGI-2: magi2Video holds the rate and the evidence.
+  "magi-2/image-to-video": magi2Video("magi-2/image-to-video"),
 
   // wan/2.7 video — resolution-tiered per second as of the 2026-08-06 pull
   // (was a flat $0.10/s across all four variants, which overcharged 720p by

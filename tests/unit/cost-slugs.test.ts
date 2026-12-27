@@ -231,6 +231,13 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.kie["kling-4.5-preview/reference-to-video"]).toBe(
       MODEL_DISPLAY.fal["kling/v4.5-preview/reference-to-video"]
     );
+    // KIE's MAGI-2 is the model fal and WaveSpeed sell.
+    expect(MODEL_SLUGS.kie["magi-2/image-to-video"]).toBe(
+      MODEL_SLUGS.fal["sand-ai/magi-2/image-to-video"]
+    );
+    expect(MODEL_DISPLAY.kie["magi-2/image-to-video"]).toBe(
+      MODEL_DISPLAY.fal["sand-ai/magi-2/image-to-video"]
+    );
     // KIE sells the same model as one muse/video-2-0 id for every usage.
     expect(MODEL_SLUGS.kie["muse/video-2-0"]).toBe(
       MODEL_SLUGS.fal["meta/muse-video-2/image-to-video"]

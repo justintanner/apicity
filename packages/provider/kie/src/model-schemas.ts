@@ -51,6 +51,7 @@ import {
   Kling45PreviewResolutionSchema,
   KlingOmniAspectRatioSchema,
   KlingOmniResolutionSchema,
+  Magi2ResolutionSchema,
   MiniMaxH3FixedAspectRatioSchema,
   MiniMaxH3ImageAspectRatioSchema,
   MiniMaxH3ImageOutputFormatSchema,
@@ -525,6 +526,36 @@ const kling45PreviewDraftField = {
   default: false,
   description:
     "true makes a 480p draft (1080p is refused), billed like any 480p clip. KIE's kling-4.5-preview/draft-to-video turns it into a 1080p video within 14 days; that id is not in apicity yet",
+} as const;
+
+// MAGI-2 fields every id shares.
+const magi2SharedFields = {
+  duration: {
+    type: "integer",
+    minimum: 4,
+    maximum: 30,
+    default: 5,
+    description:
+      "Output length in whole seconds, 4-30 (default 5). Billed per second",
+  },
+  resolution: {
+    type: "string",
+    enum: Magi2ResolutionSchema.options,
+    default: "1080p",
+    description: "Output resolution; only 1080p (the default)",
+  },
+  generate_audio: {
+    type: "boolean",
+    default: true,
+    description:
+      "Generate sound with the video: dialogue, sound effects, ambience (default true). false gives a silent video at the same price",
+  },
+  seed: {
+    type: "integer",
+    minimum: 0,
+    maximum: 2147483647,
+    description: "Optional random seed (0-2147483647); random if omitted",
+  },
 } as const;
 
 const kling40MaterialNameField = {
@@ -1249,6 +1280,34 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         description:
           "Extra content filtering; omitted or false returns the model's result directly",
       },
+    },
+  },
+  // https://docs.kie.ai/market/magi-2/image-to-video
+  "magi-2/image-to-video": {
+    type: "video",
+    fields: {
+      first_frame_url: {
+        type: "string",
+        required: true,
+        pattern: "^https?://.+",
+        description:
+          "First frame, a public http(s) URL (JPG, PNG or WEBP, up to 30 MB). The output follows its aspect ratio (a 4:5 frame came back 3:4 on 2026-12-27); there is no aspect_ratio field",
+      },
+      last_frame_url: {
+        type: "string",
+        pattern: "^https?://.+",
+        description:
+          "Optional last frame, a public http(s) URL (JPG, PNG or WEBP, up to 30 MB); the video ends on it",
+      },
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 15000,
+        description:
+          "The motion, camera moves and sound, 1-15,000 characters. Put dialogue in quotes",
+      },
+      ...magi2SharedFields,
     },
   },
   "kling-3.0/video": {

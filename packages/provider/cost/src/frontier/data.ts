@@ -1493,6 +1493,11 @@ export const FRONTIER = {
             dotPath: "sandAi.magi2.imageToVideo",
             pricingKey: "sand-ai/magi-2/image-to-video",
           },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "magi-2/image-to-video",
+          },
         ],
       },
       {

@@ -1660,30 +1660,40 @@ const ltx25Page = (
     units
   );
 
-// Kling 4.5 Preview (KlingAI, ac-a6gs26) bills each second of output video by
-// resolution, sound included: 11.8 credits ($0.059) at 480p and 44.2 credits
-// ($0.221) at 1080p. The feed rows "kling 4.5 preview, <task>, <resolution>",
-// the models API pricingDesc, GET /api/v1/models/{model}/price and
-// https://kie.ai/kling-4-5 agree, read 2026-12-27
-// (tests/fixtures/kie-pricing-evidence/kling-4-5-preview-image-to-video-2026-12-27.json).
-// A recorded 3 s 480p image-to-video clip billed exactly 35.4 credits, at
-// success. An omitted resolution is 1080p, or 480p for a draft, which costs the
-// same as any 480p clip.
+// Kling 4.5 Preview (KlingAI, ac-a6gs26, ac-fl3ig6) bills each second of output
+// video by resolution, sound included: 11.8 credits ($0.059) at 480p and 44.2
+// credits ($0.221) at 1080p. The feed rows "kling 4.5 preview, <task>,
+// <resolution>", the models API pricingDesc, GET /api/v1/models/{model}/price
+// and https://kie.ai/kling-4-5 agree, read 2026-12-27
+// (tests/fixtures/kie-pricing-evidence/kling-4-5-preview-image-to-video-2026-12-27.json,
+// tests/fixtures/kie-pricing-evidence/kling-4-5-preview-reference-to-video-2026-12-27.json).
+// Recorded 3 s 480p clips billed exactly 35.4 credits, at success. An omitted
+// resolution is 1080p, or 480p for a draft, which costs the same as any 480p
+// clip. Reference images add nothing to the price.
 //
 // An omitted duration bills "the length stated in your prompt", or
-// `unstatedSeconds` when it states none. A request with no prompt states none,
-// so it prices at `unstatedSeconds`; with a prompt, only
-// costHints.durationSeconds says the billed length, and without it the
-// estimate fails closed. A malformed duration (including null) fails closed.
+// `unstatedSeconds` when it states none. On reference-to-video
+// (`draftFixesOmittedDuration`), `draft: true` with an omitted duration always
+// makes `unstatedSeconds` (10 s), ignoring any length stated in the prompt.
+// Otherwise, a request with no prompt states none and prices at
+// `unstatedSeconds`; with a prompt, only costHints.durationSeconds says the
+// billed length, and without it the estimate fails closed. A malformed duration
+// (including null) fails closed.
 const KLING_45_PREVIEW_AS_OF = "2026-12-27";
 const kling45PreviewVideo = (
   model: string,
-  unstatedSeconds: number
+  unstatedSeconds: number,
+  options?: { draftFixesOmittedDuration?: boolean }
 ): ModelPricing => {
+  const draftFixesOmittedDuration = options?.draftFixesOmittedDuration === true;
+  const draftFixed = (p: Record<string, unknown>): boolean =>
+    draftFixesOmittedDuration && asObject(p.input)?.draft === true;
   const lengthIsInPrompt = (p: Record<string, unknown>): boolean => {
     const input = asObject(p.input);
     return (
-      input?.duration === undefined && Boolean(asString(input?.prompt)?.trim())
+      input?.duration === undefined &&
+      !draftFixed(p) &&
+      Boolean(asString(input?.prompt)?.trim())
     );
   };
   return {
@@ -1692,6 +1702,7 @@ const kling45PreviewVideo = (
     units: (p, hints) => {
       const wire = asObject(p.input)?.duration;
       if (wire !== undefined) return coerceSeconds(wire);
+      if (draftFixed(p)) return unstatedSeconds;
       return (
         hintSeconds(hints) ??
         (lengthIsInPrompt(p) ? undefined : unstatedSeconds)
@@ -2383,6 +2394,11 @@ export const kie: Record<string, ModelPricing> = {
   "kling-4.5-preview/image-to-video": kling45PreviewVideo(
     "kling-4.5-preview/image-to-video",
     30
+  ),
+  "kling-4.5-preview/reference-to-video": kling45PreviewVideo(
+    "kling-4.5-preview/reference-to-video",
+    10,
+    { draftFixesOmittedDuration: true }
   ),
 
   // kling-4-0/image (Kling 4.0 Image, ac-i4vebc): per output image by

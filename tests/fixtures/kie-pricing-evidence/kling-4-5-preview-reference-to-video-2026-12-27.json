@@ -1,0 +1,90 @@
+{
+  "capturedAt": "2026-12-27",
+  "source": "https://kie.ai/kling-4-5?model=kling-4.5-preview%2Freference-to-video",
+  "models": ["kling-4.5-preview/reference-to-video"],
+  "basis": "KIE lists kling-4.5-preview/reference-to-video (Kling 4.5 Preview, KlingAI) on GET /api/v1/models with a docs page and two feed rows billed per second of output video, one per resolution. Before ac-fl3ig6 wrapped the id, check:kie-feed-drift reported both rows as NOT COMPARED (no pricing key). The feed, the models API pricingDesc, the free price endpoint and the product page print the same figures. The feed's falPrice (0.066 and 0.246 USD per second) is the upstream list price that KIE discounts by about 10%.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-27T13:53:37.431Z",
+    "recheckedAt": "2026-12-27T15:50:07.710Z",
+    "rows": [
+      {
+        "modelDescription": "kling 4.5 preview, reference-to-video, 480P",
+        "interfaceType": "video",
+        "provider": "Kling",
+        "creditPrice": "11.8",
+        "creditUnit": "per second",
+        "usdPrice": "0.059",
+        "falPrice": "0.066",
+        "discountRate": 10.61,
+        "anchor": "https://kie.ai/kling-4-5?model=kling-4.5-preview%2Freference-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "kling 4.5 preview, reference-to-video, 1080P",
+        "interfaceType": "video",
+        "provider": "Kling",
+        "creditPrice": "44.2",
+        "creditUnit": "per second",
+        "usdPrice": "0.221",
+        "falPrice": "0.246",
+        "discountRate": 10.16,
+        "anchor": "https://kie.ai/kling-4-5?model=kling-4.5-preview%2Freference-to-video",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-27",
+    "entries": [
+      {
+        "model": "kling-4.5-preview/reference-to-video",
+        "slug": "kling-4.5-preview/reference-to-video",
+        "title": "Kling 4.5 Preview Reference To Video",
+        "provider": "Kling",
+        "taskType": ["Image to Video"],
+        "pricingDesc": "480P: 11.8 credits/s ($0.059), 1080P: 44.2 credits/s ($0.221) — 10% below Kling's official price. Billed per second of output video (3–45 s). If duration is omitted, billing uses the length the model applies (the length stated in your prompt, or 10 s). With draft on, 10 s.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/kling-4.5-preview/reference-to-video/price",
+    "fetchedAt": "2026-12-27",
+    "pricingDesc": "480P: 11.8 credits/s ($0.059), 1080P: 44.2 credits/s ($0.221) — 10% below Kling's official price. Billed per second of output video (3–45 s). If duration is omitted, billing uses the length the model applies (the length stated in your prompt, or 10 s). With draft on, 10 s.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "product_page": {
+    "url": "https://kie.ai/kling-4-5",
+    "fetchedAt": "2026-12-27",
+    "quote": "Tasks are billed per second of generated video according to the selected resolution, failed tasks are not charged, and current per-second rates are shown in this page's pricing card."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video.md",
+    "fetchedAt": "2026-12-27",
+    "resolution": {
+      "enum": ["480p", "1080p"],
+      "default": "1080p, or 480p when draft is true"
+    },
+    "duration": {
+      "minimum": 3,
+      "maximum": 45,
+      "default": null
+    },
+    "quote": "Billed per second of output video at the rate for the chosen `resolution`. A draft costs the same as a regular 480p video, and its 1080p conversion is billed separately.",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/kling-4.5-preview/reference-to-video/schema",
+    "note": "The page names the billing unit and no rate; the free schema endpoint returns the same input fields, enums and limits."
+  },
+  "recorded_bill": {
+    "recording": "kie/kling-4-5-preview-reference-to-video",
+    "taskId": "41e667a6e35356f773e486c829a96e06",
+    "completedAt": "2026-12-27T15:54:45Z",
+    "input": {
+      "aspect_ratio": "9:16",
+      "resolution": "480p",
+      "duration": 3
+    },
+    "creditsConsumed": 35.4,
+    "usd": 0.177,
+    "note": "3 x 11.8 credits, charged at success (two reference images added nothing); the account balance fell by the same 35.4 credits (10957.01 -> 10921.61)."
+  }
+}

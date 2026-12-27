@@ -609,6 +609,54 @@ has no schema or price for yet. See KIE's
 [Kling 4.5 Preview Image To Video](https://docs.kie.ai/market/kling/v4-5-preview-image-to-video.md)
 page.
 
+## Kling 4.5 Preview reference-to-video
+
+`kling-4.5-preview/reference-to-video` generates a 3-45 s video with sound
+from a required `prompt` (1-20,000 characters) and 1-9 reference images in
+`image_urls` (PNG or JPEG up to 30 MB, each side at least 300 px, aspect
+ratio 2:5 to 5:2), named in the prompt as `@image_1` to `@image_9` in array
+order (the underscore is required: `@image1` is plain text). `aspect_ratio`
+takes `"16:9"` (default), `"9:16"`, `"1:1"`, `"21:9"`, `"4:3"` or `"3:4"`
+(no `auto`). The opening frames of a generated clip may show the reference
+images; Kling documents this behavior.
+
+```typescript
+const kling45R2vTask = await kie.post.api.v1.jobs.createTask({
+  model: "kling-4.5-preview/reference-to-video",
+  input: {
+    prompt: "The man in @image_1 (face in @image_2) tiptoes past the lizard.",
+    image_urls: [
+      "https://example.com/still.jpg",
+      "https://example.com/face.jpg",
+    ],
+    aspect_ratio: "9:16",
+    resolution: "480p",
+    duration: 3,
+  },
+});
+
+console.log(kling45R2vTask.data?.taskId);
+```
+
+It bills each second of output at 11.8 credits ($0.059) at 480p or 44.2
+credits ($0.221) at 1080p; reference images add nothing to the price.
+The recorded 3 s 480p clip (`9:16`, two reference images) cost 35.4 credits
+($0.177) and took 150 s to render as 480x848 H.264 with stereo sound.
+**Send both `resolution` and `duration`.** Without them KIE makes a 1080p
+video as long as the prompt states, or 10 seconds when it states none:
+442 credits ($2.21). With `duration` omitted on a non-draft request,
+`@apicity/cost` prices a prompt only from `costHints.durationSeconds`.
+
+`draft: true` makes a 480p draft at the 480p price (`1080p` is refused),
+requires every image in `image_urls` to be named as `@image_1` ... `@image_N`
+in the prompt (even a single image), and always bills 10 seconds when
+`duration` is omitted. Tags past the end of `image_urls` are also refused
+locally. KIE can turn a draft into a 1080p video within 14 days through
+`kling-4.5-preview/draft-to-video`, an id apicity has no schema or price for
+yet. See KIE's
+[Kling 4.5 Preview Reference To Video](https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video.md)
+page.
+
 ## Kling 4.0 Image
 
 `kling-4-0/image` (note the dashed version) covers text-to-image and

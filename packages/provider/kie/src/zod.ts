@@ -267,6 +267,7 @@ export const KIE_MEDIA_MODELS = [
   "kling-4.0/flash-reference-to-video",
   // Kling 4.5 Preview. Docs under https://docs.kie.ai/market/kling/.
   "kling-4.5-preview/image-to-video",
+  "kling-4.5-preview/reference-to-video",
   // Kling 4.0 Image (ac-i4vebc). KIE spells this id with a dashed version
   // (`kling-4-0/image`), unlike the dotted `kling-4.0/...` video ids, so it is
   // enum-only: widening the Kling alias to dashed versions would also admit
@@ -3274,6 +3275,7 @@ export const Kling40FlashReferenceToVideoRequestSchema = z
 // ---------------------------------------------------------------------------
 // Kling 4.5 Preview createTask models
 // Docs: https://docs.kie.ai/market/kling/v4-5-preview-image-to-video
+//       https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video
 // ---------------------------------------------------------------------------
 
 // What every Kling 4.5 Preview generation id shares, read on 2026-12-27 from
@@ -3287,6 +3289,14 @@ export const Kling40FlashReferenceToVideoRequestSchema = z
 // `draft: true` with no resolution look like the refused 1080p draft.
 export const Kling45PreviewResolutionSchema = z.enum(["480p", "1080p"]);
 export const Kling45PreviewDurationSchema = z.number().int().min(3).max(45);
+export const Kling45PreviewAspectRatioSchema = z.enum([
+  "16:9",
+  "9:16",
+  "1:1",
+  "21:9",
+  "4:3",
+  "3:4",
+]);
 
 const kling45PreviewResolutionField =
   Kling45PreviewResolutionSchema.optional().describe(
@@ -3376,6 +3386,87 @@ export const Kling45PreviewImageToVideoRequestSchema = z
     validateKling45PreviewDraft(input, ctx);
     if (input.prompt !== undefined) {
       validateKling45PreviewPrompt(input.prompt, ctx);
+    }
+  });
+
+// Matches @image_<digits> reference tags in a Kling 4.5 Preview r2v prompt.
+// Docs: the underscore is required; `@image1` and `@image 1` are plain text.
+const KLING_45_PREVIEW_IMAGE_TAG =
+  /(?<![A-Za-z0-9_])@image_(\d+)(?![A-Za-z0-9_])/g;
+
+// Docs: https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video
+// The free GET /api/v1/models/kling-4.5-preview/reference-to-video/schema
+// lists the same fields (2026-12-27). Unlike image-to-video, prompt is
+// required with a flat 20,000-character limit, aspect_ratio has six fixed
+// values (no auto), and an omitted duration is 10 s (always 10 s when draft is
+// true, even if the prompt states another length).
+export const Kling45PreviewReferenceToVideoInputSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(20000)
+      .describe(
+        "What happens in the video, including what to avoid. Required, 1-20,000 characters. Reference images in image_urls as @image_1, @image_2, ... @image_9 in array order (the underscore is required: @image1 and @image 1 are treated as plain text). Only reference images passed in image_urls. A length stated here applies only when duration is omitted and draft is false"
+      ),
+    image_urls: z
+      .array(Kling40MediaUrlSchema)
+      .min(1)
+      .max(9)
+      .describe(
+        "Reference images, 1-9 public http(s) URLs. Required. PNG or JPEG, up to 30 MB each, width and height at least 300 px, aspect ratio 0.40-2.50 (2:5 to 5:2). Order matters: @image_1 is the first URL, @image_2 the second, and so on"
+      ),
+    aspect_ratio: Kling45PreviewAspectRatioSchema.default("16:9").describe(
+      "Output aspect ratio (width:height). Optional, default 16:9. Supports 16:9, 9:16, 1:1, 21:9, 4:3, 3:4; auto is not supported"
+    ),
+    resolution: kling45PreviewResolutionField,
+    duration: Kling45PreviewDurationSchema.optional().describe(
+      'Output length in whole seconds, 3-45. No default: omitted, the model takes the length the prompt states (for example "a 5-second video") or makes 10 s; with draft true, an omitted duration always gives 10 s even if the prompt states another length. You are billed for the actual length'
+    ),
+    draft: kling45PreviewDraftField.describe(
+      "true makes a 480p draft (resolution 480p or omitted; 1080p is refused), billed like any 480p clip. Every image in image_urls must be mentioned in the prompt (@image_1, @image_2, ...), even a single image, and an omitted duration always gives 10 s. Within 14 days KIE's kling-4.5-preview/draft-to-video turns it into a 1080p video; apicity has no schema or price for that id yet"
+    ),
+  })
+  .strict();
+
+export const Kling45PreviewReferenceToVideoRequestSchema = z
+  .object({
+    model: z.literal("kling-4.5-preview/reference-to-video"),
+    callBackUrl: z.string().url().optional(),
+    input: Kling45PreviewReferenceToVideoInputSchema,
+  })
+  .superRefine(({ input }, ctx) => {
+    validateKling45PreviewDraft(input, ctx);
+
+    const count = input.image_urls.length;
+    const mentioned = new Set<number>();
+    const invalidTags = new Set<string>();
+    for (const match of input.prompt.matchAll(KLING_45_PREVIEW_IMAGE_TAG)) {
+      const raw = match[1];
+      const index = Number(raw);
+      if (/^[1-9]\d*$/.test(raw) && index >= 1 && index <= count) {
+        mentioned.add(index);
+      } else if (!invalidTags.has(match[0])) {
+        invalidTags.add(match[0]);
+        const range = count === 1 ? "@image_1" : `@image_1 to @image_${count}`;
+        ctx.addIssue({
+          code: "custom",
+          message: `The prompt references ${match[0]}, which is past image_urls (${count} item${count === 1 ? "" : "s"}): use ${range} in image_urls order`,
+          path: ["input", "prompt"],
+        });
+      }
+    }
+
+    if (input.draft) {
+      for (let i = 1; i <= count; i++) {
+        if (!mentioned.has(i)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `The prompt must mention @image_${i}: when draft is true, every image in image_urls must be mentioned in the prompt (@image_1${count > 1 ? ` to @image_${count}` : ""})`,
+            path: ["input", "prompt"],
+          });
+        }
+      }
     }
   });
 
@@ -12691,6 +12782,7 @@ export const MediaGenerationRequestSchema = z.union([
   Kling40FlashKeyframeToVideoRequestSchema,
   Kling40FlashReferenceToVideoRequestSchema,
   Kling45PreviewImageToVideoRequestSchema,
+  Kling45PreviewReferenceToVideoRequestSchema,
   Kling40ImageRequestSchema,
   Kling40LongImageRequestSchema,
   GrokTextToImageRequestSchema,
@@ -13314,6 +13406,9 @@ export type Kling40FlashReferenceToVideoParsedRequest = z.output<
 export type Kling45PreviewResolution = z.infer<
   typeof Kling45PreviewResolutionSchema
 >;
+export type Kling45PreviewAspectRatio = z.infer<
+  typeof Kling45PreviewAspectRatioSchema
+>;
 export type Kling45PreviewImageToVideoInput = z.input<
   typeof Kling45PreviewImageToVideoInputSchema
 >;
@@ -13327,6 +13422,20 @@ export type Kling45PreviewImageToVideoRequestInput =
   Kling45PreviewImageToVideoRequest;
 export type Kling45PreviewImageToVideoParsedRequest = z.output<
   typeof Kling45PreviewImageToVideoRequestSchema
+>;
+export type Kling45PreviewReferenceToVideoInput = z.input<
+  typeof Kling45PreviewReferenceToVideoInputSchema
+>;
+export type Kling45PreviewReferenceToVideoParsedInput = z.output<
+  typeof Kling45PreviewReferenceToVideoInputSchema
+>;
+export type Kling45PreviewReferenceToVideoRequest = z.input<
+  typeof Kling45PreviewReferenceToVideoRequestSchema
+>;
+export type Kling45PreviewReferenceToVideoRequestInput =
+  Kling45PreviewReferenceToVideoRequest;
+export type Kling45PreviewReferenceToVideoParsedRequest = z.output<
+  typeof Kling45PreviewReferenceToVideoRequestSchema
 >;
 export type Kling40ImageMode = z.infer<typeof Kling40ImageModeSchema>;
 export type Kling40ImageResolution = z.infer<

@@ -15,18 +15,20 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { stillClipPrompt, stillUrl } from "../street-scene-helpers";
 
-const CAT_IMAGE_URL =
-  "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
-
+// A video from a street still (ac-netblw): the soi's still is the first
+// frame, so the man, the street and the monitor lizards are in the picture
+// before the prompt starts, and the prompt is the soi's wordless beat. `i2v`
+// takes no aspect ratio: the clip keeps the still's 4:5 frame.
 const I2V_PAYLOAD: BachVideoV2Request = {
   model_name: "Bach-1.0-Pro",
   input: {
     task: "i2v",
-    prompt: "The cat slowly blinks and gently tilts its head.",
+    prompt: stillClipPrompt("soiWires"),
     duration: 5,
     resolution: "480p",
-    image_url: CAT_IMAGE_URL,
+    image_url: stillUrl("soiWires"),
   },
 };
 

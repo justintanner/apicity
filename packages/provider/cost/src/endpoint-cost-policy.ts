@@ -367,6 +367,23 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "provider is never cheap, so it sits below the prohibitive create",
   },
   {
+    match: { provider: "bach" },
+    tier: "prohibitive",
+    rationale:
+      "Video generation billed per second of output and reference video; a " +
+      "5 s Bach 1.0 Pro clip lists at $0.60 at 1080p, the default, and the " +
+      "cost depends on the request",
+  },
+  {
+    match: {
+      provider: "bach",
+      method: "GET",
+      dotPath: "api.vdr.video.v2.retrieve",
+    },
+    tier: "cheap",
+    rationale: "Free video task status query; no generation charge",
+  },
+  {
     match: {
       provider: "firecrawl",
       method: "GET",

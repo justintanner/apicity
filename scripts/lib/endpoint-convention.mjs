@@ -95,7 +95,9 @@ export function signatureOptions(provider) {
             ? ["tiktok-scraper"]
             : provider === "agnes"
               ? ["apihub"]
-              : [],
+              : provider === "bach"
+                ? ["api-gen-na"]
+                : [],
   };
 }
 

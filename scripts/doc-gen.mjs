@@ -522,6 +522,9 @@ function formatUsageSnippet(
       "});",
     ].join("\n");
   }
+  if (providerName === "bach" && dotPath === "api.vdr.video.v2.retrieve") {
+    return `const task = await ${call}("task_id");`;
+  }
   if (providerName === "agnes" && dotPath === "agnesapi") {
     return [
       `const task = await ${call}({`,
@@ -1263,6 +1266,25 @@ const PROVIDER_NOTES = new Map([
       "Errors answer `{ success: false, error, code? }` and reject with",
       "`FirecrawlError`, which keeps the HTTP status, the upstream `code`",
       "(`unknown_capability`, `insufficient_credits`) and the body.",
+    ].join(" "),
+  ],
+  [
+    "bach",
+    [
+      "Bach is the video model of Video Rebirth, which serves it at bach.art;",
+      'the leaderboards list it as "Bach 1.0 Pro (Video Rebirth)".',
+      "`api.vdr.video.v2.retrieve(taskId)` reads one video task until",
+      "`data.status` is `TASK_SUCCEEDED`, when `data.video_url` holds the",
+      "video, or `TASK_FAILED`, when `data.message` says why;",
+      "`TASK_PENDING` and `TASK_PROCESSING` are still waiting. A finished",
+      "task states its billed seconds in `data.usage.video_output` (0 on",
+      "failure). The query is free, so after a timeout query the same id",
+      "again. The call that creates a task is not wrapped yet. The key",
+      "starts with `sk-bach-` and goes in `Authorization: Bearer`; Bach's",
+      "older Access Key and Secret Key pairs, which sign a token, are not",
+      "supported. Errors answer `{ code, message, data }` and reject with",
+      "`BachError`, which keeps the HTTP status, the body and that `code`",
+      "(1200 for an unknown task, 1100 for a rejected key).",
     ].join(" "),
   ],
   [
@@ -7247,6 +7269,9 @@ const PROVIDER_AUTH = {
     env: "AGNES_AI_API_KEY",
     showMiddleware: false,
   },
+  bach: {
+    showMiddleware: false,
+  },
   firecrawl: {
     showMiddleware: false,
   },
@@ -7319,6 +7344,7 @@ const PROVIDER_DOCS = {
     "https://ads.tiktok.com/creative/creativeCenter/trends/video",
   omkar: "https://www.omkar.cloud/tools/tiktok-scraper",
   agnes: "https://wiki.agnes-ai.com/en/docs/overview",
+  bach: "https://www.bach.art/docs",
   firecrawl: "https://docs.firecrawl.dev/api-reference/introduction",
   flow2api: "https://github.com/justintanner/flow2api/blob/main/README.md",
   wavespeed: "https://wavespeed.ai/docs/rest-api",
@@ -7371,6 +7397,9 @@ const DEP_NOTES = {
 const PROVIDER_DEP_NOTES = {
   agnes: {
     zod: "request schemas attached to endpoint methods as `.schema`",
+  },
+  bach: {
+    zod: "reserved for request schemas; the task query takes only a path parameter",
   },
   firecrawl: {
     zod: "request schemas attached to endpoint methods as `.schema`",

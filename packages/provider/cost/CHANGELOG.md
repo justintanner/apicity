@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Classify Bach `GET api.vdr.video.v2.retrieve` as a free video task query ($0, tier `cheap`). The rest of the new `bach` provider defaults to `prohibitive` and unpriced until its video create is priced (ac-2ag26y).
+
 - Price Alibaba `happywan-prime-us` at US (Virginia) rates: output $0.068/$0.14/$0.28/$0.51 per second for 480P/720P/1080P/4K and $0.59 for 4K HDR, reference-video input $0.0408/$0.084/$0.168/$0.31 (`asOf: "2026-12-26"`, slug `hwp`, display `HappyWan Prime US`). The rates apply in the `US` scope only: a `{WorkspaceId}.us-east-1.maas.aliyuncs.com` `baseURL` selects it for this model, as does `costHints.alibabaDeploymentScope: "US"`. Other models on that host still need the hint. Maps `alibaba` `happywan-prime-us` under HappyWan on `t2v`, `i2v`, `v2v` and `r2v` (ac-0wp8pf).
 
 - Price WaveSpeed `meta/muse-image-2/text-to-image` at $0.01 per image for both resolutions and all three output formats. The text-to-image frontier registry now lists WaveSpeed alongside MachGen for Muse Image 2, using the same `musei2` slug (ac-jfgcno).

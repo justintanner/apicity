@@ -271,6 +271,11 @@ const PROVIDERS = [
     factoryNames: ["createAgnes"],
   },
   {
+    name: "bach",
+    entryFiles: ["packages/provider/bach/src/bach.ts"],
+    factoryNames: ["createBach"],
+  },
+  {
     name: "firecrawl",
     entryFiles: ["packages/provider/firecrawl/src/firecrawl.ts"],
     factoryNames: ["createFirecrawl"],

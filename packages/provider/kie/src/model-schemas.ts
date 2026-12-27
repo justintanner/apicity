@@ -46,6 +46,7 @@ import {
   Kling40FixedAspectRatioSchema,
   Kling40ResolutionSchema,
   Kling40FlashResolutionSchema,
+  Kling45PreviewAspectRatioSchema,
   Kling45PreviewResolutionSchema,
   KlingOmniAspectRatioSchema,
   KlingOmniResolutionSchema,
@@ -2109,6 +2110,51 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
           "Output seconds, 3-45. No default: omitted, the model takes the length the prompt states or makes 30 s, and that length is billed",
       },
       draft: kling45PreviewDraftField,
+    },
+  },
+
+  // https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video
+  "kling-4.5-preview/reference-to-video": {
+    type: "video",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 20000,
+        description:
+          "What happens in the video, including what to avoid. Required, 1-20,000 characters. Reference images in image_urls as @image_1, @image_2, ... @image_9 in array order (underscore required: @image1 is plain text); only reference images you passed",
+      },
+      image_urls: {
+        type: "array",
+        required: true,
+        minItems: 1,
+        maxItems: 9,
+        description:
+          "Reference images, 1-9 public PNG or JPEG URLs (up to 30 MB each, at least 300 px a side, ratio 0.40-2.50), named @image_1 to @image_9 in array order",
+        items: kling40MediaUrlItem,
+      },
+      aspect_ratio: {
+        type: "string",
+        enum: Kling45PreviewAspectRatioSchema.options,
+        default: "16:9",
+        description:
+          "Output aspect ratio (width:height), default 16:9. Supports 16:9, 9:16, 1:1, 21:9, 4:3, 3:4; auto is not supported",
+      },
+      resolution: kling45PreviewResolutionField,
+      duration: {
+        type: "integer",
+        minimum: 3,
+        maximum: 45,
+        description:
+          "Output seconds, 3-45. No default: omitted, the model takes the length the prompt states or makes 10 s (always 10 s when draft is true), and that length is billed",
+      },
+      draft: {
+        type: "boolean",
+        default: false,
+        description:
+          "true makes a 480p draft (1080p is refused), billed like any 480p clip; every image in image_urls must be named in the prompt (@image_1, @image_2, ...), and an omitted duration always gives 10 s. KIE's kling-4.5-preview/draft-to-video turns it into a 1080p video within 14 days; that id is not in apicity yet",
+      },
     },
   },
 

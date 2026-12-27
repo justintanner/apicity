@@ -720,7 +720,8 @@ describe("apicity frontier", () => {
       10
     );
     // Kling 4.5 Preview leads r2v on its t2v Elo (1269) since fal mapped
-    // kling/v4.5-preview/reference-to-video (ac-t11wnc).
+    // kling/v4.5-preview/reference-to-video (ac-t11wnc) and kie added
+    // kling-4.5-preview/reference-to-video (ac-fl3ig6).
     expect(envelope.data[0]).toMatchObject({
       rank: 1,
       model: "Kling 4.5 Preview",
@@ -732,6 +733,20 @@ describe("apicity frontier", () => {
         max: 0.246,
       }),
     });
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 1,
+        model: "Kling 4.5 Preview",
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "kling-4.5-preview/reference-to-video",
+        price: expect.objectContaining({
+          unit: "seconds",
+          min: 0.059,
+          max: 0.221,
+        }),
+      })
+    );
     // Muse Video 2 (720p) is #2 on its t2v Elo (1262).
     expect(envelope.data).toContainEqual(
       expect.objectContaining({

@@ -185,6 +185,7 @@ import {
   Kling40FlashKeyframeToVideoRequestSchema,
   Kling40FlashReferenceToVideoRequestSchema,
   Kling45PreviewImageToVideoRequestSchema,
+  Kling45PreviewReferenceToVideoRequestSchema,
   Kling40ImageRequestSchema,
   Kling40LongImageRequestSchema,
   NanoBananaProRequestSchema,
@@ -354,6 +355,8 @@ export const CREATE_TASK_GUARDS = {
   "kling-4.0/flash-reference-to-video":
     Kling40FlashReferenceToVideoRequestSchema,
   "kling-4.5-preview/image-to-video": Kling45PreviewImageToVideoRequestSchema,
+  "kling-4.5-preview/reference-to-video":
+    Kling45PreviewReferenceToVideoRequestSchema,
   "kling-4-0/image": Kling40ImageRequestSchema,
   "kling-4-0/long-image": Kling40LongImageRequestSchema,
   "grok-imagine/text-to-image": GrokTextToImageRequestSchema,

@@ -1943,6 +1943,11 @@ export const FRONTIER = {
             dotPath: "kling.v4p5Preview.referenceToVideo",
             pricingKey: "kling/v4.5-preview/reference-to-video",
           },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "kling-4.5-preview/reference-to-video",
+          },
         ],
       },
       {

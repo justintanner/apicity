@@ -23,6 +23,12 @@
       "dotPath": "api.v3.meta.museVideo2.textToVideo",
       "pricingKey": "meta/muse-video-2/text-to-video",
       "note": "WaveSpeed renders 4-30 s from a prompt in six aspect ratios at $0.08 per requested second (no promotion); it names no output resolution."
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "muse/video-2-0",
+      "note": "KIE's one muse/video-2-0 id covers every usage; text to video means a prompt with no reference media. 6 credits ($0.03) per generated second at 720p, sound included."
     }
   ],
   "Dreamina Seedance 2.6": [

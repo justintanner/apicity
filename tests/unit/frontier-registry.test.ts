@@ -2470,6 +2470,40 @@ describe("frontier video snapshots", () => {
     }
   });
 
+  it("maps Muse Video 2 (720p) to KIE muse/video-2-0 on t2v and r2v alongside fal and WaveSpeed", () => {
+    const { t2v: text, r2v: reference } = kieVideoTaskModels();
+    expect(text.has("muse/video-2-0")).toBe(true);
+    expect(reference.has("muse/video-2-0")).toBe(true);
+    expect(t2v.endpointMap["Muse Video 2 (720p)"]).toContainEqual({
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "muse/video-2-0",
+      note: "KIE's one muse/video-2-0 id covers every usage; text to video means a prompt with no reference media. 6 credits ($0.03) per generated second at 720p, sound included.",
+    });
+    expect(r2v.endpointMap["Muse Video 2 (720p)"]).toContainEqual({
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "muse/video-2-0",
+      note: "KIE's one muse/video-2-0 id covers every usage; reference to video means any mix of reference_images (up to 20), reference_videos (up to 5) and reference_audios (up to 5) named @ImageN, @VideoN or @AudioN in the prompt. 6 credits ($0.03) per generated second at 720p, sound and reference images included.",
+    });
+    for (const type of ["t2v", "r2v"] as const) {
+      expect(frontier(type)).toContainEqual(
+        expect.objectContaining({
+          rank: 2,
+          model: "Muse Video 2 (720p)",
+          provider: "kie",
+          dotPath: "api.v1.jobs.createTask",
+          modelId: "muse/video-2-0",
+          price: expect.objectContaining({
+            unit: "seconds",
+            min: 0.03,
+            max: 0.03,
+          }),
+        })
+      );
+    }
+  });
+
   it("lists MachGen through its generate call for each supported video mode", () => {
     const expected = (models: string[]) => machgenGenerate(models, MACHGEN_IDS);
     const hyperflow = {

@@ -670,6 +670,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^2\s+Muse Video 2 \(720p\)\s+1262\s+fal\s+meta\.museVideo2\.textToVideo\s/m
     );
+    expect(table).toMatch(
+      /^2\s+Muse Video 2 \(720p\)\s+1262\s+kie\s+api\.v1\.jobs\.createTask\s+muse\/video-2-0\s+0\.03 USD\/s\s/m
+    );
     expect(table).not.toContain("sandAi.magi2.textToVideo");
     expect(table).not.toContain("blackforestlabs.flux3Max.textToVideo");
     expect(table).not.toContain("geminiOmniFlash.v1p2.textToVideo");
@@ -737,6 +740,20 @@ describe("apicity frontier", () => {
           unit: "seconds",
           min: 0.08,
           max: 0.08,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 2,
+        model: "Muse Video 2 (720p)",
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "muse/video-2-0",
+        price: expect.objectContaining({
+          unit: "seconds",
+          min: 0.03,
+          max: 0.03,
         }),
       })
     );

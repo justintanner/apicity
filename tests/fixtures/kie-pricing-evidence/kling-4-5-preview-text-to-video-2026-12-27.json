@@ -1,0 +1,82 @@
+{
+  "capturedAt": "2026-12-27",
+  "source": "https://kie.ai/kling-4-5?model=kling-4.5-preview%2Ftext-to-video",
+  "models": ["kling-4.5-preview/text-to-video"],
+  "basis": "Kling 4.5 Preview bills output seconds, including sound. The live feed, both model API reads and the product page agree on the rates.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-27T16:53:04.223Z",
+    "rows": [
+      {
+        "modelDescription": "kling 4.5 preview, text-to-video, 480P",
+        "interfaceType": "video",
+        "provider": "Kling",
+        "creditPrice": "11.8",
+        "creditUnit": "per second",
+        "usdPrice": "0.059",
+        "falPrice": "0.066",
+        "discountRate": 10.61,
+        "anchor": "https://kie.ai/kling-4-5?model=kling-4.5-preview%2Ftext-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "kling 4.5 preview, text-to-video, 1080P",
+        "interfaceType": "video",
+        "provider": "Kling",
+        "creditPrice": "44.2",
+        "creditUnit": "per second",
+        "usdPrice": "0.221",
+        "falPrice": "0.246",
+        "discountRate": 10.16,
+        "anchor": "https://kie.ai/kling-4-5?model=kling-4.5-preview%2Ftext-to-video",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-27",
+    "entries": [
+      {
+        "model": "kling-4.5-preview/text-to-video",
+        "slug": "kling-4.5-preview/text-to-video",
+        "title": "Kling 4.5 Preview Text To Video",
+        "provider": "Kling",
+        "taskType": ["Text to Video"],
+        "pricingDesc": "480P: 11.8 credits/s ($0.059), 1080P: 44.2 credits/s ($0.221) — 10% below Kling's official price. Billed per second of output video (3–45 s). If duration is omitted, billing uses the length the model applies (the length stated in your prompt, or 30 s).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/kling-4.5-preview/text-to-video/price",
+    "fetchedAt": "2026-12-27",
+    "pricingDesc": "480P: 11.8 credits/s ($0.059), 1080P: 44.2 credits/s ($0.221) — 10% below Kling's official price. Billed per second of output video (3–45 s). If duration is omitted, billing uses the length the model applies (the length stated in your prompt, or 30 s).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "product_page": {
+    "url": "https://kie.ai/kling-4-5",
+    "fetchedAt": "2026-12-27",
+    "creditsPerSecond": {
+      "480p": 11.8,
+      "1080p": 44.2
+    }
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/kling/v4-5-preview-text-to-video.md",
+    "fetchedAt": "2026-12-27",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/kling-4.5-preview/text-to-video/schema",
+    "note": "KIE uses 1080p unless drafting at 480p. Duration is optional, 3 to 45 seconds. With no duration, KIE uses the length given in the prompt or 30 seconds."
+  },
+  "recorded_bill": {
+    "recording": "kie/kling-4-5-preview-text-to-video",
+    "taskId": "fc911d8eeb8f33c2073f6f8d0fdeed8a",
+    "completedAt": "2026-12-27T16:58:42Z",
+    "input": {
+      "aspect_ratio": "9:16",
+      "resolution": "480p",
+      "duration": 3
+    },
+    "creditsConsumed": 35.4,
+    "usd": 0.177,
+    "note": "The task reported 0 credits while generating and 35.4 on success. The wallet dropped from 10921.61 to 10886.21 credits."
+  }
+}

@@ -505,6 +505,15 @@ export function stillClipPrompt(street: StreetId, refs?: StillRefs): string {
   return [stillIntro(refs), ...beat].join(" ");
 }
 
+/** A text-only clip needs the setting and outfit that a still would supply. */
+export function textClipPrompt(street: StreetId): string {
+  return [
+    STREET_PHOTOS[street].shows,
+    `A man wears ${OUTFIT}.`,
+    stillClipPrompt(street),
+  ].join(" ");
+}
+
 export interface StreetFirstLastFrames {
   readonly first: StreetId;
   readonly last: StreetId;

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `apicity bach api.vdr.video.v2.retrieve --taskId <id>` reads one Bach 1.0 Pro (Video Rebirth) video task, for free. The key comes from `BACH_API_KEY` (ac-2ag26y).
+
 - `@apicity/cli` accepts `{"$file": "<path>"}` in `--data` for Anthropic file uploads, skill creation and skill versions, and for xAI file uploads. Use `describe` to find the file slots. Each file can be up to 512 MiB. Approval hashes and captures use the file digest, size, name and type (ac-z1pgtf).
 
 - `apicity frontier` lists 13 types: the six image and video boards, plus speech-to-text, streaming speech-to-text, text-to-speech, controlled-voice text-to-speech, speech-to-speech, and vocal and instrumental music. Each type gets a `metric` column (`elo`, `wer (%)` or `index`); the JSON carries the metric object. `apicity frontier <type>` heads column 3 with the board's metric and formats each score the way `docs/frontier.md` does (`1162`, `1.73%`, `90.1`). A row that opens a realtime session shows `(websocket)` beside its dotPath. `--json` rows add `score` and `metric` (and `transport` when set), keep `elo` on Elo boards, and omit it elsewhere. A type with no snapshot yet prints `no data yet` (ac-7hs25l).

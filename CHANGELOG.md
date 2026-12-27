@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **bach**: new `@apicity/bach` provider for Video Rebirth's BACH API, which serves the model the leaderboards list as Bach 1.0 Pro, keyed by `BACH_API_KEY`. Its first endpoint is the free task query `api.vdr.video.v2.retrieve(taskId)` (`GET https://api-gen-na.bach.art/api/vdr/video/v2/{task_id}`), which reads a video task's status and, once it succeeded, its `video_url` and billed seconds. Errors reject with `BachError`, which keeps Bach's own `code`: 1200 for an unknown task, 1100 for a rejected key. The call that creates a task is not wrapped yet (ac-2ag26y).
+
 - `@apicity/alibaba` accepts `happywan-prime-us`, the US (Virginia) deployment of HappyWan Prime, on the existing `api.v1.services.aigc.videoGeneration.videoSynthesis` endpoint under every `happywan-prime` rule. A caller sets `baseURL` to `https://{WorkspaceId}.us-east-1.maas.aliyuncs.com` and uses a key from that US workspace. `@apicity/cost` prices it in the `US` deployment scope only: output at $0.068/$0.14/$0.28/$0.51 per second for 480P/720P/1080P/4K and $0.59 for 4K HDR, and reference-video input at $0.0408/$0.084/$0.168/$0.31 (slug `hwp`, display `HappyWan Prime US`; `asOf: "2026-12-26"`). The frontier `t2v`, `i2v`, `v2v` and `r2v` boards list it under HappyWan. It was added from Alibaba's published documentation, with no recorded call (ac-0wp8pf).
 
 - `@apicity/alibaba` follows two changes in Alibaba's HappyWan API reference, read 2026-12-26: `happywan-prime` 4K output accepts `output_format` `mov` as well as `mp4`, and image-to-video accepts the `UHD` and `DCI` ratios, which override the source image's ratio (ac-0wp8pf).

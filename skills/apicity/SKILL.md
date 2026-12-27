@@ -2,7 +2,7 @@
 name: apicity
 description: |
   Call any supported provider API (OpenAI, Anthropic, xAI, fal, KIE, ElevenLabs,
-  S3, Telegram, Polymarket and 27 more) through the apicity CLI. Use for ANY
+  S3, Telegram, Polymarket and 28 more) through the apicity CLI. Use for ANY
   task that needs a provider API: generation, upload, lookup, posting, trading
   data, or checking what an endpoint expects.
 triggers:
@@ -20,7 +20,7 @@ triggers:
   - post to x
 ---
 
-# apicity — one command line for 37 provider APIs
+# apicity — one command line for 38 provider APIs
 
 `apicity` calls any endpoint of any supported provider. There is no tool list to
 load and no catalog to memorise: three offline commands discover what exists,
@@ -555,6 +555,18 @@ top-level `url` holds the video, or `failed`. Queries are free; on a timeout or
 ```bash
 apicity agnes v1.videos --data '{"model":"agnes-video-3.0-preview","prompt":"<prompt>","mode":"text","seconds":"5","size":"1080P","aspect_ratio":"16:9"}' --json
 apicity agnes agnesapi --data '{"video_id":"<video_id>","model_name":"agnes-video-3.0-preview"}' --json
+```
+
+### bach — video tasks of Bach 1.0 Pro (Video Rebirth)
+
+`api.vdr.video.v2.retrieve` reads one video task for free. Query it until
+`data.status` is `TASK_SUCCEEDED`, when the video is saved to the path in
+`data.video_url_savedTo`, or `TASK_FAILED`, when `data.message` says why.
+`data.usage.video_output` is the number of seconds billed. Creating a task is
+not available yet.
+
+```bash
+apicity bach api.vdr.video.v2.retrieve --taskId <task_id> --json
 ```
 
 ### firecrawl — live job search and other Alexandria tools, billed in credits

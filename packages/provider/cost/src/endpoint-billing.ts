@@ -52,6 +52,19 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["POST v1.videos"]
   ),
   ...rows(
+    "bach",
+    {
+      kind: "free",
+      reason:
+        "Free video task status query; Bach's price page bills generated and reference video seconds only",
+      source: {
+        url: "https://www.bach.art/api/docs/pricing",
+        asOf: "2026-12-27",
+      },
+    },
+    ["GET api.vdr.video.v2.retrieve"]
+  ),
+  ...rows(
     "firecrawl",
     {
       kind: "free",
@@ -1206,6 +1219,13 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   },
   {
     match: { provider: "b2" },
+    billing: {
+      kind: "unpriced",
+      reason: "No reviewed billing record for this endpoint",
+    },
+  },
+  {
+    match: { provider: "bach" },
     billing: {
       kind: "unpriced",
       reason: "No reviewed billing record for this endpoint",

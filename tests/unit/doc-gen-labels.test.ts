@@ -31,6 +31,7 @@ import { createTheSportsDB } from "@apicity/thesportsdb";
 import { createTiktokCreativeCenter } from "@apicity/tiktok-creative-center";
 import { createNunchux } from "@apicity/nunchux";
 import { createAgnes } from "@apicity/agnes";
+import { createBach } from "@apicity/bach";
 import { createFirecrawl } from "@apicity/firecrawl";
 import { createFlow2Api } from "@apicity/flow2api";
 import { createWaveSpeed } from "@apicity/wavespeed";
@@ -306,6 +307,7 @@ const PROVIDER_FACTORIES = {
   wavespeed: createWaveSpeed,
   nunchux: createNunchux,
   agnes: createAgnes,
+  bach: createBach,
   firecrawl: createFirecrawl,
   flow2api: createFlow2Api,
   x: createX,

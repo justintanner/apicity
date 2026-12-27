@@ -151,6 +151,16 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     derived: [],
     body: "none",
   },
+  "bach\tGET\tapi.vdr.video.v2.retrieve": {
+    provider: "bach",
+    method: "GET",
+    dotPath: "api.vdr.video.v2.retrieve",
+    positional: [{ placeholder: "taskId", param: "taskId", optional: false }],
+    fields: [],
+    injected: [],
+    derived: [],
+    body: "none",
+  },
   "wavespeed\tGET\tapi.v3.predictions.result": {
     provider: "wavespeed",
     method: "GET",

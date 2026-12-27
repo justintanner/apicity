@@ -77,6 +77,7 @@ const DOCS_HOSTNAME_ALLOWLIST = {
   wavespeed: ["wavespeed.ai"],
   nunchux: ["docs.nunchux.ai"],
   agnes: ["wiki.agnes-ai.com"],
+  bach: ["www.bach.art"],
   firecrawl: ["docs.firecrawl.dev"],
   flow2api: ["github.com"],
 };

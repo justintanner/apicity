@@ -56,6 +56,7 @@ export const providerHosts: Readonly<Record<string, readonly string[]>> = {
   wavespeed: ["api.wavespeed.ai"],
   nunchux: ["api.nunchux.com"],
   agnes: ["apihub.agnes-ai.com"],
+  bach: ["api-gen-na.bach.art"],
   firecrawl: ["api.firecrawl.dev"],
   x: ["api.x.com"],
   xai: ["api.x.ai", "management-api.x.ai"],

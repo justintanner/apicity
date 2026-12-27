@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   createFlow2Api,
@@ -17,6 +16,7 @@ import {
   scrubFlow2ApiGeneration,
   type Flow2ApiForwarder,
 } from "../flow2api-helpers";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 // Generations are synchronous: an image took about a minute and an Omni edit
 // about five in production, so a recording run waits up to 30 minutes.
@@ -28,9 +28,7 @@ const T2I_PROMPT =
   "3D museum-grade visualization: Roman limestone aqueduct bridges a sandstone canyon. Left cliff: indigo glass plateau labeled v1beta, 1 POST amber glow. Right cliff: ivory marble plateau labeled v1, 1 GET teal glow. Bridge carries 2 luminous water channels (HAR recordings). Mid-span: 4 brass obelisks — types.ts 249L tallest, flow2api.ts 164L, zod.ts 133L, index.ts 36L stub. Canyon floor: gold free-stratum band labeled 1306. Background mesas: fal 361 (tallest spire), elevenlabs 293. 37 provider skyline fades to violet haze. Title bold: FLOW2API v0.33.13. Late-afternoon sun upper-left, long shadows. 35° elevated wide-angle from v1beta cliff.";
 
 function fixtureBase64(name: string): string {
-  return readFileSync(
-    path.resolve(import.meta.dirname, "../fixtures", name)
-  ).toString("base64");
+  return readFileSync(fixtureInputPath(name)).toString("base64");
 }
 
 function partsOf(response: Flow2ApiGenerateContentResponse) {

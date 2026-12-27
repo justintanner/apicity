@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal FLUX 3 image-to-video draft", () => {
   let ctx: PollyContext;
@@ -19,7 +20,7 @@ describe("fal FLUX 3 image-to-video draft", () => {
     });
     const result = await provider.run.blackforestlabs.flux3.imageToVideo.draft({
       prompt: "The cat blinks slowly and tilts its head, one continuous shot.",
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString("base64")}`,
       duration: 5,
       generate_audio: false,
     });

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -9,6 +8,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("kie wan/2-7 first+last-frame integration", () => {
   let ctx: PollyContext;
@@ -29,19 +29,11 @@ describe("kie wan/2-7 first+last-frame integration", () => {
       });
 
       const firstImage = new Blob(
-        [
-          readFileSync(
-            resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-          ),
-        ],
+        [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
         { type: "image/jpeg" }
       );
       const lastImage = new Blob(
-        [
-          readFileSync(
-            resolve(__dirname, "../fixtures/legacy/2026-12/cat2.jpg")
-          ),
-        ],
+        [readFileSync(retiredInputPath("legacy/2026-12/cat2.jpg"))],
         { type: "image/jpeg" }
       );
 

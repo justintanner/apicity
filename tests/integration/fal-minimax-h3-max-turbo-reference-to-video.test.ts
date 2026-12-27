@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal MiniMax H3 Max Turbo reference-to-video", () => {
   let ctx: PollyContext;
@@ -20,7 +21,7 @@ describe("fal MiniMax H3 Max Turbo reference-to-video", () => {
     const result = await provider.run.minimax.h3MaxTurbo.referenceToVideo({
       prompt: "Image 1 is the cat. The cat slowly blinks, static camera.",
       reference_image_urls: [
-        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
+        `data:image/jpeg;base64,${readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString("base64")}`,
       ],
       duration: 2,
       resolution: "480P",

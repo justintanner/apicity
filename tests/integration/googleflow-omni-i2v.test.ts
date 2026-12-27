@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "fs";
-import path from "path";
 import { createServer, type Server } from "node:http";
 import {
   recordingExists,
@@ -9,6 +8,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createGoogleFlow } from "@apicity/googleflow";
+import { retiredInputPath } from "../retired-input-helpers";
 
 const RECORDING_NAME = "google-flow/omni-i2v";
 const PORT = 18183;
@@ -101,14 +101,7 @@ describe("googleflow omni image-to-video integration", () => {
       timeout: 900000,
     });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "2026-12",
-      "cat1.jpg"
-    );
+    const fixturePath = retiredInputPath("legacy/2026-12/cat1.jpg");
     const buffer = fs.readFileSync(fixturePath);
     const blob = new Blob([buffer], { type: "image/jpeg" });
 

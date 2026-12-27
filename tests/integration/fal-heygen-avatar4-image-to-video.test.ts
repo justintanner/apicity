@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import {
   createFal,
   type FalHeygenAvatar4ImageToVideoRequest,
@@ -10,6 +9,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal HeyGen Avatar 4 image-to-video", () => {
   let ctx: PollyContext;
@@ -24,16 +24,7 @@ describe("fal HeyGen Avatar 4 image-to-video", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const image = fs.readFileSync(
-      path.resolve(
-        import.meta.dirname,
-        "..",
-        "fixtures",
-        "legacy",
-        "2026-12",
-        "cat1.jpg"
-      )
-    );
+    const image = fs.readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"));
     const input = {
       image_url: `data:image/jpeg;base64,${image.toString("base64")}`,
       prompt: "A red panda waves once, then holds still.",

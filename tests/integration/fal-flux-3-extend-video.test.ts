@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
@@ -8,9 +7,10 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFlux3ExtendVideoRequestSchema } from "@apicity/fal/zod";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 function videoDataUrl(name: string): string {
-  const fixturePath = path.resolve(import.meta.dirname, "..", "fixtures", name);
+  const fixturePath = fixtureInputPath(name);
   return `data:video/mp4;base64,${fs
     .readFileSync(fixturePath)
     .toString("base64")}`;

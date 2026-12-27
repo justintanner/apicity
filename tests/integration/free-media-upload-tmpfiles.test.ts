@@ -7,6 +7,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFreeMediaUpload } from "@apicity/free-media-upload";
+import { retiredInputPath } from "../retired-input-helpers";
 
 interface HarFixture {
   path: string;
@@ -98,7 +99,7 @@ describe("free-media-upload tmpfiles upload", () => {
     ctx = setupPollyForFileUploads("free-media-upload/tmpfiles-upload-image");
     const provider = createFreeMediaUpload();
 
-    const imgPath = resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg");
+    const imgPath = retiredInputPath("legacy/2026-12/cat1.jpg");
     const imgBuffer = readFileSync(imgPath);
     const file = new Blob([imgBuffer], { type: "image/jpeg" });
 
@@ -115,7 +116,7 @@ describe("free-media-upload tmpfiles upload", () => {
     ctx = setupPollyForFileUploads("free-media-upload/tmpfiles-upload-video");
     const provider = createFreeMediaUpload();
 
-    const vidPath = resolve(__dirname, "../fixtures/jump.mp4");
+    const vidPath = retiredInputPath("jump.mp4");
     const vidBuffer = readFileSync(vidPath);
     const file = new Blob([vidBuffer], { type: "video/mp4" });
 

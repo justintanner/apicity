@@ -8,6 +8,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createTelegram } from "@apicity/telegram";
+import { retiredInputPath } from "../retired-input-helpers";
 
 const RECORDING_NAME = "telegram/send-all-types";
 const DEFAULT_CHAT_ID = "@apicity_fixture";
@@ -67,7 +68,7 @@ describe("telegram send all message types", () => {
       caption: `apicity telegram HAR photo ${suffix}`,
     });
 
-    const videoBytes = readFileSync(resolve(__dirname, "../fixtures/jump.mp4"));
+    const videoBytes = readFileSync(retiredInputPath("jump.mp4"));
     const video = await telegram.sendVideo({
       chat_id: chatId,
       video: new Blob([videoBytes], { type: "video/mp4" }),

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -11,6 +10,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { GrokImagineImage2SegmentMapRequestSchema } from "@apicity/kie/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // ac-mtdgxe: segment-map takes a direct image_url as well as a task_id
 // (https://docs.kie.ai/market/grok-imagine-image-2-0/segment-map, read
@@ -46,11 +46,7 @@ describe("kie grok-imagine-image-2-0/segment-map image_url integration", () => {
       });
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

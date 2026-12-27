@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -10,6 +9,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("kie seedream/5-5-layer-decomposition integration", () => {
   let ctx: PollyContext;
@@ -32,11 +32,7 @@ describe("kie seedream/5-5-layer-decomposition integration", () => {
       // Our cat1.jpg fixture, uploaded through KIE's file API.
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

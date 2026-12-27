@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createNunchux } from "@apicity/nunchux";
 import { setupPolly, teardownPolly } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Read from disk so the replayed request body matches the recorded one.
-const CAT = readFileSync("tests/fixtures/legacy/2026-12/cat1.jpg").toString(
+const CAT = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString(
   "base64"
 );
 

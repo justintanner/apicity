@@ -6,6 +6,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kling O3 Pro video-to-video edit", () => {
   let ctx: PollyContext;
@@ -26,7 +27,7 @@ describe("fal Kling O3 Pro video-to-video edit", () => {
     // -preset medium -crf 24 -pix_fmt yuv420p -movflags +faststart
     // ffprobe: 720x960, 72 frames at24fps, exactly3s, no audio.
     const result = await provider.run.klingVideo.o3.pro.videoToVideo.edit({
-      video_url: `data:video/mp4;base64,${readFileSync(new URL("../fixtures/cat1-kling-o3-3s.mp4", import.meta.url)).toString("base64")}`,
+      video_url: `data:video/mp4;base64,${readFileSync(retiredInputPath("cat1-kling-o3-3s.mp4")).toString("base64")}`,
       prompt: "Add a blue bow tie to the cat in @Video1.",
       keep_audio: false,
     });

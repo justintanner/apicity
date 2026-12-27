@@ -6,6 +6,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kling O3 Pro video-to-video reference", () => {
   let ctx: PollyContext;
@@ -28,7 +29,7 @@ describe("fal Kling O3 Pro video-to-video reference", () => {
     // -preset medium -crf 24 -pix_fmt yuv420p -movflags +faststart
     // ffprobe: 720x960, 72 frames at24fps, exactly3s, no audio.
     const result = await provider.run.klingVideo.o3.pro.videoToVideo.reference({
-      video_url: `data:video/mp4;base64,${readFileSync(new URL("../fixtures/cat1-kling-o3-3s.mp4", import.meta.url)).toString("base64")}`,
+      video_url: `data:video/mp4;base64,${readFileSync(retiredInputPath("cat1-kling-o3-3s.mp4")).toString("base64")}`,
       prompt: "A cat blinks, following the motion in @Video1.",
       keep_audio: false,
       duration: "3",

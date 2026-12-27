@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -10,6 +9,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("kie video/upscale integration", () => {
   let ctx: PollyContext;
@@ -32,11 +32,7 @@ describe("kie video/upscale integration", () => {
       // The owned 3.0 s, 720 x 960 cat clip, uploaded through KIE's file API.
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/cat1-kling-o3-3s.mp4")
-            ),
-          ],
+          [readFileSync(retiredInputPath("cat1-kling-o3-3s.mp4"))],
           { type: "video/mp4" }
         ),
         filename: "cat1-kling-o3-3s.mp4",

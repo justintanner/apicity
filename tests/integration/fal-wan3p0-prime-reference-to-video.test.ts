@@ -1,17 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import fs from "fs";
-import path from "path";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalWan3p0ReferenceToVideoRequestSchema } from "@apicity/fal/zod";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 const fixtureDataUrl = (fileName: string, contentType: string) => {
-  const fixturePath = path.resolve(
-    import.meta.dirname,
-    "..",
-    "fixtures",
-    fileName
-  );
+  const fixturePath = fixtureInputPath(fileName);
   return `data:${contentType};base64,${fs
     .readFileSync(fixturePath)
     .toString("base64")}`;

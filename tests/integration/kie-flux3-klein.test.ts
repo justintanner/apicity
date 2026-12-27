@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import {
@@ -8,6 +7,7 @@ import {
   getPollyMode,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Operator-approved recordings: one 1K JPEG per model ($0.008 each).
 // Edit uses only our cat1.jpg fixture, uploaded through KIE's file API.
@@ -32,11 +32,7 @@ describe("kie FLUX 3 Klein integration", () => {
       if (mode === "edit-image") {
         const upload = await provider.post.api.fileStreamUpload({
           file: new Blob(
-            [
-              readFileSync(
-                resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-              ),
-            ],
+            [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
             { type: "image/jpeg" }
           ),
           filename: "cat1.jpg",

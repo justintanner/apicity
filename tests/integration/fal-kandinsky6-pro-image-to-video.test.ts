@@ -6,6 +6,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kandinsky 6.0 Pro image-to-video", () => {
   let ctx: PollyContext;
@@ -25,7 +26,7 @@ describe("fal Kandinsky 6.0 Pro image-to-video", () => {
     // cheapest listed point.
     const result = await provider.run.kandinsky6Pro.imageToVideo({
       prompt: "the cat blinks",
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString("base64")}`,
       num_inference_steps: 8,
     });
     expect(result.video.url).toMatch(/^https:\/\//);

@@ -8,7 +8,7 @@ import {
 } from "../harness";
 import { createYouTube } from "@apicity/youtube";
 import fs from "fs";
-import path from "path";
+import { retiredInputPath } from "../retired-input-helpers";
 
 const recordingName = "youtube/videos-insert";
 
@@ -29,7 +29,7 @@ describe("youtube videos.insert", () => {
 
     ctx = setupPollyForFileUploads(recordingName);
 
-    const videoPath = path.resolve(import.meta.dirname, "../fixtures/jump.mp4");
+    const videoPath = retiredInputPath("jump.mp4");
     const videoBuffer = fs.readFileSync(videoPath);
     const videoBlob = new Blob([videoBuffer], { type: "video/mp4" });
 

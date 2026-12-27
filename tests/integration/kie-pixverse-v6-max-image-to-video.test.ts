@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -11,6 +10,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { PixverseV6MaxTaskResultJsonSchema } from "@apicity/kie/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Paid recording under the ac-hp0emr batch budget: one 1 s 360p clip without
 // audio from the cat1.jpg first frame, 4.8 credits ($0.024), the cheapest
@@ -34,11 +34,7 @@ describe("kie pixverse-v6-max/image-to-video integration", () => {
       });
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Happy Horse image-to-video", () => {
   let ctx: PollyContext;
@@ -17,7 +18,7 @@ describe("fal Happy Horse image-to-video", () => {
       timeout: 900000,
     });
     const result = await provider.run.alibaba.happyHorse.imageToVideo({
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString("base64")}`,
       prompt: "The cat slowly blinks.",
       resolution: "720p",
       duration: 3,

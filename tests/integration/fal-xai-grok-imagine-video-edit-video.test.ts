@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "fs";
-import path from "path";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
@@ -8,6 +7,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalXaiGrokImagineVideoEditVideoRequestSchema } from "@apicity/fal/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal xai/grok-imagine-video edit-video integration", () => {
   let ctx: PollyContext;
@@ -26,12 +26,7 @@ describe("fal xai/grok-imagine-video edit-video integration", () => {
       timeout: 900000,
     });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "jump.mp4"
-    );
+    const fixturePath = retiredInputPath("jump.mp4");
     const b64 = fs.readFileSync(fixturePath).toString("base64");
     const videoDataUrl = `data:video/mp4;base64,${b64}`;
 

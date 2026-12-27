@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal HappyWan edit-video", () => {
   let ctx: PollyContext;
@@ -30,9 +31,7 @@ describe("fal HappyWan edit-video", () => {
     });
     // The cat1-derived 3 s clip (720x960, 24 fps, no audio) at 480p, the
     // cheapest tier. The source and the output both bill.
-    const source = readFileSync(
-      new URL("../fixtures/cat1-kling-o3-3s.mp4", import.meta.url)
-    );
+    const source = readFileSync(retiredInputPath("cat1-kling-o3-3s.mp4"));
     const result = await fal.run.alibaba.happyWan.editVideo({
       prompt: "Make the cat's fur bright orange.",
       video_url: `data:video/mp4;base64,${source.toString("base64")}`,

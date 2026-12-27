@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -7,6 +6,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFreeMediaUpload } from "@apicity/free-media-upload";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("free-media-upload uguu upload", () => {
   let ctx: PollyContext | undefined;
@@ -22,7 +22,7 @@ describe("free-media-upload uguu upload", () => {
     ctx = setupPollyForFileUploads("free-media-upload/uguu-upload-image");
     const provider = createFreeMediaUpload();
 
-    const imgPath = resolve(__dirname, "../fixtures/legacy/cat1.jpg");
+    const imgPath = retiredInputPath("legacy/cat1.jpg");
     const imgBuffer = readFileSync(imgPath);
     const file = new Blob([imgBuffer], { type: "image/jpeg" });
 

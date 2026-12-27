@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { type FalBriaGuidedRemoveBackgroundRequest } from "@apicity/fal";
 import { FalBriaGuidedRemoveBackgroundRequestSchema as schema } from "@apicity/fal/zod";
@@ -11,6 +10,7 @@ import {
   MODEL_DISPLAY,
   MODEL_SLUGS,
 } from "../../packages/provider/cost/src/slugs";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // Pinned against the live queue OpenAPI read on 2026-10-15
 // (sha256 353903ec2cbb67e9e3dac7c1f98d674c803b1d1d728878685a63dcf0974bf16a).
@@ -19,16 +19,7 @@ const endpoint = "bria/guided-remove-background";
 // with the prompt reused from fal-bytedance-seedream-v5-pro-layerize.
 const recorded = {
   image_url: `data:image/jpeg;base64,${fs
-    .readFileSync(
-      path.resolve(
-        import.meta.dirname,
-        "..",
-        "fixtures",
-        "legacy",
-        "2026-12",
-        "cat2.jpg"
-      )
-    )
+    .readFileSync(retiredInputPath("legacy/2026-12/cat2.jpg"))
     .toString("base64")}`,
   prompt: "separate the cat from the background",
 } satisfies FalBriaGuidedRemoveBackgroundRequest;

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -7,6 +6,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFreeMediaUpload } from "@apicity/free-media-upload";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("free-media-upload catbox upload", () => {
   let ctx: PollyContext | undefined;
@@ -21,9 +21,7 @@ describe("free-media-upload catbox upload", () => {
   it("should upload an image", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/catbox-upload-image");
     const provider = createFreeMediaUpload();
-    const imgBuffer = readFileSync(
-      resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-    );
+    const imgBuffer = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"));
     const file = new Blob([imgBuffer], { type: "image/jpeg" });
 
     const url = await provider.catbox.upload({ file, filename: "cat1.jpg" });

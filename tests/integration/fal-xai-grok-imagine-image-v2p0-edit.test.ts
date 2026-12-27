@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "fs";
-import path from "path";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
@@ -8,6 +7,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalXaiGrokImagineImageV2p0EditRequestSchema } from "@apicity/fal/zod";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal xai grok-imagine-image v2.0 edit integration", () => {
   let ctx: PollyContext;
@@ -26,14 +26,7 @@ describe("fal xai grok-imagine-image v2.0 edit integration", () => {
       timeout: 300000,
     });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "2026-12",
-      "cat1.jpg"
-    );
+    const fixturePath = retiredInputPath("legacy/2026-12/cat1.jpg");
     const b64 = fs.readFileSync(fixturePath).toString("base64");
     const imageDataUrl = `data:image/jpeg;base64,${b64}`;
 

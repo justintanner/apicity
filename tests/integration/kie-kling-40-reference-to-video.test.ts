@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -11,6 +10,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Kling40TaskResultJsonSchema } from "@apicity/kie/zod";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 async function uploadFixture(
   provider: ReturnType<typeof createKie>,
@@ -18,11 +18,7 @@ async function uploadFixture(
 ): Promise<string> {
   const upload = await provider.post.api.fileStreamUpload({
     file: new Blob(
-      [
-        readFileSync(
-          resolve(__dirname, "../fixtures/legacy/2026-12", filename)
-        ),
-      ],
+      [readFileSync(fixtureInputPath(`legacy/2026-12/${filename}`))],
       { type: "image/jpeg" }
     ),
     filename,

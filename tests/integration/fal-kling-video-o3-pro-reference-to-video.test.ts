@@ -6,6 +6,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kling O3 Pro reference-to-video", () => {
   let ctx: PollyContext;
@@ -23,7 +24,7 @@ describe("fal Kling O3 Pro reference-to-video", () => {
     // One reference image, shortest duration, and audio off.
     const result = await provider.run.klingVideo.o3.pro.referenceToVideo({
       image_urls: [
-        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
+        `data:image/jpeg;base64,${readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString("base64")}`,
       ],
       prompt: "The cat in @Image1 blinks, static camera.",
       duration: "3",

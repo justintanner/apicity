@@ -2,9 +2,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 function fixtureDataUrl(name: string, mime: string): string {
-  return `data:${mime};base64,${readFileSync(new URL(`../fixtures/${name}`, import.meta.url)).toString("base64")}`;
+  return `data:${mime};base64,${readFileSync(fixtureInputPath(name)).toString("base64")}`;
 }
 
 describe("fal Krea 3 edit", () => {

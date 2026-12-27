@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -9,6 +8,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { fixtureInputPath } from "../retired-input-helpers";
 
 // Reference-video bake-off: HappyHorse (fifth column).
 // Companion to the grok / wan / seedance / kling bake-off tests. Same four
@@ -33,7 +33,7 @@ async function uploadFixture(
   mimeType: string
 ): Promise<string> {
   const blob = new Blob(
-    [readFileSync(resolve(__dirname, "../fixtures/legacy/2026-12", filename))],
+    [readFileSync(fixtureInputPath(`legacy/2026-12/${filename}`))],
     { type: mimeType }
   );
   const upload = await provider.post.api.fileStreamUpload({

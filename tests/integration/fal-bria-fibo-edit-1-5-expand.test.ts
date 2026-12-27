@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import { createFal } from "@apicity/fal";
 import {
   setupPollyIgnoringBody,
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Bria Fibo Edit 1.5 expand", () => {
   let ctx: PollyContext;
@@ -23,16 +23,7 @@ describe("fal Bria Fibo Edit 1.5 expand", () => {
     });
     // Our own fixture, sent as a data URL. With no prompt the model only
     // extends the image, the endpoint's usual call.
-    const image = fs.readFileSync(
-      path.resolve(
-        import.meta.dirname,
-        "..",
-        "fixtures",
-        "legacy",
-        "2026-12",
-        "cat2.jpg"
-      )
-    );
+    const image = fs.readFileSync(retiredInputPath("legacy/2026-12/cat2.jpg"));
     const result = await provider.run.bria.fiboEdit1p5.expand({
       image_url: `data:image/jpeg;base64,${image.toString("base64")}`,
       aspect_ratio: "16:9",

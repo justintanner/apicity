@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPollyForFileUploads,
@@ -11,6 +10,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { computeEstimate } from "@apicity/cost";
+import { retiredInputPath } from "../retired-input-helpers";
 
 // ac-pilgjw: one paid generation (operator approval ac-smi37g). The shortest
 // duration at the cheapest resolution, with no video input: 4 s x 66.5
@@ -39,11 +39,7 @@ describe("kie bytedance/seedance-2-6 integration", () => {
 
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [
-            readFileSync(
-              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
-            ),
-          ],
+          [readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg"))],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

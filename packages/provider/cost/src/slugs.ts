@@ -50,6 +50,7 @@ export const MODEL_SLUGS = {
     "kling-4.0/keyframe-to-video": "kling4",
     "kling-4.0/flash-keyframe-to-video": "kling4f",
     "kling-4.0/flash-reference-to-video": "kling4f",
+    "kling-4.5-preview/image-to-video": "kling4p5",
     "kling-4-0/image": "kling4i",
     "kling-4-0/long-image": "kling4li",
 
@@ -1546,6 +1547,7 @@ export const MODEL_DISPLAY = {
     "kling-4.0/keyframe-to-video": "Kling 4.0 Keyframe-to-Video",
     "kling-4.0/flash-keyframe-to-video": "Kling 4.0 Flash Keyframe-to-Video",
     "kling-4.0/flash-reference-to-video": "Kling 4.0 Flash Reference-to-Video",
+    "kling-4.5-preview/image-to-video": "Kling 4.5 Preview",
     "kling-4-0/image": "Kling 4.0 Image",
     "kling-4-0/long-image": "Kling 4.0 Long Image",
 

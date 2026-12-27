@@ -46,6 +46,7 @@ import {
   Kling40FixedAspectRatioSchema,
   Kling40ResolutionSchema,
   Kling40FlashResolutionSchema,
+  Kling45PreviewResolutionSchema,
   KlingOmniAspectRatioSchema,
   KlingOmniResolutionSchema,
   MiniMaxH3FixedAspectRatioSchema,
@@ -506,6 +507,22 @@ const kling40FlashResolutionField = {
   enum: Kling40FlashResolutionSchema.options,
   default: "720p",
   description: "Output resolution: 720p only on Kling 4.0 Flash (default 720p)",
+} as const;
+
+// Kling 4.5 Preview fields every generation id shares. The resolution default
+// is KIE's and depends on draft, so it is described, not declared.
+const kling45PreviewResolutionField = {
+  type: "string",
+  enum: Kling45PreviewResolutionSchema.options,
+  description:
+    "Output resolution: 480p or 1080p. Omitted, KIE uses 1080p, or 480p when draft is true",
+} as const;
+
+const kling45PreviewDraftField = {
+  type: "boolean",
+  default: false,
+  description:
+    "true makes a 480p draft (1080p is refused), billed like any 480p clip. KIE's kling-4.5-preview/draft-to-video turns it into a 1080p video within 14 days; that id is not in apicity yet",
 } as const;
 
 const kling40MaterialNameField = {
@@ -2057,6 +2074,41 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         description:
           "Optional first-frame image URL, mentioned as @first_frame; without it the request is text-to-video",
       },
+    },
+  },
+
+  // https://docs.kie.ai/market/kling/v4-5-preview-image-to-video
+  "kling-4.5-preview/image-to-video": {
+    type: "video",
+    fields: {
+      prompt: {
+        type: "string",
+        maxLength: 52000,
+        description:
+          "What happens in the video, including what to avoid. Optional. Up to 52,000 characters of English or 20,000 with none (English / 52,000 + other / 20,000 must not exceed 1)",
+      },
+      first_frame_url: {
+        type: "string",
+        required: true,
+        pattern: "^https?://.+",
+        description:
+          "Start frame URL: JPG, JPEG or PNG, up to 30 MB, each side at least 300 px, aspect ratio 2:5 to 5:2. There is no aspect_ratio field",
+      },
+      last_frame_url: {
+        type: "string",
+        pattern: "^https?://.+",
+        description:
+          "Optional end frame URL with the start frame's limits; works only together with first_frame_url",
+      },
+      resolution: kling45PreviewResolutionField,
+      duration: {
+        type: "integer",
+        minimum: 3,
+        maximum: 45,
+        description:
+          "Output seconds, 3-45. No default: omitted, the model takes the length the prompt states or makes 30 s, and that length is billed",
+      },
+      draft: kling45PreviewDraftField,
     },
   },
 

@@ -21,11 +21,14 @@ import type { PayGateConfig } from "./paygate";
 // (`kling-3.0/video`) and a bare namespace carrying the version inside the
 // task segment (`kling/v3-turbo-text-to-video`). Both branches are written
 // out. The `/` is load-bearing — `kling3.0/video` is a typo, not an
-// unreleased model — and so is the lowercase-alphanumeric task grammar.
+// unreleased model — and so is the lowercase-alphanumeric task grammar. A
+// version may carry the literal `-preview` (`kling-4.5-preview/...`, four task
+// ids in KIE's docs on 2026-12-27) and no other suffix, so
+// `kling-4.5-previw/image-to-video` stays a typo.
 const KieMediaKlingModelAliasSchema = z
   .string()
   .regex(
-    /^kling(?:-\d+(?:\.\d+)*)?\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/,
+    /^kling(?:-\d+(?:\.\d+)*(?:-preview)?)?\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/,
     "Expected a listed model or a kie Kling alias (e.g. kling-3.5/video)"
   );
 
@@ -262,6 +265,8 @@ export const KIE_MEDIA_MODELS = [
   // Kling 4.0 Flash: 720p-only. The Kling alias already reads the id.
   "kling-4.0/flash-keyframe-to-video",
   "kling-4.0/flash-reference-to-video",
+  // Kling 4.5 Preview. Docs under https://docs.kie.ai/market/kling/.
+  "kling-4.5-preview/image-to-video",
   // Kling 4.0 Image (ac-i4vebc). KIE spells this id with a dashed version
   // (`kling-4-0/image`), unlike the dotted `kling-4.0/...` video ids, so it is
   // enum-only: widening the Kling alias to dashed versions would also admit
@@ -3264,6 +3269,114 @@ export const Kling40FlashReferenceToVideoRequestSchema = z
       }
       seen.add(element.name.toLowerCase());
     });
+  });
+
+// ---------------------------------------------------------------------------
+// Kling 4.5 Preview createTask models
+// Docs: https://docs.kie.ai/market/kling/v4-5-preview-image-to-video
+// ---------------------------------------------------------------------------
+
+// What every Kling 4.5 Preview generation id shares, read on 2026-12-27 from
+// the image-, text- and reference-to-video docs pages: `resolution`,
+// `duration`, `draft` and the rule that a draft is 480p. Each input is strict,
+// as KIE documents it (`additionalProperties: false`). Sound is always
+// generated: there is no audio switch.
+//
+// `resolution` has no zod default on purpose. KIE's default depends on
+// `draft` (1080p, or 480p for a draft), and a default applied here would make
+// `draft: true` with no resolution look like the refused 1080p draft.
+export const Kling45PreviewResolutionSchema = z.enum(["480p", "1080p"]);
+export const Kling45PreviewDurationSchema = z.number().int().min(3).max(45);
+
+const kling45PreviewResolutionField =
+  Kling45PreviewResolutionSchema.optional().describe(
+    "Output resolution: 480p or 1080p. Omitted, KIE uses 1080p, or 480p when draft is true; that default is KIE's and is not filled in here"
+  );
+const kling45PreviewDraftField = z
+  .boolean()
+  .default(false)
+  .describe(
+    "true makes a 480p draft (resolution 480p or omitted; 1080p is refused), billed like any 480p clip. Within 14 days KIE's kling-4.5-preview/draft-to-video turns it into a 1080p video; apicity has no schema or price for that id yet. A clip made with false cannot be converted later, even at 480p"
+  );
+
+const validateKling45PreviewDraft = (
+  input: { resolution?: Kling45PreviewResolution; draft: boolean },
+  ctx: z.RefinementCtx
+): void => {
+  if (input.draft && input.resolution === "1080p") {
+    ctx.addIssue({
+      code: "custom",
+      message:
+        'draft true makes a 480p draft: send resolution "480p" or omit it (KIE refuses "1080p")',
+      path: ["input", "resolution"],
+    });
+  }
+};
+
+// The prompt limit of image- and text-to-video: 52,000 characters of English
+// or 20,000 with none, a mixed prompt by the sum of the two shares. KIE does
+// not define "English"; ASCII is counted as English here, in code points, as
+// MachGen counts the same model's prompt.
+const KLING_45_PREVIEW_PROMPT_CHARS = { english: 52000, other: 20000 } as const;
+
+const validateKling45PreviewPrompt = (
+  prompt: string,
+  ctx: z.RefinementCtx
+): void => {
+  const { english, other } = KLING_45_PREVIEW_PROMPT_CHARS;
+  let plain = 0;
+  let rest = 0;
+  for (const char of prompt) {
+    if (char.codePointAt(0)! > 127) rest++;
+    else plain++;
+  }
+  // plain / english + rest / other <= 1, in integers.
+  if (plain * other + rest * english > english * other) {
+    ctx.addIssue({
+      code: "custom",
+      message: `prompt is too long: KIE takes ${english} English or ${other} other characters, shared in proportion (got ${plain} and ${rest})`,
+      path: ["input", "prompt"],
+    });
+  }
+};
+
+// Docs: https://docs.kie.ai/market/kling/v4-5-preview-image-to-video
+// The free GET /api/v1/models/kling-4.5-preview/image-to-video/schema lists the
+// same fields (2026-12-27).
+export const Kling45PreviewImageToVideoInputSchema = z
+  .object({
+    prompt: z
+      .string()
+      .max(KLING_45_PREVIEW_PROMPT_CHARS.english)
+      .optional()
+      .describe(
+        "What happens in the video, including what to avoid. Optional. Up to 52,000 characters of English or 20,000 with none; in a mixed prompt, English / 52,000 + other / 20,000 must not exceed 1. A length stated here applies only when duration is omitted"
+      ),
+    first_frame_url: Kling40MediaUrlSchema.describe(
+      "Start frame, a public http(s) URL. Required. JPG, JPEG or PNG, up to 30 MB, each side at least 300 px, aspect ratio 2:5 to 5:2. There is no aspect_ratio field"
+    ),
+    last_frame_url: Kling40MediaUrlSchema.optional().describe(
+      "End frame, a public http(s) URL with the start frame's limits. Works only together with first_frame_url"
+    ),
+    resolution: kling45PreviewResolutionField,
+    duration: Kling45PreviewDurationSchema.optional().describe(
+      'Output length in whole seconds, 3-45. No default: omitted, the model takes the length the prompt states (for example "a 5-second video") or makes 30 s, and that length is billed'
+    ),
+    draft: kling45PreviewDraftField,
+  })
+  .strict();
+
+export const Kling45PreviewImageToVideoRequestSchema = z
+  .object({
+    model: z.literal("kling-4.5-preview/image-to-video"),
+    callBackUrl: z.string().url().optional(),
+    input: Kling45PreviewImageToVideoInputSchema,
+  })
+  .superRefine(({ input }, ctx) => {
+    validateKling45PreviewDraft(input, ctx);
+    if (input.prompt !== undefined) {
+      validateKling45PreviewPrompt(input.prompt, ctx);
+    }
   });
 
 // Kling 4.0 Image, from https://docs.kie.ai/market/kling-4-0/image as read on
@@ -12577,6 +12690,7 @@ export const MediaGenerationRequestSchema = z.union([
   Kling40KeyframeToVideoRequestSchema,
   Kling40FlashKeyframeToVideoRequestSchema,
   Kling40FlashReferenceToVideoRequestSchema,
+  Kling45PreviewImageToVideoRequestSchema,
   Kling40ImageRequestSchema,
   Kling40LongImageRequestSchema,
   GrokTextToImageRequestSchema,
@@ -13196,6 +13310,23 @@ export type Kling40FlashReferenceToVideoRequestInput =
   Kling40FlashReferenceToVideoRequest;
 export type Kling40FlashReferenceToVideoParsedRequest = z.output<
   typeof Kling40FlashReferenceToVideoRequestSchema
+>;
+export type Kling45PreviewResolution = z.infer<
+  typeof Kling45PreviewResolutionSchema
+>;
+export type Kling45PreviewImageToVideoInput = z.input<
+  typeof Kling45PreviewImageToVideoInputSchema
+>;
+export type Kling45PreviewImageToVideoParsedInput = z.output<
+  typeof Kling45PreviewImageToVideoInputSchema
+>;
+export type Kling45PreviewImageToVideoRequest = z.input<
+  typeof Kling45PreviewImageToVideoRequestSchema
+>;
+export type Kling45PreviewImageToVideoRequestInput =
+  Kling45PreviewImageToVideoRequest;
+export type Kling45PreviewImageToVideoParsedRequest = z.output<
+  typeof Kling45PreviewImageToVideoRequestSchema
 >;
 export type Kling40ImageMode = z.infer<typeof Kling40ImageModeSchema>;
 export type Kling40ImageResolution = z.infer<

@@ -1660,6 +1660,68 @@ const ltx25Page = (
     units
   );
 
+// Kling 4.5 Preview (KlingAI, ac-a6gs26) bills each second of output video by
+// resolution, sound included: 11.8 credits ($0.059) at 480p and 44.2 credits
+// ($0.221) at 1080p. The feed rows "kling 4.5 preview, <task>, <resolution>",
+// the models API pricingDesc, GET /api/v1/models/{model}/price and
+// https://kie.ai/kling-4-5 agree, read 2026-12-27
+// (tests/fixtures/kie-pricing-evidence/kling-4-5-preview-image-to-video-2026-12-27.json).
+// A recorded 3 s 480p image-to-video clip billed exactly 35.4 credits, at
+// success. An omitted resolution is 1080p, or 480p for a draft, which costs the
+// same as any 480p clip.
+//
+// An omitted duration bills "the length stated in your prompt", or
+// `unstatedSeconds` when it states none. A request with no prompt states none,
+// so it prices at `unstatedSeconds`; with a prompt, only
+// costHints.durationSeconds says the billed length, and without it the
+// estimate fails closed. A malformed duration (including null) fails closed.
+const KLING_45_PREVIEW_AS_OF = "2026-12-27";
+const kling45PreviewVideo = (
+  model: string,
+  unstatedSeconds: number
+): ModelPricing => {
+  const lengthIsInPrompt = (p: Record<string, unknown>): boolean => {
+    const input = asObject(p.input);
+    return (
+      input?.duration === undefined && Boolean(asString(input?.prompt)?.trim())
+    );
+  };
+  return {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      const wire = asObject(p.input)?.duration;
+      if (wire !== undefined) return coerceSeconds(wire);
+      return (
+        hintSeconds(hints) ??
+        (lengthIsInPrompt(p) ? undefined : unstatedSeconds)
+      );
+    },
+    select: [
+      {
+        name: "resolution",
+        pick: (p) =>
+          inputResolution(p) ??
+          (asObject(p.input)?.draft === true ? "480p" : "1080p"),
+      },
+    ],
+    rates: { "480p": 0.059, "1080p": 0.221 },
+    warn: (p, hints) =>
+      lengthIsInPrompt(p) && hintSeconds(hints) === undefined
+        ? [
+            `kie '${model}': duration is omitted, so KIE bills the length the ` +
+              `prompt states, or ${unstatedSeconds} s when it states none; ` +
+              "send input.duration, or pass the billed length as " +
+              "costHints.durationSeconds",
+          ]
+        : [],
+    source: pricePage(
+      `https://kie.ai/kling-4-5?model=${encodeURIComponent(model)}`,
+      KLING_45_PREVIEW_AS_OF
+    ),
+  };
+};
+
 // Flat per-second video rate for the families whose evidence is a kie pricing
 // page URL rather than a /market/ slug.
 const flatVideoPage = (
@@ -2316,6 +2378,12 @@ export const kie: Record<string, ModelPricing> = {
       "2026-11-12"
     ),
   },
+
+  // Kling 4.5 Preview: kling45PreviewVideo holds the rates and the evidence.
+  "kling-4.5-preview/image-to-video": kling45PreviewVideo(
+    "kling-4.5-preview/image-to-video",
+    30
+  ),
 
   // kling-4-0/image (Kling 4.0 Image, ac-i4vebc): per output image by
   // resolution, in default or series mode: 11.3 / 17 / 28.3 credits ($0.0565 /

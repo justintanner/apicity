@@ -65,6 +65,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["GET api.vdr.video.v2.retrieve"]
   ),
   ...rows(
+    "bach",
+    {
+      kind: "metered",
+      unit: "seconds",
+      reason:
+        "Bach 1.0 Pro bills generated and reference video seconds by output resolution (480p $0.03/s, 1080p $0.12/s, 4k $0.24/s); reference images and audio are free.",
+      source: {
+        url: "https://www.bach.art/api/docs/pricing",
+        asOf: "2026-12-27",
+      },
+    },
+    ["POST api.vdr.video.v2"]
+  ),
+  ...rows(
     "firecrawl",
     {
       kind: "free",

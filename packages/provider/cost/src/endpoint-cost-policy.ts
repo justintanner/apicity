@@ -380,8 +380,10 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       method: "GET",
       dotPath: "api.vdr.video.v2.retrieve",
     },
-    tier: "cheap",
-    rationale: "Free video task status query; no generation charge",
+    tier: "expensive",
+    rationale:
+      "Free video task status query (billing row: free); a priced " +
+      "provider is never cheap, so it sits below the prohibitive create",
   },
   {
     match: {

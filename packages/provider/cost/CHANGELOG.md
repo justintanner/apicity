@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Bach (`Bach-1.0-Pro`, `Bach-1.0-Pro-Ads`, `Bach-1.0-Pro-Film`) on `POST api.vdr.video.v2` from https://www.bach.art/api/docs/pricing (`asOf: "2026-12-27"`): output seconds rounded up times $0.03/s (`480p`), $0.12/s (`1080p`, default), or $0.24/s (`4k`) for `t2v`, `i2v`, and `r2v` without a reference video; requests with a reference video or `task_mode: "edit"`, or an unpriced resolution, fail closed. Record metered per-second billing for `POST api.vdr.video.v2`, move the free `GET api.vdr.video.v2.retrieve` query to tier `expensive` now that `bach` is priced, register slugs (`bach1p0pro`, `bach1p0proads`, `bach1p0profilm`) and display names, and map `Bach 1.0 Pro` (`i2v` #8) in the frontier `i2v` registry. Recorded 5 s `480p` `i2v` task `516fa27ebb7743579db716ddfd1b8329` billed `usage.video_output: 5` = $0.15 USD (ac-1mcwan).
+
 - Classify Bach `GET api.vdr.video.v2.retrieve` as a free video task query ($0, tier `cheap`). The rest of the new `bach` provider defaults to `prohibitive` and unpriced until its video create is priced (ac-2ag26y).
 
 - Price Alibaba `happywan-prime-us` at US (Virginia) rates: output $0.068/$0.14/$0.28/$0.51 per second for 480P/720P/1080P/4K and $0.59 for 4K HDR, reference-video input $0.0408/$0.084/$0.168/$0.31 (`asOf: "2026-12-26"`, slug `hwp`, display `HappyWan Prime US`). The rates apply in the `US` scope only: a `{WorkspaceId}.us-east-1.maas.aliyuncs.com` `baseURL` selects it for this model, as does `costHints.alibabaDeploymentScope: "US"`. Other models on that host still need the hint. Maps `alibaba` `happywan-prime-us` under HappyWan on `t2v`, `i2v`, `v2v` and `r2v` (ac-0wp8pf).

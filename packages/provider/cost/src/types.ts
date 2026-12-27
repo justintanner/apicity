@@ -345,7 +345,8 @@ export type EstimateRequest =
         | "machgen"
         | "nunchux"
         | "wavespeed"
-        | "agnes";
+        | "agnes"
+        | "bach";
       payload: Record<string, unknown>;
       endpoint?: string;
       baseURL?: string;

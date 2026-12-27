@@ -1485,7 +1485,14 @@ export const FRONTIER = {
         creator: "Video Rebirth",
         score: 1150,
         elo: 1150,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "bach",
+            dotPath: "api.vdr.video.v2",
+            modelId: "Bach-1.0-Pro",
+            note: 'Video Rebirth\'s own BACH API. Set input.task to "i2v" with input.image_url and/or input.end_image_url; 5-16 s at 480p ($0.03/s), 1080p ($0.12/s) or 4k ($0.24/s), billed rounded up to whole seconds.',
+          },
+        ],
       },
       {
         rank: 9,

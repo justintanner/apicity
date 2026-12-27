@@ -14,7 +14,23 @@ export interface EndpointExample {
   runByDefault: boolean;
 }
 
-const EXAMPLES: Record<string, EndpointExample> = {};
+const EXAMPLES: Record<string, EndpointExample> = {
+  "POST api.vdr.video.v2": {
+    "source": "bach/video-v2-i2v",
+    "payload": {
+      "model_name": "Bach-1.0-Pro",
+      "input": {
+        "task": "i2v",
+        "prompt": "The cat slowly blinks and gently tilts its head.",
+        "duration": 5,
+        "resolution": "480p",
+        "image_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  }
+};
 
 export default EXAMPLES;
 

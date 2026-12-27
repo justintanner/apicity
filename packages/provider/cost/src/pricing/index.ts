@@ -16,6 +16,7 @@
 import { agnes } from "./agnes";
 import { alibaba } from "./alibaba";
 import { anthropic } from "./anthropic";
+import { bach } from "./bach";
 import { elevenlabs } from "./elevenlabs";
 import { fal } from "./fal";
 import { fireworks } from "./fireworks";
@@ -39,6 +40,7 @@ export const PRICING = {
   agnes,
   alibaba,
   anthropic,
+  bach,
   elevenlabs,
   fal,
   fireworks,

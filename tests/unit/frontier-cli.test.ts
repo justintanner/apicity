@@ -53,7 +53,7 @@ describe("apicity frontier", () => {
       "music-instrumental",
     ]);
     expect(table).toContain("image-to-video");
-    expect(table).toMatch(/^i2v\s.*\s2026-12-24\s+8\/10\s+elo$/m);
+    expect(table).toMatch(/^i2v\s.*\s2026-12-24\s+9\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie, Kling 4.5 Preview to fal and machgen; Utopai X open.
     expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
@@ -624,8 +624,12 @@ describe("apicity frontier", () => {
     expect(text).toMatch(/^5\s+HappyWan\s+1184\s/m);
     expect(text).toMatch(/^6\s+Dreamina Seedance 2\.5\s+1158\s/m);
     expect(text).toMatch(/^7\s+MAGI-2\s+1156\s/m);
+    expect(text).toMatch(
+      /^8\s+Bach 1\.0 Pro\s+1150\s+bach\s+api\.vdr\.video\.v2\s+Bach-1\.0-Pro\s/m
+    );
     expect(text).not.toMatch(/^\d+\s+Kling 4\.0\s/m);
-    expect(text).toContain("not yet in apicity: Bach 1.0 Pro, Utopai X");
+    expect(text).toContain("not yet in apicity: Utopai X");
+    expect(text).not.toContain("not yet in apicity: Bach 1.0 Pro");
     expect(text).not.toContain("Boreal-H3");
     expect(text).not.toContain("not yet in apicity: Muse Video 2");
     expect(text).not.toContain("not yet in apicity: PixVerse V7");

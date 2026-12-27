@@ -1023,6 +1023,7 @@ const SUCCESS_GENERATION_STATES = new Set([
   "success",
   "succeed",
   "succeeded",
+  "task_succeeded",
 ]);
 
 const FAILED_GENERATION_STATES = new Set([
@@ -1033,6 +1034,7 @@ const FAILED_GENERATION_STATES = new Set([
   "failed",
   "failure",
   "rejected",
+  "task_failed",
   "timeout",
   "timed_out",
 ]);

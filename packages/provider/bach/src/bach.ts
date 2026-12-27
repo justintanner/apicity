@@ -1,6 +1,13 @@
 import { attachExamples } from "./example";
 import { BachError, isBachErrorBody } from "./types";
-import type { BachOptions, BachProvider, BachVideoTaskResponse } from "./types";
+import type {
+  BachOptions,
+  BachProvider,
+  BachVideoTaskCreateResponse,
+  BachVideoTaskResponse,
+  BachVideoV2Request,
+} from "./types";
+import { BachVideoV2RequestSchema } from "./zod";
 
 // Drops trailing slashes in one linear pass. A `/\/+$/` replace backtracks
 // quadratically on a caller's long run of slashes (CodeQL js/polynomial-redos).
@@ -29,8 +36,9 @@ export function createBach(options: BachOptions = {}): BachProvider {
   }
 
   async function request<T>(
-    method: "GET",
+    method: "GET" | "POST",
     path: string,
+    body?: unknown,
     signal?: AbortSignal
   ): Promise<T> {
     const key = apiKey();
@@ -42,7 +50,11 @@ export function createBach(options: BachOptions = {}): BachProvider {
     try {
       const response = await doFetch(`${baseURL}${path}`, {
         method,
-        headers: { Authorization: `Bearer ${key}` },
+        headers: {
+          Authorization: `Bearer ${key}`,
+          ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         signal: controller.signal,
       });
       const raw = (await response.text()).replaceAll(key, "[REDACTED]");
@@ -97,17 +109,31 @@ export function createBach(options: BachOptions = {}): BachProvider {
     api: {
       vdr: {
         video: {
-          v2: {
-            // GET https://api-gen-na.bach.art/api/vdr/video/v2/{taskId}
-            // Docs: https://www.bach.art/api/docs/query_task
-            retrieve: async (taskId: string, signal?: AbortSignal) => {
-              return request<BachVideoTaskResponse>(
-                "GET",
-                `/video/v2/${encodeURIComponent(taskId)}`,
+          // POST https://api-gen-na.bach.art/api/vdr/video/v2
+          // Docs: https://www.bach.art/api/docs/create_task
+          v2: Object.assign(
+            async (req: BachVideoV2Request, signal?: AbortSignal) => {
+              return request<BachVideoTaskCreateResponse>(
+                "POST",
+                "/video/v2",
+                req,
                 signal
               );
             },
-          },
+            {
+              schema: BachVideoV2RequestSchema,
+              // GET https://api-gen-na.bach.art/api/vdr/video/v2/{taskId}
+              // Docs: https://www.bach.art/api/docs/query_task
+              retrieve: async (taskId: string, signal?: AbortSignal) => {
+                return request<BachVideoTaskResponse>(
+                  "GET",
+                  `/video/v2/${encodeURIComponent(taskId)}`,
+                  undefined,
+                  signal
+                );
+              },
+            }
+          ),
         },
       },
     },

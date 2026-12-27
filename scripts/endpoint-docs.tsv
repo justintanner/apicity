@@ -8,6 +8,7 @@ flow2api	v1beta.models	GET	http://localhost:8000/v1beta/models	https://github.co
 flow2api	v1beta.models.retrieve	GET	http://localhost:8000/v1beta/models/{model}	https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
 firecrawl	v2.scrape	POST	https://api.firecrawl.dev/v2/scrape	https://docs.firecrawl.dev/api-reference/endpoint/scrape
 firecrawl	v2.team.creditUsage	GET	https://api.firecrawl.dev/v2/team/credit-usage	https://docs.firecrawl.dev/api-reference/endpoint/credit-usage
+bach	api.vdr.video.v2	POST	https://api-gen-na.bach.art/api/vdr/video/v2	https://www.bach.art/api/docs/create_task
 bach	api.vdr.video.v2.retrieve	GET	https://api-gen-na.bach.art/api/vdr/video/v2/{taskId}	https://www.bach.art/api/docs/query_task
 agnes	v1.videos	POST	https://apihub.agnes-ai.com/v1/videos	https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview
 agnes	agnesapi	GET	https://apihub.agnes-ai.com/agnesapi{query}	https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview

@@ -60,6 +60,7 @@ import {
   googleLiveModelName,
 } from "@apicity/google";
 import { createWaveSpeed } from "@apicity/wavespeed";
+import { BachVideoV2RequestSchema } from "@apicity/bach";
 import { GoogleFlowVideosRequestSchema } from "@apicity/googleflow/zod";
 import {
   SunoGenerateRequestSchema,
@@ -227,7 +228,7 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [9, "Hyperflow H3", "Video Rebirth", 1157],
   [10, "MAGI-2", "Sand.ai", 1156],
 ];
-const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X"];
+const I2V_UNMAPPED = ["Utopai X"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1360],
@@ -1672,6 +1673,16 @@ function liveRegistry() {
     }
     if (entry.provider === "xai" && entry.dotPath === "v1.videos.generations") {
       return xaiImageVideo.has(entry.modelId);
+    }
+    if (entry.provider === "bach" && entry.dotPath === "api.vdr.video.v2") {
+      return BachVideoV2RequestSchema.safeParse({
+        model_name: entry.modelId,
+        input: {
+          task: "i2v",
+          prompt: "frontier",
+          image_url: "https://example.com/frame.png",
+        },
+      }).success;
     }
     return false;
   };

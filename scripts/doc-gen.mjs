@@ -848,6 +848,18 @@ const FIREWORKS_AUDIO_BATCH_STATE = [
  */
 export const ENDPOINT_NOTES = new Map([
   [
+    "bach\tapi.vdr.video.v2\tPOST",
+    [
+      'To edit a video, set `input.task` to `"r2v"` and `input.task_mode` to',
+      '`"edit"`. Include one 5–16 s video in `input.reference_inputs` and',
+      "refer to it as `@Video1` in the prompt. The source determines the",
+      "output duration and aspect ratio. Bach bills both videos at the",
+      "[output resolution’s rate](https://www.bach.art/api/docs/pricing).",
+      "For a 5 s edit at 480p, `data.usage.video_output` reports 5 seconds",
+      "and the 10 billed seconds cost $0.30.",
+    ].join(" "),
+  ],
+  [
     "wavespeed\tapi.v3.bytedance.seedreamV5p5.edit\tPOST",
     "The `resolution` defaults to `1k`. Each edit has a base price of $0.020 at `1k` or `1.5k`, $0.035 at `2k`, or $0.079 at `3k`. Each input image adds $0.008.",
   ],
@@ -1297,9 +1309,9 @@ const PROVIDER_NOTES = new Map([
       "`data.usage.video_output` (0 on failure). Generated and reference video",
       "seconds bill by output resolution: 480p $0.03/s, 1080p $0.12/s, 4k",
       "$0.24/s across `Bach-1.0-Pro`, `Bach-1.0-Pro-Ads` and",
-      "`Bach-1.0-Pro-Film`; reference images and audio are free. After a",
-      "timeout, query the same id again rather than resubmitting a paid",
-      "create. The key starts with `sk-bach-` and goes in `Authorization:",
+      "`Bach-1.0-Pro-Film`. Reference images and audio are free. After a",
+      "timeout, query the same task ID again to avoid paying twice.",
+      "The key starts with `sk-bach-` and goes in `Authorization:",
       "Bearer`; Bach's older Access Key and Secret Key pairs, which sign a",
       "token, are not supported. Errors answer `{ code, message, data? }` and",
       "reject with `BachError`, which keeps the HTTP status, the body and",

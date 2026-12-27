@@ -53,7 +53,7 @@ export const BachVideoV2InputSchema = z.object({
     "Generation mode: `t2v` (default), `i2v` (first and/or last frame), or `r2v` (multimodal reference)."
   ),
   task_mode: BachVideoTaskModeSchema.optional().describe(
-    'Multimodal reference sub-mode: `auto` (default) or `edit` (requires `task: "r2v"` and exactly one video in `reference_inputs`; `duration` and `aspect_ratio` are ignored).'
+    'Multimodal reference sub-mode. Defaults to `auto`. An `edit` requires `task: "r2v"` and exactly one 5–16 s video in `reference_inputs`. The output follows its length and aspect ratio. Bach bills both videos.'
   ),
   prompt: z
     .string()

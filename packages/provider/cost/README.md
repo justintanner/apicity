@@ -484,6 +484,17 @@ guarantee](#hash-and-otp-guarantee) below.
 | `alibaba` | `happyhorse-1.0-video-edit`                    | source `video` length (3–15 s; fails closed above 15 s)                                       |
 | `alibaba` | `happywan`, `happywan-prime`                   | `reference_video` clip length (when passed; fails closed above 45 s)                          |
 | `alibaba` | `happywan-prime-us`                            | `reference_video` clip length (when passed; fails closed above 45 s)                          |
+| `bach`    | `Bach-1.0-Pro` and its Ads and Film variants   | Total video length in `input.reference_inputs` for `r2v`                                      |
+
+For Bach `r2v`, pass the total duration of the reference videos as
+`costHints.inputDurationSeconds`. An estimate with video references fails
+closed without it. Bach accepts up to three clips of at least 2 s each and
+16 s in total. The estimate rounds input and output up to whole seconds
+separately and prices both at the output resolution. Images and audio are free.
+With `input.task_mode: "edit"`, the single 5–16 s video determines the output
+length, regardless of `input.duration`. For example, a 5 s edit at 480p reports
+`usage.video_output: 5` and costs (5 + 5) × $0.03 = $0.30 at
+[Bach's published rates](https://www.bach.art/api/docs/pricing).
 
 `xai/grok-imagine-video/extend-video` bills the new `duration` seconds at 0.05
 USD/s (480p) or 0.07 USD/s (720p), plus 0.01 USD per source second. The output

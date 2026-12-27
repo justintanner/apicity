@@ -80,7 +80,7 @@ export interface BachVideoReferenceInput {
 export interface BachVideoV2Input {
   /** Generation mode; defaults to `"t2v"`. */
   task?: BachVideoTaskType;
-  /** Multimodal reference sub-mode; defaults to `"auto"`. `"edit"` needs `task: "r2v"` and one video. */
+  /** Defaults to `"auto"`. `"edit"` requires `task: "r2v"` and one 5–16 s video. */
   task_mode?: BachVideoTaskMode;
   /** Text prompt describing the video (not blank, ≤ 6,500 chars). */
   prompt: string;
@@ -138,8 +138,8 @@ export interface BachVideoTaskCreateResponse {
 
 export interface BachVideoTaskUsage {
   /**
-   * Billed output seconds, rounded up; the reference video's length for an
-   * edit, and 0 on failure.
+   * Billed output seconds, rounded up. An edit reports the reference video's
+   * length here. Bach bills reference seconds separately. Zero on failure.
    */
   video_output: number;
   [key: string]: unknown;

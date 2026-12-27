@@ -60,9 +60,7 @@ describe("apicity frontier", () => {
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie, Kling 4.5 Preview to fal, kie and machgen; Utopai X open.
     expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
-    // v2v: FLUX 3.1 (Quality) mapped to fal reference-to-video, whose
-    // video_urls edit a clip (ac-um9d4b); Bach 1.0 Pro open.
-    expect(table).toMatch(/^v2v\s.*\s9\/10\s+elo$/m);
+    expect(table).toMatch(/^v2v\s.*\s10\/10\s+elo$/m);
     expect(table).toContain("10/10");
     expect(table).toMatch(/derived\s+2026-12-24\s+10\/10\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
@@ -642,6 +640,23 @@ describe("apicity frontier", () => {
     expect(text).not.toContain("Boreal-H3");
     expect(text).not.toContain("not yet in apicity: Muse Video 2");
     expect(text).not.toContain("not yet in apicity: PixVerse V7");
+  });
+
+  it("lists Bach 1.0 Pro on v2v with the edit mode of its r2v task", async () => {
+    const { writer, out, err } = capture();
+    await expect(
+      runMain(["frontier", "v2v"], writer, {
+        stdoutIsTTY: true,
+        env: QUIET_ENV,
+      })
+    ).resolves.toBe(0);
+    expect(err).toEqual([]);
+    const text = out.join("\n");
+    expect(text).toMatch(
+      /^5\s+Bach 1\.0 Pro\s+1209\s+bach\s+api\.vdr\.video\.v2\s+Bach-1\.0-Pro\s/m
+    );
+    expect(text).toContain('input.task to "r2v"');
+    expect(text).toContain('input.task_mode to "edit"');
   });
 
   it("prints t2v rows and names the unmapped video models", async () => {

@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   NOBODY_SPEAKS,
+  OUTFIT,
   PORTRAIT_CLIP_PROMPT,
   STREET_FIRST_LAST_FRAMES,
   STREET_PHOTO_MAX_BYTES,
@@ -22,6 +23,7 @@ import {
   stillClipPrompt,
   stillDataUrl,
   stillPath,
+  textClipPrompt,
   type StillRefs,
   type StreetId,
   type StreetPhoto,
@@ -334,6 +336,17 @@ describe("street scenes", () => {
     expect(clip).not.toMatch(/@Image|the first image|the second image/);
     expect(clip.length).toBeLessThanOrEqual(900);
   });
+
+  it.each(STREET_IDS)(
+    "%s describes the same scene without an image",
+    (street) => {
+      const clip = textClipPrompt(street);
+      expect(clip).toContain(STREET_PHOTOS[street].shows);
+      expect(clip).toContain(OUTFIT);
+      expect(clip).toContain(stillClipPrompt(street));
+      expect(clip).not.toMatch(/@Image|the first image|the second image/);
+    }
+  );
 
   it.each(STREET_IDS)("%s keeps its clip wordless", (street) => {
     const clip = stillClipPrompt(street);

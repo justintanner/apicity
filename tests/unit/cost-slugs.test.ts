@@ -213,6 +213,12 @@ describe("MODEL_SLUGS", () => {
       MODEL_DISPLAY.fal["meta/muse-video-2/video-to-video"]
     );
     // KIE's Kling 4.5 Preview is the model fal and MachGen sell.
+    expect(MODEL_SLUGS.kie["kling-4.5-preview/text-to-video"]).toBe(
+      MODEL_SLUGS.fal["kling/v4.5-preview/text-to-video"]
+    );
+    expect(MODEL_DISPLAY.kie["kling-4.5-preview/text-to-video"]).toBe(
+      MODEL_DISPLAY.fal["kling/v4.5-preview/text-to-video"]
+    );
     expect(MODEL_SLUGS.kie["kling-4.5-preview/image-to-video"]).toBe(
       MODEL_SLUGS.fal["kling/v4.5-preview/image-to-video"]
     );

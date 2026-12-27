@@ -918,6 +918,11 @@ export const FRONTIER = {
             pricingKey: "kling/v4.5-preview/text-to-video",
           },
           {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "kling-4.5-preview/text-to-video",
+          },
+          {
             provider: "machgen",
             dotPath: "api.v0.generate",
             modelId: "Kling-v4.5-preview",

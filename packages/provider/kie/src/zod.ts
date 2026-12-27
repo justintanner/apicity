@@ -266,6 +266,7 @@ export const KIE_MEDIA_MODELS = [
   "kling-4.0/flash-keyframe-to-video",
   "kling-4.0/flash-reference-to-video",
   // Kling 4.5 Preview. Docs under https://docs.kie.ai/market/kling/.
+  "kling-4.5-preview/text-to-video",
   "kling-4.5-preview/image-to-video",
   "kling-4.5-preview/reference-to-video",
   // Kling 4.0 Image (ac-i4vebc). KIE spells this id with a dashed version
@@ -3274,7 +3275,8 @@ export const Kling40FlashReferenceToVideoRequestSchema = z
 
 // ---------------------------------------------------------------------------
 // Kling 4.5 Preview createTask models
-// Docs: https://docs.kie.ai/market/kling/v4-5-preview-image-to-video
+// Docs: https://docs.kie.ai/market/kling/v4-5-preview-text-to-video
+//       https://docs.kie.ai/market/kling/v4-5-preview-image-to-video
 //       https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video
 // ---------------------------------------------------------------------------
 
@@ -3349,6 +3351,45 @@ const validateKling45PreviewPrompt = (
     });
   }
 };
+
+// Only text-to-video accepts auto alongside the six fixed aspect ratios.
+export const Kling45PreviewTextToVideoAspectRatioSchema = z.enum([
+  "auto",
+  ...Kling45PreviewAspectRatioSchema.options,
+]);
+
+export const Kling45PreviewTextToVideoInputSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(KLING_45_PREVIEW_PROMPT_CHARS.english)
+      .describe(
+        "Describe what to show or avoid. Use up to 52,000 English characters or 20,000 other characters. For mixed text, the sum of those two fractions must be at most one."
+      ),
+    aspect_ratio: Kling45PreviewTextToVideoAspectRatioSchema.default(
+      "auto"
+    ).describe(
+      "With auto, KIE follows the aspect ratio in the prompt or uses 16:9."
+    ),
+    resolution: kling45PreviewResolutionField,
+    duration: Kling45PreviewDurationSchema.optional().describe(
+      "Output length in whole seconds, 3-45. If omitted, KIE bills the length in the prompt or 30 s if it gives none."
+    ),
+    draft: kling45PreviewDraftField,
+  })
+  .strict();
+
+export const Kling45PreviewTextToVideoRequestSchema = z
+  .object({
+    model: z.literal("kling-4.5-preview/text-to-video"),
+    callBackUrl: z.string().url().optional(),
+    input: Kling45PreviewTextToVideoInputSchema,
+  })
+  .superRefine(({ input }, ctx) => {
+    validateKling45PreviewDraft(input, ctx);
+    validateKling45PreviewPrompt(input.prompt, ctx);
+  });
 
 // Docs: https://docs.kie.ai/market/kling/v4-5-preview-image-to-video
 // The free GET /api/v1/models/kling-4.5-preview/image-to-video/schema lists the
@@ -12781,6 +12822,7 @@ export const MediaGenerationRequestSchema = z.union([
   Kling40KeyframeToVideoRequestSchema,
   Kling40FlashKeyframeToVideoRequestSchema,
   Kling40FlashReferenceToVideoRequestSchema,
+  Kling45PreviewTextToVideoRequestSchema,
   Kling45PreviewImageToVideoRequestSchema,
   Kling45PreviewReferenceToVideoRequestSchema,
   Kling40ImageRequestSchema,
@@ -13408,6 +13450,23 @@ export type Kling45PreviewResolution = z.infer<
 >;
 export type Kling45PreviewAspectRatio = z.infer<
   typeof Kling45PreviewAspectRatioSchema
+>;
+export type Kling45PreviewTextToVideoAspectRatio = z.infer<
+  typeof Kling45PreviewTextToVideoAspectRatioSchema
+>;
+export type Kling45PreviewTextToVideoInput = z.input<
+  typeof Kling45PreviewTextToVideoInputSchema
+>;
+export type Kling45PreviewTextToVideoParsedInput = z.output<
+  typeof Kling45PreviewTextToVideoInputSchema
+>;
+export type Kling45PreviewTextToVideoRequest = z.input<
+  typeof Kling45PreviewTextToVideoRequestSchema
+>;
+export type Kling45PreviewTextToVideoRequestInput =
+  Kling45PreviewTextToVideoRequest;
+export type Kling45PreviewTextToVideoParsedRequest = z.output<
+  typeof Kling45PreviewTextToVideoRequestSchema
 >;
 export type Kling45PreviewImageToVideoInput = z.input<
   typeof Kling45PreviewImageToVideoInputSchema

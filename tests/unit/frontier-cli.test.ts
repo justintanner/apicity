@@ -55,7 +55,7 @@ describe("apicity frontier", () => {
     expect(table).toContain("image-to-video");
     expect(table).toMatch(/^i2v\s.*\s2026-12-24\s+9\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
-    // kie, Kling 4.5 Preview to fal and machgen; Utopai X open.
+    // kie, Kling 4.5 Preview to fal, kie and machgen; Utopai X open.
     expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
     // v2v: FLUX 3.1 (Quality) mapped to fal reference-to-video, whose
     // video_urls edit a clip (ac-um9d4b); Bach 1.0 Pro open.
@@ -667,6 +667,9 @@ describe("apicity frontier", () => {
     );
     expect(table).toMatch(
       /^1\s+Kling 4\.5 Preview\s+1269\s+fal\s+kling\.v4p5Preview\.textToVideo\s/m
+    );
+    expect(table).toMatch(
+      /^1\s+Kling 4\.5 Preview\s+1269\s+kie\s+api\.v1\.jobs\.createTask\s+kling-4\.5-preview\/text-to-video\s+0\.059-0\.221 USD\/s\s/m
     );
     expect(table).toContain("happywan/video");
     expect(table).toContain("happywan/video-prime");

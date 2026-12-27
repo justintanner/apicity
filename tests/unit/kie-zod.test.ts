@@ -973,6 +973,7 @@ const MEDIA_MODEL_FAMILIES = [
       "kling-4.0/keyframe-to-video",
       "kling-4.0/flash-keyframe-to-video",
       "kling-4.0/flash-reference-to-video",
+      "kling-4.5-preview/text-to-video",
       "kling-4.5-preview/image-to-video",
       "kling-4.5-preview/reference-to-video",
     ],

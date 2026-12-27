@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 205,
-      "pricingKeys": 271,
-      "slugKeys": 273,
-      "displayKeys": 273,
+      "models": 206,
+      "pricingKeys": 272,
+      "slugKeys": 274,
+      "displayKeys": 274,
       "schemaWithoutPricing": 4,
       "pricingOnly": 70,
       "endpoints": 81
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:05df8a7ae7f363f54607804a9a1dae22a2d4af4e4bbe3b4e9335ecd032e09412",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:dd5c4874b97a0ee507a2258ab917403b36c3267fe4ff026677f899474cd4055f",
-      "packages/provider/kie/src/kie.ts": "sha256:8e0f7e85e549eb89c38d18c30bee4284a04bf1f978ee44fb401a18839920cb58",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:470a1dfa970202fb57d621504de7a3f8f47b48a670f310f52f083c3247f8daed",
-      "packages/provider/cost/src/slugs.ts": "sha256:a9fd7da20e82fb7010653f2131ff4bed3d0c4f8c69456bce2a70bfd58817982c",
+      "packages/provider/kie/src/zod.ts": "sha256:a6c685929409d9d18e0a43962faf1772c9215ec9f8070acce4dffaf0491d7fcc",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:0a41f2b5b581a7e8298f8a9b2d35e87f5b7e78228c0a230d5da5c061cfe4b1dc",
+      "packages/provider/kie/src/kie.ts": "sha256:edbf73b4f2a244bdb11f07c7d2916e2cf0de28d9ec84ab1b5d41a7f015c7eee5",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:829b0658c982099bbf85f093fef6f7b5a4b8ccea2d6c790d13ef10aff9026835",
+      "packages/provider/cost/src/slugs.ts": "sha256:7d07c9a4719e46087efd9f36203499bf6e5f1078dad9f5a50a530ac5f0fcfdf3",
       "scripts/endpoint-docs.tsv": "sha256:9f6ca1bffa96bed19593af685af3113bab0a928761fbcc31c97c08c6009a9b51"
     }
   },
@@ -20375,6 +20375,15 @@
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       },
       {
+        "id": "kling-4.5-preview/text-to-video",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "kling-4.5-preview/text-to-video",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
         "id": "kling-4.5-preview/image-to-video",
         "descriptor": true,
         "guard": true,
@@ -23297,6 +23306,12 @@
         "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
+        "key": "kling-4.5-preview/text-to-video",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
         "key": "kling-4.5-preview/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
@@ -25345,6 +25360,10 @@
         "disposition": "supported"
       },
       {
+        "key": "kling-4.5-preview/text-to-video",
+        "disposition": "supported"
+      },
+      {
         "key": "kling-4.5-preview/image-to-video",
         "disposition": "supported"
       },
@@ -26436,6 +26455,10 @@
       },
       {
         "key": "kling-4.0/flash-reference-to-video",
+        "disposition": "supported"
+      },
+      {
+        "key": "kling-4.5-preview/text-to-video",
         "disposition": "supported"
       },
       {
@@ -28071,16 +28094,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 205,
-        "descriptors": 205,
-        "guards": 205,
+        "count": 206,
+        "descriptors": 206,
+        "guards": 206,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 106
+          "upstream-unmappable": 107
         },
         "unclassified": 0
       },
@@ -28098,20 +28121,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 271,
+        "count": 272,
         "dispositionCounts": {
           "supported": 147,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 124
+          "upstream-unmappable": 125
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 273,
+        "count": 274,
         "dispositionCounts": {
-          "supported": 273,
+          "supported": 274,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28120,9 +28143,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 273,
+        "count": 274,
         "dispositionCounts": {
-          "supported": 273,
+          "supported": 274,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28944,6 +28967,20 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/kling-40-flash-reference-to-video-2026-11-12.json: feed rows and models pricingDesc read 2026-11-12: 17 / 11.3 credits = 0.085 / 0.0565 USD per billed second at 720p without / with video input",
         "rationale": "Kling 4.0 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (docs callback examples are non-Flash copies), and the billed recording confirms the no-video cell."
+      },
+      {
+        "key": "kling-4.5-preview/text-to-video",
+        "variant": "480p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/kling-4-5-preview-text-to-video-2026-12-27.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the product page read 2026-12-27: 11.8 / 44.2 credits = 0.059 / 0.221 USD per output second at 480p / 1080p, sound included",
+        "rationale": "Kling 4.5 Preview was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture, and the billed recording confirms the 480p cell."
+      },
+      {
+        "key": "kling-4.5-preview/text-to-video",
+        "variant": "1080p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/kling-4-5-preview-text-to-video-2026-12-27.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the product page read 2026-12-27: 11.8 / 44.2 credits = 0.059 / 0.221 USD per output second at 480p / 1080p, sound included",
+        "rationale": "Kling 4.5 Preview was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture, and the billed recording confirms the 480p cell."
       },
       {
         "key": "kling-4.5-preview/image-to-video",

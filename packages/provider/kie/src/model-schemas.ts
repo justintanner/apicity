@@ -47,6 +47,7 @@ import {
   Kling40ResolutionSchema,
   Kling40FlashResolutionSchema,
   Kling45PreviewAspectRatioSchema,
+  Kling45PreviewTextToVideoAspectRatioSchema,
   Kling45PreviewResolutionSchema,
   KlingOmniAspectRatioSchema,
   KlingOmniResolutionSchema,
@@ -2075,6 +2076,37 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         description:
           "Optional first-frame image URL, mentioned as @first_frame; without it the request is text-to-video",
       },
+    },
+  },
+
+  // https://docs.kie.ai/market/kling/v4-5-preview-text-to-video
+  "kling-4.5-preview/text-to-video": {
+    type: "video",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 52000,
+        description:
+          "Describe what to show or avoid. For mixed prompts, English characters / 52,000 + other characters / 20,000 must be at most one.",
+      },
+      aspect_ratio: {
+        type: "string",
+        enum: Kling45PreviewTextToVideoAspectRatioSchema.options,
+        default: "auto",
+        description:
+          "With auto, KIE follows the aspect ratio in the prompt or uses 16:9.",
+      },
+      resolution: kling45PreviewResolutionField,
+      duration: {
+        type: "integer",
+        minimum: 3,
+        maximum: 45,
+        description:
+          "Output seconds, 3-45. No default: omitted, the model takes the length the prompt states or makes 30 s, and that length is billed",
+      },
+      draft: kling45PreviewDraftField,
     },
   },
 

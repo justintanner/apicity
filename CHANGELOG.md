@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **kie**: MAGI-2 image-to-video, `magi-2/image-to-video` on `api.v1.jobs.createTask` (`i2v` #7 in the frontier registry, now served by WaveSpeed, fal and KIE). It animates `first_frame_url`, optionally to `last_frame_url`, into a 4–30 s 1080p video with sound. `@apicity/cost` prices it at $0.088/s. The recorded 4 s clip billed 70.4 credits ($0.352) (ac-q90ngj).
+
 - KIE now generates video with sound from text using `kling-4.5-preview/text-to-video` on `api.v1.jobs.createTask`. The `t2v` frontier lists KIE alongside fal and MachGen for Kling 4.5 Preview. A 3 s clip at 480p costs $0.177. Set both `resolution` and `duration` to avoid a 30 s clip at 1080p ($6.63) when the prompt gives no length. (ac-lfrhsj).
 
 - **kie**: Kling 4.5 Preview reference-to-video, `kling-4.5-preview/reference-to-video` on `api.v1.jobs.createTask` (`r2v` #1 in the frontier registry, now served by fal and KIE). It renders a 3–45 s video with sound from a required `prompt` (1–20,000 characters) and 1–9 reference images (`image_urls`, named `@image_1`…`@image_9` in array order) across six fixed aspect ratios (`16:9` default, no `auto`) at `480p` or `1080p`. `@apicity/cost` prices it at $0.059/s (`480p`) and $0.221/s (`1080p`); reference images add nothing. Send `resolution` and `duration`: without them KIE makes a 1080p video as long as the prompt states, or 10 s when it states none ($2.21; `draft: true` always makes 10 s when `duration` is omitted). The recorded 3 s `480p` `9:16` clip billed 35.4 credits ($0.177) (ac-fl3ig6).

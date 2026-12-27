@@ -1989,6 +1989,36 @@ documented 16:9 default, with AAC stereo sound: send `ratio` when the shape
 matters. See KIE's
 [Muse Video 2.0](https://docs.kie.ai/market/muse/video-2-0.md) page.
 
+## MAGI-2 image-to-video
+
+`magi-2/image-to-video` (Sand.ai's MAGI-2) animates `first_frame_url` as
+`prompt` describes, in 1080p with sound. Both fields are required.
+`last_frame_url` sets the frame the video ends on, `duration` is 4-30
+whole seconds (default 5), `generate_audio: false` makes a silent video at
+the same price, and `seed` is 0-2147483647. Frames are public JPG, PNG or
+WEBP URLs up to 30 MB.
+
+```typescript
+const magiTask = await kie.post.api.v1.jobs.createTask({
+  model: "magi-2/image-to-video",
+  input: {
+    first_frame_url: "https://example.com/first-frame.jpg",
+    prompt: "He turns and holds up one palm. Sound: light rain.",
+    duration: 4,
+  },
+});
+
+console.log(magiTask.data?.taskId);
+```
+
+Each second of output costs 17.6 credits ($0.088). The recorded 4 s clip
+cost 70.4 credits ($0.352) and took 146 s to render; KIE advises polling
+for at least 660 s. There is no `aspect_ratio` field: the video follows the
+first frame, but not to the pixel. An 895x1120 (4:5) frame gave a
+1248x1664 (3:4) video. See KIE's
+[MAGI-2 Image-to-Video](https://docs.kie.ai/market/magi-2/image-to-video.md)
+page.
+
 ## Real-world example: Kling 3.0 Turbo createTask payloads
 
 KIE's Kling 3.0 Turbo Quick Start exposes two createTask slugs:

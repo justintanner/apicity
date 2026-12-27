@@ -1,0 +1,76 @@
+{
+  "capturedAt": "2026-12-27",
+  "source": "https://kie.ai/magi-2?model=magi-2%2Fimage-to-video",
+  "models": ["magi-2/image-to-video"],
+  "basis": "KIE lists magi-2/image-to-video (MAGI-2, Sand AI) on GET /api/v1/models with a docs page and one feed row billed per second of output video at 1080p, its only resolution. Before ac-q90ngj wrapped the id, check:kie-feed-drift reported the row as NOT COMPARED (no pricing key). The feed, the models API pricingDesc, the free price endpoint and the product page agree. The feed row carries no falPrice.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-27T13:53:37.431Z",
+    "rows": [
+      {
+        "modelDescription": "MAGI-2, image to video, 1080p",
+        "interfaceType": "video",
+        "provider": "Sand AI",
+        "creditPrice": "17.6",
+        "creditUnit": "per second",
+        "usdPrice": "0.088",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/magi-2?model=magi-2%2Fimage-to-video",
+        "discountPrice": false
+      }
+    ],
+    "recheckedAt": "2026-12-27"
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-27",
+    "entries": [
+      {
+        "model": "magi-2/image-to-video",
+        "slug": "magi-2/image-to-video",
+        "title": "MAGI-2 Image to Video",
+        "provider": "Sand AI",
+        "taskType": ["Image to Video"],
+        "pricingDesc": "MAGI-2 Image to Video: 17.6 credits ($0.088) per second of 1080p video, audio included.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/magi-2/image-to-video/price",
+    "fetchedAt": "2026-12-27",
+    "pricingDesc": "MAGI-2 Image to Video: 17.6 credits ($0.088) per second of 1080p video, audio included.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "product_page": {
+    "url": "https://kie.ai/magi-2",
+    "fetchedAt": "2026-12-27",
+    "quote": "MAGI-2 is billed per second of generated video, at the same per-second rate on all three endpoints. Turning audio on or off and adding reference images, videos or audio do not change the rate, and failed tasks are not charged."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/magi-2/image-to-video.md",
+    "fetchedAt": "2026-12-27",
+    "resolution": {
+      "enum": ["1080p"],
+      "default": "1080p"
+    },
+    "duration": {
+      "minimum": 4,
+      "maximum": 30,
+      "default": 5
+    },
+    "quote": "Video length in seconds: any whole number from 4 to 30. Billed per second of video.",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/magi-2/image-to-video/schema",
+    "note": "The page names the billing unit and no rate; the free schema endpoint returns the same input fields, enums and limits."
+  },
+  "recorded_bill": {
+    "recording": "kie/magi-2-image-to-video",
+    "taskId": "d16391f44cf745f10b8f0427e2909539",
+    "completedAt": "2026-12-27T18:07:11Z",
+    "input": {
+      "duration": 4
+    },
+    "creditsConsumed": 70.4,
+    "usd": 0.352,
+    "note": "4 x 17.6 credits; the account balance fell by the same 70.4 credits. The clip runs 4.24 s and bills the 4 s asked for."
+  }
+}

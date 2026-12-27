@@ -754,6 +754,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Muse Video 2.0 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture.",
   },
+  {
+    key: "magi-2/image-to-video",
+    variant: "1080p",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/magi-2-image-to-video-2026-12-27.json: the feed row "MAGI-2, image to video, 1080p", the GET /api/v1/models pricingDesc, GET /api/v1/models/magi-2/image-to-video/price and the product page read 2026-12-27: 17.6 credits = 0.088 USD per second of output video at 1080p, with or without sound',
+    rationale:
+      "MAGI-2 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture, and the billed recording confirms it.",
+  },
   ...["480p", "720p"].map((variant) => ({
     key: "longcat/avatar-1-6",
     variant,

@@ -628,6 +628,9 @@ describe("apicity frontier", () => {
     expect(text).toMatch(/^6\s+Dreamina Seedance 2\.5\s+1158\s/m);
     expect(text).toMatch(/^7\s+MAGI-2\s+1156\s/m);
     expect(text).toMatch(
+      /^7\s+MAGI-2\s+1156\s+kie\s+api\.v1\.jobs\.createTask\s+magi-2\/image-to-video\s+0\.088 USD\/s\s/m
+    );
+    expect(text).toMatch(
       /^8\s+Bach 1\.0 Pro\s+1150\s+bach\s+api\.vdr\.video\.v2\s+Bach-1\.0-Pro\s/m
     );
     expect(text).not.toMatch(/^\d+\s+Kling 4\.0\s/m);

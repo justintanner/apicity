@@ -68,6 +68,8 @@ import {
   Qwen21BackgroundSchema,
   Qwen21OutputFormatSchema,
   Qwen21ResolutionSchema,
+  SunoMusicGenerateInputSchema,
+  SunoMusicModelSchema,
   Wan27VideoEditDurationValues,
   ViduQ4ResolutionSchema,
   ViduQ4ReferenceAspectRatioSchema,
@@ -7606,7 +7608,7 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
-  // https://docs.kie.ai/suno-api/generate-music (Suno V6 on createTask)
+  // https://docs.kie.ai/suno-api/generate-music (Suno on createTask)
   "ai-music-api/generate": {
     type: "audio",
     fields: {
@@ -7624,9 +7626,8 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
       model: {
         type: "string",
         required: true,
-        enum: ["V6", "V6_MINI", "V6_WILD"],
-        description:
-          "Suno version: V6 (richest), V6_MINI (fast) or V6_WILD (boldest)",
+        enum: SunoMusicModelSchema.options,
+        description: SunoMusicGenerateInputSchema.shape.model.description,
       },
       prompt: {
         type: "string",
@@ -7689,18 +7690,18 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
       persona_model: {
         type: "string",
         enum: ["style_persona", "voice_persona"],
-        description: "Persona model",
+        description:
+          SunoMusicGenerateInputSchema.shape.persona_model.description,
       },
       duration: {
         type: "number",
         minimum: 10,
         maximum: 360,
-        description:
-          "Custom mode only; target length in seconds (else the model chooses)",
+        description: SunoMusicGenerateInputSchema.shape.duration.description,
       },
       max_mode: {
         type: "boolean",
-        description: "Custom mode only; Max Mode bills 2x credits",
+        description: SunoMusicGenerateInputSchema.shape.max_mode.description,
       },
       image_urls: {
         type: "array",
@@ -7722,8 +7723,7 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
       midi_urls: {
         type: "array",
         maxItems: 1,
-        description:
-          "Simple mode only; 1 MIDI URL (KIE switches other models to V6_WILD)",
+        description: SunoMusicGenerateInputSchema.shape.midi_urls.description,
         items: { type: "string" },
       },
     },

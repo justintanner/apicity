@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Map Suno v6.1 to KIE `ai-music-api/generate` on the `music-instrumental` and `music-vocal` frontiers. The existing per-request prices apply to `V6_1` at $0.06 by default and $0.12 with Max Mode (ac-d1ymn4).
+
 - Price fal `mureka/v9.6/generate/song` (`POST mureka.v9p6.generate.song`, slug `mureka`, display `"Mureka V9.6"`) from the model card and pricing API read 2026-12-28: $0.15 per song with `lyrics` and $0.50 from a `prompt` alone, times `num_outputs` (1–3). The frontier registry maps the `music-vocal` #1 row to it. The recorded lyrics-mode call billed `x-fal-billable-units: 30` at $0.005, $0.15, the same as the estimate (ac-x1571b).
 
 - Price KIE `nvidia/nemotron-3-5-transcribe` (Nemotron 3.5 Transcribe, NVIDIA) at 0.005 credits ($0.000025) per decoded input second — matching the public feed row's 0.3 credits ($0.0015) per minute, `GET /api/v1/models` `pricingDesc`, `GET /api/v1/models/nvidia/nemotron-3-5-transcribe/price` and `https://kie.ai/nemotron-3-5-transcribe` (`asOf: "2026-12-28"`, slug `nemotron3p5transcribe`, display `Nemotron 3.5 Transcribe`). Word timestamps, speaker labels and translation are included at no extra cost; callers declare audio length in `costHints.durationSeconds` (omission fails closed). `extractActual` reads `resultObject.duration` from KIE `recordInfo` responses alongside `creditsConsumed`, and `check:kie-feed-drift` converts `"per minute"` rows to per-second rates and compares the row against `nvidia/nemotron-3-5-transcribe`. The recorded 5.95 s `dialog.mp3` call billed 0.03 credits ($0.00015; wallet 7180.18 → 7180.15) (ac-af0cra).

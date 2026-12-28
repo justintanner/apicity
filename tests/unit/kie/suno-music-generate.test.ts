@@ -3,14 +3,16 @@ import {
   CreateTaskRequestSchema,
   SunoGenerateRequestSchema,
   SunoMusicGenerateRequestSchema,
+  SunoMusicModelSchema,
 } from "@apicity/kie/zod";
 import { CREATE_TASK_GUARDS } from "../../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../../packages/provider/kie/src/model-schemas";
 import { computeEstimate } from "../../../packages/provider/cost/src/compute";
 
-// Contract: https://docs.kie.ai/suno-api/generate-music (read 2026-12-11) and
-// GET /api/v1/models/ai-music-api/generate/schema (read 2026-12-12).
+// Contract: https://docs.kie.ai/suno-api/generate-music and
+// GET /api/v1/models/ai-music-api/generate/schema (read 2026-12-28).
 const model = "ai-music-api/generate" as const;
+const versions = ["V6", "V6_MINI", "V6_WILD", "V6_1"] as const;
 const schema = SunoMusicGenerateRequestSchema;
 
 const custom = (input: Record<string, unknown>) => ({
@@ -59,12 +61,20 @@ describe("Suno music on createTask (ai-music-api/generate)", () => {
     ).toEqual([]);
   });
 
-  it.each(["V6", "V6_MINI", "V6_WILD", "V7", "V6_PRO", "V5_5"])(
+  it.each([...versions, "V7", "V6_PRO", "V5_5"])(
     "accepts the Suno version %s",
     (version) => {
       expect(messages(custom({ model: version }))).toEqual([]);
     }
   );
+
+  it("keeps V6_1 for a simple-mode MIDI reference", () => {
+    const request = simple({
+      model: "V6_1",
+      midi_urls: ["https://example.com/riff.mid"],
+    });
+    expect(CreateTaskRequestSchema.parse(request)).toEqual(request);
+  });
 
   it.each(["v6", "V6-MINI", "V6_mini", "chirp-hawk", ""])(
     "rejects the version %j",
@@ -268,10 +278,15 @@ describe("Suno music on createTask (ai-music-api/generate)", () => {
   it("describes the input in modelInputSchemas", () => {
     const fields = modelInputSchemas[model].fields;
     expect(modelInputSchemas[model].type).toBe("audio");
+    expect(SunoMusicModelSchema.options).toEqual(versions);
     expect(fields.model).toMatchObject({
       required: true,
-      enum: ["V6", "V6_MINI", "V6_WILD"],
+      enum: versions,
     });
+    expect(fields.midi_urls?.description).toContain("V6_1");
+    expect(fields.style?.maxLength).toBe(1000);
+    expect(fields.lyrics?.maxLength).toBe(5000);
+    expect(fields.title?.maxLength).toBe(80);
     expect(fields.custom_mode?.required).toBe(true);
     expect(fields.instrumental?.required).toBe(true);
     expect(fields.duration).toMatchObject({ minimum: 10, maximum: 360 });
@@ -282,7 +297,7 @@ describe("Suno music on createTask (ai-music-api/generate)", () => {
     expect(messages(custom({ max_mode: true }))).toEqual([]);
   });
 
-  it.each(["V6", "V6_MINI", "V6_WILD"])(
+  it.each(versions)(
     "prices a %s request at 0.06 USD, and Max Mode at 0.12",
     (version) => {
       const estimate = computeEstimate({

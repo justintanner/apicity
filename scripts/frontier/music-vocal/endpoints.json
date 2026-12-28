@@ -15,7 +15,14 @@
       "note": "Describe the style in prompt and supply the sung lines in lyrics. Omit lyrics for an instrumental. One flat price per song."
     }
   ],
-  "Suno v6.1": [],
+  "Suno v6.1": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "ai-music-api/generate",
+      "note": "Set input.model to \"V6_1\" and input.instrumental to false."
+    }
+  ],
   "Suno v6": [
     {
       "provider": "kie",

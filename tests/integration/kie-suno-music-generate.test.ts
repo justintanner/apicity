@@ -2,14 +2,14 @@ import { describe, it, expect, afterEach } from "vitest";
 import {
   setupPolly,
   teardownPolly,
-  getPollyMode,
+  lastExchangeWasLive,
+  mintKieCreateTaskOtp,
+  TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
 
-// Contract: https://docs.kie.ai/suno-api/generate-music (read 2026-12-11).
-// Suno V6 on createTask: model "ai-music-api/generate", version in input.model.
+// Contract: https://docs.kie.ai/suno-api/generate-music (read 2026-12-28).
 describe("kie ai-music-api/generate integration", () => {
   let ctx: PollyContext;
 
@@ -17,11 +17,22 @@ describe("kie ai-music-api/generate integration", () => {
     await teardownPolly(ctx);
   });
 
-  it(
-    "should create a 10 s custom-mode V6 instrumental task and poll to completion",
+  it.each([
+    {
+      model: "V6",
+      title: "Test",
+      setup: () => setupPolly("kie/suno-music-generate"),
+    },
+    {
+      model: "V6_1",
+      title: "V6.1 Test",
+      setup: () => setupPolly("kie/suno-music-generate-v6-1"),
+    },
+  ] as const)(
+    "should create a 10 s custom-mode $model instrumental task and poll to completion",
     { timeout: 900_000 },
-    async () => {
-      ctx = setupPolly("kie/suno-music-generate");
+    async ({ model, title, setup }) => {
+      ctx = setup();
 
       const provider = createKie({
         paygate: { secret: TEST_PAYGATE_SECRET },
@@ -33,8 +44,8 @@ describe("kie ai-music-api/generate integration", () => {
         input: {
           custom_mode: true,
           instrumental: true,
-          model: "V6",
-          title: "Test",
+          model,
+          title,
           style: "ambient piano",
           duration: 10,
         },
@@ -47,7 +58,6 @@ describe("kie ai-music-api/generate integration", () => {
       expect(task.code).toBe(200);
       expect(task.data?.taskId).toBeTruthy();
 
-      const pollDelay = getPollyMode() === "replay" ? 0 : 5000;
       const taskId = task.data!.taskId;
       let state = "waiting";
       let data: Record<string, unknown> | undefined;
@@ -58,14 +68,15 @@ describe("kie ai-music-api/generate integration", () => {
           data = info.data as Record<string, unknown> | undefined;
           break;
         }
-        if (pollDelay) await new Promise((r) => setTimeout(r, pollDelay));
+        if (lastExchangeWasLive(ctx.polly.recordingName)) {
+          await new Promise((r) => setTimeout(r, 5000));
+        }
       }
 
       expect(state).toBe("success");
       expect(data?.taskId).toBe(taskId);
       expect(data?.model).toBe("ai-music-api/generate");
-      // One request returns two tracks. duration is a target: the recorded
-      // pair ran 11.36 s and 13.2 s for duration 10.
+      // One request returns two tracks. The requested duration is a target.
       const result = JSON.parse(String(data?.resultJson)) as {
         data?: Array<{ audio_url?: string; duration?: number }>;
       };
@@ -74,9 +85,7 @@ describe("kie ai-music-api/generate integration", () => {
         expect(track.audio_url).toMatch(/^https:\/\//);
         expect(track.duration).toBeGreaterThanOrEqual(10);
       }
-      // The recorded bill: 12 credits ($0.06) per request, charged at
-      // submission (every generating poll already shows 12.0). The wallet
-      // fell 11293.87 -> 11281.87 on 2026-12-12.
+      // Both tracks together cost 12 credits ($0.06) without Max Mode.
       expect(data?.creditsConsumed).toBe(12);
     }
   );

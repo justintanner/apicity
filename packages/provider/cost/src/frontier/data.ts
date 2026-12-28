@@ -3037,7 +3037,14 @@ export const FRONTIER = {
         creator: "Suno",
         score: 1150,
         elo: 1150,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "ai-music-api/generate",
+            note: 'Set input.model to "V6_1" and input.instrumental to false.',
+          },
+        ],
       },
       {
         rank: 4,
@@ -3174,7 +3181,14 @@ export const FRONTIER = {
         creator: "Suno",
         score: 1148,
         elo: 1148,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "ai-music-api/generate",
+            note: 'Set input.model to "V6_1" and input.instrumental to true.',
+          },
+        ],
       },
       {
         rank: 2,

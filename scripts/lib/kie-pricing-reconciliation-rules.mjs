@@ -799,6 +799,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Nemotron 3.5 Transcribe was added after the frozen September catalog; this live per-second rate (equivalent to 0.3 credits = $0.0015 per minute in the feed) is backed by the dated supplemental feed capture.",
   },
+  {
+    key: "bytedance/seed-audio-1-5-text-to-audio",
+    variant: "",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/bytedance-seed-audio-1-5-text-to-audio-2026-12-28.json: the feed row "Seed Audio 1.5, text to audio, output audio" (0.45 credits = $0.00225 per second), GET /api/v1/models pricingDesc, GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price and https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio read 2026-12-28',
+    rationale:
+      "Seed Audio 1.5 Text to Audio was added after the frozen September catalog; this live per-second output audio rate is backed by the dated supplemental feed capture.",
+  },
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,
@@ -1271,6 +1280,14 @@ const FAMILY_MAPPING_RULES = Object.freeze([
   // with no model query and omits the `nvidia/` vendor prefix from its feed
   // description.
   [/^nemotron-3-5-transcribe(?:\s*,|$)/i, "nvidia/nemotron-3-5-transcribe"],
+  // Seed Audio 1.5 Text to Audio anchors with ?model=bytedance%2Fseed-audio-1-5-text-to-audio;
+  // this rule keeps the exact mapping even if an anchor query is ever omitted,
+  // while leaving sibling rows (video dubbing, video to audio, audio separation)
+  // untouched.
+  [
+    /^seed audio 1\.5,\s*text to audio\b/i,
+    "bytedance/seed-audio-1-5-text-to-audio",
+  ],
   [/qwen image.*text-to-image/i, "qwen/text-to-image"],
   [/qwen image.*image-to-image/i, "qwen/image-to-image"],
   [/qwen image-edit/i, "qwen/image-edit"],
@@ -1867,6 +1884,13 @@ const PAYLOAD_RULES = Object.freeze([
     matches: (key) => key === "nvidia/nemotron-3-5-transcribe",
     apply: (input) => {
       input.audio_url = "https://example.com/a.mp3";
+    },
+  },
+  {
+    family: "seed-audio-text-to-audio-input",
+    matches: (key) => key === "bytedance/seed-audio-1-5-text-to-audio",
+    apply: (input) => {
+      input.prompt = 'A narrator says: "Hello."';
     },
   },
   {

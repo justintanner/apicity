@@ -427,6 +427,9 @@ export const MODEL_SLUGS = {
     // Audio — NVIDIA speech-to-text
     "nvidia/nemotron-3-5-transcribe": "nemotron3p5transcribe",
 
+    // Audio — ByteDance Seed Audio 1.5
+    "bytedance/seed-audio-1-5-text-to-audio": "seedaudio1p5tta",
+
     // Audio — Suno
     "suno/generate": "suno",
     "suno/extend": "suno",
@@ -1840,6 +1843,8 @@ export const MODEL_DISPLAY = {
     "elevenlabs/text-to-speech-v4-turbo": "Eleven v4 Turbo",
 
     "nvidia/nemotron-3-5-transcribe": "Nemotron 3.5 Transcribe",
+
+    "bytedance/seed-audio-1-5-text-to-audio": "Seed Audio 1.5 Text to Audio",
 
     "suno/generate": "Suno",
     "suno/extend": "Suno Extend",

@@ -81,6 +81,7 @@ import {
   BytedanceV1ProFastImageToVideoRequestSchema,
   BytedanceV1ProImageToVideoRequestSchema,
   BytedanceV1ProTextToVideoRequestSchema,
+  BytedanceSeedAudio15TextToAudioRequestSchema,
   PixverseV6TextToVideoRequestSchema,
   PixverseV6ImageToVideoRequestSchema,
   PixverseV6TransitionRequestSchema,
@@ -454,6 +455,8 @@ export const CREATE_TASK_GUARDS = {
     BytedanceV1ProFastImageToVideoRequestSchema,
   "bytedance/v1-pro-image-to-video": BytedanceV1ProImageToVideoRequestSchema,
   "bytedance/v1-pro-text-to-video": BytedanceV1ProTextToVideoRequestSchema,
+  "bytedance/seed-audio-1-5-text-to-audio":
+    BytedanceSeedAudio15TextToAudioRequestSchema,
   "wan/3-0-video": Wan30VideoRequestSchema,
   "wan/3-0-video-prime": Wan30VideoPrimeRequestSchema,
   "wan/2-7-image-to-video": Wan27ImageToVideoRequestSchema,

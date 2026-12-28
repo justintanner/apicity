@@ -346,7 +346,7 @@ export const KIE_MEDIA_MODELS = [
   "bytedance/seedance-2-6-flash",
   "bytedance/seedance-2-mini",
   // ByteDance non-Seedance createTask models — enum-only (Seedance alias is
-  // product-anchored; seedream/v1-* ids do not match it).
+  // product-anchored; seedream, v1-* and seed-audio-* ids do not match it).
   "bytedance/seedream",
   "bytedance/seedream-v4-edit",
   "bytedance/seedream-v4-text-to-image",
@@ -355,6 +355,8 @@ export const KIE_MEDIA_MODELS = [
   "bytedance/v1-pro-fast-image-to-video",
   "bytedance/v1-pro-image-to-video",
   "bytedance/v1-pro-text-to-video",
+  // Docs: https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio
+  "bytedance/seed-audio-1-5-text-to-audio",
   "wan/3-0-video",
   "wan/3-0-video-prime",
   "wan/2-7-image-to-video",
@@ -5097,6 +5099,85 @@ export const BytedanceV1ProTextToVideoRequestSchema = z.object({
   model: z.literal("bytedance/v1-pro-text-to-video"),
   callBackUrl: z.string().optional(),
   input: BytedanceV1ProTextToVideoInputSchema,
+});
+
+// Seed Audio 1.5 Text to Audio (ByteDance) — speech, dialogue, sound effects
+// and music on POST /api/v1/jobs/createTask.
+// Docs: https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio
+// (read 2026-12-28; matches
+// GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/schema).
+// Prompt must contain the exact spoken words in quotes; prompts with only
+// sound effects or music are rejected. Optional reference_audio_urls (up to 6
+// MP3/WAV voices) and reference_image_url (one scene image) are mutually
+// exclusive. Strict input rejects sibling-only fields (video_url, audio_url,
+// target_language, even empty strings) before transport.
+export const BytedanceSeedAudio15OutputFormatSchema = z.enum(["mp3", "wav"]);
+
+export const BytedanceSeedAudio15MediaUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/.+/i, "Expected a public http(s) URL");
+
+const BYTEDANCE_SEED_AUDIO_15_QUOTED_SPEECH_RE =
+  /"[^"]*\S[^"]*"|\u201c[^\u201d]*\S[^\u201d]*\u201d|\u300c[^\u300d]*\S[^\u300d]*\u300d|\u300e[^\u300f]*\S[^\u300f]*\u300f|\u00ab[^\u00bb]*\S[^\u00bb]*\u00bb/;
+
+export const BytedanceSeedAudio15TextToAudioInputSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(10000)
+      .describe(
+        'Required. Up to 10,000 characters. Must contain the exact words to be spoken in quotes (e.g. `A narrator says: "Hello."`); prompts with only music or sound effects are rejected. Describe speaker, emotion, pace, sound effects, music, or an optional timeline'
+      ),
+    reference_audio_urls: z
+      .array(BytedanceSeedAudio15MediaUrlSchema)
+      .min(1)
+      .max(6)
+      .optional()
+      .describe(
+        "Optional. Up to 6 public http(s) reference voice URLs (MP3 or WAV, 2-30 s and up to 15 MB each, 180 s total). Cannot be combined with reference_image_url"
+      ),
+    reference_image_url: BytedanceSeedAudio15MediaUrlSchema.optional().describe(
+      "Optional. One public http(s) reference image URL for the scene (JPEG, PNG, WEBP, BMP, TIFF, GIF, HEIC or HEIF; under 10 MB, 300-6000 px per side, aspect ratio 0.4-2.5). Cannot be combined with reference_audio_urls"
+    ),
+    output_format: BytedanceSeedAudio15OutputFormatSchema.default(
+      "mp3"
+    ).describe("Optional. Output audio format: mp3 (default) or wav"),
+  })
+  .strict()
+  .superRefine((input, ctx) => {
+    if (!BYTEDANCE_SEED_AUDIO_15_QUOTED_SPEECH_RE.test(input.prompt)) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "bytedance/seed-audio-1-5-text-to-audio prompt must include the exact words to be spoken in quotes (prompts with only music or sound effects are rejected)",
+        path: ["prompt"],
+      });
+    }
+    if (
+      input.reference_audio_urls !== undefined &&
+      input.reference_image_url !== undefined
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "bytedance/seed-audio-1-5-text-to-audio cannot combine reference_audio_urls with reference_image_url (these fields are mutually exclusive)",
+        path: ["reference_image_url"],
+      });
+    }
+  });
+
+export const BytedanceSeedAudio15TextToAudioRequestSchema = z.object({
+  model: z.literal("bytedance/seed-audio-1-5-text-to-audio"),
+  callBackUrl: z.string().url().optional(),
+  input: BytedanceSeedAudio15TextToAudioInputSchema,
+});
+
+// The finished task's resultJson carries resultUrls with one audio file in the
+// selected output_format.
+export const BytedanceSeedAudio15TextToAudioTaskResultJsonSchema = z.object({
+  resultUrls: z.array(z.string().url()).min(1),
 });
 
 export const NanoBanana2RequestSchema = z.object({
@@ -13245,6 +13326,7 @@ export const MediaGenerationRequestSchema = z.union([
   BytedanceV1ProFastImageToVideoRequestSchema,
   BytedanceV1ProImageToVideoRequestSchema,
   BytedanceV1ProTextToVideoRequestSchema,
+  BytedanceSeedAudio15TextToAudioRequestSchema,
   Wan30VideoRequestSchema,
   Wan30VideoPrimeRequestSchema,
   Wan27ImageToVideoRequestSchema,
@@ -14157,6 +14239,26 @@ export type BytedanceV1ProTextToVideoRequestInput =
   BytedanceV1ProTextToVideoRequest;
 export type BytedanceV1ProTextToVideoParsedRequest = z.output<
   typeof BytedanceV1ProTextToVideoRequestSchema
+>;
+export type BytedanceSeedAudio15OutputFormat = z.infer<
+  typeof BytedanceSeedAudio15OutputFormatSchema
+>;
+export type BytedanceSeedAudio15TextToAudioInput = z.input<
+  typeof BytedanceSeedAudio15TextToAudioInputSchema
+>;
+export type BytedanceSeedAudio15TextToAudioParsedInput = z.output<
+  typeof BytedanceSeedAudio15TextToAudioInputSchema
+>;
+export type BytedanceSeedAudio15TextToAudioRequest = z.input<
+  typeof BytedanceSeedAudio15TextToAudioRequestSchema
+>;
+export type BytedanceSeedAudio15TextToAudioRequestInput =
+  BytedanceSeedAudio15TextToAudioRequest;
+export type BytedanceSeedAudio15TextToAudioParsedRequest = z.output<
+  typeof BytedanceSeedAudio15TextToAudioRequestSchema
+>;
+export type BytedanceSeedAudio15TextToAudioTaskResultJson = z.infer<
+  typeof BytedanceSeedAudio15TextToAudioTaskResultJsonSchema
 >;
 export type NanoBanana2Request = z.input<typeof NanoBanana2RequestSchema>;
 export type NanoBanana2RequestInput = NanoBanana2Request;

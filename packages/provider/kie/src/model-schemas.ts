@@ -1,5 +1,6 @@
 import type { KieMediaModel, ModelInputSchema } from "./types";
 import {
+  BytedanceSeedAudio15OutputFormatSchema,
   ElevenLabsTextToDialogueStabilityContract,
   Ltx25AspectRatioSchema,
   Ltx25FastResolutionSchema,
@@ -4330,6 +4331,46 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         default: false,
         description:
           "When false, content filtering is disabled (documented default false)",
+      },
+    },
+  },
+
+  // https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio
+  // Billing follows the actual output audio length (0.45 credits / $0.00225
+  // per second), so there is no duration field to describe.
+  "bytedance/seed-audio-1-5-text-to-audio": {
+    type: "audio",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 10000,
+        description:
+          'Text-to-audio prompt (1-10,000 chars). Must include the exact words to be spoken in quotes (e.g. `A narrator says: "Hello."`); prompts with only music or sound effects are rejected',
+      },
+      reference_audio_urls: {
+        type: "array",
+        maxItems: 6,
+        description:
+          "Optional. Up to 6 public http(s) reference voice URLs (MP3 or WAV, 2-30 s and up to 15 MB each, 180 s total). Mutually exclusive with reference_image_url",
+        items: {
+          type: "string",
+          pattern: "^https?://.+",
+          description: "Public http(s) URL of a reference MP3 or WAV voice",
+        },
+      },
+      reference_image_url: {
+        type: "string",
+        pattern: "^https?://.+",
+        description:
+          "Optional. One public http(s) reference image URL for the scene (JPEG, PNG, WEBP, BMP, TIFF, GIF, HEIC or HEIF; under 10 MB, 300-6000 px per side, aspect ratio 0.4-2.5). Mutually exclusive with reference_audio_urls",
+      },
+      output_format: {
+        type: "string",
+        enum: BytedanceSeedAudio15OutputFormatSchema.options,
+        default: "mp3",
+        description: "Output audio format: mp3 (default) or wav",
       },
     },
   },

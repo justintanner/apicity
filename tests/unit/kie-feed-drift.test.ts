@@ -1954,6 +1954,25 @@ describe("KIE feed drift", () => {
       ]);
     });
 
+    it("compares the combined 1K / 2K Muse Image 2.0 row once per output", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/muse-image-2-0-2026-12-28.json"
+      );
+      expect(rows).toHaveLength(1);
+      expect(await reportFor(rows)).toMatchObject({
+        compared: 1,
+        same: 1,
+        differ: [],
+        notCompared: [],
+      });
+      const moved = await reportFor(
+        rows.map((row) => ({ ...row, creditPrice: "2", usdPrice: "0.01" }))
+      );
+      expect(moved.differ).toMatchObject([
+        { key: "muse/image-2-0", variant: "", tableUsd: 0.005 },
+      ]);
+    });
+
     // ac-zhzaxp wraps muse/video-2-0. Its one feed row, "Muse Video 2.0,
     // video generation, 720p", prices a generated second at 720p, the
     // model's only resolution, and compares with the 720p cell through the

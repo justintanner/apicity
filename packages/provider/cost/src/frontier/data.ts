@@ -501,6 +501,11 @@ export const FRONTIER = {
         elo: 1186,
         endpoints: [
           {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "muse/image-2-0",
+          },
+          {
             provider: "machgen",
             dotPath: "api.v0.generate",
             modelId: "Muse-Image-2.0",

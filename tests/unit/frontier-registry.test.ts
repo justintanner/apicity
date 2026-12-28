@@ -2089,7 +2089,21 @@ describe("frontier image snapshots", () => {
     ).toBe(false);
   });
 
-  it("maps Muse Image 2 to WaveSpeed alongside MachGen for text-to-image", () => {
+  it("maps Muse Image 2 to KIE and WaveSpeed alongside MachGen for text-to-image", () => {
+    expect(frontier("t2i")).toContainEqual(
+      expect.objectContaining({
+        rank: 8,
+        model: "Muse Image 2",
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "muse/image-2-0",
+        price: expect.objectContaining({
+          unit: "images",
+          min: 0.005,
+          max: 0.005,
+        }),
+      })
+    );
     expect(t2i.endpointMap["Muse Image 2"]).toContainEqual({
       provider: "wavespeed",
       dotPath: "api.v3.meta.museImage2.textToImage",

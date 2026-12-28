@@ -105,6 +105,7 @@ export const MODEL_SLUGS = {
     "happywan/video": "hw",
     "happywan/video-prime": "hwp",
 
+    "muse/image-2-0": "musei2",
     // Video — Muse Video 2.0 (Meta): one id for every usage, the model fal
     // and WaveSpeed sell as meta/muse-video-2/*, so their slug.
     "muse/video-2-0": "musev2",
@@ -1596,6 +1597,7 @@ export const MODEL_DISPLAY = {
     "happyhorse-1-1/reference-to-video": "HappyHorse 1.1",
     "happywan/video": "HappyWan",
     "happywan/video-prime": "HappyWan Prime",
+    "muse/image-2-0": "Muse Image 2",
     "muse/video-2-0": "Muse Video 2",
     "magi-2/image-to-video": "MAGI-2",
 

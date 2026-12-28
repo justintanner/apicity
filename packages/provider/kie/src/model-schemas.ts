@@ -52,6 +52,9 @@ import {
   KlingOmniAspectRatioSchema,
   KlingOmniResolutionSchema,
   Magi2ResolutionSchema,
+  MuseImage20AspectRatioSchema,
+  MuseImage20OutputFormatSchema,
+  MuseImage20ResolutionSchema,
   MiniMaxH3FixedAspectRatioSchema,
   MiniMaxH3ImageAspectRatioSchema,
   MiniMaxH3ImageOutputFormatSchema,
@@ -1202,6 +1205,57 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
   "happywan/video-prime": {
     type: "video",
     fields: happyWanVideoPrimeFields,
+  },
+  // https://docs.kie.ai/market/muse/image-2-0
+  "muse/image-2-0": {
+    type: "image",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 32000,
+        description:
+          "Describe the image or edit. Name references @Image1 through @Image10 in array order (case-sensitive)",
+      },
+      aspect_ratio: {
+        type: "string",
+        enum: MuseImage20AspectRatioSchema.options,
+        default: "auto",
+        description:
+          "Output shape. With auto the model chooses the shape and ignores resolution",
+      },
+      resolution: {
+        type: "string",
+        enum: MuseImage20ResolutionSchema.options,
+        default: "1K",
+        description:
+          "Size for a specific aspect_ratio. Both sizes cost one credit",
+      },
+      image_size: {
+        type: "string",
+        pattern: "^[0-9]+x[0-9]+$",
+        description:
+          "Exact WxH overrides aspect_ratio and resolution. Ratio from 1:4 to 4:1, 262,144-4,608,000 pixels after rounding each side up to a multiple of 16",
+      },
+      images: {
+        type: "array",
+        minItems: 1,
+        maxItems: 10,
+        items: {
+          type: "string",
+          description: "Public HTTP(S) URL of a JPEG, PNG or WebP image",
+        },
+        description:
+          "Supply one image to edit or up to ten to combine. Omit for text to image",
+      },
+      output_format: {
+        type: "string",
+        enum: MuseImage20OutputFormatSchema.options,
+        default: "webp",
+        description: "File format for the single output image",
+      },
+    },
   },
   // https://docs.kie.ai/market/muse/video-2-0
   "muse/video-2-0": {

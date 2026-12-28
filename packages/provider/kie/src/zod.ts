@@ -489,8 +489,9 @@ export const KIE_MEDIA_MODELS = [
   // https://docs.kie.ai/market/happywan/.
   "happywan/video",
   "happywan/video-prime",
-  // Muse (Meta) — enum-only vendor (one model id for every usage). Docs under
+  // Muse (Meta) — enum-only vendor, one image id and one video id. Docs under
   // https://docs.kie.ai/market/muse/.
+  "muse/image-2-0",
   "muse/video-2-0",
   // MAGI-2 (Sand.ai) — enum-only vendor (one version, no alias grammar). Docs
   // under https://docs.kie.ai/market/magi-2/.
@@ -5755,6 +5756,84 @@ export const HappyWanVideoPrimeRequestSchema = z
     addHappyWanVideoPrimeIssues(value.input, ctx);
   });
 
+const MuseHttpUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/.+/i, "Expected a public http(s) URL");
+
+const MusePromptSchema = z
+  .string()
+  .min(1)
+  .max(32000)
+  .regex(/\S/, "prompt cannot be blank");
+
+// Muse Image 2.0 (Meta). https://docs.kie.ai/market/muse/image-2-0
+// The exact dimensions determine the ratio. Only the pixel budget uses
+// the dimensions rounded up to 16-pixel blocks.
+function validMuseImageSize(size: string): boolean {
+  const [width, height] = size.split("x").map(Number);
+  const pixels = Math.ceil(width / 16) * Math.ceil(height / 16) * 256;
+  return (
+    pixels >= 262144 &&
+    pixels <= 4608000 &&
+    width <= 4 * height &&
+    height <= 4 * width
+  );
+}
+
+export const MuseImage20AspectRatioSchema = z.enum([
+  "auto",
+  "1:1",
+  "2:3",
+  "3:2",
+  "3:4",
+  "4:3",
+  "4:5",
+  "5:4",
+  "9:16",
+  "16:9",
+  "21:9",
+  "1:4",
+  "4:1",
+]);
+export const MuseImage20ResolutionSchema = z.enum(["1K", "2K"]);
+export const MuseImage20OutputFormatSchema = z.enum(["webp", "png", "jpeg"]);
+
+// KIE rejects any extra input field (including n and model) with 422.
+export const MuseImage20InputSchema = z.strictObject({
+  prompt: MusePromptSchema.describe(
+    "Describe the image or edit in 1-32,000 characters. Refer to images as @Image1 through @Image10 in array order (case-sensitive)"
+  ),
+  aspect_ratio: MuseImage20AspectRatioSchema.default("auto").describe(
+    "Output shape. With auto the model chooses the shape and ignores resolution"
+  ),
+  resolution: MuseImage20ResolutionSchema.default("1K").describe(
+    "Output size for a specific aspect_ratio. Both sizes cost one credit"
+  ),
+  image_size: z
+    .string()
+    .regex(/^[0-9]+x[0-9]+$/)
+    .refine(
+      validMuseImageSize,
+      "Expected WxH with a ratio from 1:4 to 4:1 and 262,144-4,608,000 pixels after rounding each side up to a multiple of 16"
+    )
+    .optional()
+    .describe(
+      "Exact pixel dimensions such as 1280x720. Overrides aspect_ratio and resolution"
+    ),
+  images: z
+    .array(MuseHttpUrlSchema)
+    .min(1)
+    .max(10)
+    .optional()
+    .describe(
+      "Public HTTP(S) URLs of JPEG, PNG or WebP images. Supply one to edit or up to ten to combine"
+    ),
+  output_format: MuseImage20OutputFormatSchema.default("webp").describe(
+    "File format for the single output image"
+  ),
+});
+
 // Muse Video 2.0 (Meta). Docs: https://docs.kie.ai/market/muse/video-2-0
 // (read 2026-12-18 and again, unchanged, 2026-12-19; the free
 // GET /api/v1/models/muse/video-2-0/schema matches). One model id covers four
@@ -5771,11 +5850,6 @@ export const HappyWanVideoPrimeRequestSchema = z
 // videos' 30 s total is documented only: the request carries no lengths.
 // KIE bills each second of generated video; sound and reference media are
 // included (product page, 2026-12-19).
-const MuseVideo20HttpUrlSchema = z
-  .string()
-  .url()
-  .regex(/^https?:\/\/.+/i, "Expected a public http(s) URL");
-
 export const MuseVideo20RatioSchema = z.enum([
   "16:9",
   "9:16",
@@ -5787,20 +5861,12 @@ export const MuseVideo20RatioSchema = z.enum([
 ]);
 
 export const MuseVideo20InputSchema = z.object({
-  prompt: z
-    .string()
-    .min(1)
-    .max(32000)
-    .regex(/\S/, "prompt cannot be blank")
-    .describe(
-      'What happens in the clip (1-32,000 characters, not blank). Name reference media as @Image1, @Video1, @Audio1 (numbered from 1 in array order, case-sensitive), e.g. "use @Image1 as the first frame" for image to video. With previous_video, call it "the previous video" and describe only what happens next'
-    ),
+  prompt: MusePromptSchema.describe(
+    'What happens in the clip (1-32,000 characters, not blank). Name reference media as @Image1, @Video1, @Audio1 (numbered from 1 in array order, case-sensitive), e.g. "use @Image1 as the first frame" for image to video. With previous_video, call it "the previous video" and describe only what happens next'
+  ),
   reference_images: z
     .array(
-      z.union([
-        MuseVideo20HttpUrlSchema,
-        z.object({ image_url: MuseVideo20HttpUrlSchema }),
-      ])
+      z.union([MuseHttpUrlSchema, z.object({ image_url: MuseHttpUrlSchema })])
     )
     .max(20)
     .optional()
@@ -5809,10 +5875,7 @@ export const MuseVideo20InputSchema = z.object({
     ),
   reference_videos: z
     .array(
-      z.union([
-        MuseVideo20HttpUrlSchema,
-        z.object({ video_url: MuseVideo20HttpUrlSchema }),
-      ])
+      z.union([MuseHttpUrlSchema, z.object({ video_url: MuseHttpUrlSchema })])
     )
     .max(5)
     .optional()
@@ -5821,10 +5884,7 @@ export const MuseVideo20InputSchema = z.object({
     ),
   reference_audios: z
     .array(
-      z.union([
-        MuseVideo20HttpUrlSchema,
-        z.object({ audio_url: MuseVideo20HttpUrlSchema }),
-      ])
+      z.union([MuseHttpUrlSchema, z.object({ audio_url: MuseHttpUrlSchema })])
     )
     .max(5)
     .optional()
@@ -5832,10 +5892,7 @@ export const MuseVideo20InputSchema = z.object({
       'Reference audio, up to 5 clips (WAV, MP3, OGG, FLAC or M4A), each a public http(s) URL or {"audio_url": "..."}, named @Audio1, @Audio2, ... in the prompt (a voice or music)'
     ),
   previous_video: z
-    .union([
-      MuseVideo20HttpUrlSchema,
-      z.object({ video_url: MuseVideo20HttpUrlSchema }),
-    ])
+    .union([MuseHttpUrlSchema, z.object({ video_url: MuseHttpUrlSchema })])
     .optional()
     .describe(
       'The shot to continue from, a public http(s) URL or {"video_url": "..."}. The result is a new clip that picks up from its last frame, not the two joined. Can be combined with reference media'
@@ -5887,34 +5944,61 @@ const MUSE_VIDEO_20_TAG_LISTS = {
   Audio: "reference_audios",
 } as const;
 
+// Both Muse models number references from one in array order. Only
+// Muse Video has audio and video lists.
+function checkMuseReferences(
+  request:
+    | { model: "muse/image-2-0"; input: MuseImage20ParsedInput }
+    | { model: "muse/video-2-0"; input: MuseVideo20ParsedInput },
+  ctx: z.RefinementCtx
+) {
+  for (const match of request.input.prompt.matchAll(
+    /@(Image|Video|Audio)(\d+)/g
+  )) {
+    const kind = match[1] as keyof typeof MUSE_VIDEO_20_TAG_LISTS;
+    let field: string;
+    let count: number;
+    let hint = "";
+    if (request.model === "muse/image-2-0") {
+      if (kind !== "Image") continue;
+      field = "images";
+      count = request.input.images?.length ?? 0;
+    } else {
+      const key = MUSE_VIDEO_20_TAG_LISTS[kind];
+      field = key;
+      count = request.input[key]?.length ?? 0;
+      if (
+        kind === "Video" &&
+        request.input.previous_video !== undefined &&
+        count === 0
+      )
+        hint = '; call previous_video "the previous video", not @Video1';
+    }
+    const index = Number(match[2]);
+    if (index >= 1 && index <= count) continue;
+    ctx.addIssue({
+      code: "custom",
+      message: `${request.model} prompt names ${match[0]}, but ${field} has ${count} item${count === 1 ? "" : "s"} (tags count from 1 in array order)${hint}`,
+      path: ["input", "prompt"],
+    });
+  }
+}
+
+export const MuseImage20RequestSchema = z
+  .object({
+    model: z.literal("muse/image-2-0"),
+    callBackUrl: z.string().url().optional(),
+    input: MuseImage20InputSchema,
+  })
+  .superRefine(checkMuseReferences);
+
 export const MuseVideo20RequestSchema = z
   .object({
     model: z.literal("muse/video-2-0"),
     callBackUrl: z.string().url().optional(),
     input: MuseVideo20InputSchema,
   })
-  .superRefine((value, ctx) => {
-    // Upstream: the @ImageN / @VideoN / @AudioN tags "must match the arrays
-    // you send", counting from 1. A tag past the end of its list (or naming
-    // a list that was not sent) points at nothing.
-    const { input } = value;
-    for (const match of input.prompt.matchAll(/@(Image|Video|Audio)(\d+)/g)) {
-      const kind = match[1] as keyof typeof MUSE_VIDEO_20_TAG_LISTS;
-      const index = Number(match[2]);
-      const field = MUSE_VIDEO_20_TAG_LISTS[kind];
-      const count = input[field]?.length ?? 0;
-      if (index >= 1 && index <= count) continue;
-      const hint =
-        kind === "Video" && input.previous_video !== undefined && count === 0
-          ? '; call previous_video "the previous video", not @Video1'
-          : "";
-      ctx.addIssue({
-        code: "custom",
-        message: `muse/video-2-0 prompt names ${match[0]}, but ${field} has ${count} item${count === 1 ? "" : "s"} (tags count from 1 in array order)${hint}`,
-        path: ["input", "prompt"],
-      });
-    }
-  });
+  .superRefine(checkMuseReferences);
 
 // ---------------------------------------------------------------------------
 // MAGI-2 (Sand.ai) createTask models
@@ -12921,6 +13005,7 @@ export const MediaGenerationRequestSchema = z.union([
   Ltx25ProImageToVideoRequestSchema,
   HappyWanVideoRequestSchema,
   HappyWanVideoPrimeRequestSchema,
+  MuseImage20RequestSchema,
   MuseVideo20RequestSchema,
   Magi2ImageToVideoRequestSchema,
   LongcatAvatar16RequestSchema,
@@ -15236,6 +15321,21 @@ export type HappyWanVideoPrimeRequestInput = HappyWanVideoPrimeRequest;
 export type HappyWanVideoPrimeParsedRequest = z.output<
   typeof HappyWanVideoPrimeRequestSchema
 >;
+export type MuseImage20AspectRatio = z.infer<
+  typeof MuseImage20AspectRatioSchema
+>;
+export type MuseImage20Resolution = z.infer<typeof MuseImage20ResolutionSchema>;
+export type MuseImage20OutputFormat = z.infer<
+  typeof MuseImage20OutputFormatSchema
+>;
+export type MuseImage20Input = z.input<typeof MuseImage20InputSchema>;
+export type MuseImage20ParsedInput = z.output<typeof MuseImage20InputSchema>;
+export type MuseImage20Request = z.input<typeof MuseImage20RequestSchema>;
+export type MuseImage20RequestInput = MuseImage20Request;
+export type MuseImage20ParsedRequest = z.output<
+  typeof MuseImage20RequestSchema
+>;
+
 export type MuseVideo20Ratio = z.infer<typeof MuseVideo20RatioSchema>;
 export type MuseVideo20Input = z.input<typeof MuseVideo20InputSchema>;
 export type MuseVideo20ParsedInput = z.output<typeof MuseVideo20InputSchema>;

@@ -1,0 +1,49 @@
+{
+  "capturedAt": "2026-12-28",
+  "source": "https://kie.ai/muse-image-2?model=muse%2Fimage-2-0",
+  "models": ["muse/image-2-0"],
+  "basis": "KIE returns one image per task for generation, editing and combining references. The live feed groups 1K and 2K in one row. Both free model reads confirm the same price per output.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-28T14:01:39.821Z",
+    "rows": [
+      {
+        "modelDescription": "Muse Image 2.0, text to image, 1K / 2K",
+        "interfaceType": "image",
+        "provider": "Meta",
+        "creditPrice": "1",
+        "creditUnit": "per image",
+        "usdPrice": "0.005",
+        "falPrice": "0.01",
+        "discountRate": 50,
+        "anchor": "https://kie.ai/muse-image-2?model=muse%2Fimage-2-0",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-28",
+    "entries": [
+      {
+        "model": "muse/image-2-0",
+        "slug": "muse/image-2-0",
+        "title": "Muse Image 2.0",
+        "provider": "Meta",
+        "taskType": ["Text to Image", "Image to Image"],
+        "pricingDesc": "Muse Image 2.0 costs 1 credit ($0.005) per image at any resolution (1K or 2K) - 50% below official pricing. Failed generations are not charged.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/muse/image-2-0/price",
+    "fetchedAt": "2026-12-28",
+    "pricingDesc": "Muse Image 2.0 costs 1 credit ($0.005) per image at any resolution (1K or 2K) - 50% below official pricing. Failed generations are not charged.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/muse/image-2-0",
+    "fetchedAt": "2026-12-28",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/muse/image-2-0/schema",
+    "note": "The model uses one task id for all three uses. A custom image_size overrides both aspect_ratio and resolution. Failed tasks incur no charge."
+  }
+}

@@ -2822,6 +2822,15 @@ export const kie: Record<string, ModelPricing> = {
     "2026-12-18"
   ),
 
+  // Muse Image 2.0 returns one image, including edits and composites.
+  // The KIE feed and /api/v1/models/muse/image-2-0/price agree on one
+  // credit for both 1K and 2K, regardless of the reference count.
+  "muse/image-2-0": flatImagePricePage(
+    0.005,
+    "https://kie.ai/muse-image-2?model=muse%2Fimage-2-0",
+    "2026-12-28",
+    () => 1
+  ),
   // Muse Video 2.0 (Meta): 6 credits ($0.03) per second of generated video at
   // 720p, its only resolution, from the feed row "Muse Video 2.0, video
   // generation, 720p" (anchor https://kie.ai/muse-video-2?model=muse%2Fvideo-2-0)

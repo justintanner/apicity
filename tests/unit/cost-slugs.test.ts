@@ -188,6 +188,12 @@ describe("MODEL_SLUGS", () => {
     expect(
       MODEL_DISPLAY.wavespeed["bytedance/seedance-2.5-flash/motion-control"]
     ).toBe("Seedance 2.5 Flash Motion Control");
+    expect(MODEL_SLUGS.kie["muse/image-2-0"]).toBe(
+      MODEL_SLUGS.machgen["Muse-Image-2.0"]
+    );
+    expect(MODEL_DISPLAY.kie["muse/image-2-0"]).toBe(
+      MODEL_DISPLAY.machgen["Muse-Image-2.0"]
+    );
     expect(MODEL_SLUGS.wavespeed["meta/muse-image-2/text-to-image"]).toBe(
       MODEL_SLUGS.machgen["Muse-Image-2.0"]
     );

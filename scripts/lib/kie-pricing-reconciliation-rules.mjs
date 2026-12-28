@@ -746,6 +746,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
       "PixVerse V7 reference-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture.",
   })),
   {
+    key: "muse/image-2-0",
+    variant: "",
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/muse-image-2-0-2026-12-28.json records the live feed, GET /api/v1/models and GET /api/v1/models/muse/image-2-0/price. All three list 1 credit ($0.005) per image for both 1K and 2K.",
+    rationale:
+      "Muse Image 2.0 joined the catalog after the September snapshot. The dated feed row covers both resolutions at one flat rate.",
+  },
+  {
     key: "muse/video-2-0",
     variant: "720p",
     status: "pricing-only",

@@ -506,6 +506,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/cost` refreshes the December 28, 2026 text-to-speech (`tts`) rankings. Gradium TTS enters at #6 (1325 Elo) with no mapped endpoint and Sonic 3.6 leaves the top ten; StepAudio 3 TTS (#7, 1311) moves ahead of MOSS-TTS-2.0-Pro-Preview (#8, 1310) and all ten scores update. Endpoint coverage remains 4 of 10 models with all existing mappings unchanged (ac-vewgoe).
+
 - `@apicity/wavespeed` and `@apicity/cost` add optional `dynamic_range` (`"sdr"` | `"hdr"`, default `"sdr"`, `hdr` requires `resolution: "4k"`) to the three WaveSpeed HappyWan Prime routes mapped on the frontier boards (`api.v3.alibaba.happywanPrime.{textToVideo,imageToVideo,referenceToVideo}`); the other five `happywanPrime` routes (`imageToVideoSpicy`, `videoEdit`, `videoExtend`, `motionControl`, `talkingAvatar`) and all plain `happywan` routes stay unchanged. `@apicity/cost` prices 4K HDR output at $0.59/s list (+$0.08/s over 4K SDR $0.51/s; reference-video input on `reference-to-video` stays at $0.31/s with the 45 s cap), fails closed on `hdr` below `4k` or unknown values, moves each row's `asOf` to `2026-12-26`, and refreshes `docs/frontier.md` (`0.07-0.59 USD/s`). Verified with zero spend against WaveSpeed's 2026-12-26 model catalog, model pages, and free quotes (ac-ckdzcb).
 
 - `@apicity/cost` refreshes the December 26, 2026 voice cloning (`tts-clone`) rankings. Seed TTS 3.0 rises to #3 (1235 Elo) and Qwen-Audio-3.1-TTS-Flash moves to #4 (1221 Elo). Endpoint coverage remains 4 of 10 models (ac-i713j2).

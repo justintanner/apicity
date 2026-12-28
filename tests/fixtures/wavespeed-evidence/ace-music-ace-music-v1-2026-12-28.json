@@ -1,0 +1,107 @@
+{
+  "asOf": "2026-12-28",
+  "model": "ace-music/ace-music-v1",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/ace-music/ace-music-v1",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "duration": {
+        "description": "Target length in seconds. The song can run a few seconds shorter or longer. If not specified, the model chooses a length that suits the lyrics.",
+        "maximum": 360,
+        "minimum": 30,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "lyrics": {
+        "description": "The words to sing, one line per sung line, with section tags such as [Verse] and [Chorus]. Leave it empty for an instrumental.",
+        "maxLength": 5000,
+        "type": "string",
+        "x-rows": 8,
+        "x-ui-component": "textarea"
+      },
+      "output_format": {
+        "default": "mp3",
+        "description": "The format of the output audio.",
+        "enum": ["mp3", "wav", "flac"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "The style of the song: genre, mood, lead instruments, tempo, and the singer's gender and delivery. English works best.",
+        "maxLength": 2000,
+        "type": "string",
+        "x-ui-component": "textarea"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": ["prompt", "lyrics", "duration", "output_format"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/ace-music/ace-music-v1",
+  "page": {
+    "model_uuid": "ace-music/ace-music-v1",
+    "base_price": 150000,
+    "min_price": 150000,
+    "discount_rate": 100,
+    "variable_price": false,
+    "price_unit": "run",
+    "price_inputs": []
+  },
+  "llmsPricing": "Every song costs $0.15, whatever its length and format.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "instrumental with defaults",
+      "inputs": {
+        "prompt": "Warm acoustic folk, fingerpicked guitar"
+      },
+      "price": 0.15,
+      "discounted_price": 0.15
+    },
+    {
+      "case": "recorded vocal",
+      "inputs": {
+        "prompt": "Warm indie folk, fingerpicked acoustic guitar, brushed snare and a soft female vocal",
+        "lyrics": "[Verse]\nRain taps the awning, the last bus rolls by\nI fold up the map and follow the sky",
+        "duration": 30,
+        "output_format": "mp3"
+      },
+      "price": 0.15,
+      "discounted_price": 0.15
+    },
+    {
+      "case": "long vocal in FLAC",
+      "inputs": {
+        "prompt": "Warm acoustic folk",
+        "lyrics": "[Verse]\nI fold up the map and follow the sky",
+        "duration": 360,
+        "output_format": "flac"
+      },
+      "price": 0.15,
+      "discounted_price": 0.15
+    },
+    {
+      "case": "instrumental in WAV",
+      "inputs": {
+        "prompt": "Bright solo piano",
+        "lyrics": "",
+        "duration": 360,
+        "output_format": "wav"
+      },
+      "price": 0.15,
+      "discounted_price": 0.15
+    }
+  ],
+  "validation": {
+    "inputs": {
+      "prompt": "Warm acoustic folk",
+      "output_format": "ogg"
+    },
+    "status": 400,
+    "response": {
+      "code": 400,
+      "message": "Invalid request body: field \"output_format\" must be one of [\"mp3\", \"wav\", \"flac\"], got string \"ogg\"; please use one of the allowed values"
+    }
+  }
+}

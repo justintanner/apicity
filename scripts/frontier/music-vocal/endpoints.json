@@ -1,6 +1,13 @@
 {
   "Mureka V9.6": [],
-  "ACE Music v1": [],
+  "ACE Music v1": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.aceMusic.aceMusicV1",
+      "pricingKey": "ace-music/ace-music-v1",
+      "note": "Describe the style in prompt and supply the sung lines in lyrics. Omit lyrics for an instrumental. One flat price per song."
+    }
+  ],
   "Suno v6": [
     {
       "provider": "kie",

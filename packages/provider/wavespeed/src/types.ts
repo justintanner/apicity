@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type {
+  WaveSpeedAceMusicAceMusicV1RequestSchema,
   WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,
@@ -233,6 +234,22 @@ export interface WaveSpeedPredictionResponse {
   message: string;
   data: WaveSpeedPrediction;
   [key: string]: unknown;
+}
+
+export type WaveSpeedAceMusicAceMusicV1Request = z.input<
+  typeof WaveSpeedAceMusicAceMusicV1RequestSchema
+>;
+
+/** Poll `api.v3.predictions.result` for the generated song URL. */
+export interface WaveSpeedAceMusicAceMusicV1Method {
+  (
+    request: WaveSpeedAceMusicAceMusicV1Request,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAceMusicAceMusicV1RequestSchema;
+}
+export interface WaveSpeedAceMusicNamespace {
+  aceMusicV1: WaveSpeedAceMusicAceMusicV1Method;
 }
 
 export type WaveSpeedAlibabaWan3p0TextToVideoRequest = z.input<
@@ -2606,6 +2623,7 @@ export interface WaveSpeedMetaNamespace {
 }
 export interface WaveSpeedV3Namespace {
   predictions: WaveSpeedPredictionsNamespace;
+  aceMusic: WaveSpeedAceMusicNamespace;
   alibaba: WaveSpeedAlibabaNamespace;
   heygen: WaveSpeedHeygenNamespace;
   minimax: WaveSpeedMinimaxNamespace;

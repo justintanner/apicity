@@ -1301,6 +1301,7 @@ export const MODEL_SLUGS = {
     "gpt-image-2": "gi2",
   },
   wavespeed: {
+    "ace-music/ace-music-v1": "acemusicv1",
     "alibaba/wan-3.0/text-to-video": "wan3p0",
     "alibaba/wan-3.0-prime/text-to-video": "wan3p0p",
     "heygen/video-1.0/image-to-video": "heygenvideo",
@@ -2762,6 +2763,7 @@ export const MODEL_DISPLAY = {
     "gpt-image-2": "GPT Image 2",
   },
   wavespeed: {
+    "ace-music/ace-music-v1": "ACE Music v1",
     "alibaba/wan-3.0/text-to-video": "Wan 3.0",
     "alibaba/wan-3.0-prime/text-to-video": "Wan 3.0 Prime",
     "heygen/video-1.0/image-to-video": "HeyGen Video",

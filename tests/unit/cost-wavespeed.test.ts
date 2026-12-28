@@ -9,6 +9,7 @@ import {
   PRICING,
 } from "@apicity/cost";
 import type { CostHints } from "@apicity/cost";
+import aceMusic from "../fixtures/wavespeed-evidence/ace-music-ace-music-v1-2026-12-28.json";
 
 const estimate = (
   endpoint: string,
@@ -17,6 +18,36 @@ const estimate = (
 ) => computeEstimate({ provider: "wavespeed", endpoint, payload, costHints });
 
 const PROMPT = "A red paper boat drifts across a calm pond at sunrise.";
+
+describe("wavespeed ace-music/ace-music-v1", () => {
+  it("bills one generation at the published flat rate", () => {
+    expect(aceMusic.page).toMatchObject({
+      base_price: 150000,
+      variable_price: false,
+      price_unit: "run",
+      price_inputs: [],
+    });
+    expect(PRICING.wavespeed[aceMusic.model]).toMatchObject({
+      unit: "generations",
+      source: { url: aceMusic.pageUrl, asOf: aceMusic.asOf },
+    });
+    expect(
+      classifyEndpoint("wavespeed", "POST", "api.v3.aceMusic.aceMusicV1")
+    ).toBe("expensive");
+  });
+
+  it.each(aceMusic.quotes)(
+    "matches the quote for $case",
+    ({ inputs, price, discounted_price }) => {
+      expect(price).toBe(aceMusic.page.base_price / 1_000_000);
+      expect(discounted_price).toBe(price);
+      expect(estimate(aceMusic.model, inputs)).toMatchObject({
+        usd: price,
+        warnings: [],
+      });
+    }
+  );
+});
 
 describe("wavespeed alibaba/wan-3.0/text-to-video", () => {
   const model = "alibaba/wan-3.0/text-to-video";

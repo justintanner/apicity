@@ -677,6 +677,15 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.aceMusic.aceMusicV1",
+    },
+    tier: "expensive",
+    rationale: "One song costs $0.15 regardless of length, lyrics or format",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.kwaivgi.klingImageV4p0.longImage",
     },
     tier: "expensive",

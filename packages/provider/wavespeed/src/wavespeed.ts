@@ -1,6 +1,7 @@
 import { attachExamples } from "./example";
 import { WaveSpeedError } from "./types";
 import type {
+  WaveSpeedAceMusicAceMusicV1Request,
   WaveSpeedAlibabaHappyhorse1p0VideoEditRequest,
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequest,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequest,
@@ -166,6 +167,7 @@ import type {
   WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequest,
 } from "./types";
 import {
+  WaveSpeedAceMusicAceMusicV1RequestSchema,
   WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,
@@ -428,6 +430,24 @@ export function createWaveSpeed(
               signal
             );
           },
+        },
+        aceMusic: {
+          // POST https://api.wavespeed.ai/api/v3/ace-music/ace-music-v1
+          // Docs: https://wavespeed.ai/models/ace-music/ace-music-v1
+          aceMusicV1: Object.assign(
+            async (
+              body: WaveSpeedAceMusicAceMusicV1Request,
+              signal?: AbortSignal
+            ) => {
+              return request<WaveSpeedPredictionResponse>(
+                "POST",
+                "/api/v3/ace-music/ace-music-v1",
+                body,
+                signal
+              );
+            },
+            { schema: WaveSpeedAceMusicAceMusicV1RequestSchema }
+          ),
         },
         alibaba: {
           wan3p0: {

@@ -13,6 +13,37 @@ export const WaveSpeedPredictionStatusSchema = z.enum([
   "deleted",
 ]);
 
+// ace-music/ace-music-v1, from WaveSpeed's model schema (2026-12-28).
+export const WaveSpeedAceMusicAceMusicV1RequestSchema = z.strictObject({
+  prompt: z
+    .string()
+    .min(1)
+    .max(2000)
+    .describe(
+      "Describe the music style, instruments, tempo and vocal delivery."
+    ),
+  lyrics: z
+    .string()
+    .max(5000)
+    .optional()
+    .describe(
+      "Write one sung line per line, with optional section tags such as [Verse]. Omit lyrics or leave them empty for an instrumental."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(30)
+    .max(360)
+    .optional()
+    .describe(
+      "Target length in seconds, from 30 to 360. If omitted, the model chooses a length to fit the lyrics."
+    ),
+  output_format: z
+    .enum(["mp3", "wav", "flac"])
+    .optional()
+    .describe("Audio format. WaveSpeed defaults to mp3."),
+});
+
 // alibaba/wan-3.0/text-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0TextToVideoRequestSchema = z.object({

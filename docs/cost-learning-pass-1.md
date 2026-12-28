@@ -406,6 +406,17 @@ micros, half of 349200.
 | -------- | ------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kie      | `bytedance/seedance-2-6-flash` | NO-ACTION | Old capture (12-23), billed 110 credits ($0.55) at the regular 27.5 credits/s rate before KIE's 20% promotion until 2027-01-31T16:00:00Z. The feed today prints the table's 22 credits/s promo rate |
 
+- **MachGen repriced Kling 4.5 Preview on 2026-12-28.** The public pricebook
+  moved `Kling-v4.5-preview` from version 1 (49000 / 197000 micros/s, no
+  Generation Credit) to version 2 (66000 / 246000 micros/s, 15% Generation
+  Credit). The two 2026-12-23 recordings billed 147000 micros for 3 s at 480p,
+  which was the rate that day. The table keeps the new gross rate, and those
+  bills stay listed:
+
+| Provider | Model                | Verdict   | Why                                                                                                                                                                                                                                             |
+| -------- | -------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| machgen  | `Kling-v4.5-preview` | NO-ACTION | Old capture (12-23), billed 147000 micros ($0.147) at 0.049/s before the public pricebook moved Kling-v4.5-preview to 66000 / 246000 micros/s ($0.066 / $0.246) with a 15% Generation Credit. The pricebook today prints the table's gross rate |
+
 ## What keeps this honest
 
 `tests/unit/cost-recording-accuracy.test.ts` holds every committed call with a stated

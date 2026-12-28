@@ -75,7 +75,7 @@ const pricebookAsOf: Record<string, string> = {
   "Seedance-2.5-Flash": "2026-11-25",
   "Kling-v4": "2026-12-17",
   "Seedance-2.6": "2026-12-23",
-  "Kling-v4.5-preview": "2026-12-23",
+  "Kling-v4.5-preview": "2026-12-28",
   "Muse-Image-2.0": "2026-12-23",
   "Eleven-v4": "2026-12-18",
   "Fish-S3-Pro": "2026-12-18",
@@ -449,7 +449,7 @@ describe("MachGen pricing", () => {
     priced.add("Kling-v4");
     // Priced from the 2026-12-23 pricebook (machgen-seedance-2-6.test.ts).
     priced.add("Seedance-2.6");
-    // Priced from the 2026-12-23 pricebook (machgen-kling-v4-5-preview.test.ts).
+    // Priced from the 2026-12-28 pricebook (machgen-kling-v4-5-preview.test.ts).
     priced.add("Kling-v4.5-preview");
     // Priced from the 2026-12-23 pricebook (machgen-muse-image-2.test.ts).
     priced.add("Muse-Image-2.0");

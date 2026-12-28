@@ -770,15 +770,16 @@ export const machgen: Record<string, ModelPricing> = {
     [videoInput, height],
     { ...pricebookSource, asOf: "2026-12-23" }
   ),
-  // Public pricebook, read 2026-12-23: 49000 / 197000 micros per second at
-  // 480p / 1080p, with no audio or task-type axis, no promotion and no
-  // Generation Credit. A Smart length bills the delivered seconds rounded up
-  // (MachGen's docs: a 5.04 s draft bills 6 s); a fixed length bills as asked
-  // (a 480p 3 s T2V delivered 3.041 s and billed 147000 micros).
+  // Public pricebook, re-read 2026-12-28 (version 2): 66000 / 246000
+  // micros per second at 480p / 1080p, with no audio or task-type axis and no
+  // promotion. Gross, before the rows' 15% Generation Credit. A Smart length
+  // bills the delivered seconds rounded up (MachGen's docs: a 5.04 s draft
+  // bills 6 s); a fixed length bills as asked. The 2026-12-23 recordings
+  // billed 49000 micros/s with no Generation Credit.
   "Kling-v4.5-preview": {
-    ...flat({ "480": 0.049, "1080": 0.197 }, [height], {
+    ...flat({ "480": 0.066, "1080": 0.246 }, [height], {
       ...pricebookSource,
-      asOf: "2026-12-23",
+      asOf: "2026-12-28",
     }),
     units: (p, hints) => {
       const s = seconds(p, hints);

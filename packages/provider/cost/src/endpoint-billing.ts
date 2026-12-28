@@ -752,6 +752,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "units",
+      source: {
+        url: "https://fal.ai/models/mureka/v9.6/generate/instrumental",
+        asOf: "2026-12-28",
+      },
+    },
+    ["POST mureka.v9p6.generate.instrumental"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "seconds",
       source: {
         url: "https://fal.ai/models/kling/v4.5-preview/text-to-video",

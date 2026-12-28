@@ -193,6 +193,8 @@ import {
   FalMurekaApiGenerateSongResponse,
   FalMurekaV9p6GenerateSongRequest,
   FalMurekaV9p6GenerateSongResponse,
+  FalMurekaV9p6GenerateInstrumentalRequest,
+  FalMurekaV9p6GenerateInstrumentalResponse,
   FalMurekaApiGenerateInstrumentalResponse,
   FalMurekaApiGenerateLyricsRequest,
   FalMurekaApiGenerateLyricsResponse,
@@ -769,6 +771,7 @@ import {
   FalMurekaApiGeneratePodcastRequestSchema,
   FalMurekaApiGenerateSongRequestSchema,
   FalMurekaV9p6GenerateSongRequestSchema,
+  FalMurekaV9p6GenerateInstrumentalRequestSchema,
   FalMurekaApiGenerateInstrumentalRequestSchema,
   FalMurekaApiGenerateLyricsRequestSchema,
   FalMireloAiSfx2p0VideoToVideoRequestSchema,
@@ -4414,6 +4417,18 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/mureka/v9.6/generate/instrumental
+  // Docs: https://fal.ai/models/mureka/v9.6/generate/instrumental/api
+  const murekaV9p6GenerateInstrumental = jsonBody<
+    FalMurekaV9p6GenerateInstrumentalRequest,
+    FalMurekaV9p6GenerateInstrumentalResponse
+  >(
+    "POST",
+    "/mureka/v9.6/generate/instrumental",
+    FalMurekaV9p6GenerateInstrumentalRequestSchema,
+    { base: runBaseURL }
+  );
+
   // POST https://fal.run/mureka/api/generate/podcast
   // Docs: https://fal.ai/models/mureka/api/generate/podcast/api
   const murekaApiGeneratePodcast = jsonBody<
@@ -5672,6 +5687,9 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/mureka/v9.6/generate/song
           // Docs: https://fal.ai/models/mureka/v9.6/generate/song/api
           song: murekaV9p6GenerateSong,
+          // POST https://fal.run/mureka/v9.6/generate/instrumental
+          // Docs: https://fal.ai/models/mureka/v9.6/generate/instrumental/api
+          instrumental: murekaV9p6GenerateInstrumental,
         },
       },
     },

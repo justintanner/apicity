@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `mureka/v9.6/generate/instrumental` (`POST mureka.v9p6.generate.instrumental`, slug `mureka`, display `"Mureka V9.6 Instrumental"`) from the model card and pricing API read 2026-12-28: a flat $0.15 per track, times `num_outputs` (1–3). The frontier registry maps the `music-instrumental` #3 row to it. The recorded call billed `x-fal-billable-units: 30` at $0.005, $0.15, the same as the estimate (ac-5cvfuf).
+
 - Map Suno v6.1 to KIE `ai-music-api/generate` on the `music-instrumental` and `music-vocal` frontiers. The existing per-request prices apply to `V6_1` at $0.06 by default and $0.12 with Max Mode (ac-d1ymn4).
 
 - Price fal `mureka/v9.6/generate/song` (`POST mureka.v9p6.generate.song`, slug `mureka`, display `"Mureka V9.6"`) from the model card and pricing API read 2026-12-28: $0.15 per song with `lyrics` and $0.50 from a `prompt` alone, times `num_outputs` (1–3). The frontier registry maps the `music-vocal` #1 row to it. The recorded lyrics-mode call billed `x-fal-billable-units: 30` at $0.005, $0.15, the same as the estimate (ac-x1571b).

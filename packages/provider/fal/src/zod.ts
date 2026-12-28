@@ -13724,6 +13724,53 @@ export type FalMurekaV9p6GenerateSongParsedRequest = z.output<
   typeof FalMurekaV9p6GenerateSongRequestSchema
 >;
 
+// Mureka V9.6 instrumental generation, a route of its own with no model field.
+// Pinned to the live queue OpenAPI read on 2026-12-28
+// (sha256 b5358a8d0a88c8ca1ddf9ace74bc457044216c8646a9894b6178759155af6463).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-28
+// confirmed every field bound and enum below. The two refinements restate rules
+// the field descriptions publish; the probes cannot reach them, since a body
+// that fails field validation is never checked against them.
+// Docs: https://fal.ai/models/mureka/v9.6/generate/instrumental/api
+export const FalMurekaV9p6GenerateInstrumentalRequestSchema = z
+  .object({
+    prompt: FalMurekaApiGenerateInstrumentalRequestSchema.shape.prompt,
+    instrumental_id:
+      FalMurekaApiGenerateInstrumentalRequestSchema.shape.instrumental_id,
+    enable_safety_checker:
+      FalMurekaApiGenerateInstrumentalRequestSchema.shape.enable_safety_checker,
+    num_outputs:
+      FalMurekaApiGenerateInstrumentalRequestSchema.shape.num_outputs,
+    output_format:
+      FalMurekaApiGenerateInstrumentalRequestSchema.shape.output_format,
+    duration: z
+      .number()
+      .int()
+      .min(120)
+      .max(300)
+      .nullable()
+      .optional()
+      .describe(
+        "Target instrumental duration in seconds. If omitted, the model determines the duration automatically. The result can be longer than the target. Overrides any duration in the prompt and cannot be combined with instrumental_id."
+      ),
+  })
+  .refine((p) => (p.prompt != null) !== (p.instrumental_id != null), {
+    path: ["prompt"],
+    message: "Provide exactly one of prompt or instrumental_id.",
+  })
+  .refine((p) => p.duration == null || p.instrumental_id == null, {
+    path: ["duration"],
+    message: "Duration cannot be combined with instrumental_id.",
+  });
+export type FalMurekaV9p6GenerateInstrumentalRequest = z.input<
+  typeof FalMurekaV9p6GenerateInstrumentalRequestSchema
+>;
+export type FalMurekaV9p6GenerateInstrumentalRequestInput =
+  FalMurekaV9p6GenerateInstrumentalRequest;
+export type FalMurekaV9p6GenerateInstrumentalParsedRequest = z.output<
+  typeof FalMurekaV9p6GenerateInstrumentalRequestSchema
+>;
+
 // Live OpenAPI checked twice on 2026-10-15; no safety-checker input.
 export const FalMurekaApiGeneratePodcastRequestSchema = z.object({
   conversations: z
@@ -22954,6 +23001,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalMurekaApiGenerateInstrumentalRequestSchema,
   "mureka/api/generate/lyrics": FalMurekaApiGenerateLyricsRequestSchema,
   "mureka/v9.6/generate/song": FalMurekaV9p6GenerateSongRequestSchema,
+  "mureka/v9.6/generate/instrumental":
+    FalMurekaV9p6GenerateInstrumentalRequestSchema,
   "mirelo-ai/sfx2.0/video-to-video": FalMireloAiSfx2p0VideoToVideoRequestSchema,
   "mirelo-ai/sfx2.0/video-to-audio": FalMireloAiSfx2p0VideoToAudioRequestSchema,
   "mirelo-ai/sfx2.0/text-to-audio": FalMireloAiSfx2p0TextToAudioRequestSchema,

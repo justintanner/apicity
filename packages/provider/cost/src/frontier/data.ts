@@ -3211,7 +3211,14 @@ export const FRONTIER = {
         creator: "Mureka",
         score: 1141,
         elo: 1141,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "mureka.v9p6.generate.instrumental",
+            pricingKey: "mureka/v9.6/generate/instrumental",
+            note: "Dedicated Mureka 9.6 instrumental route; supply prompt or instrumental_id; flat $0.15 per track (num_outputs 1-3).",
+          },
+        ],
       },
       {
         rank: 4,

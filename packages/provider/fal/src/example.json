@@ -3014,6 +3014,16 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST mureka.v9p6.generate.instrumental": {
+    "source": "fal/mureka-v9p6-generate-instrumental",
+    "payload": {
+      "prompt": "Calm lo-fi hip hop beat with soft piano",
+      "num_outputs": 1,
+      "output_format": "mp3"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST mureka.v9p6.generate.song": {
     "source": "fal/mureka-v9p6-generate-song",
     "payload": {

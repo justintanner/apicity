@@ -5109,8 +5109,8 @@ export const kie: Record<string, ModelPricing> = {
   },
 
   // Suno music generation on createTask: model "ai-music-api/generate", with
-  // the Suno version (V6, V6_MINI or V6_WILD) in input.model. The base rate
-  // is 12 credits ($0.06) per request. input.max_mode true (custom mode
+  // the Suno version in input.model. All versions share the same base rate.
+  // Each request costs 12 credits ($0.06). input.max_mode true (custom mode
   // only) is the Max Mode row KIE published on 2026-12-14: 24 credits
   // ($0.12). A request that omits the flag stays at the base rate, the same
   // figure as the legacy suno/generate row below.

@@ -11421,7 +11421,7 @@ export type SunoModel =
 // Suno generation here and marked the legacy POST /api/v1/generate versions
 // (V4..V5_5) Discontinued; that endpoint and SunoGenerateRequestSchema stay as
 // they are. The input is snake_case, unlike the legacy camelCase body.
-// Docs: https://docs.kie.ai/suno-api/generate-music (read 2026-12-11).
+// Docs: https://docs.kie.ai/suno-api/generate-music (read 2026-12-28).
 //
 // The version grammar extends SunoModelAliasSchema's with an `_`-joined
 // uppercase tier (V6_MINI, V6_WILD), so a later V6_* or V7 id passes without a
@@ -11433,7 +11433,12 @@ export const SunoMusicModelAliasSchema = z
     "Expected a listed model or a Suno version alias (e.g. V6_MINI)"
   );
 
-export const SunoMusicModelSchema = z.enum(["V6", "V6_MINI", "V6_WILD"]);
+export const SunoMusicModelSchema = z.enum([
+  "V6",
+  "V6_MINI",
+  "V6_WILD",
+  "V6_1",
+]);
 
 export const SunoMusicPersonaModelSchema = z.enum([
   "style_persona",
@@ -11469,7 +11474,7 @@ export const SunoMusicGenerateInputSchema = z.object({
     ),
   instrumental: z.boolean().describe("Generate music without vocals"),
   model: SunoMusicModelSchema.or(SunoMusicModelAliasSchema).describe(
-    "V6 (richest), V6_MINI (fast) or V6_WILD (boldest; the only model that reads midi_urls)"
+    "V6 (rich detail), V6_MINI (fast), V6_WILD (bold) or V6_1 (clearer sound, crisper vocals and closer adherence to detailed prompts)"
   ),
   prompt: z
     .string()
@@ -11511,19 +11516,23 @@ export const SunoMusicGenerateInputSchema = z.object({
     .optional()
     .describe("Custom mode only; 0 off to 4 max variation, upstream default 1"),
   persona_id: z.string().optional().describe("Persona ID or Voice ID"),
-  persona_model: SunoMusicPersonaModelSchema.optional(),
+  persona_model: SunoMusicPersonaModelSchema.optional().describe(
+    "Style or voice persona for the V6 and V6_1 families"
+  ),
   duration: z
     .number()
     .min(10)
     .max(360)
     .optional()
     .describe(
-      "Custom mode only; target length in seconds, else the model chooses"
+      "In custom mode on V6 and V6_1 models, target 10-360 seconds or let the model choose"
     ),
   max_mode: z
     .boolean()
     .optional()
-    .describe("Custom mode only; Max Mode bills 2x credits"),
+    .describe(
+      "Max Mode on V6 and V6_1 models costs twice the credits and requires custom mode"
+    ),
   image_urls: z
     .array(z.string().url())
     .max(5)
@@ -11543,7 +11552,7 @@ export const SunoMusicGenerateInputSchema = z.object({
     .max(1)
     .optional()
     .describe(
-      "Simple mode only; 1 MIDI file; KIE switches any other model to V6_WILD"
+      "One MIDI file in simple mode on V6_WILD or V6_1. KIE switches other models to V6_WILD"
     ),
 });
 

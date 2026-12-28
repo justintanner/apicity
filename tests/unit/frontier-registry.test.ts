@@ -231,24 +231,24 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 const I2V_UNMAPPED = ["Utopai X"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1360],
-  [2, "Mistral Voxtral 3.1 TTS", "Mistral", 1348],
-  [3, "Fish Audio S3 Pro", "Fish Audio", 1344],
-  [4, "Eleven v4 Turbo", "ElevenLabs", 1344],
-  [5, "Eleven v4", "ElevenLabs", 1342],
-  [6, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1309],
-  [7, "StepAudio 3 TTS", "StepFun", 1309],
-  [8, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1301],
-  [9, "Simba 3.5", "SpeechifyAI", 1300],
-  [10, "Sonic 3.6", "Cartesia", 1297],
+  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1367],
+  [2, "Mistral Voxtral 3.1 TTS", "Mistral", 1349],
+  [3, "Fish Audio S3 Pro", "Fish Audio", 1346],
+  [4, "Eleven v4 Turbo", "ElevenLabs", 1345],
+  [5, "Eleven v4", "ElevenLabs", 1344],
+  [6, "Gradium TTS", "Gradium", 1325],
+  [7, "StepAudio 3 TTS", "StepFun", 1311],
+  [8, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1310],
+  [9, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1303],
+  [10, "Simba 3.5", "SpeechifyAI", 1302],
 ];
 const TTS_UNMAPPED = [
   "Mistral Voxtral 3.1 TTS",
-  "MOSS-TTS-2.0-Pro-Preview",
+  "Gradium TTS",
   "StepAudio 3 TTS",
+  "MOSS-TTS-2.0-Pro-Preview",
   "Lightning V3.1 Pro (Oct 2026)",
   "Simba 3.5",
-  "Sonic 3.6",
 ];
 
 const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
@@ -2646,7 +2646,7 @@ describe("frontier speech snapshots", () => {
 
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(tts.snapshot.capturedOn).toBe("2026-12-25");
+    expect(tts.snapshot.capturedOn).toBe("2026-12-28");
     expect(ttsClone.snapshot.capturedOn).toBe("2026-12-26");
     expect(
       tts.snapshot.entries.map((entry) => [
@@ -2893,6 +2893,8 @@ describe("frontier speech snapshots", () => {
     // Fish Audio Drama 3 left tts on 2026-12-18; its MachGen endpoint still ships.
     expect(tts.endpointMap["Fish Audio Drama 3"]).toBeUndefined();
     expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toBeUndefined();
+    expect(tts.endpointMap["Sonic 3.6"]).toBeUndefined();
+    expect(tts.endpointMap["Gradium TTS"]).toEqual([]);
     expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toEqual([]);
 
     expect(ttsClone.endpointMap["HeyGen Voice"]).toEqual([
@@ -4804,8 +4806,10 @@ describe("frontier generated registry", () => {
       doc.indexOf("## speech-to-speech (`s2s`)")
     );
     expect(ttsSection).not.toContain("no data yet");
-    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-25");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-28");
     expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-26");
+    expect(ttsSection).toContain("Gradium TTS");
+    expect(ttsSection).not.toContain("Sonic 3.6");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4Turbo`");

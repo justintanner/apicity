@@ -143,7 +143,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-25",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -2576,7 +2576,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-25",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2589,8 +2589,8 @@ export const FRONTIER = {
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
         creator: "Alibaba",
-        score: 1360,
-        elo: 1360,
+        score: 1367,
+        elo: 1367,
         endpoints: [
           {
             provider: "alibaba",
@@ -2609,16 +2609,16 @@ export const FRONTIER = {
         rank: 2,
         model: "Mistral Voxtral 3.1 TTS",
         creator: "Mistral",
-        score: 1348,
-        elo: 1348,
+        score: 1349,
+        elo: 1349,
         endpoints: [],
       },
       {
         rank: 3,
         model: "Fish Audio S3 Pro",
         creator: "Fish Audio",
-        score: 1344,
-        elo: 1344,
+        score: 1346,
+        elo: 1346,
         endpoints: [
           {
             provider: "machgen",
@@ -2632,8 +2632,8 @@ export const FRONTIER = {
         rank: 4,
         model: "Eleven v4 Turbo",
         creator: "ElevenLabs",
-        score: 1344,
-        elo: 1344,
+        score: 1345,
+        elo: 1345,
         endpoints: [
           {
             provider: "fal",
@@ -2661,8 +2661,8 @@ export const FRONTIER = {
         rank: 5,
         model: "Eleven v4",
         creator: "ElevenLabs",
-        score: 1342,
-        elo: 1342,
+        score: 1344,
+        elo: 1344,
         endpoints: [
           {
             provider: "fal",
@@ -2694,42 +2694,42 @@ export const FRONTIER = {
       },
       {
         rank: 6,
-        model: "MOSS-TTS-2.0-Pro-Preview",
-        creator: "MOSS AI",
-        score: 1309,
-        elo: 1309,
+        model: "Gradium TTS",
+        creator: "Gradium",
+        score: 1325,
+        elo: 1325,
         endpoints: [],
       },
       {
         rank: 7,
         model: "StepAudio 3 TTS",
         creator: "StepFun",
-        score: 1309,
-        elo: 1309,
+        score: 1311,
+        elo: 1311,
         endpoints: [],
       },
       {
         rank: 8,
-        model: "Lightning V3.1 Pro (Oct 2026)",
-        creator: "Smallest.ai",
-        score: 1301,
-        elo: 1301,
+        model: "MOSS-TTS-2.0-Pro-Preview",
+        creator: "MOSS AI",
+        score: 1310,
+        elo: 1310,
         endpoints: [],
       },
       {
         rank: 9,
-        model: "Simba 3.5",
-        creator: "SpeechifyAI",
-        score: 1300,
-        elo: 1300,
+        model: "Lightning V3.1 Pro (Oct 2026)",
+        creator: "Smallest.ai",
+        score: 1303,
+        elo: 1303,
         endpoints: [],
       },
       {
         rank: 10,
-        model: "Sonic 3.6",
-        creator: "Cartesia",
-        score: 1297,
-        elo: 1297,
+        model: "Simba 3.5",
+        creator: "SpeechifyAI",
+        score: 1302,
+        elo: 1302,
         endpoints: [],
       },
     ],

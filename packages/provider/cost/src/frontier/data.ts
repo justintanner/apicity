@@ -30,7 +30,7 @@ export const FRONTIER_TYPES = [
     aliases: ["image-editing"],
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-23",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     derived: false,
@@ -192,7 +192,7 @@ export const FRONTIER_TYPES = [
     aliases: ["music", "t2m", "music-vocals"],
     leaderboardId: "AA-Music-Vocal v1.1",
     sourceUrl: "https://artificialanalysis.ai/music/leaderboard/vocals",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks music generation models on tracks with singing or vocal elements, by Elo from blind pairwise comparisons of two tracks generated from the same prompt, judged by validated private evaluators.",
     derived: false,
@@ -208,7 +208,7 @@ export const FRONTIER_TYPES = [
     aliases: ["instrumental", "music-inst"],
     leaderboardId: "AA-Music-Instrumental v1.1",
     sourceUrl: "https://artificialanalysis.ai/music/leaderboard/instrumental",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks music generation models on tracks without vocals, by Elo from blind pairwise comparisons of two tracks generated from the same prompt, judged by validated private evaluators.",
     derived: false,
@@ -563,7 +563,7 @@ export const FRONTIER = {
   i2i: {
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-23",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     metric: {
@@ -600,8 +600,8 @@ export const FRONTIER = {
         rank: 2,
         model: "GPT Image 2.6 Sunburst (max)",
         creator: "OpenAI",
-        score: 1213,
-        elo: 1213,
+        score: 1214,
+        elo: 1214,
         endpoints: [
           {
             provider: "fal",
@@ -678,8 +678,8 @@ export const FRONTIER = {
         rank: 4,
         model: "GPT Image 2.5 Sunburst (max)",
         creator: "OpenAI",
-        score: 1207,
-        elo: 1207,
+        score: 1206,
+        elo: 1206,
         endpoints: [
           {
             provider: "fal",
@@ -756,8 +756,8 @@ export const FRONTIER = {
         rank: 6,
         model: "Nano Banana 3",
         creator: "Google",
-        score: 1190,
-        elo: 1190,
+        score: 1189,
+        elo: 1189,
         endpoints: [
           {
             provider: "fal",
@@ -796,8 +796,8 @@ export const FRONTIER = {
         rank: 7,
         model: "Kling Image 4.0",
         creator: "KlingAI",
-        score: 1182,
-        elo: 1182,
+        score: 1181,
+        elo: 1181,
         endpoints: [
           {
             provider: "fal",
@@ -861,8 +861,8 @@ export const FRONTIER = {
         rank: 9,
         model: "FLUX 3.1 Image (Quality)",
         creator: "Black Forest Labs",
-        score: 1168,
-        elo: 1168,
+        score: 1167,
+        elo: 1167,
         endpoints: [
           {
             provider: "fal",
@@ -881,8 +881,8 @@ export const FRONTIER = {
         rank: 10,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
-        score: 1162,
-        elo: 1162,
+        score: 1163,
+        elo: 1163,
         endpoints: [
           {
             provider: "fal",
@@ -2992,7 +2992,7 @@ export const FRONTIER = {
   "music-vocal": {
     leaderboardId: "AA-Music-Vocal v1.1",
     sourceUrl: "https://artificialanalysis.ai/music/leaderboard/vocals",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks music generation models on tracks with singing or vocal elements, by Elo from blind pairwise comparisons of two tracks generated from the same prompt, judged by validated private evaluators.",
     metric: {
@@ -3005,8 +3005,8 @@ export const FRONTIER = {
         rank: 1,
         model: "Mureka V9.6",
         creator: "Mureka",
-        score: 1166,
-        elo: 1166,
+        score: 1167,
+        elo: 1167,
         endpoints: [],
       },
       {
@@ -3026,10 +3026,18 @@ export const FRONTIER = {
       },
       {
         rank: 3,
+        model: "Suno v6.1",
+        creator: "Suno",
+        score: 1150,
+        elo: 1150,
+        endpoints: [],
+      },
+      {
+        rank: 4,
         model: "Suno v6",
         creator: "Suno",
-        score: 1148,
-        elo: 1148,
+        score: 1149,
+        elo: 1149,
         endpoints: [
           {
             provider: "kie",
@@ -3040,11 +3048,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Suno v6-mini",
         creator: "Suno",
-        score: 1139,
-        elo: 1139,
+        score: 1137,
+        elo: 1137,
         endpoints: [
           {
             provider: "kie",
@@ -3055,11 +3063,19 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
+        model: "Suno v6.1-wild",
+        creator: "Suno",
+        score: 1102,
+        elo: 1102,
+        endpoints: [],
+      },
+      {
+        rank: 7,
         model: "Mureka V9.5",
         creator: "Mureka",
-        score: 1099,
-        elo: 1099,
+        score: 1101,
+        elo: 1101,
         endpoints: [
           {
             provider: "fal",
@@ -3082,7 +3098,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 8,
         model: "Migu Music v1.0",
         creator: "Migu",
         score: 1087,
@@ -3090,7 +3106,7 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 7,
+        rank: 9,
         model: "Mureka V9",
         creator: "Mureka",
         score: 1062,
@@ -3111,7 +3127,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 10,
         model: "Lyria 3.5",
         creator: "Google",
         score: 1054,
@@ -3131,59 +3147,12 @@ export const FRONTIER = {
           },
         ],
       },
-      {
-        rank: 9,
-        model: "Lyria 3 Pro",
-        creator: "Google",
-        score: 1050,
-        elo: 1050,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "falAi.lyria3.pro",
-            pricingKey: "fal-ai/lyria3/pro",
-            note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
-          },
-          {
-            provider: "google",
-            dotPath: "v1.projects.locations.global.interactions",
-            modelId: "lyria-3-pro-preview",
-            note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; describe the vocals and lyrics in the prompt.",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.google.lyria3Pro.music",
-            pricingKey: "google/lyria-3-pro/music",
-            note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
-          },
-        ],
-      },
-      {
-        rank: 10,
-        model: "Eleven Music v2.5",
-        creator: "ElevenLabs",
-        score: 1020,
-        elo: 1020,
-        endpoints: [
-          {
-            provider: "elevenlabs",
-            dotPath: "v1.music",
-            modelId: "music_v2_5",
-            pricingKey: "music",
-          },
-          {
-            provider: "fal",
-            dotPath: "elevenlabs.music.v2p5",
-            pricingKey: "elevenlabs/music/v2.5",
-          },
-        ],
-      },
     ],
   },
   "music-instrumental": {
     leaderboardId: "AA-Music-Instrumental v1.1",
     sourceUrl: "https://artificialanalysis.ai/music/leaderboard/instrumental",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-28",
     methodology:
       "Ranks music generation models on tracks without vocals, by Elo from blind pairwise comparisons of two tracks generated from the same prompt, judged by validated private evaluators.",
     metric: {
@@ -3194,10 +3163,18 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Suno v6.1",
+        creator: "Suno",
+        score: 1148,
+        elo: 1148,
+        endpoints: [],
+      },
+      {
+        rank: 2,
         model: "Suno v6",
         creator: "Suno",
-        score: 1145,
-        elo: 1145,
+        score: 1147,
+        elo: 1147,
         endpoints: [
           {
             provider: "kie",
@@ -3208,19 +3185,19 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Mureka V9.6",
         creator: "Mureka",
-        score: 1144,
-        elo: 1144,
+        score: 1141,
+        elo: 1141,
         endpoints: [],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "Suno v6-mini",
         creator: "Suno",
-        score: 1110,
-        elo: 1110,
+        score: 1108,
+        elo: 1108,
         endpoints: [
           {
             provider: "kie",
@@ -3231,11 +3208,19 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
+        model: "Suno v6.1-wild",
+        creator: "Suno",
+        score: 1092,
+        elo: 1092,
+        endpoints: [],
+      },
+      {
+        rank: 6,
         model: "Mureka V9.5",
         creator: "Mureka",
-        score: 1082,
-        elo: 1082,
+        score: 1080,
+        elo: 1080,
         endpoints: [
           {
             provider: "fal",
@@ -3252,11 +3237,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 7,
         model: "Mureka V9",
         creator: "Mureka",
-        score: 1078,
-        elo: 1078,
+        score: 1077,
+        elo: 1077,
         endpoints: [
           {
             provider: "fal",
@@ -3273,11 +3258,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 8,
         model: "Lyria 3 Pro",
         creator: "Google",
-        score: 1071,
-        elo: 1071,
+        score: 1074,
+        elo: 1074,
         endpoints: [
           {
             provider: "fal",
@@ -3300,26 +3285,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
-        model: "Lyria 4",
+        rank: 9,
+        model: "Lyria 3.5",
         creator: "Google",
         score: 1071,
         elo: 1071,
-        endpoints: [
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.google.lyria4.music",
-            pricingKey: "google/lyria-4/music",
-            note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
-          },
-        ],
-      },
-      {
-        rank: 8,
-        model: "Lyria 3.5",
-        creator: "Google",
-        score: 1069,
-        elo: 1069,
         endpoints: [
           {
             provider: "fal",
@@ -3336,58 +3306,17 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
-        model: "Eleven Music",
-        creator: "ElevenLabs",
-        score: 1017,
-        elo: 1017,
-        endpoints: [
-          {
-            provider: "elevenlabs",
-            dotPath: "v1.music",
-            modelId: "music_v1",
-            pricingKey: "music",
-            note: "Set force_instrumental to true; without it the track may include vocals.",
-          },
-          {
-            provider: "fal",
-            dotPath: "falAi.elevenlabs.music",
-            pricingKey: "fal-ai/elevenlabs/music",
-            note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.elevenlabs.music",
-            pricingKey: "elevenlabs/music",
-            note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
-          },
-        ],
-      },
-      {
         rank: 10,
-        model: "Eleven Music v2",
-        creator: "ElevenLabs",
-        score: 1009,
-        elo: 1009,
+        model: "Lyria 4",
+        creator: "Google",
+        score: 1070,
+        elo: 1070,
         endpoints: [
           {
-            provider: "elevenlabs",
-            dotPath: "v1.music",
-            modelId: "music_v2",
-            pricingKey: "music",
-            note: "Set force_instrumental to true; without it the track may include vocals.",
-          },
-          {
-            provider: "fal",
-            dotPath: "elevenlabs.music.v2",
-            pricingKey: "elevenlabs/music/v2",
-            note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
-          },
-          {
             provider: "wavespeed",
-            dotPath: "api.v3.elevenlabs.musicV2",
-            pricingKey: "elevenlabs/music-v2",
-            note: "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
+            dotPath: "api.v3.google.lyria4.music",
+            pricingKey: "google/lyria-4/music",
+            note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
           },
         ],
       },

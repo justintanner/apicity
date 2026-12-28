@@ -1378,6 +1378,21 @@ const NVIDIA_REJECTED_MODELS = [
   "NVIDIA/NEMOTRON-3-5-TRANSCRIBE",
 ] as const;
 
+// ByteDance Seed Audio 1.5: enum-only under bytedance/ so the product-anchored
+// bytedance/seedance-* alias stays narrow and does not accept Seed Audio ids.
+const BYTEDANCE_SEED_AUDIO_EXACT_ONLY_MODELS = [
+  "bytedance/seed-audio-1-5-text-to-audio",
+] as const;
+
+const BYTEDANCE_SEED_AUDIO_REJECTED_MODELS = [
+  "bytedance/seed-audio-1-5-text-to-audio-bogus",
+  "bytedance/seed-audio-1.5-text-to-audio",
+  "bytedance/seed-audio-1-5-video-dubbing",
+  "bytedance/seed-audio-2-text-to-audio",
+  "seed-audio-1-5-text-to-audio",
+  "BYTEDANCE/SEED-AUDIO-1-5-TEXT-TO-AUDIO",
+] as const;
+
 // Google Imagen 4 + namespaced Nano Banana: five exact market ids, no open
 // google/ alias hatch (product segments are not a version grammar).
 const GOOGLE_IMAGEN_NANO_BANANA_EXACT_ONLY_MODELS = [
@@ -1654,6 +1669,21 @@ describe("TRI-001 KieMediaModelSchema", () => {
 
   it.each(NVIDIA_REJECTED_MODELS)(
     "rejects the unlisted NVIDIA model %j",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
+    }
+  );
+
+  it.each(BYTEDANCE_SEED_AUDIO_EXACT_ONLY_MODELS)(
+    "keeps ByteDance Seed Audio model %s reachable only through the enum",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
+      expect(mediaAliasPatterns.filter((re) => re.test(model))).toEqual([]);
+    }
+  );
+
+  it.each(BYTEDANCE_SEED_AUDIO_REJECTED_MODELS)(
+    "rejects the unlisted ByteDance Seed Audio model %j",
     (model) => {
       expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
     }

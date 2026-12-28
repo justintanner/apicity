@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **kie**: Seed Audio 1.5 Text to Audio, `bytedance/seed-audio-1-5-text-to-audio` on `api.v1.jobs.createTask`. It generates spoken dialogue with optional ambience, sound effects and music from a quoted-speech `prompt` (1–10,000 characters), with mutually exclusive optional `reference_audio_urls` (up to 6 MP3/WAV voices) or `reference_image_url` (one scene image) and `output_format` (`mp3` default or `wav`), rejecting unquoted prompts and sibling-only fields (`video_url`, `audio_url`, `target_language`, even empty) before transport. `@apicity/cost` prices it at 0.45 credits/s ($0.00225/s; $0.135/min) of actual output audio via `costHints.durationSeconds`. The recorded minimal spoken line (`A narrator says: "Hello."`, ~0.49 s MP3 output) billed 0.22 credits ($0.0011) (ac-9npd7z).
+
 - **kie** adds Suno v6.1-wild (`input.model: "V6_1_WILD"`) to `ai-music-api/generate`. Both music frontiers now list it at $0.06 per request or $0.12 with Max Mode (ac-kda36g).
 
 - **fal**: Mureka V9.6 instrumental generation at `run.mureka.v9p6.generate.instrumental` (`POST https://fal.run/mureka/v9.6/generate/instrumental`, `music-instrumental` #3 in the frontier registry). Supply a `prompt` or the ID of an uploaded instrumental reference; one request returns up to three tracks without vocals as MP3, WAV or FLAC. `@apicity/cost` prices each track at $0.15. The recorded track billed $0.15 (ac-5cvfuf).

@@ -5108,6 +5108,34 @@ export const kie: Record<string, ModelPricing> = {
     source: pricePage("https://kie.ai/nemotron-3-5-transcribe", "2026-12-28"),
   },
 
+  // bytedance/seed-audio-1-5-text-to-audio (Seed Audio 1.5 Text to Audio,
+  // ByteDance): speech, dialogue, sound effects and music billed on actual
+  // output length at 0.45 credits/s ($0.00225/s, $0.135/min), billed to 0.01
+  // credit; failed tasks are not charged.
+  // The public model-pricing feed row
+  // ("Seed Audio 1.5, text to audio, output audio"), GET /api/v1/models
+  // pricingDesc, GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price
+  // and https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio
+  // (read 2026-12-28; archived in
+  // tests/fixtures/kie-pricing-evidence/bytedance-seed-audio-1-5-text-to-audio-2026-12-28.json)
+  // agree. Reference voices/image and output_format do not change the rate.
+  // The request carries no duration field (output length depends on the
+  // generated audio), so callers declare the expected output length as
+  // costHints.durationSeconds; omission fails closed. Recorded minimal spoken
+  // line ('A narrator says: "Hello."', ~0.49 s MP3 output) billed 0.22 credits
+  // ($0.0011; wallet 6571.15 -> 6570.93).
+  "bytedance/seed-audio-1-5-text-to-audio": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => hintSeconds(hints),
+    select: [],
+    rates: { "": 0.00225 },
+    source: pricePage(
+      "https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio",
+      "2026-12-28"
+    ),
+  },
+
   // Suno music generation on createTask: model "ai-music-api/generate", with
   // the Suno version in input.model. All versions share the same base rate.
   // Each request costs 12 credits ($0.06). input.max_mode true (custom mode

@@ -287,12 +287,7 @@ const MUSIC_VOCAL_SEED: ReadonlyArray<
   [9, "Mureka V9", "Mureka", 1062],
   [10, "Lyria 3.5", "Google", 1054],
 ];
-const MUSIC_VOCAL_UNMAPPED = [
-  "Mureka V9.6",
-  "Suno v6.1",
-  "Suno v6.1-wild",
-  "Migu Music v1.0",
-];
+const MUSIC_VOCAL_UNMAPPED = ["Suno v6.1", "Suno v6.1-wild", "Migu Music v1.0"];
 
 const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   readonly [number, string, string, number]
@@ -3055,6 +3050,27 @@ describe("frontier music snapshots", () => {
     );
   });
 
+  it("maps Mureka V9.6 on the vocal board to fal's own V9.6 route", () => {
+    const song = {
+      provider: "fal",
+      dotPath: "mureka.v9p6.generate.song",
+      pricingKey: "mureka/v9.6/generate/song",
+    };
+    expect(vocal.endpointMap["Mureka V9.6"]).toEqual([
+      { ...song, note: expect.stringContaining("supply lyrics ($0.15/song)") },
+    ]);
+    expect(frontierPrice(song)).toEqual({
+      unit: "generations",
+      min: 0.15,
+      max: 0.5,
+      url: "https://fal.ai/models/mureka/v9.6/generate/song",
+      asOf: "2026-12-28",
+    });
+    expect(falLeafComposesMusic(fal, song.dotPath, "music-instrumental")).toBe(
+      false
+    );
+  });
+
   it("maps ACE Music v1 on the vocal board at one flat price per song", () => {
     const aceMusic = {
       provider: "wavespeed",
@@ -4806,6 +4822,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("Suno v6.1-wild");
     expect(musicSection).not.toContain("Eleven Music");
     expect(musicSection).toContain("fal `mureka.api.generate.song`");
+    expect(musicSection).toContain("fal `mureka.v9p6.generate.song`");
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
     expect(musicSection).toContain("fal `google.lyria3p5`");
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
@@ -5383,6 +5400,7 @@ describe("frontier metrics, scores and transport", () => {
       ["music-vocal", "fal", "google.lyria3p5", true],
       ["music-vocal", "fal", "falAi.lyria3.pro", true],
       ["music-vocal", "fal", "mureka.api.generate.song", true],
+      ["music-vocal", "fal", "mureka.v9p6.generate.song", true],
       ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
       ["music-instrumental", "fal", "falAi.lyria3.pro", true],
       ["music-instrumental", "fal", "falAi.minimaxMusic.v2p5", true],

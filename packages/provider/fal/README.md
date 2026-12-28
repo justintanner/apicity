@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-357 endpoints across 52 groups. Each method mirrors an upstream URL path.
+358 endpoints across 52 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -4811,6 +4811,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.mureka.api.generate.song({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.mureka.v9p6.generate.song</code></b></summary>
+
+<code>POST https://fal.run/mureka/v9.6/generate/song</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/mureka/v9.6/generate/song/api)
+
+```typescript
+const res = await fal.run.mureka.v9p6.generate.song({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

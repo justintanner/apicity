@@ -3030,6 +3030,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST mureka.v9p6.generate.song": {
+    "source": "fal/mureka-v9p6-generate-song",
+    "payload": {
+      "lyrics": "[verse]\nMorning light filtering through the pine\n",
+      "prompt": "acoustic pop",
+      "num_outputs": 1,
+      "output_format": "mp3"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST nanoBanana.edit": {
     "source": "fal/nano-banana-edit",
     "payload": {

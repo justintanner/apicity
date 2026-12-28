@@ -13630,6 +13630,100 @@ export type FalMurekaApiGenerateSongParsedRequest = z.output<
   typeof FalMurekaApiGenerateSongRequestSchema
 >;
 
+// Mureka V9.6 song generation, a route of its own with no model field.
+// Pinned to the live queue OpenAPI read on 2026-12-28
+// (sha256 c100980071f8a16332fbc96eadc31b49957eeef9e169ffbdd745083a865b7e81).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-28
+// confirmed every field bound and enum below. The four refinements restate
+// rules the field descriptions publish; the probes cannot reach them, since a
+// body that fails field validation is never checked against them. Unlike
+// mureka/api/generate/song, an empty styles list is accepted and ignored.
+// Docs: https://fal.ai/models/mureka/v9.6/generate/song/api
+export const FalMurekaV9p6GenerateSongRequestSchema = z
+  .object({
+    lyrics: FalMurekaApiGenerateSongRequestSchema.shape.lyrics,
+    styles: z
+      .array(
+        z.enum([
+          "pop",
+          "rock",
+          "jazz",
+          "r&b",
+          "edm",
+          "ambient",
+          "folk",
+          "latin",
+          "k-pop",
+          "j-pop",
+          "house",
+          "gospel",
+          "lo-fi",
+        ])
+      )
+      .nullable()
+      .optional()
+      .describe(
+        "One or more musical genres for prompt-to-song generation. This cannot be used when lyrics is provided. An empty list is ignored."
+      ),
+    prompt: z
+      .string()
+      .min(1)
+      .max(2000)
+      .nullable()
+      .optional()
+      .describe(
+        "Describe the desired song, mood, instrumentation, and vocals. Required when lyrics is omitted, up to 2,000 characters. With lyrics, it acts as a music-style control and supports up to 1,024 characters."
+      ),
+    gender: FalMurekaApiGenerateSongRequestSchema.shape.gender,
+    reference_id: FalMurekaApiGenerateSongRequestSchema.shape.reference_id,
+    vocal_id: FalMurekaApiGenerateSongRequestSchema.shape.vocal_id,
+    melody_id: FalMurekaApiGenerateSongRequestSchema.shape.melody_id,
+    num_outputs: FalMurekaApiGenerateSongRequestSchema.shape.num_outputs,
+    output_format: FalMurekaApiGenerateSongRequestSchema.shape.output_format,
+    enable_safety_checker:
+      FalMurekaApiGenerateSongRequestSchema.shape.enable_safety_checker,
+    duration: z
+      .number()
+      .int()
+      .min(120)
+      .max(300)
+      .nullable()
+      .optional()
+      .describe(
+        "Target song duration in seconds. If omitted, the model determines the duration automatically. The length of the lyrics also affects the target duration."
+      ),
+  })
+  .refine((p) => p.lyrics != null || p.prompt != null, {
+    path: ["prompt"],
+    message: "Prompt is required when lyrics is omitted.",
+  })
+  .refine((p) => p.lyrics == null || (p.prompt?.length ?? 0) <= 1024, {
+    path: ["prompt"],
+    message: "Prompt supports up to 1,024 characters when lyrics is provided.",
+  })
+  .refine((p) => p.lyrics == null || !p.styles?.length, {
+    path: ["styles"],
+    message: "Styles cannot be used when lyrics is provided.",
+  })
+  .refine(
+    (p) =>
+      p.melody_id == null ||
+      (p.prompt == null && p.reference_id == null && p.vocal_id == null),
+    {
+      path: ["melody_id"],
+      message:
+        "Melody ID cannot be combined with prompt, reference_id, or vocal_id.",
+    }
+  );
+export type FalMurekaV9p6GenerateSongRequest = z.input<
+  typeof FalMurekaV9p6GenerateSongRequestSchema
+>;
+export type FalMurekaV9p6GenerateSongRequestInput =
+  FalMurekaV9p6GenerateSongRequest;
+export type FalMurekaV9p6GenerateSongParsedRequest = z.output<
+  typeof FalMurekaV9p6GenerateSongRequestSchema
+>;
+
 // Live OpenAPI checked twice on 2026-10-15; no safety-checker input.
 export const FalMurekaApiGeneratePodcastRequestSchema = z.object({
   conversations: z
@@ -22859,6 +22953,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "mureka/api/generate/instrumental":
     FalMurekaApiGenerateInstrumentalRequestSchema,
   "mureka/api/generate/lyrics": FalMurekaApiGenerateLyricsRequestSchema,
+  "mureka/v9.6/generate/song": FalMurekaV9p6GenerateSongRequestSchema,
   "mirelo-ai/sfx2.0/video-to-video": FalMireloAiSfx2p0VideoToVideoRequestSchema,
   "mirelo-ai/sfx2.0/video-to-audio": FalMireloAiSfx2p0VideoToAudioRequestSchema,
   "mirelo-ai/sfx2.0/text-to-audio": FalMireloAiSfx2p0TextToAudioRequestSchema,

@@ -779,6 +779,7 @@ fal	mureka.api.generate.instrumental	POST	metered	units	fal dynamic list: priced
 fal	mureka.api.generate.lyrics	POST	metered	requests		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	mureka.api.generate.podcast	POST	metered	minutes	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	mureka.api.generate.song	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	mureka.v9p6.generate.song	POST	metered	units		https://fal.ai/models/mureka/v9.6/generate/song	2026-12-28
 fal	nanoBanana.edit	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nanoBanana.textToImage	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nanoBanana2.edit	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04

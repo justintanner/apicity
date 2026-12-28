@@ -3893,6 +3893,18 @@ export const fal: Record<string, ModelPricing> = {
     },
     source: source("mureka/api/generate/song", learningPass1AsOf),
   },
+  // Card, 2026-12-28: "Each song costs $0.15 when you provide lyrics or $0.50
+  // when you provide only a prompt." The pricing API lists $0.005 a unit.
+  "mureka/v9.6/generate/song": {
+    kind: "perUnit",
+    unit: "generations",
+    units: murekaOutputs,
+    select: [
+      { name: "mode", pick: (p) => (p.lyrics != null ? "lyrics" : "prompt") },
+    ],
+    rates: { lyrics: 0.15, prompt: 0.5 },
+    source: source("mureka/v9.6/generate/song", "2026-12-28"),
+  },
   // Card and pricing API, 2026-11-04: $0.009 per request ($0.0135 on 2026-10-15).
   // The recorded call billed one unit.
   "mureka/api/generate/lyrics": {

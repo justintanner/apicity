@@ -437,6 +437,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST mureka.api.generate.lyrics": "mureka/api/generate/lyrics",
   "fal POST mureka.api.generate.podcast": "mureka/api/generate/podcast",
   "fal POST mureka.api.generate.song": "mureka/api/generate/song",
+  "fal POST mureka.v9p6.generate.song": "mureka/v9.6/generate/song",
   "fal POST nanoBanana.edit": "fal-ai/nano-banana/edit",
   "fal POST nanoBanana.textToImage": "fal-ai/nano-banana",
   "fal POST nanoBanana2.edit": "fal-ai/nano-banana-2/edit",

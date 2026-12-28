@@ -336,6 +336,9 @@ export type {
   FalMurekaApiGeneratePodcastParsedRequest,
   FalMurekaApiGenerateSongRequestInput,
   FalMurekaApiGenerateSongParsedRequest,
+  FalMurekaV9p6GenerateSongRequest,
+  FalMurekaV9p6GenerateSongRequestInput,
+  FalMurekaV9p6GenerateSongParsedRequest,
   FalMurekaApiGenerateInstrumentalRequest,
   FalMurekaApiGenerateInstrumentalRequestInput,
   FalMurekaApiGenerateInstrumentalParsedRequest,
@@ -1207,6 +1210,7 @@ import type {
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
   FalMurekaApiGenerateSongRequest,
+  FalMurekaV9p6GenerateSongRequest,
   FalMurekaApiGenerateInstrumentalRequest,
   FalMurekaApiGenerateLyricsRequest,
   FalMireloAiSfx2p0VideoToVideoRequest,
@@ -7418,6 +7422,26 @@ type FalMurekaApiGenerateSongFn = ((
 
 export interface FalRunMurekaApiGenerateNamespace {
   song: FalMurekaApiGenerateSongFn;
+}
+
+export type FalMurekaV9p6GenerateSongResponse =
+  FalMurekaApiGenerateSongResponse;
+
+type FalMurekaV9p6GenerateSongFn = ((
+  params: FalMurekaV9p6GenerateSongRequest,
+  signal?: AbortSignal
+) => Promise<FalMurekaV9p6GenerateSongResponse>) & {
+  schema: ApicitySchema<FalMurekaV9p6GenerateSongRequest>;
+};
+
+export interface FalRunMurekaV9p6GenerateNamespace {
+  song: FalMurekaV9p6GenerateSongFn;
+}
+export interface FalRunMurekaV9p6Namespace {
+  generate: FalRunMurekaV9p6GenerateNamespace;
+}
+export interface FalRunMurekaNamespace {
+  v9p6: FalRunMurekaV9p6Namespace;
 }
 
 export interface FalMurekaApiGeneratePodcastResponse {

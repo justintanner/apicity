@@ -3007,7 +3007,14 @@ export const FRONTIER = {
         creator: "Mureka",
         score: 1167,
         elo: 1167,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "mureka.v9p6.generate.song",
+            pricingKey: "mureka/v9.6/generate/song",
+            note: "Dedicated Mureka 9.6 vocal song route; supply lyrics ($0.15/song) or prompt only ($0.50/song); num_outputs 1-3 billed per song.",
+          },
+        ],
       },
       {
         rank: 2,

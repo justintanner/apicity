@@ -446,7 +446,7 @@ export const MODEL_SLUGS = {
     "suno/cover-generate": "suno",
     "suno/persona-generate": "suno",
     "suno/midi-generate": "suno",
-    // Suno on createTask; input.model picks V6, V6_MINI or V6_WILD.
+    // All Suno versions on createTask share this slug.
     "ai-music-api/generate": "suno",
   },
 

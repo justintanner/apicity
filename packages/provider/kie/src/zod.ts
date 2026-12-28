@@ -11438,7 +11438,9 @@ export const SunoMusicModelSchema = z.enum([
   "V6_MINI",
   "V6_WILD",
   "V6_1",
+  "V6_1_WILD",
 ]);
+const sunoMusicVersions = SunoMusicModelSchema.options.join(", ");
 
 export const SunoMusicPersonaModelSchema = z.enum([
   "style_persona",
@@ -11474,7 +11476,7 @@ export const SunoMusicGenerateInputSchema = z.object({
     ),
   instrumental: z.boolean().describe("Generate music without vocals"),
   model: SunoMusicModelSchema.or(SunoMusicModelAliasSchema).describe(
-    "V6 (rich detail), V6_MINI (fast), V6_WILD (bold) or V6_1 (clearer sound, crisper vocals and closer adherence to detailed prompts)"
+    "V6 (rich detail), V6_MINI (fast), V6_WILD (bold), V6_1 (clearer sound, crisper vocals and closer adherence to detailed prompts) or V6_1_WILD (a wider range of sounds and more varied melodies than V6_WILD)"
   ),
   prompt: z
     .string()
@@ -11517,7 +11519,7 @@ export const SunoMusicGenerateInputSchema = z.object({
     .describe("Custom mode only; 0 off to 4 max variation, upstream default 1"),
   persona_id: z.string().optional().describe("Persona ID or Voice ID"),
   persona_model: SunoMusicPersonaModelSchema.optional().describe(
-    "Style or voice persona for the V6 and V6_1 families"
+    `Style or voice persona for ${sunoMusicVersions}.`
   ),
   duration: z
     .number()
@@ -11525,13 +11527,13 @@ export const SunoMusicGenerateInputSchema = z.object({
     .max(360)
     .optional()
     .describe(
-      "In custom mode on V6 and V6_1 models, target 10-360 seconds or let the model choose"
+      `Target length of 10-360 seconds for ${sunoMusicVersions} in custom mode. Omit to let the model choose.`
     ),
   max_mode: z
     .boolean()
     .optional()
     .describe(
-      "Max Mode on V6 and V6_1 models costs twice the credits and requires custom mode"
+      `Max Mode costs twice as many credits. Available in custom mode for ${sunoMusicVersions}.`
     ),
   image_urls: z
     .array(z.string().url())
@@ -11552,7 +11554,7 @@ export const SunoMusicGenerateInputSchema = z.object({
     .max(1)
     .optional()
     .describe(
-      "One MIDI file in simple mode on V6_WILD or V6_1. KIE switches other models to V6_WILD"
+      "One MIDI file in simple mode for V6_WILD, V6_1 or V6_1_WILD. KIE switches V6 and V6_MINI to V6_WILD."
     ),
 });
 

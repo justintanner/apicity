@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:bbcecd8f7c843f3f5d38e6479c5320e9551257bfdcb6ff6c8f4d6d4c6f6473b4",
+      "packages/provider/kie/src/zod.ts": "sha256:13843bb2250375ccd02ca53564b9b4c38e43bc795a3f69b595334f82e8d813be",
       "packages/provider/kie/src/model-schemas.ts": "sha256:605fe6b4bf0857597a79366325e8ce577371f1b1d1243a9e8bc75cfb723a0e67",
       "packages/provider/kie/src/kie.ts": "sha256:7ca896fddab6222c007cfe70a242ecd3bde4cb534a6e2161ba552626425859a8",
       "packages/provider/cost/src/pricing/kie.ts": "sha256:332658c6fceaae87d3cd8a982028aaff3145a662104f222fa9e9c29cfcb493b7",
-      "packages/provider/cost/src/slugs.ts": "sha256:94d22b3144739baab34461eb12238c7f097c048a37ed76a6861172bc3cc9b673",
+      "packages/provider/cost/src/slugs.ts": "sha256:80d378e937bddc97228a7c6cd74ee23c62c30543467a66c9df6902398c748b42",
       "scripts/endpoint-docs.tsv": "sha256:2680d94aa5915bfa5811ba975fc25ddafd0f635c7f6e72e458bd2d70ec7539fe"
     }
   },

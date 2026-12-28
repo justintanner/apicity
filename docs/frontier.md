@@ -665,7 +665,7 @@ from the same prompt, judged by validated private evaluators. Prices as of
 | 3    | Suno v6.1       | Suno       | 1150 | 0.06-0.12 USD/generation                                           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                                                                          |
 | 4    | Suno v6         | Suno       | 1149 | 0.06-0.12 USD/generation                                           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                                                                          |
 | 5    | Suno v6-mini    | Suno       | 1137 | 0.06-0.12 USD/generation                                           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                                                                          |
-| 6    | Suno v6.1-wild  | Suno       | 1102 | -                                                                  | not yet in apicity                                                                                                                                                                                                                                                                              |
+| 6    | Suno v6.1-wild  | Suno       | 1102 | 0.06-0.12 USD/generation                                           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                                                                          |
 | 7    | Mureka V9.5     | Mureka     | 1101 | 0.03-0.5 USD/generation, 0.225 USD/generation, 0.75 USD/generation | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateSong`](../packages/provider/wavespeed/README.md#murekaai), [wavespeed `api.v3.murekaAi.murekaV9p5.promptToSong`](../packages/provider/wavespeed/README.md#murekaai) |
 | 8    | Migu Music v1.0 | Migu       | 1087 | -                                                                  | not yet in apicity                                                                                                                                                                                                                                                                              |
 | 9    | Mureka V9       | Mureka     | 1062 | 0.03-0.5 USD/generation, 0.07 USD/generation                       | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateSong`](../packages/provider/wavespeed/README.md#murekaai)                                                                                                             |
@@ -682,6 +682,8 @@ Suno v6.1: Set input.model to "V6_1" and input.instrumental to false.
 Suno v6: Set input.model to "V6" and input.instrumental to false.
 
 Suno v6-mini: Set input.model to "V6_MINI" and input.instrumental to false.
+
+Suno v6.1-wild: Set input.model to "V6_1_WILD" and input.instrumental to false.
 
 Mureka V9.5: Leave model at its default, "mureka-9.5".
 
@@ -715,7 +717,7 @@ prompt, judged by validated private evaluators. Prices as of 2026-10-05,
 | 2    | Suno v6        | Suno    | 1147 | 0.06-0.12 USD/generation                                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                           |
 | 3    | Mureka V9.6    | Mureka  | 1141 | 0.15 USD/generation                                           | [fal `mureka.v9p6.generate.instrumental`](../packages/provider/fal/README.md#mureka)                                                                                                                                                             |
 | 4    | Suno v6-mini   | Suno    | 1108 | 0.06-0.12 USD/generation                                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                           |
-| 5    | Suno v6.1-wild | Suno    | 1092 | -                                                             | not yet in apicity                                                                                                                                                                                                                               |
+| 5    | Suno v6.1-wild | Suno    | 1092 | 0.06-0.12 USD/generation                                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                           |
 | 6    | Mureka V9.5    | Mureka  | 1080 | dynamic, 0.225 USD/generation                                 | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)                                                     |
 | 7    | Mureka V9      | Mureka  | 1077 | dynamic, 0.07 USD/generation                                  | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)                                                       |
 | 8    | Lyria 3 Pro    | Google  | 1074 | 0.08 USD/generation, 0.08 USD/generation, 0.08 USD/generation | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [google `lyria-3-pro-preview`](../packages/provider/google/README.md#projects), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google) |
@@ -730,6 +732,8 @@ Mureka V9.6: Dedicated Mureka 9.6 instrumental route; supply prompt or
 instrumental_id; flat $0.15 per track (num_outputs 1-3).
 
 Suno v6-mini: Set input.model to "V6_MINI" and input.instrumental to true.
+
+Suno v6.1-wild: Set input.model to "V6_1_WILD" and input.instrumental to true.
 
 Mureka V9.5: Leave model at its default, "mureka-9.5".
 

@@ -287,7 +287,7 @@ const MUSIC_VOCAL_SEED: ReadonlyArray<
   [9, "Mureka V9", "Mureka", 1062],
   [10, "Lyria 3.5", "Google", 1054],
 ];
-const MUSIC_VOCAL_UNMAPPED = ["Suno v6.1-wild", "Migu Music v1.0"];
+const MUSIC_VOCAL_UNMAPPED = ["Migu Music v1.0"];
 
 const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   readonly [number, string, string, number]
@@ -303,7 +303,7 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   [9, "Lyria 3.5", "Google", 1071],
   [10, "Lyria 4", "Google", 1070],
 ];
-const MUSIC_INSTRUMENTAL_UNMAPPED = ["Suno v6.1-wild"];
+const MUSIC_INSTRUMENTAL_UNMAPPED: string[] = [];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Seed ASR 2.5", "ByteDance Seed", 1.59],
@@ -3437,7 +3437,7 @@ describe("frontier music snapshots", () => {
     ).toMatchObject({ unit: "generations", min: 0.75, max: 0.75 });
   });
 
-  it("maps Lyria 3.5 and Suno v6 and v6.1 on both boards", () => {
+  it("maps Lyria and Suno versions to their supported music boards", () => {
     // Lyria 3.5 is prompt only: no lyrics field and no instrumental switch.
     const lyria = resolveEndpointFn(fal, "POST", "google.lyria3p5")?.schema;
     expect(lyria).toBeDefined();
@@ -3633,14 +3633,13 @@ describe("frontier music snapshots", () => {
       "V6_MINI",
       "V6_WILD",
       "V6_1",
+      "V6_1_WILD",
     ]);
-    for (const board of [vocal, instrumental] as const) {
-      expect(board.endpointMap["Suno v6.1-wild"]).toEqual([]);
-    }
     for (const [name, version] of [
       ["Suno v6.1", "V6_1"],
       ["Suno v6", "V6"],
       ["Suno v6-mini", "V6_MINI"],
+      ["Suno v6.1-wild", "V6_1_WILD"],
     ] as const) {
       for (const [board, instrumentalFlag] of [
         [vocal, false],

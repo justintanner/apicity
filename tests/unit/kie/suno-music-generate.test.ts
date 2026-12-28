@@ -12,7 +12,7 @@ import { computeEstimate } from "../../../packages/provider/cost/src/compute";
 // Contract: https://docs.kie.ai/suno-api/generate-music and
 // GET /api/v1/models/ai-music-api/generate/schema (read 2026-12-28).
 const model = "ai-music-api/generate" as const;
-const versions = ["V6", "V6_MINI", "V6_WILD", "V6_1"] as const;
+const versions = ["V6", "V6_MINI", "V6_WILD", "V6_1", "V6_1_WILD"] as const;
 const schema = SunoMusicGenerateRequestSchema;
 
 const custom = (input: Record<string, unknown>) => ({
@@ -68,15 +68,18 @@ describe("Suno music on createTask (ai-music-api/generate)", () => {
     }
   );
 
-  it("keeps V6_1 for a simple-mode MIDI reference", () => {
-    const request = simple({
-      model: "V6_1",
-      midi_urls: ["https://example.com/riff.mid"],
-    });
-    expect(CreateTaskRequestSchema.parse(request)).toEqual(request);
-  });
+  it.each(["V6_WILD", "V6_1", "V6_1_WILD"])(
+    "keeps %s for a simple-mode MIDI reference",
+    (version) => {
+      const request = simple({
+        model: version,
+        midi_urls: ["https://example.com/riff.mid"],
+      });
+      expect(CreateTaskRequestSchema.parse(request)).toEqual(request);
+    }
+  );
 
-  it.each(["v6", "V6-MINI", "V6_mini", "chirp-hawk", ""])(
+  it.each(["v6", "V6-MINI", "V6_mini", "V6.1-WILD", "chirp-hawk", ""])(
     "rejects the version %j",
     (version) => {
       expect(schema.safeParse(custom({ model: version })).success).toBe(false);
@@ -283,7 +286,16 @@ describe("Suno music on createTask (ai-music-api/generate)", () => {
       required: true,
       enum: versions,
     });
-    expect(fields.midi_urls?.description).toContain("V6_1");
+    expect(fields.midi_urls?.description).toMatch(/\bV6_1\b/);
+    for (const field of [
+      "model",
+      "midi_urls",
+      "persona_model",
+      "duration",
+      "max_mode",
+    ]) {
+      expect(fields[field]?.description).toContain("V6_1_WILD");
+    }
     expect(fields.style?.maxLength).toBe(1000);
     expect(fields.lyrics?.maxLength).toBe(5000);
     expect(fields.title?.maxLength).toBe(80);

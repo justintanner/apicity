@@ -39,7 +39,14 @@
       "note": "Set input.model to \"V6_MINI\" and input.instrumental to false."
     }
   ],
-  "Suno v6.1-wild": [],
+  "Suno v6.1-wild": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "ai-music-api/generate",
+      "note": "Set input.model to \"V6_1_WILD\" and input.instrumental to false."
+    }
+  ],
   "Mureka V9.5": [
     {
       "provider": "fal",

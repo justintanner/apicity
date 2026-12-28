@@ -88,10 +88,10 @@ describe("apicity frontier", () => {
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-24\s+4\/9\s+index$/m
     );
     expect(table).toMatch(
-      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-28\s+8\/10\s+elo$/m
+      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-28\s+9\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-28\s+9\/10\s+elo$/m
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-28\s+10\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -1349,6 +1349,9 @@ describe("apicity frontier", () => {
       /^5\s+Suno v6-mini\s+1137\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^6\s+Suno v6\.1-wild\s+1102\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^7\s+Mureka V9\.5\s+1101\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1371,9 +1374,7 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("Lyria 3 Pro");
     expect(table).not.toContain("Eleven Music");
-    expect(table).toContain(
-      "not yet in apicity: Suno v6.1-wild, Migu Music v1.0"
-    );
+    expect(table).toContain("not yet in apicity: Migu Music v1.0");
     expect(table).toContain(
       'Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".'
     );
@@ -1419,6 +1420,7 @@ describe("apicity frontier", () => {
       "Suno v6.1",
       "Suno v6",
       "Suno v6-mini",
+      "Suno v6.1-wild",
       "Mureka V9.5",
       "Mureka V9.5",
       "Mureka V9.5",
@@ -1486,7 +1488,17 @@ describe("apicity frontier", () => {
       modelId: "ai-music-api/generate",
       note: 'Set input.model to "V6_MINI" and input.instrumental to false.',
     });
-    expect(envelope.data[6]).toMatchObject({
+    expect(envelope.data[5]).toMatchObject({
+      rank: 6,
+      model: "Suno v6.1-wild",
+      elo: 1102,
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "ai-music-api/generate",
+      note: 'Set input.model to "V6_1_WILD" and input.instrumental to false.',
+      price: { unit: "generations", min: 0.06, max: 0.12 },
+    });
+    expect(envelope.data[7]).toMatchObject({
       rank: 7,
       model: "Mureka V9.5",
       elo: 1101,
@@ -1494,7 +1506,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9p5.generateSong",
       price: { unit: "generations", min: 0.225, max: 0.225 },
     });
-    expect(envelope.data[7]).toMatchObject({
+    expect(envelope.data[8]).toMatchObject({
       rank: 7,
       model: "Mureka V9.5",
       elo: 1101,
@@ -1502,7 +1514,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9p5.promptToSong",
       price: { unit: "generations", min: 0.75, max: 0.75 },
     });
-    expect(envelope.data[8]).toMatchObject({
+    expect(envelope.data[9]).toMatchObject({
       rank: 9,
       model: "Mureka V9",
       elo: 1062,
@@ -1515,7 +1527,7 @@ describe("apicity frontier", () => {
         max: 0.5,
       }),
     });
-    expect(envelope.data[9]).toMatchObject({
+    expect(envelope.data[10]).toMatchObject({
       rank: 9,
       model: "Mureka V9",
       elo: 1062,
@@ -1523,7 +1535,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9.generateSong",
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
-    expect(envelope.data[11]).toMatchObject({
+    expect(envelope.data[12]).toMatchObject({
       rank: 10,
       model: "Lyria 3.5",
       elo: 1054,
@@ -1534,7 +1546,7 @@ describe("apicity frontier", () => {
     });
   });
 
-  it("prints music-instrumental in a table and JSON, naming the unmapped models", async () => {
+  it("prints all ten music-instrumental models in the table and JSON", async () => {
     const tty = capture();
     const alias = capture();
     await expect(
@@ -1565,6 +1577,9 @@ describe("apicity frontier", () => {
       /^4\s+Suno v6-mini\s+1108\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^5\s+Suno v6\.1-wild\s+1092\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^6\s+Mureka V9\.5\s+1080\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m
     );
     expect(table).toMatch(
@@ -1593,7 +1608,7 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("MiniMax Music 2.5+");
     expect(table).not.toContain("Eleven Music");
-    expect(table).toContain("not yet in apicity: Suno v6.1-wild");
+    expect(table).not.toContain("not yet in apicity");
     expect(table).toContain(
       'Suno v6: Set input.model to "V6" and input.instrumental to true.'
     );
@@ -1630,6 +1645,7 @@ describe("apicity frontier", () => {
       "Suno v6",
       "Mureka V9.6",
       "Suno v6-mini",
+      "Suno v6.1-wild",
       "Mureka V9.5",
       "Mureka V9.5",
       "Mureka V9",
@@ -1688,6 +1704,16 @@ describe("apicity frontier", () => {
       note: 'Set input.model to "V6_MINI" and input.instrumental to true.',
     });
     expect(envelope.data[4]).toMatchObject({
+      rank: 5,
+      model: "Suno v6.1-wild",
+      elo: 1092,
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "ai-music-api/generate",
+      note: 'Set input.model to "V6_1_WILD" and input.instrumental to true.',
+      price: { unit: "generations", min: 0.06, max: 0.12 },
+    });
+    expect(envelope.data[5]).toMatchObject({
       rank: 6,
       model: "Mureka V9.5",
       elo: 1080,
@@ -1695,7 +1721,7 @@ describe("apicity frontier", () => {
       dotPath: "mureka.api.generate.instrumental",
       price: { unit: "dynamic" },
     });
-    expect(envelope.data[5]).toMatchObject({
+    expect(envelope.data[6]).toMatchObject({
       rank: 6,
       model: "Mureka V9.5",
       elo: 1080,
@@ -1703,7 +1729,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
       price: { unit: "generations", min: 0.225, max: 0.225 },
     });
-    expect(envelope.data[7]).toMatchObject({
+    expect(envelope.data[8]).toMatchObject({
       rank: 7,
       model: "Mureka V9",
       elo: 1077,
@@ -1711,7 +1737,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9.generateBgm",
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
-    expect(envelope.data[8]).toMatchObject({
+    expect(envelope.data[9]).toMatchObject({
       rank: 8,
       model: "Lyria 3 Pro",
       elo: 1074,
@@ -1720,7 +1746,7 @@ describe("apicity frontier", () => {
       note: "No instrumental switch: ask for no vocals in the prompt.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
-    expect(envelope.data[9]).toMatchObject({
+    expect(envelope.data[10]).toMatchObject({
       rank: 8,
       model: "Lyria 3 Pro",
       elo: 1074,
@@ -1730,7 +1756,7 @@ describe("apicity frontier", () => {
       note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; ask for no vocals in the prompt (there is no instrumental switch).",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
-    expect(envelope.data[10]).toMatchObject({
+    expect(envelope.data[11]).toMatchObject({
       rank: 8,
       model: "Lyria 3 Pro",
       elo: 1074,
@@ -1739,7 +1765,7 @@ describe("apicity frontier", () => {
       note: "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
-    expect(envelope.data[12]).toMatchObject({
+    expect(envelope.data[13]).toMatchObject({
       rank: 9,
       model: "Lyria 3.5",
       elo: 1071,
@@ -1748,7 +1774,7 @@ describe("apicity frontier", () => {
       note: "Request instrumental music in the prompt (1-5,000 characters; there is no instrumental switch); optional reference image. One song per run at a flat price.",
       price: { unit: "generations", min: 0.1, max: 0.1 },
     });
-    expect(envelope.data[13]).toMatchObject({
+    expect(envelope.data[14]).toMatchObject({
       rank: 10,
       model: "Lyria 4",
       elo: 1070,

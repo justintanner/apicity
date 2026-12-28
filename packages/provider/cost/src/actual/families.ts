@@ -240,6 +240,36 @@ const kie: Extractor = (exchange) => {
     setNumber(out, "credits", taskCredits, "data.creditsConsumed");
     out.statedUsd = taskCredits * USD_PER_KIE_CREDIT;
   }
+  const responseResultDuration = numberAt(
+    body,
+    "data.response.resultObject.duration"
+  );
+  if (responseResultDuration !== undefined && responseResultDuration > 0) {
+    setNumber(
+      out,
+      "seconds",
+      responseResultDuration,
+      "data.response.resultObject.duration"
+    );
+  } else {
+    const rawResultJson = get(body, "data.resultJson");
+    if (typeof rawResultJson === "string" && rawResultJson.length > 0) {
+      try {
+        const parsed = JSON.parse(rawResultJson) as unknown;
+        const resultDuration = numberAt(parsed, "resultObject.duration");
+        if (resultDuration !== undefined && resultDuration > 0) {
+          setNumber(
+            out,
+            "seconds",
+            resultDuration,
+            "data.resultJson.resultObject.duration"
+          );
+        }
+      } catch {
+        // Ignore non-JSON resultJson payloads.
+      }
+    }
+  }
   const taskModel = get(body, "data.model");
   if (typeof taskModel === "string") out.model ??= taskModel;
 

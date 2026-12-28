@@ -1367,6 +1367,17 @@ const LONGCAT_REJECTED_MODELS = [
   "LONGCAT/AVATAR-1-6",
 ] as const;
 
+// NVIDIA: single-sample vendor (one model id, no alias hatch).
+const NVIDIA_EXACT_ONLY_MODELS = ["nvidia/nemotron-3-5-transcribe"] as const;
+
+const NVIDIA_REJECTED_MODELS = [
+  "nvidia/nemotron-3-5-transcribe-bogus",
+  "nvidia/nemotron-3.5-transcribe",
+  "nvidia/nemotron-4-transcribe",
+  "nemotron-3-5-transcribe",
+  "NVIDIA/NEMOTRON-3-5-TRANSCRIBE",
+] as const;
+
 // Google Imagen 4 + namespaced Nano Banana: five exact market ids, no open
 // google/ alias hatch (product segments are not a version grammar).
 const GOOGLE_IMAGEN_NANO_BANANA_EXACT_ONLY_MODELS = [
@@ -1628,6 +1639,21 @@ describe("TRI-001 KieMediaModelSchema", () => {
 
   it.each(LONGCAT_REJECTED_MODELS)(
     "rejects the unlisted LongCat model %j",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
+    }
+  );
+
+  it.each(NVIDIA_EXACT_ONLY_MODELS)(
+    "keeps NVIDIA model %s reachable only through the enum",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
+      expect(mediaAliasPatterns.filter((re) => re.test(model))).toEqual([]);
+    }
+  );
+
+  it.each(NVIDIA_REJECTED_MODELS)(
+    "rejects the unlisted NVIDIA model %j",
     (model) => {
       expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
     }

@@ -664,6 +664,7 @@ function unitInfo(raw) {
     .replace(/\s+/g, " ");
   const direct = new Map([
     ["per second", { unit: "seconds", quantity: 1 }],
+    ["per minute", { unit: "seconds", quantity: 60 }],
     ["per image", { unit: "images", quantity: 1 }],
     ["per video", { unit: "generations", quantity: 1 }],
     ["per request", { unit: "generations", quantity: 1 }],

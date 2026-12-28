@@ -867,6 +867,11 @@ describe("modelSlug", () => {
       display: "LongCat Avatar 1.6",
     },
     {
+      model: "nvidia/nemotron-3-5-transcribe",
+      slug: "nemotron3p5transcribe",
+      display: "Nemotron 3.5 Transcribe",
+    },
+    {
       model: "seedream/5-5-image-to-image",
       slug: "sd5p5",
       display: "Seedream 5.5 Edit",

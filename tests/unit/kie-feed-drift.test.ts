@@ -2110,6 +2110,42 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-af0cra wraps nvidia/nemotron-3-5-transcribe. Its single feed row
+    // ("nemotron-3-5-transcribe, speech-to-text, all features") omits the
+    // nvidia/ prefix, anchors without a model query, and prints 0.3 credits
+    // ($0.0015) per minute, which converts to $0.000025 per decoded second on
+    // key nvidia/nemotron-3-5-transcribe.
+    it("maps Nemotron 3.5 Transcribe per-minute feed row to nvidia/nemotron-3-5-transcribe", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/nvidia-nemotron-3-5-transcribe-2026-12-28.json"
+      );
+      expect(rows).toHaveLength(1);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(1);
+      expect(result.same).toBe(1);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+      expect(result.uncoveredKeys).not.toContain(
+        "nvidia/nemotron-3-5-transcribe"
+      );
+
+      const moved = await reportFor(
+        rows.map((row) => ({
+          ...row,
+          creditPrice: "0.6",
+          usdPrice: "0.003",
+        }))
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "nvidia/nemotron-3-5-transcribe",
+          variant: "",
+          tableUsd: 0.000025,
+          feedUsd: [0.00005, 0.00005],
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

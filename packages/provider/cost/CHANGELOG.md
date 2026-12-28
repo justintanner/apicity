@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price KIE `nvidia/nemotron-3-5-transcribe` (Nemotron 3.5 Transcribe, NVIDIA) at 0.005 credits ($0.000025) per decoded input second — matching the public feed row's 0.3 credits ($0.0015) per minute, `GET /api/v1/models` `pricingDesc`, `GET /api/v1/models/nvidia/nemotron-3-5-transcribe/price` and `https://kie.ai/nemotron-3-5-transcribe` (`asOf: "2026-12-28"`, slug `nemotron3p5transcribe`, display `Nemotron 3.5 Transcribe`). Word timestamps, speaker labels and translation are included at no extra cost; callers declare audio length in `costHints.durationSeconds` (omission fails closed). `extractActual` reads `resultObject.duration` from KIE `recordInfo` responses alongside `creditsConsumed`, and `check:kie-feed-drift` converts `"per minute"` rows to per-second rates and compares the row against `nvidia/nemotron-3-5-transcribe`. The recorded 5.95 s `dialog.mp3` call billed 0.03 credits ($0.00015; wallet 7180.18 → 7180.15) (ac-af0cra).
+
 - Price KIE `magi-2/reference-to-video` at 17.6 credits ($0.088) per second of 1080p output video, with or without sound, from the feed, the models API, the price endpoint and the product page (`asOf: "2026-12-27"`, slug `magi2`, display `MAGI-2`). Reference images, videos and audio add nothing, and an omitted `duration` prices at KIE's 5 s default. `check:kie-feed-drift` compares the row, and the `r2v` frontier maps `kie` under MAGI-2 (#10). The recorded 4 s clip billed 70.4 credits ($0.352), as estimated (ac-7jzhjm).
 - Price WaveSpeed `ace-music/ace-music-v1` at $0.15 per song across all durations and formats. The `music-vocal` frontier now lists WaveSpeed for ACE Music v1 at rank 2 (ac-3btkh2).
 

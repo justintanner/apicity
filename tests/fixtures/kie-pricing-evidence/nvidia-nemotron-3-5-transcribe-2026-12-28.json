@@ -1,0 +1,75 @@
+{
+  "capturedAt": "2026-12-28",
+  "source": "https://kie.ai/nemotron-3-5-transcribe",
+  "models": ["nvidia/nemotron-3-5-transcribe"],
+  "basis": "KIE lists nvidia/nemotron-3-5-transcribe (Nemotron 3.5 Transcribe, NVIDIA) on GET /api/v1/models with a docs page and one feed row billed at 0.3 credits ($0.0015) per minute of audio, equivalent to 0.005 credits ($0.000025) per decoded input second in the models API pricingDesc, GET /api/v1/models/nvidia/nemotron-3-5-transcribe/price, and the product page. Word timestamps, speaker labels and translation are included at no extra cost. The feed, models API, free price endpoint and product page agree.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-27T14:21:00Z",
+    "rows": [
+      {
+        "modelDescription": "nemotron-3-5-transcribe, speech-to-text, all features",
+        "interfaceType": "audio",
+        "provider": "NVIDIA",
+        "creditPrice": "0.3",
+        "creditUnit": "per minute",
+        "usdPrice": "0.0015",
+        "falPrice": "0.0020",
+        "discountRate": 25,
+        "anchor": "https://kie.ai/nemotron-3-5-transcribe",
+        "discountPrice": false
+      }
+    ],
+    "recheckedAt": "2026-12-28"
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-28",
+    "entries": [
+      {
+        "model": "nvidia/nemotron-3-5-transcribe",
+        "slug": "nvidia/nemotron-3-5-transcribe",
+        "title": "Nemotron 3.5 Transcribe",
+        "provider": "NVIDIA",
+        "taskType": ["Speech to Text"],
+        "pricingDesc": "Nemotron 3.5 Transcribe is priced at 0.005 credits per second of audio (0.3 credits per minute, $0.0015/min) — word timestamps, speaker labels and translation included at no extra cost."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/nvidia/nemotron-3-5-transcribe/price",
+    "fetchedAt": "2026-12-28",
+    "pricingDesc": "Nemotron 3.5 Transcribe is priced at 0.005 credits per second of audio (0.3 credits per minute, $0.0015/min) — word timestamps, speaker labels and translation included at no extra cost."
+  },
+  "product_page": {
+    "url": "https://kie.ai/nemotron-3-5-transcribe",
+    "fetchedAt": "2026-12-28",
+    "quote": "Nemotron 3.5 Transcribe is priced at 0.005 credits per second of audio (0.3 credits per minute, $0.0015/min) — word timestamps, speaker labels and translation included at no extra cost."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe.md",
+    "fetchedAt": "2026-12-28",
+    "sha256": "b46f58c56fefc5d3ad81bf6b75b9285789074c17022904b92791d6d70b41f4cf",
+    "quote": "duration: audio length in seconds, measured from the decoded audio; credits are charged per second of this value",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/nvidia/nemotron-3-5-transcribe/schema",
+    "note": "The live schema endpoint matches docs.kie.ai/market/nvidia/nemotron-3-5-transcribe.md on all three input fields (audio_url, timestamps, target_language) and all 32 target_language codes."
+  },
+  "recorded_bill": {
+    "recording": "kie/nvidia-nemotron-3-5-transcribe",
+    "har": "tests/recordings/kie_2079838932/nvidia-nemotron-3-5-transcribe_3632214363/recording.har",
+    "taskId": "2d1ba231f0e16c9d824daffa5c9ea326",
+    "completedAt": "2026-12-28T17:21:23Z",
+    "input": {
+      "audio_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+    },
+    "decodedDurationSeconds": 5.95,
+    "costTimeSeconds": 1,
+    "creditsConsumed": 0.03,
+    "usd": 0.00015,
+    "balanceCredits": {
+      "before": 7180.18,
+      "after": 7180.15
+    },
+    "note": "5.95 s decoded audio at 0.005 credits/s = 0.02975 credits ($0.00014875), billed as 0.03 credits ($0.00015) on completion; the account balance fell by the same 0.03 credits (7180.18 -> 7180.15)."
+  }
+}

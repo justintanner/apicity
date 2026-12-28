@@ -208,6 +208,7 @@ import {
   MuseImage20RequestSchema,
   MuseVideo20RequestSchema,
   Magi2ImageToVideoRequestSchema,
+  Magi2ReferenceToVideoRequestSchema,
   LongcatAvatar16RequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
@@ -568,6 +569,7 @@ export const CREATE_TASK_GUARDS = {
   "muse/image-2-0": MuseImage20RequestSchema,
   "muse/video-2-0": MuseVideo20RequestSchema,
   "magi-2/image-to-video": Magi2ImageToVideoRequestSchema,
+  "magi-2/reference-to-video": Magi2ReferenceToVideoRequestSchema,
   "longcat/avatar-1-6": LongcatAvatar16RequestSchema,
 } as const satisfies Record<KieMediaModel, z.ZodType>;
 

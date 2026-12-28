@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price KIE `magi-2/reference-to-video` at 17.6 credits ($0.088) per second of 1080p output video, with or without sound, from the feed, the models API, the price endpoint and the product page (`asOf: "2026-12-27"`, slug `magi2`, display `MAGI-2`). Reference images, videos and audio add nothing, and an omitted `duration` prices at KIE's 5 s default. `check:kie-feed-drift` compares the row, and the `r2v` frontier maps `kie` under MAGI-2 (#10). The recorded 4 s clip billed 70.4 credits ($0.352), as estimated (ac-7jzhjm).
 - Price WaveSpeed `ace-music/ace-music-v1` at $0.15 per song across all durations and formats. The `music-vocal` frontier now lists WaveSpeed for ACE Music v1 at rank 2 (ac-3btkh2).
 
 - Price KIE `muse/image-2-0` at one credit ($0.005) per output at both 1K and 2K. Muse Image 2 shares the `musei2` slug with MachGen and WaveSpeed and now lists KIE on the text-to-image frontier (ac-fmwtnw).

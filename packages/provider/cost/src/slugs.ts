@@ -113,6 +113,7 @@ export const MODEL_SLUGS = {
     // Video — MAGI-2 (Sand.ai): the model fal and WaveSpeed sell as
     // sand-ai/magi-2/*, so their slug.
     "magi-2/image-to-video": "magi2",
+    "magi-2/reference-to-video": "magi2",
 
     // Video — MiniMax H3 (Hailuo 03)
     "minimax-h3/text-to-video": "mmh3",
@@ -1601,6 +1602,7 @@ export const MODEL_DISPLAY = {
     "muse/image-2-0": "Muse Image 2",
     "muse/video-2-0": "Muse Video 2",
     "magi-2/image-to-video": "MAGI-2",
+    "magi-2/reference-to-video": "MAGI-2",
 
     "minimax-h3/text-to-video": "MiniMax H3",
     "minimax-h3/image-to-video": "MiniMax H3",

@@ -496,6 +496,7 @@ export const KIE_MEDIA_MODELS = [
   // MAGI-2 (Sand.ai) — enum-only vendor (one version, no alias grammar). Docs
   // under https://docs.kie.ai/market/magi-2/.
   "magi-2/image-to-video",
+  "magi-2/reference-to-video",
   // LongCat (Meituan) — enum-only vendor (single-sample vendor; no alias hatch).
   // Docs: https://docs.kie.ai/market/longcat/avatar-1-6
   "longcat/avatar-1-6",
@@ -6003,6 +6004,7 @@ export const MuseVideo20RequestSchema = z
 // ---------------------------------------------------------------------------
 // MAGI-2 (Sand.ai) createTask models
 // Docs: https://docs.kie.ai/market/magi-2/image-to-video
+//       https://docs.kie.ai/market/magi-2/reference-to-video
 // ---------------------------------------------------------------------------
 
 // What every MAGI-2 id shares, read on 2026-12-27 from the image-, text- and
@@ -6063,6 +6065,74 @@ export const Magi2ImageToVideoRequestSchema = z.object({
   callBackUrl: z.string().url().optional(),
   input: Magi2ImageToVideoInputSchema,
 });
+
+export const Magi2AspectRatioSchema = z.enum([
+  "21:9",
+  "16:9",
+  "4:3",
+  "1:1",
+  "3:4",
+  "9:16",
+]);
+
+// Docs: https://docs.kie.ai/market/magi-2/reference-to-video
+// The free GET /api/v1/models/magi-2/reference-to-video/schema lists the same
+// fields (2026-12-28). The clip lengths (2-30 s each, 30 s in all per kind)
+// are not in the request, so they are described and not checked.
+export const Magi2ReferenceToVideoInputSchema = z.object({
+  prompt: magi2PromptField.describe(
+    'The subjects, action, camera moves and sound, and how to use each reference file, 1-15,000 characters. KIE documents no reference token: name a file in words, such as "the first reference image". Put dialogue in quotes'
+  ),
+  reference_image_urls: z
+    .array(Magi2MediaUrlSchema)
+    .max(10)
+    .optional()
+    .describe(
+      "Reference images, up to 10 public http(s) URLs (JPG, PNG or WEBP). A request needs at least one reference image, video or audio clip"
+    ),
+  reference_video_urls: z
+    .array(Magi2MediaUrlSchema)
+    .max(5)
+    .optional()
+    .describe(
+      "Reference videos, up to 5 public http(s) URLs (MP4 or MOV), 2-30 s each and 30 s in all. Their length is not billed"
+    ),
+  reference_audio_urls: z
+    .array(Magi2MediaUrlSchema)
+    .max(5)
+    .optional()
+    .describe(
+      "Reference audio clips, up to 5 public http(s) URLs (MP3 or WAV), 2-30 s each and 30 s in all. Their length is not billed"
+    ),
+  duration: magi2DurationField,
+  aspect_ratio: Magi2AspectRatioSchema.default("16:9").describe(
+    "Output aspect ratio, default 16:9: 21:9, 16:9, 4:3, 1:1, 3:4 or 9:16. It does not follow the reference files"
+  ),
+  resolution: magi2ResolutionField,
+  generate_audio: magi2GenerateAudioField,
+  seed: magi2SeedField,
+});
+
+export const Magi2ReferenceToVideoRequestSchema = z
+  .object({
+    model: z.literal("magi-2/reference-to-video"),
+    callBackUrl: z.string().url().optional(),
+    input: Magi2ReferenceToVideoInputSchema,
+  })
+  .superRefine(({ input }, ctx) => {
+    if (
+      !input.reference_image_urls?.length &&
+      !input.reference_video_urls?.length &&
+      !input.reference_audio_urls?.length
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "magi-2/reference-to-video needs at least one reference_image_urls, reference_video_urls or reference_audio_urls entry",
+        path: ["input", "reference_image_urls"],
+      });
+    }
+  });
 
 // Docs: https://docs.kie.ai/market/google/nanobanana-2-1
 // Same knobs as Nano Banana 2, except image_input accepts at most 10 URLs.
@@ -13008,6 +13078,7 @@ export const MediaGenerationRequestSchema = z.union([
   MuseImage20RequestSchema,
   MuseVideo20RequestSchema,
   Magi2ImageToVideoRequestSchema,
+  Magi2ReferenceToVideoRequestSchema,
   LongcatAvatar16RequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
@@ -15357,6 +15428,20 @@ export type Magi2ImageToVideoRequest = z.input<
 export type Magi2ImageToVideoRequestInput = Magi2ImageToVideoRequest;
 export type Magi2ImageToVideoParsedRequest = z.output<
   typeof Magi2ImageToVideoRequestSchema
+>;
+export type Magi2AspectRatio = z.infer<typeof Magi2AspectRatioSchema>;
+export type Magi2ReferenceToVideoInput = z.input<
+  typeof Magi2ReferenceToVideoInputSchema
+>;
+export type Magi2ReferenceToVideoParsedInput = z.output<
+  typeof Magi2ReferenceToVideoInputSchema
+>;
+export type Magi2ReferenceToVideoRequest = z.input<
+  typeof Magi2ReferenceToVideoRequestSchema
+>;
+export type Magi2ReferenceToVideoRequestInput = Magi2ReferenceToVideoRequest;
+export type Magi2ReferenceToVideoParsedRequest = z.output<
+  typeof Magi2ReferenceToVideoRequestSchema
 >;
 
 export type ViduQ4ReferenceAspectRatio = z.infer<

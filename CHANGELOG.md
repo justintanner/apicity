@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **kie**: MAGI-2 reference-to-video, `magi-2/reference-to-video` on `api.v1.jobs.createTask` (`r2v` #10 in the frontier registry, now served by WaveSpeed, fal and KIE). It makes a 4–30 s 1080p video with sound from a prompt and up to 10 reference images, 5 videos and 5 audio clips. `@apicity/cost` prices it at $0.088/s; references add nothing. The recorded 4 s clip billed 70.4 credits ($0.352) (ac-7jzhjm).
 - **wavespeed** adds ACE Music v1 at `api.v3.aceMusic.aceMusicV1`, ranked second on the `music-vocal` frontier. Supply lyrics for vocals or omit them for an instrumental. `@apicity/cost` estimates $0.15 per song (ac-3btkh2).
 
 - **kie** adds `muse/image-2-0` to `api.v1.jobs.createTask` for generation, editing and combining up to ten images. The text-to-image frontier lists KIE alongside MachGen and WaveSpeed for Muse Image 2. `@apicity/cost` estimates $0.005 per output (ac-fmwtnw).

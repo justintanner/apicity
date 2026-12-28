@@ -772,6 +772,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "MAGI-2 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture, and the billed recording confirms it.",
   },
+  {
+    key: "magi-2/reference-to-video",
+    variant: "1080p",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/magi-2-reference-to-video-2026-12-27.json: the feed row "MAGI-2, reference to video, 1080p", GET /api/v1/models/magi-2/reference-to-video/price and the product page read 2026-12-27: 17.6 credits = 0.088 USD per second of output video at 1080p, with or without sound; reference images, videos and audio add nothing',
+    rationale:
+      "MAGI-2 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture, and the billed recording confirms it.",
+  },
   ...["480p", "720p"].map((variant) => ({
     key: "longcat/avatar-1-6",
     variant,

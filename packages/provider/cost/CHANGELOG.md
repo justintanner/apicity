@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price KIE `muse/image-2-0` at one credit ($0.005) per output at both 1K and 2K. Muse Image 2 shares the `musei2` slug with MachGen and WaveSpeed and now lists KIE on the text-to-image frontier (ac-fmwtnw).
+
 - Price KIE `magi-2/image-to-video` at 17.6 credits ($0.088) per second of 1080p output video, with or without sound, from the feed, the models API, the price endpoint and the product page (`asOf: "2026-12-27"`, slug `magi2`, display `MAGI-2`, shared with fal and WaveSpeed). An omitted `duration` prices at KIE's 5 s default. `check:kie-feed-drift` compares the row, and the `i2v` frontier maps `kie` under MAGI-2 (#7). The recorded 4 s clip billed 70.4 credits ($0.352), as estimated (ac-q90ngj).
 
 - Price KIE `kling-4.5-preview/text-to-video` at $0.059/s for 480p drafts and regular 480p videos, or $0.221/s for 1080p. The `t2v` frontier lists both rates for Kling 4.5 Preview. Without `input.duration`, the estimate uses `costHints.durationSeconds` for a length specified in the prompt or assumes 30 s with a warning. The recorded 3 s 480p clip cost $0.177 as estimated. (ac-lfrhsj).

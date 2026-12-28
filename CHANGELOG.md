@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **kie** adds `muse/image-2-0` to `api.v1.jobs.createTask` for generation, editing and combining up to ten images. The text-to-image frontier lists KIE alongside MachGen and WaveSpeed for Muse Image 2. `@apicity/cost` estimates $0.005 per output (ac-fmwtnw).
+
 - **kie**: MAGI-2 image-to-video, `magi-2/image-to-video` on `api.v1.jobs.createTask` (`i2v` #7 in the frontier registry, now served by WaveSpeed, fal and KIE). It animates `first_frame_url`, optionally to `last_frame_url`, into a 4–30 s 1080p video with sound. `@apicity/cost` prices it at $0.088/s. The recorded 4 s clip billed 70.4 credits ($0.352) (ac-q90ngj).
 
 - KIE now generates video with sound from text using `kling-4.5-preview/text-to-video` on `api.v1.jobs.createTask`. The `t2v` frontier lists KIE alongside fal and MachGen for Kling 4.5 Preview. A 3 s clip at 480p costs $0.177. Set both `resolution` and `duration` to avoid a 30 s clip at 1080p ($6.63) when the prompt gives no length. (ac-lfrhsj).

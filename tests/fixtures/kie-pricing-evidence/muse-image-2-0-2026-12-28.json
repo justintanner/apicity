@@ -45,5 +45,16 @@
     "fetchedAt": "2026-12-28",
     "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/muse/image-2-0/schema",
     "note": "The model uses one task id for all three uses. A custom image_size overrides both aspect_ratio and resolution. Failed tasks incur no charge."
+  },
+  "recorded_bill": {
+    "recording": "kie/muse-image-2-0",
+    "taskId": "70c3e03198caeff8f99fa37c61fc2b94",
+    "completedAt": "2026-12-28T14:11:15Z",
+    "input": {
+      "aspect_ratio": "9:16"
+    },
+    "creditsConsumed": 1,
+    "usd": 0.005,
+    "note": "The 1K default applies to the selected ratio. recordInfo reports one credit during generation and at success."
   }
 }

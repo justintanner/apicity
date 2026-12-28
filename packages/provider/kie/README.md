@@ -1947,6 +1947,37 @@ on Prime at 480P, and 204 credits ($1.02) on Prime at 4K SDR. See KIE's
 [HappyWan Video Prime](https://docs.kie.ai/market/happywan/video-prime.md)
 pages.
 
+## Muse Image 2.0
+
+Use `muse/image-2-0` to generate one image from a `prompt` of 1–32,000
+characters. To edit an image, pass its public HTTP(S) URL in `images`.
+To combine images, pass up to ten JPEG, PNG or WebP URLs and refer to
+them as `@Image1` through `@Image10` in array order. Tags are case-sensitive.
+
+```typescript
+const imageTask = await kie.post.api.v1.jobs.createTask({
+  model: "muse/image-2-0",
+  input: {
+    prompt: "Draw a cutaway of a mint-green modular building at dusk.",
+    aspect_ratio: "9:16",
+  },
+});
+
+console.log(imageTask.data?.taskId);
+```
+
+With a fixed `aspect_ratio`, `resolution` selects `1K` (default) or `2K`.
+With `auto` (default), the model picks the shape and ignores `resolution`.
+An exact `image_size` such as `"1280x720"` overrides both. The ratio must
+be between 1:4 and 4:1. KIE rounds each side up to a multiple of 16 for
+the pixel limit of 262,144–4,608,000. Choose `webp` (default), `png` or
+`jpeg` with `output_format`.
+
+Poll `get.api.v1.jobs.recordInfo` with the task ID. On success, parse
+`resultJson` and read `resultUrls[0]`. KIE charges one credit ($0.005)
+per image at either resolution. See the [Muse Image 2.0 API
+reference](https://docs.kie.ai/market/muse/image-2-0).
+
 ## Muse Video 2.0
 
 `muse/video-2-0` (Meta's Muse Video 2) is one model id for four usages,

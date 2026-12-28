@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Generate one image, edit an image or combine up to ten references with `muse/image-2-0` on `api.v1.jobs.createTask`. The exported `MuseImage20RequestSchema` and types cover prompts, case-sensitive `@ImageN` references, aspect ratios, 1K and 2K presets, exact pixel dimensions and WebP, PNG or JPEG output (ac-fmwtnw).
+
 - `magi-2/image-to-video` (MAGI-2, Sand.ai) on createTask, from the docs read on 2026-12-27, which the free `GET /api/v1/models/{model}/schema` matches. `first_frame_url` and `prompt` (1–15,000 characters) are required; `last_frame_url`, `duration` (integer 4–30, default 5), `resolution` (`1080p` only), `generate_audio` (default `true`) and `seed` (0–2147483647) are optional. The id is listed on its own: no alias admits other MAGI ids. `Magi2ResolutionSchema`, `Magi2DurationSchema`, `Magi2ImageToVideoInputSchema`, `Magi2ImageToVideoRequestSchema`, `Magi2Resolution` and `Magi2ImageToVideo{Input,ParsedInput,Request,RequestInput,ParsedRequest}` are exported. The recorded 4 s clip from an 895x1120 first frame rendered in 146 s as 1248x1664 H.264 with stereo sound and billed 70.4 credits; an unknown id (`magi-2/image-to-video-bogus`) gets a free 422 (ac-q90ngj).
 
 - Generate 3–45 s videos with sound using `kling-4.5-preview/text-to-video` on `api.v1.jobs.createTask`. The new `Kling45PreviewTextToVideoRequestSchema` and exported types cover the required prompt, six fixed aspect ratios plus `auto`, 480p and 1080p output, and 480p drafts. The guard checks mixed-language prompt limits and rejects 1080p drafts, media inputs and audio switches. The recorded 3 s vertical clip at 480p rendered in 139 s and billed 35.4 credits. (ac-lfrhsj).

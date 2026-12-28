@@ -63,11 +63,21 @@ interface TestRow {
   followUpBead?: string;
 }
 
+interface InventoryMembership {
+  id?: string;
+  key?: string;
+  pricingKey?: string | null;
+  linkedRows?: string[];
+  disposition?: string;
+  rationale?: string;
+}
+
 interface TestManifest {
   rows: TestRow[];
   apiCity: {
-    models: Array<{ id: string; disposition?: string }>;
-    schemaWithoutPricing: Array<{ id: string; disposition?: string }>;
+    models: InventoryMembership[];
+    pricingKeys: InventoryMembership[];
+    schemaWithoutPricing: InventoryMembership[];
     pricingOnly: Array<{ key: string; disposition?: string }>;
   };
   snapshot: { sha256: string; metadataSha256: string };
@@ -456,6 +466,112 @@ describe("Kie pricing reconciliation", () => {
       manifest.rows.some((row) => row.disposition === "canonical-alias")
     ).toBe(true);
     expect(manifest.snapshot.metadataSha256).not.toBe(manifest.snapshot.sha256);
+  });
+
+  it("describes a priced model missing from the frozen snapshot separately from an unpriced model", () => {
+    const missingFromSnapshot =
+      "The model has a populated runtime pricing key and is missing from the frozen official snapshot.";
+    const unpriced =
+      "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership.";
+    const reconciled =
+      "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence.";
+    const models = generatedManifest.apiCity.models;
+    const pricedWithoutFrozenRow = models.filter(
+      (model) => model.pricingKey && (model.linkedRows ?? []).length === 0
+    );
+    const unpricedIds = [
+      "elevenlabs/audio-isolation",
+      "elevenlabs/sound-effect-v2",
+      "omnihuman-1-5/human-identification",
+      "omnihuman-1-5/subject-detection",
+    ];
+
+    expect(pricedWithoutFrozenRow.length).toBeGreaterThan(0);
+    expect(
+      pricedWithoutFrozenRow.every(
+        (model) =>
+          model.disposition === "upstream-unmappable" &&
+          model.rationale === missingFromSnapshot
+      )
+    ).toBe(true);
+    for (const id of [
+      "muse/video-2-0",
+      "muse/image-2-0",
+      "magi-2/image-to-video",
+    ]) {
+      expect(pricedWithoutFrozenRow).toContainEqual(
+        expect.objectContaining({
+          id,
+          pricingKey: id,
+          linkedRows: [],
+          disposition: "upstream-unmappable",
+          rationale: missingFromSnapshot,
+        })
+      );
+      expect(
+        generatedManifest.apiCity.pricingKeys.find((entry) => entry.key === id)
+      ).toMatchObject({
+        linkedRows: [],
+        disposition: "upstream-unmappable",
+        rationale:
+          "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision.",
+      });
+    }
+
+    const linked = models.find(
+      (model) =>
+        model.id !== "bytedance/seedance-2-5" &&
+        model.pricingKey &&
+        (model.linkedRows ?? []).length > 0
+    );
+    expect(linked).toMatchObject({
+      disposition: "supported",
+      rationale: reconciled,
+    });
+    expect(
+      models.find((model) => model.id === "bytedance/seedance-2-5")
+    ).toMatchObject({
+      pricingKey: "bytedance/seedance-2-5",
+      disposition: "supported",
+      rationale:
+        "WI6 reconciles the required Seedance 2.5 matrix against the still-current official cells.",
+    });
+
+    expect(
+      generatedManifest.apiCity.schemaWithoutPricing
+        .map((model) => model.id)
+        .sort()
+    ).toEqual([...unpricedIds].sort());
+    expect(
+      generatedManifest.apiCity.schemaWithoutPricing.every(
+        (model) =>
+          model.disposition === "upstream-unmappable" &&
+          model.rationale === unpriced
+      )
+    ).toBe(true);
+    expect(
+      models
+        .filter((model) => unpricedIds.includes(model.id ?? ""))
+        .every(
+          (model) => model.pricingKey == null && model.rationale === unpriced
+        )
+    ).toBe(true);
+
+    const markdown = renderReconciliationMarkdown(generatedManifest);
+    for (const id of [
+      "muse/video-2-0",
+      "muse/image-2-0",
+      "magi-2/image-to-video",
+    ]) {
+      expect(markdown).toContain(
+        `| \`${id}\` | upstream-unmappable | ${missingFromSnapshot} | none |`
+      );
+    }
+    for (const id of unpricedIds) {
+      expect(markdown).toContain(
+        `| \`${id}\` | upstream-unmappable | ${unpriced} | none |`
+      );
+    }
   });
 
   it("types the wan 2.5 duration selectors as the descriptor's string enum", async () => {

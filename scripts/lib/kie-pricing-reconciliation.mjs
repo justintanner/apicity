@@ -1333,6 +1333,25 @@ function mismatch(left, right) {
   };
 }
 
+// A missing frozen-feed link is not a missing runtime price. Models added
+// after the September pull keep a populated pricingKey and say they are
+// absent from that snapshot; only a model with no pricing key says so.
+function modelInventoryRationale(id, linkedRows, pricingKey) {
+  if (id === "bytedance/seedance-2-5") {
+    return "WI6 reconciles the required Seedance 2.5 matrix against the still-current official cells.";
+  }
+  if (linkedRows.length && pricingKey) {
+    return "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence.";
+  }
+  if (linkedRows.length) {
+    return "The final source tree exposes the model, but no independently evidenced runtime pricing key covers it.";
+  }
+  if (pricingKey) {
+    return "The model has a populated runtime pricing key and is missing from the frozen official snapshot.";
+  }
+  return "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership.";
+}
+
 function inventoryEntries(inventories, rows) {
   const links = linkedRowsByKey(rows);
   const models = inventories.models.map((id) => {
@@ -1346,19 +1365,7 @@ function inventoryEntries(inventories, rows) {
       pricingKey: pricingKey ?? null,
       linkedRows,
       disposition,
-      rationale:
-        id === "bytedance/seedance-2-5"
-          ? "WI6 reconciles the required Seedance 2.5 matrix against the still-current official cells."
-          : linkedRows.length && pricingKey
-            ? "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence."
-            : "WI6 records this model as an explicit schema audit membership because no usable runtime pricing key is evidenced.",
-      ...(disposition === "upstream-unmappable"
-        ? {
-            rationale: linkedRows.length
-              ? "The final source tree exposes the model, but no independently evidenced runtime pricing key covers it."
-              : "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership.",
-          }
-        : {}),
+      rationale: modelInventoryRationale(id, linkedRows, pricingKey),
     };
   });
 

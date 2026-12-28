@@ -4,9 +4,11 @@ import { createMachGen, type MachGenGenerateRequest } from "@apicity/machgen";
 import { lastExchangeWasLive, setupPolly, teardownPolly } from "../harness";
 import { CAT } from "../machgen-helpers";
 
-// Public pricebook, 2026-12-23: 480p is 49000 micros/s with no Generation
-// Credit, so 3 s estimates at 147000 micros.
-const GROSS_MICROS = 3 * 49000;
+// The 2026-12-23 recordings billed 49000 micros/s with no Generation Credit
+// (147000 micros for 3 s). The public pricebook re-read 2026-12-28 is 66000
+// micros/s at 480p, gross before a 15% Generation Credit.
+const RECORDED_MICROS = 3 * 49000;
+const ESTIMATE_MICROS = 3 * 66000;
 const FLOOR_MICROS = 7_000_000;
 
 async function balance(apiKey: string): Promise<number> {
@@ -27,9 +29,9 @@ async function render(name: string, payload: MachGenGenerateRequest) {
   expect(provider.api.v0.generate.schema.safeParse(payload).success).toBe(true);
   const estimate = computeEstimate({ provider: "machgen", payload });
   expect(estimate.warnings).toEqual([]);
-  expect(Math.round(estimate.usd * 1e6)).toBe(GROSS_MICROS);
+  expect(Math.round(estimate.usd * 1e6)).toBe(ESTIMATE_MICROS);
   const before = await balance(apiKey);
-  if (before - GROSS_MICROS < FLOOR_MICROS) {
+  if (before - ESTIMATE_MICROS < FLOOR_MICROS) {
     throw new Error(
       `wallet ${before} micros would fall under ${FLOOR_MICROS} after this call`
     );
@@ -56,9 +58,9 @@ async function render(name: string, payload: MachGenGenerateRequest) {
   expect(status.metadata.model).toBe("Kling-v4.5-preview");
   expect(status.task_output?.video).toMatch(/^https:\/\//);
   expect(billing.task_id).toBe(task.task_id);
-  expect(billing.generation_cost_micros).toBe(GROSS_MICROS);
+  expect(billing.generation_cost_micros).toBe(RECORDED_MICROS);
   expect(billing.generation_credit_micros).toBe(0);
-  expect(billing.net_cost_micros).toBe(GROSS_MICROS);
+  expect(billing.net_cost_micros).toBe(RECORDED_MICROS);
 }
 
 describe("MachGen Kling 4.5 Preview", () => {

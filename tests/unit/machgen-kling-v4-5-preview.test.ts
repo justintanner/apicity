@@ -13,8 +13,9 @@ import {
 } from "@apicity/machgen/zod";
 
 const MODEL = "Kling-v4.5-preview";
-// This account's model list, the public pricebook and MachGen's free 400s,
-// all read 2026-12-23 (ac-gdfuct, ac-roognj).
+// This account's model list and MachGen's free 400s, read 2026-12-23
+// (ac-gdfuct, ac-roognj). The pricebook those recordings billed is in that
+// file; the rates below are the 2026-12-28 re-read (ac-nedcqx).
 const evidence = JSON.parse(
   readFileSync(
     "tests/fixtures/machgen-evidence/machgen-kling-v4-5-preview-2026-12-23.json",
@@ -35,13 +36,24 @@ const evidence = JSON.parse(
     maxPromptChars: number;
     i2v: { supportsLastFrame: boolean };
   };
-  pricebook: Array<{
+};
+
+// Public pricebook re-read 2026-12-28. Version 2, gross before 15% credit.
+const pricebook = JSON.parse(
+  readFileSync(
+    "tests/fixtures/machgen-evidence/machgen-kling-v4-5-preview-pricebook-2026-12-28.json",
+    "utf8"
+  )
+) as {
+  asOf: string;
+  prices: Array<{
     height: number;
     audio: boolean | null;
     has_input_video: boolean | null;
     task_type: string | null;
     unit: string;
     unit_price_micros: number;
+    version: number;
     discount_percent: number;
     generation_credit_percent: number;
   }>;
@@ -270,15 +282,17 @@ describe("MachGen Kling 4.5 Preview pricing", () => {
     computeEstimate({ provider: "machgen", payload, costHints });
 
   it("matches every public pricebook row", () => {
-    expect(evidence.pricebook.map((row) => row.height)).toEqual([480, 1080]);
-    for (const row of evidence.pricebook) {
+    expect(pricebook.asOf).toBe("2026-12-28");
+    expect(pricebook.prices.map((row) => row.height)).toEqual([480, 1080]);
+    for (const row of pricebook.prices) {
       expect(row).toMatchObject({
         audio: null,
         has_input_video: null,
         task_type: null,
         unit: "PER_SECOND",
+        version: 2,
         discount_percent: 0,
-        generation_credit_percent: 0,
+        generation_credit_percent: 15,
       });
       // The rows have no task-type axis, so I2V bills as T2V does.
       for (const payload of [
@@ -295,7 +309,7 @@ describe("MachGen Kling 4.5 Preview pricing", () => {
       ]) {
         const result = estimate(payload);
         expect(result.warnings).toEqual([]);
-        expect(result.rateAsOf).toBe("2026-12-23");
+        expect(result.rateAsOf).toBe("2026-12-28");
         expect(Math.round(result.usd * 1e6)).toBe(10 * row.unit_price_micros);
       }
     }
@@ -307,11 +321,11 @@ describe("MachGen Kling 4.5 Preview pricing", () => {
     // MachGen's docs: a 5.04 s draft bills 6 s, and so does its final.
     const smart = t2v({ duration_secs: -1 }, { draft: true });
     expect(estimate(smart, { durationSeconds: 5.04 }).usd).toBeCloseTo(
-      6 * 0.049,
+      6 * 0.066,
       10
     );
     expect(estimate(smart, { durationSeconds: 6 }).usd).toBeCloseTo(
-      6 * 0.049,
+      6 * 0.066,
       10
     );
     const unknown = estimate(smart);
@@ -325,7 +339,7 @@ describe("MachGen Kling 4.5 Preview pricing", () => {
         estimate(
           t2v({ height, duration_secs: 6 }, { draft_source_task_id: "draft" })
         ).usd
-      ).toBeCloseTo(6 * 0.197, 10);
+      ).toBeCloseTo(6 * 0.246, 10);
   });
 
   it("fails closed on an unlisted height and on R2V", () => {

@@ -47,6 +47,8 @@ const SEEDANCE_26_FLASH_PROMO_CAPTURE =
   "Old capture (12-23), billed 110 credits ($0.55) at the regular 27.5 credits/s rate before KIE's 20% promotion until 2027-01-31T16:00:00Z. The feed today prints the table's 22 credits/s promo rate";
 const SEEDANCE_CAPTURE =
   "Old capture (10-22). The pricebook today is 0.1028/s, the table's rate";
+const KLING_45_PREVIEW_CAPTURE =
+  "Old capture (12-23), billed 147000 micros ($0.147) at 0.049/s before the public pricebook moved Kling-v4.5-preview to 66000 / 246000 micros/s ($0.066 / $0.246) with a 15% Generation Credit. The pricebook today prints the table's gross rate";
 // The charsheet R2V receipt (349200 micros) is the 5 s 720p list 347520
 // plus 1680 for one reference image. It is not the 5.024 s file, so that
 // recording agrees and is not listed here.
@@ -162,6 +164,16 @@ const ALLOWED: readonly Allowed[] = [
     recording: "machgen_3663587242/gemini-omni-1-2-flash-t2v_1978183583",
     model: "Gemini-Omni-1.2-Flash",
     reason: GEMINI_OMNI_RECEIPT,
+  },
+  {
+    recording: "machgen_3663587242/kling-v4-5-preview-t2v_2058373577",
+    model: "Kling-v4.5-preview",
+    reason: KLING_45_PREVIEW_CAPTURE,
+  },
+  {
+    recording: "machgen_3663587242/kling-v4-5-preview-i2v_4042238486",
+    model: "Kling-v4.5-preview",
+    reason: KLING_45_PREVIEW_CAPTURE,
   },
 ];
 

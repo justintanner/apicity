@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Music-Vocal v1.1",
   "sourceUrl": "https://artificialanalysis.ai/music/leaderboard/vocals",
-  "capturedOn": "2026-12-18",
+  "capturedOn": "2026-12-28",
   "methodology": "Ranks music generation models on tracks with singing or vocal elements, by Elo from blind pairwise comparisons of two tracks generated from the same prompt, judged by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "Mureka V9.6",
       "creator": "Mureka",
-      "elo": 1166
+      "elo": 1167
     },
     {
       "rank": 2,
@@ -18,51 +18,51 @@
     },
     {
       "rank": 3,
-      "model": "Suno v6",
+      "model": "Suno v6.1",
       "creator": "Suno",
-      "elo": 1148
+      "elo": 1150
     },
     {
       "rank": 4,
-      "model": "Suno v6-mini",
+      "model": "Suno v6",
       "creator": "Suno",
-      "elo": 1139
+      "elo": 1149
     },
     {
       "rank": 5,
-      "model": "Mureka V9.5",
-      "creator": "Mureka",
-      "elo": 1099
+      "model": "Suno v6-mini",
+      "creator": "Suno",
+      "elo": 1137
     },
     {
       "rank": 6,
+      "model": "Suno v6.1-wild",
+      "creator": "Suno",
+      "elo": 1102
+    },
+    {
+      "rank": 7,
+      "model": "Mureka V9.5",
+      "creator": "Mureka",
+      "elo": 1101
+    },
+    {
+      "rank": 8,
       "model": "Migu Music v1.0",
       "creator": "Migu",
       "elo": 1087
     },
     {
-      "rank": 7,
+      "rank": 9,
       "model": "Mureka V9",
       "creator": "Mureka",
       "elo": 1062
     },
     {
-      "rank": 8,
+      "rank": 10,
       "model": "Lyria 3.5",
       "creator": "Google",
       "elo": 1054
-    },
-    {
-      "rank": 9,
-      "model": "Lyria 3 Pro",
-      "creator": "Google",
-      "elo": 1050
-    },
-    {
-      "rank": 10,
-      "model": "Eleven Music v2.5",
-      "creator": "ElevenLabs",
-      "elo": 1020
     }
   ]
 }

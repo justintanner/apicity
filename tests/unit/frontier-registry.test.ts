@@ -276,34 +276,43 @@ const TTS_CLONE_UNMAPPED = [
 const MUSIC_VOCAL_SEED: ReadonlyArray<
   readonly [number, string, string, number]
 > = [
-  [1, "Mureka V9.6", "Mureka", 1166],
+  [1, "Mureka V9.6", "Mureka", 1167],
   [2, "ACE Music v1", "ACE Studio", 1155],
-  [3, "Suno v6", "Suno", 1148],
-  [4, "Suno v6-mini", "Suno", 1139],
-  [5, "Mureka V9.5", "Mureka", 1099],
-  [6, "Migu Music v1.0", "Migu", 1087],
-  [7, "Mureka V9", "Mureka", 1062],
-  [8, "Lyria 3.5", "Google", 1054],
-  [9, "Lyria 3 Pro", "Google", 1050],
-  [10, "Eleven Music v2.5", "ElevenLabs", 1020],
+  [3, "Suno v6.1", "Suno", 1150],
+  [4, "Suno v6", "Suno", 1149],
+  [5, "Suno v6-mini", "Suno", 1137],
+  [6, "Suno v6.1-wild", "Suno", 1102],
+  [7, "Mureka V9.5", "Mureka", 1101],
+  [8, "Migu Music v1.0", "Migu", 1087],
+  [9, "Mureka V9", "Mureka", 1062],
+  [10, "Lyria 3.5", "Google", 1054],
 ];
-const MUSIC_VOCAL_UNMAPPED = ["Mureka V9.6", "Migu Music v1.0"];
+const MUSIC_VOCAL_UNMAPPED = [
+  "Mureka V9.6",
+  "Suno v6.1",
+  "Suno v6.1-wild",
+  "Migu Music v1.0",
+];
 
 const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   readonly [number, string, string, number]
 > = [
-  [1, "Suno v6", "Suno", 1145],
-  [2, "Mureka V9.6", "Mureka", 1144],
-  [3, "Suno v6-mini", "Suno", 1110],
-  [4, "Mureka V9.5", "Mureka", 1082],
-  [5, "Mureka V9", "Mureka", 1078],
-  [6, "Lyria 3 Pro", "Google", 1071],
-  [7, "Lyria 4", "Google", 1071],
-  [8, "Lyria 3.5", "Google", 1069],
-  [9, "Eleven Music", "ElevenLabs", 1017],
-  [10, "Eleven Music v2", "ElevenLabs", 1009],
+  [1, "Suno v6.1", "Suno", 1148],
+  [2, "Suno v6", "Suno", 1147],
+  [3, "Mureka V9.6", "Mureka", 1141],
+  [4, "Suno v6-mini", "Suno", 1108],
+  [5, "Suno v6.1-wild", "Suno", 1092],
+  [6, "Mureka V9.5", "Mureka", 1080],
+  [7, "Mureka V9", "Mureka", 1077],
+  [8, "Lyria 3 Pro", "Google", 1074],
+  [9, "Lyria 3.5", "Google", 1071],
+  [10, "Lyria 4", "Google", 1070],
 ];
-const MUSIC_INSTRUMENTAL_UNMAPPED = ["Mureka V9.6"];
+const MUSIC_INSTRUMENTAL_UNMAPPED = [
+  "Suno v6.1",
+  "Mureka V9.6",
+  "Suno v6.1-wild",
+];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Seed ASR 2.5", "ByteDance Seed", 1.59],
@@ -3010,13 +3019,11 @@ describe("frontier music snapshots", () => {
     pricingKey: "mureka-ai/mureka-v9/generate-song",
     note: "Lyrics-based song generation; set number_of_songs (1-3, default 1), billed per song.",
   };
-  const FORCE_INSTRUMENTAL =
-    "Set force_instrumental to true; without it the track may include vocals.";
 
   it("pins the music-vocal and music-instrumental top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(vocal.snapshot.capturedOn).toBe("2026-12-18");
-    expect(instrumental.snapshot.capturedOn).toBe("2026-12-24");
+    expect(vocal.snapshot.capturedOn).toBe("2026-12-28");
+    expect(instrumental.snapshot.capturedOn).toBe("2026-12-28");
     expect(vocal.snapshot.leaderboardId).toBe("AA-Music-Vocal v1.1");
     expect(instrumental.snapshot.leaderboardId).toBe(
       "AA-Music-Instrumental v1.1"
@@ -3330,50 +3337,13 @@ describe("frontier music snapshots", () => {
       })
     ).toMatchObject({ unit: "seconds", min: 0.0025, max: 0.0025 });
 
-    expect(vocal.endpointMap["Eleven Music v2.5"]).toEqual([
-      {
-        provider: "elevenlabs",
-        dotPath: "v1.music",
-        modelId: "music_v2_5",
-        pricingKey: "music",
-      },
-      {
-        provider: "fal",
-        dotPath: "elevenlabs.music.v2p5",
-        pricingKey: "elevenlabs/music/v2.5",
-      },
-    ]);
-    // Eleven Music v2 left music-vocal on 2026-12-18 while keeping its rows on
-    // music-instrumental.
+    // Eleven Music v2 left music-vocal on 2026-12-18; Eleven Music v2.5 left
+    // music-vocal and Eleven Music + Eleven Music v2 left music-instrumental on
+    // 2026-12-28. All of their endpoints and pricing still ship.
+    expect(vocal.endpointMap["Eleven Music v2.5"]).toBeUndefined();
     expect(vocal.endpointMap["Eleven Music v2"]).toBeUndefined();
-    // Eleven Music, with no version, is the original model, released on
-    // 2025-08-05 by the Artificial Analysis page: music_v1. fal serves the
-    // same model at fal-ai/elevenlabs/music, which also takes
-    // force_instrumental and bills $0.60 per output minute, rounded up.
-    // WaveSpeed serves elevenlabs/music, where force_instrumental defaults to
-    // true and music_length_ms (5,000-300,000 ms) bills $0.01/s prorated per
-    // millisecond.
-    expect(instrumental.endpointMap["Eleven Music"]).toEqual([
-      {
-        provider: "elevenlabs",
-        dotPath: "v1.music",
-        modelId: "music_v1",
-        pricingKey: "music",
-        note: FORCE_INSTRUMENTAL,
-      },
-      {
-        provider: "fal",
-        dotPath: "falAi.elevenlabs.music",
-        pricingKey: "fal-ai/elevenlabs/music",
-        note: `${FORCE_INSTRUMENTAL} Billed per output minute, rounded up.`,
-      },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.music",
-        pricingKey: "elevenlabs/music",
-        note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
-      },
-    ]);
+    expect(instrumental.endpointMap["Eleven Music"]).toBeUndefined();
+    expect(instrumental.endpointMap["Eleven Music v2"]).toBeUndefined();
     expect(
       Object.keys(
         (zodToJsonSchema(
@@ -3404,30 +3374,6 @@ describe("frontier music snapshots", () => {
         pricingKey: "elevenlabs/music",
       })
     ).toMatchObject({ unit: "seconds", min: 0.01, max: 0.01 });
-    expect(instrumental.endpointMap["Eleven Music v2"]).toEqual([
-      {
-        provider: "elevenlabs",
-        dotPath: "v1.music",
-        modelId: "music_v2",
-        pricingKey: "music",
-        note: FORCE_INSTRUMENTAL,
-      },
-      {
-        provider: "fal",
-        dotPath: "elevenlabs.music.v2",
-        pricingKey: "elevenlabs/music/v2",
-        note: `${FORCE_INSTRUMENTAL} Billed per output minute, rounded up.`,
-      },
-      // WaveSpeed serves elevenlabs/music-v2, where force_instrumental
-      // defaults to false and the required music_length_ms (3,000-600,000 ms)
-      // bills $0.75 per started minute.
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.musicV2",
-        pricingKey: "elevenlabs/music-v2",
-        note: "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
-      },
-    ]);
     expect(
       Object.keys(
         (zodToJsonSchema(
@@ -3626,22 +3572,9 @@ describe("frontier music snapshots", () => {
       url: "https://wavespeed.ai/models/google/lyria-3-pro/music",
       asOf: "2026-12-11",
     });
-    expect(vocal.endpointMap["Lyria 3 Pro"]).toEqual([
-      {
-        provider: "fal",
-        dotPath: "falAi.lyria3.pro",
-        pricingKey: "fal-ai/lyria3/pro",
-        note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
-      },
-      {
-        ...GOOGLE_LYRIA_3_PRO,
-        note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; describe the vocals and lyrics in the prompt.",
-      },
-      {
-        ...WS_LYRIA_3_PRO,
-        note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
-      },
-    ]);
+    // Lyria 3 Pro left music-vocal on 2026-12-28 while keeping its rows on
+    // music-instrumental.
+    expect(vocal.endpointMap["Lyria 3 Pro"]).toBeUndefined();
     expect(instrumental.endpointMap["Lyria 3 Pro"]).toEqual([
       {
         provider: "fal",
@@ -3661,10 +3594,16 @@ describe("frontier music snapshots", () => {
 
     // KIE's legacy Suno call lists versions through V5_5; V6 lives on
     // createTask as ai-music-api/generate, with the version in input.model.
+    // Suno v6.1 and Suno v6.1-wild entered both music boards on 2026-12-28 and
+    // start unmapped until wired.
     const suno: readonly string[] =
       SunoGenerateRequestSchema.shape.model.options[0].options;
     expect(suno).not.toContain("V6");
     expect(SunoMusicModelSchema.options).toEqual(["V6", "V6_MINI", "V6_WILD"]);
+    for (const board of [vocal, instrumental] as const) {
+      expect(board.endpointMap["Suno v6.1"]).toEqual([]);
+      expect(board.endpointMap["Suno v6.1-wild"]).toEqual([]);
+    }
     for (const [name, version] of [
       ["Suno v6", "V6"],
       ["Suno v6-mini", "V6_MINI"],
@@ -4746,7 +4685,7 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("leaderboard\nexists.");
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-24");
     expect(doc).toContain("text-to-image),\ncaptured 2026-12-24");
-    expect(doc).toContain("editing),\ncaptured 2026-12-23");
+    expect(doc).toContain("editing),\ncaptured 2026-12-28");
     expect(doc).toContain("text-to-video),\ncaptured 2026-12-24");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-24");
     expect(doc).toContain("not yet in apicity");
@@ -4858,11 +4797,14 @@ describe("frontier generated registry", () => {
     );
     expect(musicSection).not.toContain("no data yet");
     expect(musicSection).toContain(
-      "[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals),\ncaptured 2026-12-18"
+      "[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals),\ncaptured 2026-12-28"
     );
     expect(musicSection).toContain(
-      "[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental),\ncaptured 2026-12-24"
+      "[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental),\ncaptured 2026-12-28"
     );
+    expect(musicSection).toContain("Suno v6.1");
+    expect(musicSection).toContain("Suno v6.1-wild");
+    expect(musicSection).not.toContain("Eleven Music");
     expect(musicSection).toContain("fal `mureka.api.generate.song`");
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
     expect(musicSection).toContain("fal `google.lyria3p5`");
@@ -4872,24 +4814,14 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3Pro.music`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3p5.music`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria4.music`");
-    expect(musicSection).toContain("wavespeed `api.v3.elevenlabs.musicV2`");
-    expect(musicSection).toContain(
-      "| 0.0025 USD/s, 0.6 USD/generation, 0.75 USD/generation "
-    );
     expect(musicSection).toContain("| 0.1 USD/generation, 0.1 USD/generation ");
     expect(musicSection).toContain(
       "| 0.08 USD/generation, 0.08 USD/generation, 0.08 USD/generation "
     );
     expect(musicSection).toContain("google `lyria-3-pro-preview`");
-    expect(musicSection).toContain("elevenlabs `music_v2_5`");
-    expect(musicSection).toContain("fal `elevenlabs.music.v2p5`");
-    expect(musicSection).toContain("elevenlabs `music_v1`");
-    expect(musicSection).toContain("elevenlabs `music_v2`");
     expect(musicSection).toContain("0.03-0.5 USD/generation");
     expect(musicSection).toContain("0.08 USD/generation");
     expect(musicSection).toContain("0.1 USD/generation");
-    expect(musicSection).toContain("0.6 USD/generation");
-    expect(musicSection).toContain("0.0025 USD/s");
     expect(musicSection).toContain("| dynamic, 0.225 USD/generation");
     expect(musicSection).toContain("| dynamic, 0.07 USD/generation");
     expect(musicSection).toContain(
@@ -4902,7 +4834,6 @@ describe("frontier generated registry", () => {
       "| 0.03-0.5 USD/generation, 0.07 USD/generation "
     );
     expect(musicSection).toContain('Mureka V9: Set model to "mureka-9"');
-    expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
       "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-24. Derived:"

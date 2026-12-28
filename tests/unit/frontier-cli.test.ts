@@ -53,6 +53,9 @@ describe("apicity frontier", () => {
       "music-instrumental",
     ]);
     expect(table).toContain("image-to-video");
+    expect(table).toMatch(
+      /^i2i\s+image-to-image\s+AA-Image-Editing v2\.1\s+2026-12-28\s+10\/10\s+elo$/m
+    );
     expect(table).toMatch(/^i2v\s.*\s2026-12-24\s+9\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie, Kling 4.5 Preview to fal, kie and machgen; Utopai X open.
@@ -85,10 +88,10 @@ describe("apicity frontier", () => {
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-24\s+4\/9\s+index$/m
     );
     expect(table).toMatch(
-      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-18\s+8\/10\s+elo$/m
+      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-28\s+6\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-24\s+9\/10\s+elo$/m
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-28\s+7\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -1334,49 +1337,37 @@ describe("apicity frontier", () => {
       /^2\s+ACE Music v1\s+1155\s+wavespeed\s+api\.v3\.aceMusic\.aceMusicV1\s+-\s+0\.15 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Suno v6\s+1148\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^4\s+Suno v6\s+1149\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^4\s+Suno v6-mini\s+1139\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^5\s+Suno v6-mini\s+1137\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+Mureka V9\.5\s+1099\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
+      /^7\s+Mureka V9\.5\s+1101\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+Mureka V9\.5\s+1099\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateSong\s+-\s+0\.225 USD\/generation\s+no$/m
+      /^7\s+Mureka V9\.5\s+1101\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateSong\s+-\s+0\.225 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+Mureka V9\.5\s+1099\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.promptToSong\s+-\s+0\.75 USD\/generation\s+no$/m
+      /^7\s+Mureka V9\.5\s+1101\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.promptToSong\s+-\s+0\.75 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Mureka V9\s+1062\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
+      /^9\s+Mureka V9\s+1062\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Mureka V9\s+1062\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateSong\s+-\s+0\.07 USD\/generation\s+no$/m
+      /^9\s+Mureka V9\s+1062\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateSong\s+-\s+0\.07 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Lyria 3\.5\s+1054\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
+      /^10\s+Lyria 3\.5\s+1054\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Lyria 3\.5\s+1054\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
+      /^10\s+Lyria 3\.5\s+1054\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
     );
-    expect(table).toMatch(
-      /^9\s+Lyria 3 Pro\s+1050\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
+    expect(table).not.toContain("Lyria 3 Pro");
+    expect(table).not.toContain("Eleven Music");
+    expect(table).toContain(
+      "not yet in apicity: Mureka V9.6, Suno v6.1, Suno v6.1-wild, Migu Music v1.0"
     );
-    expect(table).toMatch(
-      /^9\s+Lyria 3 Pro\s+1050\s+google\s+v1\.projects\.locations\.global\.interactions\s+lyria-3-pro-preview\s+0\.08 USD\/generation\s+no$/m
-    );
-    expect(table).toMatch(
-      /^9\s+Lyria 3 Pro\s+1050\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\.5\s+1020\s+elevenlabs\s+v1\.music\s+music_v2_5\s+0\.0025 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\.5\s+1020\s+fal\s+elevenlabs\.music\.v2p5\s+-\s+0\.6 USD\/generation\s+no$/m
-    );
-    expect(table).not.toMatch(/Eleven Music v2\b(?!\.5)/);
-    expect(table).toContain("not yet in apicity: Mureka V9.6, Migu Music v1.0");
     expect(table).toContain(
       'Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".'
     );
@@ -1427,11 +1418,6 @@ describe("apicity frontier", () => {
       "Mureka V9",
       "Lyria 3.5",
       "Lyria 3.5",
-      "Lyria 3 Pro",
-      "Lyria 3 Pro",
-      "Lyria 3 Pro",
-      "Eleven Music v2.5",
-      "Eleven Music v2.5",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
@@ -1447,9 +1433,9 @@ describe("apicity frontier", () => {
       price: { unit: "generations", min: 0.15, max: 0.15 },
     });
     expect(envelope.data[1]).toMatchObject({
-      rank: 3,
+      rank: 4,
       model: "Suno v6",
-      elo: 1148,
+      elo: 1149,
       provider: "kie",
       dotPath: "api.v1.jobs.createTask",
       modelId: "ai-music-api/generate",
@@ -1460,24 +1446,33 @@ describe("apicity frontier", () => {
         max: 0.12,
       }),
     });
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[2]).toMatchObject({
       rank: 5,
+      model: "Suno v6-mini",
+      elo: 1137,
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "ai-music-api/generate",
+      note: 'Set input.model to "V6_MINI" and input.instrumental to false.',
+    });
+    expect(envelope.data[4]).toMatchObject({
+      rank: 7,
       model: "Mureka V9.5",
-      elo: 1099,
+      elo: 1101,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateSong",
       price: { unit: "generations", min: 0.225, max: 0.225 },
     });
     expect(envelope.data[5]).toMatchObject({
-      rank: 5,
+      rank: 7,
       model: "Mureka V9.5",
-      elo: 1099,
+      elo: 1101,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9p5.promptToSong",
       price: { unit: "generations", min: 0.75, max: 0.75 },
     });
     expect(envelope.data[6]).toMatchObject({
-      rank: 7,
+      rank: 9,
       model: "Mureka V9",
       elo: 1062,
       provider: "fal",
@@ -1490,7 +1485,7 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[7]).toMatchObject({
-      rank: 7,
+      rank: 9,
       model: "Mureka V9",
       elo: 1062,
       provider: "wavespeed",
@@ -1498,66 +1493,13 @@ describe("apicity frontier", () => {
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
     expect(envelope.data[9]).toMatchObject({
-      rank: 8,
+      rank: 10,
       model: "Lyria 3.5",
       elo: 1054,
       provider: "wavespeed",
       dotPath: "api.v3.google.lyria3p5.music",
       note: "Put the lyrics or timestamps in the prompt (1-5,000 characters; there is no lyrics field); optional reference image. One song per run at a flat price.",
       price: { unit: "generations", min: 0.1, max: 0.1 },
-    });
-    expect(envelope.data[10]).toMatchObject({
-      rank: 9,
-      model: "Lyria 3 Pro",
-      elo: 1050,
-      provider: "fal",
-      dotPath: "falAi.lyria3.pro",
-      note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
-      price: expect.objectContaining({
-        unit: "generations",
-        min: 0.08,
-        max: 0.08,
-      }),
-    });
-    expect(envelope.data[11]).toMatchObject({
-      rank: 9,
-      model: "Lyria 3 Pro",
-      elo: 1050,
-      provider: "google",
-      dotPath: "v1.projects.locations.global.interactions",
-      modelId: "lyria-3-pro-preview",
-      note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; describe the vocals and lyrics in the prompt.",
-      price: { unit: "generations", min: 0.08, max: 0.08 },
-    });
-    expect(envelope.data[12]).toMatchObject({
-      rank: 9,
-      model: "Lyria 3 Pro",
-      elo: 1050,
-      provider: "wavespeed",
-      dotPath: "api.v3.google.lyria3Pro.music",
-      note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
-      price: { unit: "generations", min: 0.08, max: 0.08 },
-    });
-    expect(envelope.data[13]).toMatchObject({
-      rank: 10,
-      model: "Eleven Music v2.5",
-      elo: 1020,
-      provider: "elevenlabs",
-      dotPath: "v1.music",
-      modelId: "music_v2_5",
-      price: expect.objectContaining({
-        unit: "seconds",
-        min: 0.0025,
-        max: 0.0025,
-      }),
-    });
-    expect(envelope.data[14]).toMatchObject({
-      rank: 10,
-      model: "Eleven Music v2.5",
-      elo: 1020,
-      provider: "fal",
-      dotPath: "elevenlabs.music.v2p5",
-      price: { unit: "generations", min: 0.6, max: 0.6 },
     });
   });
 
@@ -1580,73 +1522,48 @@ describe("apicity frontier", () => {
     expect(alias.out).toEqual(tty.out);
     const table = tty.out.join("\n");
     expect(table).toMatch(
-      /^1\s+Suno v6\s+1145\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^2\s+Suno v6\s+1147\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Suno v6-mini\s+1110\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^4\s+Suno v6-mini\s+1108\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^4\s+Mureka V9\.5\s+1082\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m
+      /^6\s+Mureka V9\.5\s+1080\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m
     );
     expect(table).toMatch(
-      /^4\s+Mureka V9\.5\s+1082\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateBgm\s+-\s+0\.225 USD\/generation\s+no$/m
+      /^6\s+Mureka V9\.5\s+1080\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateBgm\s+-\s+0\.225 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+Mureka V9\s+1078\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateBgm\s+-\s+0\.07 USD\/generation\s+no$/m
+      /^7\s+Mureka V9\s+1077\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateBgm\s+-\s+0\.07 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Lyria 3 Pro\s+1071\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
+      /^8\s+Lyria 3 Pro\s+1074\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Lyria 3 Pro\s+1071\s+google\s+v1\.projects\.locations\.global\.interactions\s+lyria-3-pro-preview\s+0\.08 USD\/generation\s+no$/m
+      /^8\s+Lyria 3 Pro\s+1074\s+google\s+v1\.projects\.locations\.global\.interactions\s+lyria-3-pro-preview\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Lyria 3 Pro\s+1071\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
+      /^8\s+Lyria 3 Pro\s+1074\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Lyria 4\s+1071\s+wavespeed\s+api\.v3\.google\.lyria4\.music\s+-\s+0\.125 USD\/generation\s+no$/m
+      /^9\s+Lyria 3\.5\s+1071\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Lyria 3\.5\s+1069\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
+      /^9\s+Lyria 3\.5\s+1071\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Lyria 3\.5\s+1069\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
-    );
-    expect(table).toMatch(
-      /^9\s+Eleven Music\s+1017\s+elevenlabs\s+v1\.music\s+music_v1\s+0\.0025 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
-      /^9\s+Eleven Music\s+1017\s+fal\s+falAi\.elevenlabs\.music\s+-\s+0\.6 USD\/generation\s+no$/m
-    );
-    expect(table).toMatch(
-      /^9\s+Eleven Music\s+1017\s+wavespeed\s+api\.v3\.elevenlabs\.music\s+-\s+0\.01 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\s+1009\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\s+1009\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\s+1009\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
+      /^10\s+Lyria 4\s+1070\s+wavespeed\s+api\.v3\.google\.lyria4\.music\s+-\s+0\.125 USD\/generation\s+no$/m
     );
     expect(table).not.toContain("MiniMax Music 2.5+");
-    expect(table).toContain("not yet in apicity: Mureka V9.6");
-    expect(table).not.toContain("not yet in apicity: Mureka V9.6,");
+    expect(table).not.toContain("Eleven Music");
     expect(table).toContain(
-      "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
+      "not yet in apicity: Suno v6.1, Mureka V9.6, Suno v6.1-wild"
     );
     expect(table).toContain(
-      "Eleven Music: Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up."
+      'Suno v6: Set input.model to "V6" and input.instrumental to true.'
     );
     expect(table).toContain(
-      "Eleven Music: Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms)."
-    );
-    expect(table).toContain(
-      "Eleven Music v2: Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up."
-    );
-    expect(table).toContain(
-      "Eleven Music v2: Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
+      "Lyria 4: Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price."
     );
 
     const json = capture();
@@ -1683,67 +1600,70 @@ describe("apicity frontier", () => {
       "Lyria 3 Pro",
       "Lyria 3 Pro",
       "Lyria 3 Pro",
+      "Lyria 3.5",
+      "Lyria 3.5",
       "Lyria 4",
-      "Lyria 3.5",
-      "Lyria 3.5",
-      "Eleven Music",
-      "Eleven Music",
-      "Eleven Music",
-      "Eleven Music v2",
-      "Eleven Music v2",
-      "Eleven Music v2",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
       expect(row.score).toBe(row.elo);
       expect(row.note).toBeTruthy();
     }
+    expect(envelope.data[0]).toMatchObject({
+      rank: 2,
+      model: "Suno v6",
+      elo: 1147,
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "ai-music-api/generate",
+      note: 'Set input.model to "V6" and input.instrumental to true.',
+    });
     expect(envelope.data[1]).toMatchObject({
-      rank: 3,
+      rank: 4,
       model: "Suno v6-mini",
-      elo: 1110,
+      elo: 1108,
       provider: "kie",
       dotPath: "api.v1.jobs.createTask",
       modelId: "ai-music-api/generate",
       note: 'Set input.model to "V6_MINI" and input.instrumental to true.',
     });
     expect(envelope.data[2]).toMatchObject({
-      rank: 4,
+      rank: 6,
       model: "Mureka V9.5",
-      elo: 1082,
+      elo: 1080,
       provider: "fal",
       dotPath: "mureka.api.generate.instrumental",
       price: { unit: "dynamic" },
     });
     expect(envelope.data[3]).toMatchObject({
-      rank: 4,
+      rank: 6,
       model: "Mureka V9.5",
-      elo: 1082,
+      elo: 1080,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
       price: { unit: "generations", min: 0.225, max: 0.225 },
     });
     expect(envelope.data[5]).toMatchObject({
-      rank: 5,
+      rank: 7,
       model: "Mureka V9",
-      elo: 1078,
+      elo: 1077,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9.generateBgm",
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
     expect(envelope.data[6]).toMatchObject({
-      rank: 6,
+      rank: 8,
       model: "Lyria 3 Pro",
-      elo: 1071,
+      elo: 1074,
       provider: "fal",
       dotPath: "falAi.lyria3.pro",
       note: "No instrumental switch: ask for no vocals in the prompt.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
     expect(envelope.data[7]).toMatchObject({
-      rank: 6,
+      rank: 8,
       model: "Lyria 3 Pro",
-      elo: 1071,
+      elo: 1074,
       provider: "google",
       dotPath: "v1.projects.locations.global.interactions",
       modelId: "lyria-3-pro-preview",
@@ -1751,75 +1671,31 @@ describe("apicity frontier", () => {
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
     expect(envelope.data[8]).toMatchObject({
-      rank: 6,
+      rank: 8,
       model: "Lyria 3 Pro",
-      elo: 1071,
+      elo: 1074,
       provider: "wavespeed",
       dotPath: "api.v3.google.lyria3Pro.music",
       note: "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
-    expect(envelope.data[9]).toMatchObject({
-      rank: 7,
-      model: "Lyria 4",
-      elo: 1071,
-      provider: "wavespeed",
-      dotPath: "api.v3.google.lyria4.music",
-      note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
-      price: { unit: "generations", min: 0.125, max: 0.125 },
-    });
-    expect(envelope.data[11]).toMatchObject({
-      rank: 8,
+    expect(envelope.data[10]).toMatchObject({
+      rank: 9,
       model: "Lyria 3.5",
-      elo: 1069,
+      elo: 1071,
       provider: "wavespeed",
       dotPath: "api.v3.google.lyria3p5.music",
       note: "Request instrumental music in the prompt (1-5,000 characters; there is no instrumental switch); optional reference image. One song per run at a flat price.",
       price: { unit: "generations", min: 0.1, max: 0.1 },
     });
-    expect(envelope.data[12]).toMatchObject({
-      rank: 9,
-      model: "Eleven Music",
-      elo: 1017,
-      provider: "elevenlabs",
-      dotPath: "v1.music",
-      modelId: "music_v1",
-    });
-    expect(envelope.data[13]).toMatchObject({
-      rank: 9,
-      model: "Eleven Music",
-      elo: 1017,
-      provider: "fal",
-      dotPath: "falAi.elevenlabs.music",
-      note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
-      price: { unit: "generations", min: 0.6, max: 0.6 },
-    });
-    expect(envelope.data[14]).toMatchObject({
-      rank: 9,
-      model: "Eleven Music",
-      elo: 1017,
-      provider: "wavespeed",
-      dotPath: "api.v3.elevenlabs.music",
-      note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
-      price: { unit: "seconds", min: 0.01, max: 0.01 },
-    });
-    expect(envelope.data[16]).toMatchObject({
+    expect(envelope.data[11]).toMatchObject({
       rank: 10,
-      model: "Eleven Music v2",
-      elo: 1009,
-      provider: "fal",
-      dotPath: "elevenlabs.music.v2",
-      note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
-      price: { unit: "generations", min: 0.6, max: 0.6 },
-    });
-    expect(envelope.data[17]).toMatchObject({
-      rank: 10,
-      model: "Eleven Music v2",
-      elo: 1009,
+      model: "Lyria 4",
+      elo: 1070,
       provider: "wavespeed",
-      dotPath: "api.v3.elevenlabs.musicV2",
-      note: "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
-      price: { unit: "generations", min: 0.75, max: 0.75 },
+      dotPath: "api.v3.google.lyria4.music",
+      note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
+      price: { unit: "generations", min: 0.125, max: 0.125 },
     });
   });
 

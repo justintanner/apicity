@@ -20174,7 +20174,7 @@
         "pricingKey": "kling-3.0/video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-3.0/motion-control",
@@ -20183,7 +20183,7 @@
         "pricingKey": "kling-3.0/motion-control",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v3-turbo-image-to-video",
@@ -20192,7 +20192,7 @@
         "pricingKey": "kling/v3-turbo-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v3-turbo-text-to-video",
@@ -20201,7 +20201,7 @@
         "pricingKey": "kling/v3-turbo-text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-2.6/image-to-video",
@@ -20210,7 +20210,7 @@
         "pricingKey": "kling-2.6/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-2.6/motion-control",
@@ -20219,7 +20219,7 @@
         "pricingKey": "kling-2.6/motion-control",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-2.6/text-to-video",
@@ -20228,7 +20228,7 @@
         "pricingKey": "kling-2.6/text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/ai-avatar-pro",
@@ -20237,7 +20237,7 @@
         "pricingKey": "kling/ai-avatar-pro",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/ai-avatar-standard",
@@ -20246,7 +20246,7 @@
         "pricingKey": "kling/ai-avatar-standard",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v2-1-master-image-to-video",
@@ -20255,7 +20255,7 @@
         "pricingKey": "kling/v2-1-master-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v2-1-master-text-to-video",
@@ -20264,7 +20264,7 @@
         "pricingKey": "kling/v2-1-master-text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v2-1-pro",
@@ -20273,7 +20273,7 @@
         "pricingKey": "kling/v2-1-pro",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v2-1-standard",
@@ -20282,7 +20282,7 @@
         "pricingKey": "kling/v2-1-standard",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v2-5-turbo-image-to-video-pro",
@@ -20291,7 +20291,7 @@
         "pricingKey": "kling/v2-5-turbo-image-to-video-pro",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling/v2-5-turbo-text-to-video-pro",
@@ -20300,7 +20300,7 @@
         "pricingKey": "kling/v2-5-turbo-text-to-video-pro",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-3.0-omni/text-to-video",
@@ -20309,7 +20309,7 @@
         "pricingKey": "kling-3.0-omni/text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-3.0-omni/image-to-video",
@@ -20318,7 +20318,7 @@
         "pricingKey": "kling-3.0-omni/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-3.0-omni/reference-to-video",
@@ -20327,7 +20327,7 @@
         "pricingKey": "kling-3.0-omni/reference-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-3.0-omni/transformation",
@@ -20336,7 +20336,7 @@
         "pricingKey": "kling-3.0-omni/transformation",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4.0/reference-to-video",
@@ -20345,7 +20345,7 @@
         "pricingKey": "kling-4.0/reference-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4.0/keyframe-to-video",
@@ -20354,7 +20354,7 @@
         "pricingKey": "kling-4.0/keyframe-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4.0/flash-keyframe-to-video",
@@ -20363,7 +20363,7 @@
         "pricingKey": "kling-4.0/flash-keyframe-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4.0/flash-reference-to-video",
@@ -20372,7 +20372,7 @@
         "pricingKey": "kling-4.0/flash-reference-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4.5-preview/text-to-video",
@@ -20381,7 +20381,7 @@
         "pricingKey": "kling-4.5-preview/text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4.5-preview/image-to-video",
@@ -20390,7 +20390,7 @@
         "pricingKey": "kling-4.5-preview/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4.5-preview/reference-to-video",
@@ -20399,7 +20399,7 @@
         "pricingKey": "kling-4.5-preview/reference-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4-0/image",
@@ -20408,7 +20408,7 @@
         "pricingKey": "kling-4-0/image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "kling-4-0/long-image",
@@ -20417,7 +20417,7 @@
         "pricingKey": "kling-4-0/long-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "grok-imagine/text-to-image",
@@ -20510,7 +20510,7 @@
         "pricingKey": "nano-banana-2-1",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "nano-banana-3",
@@ -20519,7 +20519,7 @@
         "pricingKey": "nano-banana-3",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "nano-banana-3-layer-decomposition",
@@ -20528,7 +20528,7 @@
         "pricingKey": "nano-banana-3-layer-decomposition",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "nano-banana-3-upscale",
@@ -20537,7 +20537,7 @@
         "pricingKey": "nano-banana-3-upscale",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "nano-banana-3-segment",
@@ -20546,7 +20546,7 @@
         "pricingKey": "nano-banana-3-segment",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "nano-banana-2-lite",
@@ -20668,7 +20668,7 @@
         "pricingKey": "gpt-image-2-6/sunburst-text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "gpt-image-2-6/sunburst-image-to-image",
@@ -20677,7 +20677,7 @@
         "pricingKey": "gpt-image-2-6/sunburst-image-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "gpt-image-2-6/flare-text-to-image",
@@ -20686,7 +20686,7 @@
         "pricingKey": "gpt-image-2-6/flare-text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "gpt-image-2-6/flare-image-to-image",
@@ -20695,7 +20695,7 @@
         "pricingKey": "gpt-image-2-6/flare-image-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "gpt-image-2-6/economy-text-to-image",
@@ -20704,7 +20704,7 @@
         "pricingKey": "gpt-image-2-6/economy-text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "gpt-image-2-6/economy-image-to-image",
@@ -20713,7 +20713,7 @@
         "pricingKey": "gpt-image-2-6/economy-image-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "seedream/5-lite-image-to-image",
@@ -20769,7 +20769,7 @@
         "pricingKey": "seedream/5-flash-text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "seedream/5-flash-image-to-image",
@@ -20778,7 +20778,7 @@
         "pricingKey": "seedream/5-flash-image-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "seedream/5-pro-layer-decomposition",
@@ -20800,7 +20800,7 @@
         "pricingKey": "seedream/5-flash-layer-decomposition",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "seedream/5-5-image-to-image",
@@ -20809,7 +20809,7 @@
         "pricingKey": "seedream/5-5-image-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "seedream/5-5-text-to-image",
@@ -20818,7 +20818,7 @@
         "pricingKey": "seedream/5-5-text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "seedream/5-5-layer-decomposition",
@@ -20827,7 +20827,7 @@
         "pricingKey": "seedream/5-5-layer-decomposition",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "seedream/4.5-text-to-image",
@@ -20895,7 +20895,7 @@
         "pricingKey": "grok-imagine-image-2-0/segment-map",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "grok-imagine-image-2-0/image-edit",
@@ -20915,7 +20915,7 @@
         "pricingKey": "grok-imagine-image-2-0/segment-edit",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "qwen2/text-to-image",
@@ -20946,7 +20946,7 @@
         "pricingKey": "qwen2-1/text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "qwen2-1/image-to-image",
@@ -20955,7 +20955,7 @@
         "pricingKey": "qwen2-1/image-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "qwen3/text-to-image",
@@ -21016,7 +21016,7 @@
         "pricingKey": "qwen/text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "qwen/image-edit",
@@ -21025,7 +21025,7 @@
         "pricingKey": "qwen/image-edit",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "qwen/image-to-image",
@@ -21034,7 +21034,7 @@
         "pricingKey": "qwen/image-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/seedance-2-fast",
@@ -21088,7 +21088,7 @@
         "pricingKey": "bytedance/seedance-2-5-draft",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/seedance-2-5-flash",
@@ -21097,7 +21097,7 @@
         "pricingKey": "bytedance/seedance-2-5-flash",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/seedance-2-6",
@@ -21106,7 +21106,7 @@
         "pricingKey": "bytedance/seedance-2-6",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/seedance-2-6-flash",
@@ -21115,7 +21115,7 @@
         "pricingKey": "bytedance/seedance-2-6-flash",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/seedance-2-mini",
@@ -21138,7 +21138,7 @@
         "pricingKey": "bytedance/seedream",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/seedream-v4-edit",
@@ -21147,7 +21147,7 @@
         "pricingKey": "bytedance/seedream-v4-edit",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/seedream-v4-text-to-image",
@@ -21156,7 +21156,7 @@
         "pricingKey": "bytedance/seedream-v4-text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/v1-lite-image-to-video",
@@ -21165,7 +21165,7 @@
         "pricingKey": "bytedance/v1-lite-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/v1-lite-text-to-video",
@@ -21174,7 +21174,7 @@
         "pricingKey": "bytedance/v1-lite-text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/v1-pro-fast-image-to-video",
@@ -21183,7 +21183,7 @@
         "pricingKey": "bytedance/v1-pro-fast-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/v1-pro-image-to-video",
@@ -21192,7 +21192,7 @@
         "pricingKey": "bytedance/v1-pro-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "bytedance/v1-pro-text-to-video",
@@ -21201,7 +21201,7 @@
         "pricingKey": "bytedance/v1-pro-text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "wan/3-0-video",
@@ -21396,7 +21396,7 @@
         "pricingKey": "wan/2-6-flash-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "wan/2-6-flash-video-to-video",
@@ -21405,7 +21405,7 @@
         "pricingKey": "wan/2-6-flash-video-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "wan/2-6-image-to-video",
@@ -21567,7 +21567,7 @@
         "pricingKey": "omnihuman-2-0",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "volcengine/video-to-video-lip-sync",
@@ -21587,7 +21587,7 @@
         "pricingKey": "gemini-omni-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "elevenlabs/audio-isolation",
@@ -21638,7 +21638,7 @@
         "pricingKey": "elevenlabs/text-to-speech-v4",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "elevenlabs/text-to-speech-v4-turbo",
@@ -21647,7 +21647,7 @@
         "pricingKey": "elevenlabs/text-to-speech-v4-turbo",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "elevenlabs/sound-effect-v2",
@@ -21716,7 +21716,7 @@
         "pricingKey": "pixverse-v6/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "pixverse-v6/transition",
@@ -21725,7 +21725,7 @@
         "pricingKey": "pixverse-v6/transition",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "pixverse-v6/extend",
@@ -21751,7 +21751,7 @@
         "pricingKey": "pixverse-v6/reference-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "pixverse-v6-max/text-to-video",
@@ -21760,7 +21760,7 @@
         "pricingKey": "pixverse-v6-max/text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "pixverse-v6-max/image-to-video",
@@ -21769,7 +21769,7 @@
         "pricingKey": "pixverse-v6-max/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "pixverse-v7/text-to-video",
@@ -21778,7 +21778,7 @@
         "pricingKey": "pixverse-v7/text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "pixverse-v7/image-to-video",
@@ -21787,7 +21787,7 @@
         "pricingKey": "pixverse-v7/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "pixverse-v7/reference-to-video",
@@ -21796,7 +21796,7 @@
         "pricingKey": "pixverse-v7/reference-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "minimax-h3/text-to-video",
@@ -21842,7 +21842,7 @@
         "pricingKey": "minimax-h3/text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "minimax-h3/image-edit",
@@ -21851,7 +21851,7 @@
         "pricingKey": "minimax-h3/image-edit",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/gemini-2-5-pro-tts",
@@ -21860,7 +21860,7 @@
         "pricingKey": "google/gemini-2-5-pro-tts",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/gemini-3-1-flash-tts",
@@ -21869,7 +21869,7 @@
         "pricingKey": "google/gemini-3-1-flash-tts",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/gemini-3-8-flash-tts",
@@ -21878,7 +21878,7 @@
         "pricingKey": "google/gemini-3-8-flash-tts",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/gemini-3-8-flash-lite-tts",
@@ -21887,7 +21887,7 @@
         "pricingKey": "google/gemini-3-8-flash-lite-tts",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/gemini-omni-flash-1-1",
@@ -21896,7 +21896,7 @@
         "pricingKey": "google/gemini-omni-flash-1-1",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/gemini-omni-flash-1-2",
@@ -21905,7 +21905,7 @@
         "pricingKey": "google/gemini-omni-flash-1-2",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/gemini-omni-flash-1-2-extend",
@@ -21914,7 +21914,7 @@
         "pricingKey": "google/gemini-omni-flash-1-2-extend",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "google/imagen4",
@@ -21978,7 +21978,7 @@
         "pricingKey": "topaz/image-upscale",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "topaz/video-upscale",
@@ -21999,7 +21999,7 @@
         "pricingKey": "kie/image-upscale",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "video/upscale",
@@ -22008,7 +22008,7 @@
         "pricingKey": "video/upscale",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "infinitalk/from-audio",
@@ -22088,7 +22088,7 @@
         "pricingKey": "flux-3/klein-text-to-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "flux-3/klein-edit-image",
@@ -22097,7 +22097,7 @@
         "pricingKey": "flux-3/klein-edit-image",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "ideogram/character",
@@ -22257,7 +22257,7 @@
         "pricingKey": "vidu-q4/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "vidu-q4/reference-to-video",
@@ -22266,7 +22266,7 @@
         "pricingKey": "vidu-q4/reference-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "ltx/2-5-fast-text-to-video",
@@ -22275,7 +22275,7 @@
         "pricingKey": "ltx/2-5-fast-text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "ltx/2-5-fast-image-to-video",
@@ -22284,7 +22284,7 @@
         "pricingKey": "ltx/2-5-fast-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "ltx/2-5-fast-audio-to-video",
@@ -22293,7 +22293,7 @@
         "pricingKey": "ltx/2-5-fast-audio-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "ltx/2-5-pro-text-to-video",
@@ -22302,7 +22302,7 @@
         "pricingKey": "ltx/2-5-pro-text-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "ltx/2-5-pro-image-to-video",
@@ -22311,7 +22311,7 @@
         "pricingKey": "ltx/2-5-pro-image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "happywan/video",
@@ -22320,7 +22320,7 @@
         "pricingKey": "happywan/video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "happywan/video-prime",
@@ -22329,7 +22329,7 @@
         "pricingKey": "happywan/video-prime",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "muse/image-2-0",
@@ -22338,7 +22338,7 @@
         "pricingKey": "muse/image-2-0",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "muse/video-2-0",
@@ -22347,7 +22347,7 @@
         "pricingKey": "muse/video-2-0",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "magi-2/image-to-video",
@@ -22356,7 +22356,7 @@
         "pricingKey": "magi-2/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       },
       {
         "id": "longcat/avatar-1-6",
@@ -22365,7 +22365,7 @@
         "pricingKey": "longcat/avatar-1-6",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
-        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
       }
     ],
     "endpoints": [

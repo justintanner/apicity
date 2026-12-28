@@ -5085,6 +5085,29 @@ export const kie: Record<string, ModelPricing> = {
   // manufacture the missing rate here. Both ids therefore keep no pricing key
   // and fail safe into the prohibitive tier rather than borrowing a TTS rate.
 
+  // nvidia/nemotron-3-5-transcribe (Nemotron 3.5 Transcribe, NVIDIA):
+  // speech-to-text transcription and translation billed per decoded input
+  // second at 0.005 credits/s ($0.000025/s), equivalent to 0.3 credits
+  // ($0.0015) per minute in the public model-pricing feed
+  // ("nemotron-3-5-transcribe, speech-to-text, all features").
+  // GET /api/v1/models pricingDesc,
+  // GET /api/v1/models/nvidia/nemotron-3-5-transcribe/price and
+  // https://kie.ai/nemotron-3-5-transcribe (read 2026-12-28; archived in
+  // tests/fixtures/kie-pricing-evidence/nvidia-nemotron-3-5-transcribe-2026-12-28.json)
+  // agree: word timestamps, speaker labels and translation are included at no
+  // extra cost. The request carries only audio_url (no duration field), so
+  // callers declare the audio length as costHints.durationSeconds; omission
+  // fails closed. Recorded 5.95 s dialog.mp3 task billed 0.03 credits
+  // ($0.00015; 5.95 * 0.005 = 0.02975 credits, rounded at settlement).
+  "nvidia/nemotron-3-5-transcribe": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => hintSeconds(hints),
+    select: [],
+    rates: { "": 0.000025 },
+    source: pricePage("https://kie.ai/nemotron-3-5-transcribe", "2026-12-28"),
+  },
+
   // Suno music generation on createTask: model "ai-music-api/generate", with
   // the Suno version (V6, V6_MINI or V6_WILD) in input.model. The base rate
   // is 12 credits ($0.06) per request. input.max_mode true (custom mode

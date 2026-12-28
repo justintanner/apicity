@@ -210,6 +210,7 @@ import {
   Magi2ImageToVideoRequestSchema,
   Magi2ReferenceToVideoRequestSchema,
   LongcatAvatar16RequestSchema,
+  NvidiaNemotron35TranscribeRequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
   GptImage15TextToImageRequestSchema,
@@ -571,6 +572,7 @@ export const CREATE_TASK_GUARDS = {
   "magi-2/image-to-video": Magi2ImageToVideoRequestSchema,
   "magi-2/reference-to-video": Magi2ReferenceToVideoRequestSchema,
   "longcat/avatar-1-6": LongcatAvatar16RequestSchema,
+  "nvidia/nemotron-3-5-transcribe": NvidiaNemotron35TranscribeRequestSchema,
 } as const satisfies Record<KieMediaModel, z.ZodType>;
 
 function validateCreateTaskRequest(req: MediaGenerationRequest): void {

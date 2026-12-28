@@ -790,6 +790,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "LongCat Avatar 1.6 was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture.",
   })),
+  {
+    key: "nvidia/nemotron-3-5-transcribe",
+    variant: "",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/nvidia-nemotron-3-5-transcribe-2026-12-28.json: the feed row "nemotron-3-5-transcribe, speech-to-text, all features" (0.3 credits = $0.0015 per minute), GET /api/v1/models pricingDesc, GET /api/v1/models/nvidia/nemotron-3-5-transcribe/price and https://kie.ai/nemotron-3-5-transcribe read 2026-12-28: 0.005 credits = $0.000025 per decoded input second, all features included',
+    rationale:
+      "Nemotron 3.5 Transcribe was added after the frozen September catalog; this live per-second rate (equivalent to 0.3 credits = $0.0015 per minute in the feed) is backed by the dated supplemental feed capture.",
+  },
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,
@@ -1258,6 +1267,10 @@ const FAMILY_MAPPING_RULES = Object.freeze([
   // "text to image" keep the first rule clear of the Qwen Image rule below.
   [/^qwen-image-2\.1,\s*text to image\b/i, "qwen2-1/text-to-image"],
   [/^seedream 3\.0$/i, "bytedance/seedream"],
+  // Nemotron 3.5 Transcribe anchors on https://kie.ai/nemotron-3-5-transcribe
+  // with no model query and omits the `nvidia/` vendor prefix from its feed
+  // description.
+  [/^nemotron-3-5-transcribe(?:\s*,|$)/i, "nvidia/nemotron-3-5-transcribe"],
   [/qwen image.*text-to-image/i, "qwen/text-to-image"],
   [/qwen image.*image-to-image/i, "qwen/image-to-image"],
   [/qwen image-edit/i, "qwen/image-edit"],
@@ -1846,6 +1859,13 @@ const PAYLOAD_RULES = Object.freeze([
       key === "longcat/avatar-1-6",
     apply: (input) => {
       input.image_url = "https://example.com/a.png";
+      input.audio_url = "https://example.com/a.mp3";
+    },
+  },
+  {
+    family: "nemotron-transcribe-input",
+    matches: (key) => key === "nvidia/nemotron-3-5-transcribe",
+    apply: (input) => {
       input.audio_url = "https://example.com/a.mp3";
     },
   },

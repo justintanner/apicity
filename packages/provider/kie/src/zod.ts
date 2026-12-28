@@ -500,6 +500,9 @@ export const KIE_MEDIA_MODELS = [
   // LongCat (Meituan) — enum-only vendor (single-sample vendor; no alias hatch).
   // Docs: https://docs.kie.ai/market/longcat/avatar-1-6
   "longcat/avatar-1-6",
+  // NVIDIA — enum-only vendor (single-sample vendor; no alias hatch).
+  // Docs: https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe
+  "nvidia/nemotron-3-5-transcribe",
 ] as const;
 
 export const KieMediaModelSchema = z
@@ -7765,6 +7768,101 @@ export const LongcatAvatar16TaskResultJsonSchema = z.object({
   resultUrls: z.array(z.string().url()).min(1),
 });
 
+// Nemotron 3.5 Transcribe (NVIDIA) — speech-to-text transcription and
+// translation on POST /api/v1/jobs/createTask.
+// Docs: https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe (read
+// 2026-12-28; matches GET /api/v1/models/nvidia/nemotron-3-5-transcribe/schema).
+// Auto-detects 40 spoken languages, optional word-level timestamps with speaker
+// labels, or translation to/from English across 32 target languages. Billed per
+// decoded input second at 0.005 credits/s (0.3 credits/min, $0.0015/min);
+// timestamps and translation are included at no extra cost.
+export const NvidiaNemotron35TranscribeTargetLanguageSchema = z.enum([
+  "en",
+  "zh",
+  "ja",
+  "ko",
+  "fr",
+  "de",
+  "es",
+  "pt",
+  "it",
+  "ru",
+  "nl",
+  "pl",
+  "cs",
+  "sk",
+  "hi",
+  "bg",
+  "hr",
+  "da",
+  "et",
+  "fi",
+  "hu",
+  "lv",
+  "lt",
+  "ro",
+  "sl",
+  "sv",
+  "th",
+  "uk",
+  "ar",
+  "el",
+  "he",
+  "mt",
+]);
+
+export const NvidiaNemotron35TranscribeAudioUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/.+/i, "Expected a public http(s) URL");
+
+export const NvidiaNemotron35TranscribeInputSchema = z
+  .object({
+    audio_url: NvidiaNemotron35TranscribeAudioUrlSchema.describe(
+      "Public http(s) URL of the audio to transcribe, or of a video with an audio track (only the sound is used). Must be directly downloadable without login; upload local files with the File Upload API first. Formats: MP3, WAV, M4A/AAC, FLAC, OGG/Opus, WEBM, MP4, MOV; up to 60 minutes and 200 MB"
+    ),
+    timestamps: z
+      .boolean()
+      .default(false)
+      .describe(
+        "When true, the result file includes word-level start and end times (seconds) and speaker labels (text_with_speakers, words, diarization). Transcription only; cannot be combined with target_language. Default false"
+      ),
+    target_language:
+      NvidiaNemotron35TranscribeTargetLanguageSchema.optional().describe(
+        "Omit to transcribe in the spoken language (40 languages auto-detected). Set to translate speech to or from English across 32 target language codes; cannot be combined with timestamps: true"
+      ),
+  })
+  .superRefine((input, ctx) => {
+    if (input.timestamps === true && input.target_language !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "nvidia/nemotron-3-5-transcribe cannot combine timestamps: true with target_language",
+        path: ["target_language"],
+      });
+    }
+  });
+
+export const NvidiaNemotron35TranscribeRequestSchema = z.object({
+  model: z.literal("nvidia/nemotron-3-5-transcribe"),
+  callBackUrl: z.string().url().optional(),
+  input: NvidiaNemotron35TranscribeInputSchema,
+});
+
+// The finished task's resultJson carries a resultObject (text, decoded audio
+// duration in seconds, temporary JSON result file url, and expires_at) and can
+// succeed without resultUrls.
+export const NvidiaNemotron35TranscribeResultObjectSchema = z.object({
+  text: z.string(),
+  duration: z.number().nonnegative(),
+  url: z.string().url(),
+  expires_at: z.string().min(1),
+});
+
+export const NvidiaNemotron35TranscribeTaskResultJsonSchema = z.object({
+  resultObject: NvidiaNemotron35TranscribeResultObjectSchema,
+});
+
 export const VolcengineVideoToVideoLipSyncRequestSchema = z.object({
   model: z.literal("volcengine/video-to-video-lip-sync"),
   callBackUrl: z.string().optional(),
@@ -13080,6 +13178,7 @@ export const MediaGenerationRequestSchema = z.union([
   Magi2ImageToVideoRequestSchema,
   Magi2ReferenceToVideoRequestSchema,
   LongcatAvatar16RequestSchema,
+  NvidiaNemotron35TranscribeRequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
   GptImage15TextToImageRequestSchema,
@@ -14977,6 +15076,29 @@ export type LongcatAvatar16ParsedRequest = z.output<
 >;
 export type LongcatAvatar16TaskResultJson = z.infer<
   typeof LongcatAvatar16TaskResultJsonSchema
+>;
+export type NvidiaNemotron35TranscribeTargetLanguage = z.infer<
+  typeof NvidiaNemotron35TranscribeTargetLanguageSchema
+>;
+export type NvidiaNemotron35TranscribeInput = z.input<
+  typeof NvidiaNemotron35TranscribeInputSchema
+>;
+export type NvidiaNemotron35TranscribeParsedInput = z.output<
+  typeof NvidiaNemotron35TranscribeInputSchema
+>;
+export type NvidiaNemotron35TranscribeRequest = z.input<
+  typeof NvidiaNemotron35TranscribeRequestSchema
+>;
+export type NvidiaNemotron35TranscribeRequestInput =
+  NvidiaNemotron35TranscribeRequest;
+export type NvidiaNemotron35TranscribeParsedRequest = z.output<
+  typeof NvidiaNemotron35TranscribeRequestSchema
+>;
+export type NvidiaNemotron35TranscribeResultObject = z.infer<
+  typeof NvidiaNemotron35TranscribeResultObjectSchema
+>;
+export type NvidiaNemotron35TranscribeTaskResultJson = z.infer<
+  typeof NvidiaNemotron35TranscribeTaskResultJsonSchema
 >;
 export type VolcengineVideoToVideoLipSyncRequest = z.input<
   typeof VolcengineVideoToVideoLipSyncRequestSchema

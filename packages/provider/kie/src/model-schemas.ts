@@ -63,6 +63,7 @@ import {
   MiniMaxH3ReferenceAspectRatioSchema,
   MiniMaxH3ReferenceClipDurationMs,
   MiniMaxH3ResolutionSchema,
+  NvidiaNemotron35TranscribeTargetLanguageSchema,
   Qwen21AspectRatioSchema,
   Qwen21BackgroundSchema,
   Qwen21OutputFormatSchema,
@@ -8746,6 +8747,33 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         type: "boolean",
         description:
           "Optional. Every request's prompt and image are reviewed before generation, whether true, false or omitted; a flagged request fails with failCode 400 and is not charged",
+      },
+    },
+  },
+
+  // - https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe
+  // Billing follows the decoded input audio length (resultObject.duration), so
+  // there is no duration field to describe.
+  "nvidia/nemotron-3-5-transcribe": {
+    type: "audio",
+    fields: {
+      audio_url: {
+        type: "string",
+        required: true,
+        description:
+          "Public http(s) URL of the audio to transcribe, or of a video with an audio track (only the sound is used; directly downloadable without login; MP3, WAV, M4A/AAC, FLAC, OGG/Opus, WEBM, MP4 or MOV; up to 60 minutes and 200 MB)",
+      },
+      timestamps: {
+        type: "boolean",
+        default: false,
+        description:
+          "Include word-level start/end times (seconds) and speaker labels in the JSON result file (default false). Transcription only; cannot be combined with target_language",
+      },
+      target_language: {
+        type: "string",
+        enum: NvidiaNemotron35TranscribeTargetLanguageSchema.options,
+        description:
+          "Omit to transcribe in the spoken language (40 languages auto-detected). Set to translate speech to or from English across 32 target language codes; cannot be combined with timestamps: true",
       },
     },
   },

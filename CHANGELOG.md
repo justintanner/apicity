@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **kie**: Nemotron 3.5 Transcribe speech-to-text, `nvidia/nemotron-3-5-transcribe` on `api.v1.jobs.createTask` (first KIE speech-to-text model). It transcribes a public `audio_url` across 40 auto-detected languages, with optional word-level `timestamps` with speaker labels or `target_language` translation to/from English across 32 codes (mutually exclusive with `timestamps: true`), returning `resultObject` (`text`, decoded `duration`, JSON result `url`, `expires_at`). `@apicity/cost` prices it at 0.005 credits/s ($0.000025/s; 0.3 credits / $0.0015 per minute), all features included, via `costHints.durationSeconds`. The recorded 5.95 s `dialog.mp3` call billed 0.03 credits ($0.00015) (ac-af0cra).
+
 - **kie**: MAGI-2 reference-to-video, `magi-2/reference-to-video` on `api.v1.jobs.createTask` (`r2v` #10 in the frontier registry, now served by WaveSpeed, fal and KIE). It makes a 4–30 s 1080p video with sound from a prompt and up to 10 reference images, 5 videos and 5 audio clips. `@apicity/cost` prices it at $0.088/s; references add nothing. The recorded 4 s clip billed 70.4 credits ($0.352) (ac-7jzhjm).
 - **wavespeed** adds ACE Music v1 at `api.v3.aceMusic.aceMusicV1`, ranked second on the `music-vocal` frontier. Supply lyrics for vocals or omit them for an instrumental. `@apicity/cost` estimates $0.15 per song (ac-3btkh2).
 

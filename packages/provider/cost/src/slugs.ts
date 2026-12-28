@@ -424,6 +424,9 @@ export const MODEL_SLUGS = {
     // A duration hint cannot supply a missing rate, so both fail safe instead
     // of borrowing one of the TTS entries above.
 
+    // Audio — NVIDIA speech-to-text
+    "nvidia/nemotron-3-5-transcribe": "nemotron3p5transcribe",
+
     // Audio — Suno
     "suno/generate": "suno",
     "suno/extend": "suno",
@@ -1833,6 +1836,8 @@ export const MODEL_DISPLAY = {
     "elevenlabs/text-to-dialogue-v3": "Eleven Dialogue 3",
     "elevenlabs/text-to-speech-v4": "Eleven v4",
     "elevenlabs/text-to-speech-v4-turbo": "Eleven v4 Turbo",
+
+    "nvidia/nemotron-3-5-transcribe": "Nemotron 3.5 Transcribe",
 
     "suno/generate": "Suno",
     "suno/extend": "Suno Extend",

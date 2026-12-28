@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **fal**: Mureka V9.6 instrumental generation at `run.mureka.v9p6.generate.instrumental` (`POST https://fal.run/mureka/v9.6/generate/instrumental`, `music-instrumental` #3 in the frontier registry). Supply a `prompt` or the ID of an uploaded instrumental reference; one request returns up to three tracks without vocals as MP3, WAV or FLAC. `@apicity/cost` prices each track at $0.15. The recorded track billed $0.15 (ac-5cvfuf).
+
 - **kie** adds Suno v6.1 to `ai-music-api/generate` on `api.v1.jobs.createTask`. Set `input.model` to `"V6_1"` for vocals or instrumentals. Both music frontiers now list KIE at $0.06 per request or $0.12 with Max Mode (ac-d1ymn4).
 
 - **fal**: Mureka V9.6 song generation at `run.mureka.v9p6.generate.song` (`POST https://fal.run/mureka/v9.6/generate/song`, `music-vocal` #1 in the frontier registry). Supply `lyrics` to have them sung, or only a `prompt` to have the song written for you; one request returns up to three songs as MP3, WAV or FLAC. `@apicity/cost` prices each song at $0.15 with lyrics and $0.50 from a prompt alone. The recorded lyrics-mode song billed $0.15 (ac-x1571b).

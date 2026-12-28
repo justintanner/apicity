@@ -1,6 +1,9 @@
 export { createWaveSpeed } from "./wavespeed";
 export { WaveSpeedError } from "./types";
 export type {
+  WaveSpeedAceMusicAceMusicV1Method,
+  WaveSpeedAceMusicAceMusicV1Request,
+  WaveSpeedAceMusicNamespace,
   WaveSpeedAlibabaHappyhorse1p0Namespace,
   WaveSpeedAlibabaHappyhorse1p0VideoEditMethod,
   WaveSpeedAlibabaHappyhorse1p0VideoEditRequest,
@@ -406,6 +409,7 @@ export type {
   WaveSpeedXAiNamespace,
 } from "./types";
 export {
+  WaveSpeedAceMusicAceMusicV1RequestSchema,
   WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,

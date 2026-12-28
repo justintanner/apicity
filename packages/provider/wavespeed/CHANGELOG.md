@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.aceMusic.aceMusicV1` for ACE Music v1. Describe the style in `prompt` and optionally supply `lyrics` for vocals. Choose a target length of 30–360 seconds and MP3, WAV or FLAC output. Poll `api.v3.predictions.result` for the song URL (ac-3btkh2).
+
 - Add `api.v3.meta.museImage2.textToImage` and export `WaveSpeedMetaMuseImage2TextToImageRequest` and `WaveSpeedMetaMuseImage2TextToImageRequestSchema`. Pass a nonempty `prompt` and optionally choose one of 11 aspect ratios, `1k` or `2k` resolution, and `jpeg`, `png` or `webp` output. WaveSpeed defaults to a square 2K JPEG (ac-jfgcno).
 
 - Add `api.v3.elevenlabs.scribeV3` (`WaveSpeedElevenlabsScribeV3Method`, `WaveSpeedElevenlabsScribeV3Request`, `WaveSpeedElevenlabsScribeV3RequestSchema`) for ElevenLabs Scribe v3 speech-to-text under the existing `api.v3.elevenlabs` namespace. The schema follows WaveSpeed's published one, read 2026-12-25: required `audio` (public direct HTTP/HTTPS URL or raw/data-URI base64 audio); optional `language_code` (`^[a-z]{2,3}$`), `secondary_language_codes` (up to 100), `numbers_format` (`digits` | `words`), `diarize` (default `false`), `tag_audio_events` (default `true`) and `keyterms` (up to 100 hints, 1–49 characters and at most 5 words each) (ac-5fydrs).

@@ -15,6 +15,17 @@ export interface EndpointExample {
 }
 
 const EXAMPLES: Record<string, EndpointExample> = {
+  "POST api.v3.aceMusic.aceMusicV1": {
+    "source": "wavespeed/ace-music-ace-music-v1",
+    "payload": {
+      "prompt": "Warm indie folk, fingerpicked acoustic guitar, brushed snare and a soft female vocal",
+      "lyrics": "[Verse]\nRain taps the awning, the last bus rolls by\nI fold up the map and follow the sky",
+      "duration": 30,
+      "output_format": "mp3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.happyhorse1p0.videoEdit": {
     "source": "wavespeed/alibaba-happyhorse-1-0-video-edit",
     "payload": {

@@ -287,7 +287,7 @@ const MUSIC_VOCAL_SEED: ReadonlyArray<
   [9, "Lyria 3 Pro", "Google", 1050],
   [10, "Eleven Music v2.5", "ElevenLabs", 1020],
 ];
-const MUSIC_VOCAL_UNMAPPED = ["Mureka V9.6", "ACE Music v1", "Migu Music v1.0"];
+const MUSIC_VOCAL_UNMAPPED = ["Mureka V9.6", "Migu Music v1.0"];
 
 const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   readonly [number, string, string, number]
@@ -3048,6 +3048,28 @@ describe("frontier music snapshots", () => {
     );
   });
 
+  it("maps ACE Music v1 on the vocal board at one flat price per song", () => {
+    const aceMusic = {
+      provider: "wavespeed",
+      dotPath: "api.v3.aceMusic.aceMusicV1",
+      pricingKey: "ace-music/ace-music-v1",
+    };
+    expect(vocal.endpointMap["ACE Music v1"]).toEqual([
+      {
+        ...aceMusic,
+        note: expect.stringContaining("supply the sung lines in lyrics"),
+      },
+    ]);
+    expect(frontierPrice(aceMusic)).toEqual({
+      unit: "generations",
+      min: 0.15,
+      max: 0.15,
+      url: "https://wavespeed.ai/models/ace-music/ace-music-v1",
+      asOf: "2026-12-28",
+    });
+    expect(instrumental.endpointMap).not.toHaveProperty(["ACE Music v1"]);
+  });
+
   it("resolves every mapped music endpoint against live provider registries and pricing", () => {
     const ctx = liveRegistry();
     expect(resolutionProblems("music-vocal", vocal.endpointMap, ctx)).toEqual(
@@ -4846,6 +4868,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `google.lyria3p5`");
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
     expect(musicSection).not.toContain("fal `falAi.minimaxMusic.v2p5`");
+    expect(musicSection).toContain("wavespeed `api.v3.aceMusic.aceMusicV1`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3Pro.music`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3p5.music`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria4.music`");
@@ -5432,6 +5455,7 @@ describe("frontier metrics, scores and transport", () => {
       ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
       ["music-instrumental", "fal", "falAi.lyria3.pro", true],
       ["music-instrumental", "fal", "falAi.minimaxMusic.v2p5", true],
+      ["music-vocal", "wavespeed", "api.v3.aceMusic.aceMusicV1", true],
       ["music-vocal", "wavespeed", "api.v3.google.lyria3Pro.music", true],
       [
         "music-instrumental",

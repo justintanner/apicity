@@ -6176,6 +6176,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "generations",
+      source: {
+        url: "https://wavespeed.ai/models/ace-music/ace-music-v1",
+        asOf: "2026-12-28",
+      },
+    },
+    ["POST api.v3.aceMusic.aceMusicV1"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/happyhorse-1.0/video-edit",

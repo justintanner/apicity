@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { createWaveSpeed, WaveSpeedError } from "@apicity/wavespeed";
 import {
+  WaveSpeedAceMusicAceMusicV1RequestSchema,
   WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,
@@ -91,6 +92,7 @@ import {
   WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema,
   WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequestSchema,
 } from "@apicity/wavespeed/zod";
+import aceMusic from "../fixtures/wavespeed-evidence/ace-music-ace-music-v1-2026-12-28.json";
 
 interface CapturedRequest {
   url: string;
@@ -272,6 +274,68 @@ describe("wavespeed provider", () => {
     expect(WaveSpeedPredictionStatusSchema.safeParse("queued").success).toBe(
       false
     );
+  });
+});
+
+describe("wavespeed ace-music/ace-music-v1", () => {
+  const schema = WaveSpeedAceMusicAceMusicV1RequestSchema;
+  const catalog = aceMusic.request_schema;
+
+  it("submits a prompt alone without injecting the optional fields", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const { aceMusicV1 } = createWaveSpeed({ apiKey: "ws-key", fetch }).api.v3
+      .aceMusic;
+    expect(aceMusicV1.schema).toBe(schema);
+    const payload = { prompt: "Fingerpicked folk guitar" };
+    await aceMusicV1(schema.parse(payload));
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/ace-music/ace-music-v1"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(payload);
+  });
+
+  it("matches the catalog fields, formats and inclusive limits", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    const { prompt, lyrics, duration, output_format } = catalog.properties;
+    expect(z.toJSONSchema(schema)).toMatchObject({
+      required: catalog.required,
+      additionalProperties: catalog.additionalProperties,
+      properties: {
+        prompt: { minLength: 1, maxLength: prompt.maxLength },
+        lyrics: { maxLength: lyrics.maxLength },
+        duration: {
+          type: "integer",
+          minimum: duration.minimum,
+          maximum: duration.maximum,
+        },
+        output_format: { enum: output_format.enum },
+      },
+    });
+    const longest = { prompt: "a".repeat(2000), lyrics: "b".repeat(5000) };
+    expect(schema.parse(longest)).toEqual(longest);
+    for (const { inputs } of aceMusic.quotes) {
+      expect(schema.parse(inputs)).toEqual(inputs);
+    }
+  });
+
+  it("rejects the format WaveSpeed refused and invalid song inputs", () => {
+    expect(aceMusic.validation.status).toBe(400);
+    const prompt = "Piano ballad";
+    for (const body of [
+      aceMusic.validation.inputs,
+      { lyrics: "Words alone" },
+      { prompt: "" },
+      { prompt: "a".repeat(2001) },
+      { prompt, lyrics: "b".repeat(5001) },
+      { prompt, duration: 29 },
+      { prompt, duration: 30.5 },
+      { prompt, duration: 361 },
+      { prompt, instrumental: true },
+    ]) {
+      expect(schema.safeParse(body).success).toBe(false);
+    }
   });
 });
 

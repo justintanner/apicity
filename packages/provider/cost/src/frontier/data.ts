@@ -3010,7 +3010,14 @@ export const FRONTIER = {
         creator: "ACE Studio",
         score: 1155,
         elo: 1155,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.aceMusic.aceMusicV1",
+            pricingKey: "ace-music/ace-music-v1",
+            note: "Describe the style in prompt and supply the sung lines in lyrics. Omit lyrics for an instrumental. One flat price per song.",
+          },
+        ],
       },
       {
         rank: 3,

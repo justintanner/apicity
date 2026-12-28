@@ -595,6 +595,16 @@ const happywanPrimeInputUsd = (
 };
 
 export const wavespeed: Record<string, ModelPricing> = {
+  // The model page and free quotes agree on one flat charge for a song,
+  // with or without lyrics, from 30-second MP3 to 360-second FLAC.
+  "ace-music/ace-music-v1": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.15 },
+    source: source("ace-music/ace-music-v1", "2026-12-28"),
+  },
   // base_price 100000 micros, discount_rate 95 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
   //   (resolution = "480p" ? 0.5 : 1)) * $min([$max([$ceil(duration), 2]),

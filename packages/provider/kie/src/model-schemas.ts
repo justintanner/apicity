@@ -51,6 +51,7 @@ import {
   Kling45PreviewResolutionSchema,
   KlingOmniAspectRatioSchema,
   KlingOmniResolutionSchema,
+  Magi2AspectRatioSchema,
   Magi2ResolutionSchema,
   MuseImage20AspectRatioSchema,
   MuseImage20OutputFormatSchema,
@@ -559,6 +560,12 @@ const magi2SharedFields = {
     maximum: 2147483647,
     description: "Optional random seed (0-2147483647); random if omitted",
   },
+} as const;
+
+const magi2MediaUrlItem = {
+  type: "string",
+  pattern: "^https?://.+",
+  description: "Public http(s) URL",
 } as const;
 
 const kling40MaterialNameField = {
@@ -1360,6 +1367,49 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         maxLength: 15000,
         description:
           "The motion, camera moves and sound, 1-15,000 characters. Put dialogue in quotes",
+      },
+      ...magi2SharedFields,
+    },
+  },
+  // https://docs.kie.ai/market/magi-2/reference-to-video
+  "magi-2/reference-to-video": {
+    type: "video",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 15000,
+        description:
+          'The subjects, action, camera moves and sound, and how to use each reference file, 1-15,000 characters. KIE documents no reference token: name a file in words, such as "the first reference image". Put dialogue in quotes',
+      },
+      reference_image_urls: {
+        type: "array",
+        maxItems: 10,
+        description:
+          "Reference images, up to 10 (JPG, PNG or WEBP). A request needs at least one reference image, video or audio clip",
+        items: magi2MediaUrlItem,
+      },
+      reference_video_urls: {
+        type: "array",
+        maxItems: 5,
+        description:
+          "Reference videos, up to 5 (MP4 or MOV), 2-30 s each and 30 s in all. Their length is not billed. A request needs at least one reference image, video or audio clip",
+        items: magi2MediaUrlItem,
+      },
+      reference_audio_urls: {
+        type: "array",
+        maxItems: 5,
+        description:
+          "Reference audio clips, up to 5 (MP3 or WAV), 2-30 s each and 30 s in all. Their length is not billed. A request needs at least one reference image, video or audio clip",
+        items: magi2MediaUrlItem,
+      },
+      aspect_ratio: {
+        type: "string",
+        enum: Magi2AspectRatioSchema.options,
+        default: "16:9",
+        description:
+          "Output aspect ratio (default 16:9). It does not follow the reference files",
       },
       ...magi2SharedFields,
     },

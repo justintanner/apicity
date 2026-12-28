@@ -2000,31 +2000,35 @@ describe("KIE feed drift", () => {
       ]);
     });
 
-    // ac-q90ngj wraps magi-2/image-to-video. Its one feed row, "MAGI-2, image
-    // to video, 1080p", prices an output second at the model's only
-    // resolution; its text- and reference-to-video siblings have no key.
-    it("compares the MAGI-2 image-to-video row with its 1080p cell", async () => {
-      const rows = await rowsOf(
-        "tests/fixtures/kie-pricing-evidence/magi-2-image-to-video-2026-12-27.json"
-      );
-      expect(rows).toHaveLength(1);
-      const result = await reportFor(rows);
-      expect(result.compared).toBe(1);
-      expect(result.same).toBe(1);
-      expect(result.differ).toEqual([]);
-      expect(result.notCompared).toEqual([]);
+    // ac-q90ngj wraps magi-2/image-to-video and ac-7jzhjm
+    // magi-2/reference-to-video. Each has one feed row, "MAGI-2, <task>,
+    // 1080p", which prices an output second at the model's only resolution;
+    // their text-to-video sibling has no key.
+    it.each(["image-to-video", "reference-to-video"])(
+      "compares the MAGI-2 %s row with its 1080p cell",
+      async (task) => {
+        const rows = await rowsOf(
+          `tests/fixtures/kie-pricing-evidence/magi-2-${task}-2026-12-27.json`
+        );
+        expect(rows).toHaveLength(1);
+        const result = await reportFor(rows);
+        expect(result.compared).toBe(1);
+        expect(result.same).toBe(1);
+        expect(result.differ).toEqual([]);
+        expect(result.notCompared).toEqual([]);
 
-      const moved = await reportFor(
-        rows.map((row) => ({ ...row, creditPrice: "20", usdPrice: "0.10" }))
-      );
-      expect(moved.differ).toEqual([
-        expect.objectContaining({
-          key: "magi-2/image-to-video",
-          variant: "1080p",
-          tableUsd: 0.088,
-        }),
-      ]);
-    });
+        const moved = await reportFor(
+          rows.map((row) => ({ ...row, creditPrice: "20", usdPrice: "0.10" }))
+        );
+        expect(moved.differ).toEqual([
+          expect.objectContaining({
+            key: `magi-2/${task}`,
+            variant: "1080p",
+            tableUsd: 0.088,
+          }),
+        ]);
+      }
+    );
 
     // ac-pilgjw wraps bytedance/seedance-2-6. A row that spells out a longer
     // model id with no key of its own is another model: before the matcher

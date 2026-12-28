@@ -863,6 +863,20 @@ describe("apicity frontier", () => {
         }),
       })
     );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 10,
+        model: "MAGI-2",
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "magi-2/reference-to-video",
+        price: expect.objectContaining({
+          unit: "seconds",
+          min: 0.088,
+          max: 0.088,
+        }),
+      })
+    );
     for (const model of ["MiniMax H3 Max", "HeyGen Video 1", "Kling 4.0"]) {
       expect(envelope.data.some((row) => row.model === model)).toBe(false);
     }

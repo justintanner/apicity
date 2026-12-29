@@ -142,7 +142,7 @@ pub fn syscall_error(error: &io::Error, syscall: &str, path: &str) -> String {
 /// fails at the read, which Node reports without a path.
 pub fn read_file_error(error: &io::Error, path: &str) -> String {
     #[cfg(windows)]
-    if error.kind() == io::ErrorKind::PermissionDenied && is_directory(path) {
+    if is_directory(path) {
         return "EISDIR: illegal operation on a directory, read".to_string();
     }
     let (code, text) = code_and_text(error);
@@ -165,7 +165,7 @@ pub fn read_text(path: &str) -> Result<String, String> {
 pub fn write_text(path: &str, text: &str) -> Result<(), String> {
     std::fs::write(path, text).map_err(|error| {
         #[cfg(windows)]
-        if error.kind() == io::ErrorKind::PermissionDenied && is_directory(path) {
+        if is_directory(path) {
             return format!("EISDIR: illegal operation on a directory, open '{path}'");
         }
         syscall_error(&error, "open", path)
@@ -265,7 +265,13 @@ pub fn remove_link(path: &str) -> Result<(), String> {
 
 /// `readdirSync(path)`, in its order, or Node's message for why not.
 pub fn entry_names(path: &str) -> Result<Vec<String>, String> {
-    let message = |error: io::Error| syscall_error(&error, "scandir", path);
+    let message = |error: io::Error| {
+        #[cfg(windows)]
+        if is_regular_file(path) {
+            return format!("ENOTDIR: not a directory, scandir '{path}'");
+        }
+        syscall_error(&error, "scandir", path)
+    };
     let mut names = std::fs::read_dir(path)
         .map_err(message)?
         .map(|entry| {
@@ -394,7 +400,9 @@ mod tests {
     #[test]
     fn a_directory_fails_at_the_read() {
         let dir = std::env::temp_dir();
-        let message = read_text(&dir.to_string_lossy()).unwrap_err();
-        assert_eq!(message, "EISDIR: illegal operation on a directory, read");
+        for path in [dir.to_string_lossy().into_owned(), ".".to_string()] {
+            let message = read_text(&path).unwrap_err();
+            assert_eq!(message, "EISDIR: illegal operation on a directory, read");
+        }
     }
 }

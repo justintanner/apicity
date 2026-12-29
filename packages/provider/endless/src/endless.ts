@@ -1,4 +1,5 @@
 import { attachExamples } from "./example";
+import { guardHeaders } from "./guard-headers";
 import { EndlessError } from "./types";
 import type {
   EndlessOptions,
@@ -34,7 +35,7 @@ export function createEndless(options: EndlessOptions = {}): EndlessProvider {
     /\/+$/,
     ""
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 30000;
   const apiVersion = options.apiVersion ?? "1";
 

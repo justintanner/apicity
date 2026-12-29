@@ -27,11 +27,12 @@ import {
   TflinkUploadRequestSchema,
 } from "./zod";
 import { attachExamples } from "./example";
+import { guardHeaders } from "./guard-headers";
 
 export function createFreeMediaUpload(
   opts?: FreeMediaUploadOptions
 ): FreeMediaUploadProvider {
-  const doFetch = opts?.fetch ?? fetch;
+  const doFetch = guardHeaders(opts?.fetch ?? fetch);
   const timeout = opts?.timeout ?? 30000;
 
   function attachAbortHandler(

@@ -649,10 +649,8 @@ function modelCatalogQuery(req: KieModelsRequest): string {
  * slash of a two-segment id stays literal, as the kie-models skill requires;
  * each segment is percent-encoded on its own, so `?`, `#` or a space cannot
  * leave the path. The id is never lowercased or trimmed: ids are
- * case-sensitive. Nor is it validated before the call (no provider leaf
- * validates at runtime), so one residual stays: a segment of exactly `..`
- * survives the encoding and the URL parser resolves it, so `price("..")`
- * reaches another GET path on the same host, with the caller's own key.
+ * case-sensitive. A `.` or `..` segment is refused by `guardHeaders` before
+ * `fetch` resolves it.
  */
 function modelPath(
   model: string,

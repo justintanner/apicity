@@ -36,6 +36,7 @@ import {
 } from "./zod";
 import { sseToIterable } from "./sse";
 import { attachExamples } from "./example";
+import { guardHeaders } from "./guard-headers";
 import { createTransport } from "./transport";
 
 const providerFetch = new WeakMap<object, typeof fetch>();
@@ -397,7 +398,7 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
     ),
   };
 
-  providerFetch.set(getApiV1.uploads, opts.fetch ?? fetch);
+  providerFetch.set(getApiV1.uploads, guardHeaders(opts.fetch ?? fetch));
   return attachExamples({
     post: {
       compatibleMode: { v1: postV1 },

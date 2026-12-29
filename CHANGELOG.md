@@ -445,6 +445,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost`, `@apicity/kie`, `@apicity/xai`, `@apicity/cli`: Pay gate: an OTP now covers everything the approved request sends. The request hash left out a member named `__proto__` and the value of a `Date` or a `URL` object, so two requests that differed only there shared one approval. A request that uses the same object twice is no longer refused as circular. The hash of plain JSON is unchanged (ac-clozuw).
+
 - Two request schemas threw a `TypeError` instead of giving a result: `@apicity/alibaba` multimodal generation on an empty `messages` list, and `@apicity/google` interactions on a `null` in the content of a Gemini Omni step (ac-07y8pf).
 
 - `@apicity/telegram` and `@apicity/zaicoding`: a `timeout` that you set now also ends a call that has its own `signal`. It had no effect there. A call with a `signal` and no `timeout` still has no time limit of its own. In `@apicity/zaicoding` a `timeout` of `0` is no limit. Telegram `getUpdates` gets the seconds it asks Telegram to hold the call open on top, so a 50-second long poll is no longer cut off after 30 (ac-ds6sey).

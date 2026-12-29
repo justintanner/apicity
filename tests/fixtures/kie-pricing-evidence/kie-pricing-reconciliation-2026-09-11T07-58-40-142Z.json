@@ -1822,10 +1822,10 @@
     "hashes": {
       "packages/provider/kie/src/zod.ts": "sha256:6828d02fb33c20eca9dfc602134635d34a4a2bf821233875775eb92bc7087dc9",
       "packages/provider/kie/src/model-schemas.ts": "sha256:3e1c343f6ac0bce673dd6ceb7abb241e84499d88ca697b020f71774aa2921ea6",
-      "packages/provider/kie/src/kie.ts": "sha256:9344654a0da44aeaf9a4b72e8e91616f07fae398642b32d9eb49b378b037aef4",
+      "packages/provider/kie/src/kie.ts": "sha256:40b6503492c46a66b368ed627513e5552498f3eb6684b96f6079ef1622c4df77",
       "packages/provider/cost/src/pricing/kie.ts": "sha256:d6238ab66582898e32fc8970c179a663ae4dbde3804771fe6ae1bcf8cde31683",
       "packages/provider/cost/src/slugs.ts": "sha256:2471240ba53e85bebb0b407c8f071400f89719adcccc80b560080ff1e0594bd7",
-      "scripts/endpoint-docs.tsv": "sha256:33f5b70907a280e2b20da18e815123daac8c1addecc427d682fe97be63e9e975"
+      "scripts/endpoint-docs.tsv": "sha256:eb8ac05e04e8f152ee1a1a58108618b4ef8751ca1a85ca5c7b75fcb8b4445043"
     }
   },
   "rows": [

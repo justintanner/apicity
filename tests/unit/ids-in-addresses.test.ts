@@ -11,12 +11,17 @@ import {
   type EndpointTsvRow,
 } from "../../packages/cli/src/registry";
 import { createFal } from "../../packages/provider/fal/src/index";
+import { createPolymarket } from "../../packages/provider/polymarket/src/index";
+import { createXai } from "../../packages/provider/xai/src/index";
 
 // An id must stay in its own place in an address. When it is put there as it
 // is, a slash, a question mark or a number sign in it makes the call reach
-// another endpoint. So this calls every function that takes an id with one that
-// has all three, and reads the id back from the address of the request. An
-// endpoint can have several: `fal.v1.queue.submit` and
+// another endpoint; a `.` or `..` segment is left untouched by
+// encodeURIComponent and resolved by fetch as a step in the path. So this
+// calls every function that takes an id with `a/b?c#d` and reads it back from
+// the address, then calls every function that puts an id in the path with `.`,
+// `..` (and `a/./b`, `a/../b` for path-like values) and requires nothing to be
+// sent. An endpoint can have several: `fal.v1.queue.submit` and
 // `fal.post.v1.queue.submit` build their addresses on their own.
 
 type Options = Record<string, unknown>;
@@ -94,10 +99,17 @@ interface Call {
   attempts: unknown[][];
 }
 
-function callWith(shape: CallShape, ids: CallShape["positional"]): Call {
-  const values: unknown[] = ids.map(() => ID);
+function callWith(
+  shape: CallShape,
+  ids: CallShape["positional"],
+  value = ID
+): Call {
+  const values: unknown[] = ids.map(() => value);
   const fields = shape.fields.map(({ property }) => property);
-  const body = { ...BODY, ...Object.fromEntries(fields.map((f) => [f, ID])) };
+  const body = {
+    ...BODY,
+    ...Object.fromEntries(fields.map((f) => [f, value])),
+  };
   for (const { index, param, type } of shape.arguments ?? []) {
     values[index] = BODY[param] ?? (type === "string[]" ? ["x"] : "x");
   }
@@ -109,13 +121,29 @@ function callWith(shape: CallShape, ids: CallShape["positional"]): Call {
 
 // With all of its ids, and without the optional ones: a list and one of its
 // items can be the same function.
-function callsOf(shape: CallShape): Call[] {
+function callsOf(shape: CallShape, value = ID): Call[] {
   const required = shape.positional.filter(({ optional }) => !optional);
-  const calls = [callWith(shape, shape.positional)];
+  const calls = [callWith(shape, shape.positional, value)];
   if (required.length < shape.positional.length) {
-    calls.push(callWith(shape, required));
+    calls.push(callWith(shape, required, value));
   }
   return calls.filter(({ names }) => names.length > 0);
+}
+
+// S3 and B2 allow a single dot in a key and drop it (s3-request-address.test.ts).
+function dotProbes(provider: string, names: string[]): string[] {
+  const hasPath = names.some((name) => PATHS[provider]?.includes(name));
+  const probes = [".", ".."];
+  if (hasPath) {
+    probes.push("a/../b");
+    if (provider !== "s3" && provider !== "b2") probes.push("a/./b");
+  }
+  return probes;
+}
+
+function hasPathSegmentId(address: string): boolean {
+  const segments = new URL(address).pathname.split("/").map(decodeURIComponent);
+  return segments.some((part) => part === ID || part === LAST_PART);
 }
 
 function partsOf(address: string): string[] {
@@ -206,11 +234,13 @@ interface Summary {
   outOfPlace: string[];
   /** The endpoints that no function sends a request to. */
   silent: string[];
+  /** Path-id calls that still sent a request for a `.` or `..` segment. */
+  dotSent: string[];
 }
 
 // A list, and the DELETE of one of its items, are both at `v1.files`. So the
 // results of an endpoint are those with its own method, if there are any.
-function summarize(results: Map<string, Result[]>): Summary {
+function summarize(results: Map<string, Result[]>, dotSent: string[]): Summary {
   const all = [...results].map(([endpoint, found]) => {
     const own = found.filter(({ method }) => endpoint.startsWith(`${method} `));
     return { endpoint, found: own.length > 0 ? own : found };
@@ -220,6 +250,7 @@ function summarize(results: Map<string, Result[]>): Summary {
   return {
     outOfPlace: lost.map((one) => `${one.name}: ${one.method} ${one.address}`),
     silent: silent.map(({ endpoint }) => endpoint).sort(),
+    dotSent,
   };
 }
 
@@ -236,17 +267,28 @@ async function checkProvider(provider: string): Promise<Summary> {
     timeout: 1000,
   });
   const rows = (await loadTsv()).filter((row) => row.provider === provider);
+  const dotSent: string[] = [];
 
   async function resultsOf(
     [name, fn]: NamedFunction,
-    calls: Call[]
+    shape: CallShape
   ): Promise<Result[]> {
+    const calls = callsOf(shape);
     const results: Result[] = [];
-    for (const call of calls) {
+    for (let i = 0; i < calls.length; i += 1) {
+      const call = calls[i];
       const first = await firstSent(fn, call, sent);
       if (!first) continue;
       const inPlace = isInPlace(first.address, provider, call.names);
       results.push({ ...first, name, inPlace });
+      if (!hasPathSegmentId(first.address)) continue;
+      for (const probe of dotProbes(provider, call.names)) {
+        const dotCall = callsOf(shape, probe)[i];
+        const leaked = await firstSent(fn, dotCall, sent);
+        if (leaked) {
+          dotSent.push(`${name}(${probe}): ${leaked.method} ${leaked.address}`);
+        }
+      }
     }
     return results;
   }
@@ -259,10 +301,10 @@ async function checkProvider(provider: string): Promise<Summary> {
       if (calls.length === 0) continue;
       const endpoint = `${method} ${dotPath}`;
       const known = results.get(endpoint) ?? [];
-      results.set(endpoint, [...known, ...(await resultsOf(named, calls))]);
+      results.set(endpoint, [...known, ...(await resultsOf(named, shape))]);
     }
   }
-  return summarize(results);
+  return summarize(results, dotSent);
 }
 
 describe("an id in an address", () => {
@@ -270,6 +312,7 @@ describe("an id in an address", () => {
     expect(await checkProvider(name)).toEqual({
       outOfPlace: [],
       silent: REFUSE_THE_ID[name] ?? [],
+      dotSent: [],
     });
   });
 
@@ -289,5 +332,58 @@ describe("an id in an address", () => {
 
     const address = "https://api.fal.ai/v1/serverless/files/list/a/b%3Fc%23d";
     expect(addresses).toEqual([address, address]);
+
+    for (const dir of [".", "..", "a/./b", "a/../b"]) {
+      await expect(fal.v1.serverless.files.list({ dir })).rejects.toThrow();
+      await expect(fal.get.v1.serverless.files.list({ dir })).rejects.toThrow();
+    }
+    expect(addresses).toEqual([address, address]);
+  });
+
+  it("refuses a .. document id on xAI collection delete before sending", async () => {
+    const sent: string[] = [];
+    const xai = createXai({
+      apiKey: "made-up",
+      managementApiKey: "made-up",
+      fetch: async (input) => {
+        sent.push(String(input));
+        return Response.json({});
+      },
+    });
+
+    await expect(
+      xai.delete.managementApi.v1.collections.documents("col-1", "..")
+    ).rejects.toThrow('"." or ".."');
+    await expect(
+      xai.delete.managementApi.v1.collections.documents("col-1", ".")
+    ).rejects.toThrow('"." or ".."');
+    expect(sent).toEqual([]);
+  });
+
+  it("refuses a .. order id on Polymarket before signing or sending", async () => {
+    const signed: string[] = [];
+    const sent: string[] = [];
+    const polymarket = createPolymarket({
+      clobL2HeaderSigner: async ({ requestPath }) => {
+        signed.push(requestPath);
+        return {
+          address: "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+          signature: "sig",
+          timestamp: "1",
+          apiKey: "k",
+          passphrase: "p",
+        };
+      },
+      fetch: async (input) => {
+        sent.push(String(input));
+        return Response.json({});
+      },
+    });
+
+    await expect(polymarket.get.clob.data.order("..")).rejects.toThrow(
+      '"." or ".."'
+    );
+    expect(signed).toEqual([]);
+    expect(sent).toEqual([]);
   });
 });

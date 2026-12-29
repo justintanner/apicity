@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { OpenLigaDBError } from "./types";
 import type {
   OpenLigaDBBlTableMethod,
@@ -498,7 +499,7 @@ export function createOpenLigaDBRequest(
     /\/+$/,
     ""
   );
-  const doFetch = opts?.fetch ?? fetch;
+  const doFetch = guardHeaders(opts?.fetch ?? fetch);
   const timeout = opts?.timeout ?? 30000;
 
   return async function request<T = unknown>(

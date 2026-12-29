@@ -1,4 +1,18 @@
 {
+  "POST api.vdr.batchUpload.commit": {
+    "source": "bach/batch-upload-commit-url",
+    "payload": {
+      "upload_type": "url",
+      "images": [
+        {
+          "image_data": "https://raw.githubusercontent.com/justintanner/apicity/3523af7baf2a84e1c0d2ca32d0835fb9296e4733/tests/fixtures/stills/flood-street.jpg",
+          "image_name": "flood-street.jpg"
+        }
+      ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.vdr.video.v2": {
     "source": "bach/video-v2-i2v",
     "payload": {

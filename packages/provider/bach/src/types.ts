@@ -1,4 +1,7 @@
-import type { BachVideoV2RequestSchema } from "./zod";
+import type {
+  BachBatchUploadCommitRequestSchema,
+  BachVideoV2RequestSchema,
+} from "./zod";
 
 /** HTTP status; 408 for timeout, 499 for caller abort, 500 for transport errors. */
 export class BachError extends Error {
@@ -26,6 +29,8 @@ export interface BachOptions {
 /**
  * Bach's error envelope. Recorded 2026-12-27: 1000 (400) for a refused create
  * body, 1200 (404) for an unknown task, and 1100 (401) for a rejected key.
+ * Recorded 2026-12-29: 10004 (400) for an upload with an empty asset list; an
+ * upload answers 10001 to 10016 and names the rule in `data.reason`.
  * Documented: 1101 (401) for a missing Authorization header and 1103 (401) for
  * an expired legacy token.
  */
@@ -176,6 +181,116 @@ export interface BachVideoTaskResponse {
   [key: string]: unknown;
 }
 
+export type BachBatchUploadType = "url" | "base64";
+
+export type BachBatchUploadFormat =
+  | "jpg"
+  | "jpeg"
+  | "png"
+  | "gif"
+  | "bmp"
+  | "webp"
+  | "tiff"
+  | "tif"
+  | "mp4"
+  | "mov"
+  | "wav"
+  | "mp3";
+
+/** One image, video or audio file: Bach's field names say image for all three. */
+export interface BachBatchUploadAsset {
+  /** Public URL whose path ends in a supported extension, or Base64 data. */
+  image_data: string;
+  /** Returned in the results. */
+  image_name?: string;
+  /** For Base64 data without a data URL prefix, which needs it. */
+  format?: BachBatchUploadFormat;
+}
+
+export interface BachBatchUploadAssetList {
+  /** How every asset in this list is given. */
+  upload_type: BachBatchUploadType;
+  /** Your own batch id; Bach generates one when omitted. */
+  batch_id?: string;
+  /** Not empty; images, videos and audio all go here. */
+  images: BachBatchUploadAsset[];
+}
+
+/** URLs or Base64 data, sent as JSON. */
+export interface BachBatchUploadJsonRequest extends BachBatchUploadAssetList {
+  files?: never;
+  items?: never;
+  image_names?: never;
+}
+
+/** Local files, sent as multipart/form-data. Needs `files`, `items` or both. */
+export interface BachBatchUploadFormRequest {
+  /**
+   * Bach reads the format from a `File`'s name, or from a `Blob`'s media
+   * `type`, and refuses a file that has neither.
+   */
+  files?: Blob[];
+  /** URLs or Base64 data that join the same batch, after `files`. */
+  items?: BachBatchUploadAssetList;
+  /** One name for each file, in the same order. */
+  image_names?: string[];
+  /** Your own batch id; wins over the one inside `items`. */
+  batch_id?: string;
+  upload_type?: never;
+  images?: never;
+}
+
+export type BachBatchUploadCommitRequest =
+  | BachBatchUploadJsonRequest
+  | BachBatchUploadFormRequest;
+
+/** `TASK_SUCCEEDED` means that the batch is processed, not that every asset passed. */
+export type BachBatchUploadStatus =
+  | "TASK_PENDING"
+  | "TASK_PROCESSING"
+  | "TASK_SUCCEEDED"
+  | (string & {});
+
+export interface BachBatchUploadCommitData {
+  batch_id: string;
+  /** Number of assets submitted: `files` plus the assets in `items`. */
+  total_count: number;
+  /** Submission note. */
+  message: string;
+  status: BachBatchUploadStatus;
+  [key: string]: unknown;
+}
+
+export interface BachBatchUploadCommitResponse {
+  /** 200 on success; any other code rejects with `BachError`. */
+  code: number;
+  /** Documented, but absent from every recorded success. */
+  message?: string;
+  data: BachBatchUploadCommitData;
+  /** Response time, Unix seconds. */
+  timestamp?: number;
+  [key: string]: unknown;
+}
+
+export interface BachApiVdrBatchUploadCommitNamespace {
+  /**
+   * Uploads images, videos or audio for free and answers at once with a
+   * `batch_id`; Bach processes the batch afterwards. If one asset fails a
+   * check at submit time, the call rejects and no batch is made. The
+   * provider's `timeout` (60 s by default) covers sending the files, so raise
+   * it for a large batch.
+   */
+  (
+    req: BachBatchUploadCommitRequest,
+    signal?: AbortSignal
+  ): Promise<BachBatchUploadCommitResponse>;
+  schema: typeof BachBatchUploadCommitRequestSchema;
+}
+
+export interface BachApiVdrBatchUploadNamespace {
+  commit: BachApiVdrBatchUploadCommitNamespace;
+}
+
 export interface BachApiVdrVideoV2Namespace {
   /**
    * Creates a paid video generation task and answers at once with its
@@ -204,6 +319,7 @@ export interface BachApiVdrVideoNamespace {
 }
 
 export interface BachApiVdrNamespace {
+  batchUpload: BachApiVdrBatchUploadNamespace;
   video: BachApiVdrVideoNamespace;
 }
 

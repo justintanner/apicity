@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Requests whose raw address path contains a `.` or `..` segment (including percent-encoded `%2e` / `%2E` forms) are now refused before `fetch` resolves them, so an id of `.` or `..` cannot move a call onto another resource (ac-pa5rn5).
+
 - An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
 
 - `v1.videos.upscale` (`GoogleFlowVideosUpscaleRequestSchema`) now accepts `resolution: "720p"` alongside `"1080p"` and `"4K"`, and `v1.videos` (`GoogleFlowVideosRequestSchema`) now declares `returnSilentVideos` on all seven model branches (re-read 2026-12-09) (ac-igkhq3).

@@ -132,19 +132,23 @@ fn step(
     // The core already serialized the body and chose the path and clock.
     // An error from the signer itself is outside the package's fetch handler.
     let signed = sign(&unsigned.asked)?;
-    for (name, field) in &unsigned.headers {
+    for &(name, field) in &unsigned.headers {
         let value = match signed.get(field) {
-            Some(Value::String(text)) => text.clone(),
-            Some(Value::Number(number)) => number.to_string(),
+            Some(Value::String(text)) => crate::fetch::trimmed(text).to_string(),
+            Some(value @ Value::Number(_)) if field == "timestamp" => {
+                apicity_core::json::stringify(value)
+            }
             _ => return Err(Error::usage(format!("the signer must supply {field}"))),
         };
-        let value = value.trim_matches([' ', '\t', '\r', '\n']);
-        request.headers.push((name.to_string(), value.to_string()));
+        request.headers.push((name.to_string(), value));
     }
     call.check_signed_headers(&request.headers)?;
     request.headers.sort_by(|a, b| a.0.cmp(&b.0));
     exchange_step(agent, call, &request, hooks, plan).map_err(|mut error| {
         for (_, field) in unsigned.headers {
+            if matches!(field, "address" | "timestamp") {
+                continue;
+            }
             if let Some(value) = signed[field].as_str() {
                 error.hide_secret(value);
             }

@@ -1,6 +1,6 @@
 //! The caller's secrets, kept out of what a server says back.
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 
 use crate::encode::encode_uri_component;
 use crate::error::Error;
@@ -46,8 +46,15 @@ fn hide_in_value(value: &mut Value, secret: &str) {
     match value {
         Value::String(text) => *text = hide_key(text, secret),
         Value::Array(values) => values.iter_mut().for_each(|v| hide_in_value(v, secret)),
-        Value::Object(fields) => fields.values_mut().for_each(|v| hide_in_value(v, secret)),
+        Value::Object(fields) => hide_in_fields(fields, secret),
         _ => {}
+    }
+}
+
+fn hide_in_fields(fields: &mut Map<String, Value>, secret: &str) {
+    for (name, mut value) in std::mem::take(fields) {
+        hide_in_value(&mut value, secret);
+        fields.insert(hide_key(&name, secret), value);
     }
 }
 
@@ -62,14 +69,13 @@ impl Error {
         if let Some(hint) = &mut self.hint {
             *hint = hide_key(hint, secret);
         }
-        for value in self
-            .body
-            .iter_mut()
-            .chain(&mut self.code)
-            .chain(self.extra.values_mut())
-        {
+        if let Some((_, message)) = &mut self.raised {
+            *message = hide_key(message, secret);
+        }
+        for value in self.body.iter_mut().chain(&mut self.code) {
             hide_in_value(value, secret);
         }
+        hide_in_fields(&mut self.extra, secret);
     }
 }
 
@@ -116,6 +122,19 @@ pub(crate) fn redacted(mut response: HttpResponse, key: Option<&str>) -> HttpRes
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn a_callback_secret_is_hidden_everywhere_an_error_can_quote_it() {
+        let mut error = Error::usage("bad secret:123")
+            .with_body(json!({"secret:123": [{"echo": "secret%3A123"}]}))
+            .with_code(json!("secret:123"))
+            .with_raised("Error", "raised secret:123")
+            .with_extra("details", json!({"echo":"secret:123"}))
+            .with_hint("replace secret:123");
+        error.hide_secret(" secret:123\n");
+        assert_eq!(error.message, "bad [REDACTED]");
+        assert!(!format!("{error:?}").contains("secret"));
+    }
 
     fn provider(hides: Option<&str>) -> ProviderSpec {
         serde_json::from_value(json!({

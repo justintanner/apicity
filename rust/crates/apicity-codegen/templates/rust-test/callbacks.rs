@@ -162,6 +162,28 @@ fn the_signer_gets_the_final_path_and_body_of_each_l2_request() {
 }
 
 #[test]
+fn a_signer_needs_no_stored_credentials_but_must_supply_all_five_fields() {
+    let server = serve(json_answer(200, json!({})));
+    let mut client = Polymarket::new();
+    client
+        .client()
+        .set_option("clobBaseURL", json!(server.base));
+    client.set_clob_l2_header_signer(|_| {
+        let mut fields = headers();
+        fields["timestamp"] = json!("1234");
+        Ok(fields)
+    });
+    client.delete().clob().cancel_all().unwrap();
+    assert_eq!(server.first().header("poly_timestamp"), Some("1234"));
+
+    client.set_clob_l2_header_signer(|_| Ok(json!({"address":"wallet"})));
+    let error = client.delete().clob().cancel_all().unwrap_err();
+    assert_eq!(error.kind, ErrorKind::Usage);
+    assert!(error.message.contains("signature"));
+    assert_eq!(server.seen().len(), 1);
+}
+
+#[test]
 fn stored_credentials_and_non_l2_requests_keep_their_own_headers() {
     let server = serve(json_answer(200, json!({})));
     let mut client = polymarket(&server.base);
@@ -240,7 +262,8 @@ fn invalid_headers_are_rejected_without_quoting_the_secret() {
 
 #[test]
 fn errors_do_not_echo_credentials_from_a_callback() {
-    let answer = |secret| json_answer(400, json!({"error":secret, "details":[{"echo":secret}]}));
+    let answer =
+        |secret: &str| json_answer(400, json!({"error":secret, "details":[{(secret):secret}]}));
     let server = serve(answer("callback-token"));
     let mut f1 = openf1(&server.base);
     f1.set_token_provider(|| Ok("callback-token".into()));

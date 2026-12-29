@@ -250,6 +250,25 @@ impl Client {
         apicity_core::silence::worded(rule, Silence::Lost, raised, "")
     }
 
+    /// Only endpoints that read this option ask for a key. Replace any
+    /// fixed option on this call's copy of the context, even for an empty key.
+    fn take_key(&self, endpoint: &EndpointSpec, context: &mut Context) -> Result<Option<String>> {
+        let Some((option, provide)) = &self.key_provider else {
+            return Ok(None);
+        };
+        let mut reads = endpoint.http.iter().flat_map(|http| &http.options);
+        if !reads.any(|rule| rule.name == *option) {
+            return Ok(None);
+        }
+        let key = provide().map_err(|error| self.key_error(endpoint, error))?;
+        if key.is_empty() {
+            context.options.remove(*option);
+            return Ok(None);
+        }
+        context.options.insert((*option).into(), key.clone().into());
+        Ok(Some(key))
+    }
+
     fn run(&self, target: Target, given: Arguments, hooks: &mut Hooks) -> Result<Output> {
         let endpoint = self.endpoint(target)?;
         let Arguments {
@@ -270,20 +289,7 @@ impl Client {
             return local::answer(endpoint, &input, &context).map(Output::Json);
         }
         let mut context = self.context.clone();
-        let mut token = None;
-        if let Some((option, provide)) = &self.key_provider {
-            let reads = endpoint.http.iter().flat_map(|http| &http.options);
-            if reads.into_iter().any(|rule| rule.name == *option) {
-                let key = provide().map_err(|error| self.key_error(endpoint, error))?;
-                context.options.remove(*option);
-                if !key.is_empty() {
-                    context
-                        .options
-                        .insert((*option).into(), Value::from(key.clone()));
-                    token = Some(key);
-                }
-            }
-        }
+        let token = self.take_key(endpoint, &mut context)?;
         let signer = self.signer.as_ref().map(|(name, sign)| {
             context
                 .options

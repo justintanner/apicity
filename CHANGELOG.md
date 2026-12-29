@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **bach** now replays successful text-to-video and image-only reference-to-video tasks at 480p. The tests verify that `@apicity/cost` matches the billed output for both clips ($0.15 for 5 seconds and $0.12 for 4 seconds) (ac-z7np5j).
+
 - **bach**: `api.vdr.batchUpload.status(batchId)` (`GET https://api-gen-na.bach.art/api/vdr/batch-upload/status/{batch_id}`) reads the progress of an upload and, once the batch is finished, each file's link or failure reason. Pass the link to `api.vdr.video.v2`. The query is free (ac-ocr53o).
 
 - **bach**: `api.vdr.batchUpload.commit` (`POST https://api-gen-na.bach.art/api/vdr/batch-upload/commit`) uploads images, videos or audio for free and answers with a `batch_id`. Send public URLs or Base64 data as JSON, or local files with an optional list of URLs or Base64 data in the same batch. `@apicity/cost` lists the call as free (ac-k6phks).

@@ -7,6 +7,8 @@
 //! TypeScript CLI answers them in batches (`common/oracle.rs`); the Rust CLI
 //! runs once per case.
 
+#![cfg(unix)]
+
 mod common;
 
 use common::oracle::{assert_same_batched, run_typescript_batch};

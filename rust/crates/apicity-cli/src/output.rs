@@ -15,7 +15,6 @@
 
 use std::fs;
 use std::io::Read;
-use std::os::unix::fs::OpenOptionsExt;
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -32,7 +31,7 @@ use crate::json_text::compact;
 use crate::jstext::{js_trim, node_dirname, node_join, node_resolve};
 use crate::v8_json;
 use crate::verbose::CallOutcome;
-use apicity_node::fs::{error_code, syscall_error};
+use apicity_node::fs::{error_code, open_create_truncate, syscall_error};
 
 const URL_KEYS: [&str; 12] = [
     "url",
@@ -141,10 +140,14 @@ fn make_directories(path: &str) -> Result<(), String> {
             if parent != next {
                 pending.push(next);
                 pending.push(parent);
+                continue;
             }
-            continue;
+            return Err(syscall_error(&error, "mkdir", &next));
         }
         if matches!(code, "EACCES" | "ENOSPC" | "ENOTDIR" | "EPERM") {
+            if fs::metadata(&next).is_ok_and(|found| found.is_dir()) {
+                continue;
+            }
             return Err(syscall_error(&error, "mkdir", &next));
         }
         match fs::metadata(&next) {
@@ -184,12 +187,7 @@ pub fn write_binary(
     let directory = node_resolve(cwd, out_dir);
     make_directories(&directory)?;
     let file = node_join(&[&directory, &safe_name(base_name)]);
-    let opened = fs::OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(true)
-        .mode(0o666)
-        .open(&file);
+    let opened = open_create_truncate(&file, 0o666);
     let written = opened.and_then(|mut handle| std::io::Write::write_all(&mut handle, bytes));
     written.map_err(|error| syscall_error(&error, "open", &file))?;
     Ok(Saved {

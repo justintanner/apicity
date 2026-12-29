@@ -179,16 +179,16 @@ fn op_version(result: &SubprocessResult) -> Result<String, Finding> {
             "install the 1Password CLI, or unset APICITY_OP_VAULT",
         ));
     }
-    Ok(
-        match js_trim(&result.stdout)
-            .split('\n')
-            .next()
-            .unwrap_or_default()
-        {
-            "" => "op installed".to_string(),
-            version => format!("op {version}"),
-        },
-    )
+    let first = js_trim(&result.stdout)
+        .split('\n')
+        .next()
+        .unwrap_or_default();
+    #[cfg(windows)]
+    let first = first.trim_end_matches('\r');
+    Ok(match first {
+        "" => "op installed".to_string(),
+        version => format!("op {version}"),
+    })
 }
 
 /// Only a host that configured 1Password is checked, the way a call finds

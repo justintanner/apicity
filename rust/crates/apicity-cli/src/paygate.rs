@@ -8,13 +8,13 @@
 
 use std::fs;
 use std::io::Write;
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 
 use apicity_core::paygate::{
     canonical_hash, dispatch_gated, grant_file_name, verify_grant, GateConfig, GateKey,
     PayGateError, ReplayStore, SpentPasswords,
 };
 use apicity_core::EndpointSpec;
+use apicity_node::fs::{make_directories_io, open_append};
 use indexmap::IndexMap;
 use serde_json::{Map, Value};
 
@@ -79,15 +79,8 @@ fn read_grant_file(key: &GateKey, grant_path: &str) -> Result<Option<String>, Pa
 }
 
 fn try_append(grant_dir: &str, uses_path: &str, line: &str) -> std::io::Result<()> {
-    fs::DirBuilder::new()
-        .recursive(true)
-        .mode(0o700)
-        .create(grant_dir)?;
-    let mut file = fs::OpenOptions::new()
-        .append(true)
-        .create(true)
-        .mode(0o600)
-        .open(uses_path)?;
+    make_directories_io(grant_dir, 0o700)?;
+    let mut file = open_append(uses_path, 0o600)?;
     file.write_all(format!("{line}\n").as_bytes())
 }
 

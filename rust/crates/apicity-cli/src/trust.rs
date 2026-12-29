@@ -33,6 +33,13 @@ fn read_failure(error: &io::Error) -> String {
 fn trust_file(store: &mut RootCertStore, path: &str) -> Result<(), String> {
     let pem = match fs::read(path) {
         Err(error) if error.kind() == io::ErrorKind::IsADirectory => Vec::new(),
+        #[cfg(windows)]
+        Err(error)
+            if error.kind() == io::ErrorKind::PermissionDenied
+                && apicity_node::fs::is_directory(path) =>
+        {
+            Vec::new()
+        }
         read => read.map_err(|error| read_failure(&error))?,
     };
     for certificate in CertificateDer::pem_slice_iter(&pem) {

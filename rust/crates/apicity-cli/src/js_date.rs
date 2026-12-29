@@ -536,6 +536,7 @@ fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
 }
 
 /// How far this computer's clocks are ahead of UTC at an instant.
+#[cfg(unix)]
 fn offset_at(instant: i64) -> Option<i64> {
     let seconds = libc::time_t::try_from(instant.div_euclid(1000)).ok()?;
     // SAFETY: `localtime_r` reads the time and writes the `tm` it is given.
@@ -549,6 +550,53 @@ fn offset_at(instant: i64) -> Option<i64> {
     // The field is as wide as a C `long`, which not every system has at 64 bits.
     #[allow(clippy::useless_conversion)]
     Some(i64::from(parts.tm_gmtoff) * 1000)
+}
+
+/// How far this computer's clocks are ahead of UTC at an instant.
+#[cfg(windows)]
+fn offset_at(instant: i64) -> Option<i64> {
+    #[repr(C)]
+    struct CrtTm {
+        tm_sec: i32,
+        tm_min: i32,
+        tm_hour: i32,
+        tm_mday: i32,
+        tm_mon: i32,
+        tm_year: i32,
+        tm_wday: i32,
+        tm_yday: i32,
+        tm_isdst: i32,
+    }
+    extern "C" {
+        fn _localtime64_s(tm: *mut CrtTm, time: *const i64) -> i32;
+    }
+    // Windows UCRT `_localtime64_s` accepts 0..=32_535_215_999 (years
+    // 1970..=3000). Shift out-of-range instants by whole 400-year Gregorian
+    // cycles so the calendar date and weekday stay identical.
+    const MAX_CRT_SECONDS: i64 = 32_535_215_999;
+    const CYCLE_400_YEARS_SECONDS: i64 = 146_097 * 86_400;
+    let mut seconds = instant.div_euclid(1000);
+    if !(0..=MAX_CRT_SECONDS).contains(&seconds) {
+        let anchor = days_from_civil(2000, 1, 1) * 86_400;
+        seconds = anchor + (seconds - anchor).rem_euclid(CYCLE_400_YEARS_SECONDS);
+    }
+    // SAFETY: `_localtime64_s` reads `seconds` and writes `local`.
+    let local = unsafe {
+        let mut local: CrtTm = std::mem::zeroed();
+        if _localtime64_s(&mut local, &seconds) != 0 {
+            return None;
+        }
+        local
+    };
+    let local_seconds = days_from_civil(
+        i64::from(local.tm_year) + 1900,
+        i64::from(local.tm_mon) + 1,
+        i64::from(local.tm_mday),
+    ) * 86_400
+        + i64::from(local.tm_hour) * 3600
+        + i64::from(local.tm_min) * 60
+        + i64::from(local.tm_sec);
+    Some((local_seconds - seconds) * 1000)
 }
 
 /// When the clocks here show this time. One they show twice is the first of

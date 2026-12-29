@@ -196,6 +196,9 @@ impl Search<'_> {
         let Ok(names) = recording_names(path) else {
             return self.cannot_read(path);
         };
+        #[cfg(windows)]
+        let separator = if path.ends_with(['/', '\\']) { "" } else { "/" };
+        #[cfg(not(windows))]
         let separator = if path.ends_with('/') { "" } else { "/" };
         for name in names {
             self.collect(&format!("{path}{separator}{name}"));

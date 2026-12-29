@@ -5,6 +5,8 @@
 //! and the files left behind are compared, links and modes included. The
 //! `claude` and `op` a case finds are shell scripts it brought along.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

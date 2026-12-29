@@ -1,6 +1,8 @@
 //! The batch runner the large differential tests use must answer exactly as
 //! the TypeScript CLI does when it is started once per case.
 
+#![cfg(unix)]
+
 mod common;
 
 use common::oracle::run_typescript_batch;

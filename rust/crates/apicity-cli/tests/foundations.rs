@@ -3,6 +3,8 @@
 //! the TypeScript CLI and on the Rust CLI; stdout, stderr and the exit status
 //! must be equal, with stdout a pipe and with stdout a terminal.
 
+#![cfg(unix)]
+
 mod common;
 
 use common::{assert_same, both_forms, case, line, Case};

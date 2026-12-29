@@ -59,7 +59,10 @@ fn failure_text(result: &SubprocessResult) -> String {
         true => &result.stdout,
         false => &result.stderr,
     };
-    match js_trim(output).split('\n').next().unwrap_or_default() {
+    let first = js_trim(output).split('\n').next().unwrap_or_default();
+    #[cfg(windows)]
+    let first = first.trim_end_matches('\r');
+    match first {
         "" => format!("exit {}", result.code),
         line => line.to_string(),
     }

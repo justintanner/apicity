@@ -5,6 +5,8 @@
 //! No call can get through: there is no server, and both CLIs run in the
 //! network jail.
 
+#![cfg(unix)]
+
 mod common;
 
 use apicity_core::EndpointSpec;

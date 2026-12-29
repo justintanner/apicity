@@ -2,6 +2,8 @@
 //! recordings, over the folders the TypeScript package tests itself with,
 //! and over hand-made ones (`common/corpora.rs`).
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

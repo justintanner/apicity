@@ -3,6 +3,8 @@
 //! every order of precedence, and every way each can fail. The key a call
 //! ends up with is what the local server receives in its headers.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

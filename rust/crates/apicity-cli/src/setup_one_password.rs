@@ -1,7 +1,6 @@
 //! `apicity setup 1password`: keep a vault and a service-account token in
 //! the env file every call loads, and check the pair once.
 
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 
 use serde_json::{json, Map, Value};
@@ -13,7 +12,9 @@ use crate::jstext::node_dirname;
 use crate::one_password::{describe_op_failure, OP_ITEM_LIST_TIMEOUT};
 use crate::session::Session;
 use crate::subprocess::run_subprocess;
-use apicity_node::fs::{make_directories, read_text, syscall_error, write_text};
+use apicity_node::fs::{
+    make_directories, open_create_truncate, read_text, set_mode, syscall_error, write_text,
+};
 
 /// The two lines this command owns in the env file.
 const VARIABLES: [&str; 2] = ["APICITY_OP_VAULT", "APICITY_OP_SERVICE_TOKEN"];
@@ -50,21 +51,11 @@ fn one_line(flag: &str, value: &str) -> CliResult<()> {
     Ok(())
 }
 
-fn set_mode(path: &str, mode: u32) -> Result<(), String> {
-    std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode))
-        .map_err(|error| syscall_error(&error, "chmod", path))
-}
-
 /// Create the file for its owner's eyes only, whatever the umask says.
 fn create_private(path: &str, text: &str) -> Result<(), String> {
     use std::io::Write;
-    let mut file = std::fs::OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(true)
-        .mode(0o600)
-        .open(path)
-        .map_err(|error| syscall_error(&error, "open", path))?;
+    let mut file =
+        open_create_truncate(path, 0o600).map_err(|error| syscall_error(&error, "open", path))?;
     file.write_all(text.as_bytes())
         .map_err(|error| syscall_error(&error, "write", path))?;
     set_mode(path, 0o600)

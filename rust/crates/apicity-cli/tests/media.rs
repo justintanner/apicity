@@ -3,6 +3,8 @@
 //! gets a `<key>_savedTo` beside each. The local server serves the files, so
 //! both CLIs really download them.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::sync::Arc;

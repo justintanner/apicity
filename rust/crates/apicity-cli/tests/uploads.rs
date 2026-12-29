@@ -2,6 +2,8 @@
 //! a declared file argument becomes the file's bytes; everything else about
 //! it is refused with the same words, before anything is sent.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

@@ -7,7 +7,6 @@ mod common;
 
 use std::fs;
 use std::io::{BufRead, BufReader};
-use std::path::Path;
 use std::process::{Child, Command, Stdio};
 
 use common::shapes::stable;
@@ -62,12 +61,13 @@ struct HttpsServer {
     _folder: Sandbox,
 }
 
-fn make_certificates(folder: &Path) {
+fn make_certificates(folder: &Sandbox) {
+    folder.link_tools(&["/bin/cat", "/usr/bin/openssl"]);
     let output = Command::new("/bin/sh")
         .args(["-c", MAKE_CERTIFICATES])
         .env_clear()
-        .env("PATH", common::SAFE_PATH)
-        .current_dir(folder)
+        .env("PATH", folder.search_path())
+        .current_dir(folder.work())
         .output()
         .expect("sh must start");
     assert!(
@@ -80,7 +80,7 @@ fn make_certificates(folder: &Path) {
 impl HttpsServer {
     fn start() -> Self {
         let folder = Sandbox::new();
-        make_certificates(&folder.work());
+        make_certificates(&folder);
         let script = repo_root().join("rust/crates/apicity-cli/tests/common/https_server.mjs");
         let mut child = Command::new(node())
             .arg(script)

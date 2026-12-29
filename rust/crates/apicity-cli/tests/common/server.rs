@@ -301,28 +301,60 @@ fn write_answer(writer: &mut impl Write, request: &Seen, answer: &Answer) -> boo
         ));
     }
     head.push_str("\r\n");
-    if writer.write_all(head.as_bytes()).is_err() {
+    let has_body = !bodiless && request.method != "HEAD";
+    let body: &[u8] = match answer.pace {
+        Pace::HeadOnly => &[],
+        _ if !has_body => &[],
+        Pace::BrokenOff => &answer.body[..answer.body.len() / 2],
+        _ => &answer.body,
+    };
+    // One write, so that a client reads the head and a short body together.
+    // How they arrive decides what `fetch` of Node 22.17.1 does with a body
+    // that is no gzip but says so: read apart, the body never ends, and the
+    // process exits 0 without a word.
+    let mut message = head.into_bytes();
+    message.extend_from_slice(body);
+    if writer.write_all(&message).is_err() || writer.flush().is_err() {
         return false;
     }
-    if answer.pace == Pace::HeadOnly {
-        let _ = writer.flush();
-        thread::sleep(SILENCE);
-        return false;
+    match answer.pace {
+        Pace::HeadOnly => thread::sleep(SILENCE),
+        Pace::Open if has_body => thread::sleep(LINGER),
+        Pace::BrokenOff if has_body => {}
+        _ => return true,
     }
-    if bodiless || request.method == "HEAD" {
-        return writer.flush().is_ok();
+    false
+}
+
+/// A connection that keeps every write apart.
+struct Writes(Vec<Vec<u8>>);
+
+impl Write for Writes {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        self.0.push(bytes.to_vec());
+        Ok(bytes.len())
     }
-    if answer.pace == Pace::BrokenOff {
-        let _ = writer.write_all(&answer.body[..answer.body.len() / 2]);
-        let _ = writer.flush();
-        return false;
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
     }
-    let is_sent = writer.write_all(&answer.body).is_ok() && writer.flush().is_ok();
-    if answer.pace == Pace::Open {
-        thread::sleep(LINGER);
-        return false;
+}
+
+#[test]
+fn a_head_and_its_body_leave_in_one_write() {
+    let request = Seen {
+        method: "GET".to_string(),
+        target: "/".to_string(),
+        headers: Vec::new(),
+        body: Vec::new(),
+    };
+    for (pace, stays_open, body) in [(Pace::Whole, true, "body"), (Pace::BrokenOff, false, "bo")] {
+        let mut writes = Writes(Vec::new());
+        let answer = Answer::new(200, "", b"body").pace(pace);
+        assert_eq!(write_answer(&mut writes, &request, &answer), stays_open);
+        let sent = format!("HTTP/1.1 200 OK\r\ncontent-length: 4\r\n\r\n{body}");
+        assert_eq!(writes.0, [sent.into_bytes()], "{pace:?}");
     }
-    is_sent
 }
 
 fn reason(status: u16) -> &'static str {

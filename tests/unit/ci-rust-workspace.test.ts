@@ -40,7 +40,7 @@ describe("Rust workspace CI", () => {
       "node rust/migrate/wasm.mjs",
       "apicity-codegen --out",
       "apicity-codegen --check",
-      "vectors",
+      "for suite in vectors answers cost har members sessions; do",
     ]) {
       const position = script.indexOf(command, offset);
       expect(position, command).toBeGreaterThanOrEqual(offset);

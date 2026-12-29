@@ -219,8 +219,7 @@ jobs:
       - name: Test JavaScript bindings with the rebuilt modules
         run: |
           pnpm exec tsc -p rust/bindings/js/tsconfig.json
-          # The Linux WebSocket reset cases are tracked separately in ac-qao4oy.
-          for suite in vectors answers cost har members; do
+          for suite in vectors answers cost har members sessions; do
             node "rust/bindings/js/test/$suite.test.mjs"
           done
 

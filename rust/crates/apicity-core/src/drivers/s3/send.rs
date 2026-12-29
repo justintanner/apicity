@@ -11,8 +11,8 @@ use serde_json::Value;
 
 use super::answer::Answer;
 use super::body::{self, Payload};
-use super::fault::Failure;
-use super::headers::{fetch_headers, HeaderBag};
+use super::fault::{local_error, Failure};
+use super::headers::{fetch_headers, guard_headers, HeaderBag};
 use super::js::{self, Js};
 use super::options::{endpoint_for_region, Options};
 use super::sign::{sign_headers, Signable, Signer};
@@ -147,13 +147,42 @@ fn bucket_has_dot(bucket: Js) -> Result<bool, Failure> {
     }
 }
 
+/// `fitsInHost(name, hostname)`: `URL` ignores, cuts or changes a host name
+/// that it cannot hold, such as one with a space, a slash or a capital letter
+/// in it. The request would then go to another bucket or another host.
+pub(super) fn fits_in_host(name: &str, hostname: &str) -> bool {
+    let host = format!("{name}.{hostname}");
+    let Ok(mut url) = Url::parse("https://amazonaws.com") else {
+        return false;
+    };
+    url.set_hostname(&host);
+    url.hostname() == host
+}
+
+/// `checkPath(path)`: `URL` resolves a `..` part, but to S3 it is a part of
+/// the key like any other. The request would then reach another object, or
+/// another bucket. A `.` part in the key is only dropped, as it always has.
+fn check_path(path: &str) -> Result<(), Failure> {
+    let mut parts = path.split('/');
+    let _leading = parts.next();
+    let bucket = parts.next();
+    if bucket != Some(".") && bucket != Some("..") && !parts.any(|part| part == "..") {
+        return Ok(());
+    }
+    Err(Failure::local(local_error(
+        "S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a part of \
+         the key, would reach another object",
+        400,
+    )))
+}
+
 /// `shouldUsePathStyle(url, bucket, forcePathStyle)`.
 fn should_use_path_style(
     url: &Url,
     bucket: Js,
     force_path_style: Option<bool>,
 ) -> Result<bool, Failure> {
-    if !js::truthy(bucket) {
+    if !js::truthy(bucket) || !fits_in_host(&js::text(bucket), url.hostname()) {
         return Ok(true);
     }
     if let Some(forced) = force_path_style {
@@ -169,10 +198,6 @@ fn should_use_path_style(
 }
 
 /// Move the bucket into the host name, and return the path without it.
-///
-/// The host setter ignores a name it cannot parse, so a bucket that is not
-/// a valid host label leaves the host as it was while the path still loses
-/// its bucket: the JavaScript does the same.
 fn virtual_hosted_path(url: &mut Url, path: &str, bucket: Js) -> Result<String, Failure> {
     let prefix = format!("/{}", aws_encode_value(bucket));
     let hostname = format!("{}.{}", js::text(bucket), url.hostname());
@@ -204,6 +229,7 @@ pub fn build_request_url(
         true => raw_path.to_string(),
         false => format!("/{raw_path}"),
     };
+    check_path(&path)?;
     let pathname = match should_use_path_style(&url, bucket, force_path_style)? {
         true => path,
         false => virtual_hosted_path(&mut url, &path, bucket)?,
@@ -258,24 +284,26 @@ fn signed_headers(
     sign_headers(&signable, &signer)
 }
 
-/// What `fetch(url, init)` checks before it sends, and the request it sends.
+/// What `guardHeaders` and `fetch(url, init)` check before sending, and the
+/// request sent.
 fn fetch_request(
     method: &str,
     url: &Url,
     headers: &HeaderBag,
     payload: Payload,
 ) -> Result<PreparedRequest, Failure> {
+    let pairs: Vec<(String, String)> = headers
+        .entries()
+        .iter()
+        .map(|(name, value)| (name.clone(), js::text(value.as_ref())))
+        .collect();
+    guard_headers(&pairs).map_err(|error| Failure::type_error(error.0))?;
     if url.has_credentials() {
         return Err(Failure::type_error(format!(
             "Request cannot be constructed from a URL that includes credentials: {}",
             url.href()
         )));
     }
-    let pairs: Vec<(String, String)> = headers
-        .entries()
-        .iter()
-        .map(|(name, value)| (name.clone(), js::text(value.as_ref())))
-        .collect();
     let headers = fetch_headers(&pairs).map_err(|error| Failure::type_error(error.0))?;
     let body = match payload.blob {
         Some(blob) => Body::Bytes(blob),
@@ -466,16 +494,44 @@ mod tests {
     }
 
     #[test]
-    fn a_bucket_the_host_setter_rejects_still_leaves_the_path() {
+    fn a_bucket_a_host_cannot_hold_stays_in_the_path() {
         let spaced = json!("zz bucket");
         assert_eq!(
             href(AWS, "/zz%20bucket/k", Some(&spaced), None),
-            "https://s3.us-east-1.amazonaws.com/k"
+            "https://s3.us-east-1.amazonaws.com/zz%20bucket/k"
         );
         let upper = json!("MyBucket");
         assert_eq!(
             href(AWS, "/MyBucket/k", Some(&upper), None),
-            "https://mybucket.s3.us-east-1.amazonaws.com/k"
+            "https://s3.us-east-1.amazonaws.com/MyBucket/k"
+        );
+        let slash = json!("a/b");
+        assert_eq!(
+            href(AWS, "/a%2Fb/k", Some(&slash), Some(false)),
+            "https://s3.us-east-1.amazonaws.com/a%2Fb/k"
+        );
+        let bad_puny = json!("xn--a");
+        assert_eq!(
+            href(AWS, "/xn--a/k", Some(&bad_puny), None),
+            "https://s3.us-east-1.amazonaws.com/xn--a/k"
+        );
+        let non_ascii = json!("bücket");
+        assert_eq!(
+            href(AWS, "/b%C3%BCcket/k", Some(&non_ascii), None),
+            "https://s3.us-east-1.amazonaws.com/b%C3%BCcket/k"
+        );
+        let plain = json!("my-bucket");
+        assert_eq!(
+            href("http://127.0.0.1:9000", "/my-bucket/k", Some(&plain), Some(false)),
+            "http://127.0.0.1:9000/my-bucket/k"
+        );
+        assert_eq!(
+            href("http://[::1]:9000", "/my-bucket/k", Some(&plain), Some(false)),
+            "http://[::1]:9000/my-bucket/k"
+        );
+        assert_eq!(
+            href("http://localhost:9000", "/my-bucket/k", Some(&plain), Some(false)),
+            "http://my-bucket.localhost:9000/k"
         );
     }
 
@@ -486,12 +542,16 @@ mod tests {
             href(AWS, "/ab/k", Some(&list), None),
             "https://ab.s3.us-east-1.amazonaws.com/k"
         );
-        for bucket in [json!(5), json!(true), json!({"a": 1})] {
+        for bucket in [json!(5), json!(true)] {
             assert_eq!(
                 href(AWS, "/x/k", Some(&bucket), None),
                 "thrown: TypeError: bucket.includes is not a function"
             );
         }
+        assert_eq!(
+            href(AWS, "/x/k", Some(&json!({"a": 1})), None),
+            "https://s3.us-east-1.amazonaws.com/x/k"
+        );
         assert_eq!(
             href(AWS, "/5/k", Some(&json!(5)), Some(true)),
             "https://s3.us-east-1.amazonaws.com/5/k"
@@ -507,7 +567,23 @@ mod tests {
         let bucket = json!("b");
         assert_eq!(
             href(AWS, "/b/a/../c/./d", Some(&bucket), None),
-            "https://b.s3.us-east-1.amazonaws.com/c/d"
+            "local: S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a part of the key, would reach another object"
+        );
+        assert_eq!(
+            href(AWS, "/../other/k", Some(&json!("..")), None),
+            "local: S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a part of the key, would reach another object"
+        );
+        assert_eq!(
+            href(AWS, "/./other/k", Some(&json!(".")), None),
+            "local: S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a part of the key, would reach another object"
+        );
+        assert_eq!(
+            href(AWS, "/b/./a/./c", Some(&bucket), None),
+            "https://b.s3.us-east-1.amazonaws.com/a/c"
+        );
+        assert_eq!(
+            href(AWS, "/b/a..b/..c/d..", Some(&bucket), None),
+            "https://b.s3.us-east-1.amazonaws.com/a..b/..c/d.."
         );
         assert_eq!(
             href(AWS, "/b/k?one=1?two=2", Some(&bucket), None),

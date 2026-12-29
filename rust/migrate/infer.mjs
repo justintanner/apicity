@@ -130,6 +130,7 @@ const FLOWS = new Set([
  * knows what else to send; of X's token the answers.
  */
 const DESCRIBED = {
+  "fal GET v1.models.requests.payloads": { request: false, answer: false },
   "kie POST chat.completions": { request: true, answer: true },
   "x POST createXOAuth.post.v2.oauth2.token": { answer: true },
 };
@@ -1887,7 +1888,8 @@ function vectorsFor(endpoint, raw, universal) {
     vector.responder =
       probe.response === "inline" ? probe.responder : probe.response;
     const { requests = [] } = probe;
-    if (isShownBefore(shown, probe)) vector.requestCount = requests.length;
+    if (probe.requestCount !== undefined) vector.requestCount = probe.requestCount;
+    else if (isShownBefore(shown, probe)) vector.requestCount = requests.length;
     else vector.requests = requests;
     let outcome = probe.outcome;
     if (outcome?.ok && JSON.stringify(outcome.value) === universal) {
@@ -2069,7 +2071,10 @@ function describeRefusals(record, refuses, endpoint, context) {
   const { place } = context.refusals;
   const kept = record.http
     ? refuses
-    : refuses.filter(({ cause }) => cause === "nullRequest");
+    : refuses.filter(
+        ({ cause, when }) =>
+          cause === "nullRequest" || (cause === "asked" && when === undefined)
+      );
   if (kept.length > 0) {
     record.refuses = kept.map(({ error, blank, ...rule }) => ({
       ...rule,
@@ -2133,7 +2138,7 @@ function endpointRecord(endpoint, context) {
     ? asSeen(endpoint, refuses, context.raw)
     : { seen: endpoint };
   if (does.request) describeRequest(record, seen, bound, context);
-  else Object.assign(record, { http: null });
+  else Object.assign(record, { http: null, transport: driver });
   if (!isHttp) record.transport = driver;
   describeRefusals(record, refuses, endpoint, context);
   if (does.answer) describeAnswer(record, seen, context);
@@ -2185,6 +2190,7 @@ function readingProbes(endpoint, readings) {
       responder,
       outcome,
       requests: requestsLike(endpoint, source, requests),
+      requestCount: requests,
       isLike,
     }));
   });

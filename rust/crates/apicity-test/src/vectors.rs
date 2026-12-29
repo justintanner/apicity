@@ -62,6 +62,8 @@ pub(crate) struct Suite<'a> {
     pub(crate) catalog: &'a Catalog,
     pub(crate) responders: HashMap<String, Value>,
     meta: Map<String, Value>,
+    /// Per-provider header spellings (`surface/<provider>.json` `headers`).
+    header_names: HashMap<String, HashMap<String, String>>,
     universal: Value,
     entropy: Vec<u8>,
     verbose: bool,
@@ -262,8 +264,16 @@ fn skip_reason(endpoint: &EndpointSpec) -> &'static str {
 
 /// What `fetch` says about a request it does not send: the transport's part,
 /// and the packages quote it in their own words.
-fn fetch_refusal(request: &PreparedRequest) -> Option<String> {
-    let refused = Outgoing::new(request).ok()?.refusal()?;
+fn fetch_refusal(suite: &Suite, provider: &str, request: &PreparedRequest) -> Option<String> {
+    let mut spelled = request.clone();
+    if let Some(names) = suite.header_names.get(provider) {
+        for (name, _) in &mut spelled.headers {
+            if let Some(original) = names.get(name.as_str()) {
+                *name = original.clone();
+            }
+        }
+    }
+    let refused = Outgoing::new(&spelled).ok()?.refusal()?;
     Some(refused.fetch_message(&request.url))
 }
 
@@ -281,8 +291,13 @@ fn discreet(outcome: &Value, call: &Call) -> Value {
 
 /// The error a call ends with when `fetch` refuses `request` and whatever
 /// the call sends in its place, or the request it does send.
-fn refused_error(mut call: Call, mut request: PreparedRequest) -> Result<Error, PreparedRequest> {
-    while let Some(refusal) = fetch_refusal(&request) {
+fn refused_error(
+    suite: &Suite,
+    provider: &str,
+    mut call: Call,
+    mut request: PreparedRequest,
+) -> Result<Error, PreparedRequest> {
+    while let Some(refusal) = fetch_refusal(suite, provider, &request) {
         let raised = Raised::type_error(&refusal);
         match call.unanswered(Silence::Lost, raised) {
             Err(error) => return Ok(error),
@@ -297,6 +312,7 @@ fn refused_error(mut call: Call, mut request: PreparedRequest) -> Result<Error, 
 /// end the same way, refused by the core or by `fetch`.
 fn run_refused(
     suite: &Suite,
+    provider: &str,
     started: Result<(Call, PreparedRequest), Error>,
     outcome: &Value,
     label: &str,
@@ -306,7 +322,7 @@ fn run_refused(
         Err(error) => (outcome.clone(), error),
         Ok((call, request)) => {
             let outcome = discreet(outcome, &call);
-            match refused_error(call, request) {
+            match refused_error(suite, provider, call, request) {
                 Ok(error) => (outcome, error),
                 Err(request) => {
                     let why = outcome.pointer("/error/message").unwrap_or(&Value::Null);
@@ -379,19 +395,12 @@ fn run_vector(suite: &Suite, vector: &Value, tallies: &mut VectorTallies) {
     let count = requests_sent(vector);
     let driven = drivers::lookup(endpoint).is_some();
     let can_request = endpoint.http.is_some() || driven;
+    let can_refuse = can_request || !endpoint.refuses.is_empty();
     let can_answer = can_request && (endpoint.response.is_some() || driven);
     let outcome = vector
         .get("outcome")
         .filter(|outcome| outcome.get("timeout").is_none() && outcome.get("ok").is_some());
-    if !can_request {
-        let reason = skip_reason(endpoint);
-        if requests.is_some() {
-            tallies.requests.skip(reason);
-        }
-        tallies.responses.skip(reason);
-        return;
-    }
-    if count == 0 {
+    if count == 0 && can_refuse {
         let Some(outcome) = outcome else {
             tallies.refusals.skip("the oracle's call did not finish");
             return;
@@ -399,7 +408,15 @@ fn run_vector(suite: &Suite, vector: &Value, tallies: &mut VectorTallies) {
         let input = input_of(endpoint, vector);
         let context = context_of(suite, provider, vector);
         let started = Call::start(provider, endpoint, input, context);
-        run_refused(suite, started, outcome, &label, &mut tallies.refusals);
+        run_refused(suite, &provider.provider, started, outcome, &label, &mut tallies.refusals);
+        return;
+    }
+    if !can_request {
+        let reason = skip_reason(endpoint);
+        if requests.is_some() {
+            tallies.requests.skip(reason);
+        }
+        tallies.responses.skip(reason);
         return;
     }
     let answers = match can_answer {
@@ -466,10 +483,37 @@ impl<'a> Suite<'a> {
             .and_then(Value::as_str)
             .and_then(|text| serde_json::from_str(text).ok())
             .unwrap_or(Value::Null);
+        let mut header_names = HashMap::new();
+        if let Some(surface_dir) = dir.parent().map(|parent| parent.join("surface")) {
+            if let Ok(entries) = fs::read_dir(surface_dir) {
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    if path.extension().is_some_and(|ext| ext == "json") {
+                        if let Ok(surface) = load_json::<Value>(&path) {
+                            let names = surface
+                                .get("headers")
+                                .and_then(Value::as_object)
+                                .map(|map| {
+                                    map.iter()
+                                        .filter_map(|(k, v)| {
+                                            Some((k.clone(), v.as_str()?.to_string()))
+                                        })
+                                        .collect::<HashMap<_, _>>()
+                                })
+                                .unwrap_or_default();
+                            if let Some(stem) = path.file_stem().and_then(|s| s.to_str()) {
+                                header_names.insert(stem.to_string(), names);
+                            }
+                        }
+                    }
+                }
+            }
+        }
         Ok(Self {
             catalog,
             responders,
             meta,
+            header_names,
             universal,
             entropy: pinned_entropy(4096),
             verbose,

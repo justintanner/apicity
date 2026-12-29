@@ -61,9 +61,21 @@ function bindWithSignal(request) {
   return { positional: {}, body, signal };
 }
 
+/** An endpoint whose last argument is `{ signal?: AbortSignal }`. */
+function bindWithSignalOption(shape, args) {
+  const body = shape.bare ? undefined : args[0];
+  const options = shape.bare ? args[0] : args[1];
+  const signal =
+    options !== null && typeof options === "object"
+      ? options.signal
+      : undefined;
+  return { positional: {}, body, signal };
+}
+
 /** `{ positional, body, signal }`, with `approval` for a paid endpoint. */
 export function bind(shape, args) {
   if (shape.ownSignal) return bindWithSignal(args[0]);
+  if (shape.signalOption) return bindWithSignalOption(shape, args);
   const { rest, signal } = withoutSignal(args);
   if (shape.gated) {
     const [body, approval] = rest;

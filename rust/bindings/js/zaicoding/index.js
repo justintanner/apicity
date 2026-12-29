@@ -16,10 +16,10 @@ export const ZaiCodingError = ERRORS.ZaiCodingError;
 /** The `zaicoding` provider, on the Rust runtime. */
 export function createZaiCoding(options = {}) {
   const e = createClient(PROVIDER, options);
-  const f0 = e(0, [], { plain: true });
-  const f1 = e(1, [], { plain: true, bare: true });
-  const f2 = e(2, [], { plain: true, bare: true });
-  const f3 = e(3, [], { plain: true, bare: true });
+  const f0 = e(0, [], { plain: true, signalOption: true });
+  const f1 = e(1, [], { plain: true, bare: true, signalOption: true });
+  const f2 = e(2, [], { plain: true, bare: true, signalOption: true });
+  const f3 = e(3, [], { plain: true, bare: true, signalOption: true });
   return {
     post: {
       api: {

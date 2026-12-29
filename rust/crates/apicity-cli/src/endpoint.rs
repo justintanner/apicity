@@ -14,7 +14,9 @@ use crate::args::{
     normalize_request, parse_endpoint_flags, parse_global_flags, require_request_fields,
     resolve_request_body, EndpointFlagValues, GlobalFlags, NormalizeRequestOptions,
 };
-use crate::catalog::{find_entries, provider_endpoints, provider_of, select_entry};
+use crate::catalog::{
+    assert_delete_is_named, find_entries, provider_endpoints, provider_of, select_entry,
+};
 use crate::clock::now_ms;
 use crate::credentials::{
     describe_env_vars, is_provider_configured_in, read_credential_sources, resolve_credentials,
@@ -419,6 +421,7 @@ fn attempt(
     }
 
     let entry = select_entry(&entries, flags.method.as_deref())?;
+    assert_delete_is_named(entry, flags.method.as_deref())?;
     state.context.provider = Some(entry.provider.clone());
     state.context.method = Some(entry.method.clone());
     let shape = entry.call_shape.as_ref();

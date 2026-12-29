@@ -122,11 +122,16 @@ fn tail_parameters(
 /// The request of a function that takes its signal inside it.
 const WITH_SIGNAL: &str = "{ [field: string]: unknown; signal?: AbortSignal }";
 
-fn call_signature(lead: &[String], tail: &[String], result: &str) -> String {
+fn call_signature(lead: &[String], tail: &[String], result: &str, signal_option: bool) -> String {
     let mut parameters: Vec<String> = lead.to_vec();
     parameters.extend_from_slice(tail);
     if result != PRESIGNED {
-        parameters.push("signal?: AbortSignal".to_string());
+        let signal = if signal_option {
+            "options?: { signal?: AbortSignal }"
+        } else {
+            "signal?: AbortSignal"
+        };
+        parameters.push(signal.to_string());
     }
     format!("({}): {result}", parameters.join(", "))
 }
@@ -156,7 +161,12 @@ fn session_signature(endpoint: &EndpointSpec, name: &str, request: Option<&str>)
 
 /// Every way `endpoint` can be called: one signature, or two when a leading
 /// URL placeholder may be left out.
-fn call_signatures(endpoint: &EndpointSpec, request: Option<&str>, is_lazy: bool) -> Vec<String> {
+fn call_signatures(
+    endpoint: &EndpointSpec,
+    request: Option<&str>,
+    is_lazy: bool,
+    signal_option: bool,
+) -> Vec<String> {
     if let Some(name) = &endpoint.session {
         return vec![session_signature(endpoint, name, request)];
     }
@@ -175,7 +185,7 @@ fn call_signatures(endpoint: &EndpointSpec, request: Option<&str>, is_lazy: bool
         .map(|entry| format!("{}: string", entry.param))
         .collect();
     if required.len() == all.len() || !signature.declared.is_empty() {
-        return vec![call_signature(&all, &tail, &result)];
+        return vec![call_signature(&all, &tail, &result, signal_option)];
     }
     // With the optional placeholder given, the request may be left out.
     let loose: Vec<String> = tail
@@ -183,8 +193,8 @@ fn call_signatures(endpoint: &EndpointSpec, request: Option<&str>, is_lazy: bool
         .map(|text| text.replacen(": ", "?: ", 1).replace("??", "?"))
         .collect();
     vec![
-        call_signature(&required, &tail, &result),
-        call_signature(&all, &loose, &result),
+        call_signature(&required, &tail, &result, signal_option),
+        call_signature(&all, &loose, &result, signal_option),
     ]
 }
 
@@ -232,6 +242,7 @@ fn node_type(types: &Types, node: &Node, depth: usize) -> String {
             endpoint,
             request.as_deref(),
             types.provider.is_lazy(endpoint),
+            types.provider.spec.provider == "zaicoding",
         )
     };
     let pad = "  ".repeat(depth + 1);

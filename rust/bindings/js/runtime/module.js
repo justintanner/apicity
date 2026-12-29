@@ -66,19 +66,25 @@ export function moduleAt(url, read = readNow) {
     return loading;
   }
 
-  /** Load it here and now, for a function that cannot wait. */
-  function initNow() {
-    if (own !== undefined) return;
+  /** Load it here and now when the runtime can read the file synchronously. */
+  function tryInitNow() {
+    if (own !== undefined) return true;
+    if (loading !== undefined) return false;
     const bytes = url.protocol === "file:" ? read(url) : undefined;
-    if (bytes === undefined) {
-      throw new ApicityError({
-        kind: "usage",
-        message: "the core is not loaded: await init() first",
-      });
-    }
+    if (bytes === undefined) return false;
     const module = new WebAssembly.Module(bytes);
     own = new WebAssembly.Instance(module, {}).exports;
     loading ??= Promise.resolve();
+    return true;
+  }
+
+  /** Load it here and now, for a function that cannot wait. */
+  function initNow() {
+    if (tryInitNow()) return;
+    throw new ApicityError({
+      kind: "usage",
+      message: "the core is not loaded: await init() first",
+    });
   }
 
   /** Copy `bytes` into the module's memory; returns where. */
@@ -117,6 +123,7 @@ export function moduleAt(url, read = readNow) {
     ask,
     init,
     initNow,
+    tryInitNow,
     /** Whether a call need not wait for the module. */
     isLoaded: () => own !== undefined,
     /** Tell the function `apicity_<name>` a number; it says nothing back. */

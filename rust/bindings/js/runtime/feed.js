@@ -89,12 +89,40 @@ function transcriptionOf(Socket, { url }) {
   };
 }
 
+const LINE_BREAK_OR_NUL = /[\0\r\n]/;
+const OUTER_WHITESPACE = /^[\t\n\r ]+|[\t\n\r ]+$/g;
+
+function checkHeaders(pairs) {
+  const refused = pairs.find(([, value]) =>
+    LINE_BREAK_OR_NUL.test(String(value).replace(OUTER_WHITESPACE, ""))
+  );
+  if (refused === undefined) return;
+  throw new TypeError(
+    `The ${refused[0]} header was not sent: its value has a line break or ` +
+      "NUL character inside, which HTTP does not allow"
+  );
+}
+
+function openBearerSocket(Socket, url, headers) {
+  checkHeaders(headers);
+  const options = { headers: Object.fromEntries(headers) };
+  try {
+    return new Socket(url, options, options);
+  } catch {
+    const auth =
+      headers.find(([name]) => name.toLowerCase() === "authorization")?.[1] ??
+      "";
+    const token = auth.replace(/^Bearer /i, "");
+    return new Socket(url, [`xai-client-secret.${token}`]);
+  }
+}
+
 /** xAI's voice agent: events both ways. */
 function conversationOf(Socket, { url, headers, protocols }) {
   const socket =
     protocols.length > 0
       ? new Socket(url, protocols)
-      : new Socket(url, undefined, { headers: Object.fromEntries(headers) });
+      : openBearerSocket(Socket, url, headers);
   const arrivals = new Arrivals();
   socket.onmessage = ({ data }) => arrivals.push(JSON.parse(textOf(data)));
   socket.onclose = () => arrivals.end();

@@ -68,18 +68,22 @@ fn write_private(path: &str, text: &str) -> io::Result<()> {
 fn write_grant(directory: &str, provider: &str, token: &str) -> Result<String, String> {
     make_directories(directory, 0o700)?;
     set_mode(directory, 0o700)?;
-    let target = join(&[directory, &grant_file_name(provider)]);
-    let name = format!(
-        ".{provider}.grant.{}.{}.tmp",
-        std::process::id(),
-        random_hex(6)?
-    );
+    let filename = grant_file_name(provider);
+    let target = join(&[directory, &filename]);
+    let name = format!(".{filename}.{}.{}.tmp", std::process::id(), random_hex(6)?);
     let draft = join(&[directory, &name]);
-    write_private(&draft, &format!("{token}\n"))
-        .map_err(|error| syscall_error(&error, "open", &draft))?;
-    set_mode(&draft, 0o600)?;
-    fs::rename(&draft, &target)
-        .map_err(|error| format!("{} -> '{target}'", syscall_error(&error, "rename", &draft)))?;
+    let written = (|| -> Result<(), String> {
+        write_private(&draft, &format!("{token}\n"))
+            .map_err(|error| syscall_error(&error, "open", &draft))?;
+        set_mode(&draft, 0o600)?;
+        fs::rename(&draft, &target)
+            .map_err(|error| format!("{} -> '{target}'", syscall_error(&error, "rename", &draft)))
+    })();
+    if let Err(error) = written {
+        // The draft holds the grant, so it must not stay behind.
+        let _ = fs::remove_file(&draft);
+        return Err(error);
+    }
     Ok(target)
 }
 
@@ -172,4 +176,31 @@ pub fn revoke(arguments: &[String]) -> Result<(), String> {
         "Note: rotating to a new pay-gate secret voids every active grant and OTP immediately."
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn failed_rename_removes_the_draft_grant() {
+        let root = std::env::temp_dir().join(format!(
+            "apicity-paygate-draft-test-{}-{}",
+            std::process::id(),
+            random_hex(4).unwrap()
+        ));
+        let target = root.join("openai.grant");
+        fs::create_dir_all(&target).unwrap();
+
+        let error = write_grant(root.to_str().unwrap(), "openai", "apg1.secret.token").unwrap_err();
+        assert!(error.contains("rename"), "unexpected error: {error}");
+
+        let remaining: Vec<String> = fs::read_dir(&root)
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+            .collect();
+        assert_eq!(remaining, vec!["openai.grant"]);
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }

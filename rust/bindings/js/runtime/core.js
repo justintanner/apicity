@@ -29,7 +29,15 @@ import { openFeed } from "./feed.js";
 import { gateOf, passGate } from "./paygate.js";
 import { schemaAt } from "./schema.js";
 import { base64Of, hashesOf, textOf } from "./values.js";
-import { ask, drop, init, initNow, isLoaded, numberOf } from "./wasm.js";
+import {
+  ask,
+  drop,
+  init,
+  initNow,
+  isLoaded,
+  numberOf,
+  tryInitNow,
+} from "./wasm.js";
 
 export {
   ApicityError,
@@ -212,7 +220,7 @@ async function run(client, index, shape, args) {
   let call;
   let step;
   try {
-    if (!isLoaded()) await init();
+    if (!isLoaded() && !tryInitNow()) await init();
     if (shape.gated) pass(client, index, input.body, approval);
     const hashes = shape.hashes ? await hashesOf(input.body) : undefined;
     const isAsked = shape.keyed && client.giveKey !== undefined;

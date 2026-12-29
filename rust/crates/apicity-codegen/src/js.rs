@@ -1,6 +1,8 @@
 //! Emit the JavaScript of one provider: its factory, its spec and its
 //! request schemas.
 
+use std::collections::{HashMap, HashSet};
+
 use apicity_core::local;
 use apicity_core::session::{self, Kind};
 use apicity_core::spec::{EndpointSpec, HandsOver, HidesKey, ProviderSpec, ResponseSpec};
@@ -191,6 +193,9 @@ fn extra_of(provider: &Provider, endpoint: &EndpointSpec, signature: &Signature)
     if provider.has_own_signal(endpoint) {
         fields.push("ownSignal: true".to_string());
     }
+    if provider.spec.provider == "zaicoding" {
+        fields.push("signalOption: true".to_string());
+    }
     let key = provider.surface.callbacks.key.as_ref();
     if key.is_some_and(|(_, option)| model::reads_option(endpoint, option)) {
         fields.push("keyed: true".to_string());
@@ -213,15 +218,65 @@ fn endpoint_call(provider: &Provider, index: usize, endpoint: &EndpointSpec) -> 
     }
 }
 
-/// Every endpoint index that sits somewhere in the tree, in order.
-fn placed(node: &Node, out: &mut Vec<usize>) {
+/// Count owning placements (`same.is_none()`) and whether any carries children.
+fn scan_endpoints(
+    node: &Node,
+    owners: &mut HashMap<usize, usize>,
+    has_children: &mut HashSet<usize>,
+) {
     if let Some(index) = node.endpoint {
-        if !out.contains(&index) {
-            out.push(index);
+        if node.same.is_none() {
+            *owners.entry(index).or_insert(0) += 1;
+        }
+        if !node.children.is_empty() {
+            has_children.insert(index);
         }
     }
     for child in node.children.values() {
-        placed(child, out);
+        scan_endpoints(child, owners, has_children);
+    }
+}
+
+/// Assign each endpoint placement a variable name. An endpoint that hangs at
+/// more than one owning path and carries children at any of them needs its own
+/// function per owning path, so `Object.assign` on one does not overwrite the
+/// other.
+fn collect_bindings(
+    node: &Node,
+    path: &str,
+    split: &HashSet<usize>,
+    seen_shared: &mut HashSet<usize>,
+    seen_split: &mut HashMap<usize, usize>,
+    bindings: &mut Vec<(String, usize)>,
+    by_path: &mut HashMap<String, String>,
+) {
+    if let Some(index) = node.endpoint {
+        if split.contains(&index) {
+            if node.same.is_none() {
+                let count = seen_split.entry(index).or_insert(0);
+                *count += 1;
+                let name = if *count == 1 {
+                    format!("f{index}")
+                } else {
+                    format!("f{index}_{count}")
+                };
+                bindings.push((name.clone(), index));
+                by_path.insert(path.to_string(), name);
+            }
+        } else if seen_shared.insert(index) {
+            bindings.push((format!("f{index}"), index));
+        }
+    }
+    for (name, child) in &node.children {
+        collect_bindings(
+            child,
+            &under(path, name),
+            split,
+            seen_shared,
+            seen_split,
+            bindings,
+            by_path,
+        );
     }
 }
 
@@ -275,6 +330,8 @@ fn order_members(root: &Node, shared: &[String], node: &Node, path: &str, out: &
 struct Tree {
     root: Node,
     shared: Vec<String>,
+    bindings: Vec<(String, usize)>,
+    by_path: HashMap<String, String>,
 }
 
 impl Tree {
@@ -284,14 +341,49 @@ impl Tree {
         for path in &unordered {
             order(&root, &unordered, path, &mut shared);
         }
-        Self { root, shared }
+        let (mut owners, mut has_children) = (HashMap::new(), HashSet::new());
+        scan_endpoints(&root, &mut owners, &mut has_children);
+        let split: HashSet<usize> = owners
+            .into_iter()
+            .filter(|(index, count)| *count > 1 && has_children.contains(index))
+            .map(|(index, _)| index)
+            .collect();
+        let (mut seen_shared, mut seen_split) = (HashSet::new(), HashMap::new());
+        let (mut bindings, mut by_path) = (Vec::new(), HashMap::new());
+        collect_bindings(
+            &root,
+            "",
+            &split,
+            &mut seen_shared,
+            &mut seen_split,
+            &mut bindings,
+            &mut by_path,
+        );
+        Self {
+            root,
+            shared,
+            bindings,
+            by_path,
+        }
+    }
+
+    /// The variable holding the callable at `path`.
+    fn binding(&self, node: &Node, path: &str) -> Option<String> {
+        let index = node.endpoint?;
+        let target = node.same.as_deref().unwrap_or(path);
+        Some(
+            self.by_path
+                .get(target)
+                .cloned()
+                .unwrap_or_else(|| format!("f{index}")),
+        )
     }
 
     /// The expression for the node at `path`: a function or a shared namespace
     /// by name, or a namespace literal.
     fn expression(&self, node: &Node, path: &str, depth: usize) -> String {
-        if let Some(index) = node.endpoint {
-            return format!("f{index}");
+        if let Some(name) = self.binding(node, path) {
+            return name;
         }
         let first = node.same.as_deref().unwrap_or(path);
         match self.shared.iter().position(|shared| shared == first) {
@@ -329,9 +421,9 @@ impl Tree {
     /// `Object.assign(f3, {...})` for every function that carries children.
     fn assignments(&self, node: &Node, path: &str) -> String {
         let mut out = String::new();
-        if let (Some(index), false) = (node.endpoint, node.children.is_empty()) {
+        if let (Some(name), false) = (self.binding(node, path), node.children.is_empty()) {
             out.push_str(&format!(
-                "  Object.assign(f{index}, {});\n",
+                "  Object.assign({name}, {});\n",
                 self.namespace(node, path, 1)
             ));
         }
@@ -354,18 +446,16 @@ fn header(provider: &Provider) -> String {
 fn factory_js(provider: &Provider, name: &str, about: &str, root: Node) -> String {
     let mut out = format!("\n/** {about} */\nexport function {name}(options = {{}}) {{\n");
     out.push_str("  const e = createClient(PROVIDER, options);\n");
-    let mut indexes = Vec::new();
-    placed(&root, &mut indexes);
-    for index in indexes {
-        let Some(endpoint) = provider.spec.callable(index) else {
+    let tree = Tree::of(root);
+    for (var, index) in &tree.bindings {
+        let Some(endpoint) = provider.spec.callable(*index) else {
             continue;
         };
         out.push_str(&format!(
-            "  const f{index} = {};\n",
-            endpoint_call(provider, index, endpoint)
+            "  const {var} = {};\n",
+            endpoint_call(provider, *index, endpoint)
         ));
     }
-    let tree = Tree::of(root);
     out.push_str(&tree.definitions());
     out.push_str(&tree.assignments(&tree.root, ""));
     let made = tree.expression(&tree.root, "", 1);

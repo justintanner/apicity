@@ -273,6 +273,8 @@ export interface EndpointFacts {
   form?: boolean;
   /** True for a function that takes the signal inside its request. */
   ownSignal?: boolean;
+  /** True for a function whose last argument is `{ signal?: AbortSignal }`. */
+  signalOption?: boolean;
   /** True when a request carries the client's key. */
   keyed?: boolean;
   /** The WebSocket session it opens. */

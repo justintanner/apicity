@@ -18,6 +18,8 @@ pub struct Timer {
     pub whole: bool,
     /// It started with the first request of the call and goes on.
     pub shared: bool,
+    /// Default timeout that only applies when the caller passed no signal.
+    pub optional_with_signal: bool,
 }
 
 /// Why there is no answer.

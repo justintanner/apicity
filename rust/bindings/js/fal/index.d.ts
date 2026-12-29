@@ -354,9 +354,6 @@ export type PostV1ModelsPricingEstimateRequest = zod.FalPricingEstimateRequest;
 /** The request of `DELETE v1.models.requests.payloads`. */
 export type DeleteV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
 
-/** The request of `GET v1.models.requests.payloads`. */
-export type GetV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
-
 /** The request of `POST v1.queue.submit`. */
 export type PostV1QueueSubmitRequest = zod.FalQueueSubmitRequest;
 
@@ -1091,6 +1088,9 @@ export type RunFalAiMinimaxMusicV2p5Request = zod.FalMinimaxMusicV2p5Request;
 
 /** The request of `POST stream.v1.serverless.logs.stream`. */
 export type PostStreamV1ServerlessLogsStreamRequest = zod.FalLogsStreamRequest;
+
+/** The request of `GET v1.models.requests.payloads`. */
+export type GetV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
 
 /** The object `createFal` returns: every endpoint at its path. */
 export type FalProvider = {
@@ -5386,11 +5386,11 @@ export type FalProvider = {
             readonly example: Json;
           };
           /**
-           * `GET https://api.fal.ai/v1/models/requests/{param}/payloads`
+           * `GET https://api.fal.ai/v1/models/requests/payloads`
            * @see https://docs.fal.ai
            */
           payloads: {
-            (request: GetV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<unknown>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1ModelsRequestsPayloadsRequest>;
           };

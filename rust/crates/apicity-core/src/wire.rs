@@ -114,11 +114,22 @@ pub fn request_json(request: &PreparedRequest) -> Value {
 }
 
 /// [`request_json`] of the request that is out, with the timer it runs under:
-/// `timer: {ms, whole, shared}`, or none when the package sets none.
+/// `timer: {ms, whole, shared, optionalWithSignal?}`, or none when the package
+/// sets none.
 pub fn sent_json(call: &Call, request: &PreparedRequest) -> Value {
     let mut out = request_json(request);
-    if let Some(Timer { ms, whole, shared }) = call.timer() {
-        out["timer"] = json!({ "ms": ms, "whole": whole, "shared": shared });
+    if let Some(Timer {
+        ms,
+        whole,
+        shared,
+        optional_with_signal,
+    }) = call.timer()
+    {
+        let mut timer = json!({ "ms": ms, "whole": whole, "shared": shared });
+        if optional_with_signal {
+            timer["optionalWithSignal"] = json!(true);
+        }
+        out["timer"] = timer;
     }
     out
 }

@@ -5,12 +5,15 @@
 //! .amazonaws.com`, signed for the `s3-object-lambda` service, and describes
 //! the original response in `x-amz-fwd-*` headers.
 
+use serde_json::Value;
+
+use super::fault::local_error;
 use super::headers::HeaderBag;
 use super::js::{self, Js};
 use super::options::Options;
 use super::request_parts::{request, set_truthy};
-use super::send::{PlanBody, RequestPlan};
-use crate::error::Result;
+use super::send::{fits_in_host, PlanBody, RequestPlan};
+use crate::error::{Error, Result};
 
 /// The service these requests are signed for.
 const SERVICE: &str = "s3-object-lambda";
@@ -56,6 +59,22 @@ fn forwarded_headers(req: Js) -> HeaderBag {
 /// `objectLambda.writeGetObjectResponse`: POST `/WriteGetObjectResponse`.
 pub fn write_get_object_response<'a>(options: &Options, req: Js<'a>) -> Result<RequestPlan<'a>> {
     let req = request(req, "requestRoute")?;
+    let route = match js::get(req, "requestRoute") {
+        Some(Value::String(text)) => text.to_lowercase(),
+        None => return Err(Error::cannot_read(None, "toLowerCase")),
+        Some(Value::Null) => return Err(Error::cannot_read(Some(&Value::Null), "toLowerCase")),
+        Some(_) => {
+            return Err(Error::type_error(
+                "req.requestRoute.toLowerCase is not a function",
+            ))
+        }
+    };
+    if options.endpoint_option.is_none() && !fits_in_host(&route, "amazonaws.com") {
+        return Err(local_error(
+            "S3 requestRoute cannot be part of a host name",
+            400,
+        ));
+    }
     let headers = forwarded_headers(req);
     let base = match &options.endpoint_option {
         Some(endpoint) => endpoint.clone(),
@@ -131,23 +150,20 @@ mod tests {
     }
 
     #[test]
-    fn a_missing_route_or_token_is_an_undefined_header() {
+    fn a_missing_or_invalid_route_is_refused_before_sending() {
         let east = options(json!({"region": "us-east-1"}));
         let req = json!({"errorCode": "NoSuchKey"});
-        let plan = write_get_object_response(&east, Some(&req)).unwrap();
         assert_eq!(
-            plan.base_override.as_deref(),
-            Some("https://undefined.s3-object-lambda.us-east-1.amazonaws.com")
+            write_get_object_response(&east, Some(&req))
+                .unwrap_err()
+                .message,
+            "Cannot read properties of undefined (reading 'toLowerCase')"
         );
-        assert_eq!(
-            plan.headers.entries(),
-            [
-                ("x-amz-request-route".to_string(), None),
-                ("x-amz-request-token".to_string(), None),
-                ("x-amz-fwd-error-code".to_string(), Some(json!("NoSuchKey"))),
-            ]
-        );
-        assert_eq!(plan.body, PlanBody::None);
+        let bad_route = json!({"requestRoute": "2130706433/x", "requestToken": "t"});
+        let error = write_get_object_response(&east, Some(&bad_route)).unwrap_err();
+        assert_eq!(error.name.as_deref(), Some("S3Error"));
+        assert_eq!(error.status, Some(400));
+        assert_eq!(error.message, "S3 requestRoute cannot be part of a host name");
         assert_eq!(
             write_get_object_response(&east, None).unwrap_err().message,
             "Cannot read properties of undefined (reading 'requestRoute')"

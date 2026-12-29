@@ -8,6 +8,7 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "hidesKey": "failures",
  "tree": [
   {
    "path": "approveSuggestedPost",
@@ -2010,6 +2011,10 @@
      "errorMessage": [
       "i",
       "#3"
+     ],
+     "orTextOrNull": [
+      "i",
+      "#4"
      ]
     },
     "code": [
@@ -2018,36 +2023,8 @@
       [
        "e",
        [
-        "po",
-        [
-         [
-          "k",
-          "status",
-          [
-           "i",
-           "status"
-          ],
-          null
-         ],
-         [
-          "k",
-          "isJson",
-          [
-           "i",
-           "isJson"
-          ],
-          null
-         ],
-         [
-          "k",
-          "body",
-          [
-           "i",
-           "json"
-          ],
-          null
-         ]
-        ]
+        "i",
+        "answer"
        ],
        null
       ]
@@ -2055,53 +2032,6 @@
      [
       "blk",
       [
-       [
-        "if",
-        [
-         "&&",
-         [
-          "!",
-          [
-           "i",
-           "isJson"
-          ]
-         ],
-         [
-          "bin",
-          "!==",
-          [
-           "i",
-           "status"
-          ],
-          304
-         ]
-        ],
-        [
-         "blk",
-         [
-          [
-           "ret",
-           [
-            "()",
-            [
-             "i",
-             "TelegramError"
-            ],
-            [
-             [
-              "bin",
-              "+",
-              "Telegram request failed: TypeError: Body is unusable: ",
-              "Body has already been read"
-             ],
-             500
-            ]
-           ]
-          ]
-         ]
-        ],
-        null
-       ],
        [
         "var",
         [
@@ -2111,16 +2041,17 @@
            "body"
           ],
           [
-           "?:",
+           "()",
            [
             "i",
-            "isJson"
+            "orTextOrNull"
            ],
            [
-            "i",
-            "json"
-           ],
-           ""
+            [
+             "i",
+             "answer"
+            ]
+           ]
           ]
          ]
         ]
@@ -2141,7 +2072,11 @@
            ],
            [
             [
-             "i",
+             ".",
+             [
+              "i",
+              "answer"
+             ],
              "status"
             ],
             [
@@ -2167,7 +2102,11 @@
            "message"
           ],
           [
-           "i",
+           ".",
+           [
+            "i",
+            "answer"
+           ],
            "status"
           ],
           [
@@ -2580,6 +2519,83 @@
       ]
      ]
     ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "?:",
+        [
+         "bin",
+         "===",
+         [
+          "i",
+          "text"
+         ],
+         ""
+        ],
+        [
+         "null"
+        ],
+        [
+         "i",
+         "text"
+        ]
+       ]
+      ]
+     ]
+    ]
    }
   ],
   "values": []
@@ -2629,12 +2645,6 @@
     "message": "Telegram request failed: {error}",
     "status": 500,
     "body": null
-   },
-   "failed": {
-    "name": "TelegramError",
-    "body": null,
-    "message": "Telegram request failed: TypeError: Body is unusable: Body has already been read",
-    "status": 500
    },
    "stopped": {
     "name": "TelegramError",

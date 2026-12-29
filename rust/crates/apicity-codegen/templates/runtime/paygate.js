@@ -6,35 +6,43 @@
 
 import { PayGateError } from "./errors.js";
 
+function toCanonical(value, parents) {
+  if (
+    value === null ||
+    typeof value === "boolean" ||
+    typeof value === "number" ||
+    typeof value === "string"
+  ) {
+    return value;
+  }
+  if (typeof value !== "object") {
+    throw new TypeError(`Cannot canonicalize non-JSON value: ${typeof value}`);
+  }
+  if (parents.includes(value)) {
+    throw new TypeError("Cannot canonicalize circular reference");
+  }
+  const path = [...parents, value];
+  if (Array.isArray(value)) {
+    return value.map((item) => toCanonical(item, path));
+  }
+  // `JSON.stringify` sends what `toJSON` gives, as for a `Date` or a `URL`.
+  if ("toJSON" in value && typeof value.toJSON === "function") {
+    return toCanonical(value.toJSON(), path);
+  }
+  // Without a prototype, `__proto__` is a key like any other.
+  const sorted = Object.create(null);
+  for (const key of Object.keys(value).sort()) {
+    sorted[key] = toCanonical(value[key], path);
+  }
+  return sorted;
+}
+
 /**
  * The request as text that does not depend on the order of its keys. What
  * JSON has no form for is refused: nobody could have approved it.
  */
 export function canonicalizeJson(request) {
-  const seen = new WeakSet();
-  const walk = (value) => {
-    if (value === null || /^(boolean|number|string)$/.test(typeof value)) {
-      return value;
-    }
-    if (/^(undefined|function|symbol)$/.test(typeof value)) {
-      throw new TypeError(
-        `Cannot canonicalize non-JSON value: ${typeof value}`
-      );
-    }
-    if (typeof value !== "object") {
-      throw new TypeError(
-        `Cannot canonicalize unexpected type: ${typeof value}`
-      );
-    }
-    if (Array.isArray(value)) return value.map(walk);
-    if (seen.has(value)) {
-      throw new TypeError("Cannot canonicalize circular reference");
-    }
-    seen.add(value);
-    const keys = Object.keys(value).sort();
-    return Object.fromEntries(keys.map((key) => [key, walk(value[key])]));
-  };
-  return JSON.stringify(walk(request));
+  return JSON.stringify(toCanonical(request, []));
 }
 
 /** The time of the gate's clock; without one no password is still good. */

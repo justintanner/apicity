@@ -203,7 +203,14 @@ fn refusal(answer: &HttpResponse, rest: &[u8], dialed: &mut Dialed) -> io::Resul
     let mut source = BufReader::new((&mut behind).chain(dialed));
     let bytes = match read_body(answer, &mut source) {
         Ok(bytes) => bytes,
-        Err(error) if error.kind() == ErrorKind::UnexpectedEof => return Ok(None),
+        Err(error)
+            if matches!(
+                error.kind(),
+                ErrorKind::UnexpectedEof | ErrorKind::ConnectionReset
+            ) =>
+        {
+            return Ok(None);
+        }
         Err(error) => return Err(error),
     };
     let unread = [source.buffer().to_vec(), behind.to_vec()].concat();

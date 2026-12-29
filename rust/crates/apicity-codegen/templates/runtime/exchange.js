@@ -14,15 +14,17 @@ import { ask } from "./wasm.js";
  * caller's signal. `why()` says which of them did.
  */
 export function createWatch(signal) {
+  const hasSignal = signal !== undefined;
   const isOver = signal?.aborted === true;
   let controller = new AbortController();
   let alarm;
   let why;
-  const end = (reason) => {
+  const end = (reason, cause) => {
     why ??= reason;
-    controller.abort();
+    if (cause !== undefined) controller.abort(cause);
+    else controller.abort();
   };
-  const quit = () => end("stopped");
+  const quit = () => end("stopped", signal.reason);
   if (signal?.aborted) quit();
   else signal?.addEventListener("abort", quit, { once: true });
   return {
@@ -38,6 +40,7 @@ export function createWatch(signal) {
     },
     /** Start the timer of the next request; a shared one goes on. */
     arm(timer) {
+      if (timer?.optionalWithSignal && hasSignal) return;
       if (timer?.shared && alarm !== undefined) return;
       clearTimeout(alarm);
       alarm = timer && setTimeout(end, timer.ms, "late");
@@ -99,19 +102,35 @@ export function unanswered(provider, call, watch, cause, head) {
   return { request: answer.request };
 }
 
+// HTTP allows neither a line break nor a NUL character inside a header value.
+// fetch trims line breaks off the ends, along with spaces and tabs.
+const LINE_BREAK_OR_NUL = /[\0\r\n]/;
+const OUTER_WHITESPACE = /^[\t\n\r ]+|[\t\n\r ]+$/g;
+
+function findRefusedHeader(pairs) {
+  const refused = pairs.find(([, value]) =>
+    LINE_BREAK_OR_NUL.test(String(value).replace(OUTER_WHITESPACE, ""))
+  );
+  return refused ? String(refused[0]) : null;
+}
+
+function spellHeaders({ headings }, pairs) {
+  const { names } = headings;
+  return pairs.map(([name, value]) => [names[name] ?? name, value]);
+}
+
 /** The headers of a request the way the package hands them to `fetch`. */
-function headersOf({ headings }, pairs) {
-  const { names, carrier, bare } = headings;
-  if (pairs.length === 0 && bare === "none") return undefined;
-  const spelled = pairs.map(([name, value]) => [names[name] ?? name, value]);
+function headersOf({ headings }, spelled) {
+  const { carrier, bare } = headings;
+  if (spelled.length === 0 && bare === "none") return undefined;
   return carrier === "Headers"
     ? new Headers(spelled)
     : Object.fromEntries(spelled);
 }
 
 /** What `fetch` is called with for a request the core built. */
-function initOf(provider, request, pairs, body, signal) {
-  const headers = headersOf(provider, pairs);
+function initOf(provider, request, spelled, body, signal) {
+  const headers = headersOf(provider, spelled);
   const init = { method: request.method, headers, signal };
   if (request.body.kind !== "none") init.body = body;
   if (request.redirect !== undefined) init.redirect = request.redirect;
@@ -138,10 +157,18 @@ export async function send(client, shape, call, request, files, watch) {
     ? await joinedBody(body, files)
     : bodyOf(shape, body, files);
   const { provider } = client;
-  const init = initOf(provider, request, pairs, given, watch.signal());
+  const spelled = spellHeaders(provider, pairs);
   const doFetch = client.fetch ?? globalThis.fetch;
   watch.arm(request.timer);
   try {
+    const refused = findRefusedHeader(spelled);
+    if (refused !== null) {
+      throw new TypeError(
+        `The ${refused} header was not sent: its value has a line break or ` +
+          "NUL character inside, which HTTP does not allow"
+      );
+    }
+    const init = initOf(provider, request, spelled, given, watch.signal());
     return { response: await doFetch(request.url, init) };
   } catch (cause) {
     return unanswered(client.provider, call, watch, cause);

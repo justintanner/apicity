@@ -3,7 +3,7 @@
 
 use crate::drivers;
 use crate::error::{Error, Result};
-use crate::redact::{hidden_key, hide, key_of, redacted};
+use crate::redact::{hidden_key, hide_secrets, key_of, redacted, secrets_of};
 use crate::refusal::admitted;
 use crate::request::{build_request, Context, Input, PreparedRequest};
 use crate::response::{interpret, stream_decoder, HttpResponse, Output};
@@ -148,13 +148,49 @@ impl<'a> Call<'a> {
     /// The timer of the request that is out, `None` when it has none: the
     /// client's `timeout`, or how long the package waits by itself.
     pub fn timer(&self) -> Option<Timer> {
+        /// About 25 days. For a longer delay, `setTimeout` fires at once.
+        const MAX_DELAY_MS: f64 = 2_147_483_647.0;
+
         let rule = self.silence_rule()?;
         let own = f64::from(rule.timeout_ms?);
         let asked = self.state.context.options.get("timeout");
+        let (ms, optional_with_signal) = match self.state.provider.provider.as_str() {
+            "telegram" => {
+                let held_ms = if self.state.endpoint.dot_path == "getUpdates" {
+                    self.state
+                        .input
+                        .body
+                        .as_ref()
+                        .and_then(|body| body.get("timeout"))
+                        .and_then(serde_json::Value::as_f64)
+                        .filter(|seconds| seconds.is_finite())
+                        .map_or(0.0, |seconds| seconds * 1000.0)
+                } else {
+                    0.0
+                };
+                let base = match asked {
+                    None => own,
+                    Some(value) => value.as_f64().unwrap_or(MAX_DELAY_MS),
+                };
+                ((base + held_ms).min(MAX_DELAY_MS), asked.is_none())
+            }
+            "zaicoding" => {
+                let ms = match asked {
+                    None => own,
+                    Some(value) => match value.as_f64() {
+                        Some(delay) if delay > 0.0 => delay.min(MAX_DELAY_MS),
+                        _ => MAX_DELAY_MS,
+                    },
+                };
+                (ms, asked.is_none())
+            }
+            _ => (asked.and_then(serde_json::Value::as_f64).unwrap_or(own), false),
+        };
         Some(Timer {
-            ms: asked.and_then(serde_json::Value::as_f64).unwrap_or(own),
+            ms,
             whole: rule.times_body,
             shared: self.state.endpoint.one_timer,
+            optional_with_signal,
         })
     }
 
@@ -302,9 +338,7 @@ impl<'a> Call<'a> {
     /// request it could not send: a header that is no header quotes the key.
     /// Some packages print it there; no caller of this crate should.
     pub fn without_key(&self, text: &str) -> String {
-        match key_of(&self.state.context) {
-            Some(key) => hide(text, key),
-            None => text.to_string(),
-        }
+        let secrets = secrets_of(&self.state.context);
+        hide_secrets(text, &secrets)
     }
 }

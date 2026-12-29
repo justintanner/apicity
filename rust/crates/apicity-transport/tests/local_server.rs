@@ -297,7 +297,8 @@ fn a_key_no_header_can_carry_is_not_sent() {
     for (key, reason) in [
         (
             "test\nkey",
-            "Headers.append: \"Bearer [REDACTED]\" is an invalid header value.",
+            "The authorization header was not sent: its value has a line break or NUL character \
+             inside, which HTTP does not allow",
         ),
         (
             "test\u{65e5}key",

@@ -65,6 +65,26 @@ fn upper(text: &str) -> String {
     text.to_uppercase()
 }
 
+/// Paths whose only method erases something for good, although their name
+/// does not say so.
+const UNSAID_DELETES: &[&str] = &["fal v1.models.requests.payloads"];
+
+/// Refuse to call one of those paths without `--method DELETE`.
+pub fn assert_delete_is_named(entry: &EndpointSpec, method: Option<&str>) -> CliResult<()> {
+    if method.is_some() {
+        return Ok(());
+    }
+    let name = format!("{} {}", entry.provider, entry.dot_path);
+    if !UNSAID_DELETES.contains(&name.as_str()) {
+        return Ok(());
+    }
+    Err(
+        CliError::new(CliErrorCode::Ambiguous, format!("{name} erases data for good"))
+            .with_hint("to do that, pass --method DELETE")
+            .with_meta(methods_meta(&[entry])),
+    )
+}
+
 /// Narrow a dotPath's entries to the one to call.
 ///
 /// No `(provider, dotPath, method)` triple repeats, so `--method` always
@@ -204,5 +224,21 @@ mod tests {
     fn nothing_at_a_dot_path_is_not_found() {
         let error = select_entry(&find_entries("openai", "v1.nope"), None).unwrap_err();
         assert_eq!(error.message, "no such endpoint");
+    }
+
+    #[test]
+    fn an_unsaid_delete_requires_an_explicit_method() {
+        let entries = find_entries("fal", "v1.models.requests.payloads");
+        assert_eq!(entries.len(), 1);
+        let entry = select_entry(&entries, None).unwrap();
+        assert_eq!(entry.method, "DELETE");
+        let error = assert_delete_is_named(entry, None).unwrap_err();
+        assert_eq!(error.code, CliErrorCode::Ambiguous);
+        assert_eq!(
+            error.message,
+            "fal v1.models.requests.payloads erases data for good"
+        );
+        assert_eq!(error.hint.as_deref(), Some("to do that, pass --method DELETE"));
+        assert!(assert_delete_is_named(entry, Some("DELETE")).is_ok());
     }
 }

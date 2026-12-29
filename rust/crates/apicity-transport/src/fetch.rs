@@ -61,38 +61,49 @@ fn trimmed(value: &str) -> &str {
     value.trim_matches(['\t', '\n', '\r', ' '])
 }
 
-/// Why `fetch` refuses this header value, in Node's words.
-fn value_refusal(value: &str) -> Option<String> {
-    let wide = value
-        .encode_utf16()
-        .enumerate()
-        .find(|(_, unit)| *unit > 255);
-    if let Some((index, unit)) = wide {
-        return Some(format!(
-            "Cannot convert argument to a ByteString because the character at index {index} \
-             has a value of {unit} which is greater than 255."
-        ));
-    }
-    let value = trimmed(value);
-    value
-        .contains(['\0', '\r', '\n'])
-        .then(|| format!("Headers.append: \"{value}\" is an invalid header value."))
+/// Why `guardHeaders` refuses this header value: no line break or NUL inside.
+fn guarded_refusal(name: &str, value: &str) -> Option<String> {
+    trimmed(value).contains(['\0', '\r', '\n']).then(|| {
+        format!(
+            "The {name} header was not sent: its value has a line break or NUL character \
+             inside, which HTTP does not allow"
+        )
+    })
 }
 
-/// The first header that is refused. `fetch` converts every value to bytes
-/// before it looks at any of them, so a wide character anywhere comes first.
+/// Why `fetch` refuses this header value as a `ByteString`, in Node's words.
+fn wide_refusal(value: &str) -> Option<String> {
+    let (index, unit) = value
+        .encode_utf16()
+        .enumerate()
+        .find(|(_, unit)| *unit > 255)?;
+    Some(format!(
+        "Cannot convert argument to a ByteString because the character at index {index} \
+         has a value of {unit} which is greater than 255."
+    ))
+}
+
+/// The first header that is refused. `guardHeaders` runs before `fetch`,
+/// refusing line breaks and NULs without quoting the value; `fetch` then
+/// converts every value to bytes before sending.
 pub fn refused_header(headers: &[(String, String)]) -> Option<Refused> {
-    let is_wide = |value: &str| value.chars().any(|letter| letter as u32 > 255);
-    let bad = |(name, value): &(String, String)| {
-        let name = name.clone();
-        value_refusal(value).map(|reason| Refused::BadHeader { name, reason })
+    let guarded = headers.iter().find_map(|(name, value)| {
+        guarded_refusal(name, value).map(|reason| Refused::BadHeader {
+            name: name.clone(),
+            reason,
+        })
+    });
+    let wide = || {
+        headers.iter().find_map(|(name, value)| {
+            wide_refusal(value).map(|reason| Refused::BadHeader {
+                name: name.clone(),
+                reason,
+            })
+        })
     };
-    let wide = headers
-        .iter()
-        .find(|(_, value)| is_wide(value))
-        .and_then(bad);
     let not_ascii = || headers.iter().find(|(_, value)| !value.is_ascii());
-    wide.or_else(|| headers.iter().find_map(bad))
+    guarded
+        .or_else(wide)
         .or_else(|| not_ascii().map(|(name, _)| Refused::NotAscii { name: name.clone() }))
 }
 
@@ -257,14 +268,10 @@ mod tests {
     fn a_header_value_is_refused_in_the_words_of_fetch() {
         let url = "http://one.example/";
         let said = |value: &str| refused(url, &[("x-key", value)]);
-        assert_eq!(
-            said("a\nb"),
-            Some("Headers.append: \"a\nb\" is an invalid header value.".into())
-        );
-        assert_eq!(
-            said(" a\0b "),
-            Some("Headers.append: \"a\0b\" is an invalid header value.".into())
-        );
+        let guarded = "The x-key header was not sent: its value has a line break or NUL \
+                       character inside, which HTTP does not allow";
+        assert_eq!(said("a\nb"), Some(guarded.into()));
+        assert_eq!(said(" a\0b "), Some(guarded.into()));
         assert_eq!(
             said("ab\u{65e5}"),
             Some(
@@ -279,11 +286,11 @@ mod tests {
     }
 
     #[test]
-    fn a_wide_character_is_noticed_before_a_line_break() {
+    fn a_line_break_is_noticed_before_fetch_sees_a_wide_character() {
         let headers = [("one", "a\nb"), ("two", "\u{1f600}")];
         let message = refused("http://one.example/", &headers).unwrap();
         assert!(
-            message.contains("index 0 has a value of 55357 which"),
+            message.contains("The one header was not sent"),
             "{message}"
         );
     }

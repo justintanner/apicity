@@ -79,10 +79,15 @@ struct PathSecretRule {
     ignore_case: bool,
 }
 
-/// `https://api.telegram.org/bot<token>`.
+/// `http(s)://api.telegram.org/(file/)?bot<token>`, in any letter case.
 const TELEGRAM_PATH_SECRET: PathSecretRule = PathSecretRule {
-    prefixes: &["https://api.telegram.org/bot"],
-    ignore_case: false,
+    prefixes: &[
+        "https://api.telegram.org/bot",
+        "https://api.telegram.org/file/bot",
+        "http://api.telegram.org/bot",
+        "http://api.telegram.org/file/bot",
+    ],
+    ignore_case: true,
 };
 
 /// Per-provider URL path credentials: thesportsdb puts its key in the path.
@@ -699,6 +704,14 @@ mod tests {
         assert_eq!(
             redact_url_secrets("https://api.telegram.org/bot123:abc/sendMessage"),
             "https://api.telegram.org/bot***/sendMessage"
+        );
+        assert_eq!(
+            redact_url_secrets("https://api.telegram.org/file/bot123:abc/photos/file_0.jpg"),
+            "https://api.telegram.org/file/bot***/photos/file_0.jpg"
+        );
+        assert_eq!(
+            redact_url_secrets("HTTP://API.TELEGRAM.ORG/FILE/BOT123:abc/photos/file_0.jpg"),
+            "HTTP://API.TELEGRAM.ORG/FILE/BOT***/photos/file_0.jpg"
         );
         assert_eq!(
             redact_url_secrets("HTTPS://WWW.TheSportsDB.com/api/v1/json/3/search.php"),

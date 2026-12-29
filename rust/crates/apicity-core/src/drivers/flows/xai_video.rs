@@ -4,7 +4,6 @@ use serde_json::{json, Map, Value};
 
 use super::{field_of, read_like, request_like};
 use crate::call::{CallState, Driver, Step};
-use crate::encode::encode_uri_component;
 use crate::error::{Error, Result};
 use crate::json::{js_coerce, js_spread};
 use crate::number::js_number;
@@ -92,10 +91,7 @@ fn ask(state: &CallState, wait_ms: u64) -> Result<PreparedRequest> {
     let id = id_text(state);
     // `poll < maxPolls`, false for a limit that is no number.
     if (polls as f64) < js_number(Some(&limit)) {
-        let input = Input::new(
-            [("requestId".to_string(), encode_uri_component(&id))].into(),
-            None,
-        );
+        let input = Input::new([("requestId".to_string(), id)].into(), None);
         let mut request = request_like(state, "GET", "v1.videos", &input)?;
         request.wait_ms = wait_ms;
         return Ok(request);
@@ -201,6 +197,12 @@ impl Driver for ImageToVideo {
         }
         if state.step > 0 {
             return poll_result(state, status);
+        }
+        if !is_truthy(status.get("request_id")) {
+            return Err(
+                error("XAI video generation started without a request_id".to_string(), 200)
+                    .with_body(status),
+            );
         }
         state.scratch = json!({ POLLS: 0 });
         if let Some(id) = status.get("request_id") {

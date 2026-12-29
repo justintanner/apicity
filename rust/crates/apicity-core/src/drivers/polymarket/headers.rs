@@ -39,24 +39,35 @@ fn is_http_whitespace(ch: char) -> bool {
     matches!(ch, '\t' | '\n' | '\r' | ' ')
 }
 
-/// The value `Headers` stores, or the error `Headers.append` raises for a
-/// value that still holds a NUL or a line break.
-fn stored_value(value: &str) -> Result<String> {
-    let trimmed = value.trim_matches(is_http_whitespace);
-    if trimmed.contains(['\0', '\n', '\r']) {
-        return Err(request_failed(&format!(
-            "TypeError: Headers.append: \"{trimmed}\" is an invalid header value."
-        )));
-    }
-    Ok(trimmed.to_string())
+/// Refuse the first value whose trimmed text holds a line break or NUL
+/// character, without quoting the value (matching `guardHeaders`).
+fn guard_headers(entries: &[Entry]) -> Result<()> {
+    let refused = entries.iter().find(|(_, value)| {
+        value
+            .trim_matches(is_http_whitespace)
+            .contains(['\0', '\n', '\r'])
+    });
+    let Some((name, _)) = refused else {
+        return Ok(());
+    };
+    Err(request_failed(&format!(
+        "TypeError: The {name} header was not sent: its value has a line break or \
+         NUL character inside, which HTTP does not allow"
+    )))
+}
+
+/// The value `Headers` stores.
+fn stored_value(value: &str) -> String {
+    value.trim_matches(is_http_whitespace).to_string()
 }
 
 /// The header list of a request: lower-case names, sorted by name.
 pub fn finish(entries: &[Entry]) -> Result<Vec<(String, String)>> {
+    guard_headers(entries)?;
     check_byte_strings(entries)?;
     let mut stored: Vec<(String, String)> = Vec::with_capacity(entries.len());
     for (name, value) in entries {
-        stored.push((name.to_ascii_lowercase(), stored_value(value)?));
+        stored.push((name.to_ascii_lowercase(), stored_value(value)));
     }
     stored.sort_by(|left, right| left.0.cmp(&right.0));
     Ok(stored)
@@ -105,18 +116,33 @@ mod tests {
         assert_eq!(control[0].1, "a\u{1}b");
         assert_eq!(
             message(&[("POLY_ADDRESS", "a\nb".to_string())]),
-            "Polymarket request failed: TypeError: Headers.append: \"a\nb\" is an invalid header value."
+            "Polymarket request failed: TypeError: The POLY_ADDRESS header was not sent: its value has a line break or NUL character inside, which HTTP does not allow"
         );
         assert_eq!(
             message(&[("POLY_ADDRESS", "a\0b".to_string())]),
-            "Polymarket request failed: TypeError: Headers.append: \"a\0b\" is an invalid header value."
+            "Polymarket request failed: TypeError: The POLY_ADDRESS header was not sent: its value has a line break or NUL character inside, which HTTP does not allow"
         );
     }
 
     #[test]
-    fn a_wide_character_is_refused_before_any_other_check() {
+    fn a_line_break_is_refused_before_byte_string_conversion() {
         let entries = [
             ("POLY_ADDRESS", "a\nb".to_string()),
+            ("POLY_PASSPHRASE", "p\u{20ac}".to_string()),
+        ];
+        let error = finish(&entries).unwrap_err();
+        assert_eq!(
+            error.message,
+            "Polymarket request failed: TypeError: The POLY_ADDRESS header was not sent: its value has a line break or NUL character inside, which HTTP does not allow"
+        );
+        assert_eq!(error.status, Some(500));
+        assert_eq!(error.name.as_deref(), Some("PolymarketError"));
+    }
+
+    #[test]
+    fn a_wide_character_is_refused_as_a_byte_string() {
+        let entries = [
+            ("POLY_ADDRESS", "ok".to_string()),
             ("POLY_PASSPHRASE", "p\u{20ac}".to_string()),
         ];
         let error = finish(&entries).unwrap_err();

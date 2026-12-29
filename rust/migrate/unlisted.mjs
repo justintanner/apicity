@@ -42,6 +42,17 @@ const presigners = (host) =>
 
 const ROWS = {
   b2: presigners("s3.{region}.backblazeb2.com"),
+  fal: [
+    {
+      // Not an endpoint: fal has only DELETE at this path. Refuses and sends nothing.
+      method: "GET",
+      dotPath: "v1.models.requests.payloads",
+      accessPath: "get.v1.models.requests.payloads",
+      fullUrl: "https://api.fal.ai/v1/models/requests/payloads",
+      docsUrl: "https://docs.fal.ai",
+      takes: "request",
+    },
+  ],
   fireworks: [
     billed({
       method: "WS",

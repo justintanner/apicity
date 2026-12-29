@@ -1,4 +1,4 @@
 [
 {"at":145,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
-{"at":2186,"billing":{"kind":"free","reason":"Quota units against a daily allowance, not USD","source":{"url":"https://developers.google.com/youtube/v3/determine_quota_cost","asOf":"2026-11-04"}},"rows":[["GET","channels.list"],["GET","transcripts"],["GET","videoMetadata"],["POST","videos.insert"],["GET","videos.list"]]}
+{"at":2185,"billing":{"kind":"free","reason":"Quota units against a daily allowance, not USD","source":{"url":"https://developers.google.com/youtube/v3/determine_quota_cost","asOf":"2026-11-04"}},"rows":[["GET","channels.list"],["GET","transcripts"],["GET","videoMetadata"],["POST","videos.insert"],["GET","videos.list"]]}
 ]

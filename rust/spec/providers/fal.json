@@ -3622,11 +3622,23 @@
   },
   {
    "name": "TypeError",
-   "message": "Cannot destructure property 'endpoint_id' of 'params' as it is undefined."
+   "message": "Cannot destructure property 'request_id' of 'params' as it is undefined."
   },
   {
    "name": "TypeError",
-   "message": "Cannot destructure property 'endpoint_id' of 'params' as it is null."
+   "message": "Cannot destructure property 'request_id' of 'params' as it is null."
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'split')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'endpoint_id')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'endpoint_id')"
   },
   {
    "name": "TypeError",
@@ -3635,6 +3647,10 @@
   {
    "name": "TypeError",
    "message": "Cannot destructure property 'owner' of 'params' as it is null."
+  },
+  {
+   "name": "TypeError",
+   "message": "path.split is not a function"
   },
   {
    "name": "TypeError",
@@ -3650,11 +3666,24 @@
   },
   {
    "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'split')"
+  },
+  {
+   "name": "TypeError",
    "message": "Cannot destructure property 'username' of 'params' as it is undefined."
   },
   {
    "name": "TypeError",
    "message": "Cannot destructure property 'username' of 'params' as it is null."
+  },
+  {
+   "name": "FalError",
+   "message": "Nothing was sent: fal has no GET for a request's payloads. To erase a request's stored input and output for good, call v1.models.requests.payloads, which sends DELETE.",
+   "status": 405,
+   "body": null,
+   "extra": {
+    "type": "not_implemented"
+   }
   }
  ],
  "silences": [
@@ -9964,89 +9993,7 @@
       "path": [
        "request_id"
       ],
-      "encode": "raw"
-     }
-    },
-    "headers": [
-     {
-      "name": "authorization",
-      "value": "Key {credential}"
-     },
-     {
-      "name": "content-type",
-      "value": "application/json"
-     },
-     {
-      "name": "idempotency-key",
-      "path": [
-       "idempotency_key"
-      ],
-      "when": {
-       "path": [
-        "idempotency_key"
-       ]
-      }
-     }
-    ]
-   },
-   "transport": "http",
-   "refuses": [
-    {
-     "cause": "noRequest",
-     "error": 3
-    },
-    {
-     "cause": "nullRequest",
-     "error": 4
-    }
-   ],
-   "response": {
-    "ok": "json",
-    "noContent": "undefined",
-    "errors": 0
-   }
-  },
-  {
-   "provider": "fal",
-   "dotPath": "v1.models.requests.payloads",
-   "method": "GET",
-   "fullUrl": "https://api.fal.ai/v1/models/requests/{param}/payloads",
-   "docsUrl": "https://docs.fal.ai",
-   "pathParams": [],
-   "requestParams": [
-    "request_id"
-   ],
-   "paid": false,
-   "gated": false,
-   "gate": "none",
-   "billing": "free",
-   "accessPath": "get.v1.models.requests.payloads",
-   "callShape": {
-    "provider": "fal",
-    "method": "GET",
-    "dotPath": "v1.models.requests.payloads",
-    "positional": [],
-    "fields": [
-     {
-      "placeholder": "param",
-      "property": "request_id"
-     }
-    ],
-    "injected": [],
-    "derived": []
-   },
-   "http": {
-    "method": "DELETE",
-    "url": "https://api.fal.ai/v1/models/requests/{param}/payloads",
-    "base": 21,
-    "baseKeepsSlash": true,
-    "path": {
-     "param": {
-      "from": "field",
-      "path": [
-       "request_id"
-      ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -10182,14 +10129,14 @@
       "path": [
        "endpoint_id"
       ],
-      "encode": "raw"
+      "encode": "path"
      },
      "request_id": {
       "from": "field",
       "path": [
        "request_id"
       ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -10219,6 +10166,18 @@
     {
      "cause": "nullRequest",
      "error": 6
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "endpoint_id"
+      ]
+     ],
+     "kinds": [
+      "undefined"
+     ],
+     "error": 7
     }
    ],
    "response": {
@@ -10270,14 +10229,14 @@
       "path": [
        "endpoint_id"
       ],
-      "encode": "raw"
+      "encode": "path"
      },
      "request_id": {
       "from": "field",
       "path": [
        "request_id"
       ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "query": [
@@ -10318,6 +10277,18 @@
     {
      "cause": "nullRequest",
      "error": 6
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "endpoint_id"
+      ]
+     ],
+     "kinds": [
+      "undefined"
+     ],
+     "error": 7
     }
    ],
    "response": {
@@ -10364,7 +10335,7 @@
       "path": [
        "endpoint_id"
       ],
-      "encode": "raw"
+      "encode": "path"
      }
     },
     "query": [
@@ -10475,11 +10446,23 @@
    "refuses": [
     {
      "cause": "noRequest",
-     "error": 5
+     "error": 8
     },
     {
      "cause": "nullRequest",
-     "error": 6
+     "error": 9
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "endpoint_id"
+      ]
+     ],
+     "kinds": [
+      "undefined"
+     ],
+     "error": 7
     }
    ],
    "response": {
@@ -10558,11 +10541,11 @@
    "refuses": [
     {
      "cause": "noRequest",
-     "error": 7
+     "error": 10
     },
     {
      "cause": "nullRequest",
-     "error": 8
+     "error": 11
     }
    ],
    "response": {
@@ -10594,7 +10577,7 @@
       "path": [
        "dir"
       ],
-      "encode": "raw"
+      "encode": "path"
      }
     ],
     "headers": [
@@ -10609,6 +10592,21 @@
     ]
    },
    "transport": "http",
+   "refuses": [
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "dir"
+      ]
+     ],
+     "kinds": [
+      "object",
+      "list"
+     ],
+     "error": 12
+    }
+   ],
    "response": {
     "ok": "json",
     "noContent": "undefined",
@@ -10655,7 +10653,7 @@
       "path": [
        "target_path"
       ],
-      "encode": "raw"
+      "encode": "path"
      }
     },
     "query": [
@@ -10697,11 +10695,11 @@
    "refuses": [
     {
      "cause": "noRequest",
-     "error": 9
+     "error": 13
     },
     {
      "cause": "nullRequest",
-     "error": 10
+     "error": 14
     },
     {
      "cause": "oddField",
@@ -10714,7 +10712,31 @@
       "undefined",
       "null"
      ],
-     "error": 11
+     "error": 15
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "target_path"
+      ]
+     ],
+     "kinds": [
+      "undefined"
+     ],
+     "error": 7
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "target_path"
+      ]
+     ],
+     "kinds": [
+      "null"
+     ],
+     "error": 16
     }
    ],
    "response": {
@@ -10765,7 +10787,7 @@
       "path": [
        "file"
       ],
-      "encode": "raw"
+      "encode": "path"
      }
     },
     "headers": [
@@ -10791,11 +10813,23 @@
    "refuses": [
     {
      "cause": "noRequest",
-     "error": 9
+     "error": 13
     },
     {
      "cause": "nullRequest",
-     "error": 10
+     "error": 14
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined"
+     ],
+     "error": 7
     }
    ],
    "response": {
@@ -11018,11 +11052,11 @@
    "refuses": [
     {
      "cause": "noRequest",
-     "error": 12
+     "error": 17
     },
     {
      "cause": "nullRequest",
-     "error": 13
+     "error": 18
     }
    ],
    "response": {
@@ -24982,6 +25016,28 @@
    },
    "silence": [
     4
+   ]
+  },
+  {
+   "provider": "fal",
+   "dotPath": "v1.models.requests.payloads",
+   "method": "GET",
+   "fullUrl": "https://api.fal.ai/v1/models/requests/payloads",
+   "docsUrl": "https://docs.fal.ai",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.models.requests.payloads",
+   "http": null,
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "asked",
+     "error": 19
+    }
    ]
   }
  ]

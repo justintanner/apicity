@@ -315,20 +315,12 @@ const simplefunctions =
     return new SimpleFunctionsError(message, answer.status, body);
   };
 
-/** Reading the text after the JSON fails, except where there is no body. */
 const telegram =
   ({ TelegramError, errorCode, errorMessage }) =>
-  ({ status, isJson, body: json }) => {
-    if (!isJson && status !== 304) {
-      return new TelegramError(
-        "Telegram request failed: TypeError: Body is unusable: " +
-          "Body has already been read",
-        500
-      );
-    }
-    const body = isJson ? json : "";
-    const message = errorMessage(status, body);
-    return new TelegramError(message, status, body, errorCode(body));
+  (answer) => {
+    const body = orTextOrNull(answer);
+    const message = errorMessage(answer.status, body);
+    return new TelegramError(message, answer.status, body, errorCode(body));
   };
 
 const thesportsdb =

@@ -157,7 +157,7 @@ mod tests {
         let error = signed(&context(options), "GET", ORDER_URL.to_string(), None).unwrap_err();
         assert_eq!(
             error.message,
-            "Polymarket request failed: TypeError: Headers.append: \"p\nq\" is an invalid header value."
+            "Polymarket request failed: TypeError: The POLY_PASSPHRASE header was not sent: its value has a line break or NUL character inside, which HTTP does not allow"
         );
         assert_eq!(error.status, Some(500));
     }

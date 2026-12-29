@@ -3216,7 +3216,7 @@
       "path": [
        "ref"
       ],
-      "encode": "raw",
+      "encode": "component",
       "prefix": "/"
      }
     },

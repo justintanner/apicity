@@ -117,6 +117,24 @@ const OWN_CHECKS = {
       },
     })),
   },
+  // fal.ts `refuseGetPayloads`: fal has no GET here; refuses and sends nothing.
+  "fal GET v1.models.requests.payloads": {
+    first: [
+      {
+        cause: "asked",
+        error: {
+          name: "FalError",
+          message:
+            "Nothing was sent: fal has no GET for a request's payloads. To erase " +
+            "a request's stored input and output for good, call " +
+            "v1.models.requests.payloads, which sends DELETE.",
+          status: 405,
+          body: null,
+          extra: { type: "not_implemented" },
+        },
+      },
+    ],
+  },
   [`google POST ${MODELS}.generateContent`]: {
     first: REGIONAL,
     then: [GOOGLE_MODEL_LIMITS],

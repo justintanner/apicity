@@ -148,6 +148,21 @@ fn combine(list: &mut Vec<(String, String)>, name: String, value: &str) {
     }
 }
 
+/// `guardHeaders(fetch)`: refuses a header value with a line break or NUL
+/// character inside (after trimming outer HTTP whitespace), naming only the
+/// header so that credentials are never quoted.
+pub fn guard_headers(pairs: &[(String, String)]) -> Result<(), HeadersError> {
+    for (name, value) in pairs {
+        if !is_valid_value(normalize_value(value)) {
+            return Err(HeadersError(format!(
+                "The {name} header was not sent: its value has a line break or NUL character \
+                 inside, which HTTP does not allow"
+            )));
+        }
+    }
+    Ok(())
+}
+
 /// `[...new Headers(object)]`: what `fetch` is handed, as the vectors record
 /// it. Names are lower-cased, same-named values are joined, and the list is
 /// sorted by name; a name or value `Headers` rejects is its `TypeError`.

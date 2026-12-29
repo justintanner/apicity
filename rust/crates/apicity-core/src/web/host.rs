@@ -316,6 +316,9 @@ pub fn parse_host(input: &str) -> Option<String> {
     if domain.is_empty() || domain.chars().any(is_forbidden_in_domain) {
         return None;
     }
+    if domain.split('.').any(|label| label.starts_with("xn--")) {
+        return url::Host::parse(&domain).ok().map(|host| host.to_string());
+    }
     if ends_in_number(&domain) {
         return parse_ipv4(&domain).map(serialize_ipv4);
     }
@@ -331,7 +334,7 @@ mod tests {
     /// `None` where the setter left `x` in place.
     #[test]
     fn domains_follow_the_hostname_setter() {
-        let cases: [(&str, Option<&str>); 22] = [
+        let cases: [(&str, Option<&str>); 24] = [
             ("A_B", Some("a_b")),
             ("a%41b", Some("aab")),
             ("a..b", Some("a..b")),
@@ -340,6 +343,8 @@ mod tests {
             ("a!\"$&'()*+,-.;=_`{}~b", Some("a!\"$&'()*+,-.;=_`{}~b")),
             ("xn--bcher-kva", Some("xn--bcher-kva")),
             ("XN--BCHER-KVA", Some("xn--bcher-kva")),
+            ("xn--a", None),
+            ("xn--a.s3.eu-west-1.amazonaws.com", None),
             ("a b", None),
             ("a%zz", None),
             ("a%2Fb", None),

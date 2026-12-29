@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Ids in an address are escaped. One with a slash, a question mark or a number sign in it made the call reach another address. If you escaped one yourself, pass it as it is now. This covers every call under `/v1/accounts` (ac-hs6fqf).
+
+- An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
+
 ### Deprecated
 
 - `inference.v1.audio.transcriptions` and its `.streaming`,

@@ -427,6 +427,9 @@ export const MODEL_SLUGS = {
     // Audio — NVIDIA speech-to-text
     "nvidia/nemotron-3-5-transcribe": "nemotron3p5transcribe",
 
+    // Audio — ByteDance Seed Audio 1.5
+    "bytedance/seed-audio-1-5-text-to-audio": "seedaudio1p5tta",
+
     // Audio — Suno
     "suno/generate": "suno",
     "suno/extend": "suno",
@@ -448,6 +451,7 @@ export const MODEL_SLUGS = {
     "suno/midi-generate": "suno",
     // All Suno versions on createTask share this slug.
     "ai-music-api/generate": "suno",
+    "ai-music-api/speech": "suno",
   },
 
   zaicoding: {
@@ -1841,6 +1845,8 @@ export const MODEL_DISPLAY = {
 
     "nvidia/nemotron-3-5-transcribe": "Nemotron 3.5 Transcribe",
 
+    "bytedance/seed-audio-1-5-text-to-audio": "Seed Audio 1.5 Text to Audio",
+
     "suno/generate": "Suno",
     "suno/extend": "Suno Extend",
     "suno/upload-cover": "Suno Cover",
@@ -1860,6 +1866,7 @@ export const MODEL_DISPLAY = {
     "suno/persona-generate": "Suno Persona",
     "suno/midi-generate": "Suno MIDI",
     "ai-music-api/generate": "Suno",
+    "ai-music-api/speech": "Suno Speech",
   },
 
   zaicoding: {

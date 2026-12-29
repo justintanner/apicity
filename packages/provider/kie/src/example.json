@@ -8,9 +8,9 @@
     "runByDefault": false
   },
   "GET api.v1.jobs.recordInfo": {
-    "source": "kie/bytedance-seedance-2",
+    "source": "kie/bytedance-seed-audio-1-5-text-to-audio",
     "payload": {
-      "taskId": "49265b81be9607661c0246b892144776"
+      "taskId": "5e3b653e8e7291c100ea4823b6035ecd"
     },
     "tier": "prohibitive",
     "runByDefault": false
@@ -271,11 +271,12 @@
     "runByDefault": false
   },
   "POST api.v1.jobs.createTask": {
-    "source": "kie/grok-video-upscale",
+    "source": "kie/suno-speech",
     "payload": {
-      "model": "grok-imagine/upscale",
+      "model": "ai-music-api/speech",
       "input": {
-        "task_id": "d43f0d0ab29f28fdfcf68a9dccbd7a42"
+        "customMode": true,
+        "script": "Hello."
       }
     },
     "tier": "prohibitive",

@@ -933,5 +933,6 @@ Kie provider documentation, retrieved on 2026-08-16 (`GI2-01` through
 | magi-2/image-to-video | input.seed | optional; integer min=0 max=2147483647 | https://docs.kie.ai/market/magi-2/image-to-video @ 2026-12-27 | integer min=0 max=2147483647 | none (no example) | random when omitted | number-only | high | retain integer 0-2147483647 |
 | magi-2/reference-to-video | input.duration | optional; integer min=4 max=30 default=5 | https://docs.kie.ai/market/magi-2/reference-to-video @ 2026-12-28 | integer min=4 max=30 default=5 | number (5) | the billed seconds; HAR sends number 4 | number-only | high | enforce integer range 4-30; reject strings |
 | magi-2/reference-to-video | input.seed | optional; integer min=0 max=2147483647 | https://docs.kie.ai/market/magi-2/reference-to-video @ 2026-12-28 | integer min=0 max=2147483647 | none (no example) | random when omitted | number-only | high | retain integer 0-2147483647 |
+| ai-music-api/speech | input.variety | optional; integer min=0 max=4 | https://docs.kie.ai/suno-api/generate-speech @ 2026-12-28 | integer min=0 max=4 enum=0,1,2,3,4 | number (1) | Advanced mode only (`customMode: true`); rejected in Simple mode | number-only | high | enforce integer 0-4 in Advanced mode; reject strings and floats |
 
 <!-- numeric-inventory:end -->

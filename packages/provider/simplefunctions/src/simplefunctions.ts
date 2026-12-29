@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { SimpleFunctionsError } from "./types";
 import type {
@@ -462,7 +463,7 @@ export function createSimpleFunctions(
   const dataBaseURL = (
     opts.dataBaseURL ?? "https://data.simplefunctions.dev"
   ).replace(/\/+$/, "");
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
 
   async function makeJsonRequest<T>(

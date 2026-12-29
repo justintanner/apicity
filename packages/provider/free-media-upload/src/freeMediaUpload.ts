@@ -315,7 +315,7 @@ export function createFreeMediaUpload(
           `apicity-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
         const filename = req.filename ?? "upload";
         return makeBinaryPostRequest<FilebinUploadResponse>(
-          `https://filebin.net/${bin}/${filename}`,
+          `https://filebin.net/${encodeURIComponent(bin)}/${encodeURIComponent(filename)}`,
           req.file,
           { Accept: "application/json" },
           signal

@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { NunchuxError, isNunchuxErrorBody } from "./types";
 import type {
@@ -70,7 +71,7 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
     /\/+$/,
     ""
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 60000;
 
   async function request<T>(

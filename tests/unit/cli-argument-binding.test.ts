@@ -15,6 +15,7 @@ import { runEndpoint } from "../../packages/cli/src/main";
 import type { InstantiatedProvider } from "../../packages/cli/src/providers";
 import { createAnthropic } from "../../packages/provider/anthropic/src/index";
 import { createElevenLabs } from "../../packages/provider/elevenlabs/src/index";
+import { createFal } from "../../packages/provider/fal/src/index";
 import { createOpenAi } from "../../packages/provider/openai/src/index";
 import { createX } from "../../packages/provider/x/src/index";
 import { createXai } from "../../packages/provider/xai/src/index";
@@ -73,6 +74,10 @@ const FACTORIES: Record<
   openai: {
     env: { HOME, OPENAI_API_KEY: "made-up" },
     build: (f) => createOpenAi({ apiKey: "made-up", fetch: f }),
+  },
+  fal: {
+    env: { HOME, FAL_API_KEY: "made-up" },
+    build: (f) => createFal({ apiKey: "made-up", fetch: f }),
   },
   anthropic: {
     env: { HOME, ANTHROPIC_API_KEY: "made-up" },
@@ -435,6 +440,33 @@ describe("a bare --data value on a row with an optional positional", () => {
       });
       expect(result.sent).toEqual([]);
     }
+  });
+});
+
+describe("fal DELETE v1.models.requests.payloads", () => {
+  const PAYLOADS = ["v1.models.requests.payloads", "--request_id", "req-1"];
+
+  it("sends nothing until the call names DELETE", async () => {
+    const result = await run("fal", PAYLOADS);
+
+    expect(result.code).toBe(8);
+    expect(envelope(result)).toMatchObject({
+      code: "ambiguous",
+      hint: expect.stringContaining("--method DELETE"),
+    });
+    expect(result.sent).toEqual([]);
+  });
+
+  it("erases the payloads when it does", async () => {
+    const result = await run("fal", [...PAYLOADS, "--method", "DELETE"]);
+
+    expect(result.code).toBe(0);
+    expect(result.sent).toEqual([
+      {
+        url: "https://api.fal.ai/v1/models/requests/req-1/payloads",
+        method: "DELETE",
+      },
+    ]);
   });
 });
 

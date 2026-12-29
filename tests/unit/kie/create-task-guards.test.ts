@@ -172,6 +172,50 @@ const guardedRejectionCases = [
     },
     expectedPath: "input.aspect_ratio",
   },
+  {
+    name: "bytedance/seed-audio-1-5-text-to-audio without quoted speech",
+    request: {
+      model: "bytedance/seed-audio-1-5-text-to-audio",
+      input: { prompt: "Rain falling softly on tin roofs" },
+    },
+    expectedPath: "input.prompt",
+  },
+  {
+    name: "bytedance/seed-audio-1-5-text-to-audio with both reference_audio_urls and reference_image_url",
+    request: {
+      model: "bytedance/seed-audio-1-5-text-to-audio",
+      input: {
+        prompt: 'A narrator says: "Hello."',
+        reference_audio_urls: ["https://example.com/voice.mp3"],
+        reference_image_url: "https://example.com/scene.jpg",
+      },
+    },
+    expectedPath: "input.reference_image_url",
+  },
+  {
+    name: "ai-music-api/speech mixing variety into simple mode",
+    request: {
+      model: "ai-music-api/speech",
+      input: {
+        customMode: false,
+        prompt: "Morning weather intro",
+        variety: 1,
+      },
+    },
+    expectedPath: "input.variety",
+  },
+  {
+    name: "ai-music-api/speech mixing prompt into advanced mode",
+    request: {
+      model: "ai-music-api/speech",
+      input: {
+        customMode: true,
+        script: "Hello.",
+        prompt: "Morning weather intro",
+      },
+    },
+    expectedPath: "input.prompt",
+  },
   // Both seedream/4.5 rows exercise guards switched on by cataloguing these
   // ids: before promotion these exact payloads transmitted unvalidated.
   {
@@ -387,7 +431,7 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
   // Not a count for its own sake — it makes any change to the guarded set show
   // up as a deliberate edit to this list.
   //
-  // The list is the point, not the number. It now holds all 210 ids of
+  // The list is the point, not the number. It now holds all 212 ids of
   // KIE_MEDIA_MODELS, which is what makes it worth spelling out rather than
   // asserting `guarded.sort()` equals `[...KIE_MEDIA_MODELS].sort()`: that
   // form is self-referential — it passes whatever the catalogue says, so an
@@ -396,8 +440,8 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
   it("guards exactly the models pinned in this list", () => {
     expect(
       guarded,
-      "Update this deliberate 210-entry pin when the guarded model set changes"
-    ).toHaveLength(210);
+      "Update this deliberate 212-entry pin when the guarded model set changes"
+    ).toHaveLength(212);
     expect([...guarded].sort()).toEqual(
       [
         "kling-3.0/video",
@@ -501,6 +545,7 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
         "bytedance/v1-pro-fast-image-to-video",
         "bytedance/v1-pro-image-to-video",
         "bytedance/v1-pro-text-to-video",
+        "bytedance/seed-audio-1-5-text-to-audio",
         "wan/3-0-video",
         "wan/3-0-video-prime",
         "wan/2-7-image-to-video",
@@ -542,6 +587,7 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
         "elevenlabs/text-to-speech-v4-turbo",
         "elevenlabs/sound-effect-v2",
         "ai-music-api/generate",
+        "ai-music-api/speech",
         "recraft/crisp-upscale",
         "recraft/remove-background",
         "pixverse-v6/text-to-video",

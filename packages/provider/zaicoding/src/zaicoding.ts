@@ -1,3 +1,4 @@
+import { checkHeaders } from "./guard-headers";
 import {
   ZaiCodingError,
   ZaiCodingOptions,
@@ -11,6 +12,37 @@ import {
 } from "./types";
 import { ZaiCodingChatRequestSchema } from "./zod";
 import { attachExamples } from "./example";
+
+// About 25 days. For a longer delay, setTimeout fires at once.
+const MAX_DELAY_MS = 2 ** 31 - 1;
+
+interface SendInit {
+  method: "GET" | "POST";
+  headers?: Record<string, string>;
+  body?: string;
+  signal?: AbortSignal;
+}
+
+interface RequestLimit {
+  signal: AbortSignal;
+  release: () => void;
+}
+
+async function answerError(response: Response): Promise<ZaiCodingError> {
+  let body: unknown;
+  let detail = response.statusText;
+  try {
+    body = await response.json();
+    detail = JSON.stringify(body);
+  } catch {
+    // Non-JSON error body — fall back to the status text.
+  }
+  return new ZaiCodingError(
+    `HTTP ${response.status}: ${detail}`,
+    response.status,
+    body
+  );
+}
 
 /**
  * Z.ai GLM Coding Plan provider.
@@ -30,36 +62,70 @@ export function createZaiCoding(
   const baseURL = options.baseUrl ?? "https://api.z.ai";
   const fetchImpl = options.fetch ?? fetch;
   const timeout = options.timeout ?? 30000;
+  // A timeout of 0 or Infinity is no limit.
+  const delay = timeout > 0 ? Math.min(timeout, MAX_DELAY_MS) : MAX_DELAY_MS;
 
-  async function send(
+  // What ends a request early: the caller's signal, `timeout`, or whichever
+  // comes first. The default timeout is for a call without a signal.
+  function limitedBy(
+    signal: AbortSignal | undefined,
+    controller: AbortController
+  ): RequestLimit {
+    if (!signal || options.timeout === undefined) {
+      return { signal: signal ?? controller.signal, release: () => undefined };
+    }
+    const abort = (): void => controller.abort(signal.reason);
+    if (signal.aborted) abort();
+    signal.addEventListener("abort", abort, { once: true });
+    return {
+      signal: controller.signal,
+      release: () => signal.removeEventListener("abort", abort),
+    };
+  }
+
+  // `timeout` counts until the headers arrive, the caller's signal until the
+  // answer has been read.
+  async function send<T>(
     path: string,
-    init: RequestInit,
+    init: SendInit,
+    auth: "bearer" | "raw",
+    read: (response: Response) => Promise<T>
+  ): Promise<T> {
+    const controller = new AbortController();
+    const limit = limitedBy(init.signal, controller);
+    const timeoutId = setTimeout(() => controller.abort(), delay);
+    try {
+      const response = await open(
+        path,
+        { ...init, signal: limit.signal },
+        auth
+      ).finally(() => clearTimeout(timeoutId));
+      if (!response.ok) throw await answerError(response);
+      return await read(response);
+    } finally {
+      limit.release();
+    }
+  }
+
+  async function open(
+    path: string,
+    init: SendInit,
     auth: "bearer" | "raw"
   ): Promise<Response> {
     const url = new URL(path, baseURL);
-    const headers = new Headers(init.headers);
-    if (!headers.has("Authorization")) {
+    const headers: Record<string, string> = {
+      ...init.headers,
       // Chat uses a Bearer token; the monitor endpoints take the raw key.
-      headers.set(
-        "Authorization",
-        auth === "bearer" ? `Bearer ${apiKey}` : apiKey
-      );
-    }
-    if (init.body !== undefined && !headers.has("Content-Type")) {
-      headers.set("Content-Type", "application/json");
-    }
+      Authorization: auth === "bearer" ? `Bearer ${apiKey}` : apiKey,
+    };
+    if (init.body !== undefined) headers["Content-Type"] = "application/json";
 
-    // Fall back to a client-side timeout when the caller doesn't pass a signal.
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), timeout);
-    const requestSignal = init.signal ?? controller.signal;
-
-    let response: Response;
     try {
-      response = await fetchImpl(url.toString(), {
+      // Headers quotes a value that it refuses, so a bad key is refused first.
+      checkHeaders(headers);
+      return await fetchImpl(url.toString(), {
         ...init,
-        headers,
-        signal: requestSignal,
+        headers: new Headers(headers),
       });
     } catch (error) {
       throw new ZaiCodingError(
@@ -69,26 +135,7 @@ export function createZaiCoding(
         undefined,
         error
       );
-    } finally {
-      clearTimeout(timeoutId);
     }
-
-    if (!response.ok) {
-      let body: unknown;
-      let detail = response.statusText;
-      try {
-        body = await response.json();
-        detail = JSON.stringify(body);
-      } catch {
-        // Non-JSON error body — fall back to the status text.
-      }
-      throw new ZaiCodingError(
-        `HTTP ${response.status}: ${detail}`,
-        response.status,
-        body
-      );
-    }
-    return response;
   }
 
   // POST helper (Bearer auth). The `make*Request` name drives both the runtime
@@ -98,12 +145,12 @@ export function createZaiCoding(
     body: unknown,
     signal?: AbortSignal
   ): Promise<T> {
-    const res = await send(
+    return send(
       path,
       { method: "POST", body: JSON.stringify(body), signal },
-      "bearer"
+      "bearer",
+      async (res) => (await res.json()) as T
     );
-    return (await res.json()) as T;
   }
 
   // GET helper for the coding-plan monitor reads. These endpoints authenticate
@@ -112,13 +159,15 @@ export function createZaiCoding(
     path: string,
     signal?: AbortSignal
   ): Promise<T> {
-    const res = await send(
+    return send(
       path,
       { method: "GET", headers: { "Accept-Language": "en-US,en" }, signal },
-      "raw"
+      "raw",
+      async (res) => {
+        const text = await res.text();
+        return text ? (JSON.parse(text) as T) : ({} as T);
+      }
     );
-    const text = await res.text();
-    return text ? (JSON.parse(text) as T) : ({} as T);
   }
 
   return attachExamples({

@@ -799,6 +799,24 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Nemotron 3.5 Transcribe was added after the frozen September catalog; this live per-second rate (equivalent to 0.3 credits = $0.0015 per minute in the feed) is backed by the dated supplemental feed capture.",
   },
+  {
+    key: "bytedance/seed-audio-1-5-text-to-audio",
+    variant: "",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/bytedance-seed-audio-1-5-text-to-audio-2026-12-28.json: the feed row "Seed Audio 1.5, text to audio, output audio" (0.45 credits = $0.00225 per second), GET /api/v1/models pricingDesc, GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price and https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio read 2026-12-28',
+    rationale:
+      "Seed Audio 1.5 Text to Audio was added after the frozen September catalog; this live per-second output audio rate is backed by the dated supplemental feed capture.",
+  },
+  {
+    key: "ai-music-api/speech",
+    variant: "",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/suno-speech-2026-12-28.json: the feed row "Suno, Generate Speech" (12 credits = $0.06 per request), GET /api/v1/models pricingDesc, GET /api/v1/models/ai-music-api/speech/price and https://kie.ai/suno-api?model=ai-music-api%2Fspeech read 2026-12-28',
+    rationale:
+      "Suno Speech (ai-music-api/speech) was added after the frozen September catalog; this live per-request flat rate (all modes and versions, no Max Mode multiplier) is backed by the dated supplemental feed capture.",
+  },
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,
@@ -1220,6 +1238,13 @@ export const EXPLICIT_OPERATION_MAPPINGS = Object.freeze([
     key: "suno/sounds-generate",
     patterns: [/suno,\s*generate sounds?/i],
   },
+  // Suno Generate Speech must resolve to ai-music-api/speech before
+  // descriptionNamesKey can substring-match legacy "suno/generate"
+  // ("sunogenerate" inside "sunogeneratespeech").
+  {
+    key: "ai-music-api/speech",
+    patterns: [/suno,\s*generate speech\b/i],
+  },
   {
     key: "kling-4.0/keyframe-to-video",
     patterns: [/kling 4\.0,\s*HDR add-on/i],
@@ -1271,6 +1296,14 @@ const FAMILY_MAPPING_RULES = Object.freeze([
   // with no model query and omits the `nvidia/` vendor prefix from its feed
   // description.
   [/^nemotron-3-5-transcribe(?:\s*,|$)/i, "nvidia/nemotron-3-5-transcribe"],
+  // Seed Audio 1.5 Text to Audio anchors with ?model=bytedance%2Fseed-audio-1-5-text-to-audio;
+  // this rule keeps the exact mapping even if an anchor query is ever omitted,
+  // while leaving sibling rows (video dubbing, video to audio, audio separation)
+  // untouched.
+  [
+    /^seed audio 1\.5,\s*text to audio\b/i,
+    "bytedance/seed-audio-1-5-text-to-audio",
+  ],
   [/qwen image.*text-to-image/i, "qwen/text-to-image"],
   [/qwen image.*image-to-image/i, "qwen/image-to-image"],
   [/qwen image-edit/i, "qwen/image-edit"],
@@ -1300,6 +1333,7 @@ const FAMILY_MAPPING_RULES = Object.freeze([
   [/suno,.*generate persona/i, "suno/persona-generate"],
   [/suno,.*generate midi/i, "suno/midi-generate"],
   [/suno,.*generate sounds/i, "suno/sounds-generate"],
+  [/suno,.*generate speech\b/i, "ai-music-api/speech"],
   [/suno,.*mashup/i, "suno/mashup-generate"],
   [/suno,.*replace music section/i, "suno/replace-music-section-generate"],
   [/suno,.*convert-to-wav/i, "suno/wav-generate"],
@@ -1867,6 +1901,21 @@ const PAYLOAD_RULES = Object.freeze([
     matches: (key) => key === "nvidia/nemotron-3-5-transcribe",
     apply: (input) => {
       input.audio_url = "https://example.com/a.mp3";
+    },
+  },
+  {
+    family: "seed-audio-text-to-audio-input",
+    matches: (key) => key === "bytedance/seed-audio-1-5-text-to-audio",
+    apply: (input) => {
+      input.prompt = 'A narrator says: "Hello."';
+    },
+  },
+  {
+    family: "suno-speech-input",
+    matches: (key) => key === "ai-music-api/speech",
+    apply: (input) => {
+      input.customMode = false;
+      input.prompt = "audit";
     },
   },
   {

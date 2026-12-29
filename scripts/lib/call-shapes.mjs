@@ -53,10 +53,6 @@ export const OVERRIDES = {
   // information at all, and each of these rows says what the leaf actually
   // interpolates there. A repeated `{param}` takes an array: one ruling per
   // occurrence, in URL order.
-  "fal\tGET\tv1.models.requests.payloads": {
-    why: "Synthesized {param}; the leaf interpolates params.request_id.",
-    placeholders: { param: { kind: "field", property: "request_id" } },
-  },
   "fal\tDELETE\tv1.models.requests.payloads": {
     why: "Synthesized {param}; the leaf interpolates params.request_id.",
     placeholders: { param: { kind: "field", property: "request_id" } },

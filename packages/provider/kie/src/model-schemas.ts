@@ -1,5 +1,6 @@
 import type { KieMediaModel, ModelInputSchema } from "./types";
 import {
+  BytedanceSeedAudio15OutputFormatSchema,
   ElevenLabsTextToDialogueStabilityContract,
   Ltx25AspectRatioSchema,
   Ltx25FastResolutionSchema,
@@ -70,6 +71,7 @@ import {
   Qwen21ResolutionSchema,
   SunoMusicGenerateInputSchema,
   SunoMusicModelSchema,
+  SunoSpeechModelSchema,
   Wan27VideoEditDurationValues,
   ViduQ4ResolutionSchema,
   ViduQ4ReferenceAspectRatioSchema,
@@ -4334,6 +4336,46 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio
+  // Billing follows the actual output audio length (0.45 credits / $0.00225
+  // per second), so there is no duration field to describe.
+  "bytedance/seed-audio-1-5-text-to-audio": {
+    type: "audio",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 10000,
+        description:
+          'Text-to-audio prompt (1-10,000 chars). Must include the exact words to be spoken in quotes (e.g. `A narrator says: "Hello."`); prompts with only music or sound effects are rejected',
+      },
+      reference_audio_urls: {
+        type: "array",
+        maxItems: 6,
+        description:
+          "Optional. Up to 6 public http(s) reference voice URLs (MP3 or WAV, 2-30 s and up to 15 MB each, 180 s total). Mutually exclusive with reference_image_url",
+        items: {
+          type: "string",
+          pattern: "^https?://.+",
+          description: "Public http(s) URL of a reference MP3 or WAV voice",
+        },
+      },
+      reference_image_url: {
+        type: "string",
+        pattern: "^https?://.+",
+        description:
+          "Optional. One public http(s) reference image URL for the scene (JPEG, PNG, WEBP, BMP, TIFF, GIF, HEIC or HEIF; under 10 MB, 300-6000 px per side, aspect ratio 0.4-2.5). Mutually exclusive with reference_audio_urls",
+      },
+      output_format: {
+        type: "string",
+        enum: BytedanceSeedAudio15OutputFormatSchema.options,
+        default: "mp3",
+        description: "Output audio format: mp3 (default) or wav",
+      },
+    },
+  },
+
   // https://docs.kie.ai/market/google/nano-banana-2-lite
   "nano-banana-2-lite": {
     type: "image",
@@ -7725,6 +7767,64 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         maxItems: 1,
         description: SunoMusicGenerateInputSchema.shape.midi_urls.description,
         items: { type: "string" },
+      },
+    },
+  },
+
+  // https://docs.kie.ai/suno-api/generate-speech (Suno Speech on createTask)
+  "ai-music-api/speech": {
+    type: "audio",
+    fields: {
+      customMode: {
+        type: "boolean",
+        required: true,
+        description:
+          "Mode switch. Required. false is Simple (scene prompt; the model writes the script), true is Advanced (explicit script plus optional voice/style controls)",
+      },
+      model: {
+        type: "string",
+        enum: SunoSpeechModelSchema.options,
+        default: "V6_MINI",
+        description:
+          "Optional, available in both modes. Suno model version used for speech (default V6_MINI): V6_MINI, V6, V6_WILD, V6_1 or V6_1_WILD",
+      },
+      prompt: {
+        type: "string",
+        minLength: 1,
+        maxLength: 3000,
+        description:
+          "Simple mode only (customMode: false). Required scene description; the model writes the script. After trimming whitespace, 1-3,000 characters",
+      },
+      script: {
+        type: "string",
+        minLength: 1,
+        maxLength: 5000,
+        description:
+          "Advanced mode only (customMode: true). Required text to be spoken. After trimming whitespace, 1-5,000 characters; multiline is supported",
+      },
+      tone: {
+        type: "string",
+        maxLength: 1000,
+        description:
+          "Advanced mode only, optional. Tone, rhythm, emotion, setting, accent and accompaniment style. After trimming whitespace, 0-1,000 characters",
+      },
+      variety: {
+        type: "integer",
+        minimum: 0,
+        maximum: 4,
+        description:
+          "Advanced mode only, optional. Integer from 0 (exact style) to 4 (unreasonably varied)",
+      },
+      vocalGender: {
+        type: "string",
+        enum: ["f", "m"],
+        description:
+          "Advanced mode only, optional. Vocal gender: f or m (case-insensitive). Do not send female or male",
+      },
+      backgroundMusic: {
+        type: "boolean",
+        description:
+          "Advanced mode only, optional. Whether to add background music (true: on, false: off)",
       },
     },
   },

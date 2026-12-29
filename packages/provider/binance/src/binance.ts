@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { BinanceError } from "./types";
 import type * as BinanceTypes from "./types";
 import type {
@@ -212,7 +213,7 @@ export function createBinance(opts?: BinanceOptions): BinanceProvider {
     opts?.publicBaseURLs?.eapi ??
     "https://eapi.binance.com"
   ).replace(/\/+$/, "");
-  const doFetch = opts?.fetch ?? fetch;
+  const doFetch = guardHeaders(opts?.fetch ?? fetch);
   const timeout = opts?.timeout ?? 30000;
 
   function attachAbortHandler(

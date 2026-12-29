@@ -18,6 +18,8 @@
 
 ### Fixed
 
+- The interactions schema no longer throws a `TypeError` on a `null` in the content of a Gemini Omni step (ac-07y8pf).
+
 - An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
 
 - `v1.projects.locations.global.interactions` sends `Api-Revision: 2026-05-20` for `lyria-*` models, so `lyria-3-pro-preview` returns its song: text steps with the structure and a caption, then an `audio/mpeg` step with the MP3 as base64 `data`. Two earlier calls without the header returned a `completed` interaction with no `steps` and no audio. The likely reason is that Vertex then answers Lyria in its retired `outputs` schema, which the `v1` route does not return. `lyria-3-clip-preview` gets the same header but was not called. Other models are sent no revision header, as before. Lyria is stateless only (`store: false`), its response has no `id`, and the recorded prompt asked for 20 seconds and got 98 (ac-2hzgx7).

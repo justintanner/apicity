@@ -510,7 +510,6 @@ fal	v1.models	GET	free		Admin, usage, analytics, serverless or workflow read; no
 fal	v1.models.analytics	GET	free		Admin, usage, analytics, serverless or workflow read; no charge	https://fal.ai/docs/api-reference/platform-apis/for-models.md	2026-11-04
 fal	v1.models.pricing	GET	free		Admin, usage, analytics, serverless or workflow read; no charge	https://fal.ai/docs/api-reference/platform-apis/for-models.md	2026-11-04
 fal	v1.models.requests.byEndpoint	GET	free		Admin, usage, analytics, serverless or workflow read; no charge	https://fal.ai/docs/api-reference/platform-apis/for-models.md	2026-11-04
-fal	v1.models.requests.payloads	GET	free		Admin, usage, analytics, serverless or workflow read; no charge	https://fal.ai/docs/api-reference/platform-apis/for-models.md	2026-11-04
 fal	v1.models.usage	GET	free		Admin, usage, analytics, serverless or workflow read; no charge	https://fal.ai/docs/api-reference/platform-apis/for-models.md	2026-11-04
 fal	v1.queue.result	GET	followup		Queue poll or result; the result GET carries x-fal-billable-units	https://fal.ai/docs/platform-apis/v1/models/pricing.md	2026-11-04
 fal	v1.queue.status	GET	followup		Queue poll or result; the result GET carries x-fal-billable-units	https://fal.ai/docs/platform-apis/v1/models/pricing.md	2026-11-04

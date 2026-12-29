@@ -7073,6 +7073,20 @@ export function createFal(opts: FalOptions): FalProvider {
     );
   };
 
+  // A call named GET must not erase anything, so it sends nothing and names the
+  // call that does.
+  function refuseGetPayloads(): Promise<FalDeletePayloadsResponse> {
+    return Promise.reject(
+      new FalError(
+        "Nothing was sent: fal has no GET for a request's payloads. To erase " +
+          "a request's stored input and output for good, call " +
+          "v1.models.requests.payloads, which sends DELETE.",
+        405,
+        "not_implemented"
+      )
+    );
+  }
+
   const getV1ModelsRequests = {
     // GET https://api.fal.ai/v1/models/requests/by-endpoint
     // Docs: https://docs.fal.ai
@@ -7088,29 +7102,10 @@ export function createFal(opts: FalOptions): FalProvider {
       );
     },
 
-    // GET https://api.fal.ai/v1/models/requests/{param}/payloads
-    // Docs: https://docs.fal.ai
-    payloads: Object.assign(
-      async function payloads(
-        params: FalDeletePayloadsParams,
-        signal?: AbortSignal
-      ): Promise<FalDeletePayloadsResponse> {
-        const headers: Record<string, string> = {};
-        if (params.idempotency_key) {
-          headers["Idempotency-Key"] = params.idempotency_key;
-        }
-        return makeRequest<FalDeletePayloadsResponse>(
-          "DELETE",
-          `/models/requests/${params.request_id}/payloads`,
-          undefined,
-          signal,
-          headers
-        );
-      },
-      {
-        schema: FalDeletePayloadsRequestSchema,
-      }
-    ),
+    // Not an endpoint: fal has only DELETE at this path. This used to send it.
+    payloads: Object.assign(refuseGetPayloads, {
+      schema: FalDeletePayloadsRequestSchema,
+    }),
   };
 
   // GET https://api.fal.ai/v1/models

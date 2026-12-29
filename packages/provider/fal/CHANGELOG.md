@@ -821,6 +821,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `get.v1.models.requests.payloads` no longer sends DELETE, which erases the stored input and output of a request for good. fal has no GET there, so the call sends nothing and rejects with a `FalError` (status 405), and it is marked `@deprecated`. To erase them, call `v1.models.requests.payloads`, which sends DELETE as before (ac-1fu8xu).
+
 - `xai.grokImagineImage` and `qwenImage` name the URLs they post to. Their
   URL comments and `scripts/endpoint-docs.tsv` rows said
   `POST https://api.fal.ai/v1/xai/grok-imagine-image` and

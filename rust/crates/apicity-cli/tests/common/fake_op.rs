@@ -31,7 +31,7 @@ esac
 
 /// The case with a working `op` on its `PATH` and these items in the vault.
 pub fn with_op(case: Case, items: &str) -> Case {
-    case.env("PATH", "{sandbox}/bin:/usr/bin:/bin")
+    case.tools(&["/bin/cat", "/usr/bin/sed", "/bin/sleep"])
         .file("bin/op", SCRIPT)
         .file("op/items.json", items)
 }

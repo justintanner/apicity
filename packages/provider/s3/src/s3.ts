@@ -376,12 +376,36 @@ function isLocalOrIpHost(hostname: string): boolean {
   );
 }
 
+// `URL` ignores, cuts or changes a host name that it cannot hold, such as one
+// with a space, a slash or a capital letter in it. The request would then go to
+// another bucket or another host.
+function fitsInHost(name: string, hostname: string): boolean {
+  const host = `${name}.${hostname}`;
+  const url = new URL("https://amazonaws.com");
+  url.hostname = host;
+  return url.hostname === host;
+}
+
+// `URL` resolves a `..` part, but to S3 it is a part of the key like any other.
+// The request would then reach another object, or another bucket. A `.` part is
+// only dropped, so `./a.png` reaches `a.png`, as it always has.
+function checkPath(path: string): void {
+  const [, bucket, ...key] = path.split("/");
+  if (bucket !== "." && bucket !== ".." && !key.includes("..")) return;
+  throw new S3Error(
+    'S3 request was not sent: "." or ".." as the bucket, or ".." as a part of ' +
+      "the key, would reach another object",
+    400
+  );
+}
+
 function shouldUsePathStyle(
   endpoint: URL,
   bucket: string | undefined,
   forcePathStyle: boolean | undefined
 ): boolean {
-  if (!bucket) return true;
+  // S3 refuses a wrong name in the path. It takes an old one with capitals.
+  if (!bucket || !fitsInHost(bucket, endpoint.hostname)) return true;
   if (forcePathStyle !== undefined) return forcePathStyle;
   if (bucket.includes(".")) return true;
   if (isLocalOrIpHost(endpoint.hostname)) return true;
@@ -401,6 +425,7 @@ function buildRequestUrl(
   const url = new URL(endpoint);
   const [rawPath = "/", rawQuery = ""] = pathStylePath.split("?");
   const path = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+  checkPath(path);
 
   if (shouldUsePathStyle(url, bucket, forcePathStyle)) {
     url.pathname = path;
@@ -4694,6 +4719,10 @@ export function createS3(opts: S3Options): S3Provider {
       req: S3WriteGetObjectResponseRequest,
       signal?: AbortSignal
     ): Promise<S3WriteGetObjectResponseResult> => {
+      const route = req.requestRoute.toLowerCase();
+      if (!opts.endpoint && !fitsInHost(route, "amazonaws.com")) {
+        throw new S3Error("S3 requestRoute cannot be part of a host name", 400);
+      }
       const headers: Record<string, string> = {};
       addForwardedResponseHeaders(headers, req);
       const res = await makeSignedRequest(

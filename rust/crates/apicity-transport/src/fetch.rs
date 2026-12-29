@@ -57,7 +57,7 @@ impl fmt::Display for Refused {
 }
 
 /// A header value as `fetch` sends it: without the white space around it.
-fn trimmed(value: &str) -> &str {
+pub(crate) fn trimmed(value: &str) -> &str {
     value.trim_matches(['\t', '\n', '\r', ' '])
 }
 

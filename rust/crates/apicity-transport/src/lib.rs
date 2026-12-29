@@ -23,7 +23,7 @@ use apicity_core::{
 };
 
 pub use agent::agent_builder;
-pub use carry::Hooks;
+pub use carry::{HeaderSigner, Hooks};
 pub use environment::with_environment;
 pub use exchange::{Exchange, SendFailure};
 pub use fetch::{head_of, refused_header, send_once, Refused};
@@ -82,9 +82,22 @@ impl Transport {
         context: Context,
         hooks: &mut Hooks,
     ) -> Result<Output> {
+        self.run_with_signer(provider, endpoint, input, context, hooks, None)
+    }
+
+    /// Run a call with a callback for the requests the core leaves unsigned.
+    pub fn run_with_signer(
+        &self,
+        provider: &ProviderSpec,
+        endpoint: &EndpointSpec,
+        input: Input,
+        context: Context,
+        hooks: &mut Hooks,
+        signer: Option<&HeaderSigner>,
+    ) -> Result<Output> {
         let context = with_environment(context);
         let (call, first) = Call::start(provider, endpoint, input, context)?;
-        carry::carry(&self.agent, call, first, hooks)
+        carry::carry(&self.agent, call, first, hooks, signer)
     }
 
     /// Run one call to its end, telling `observe` about every exchange.

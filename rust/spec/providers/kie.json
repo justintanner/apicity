@@ -24020,7 +24020,7 @@
     "status": 500,
     "body": null
    },
-   "wrapsOwn": true,
+   "ownMessage": "Failed to get credits: {status}",
    "cut": {
     "name": "KieError",
     "message": "Failed to get credits: 500",

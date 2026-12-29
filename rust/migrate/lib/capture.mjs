@@ -442,8 +442,9 @@ const NO_RETRY = Symbol.for("apicity.noRetry");
 
 /**
  * Everything an error carries: the properties the `<Provider>Error` classes
- * share, then the ones only some have (`request_id`, `error_summary`), and
- * `noRetry` when it is marked so.
+ * share, then the ones only some have (`request_id`, `error_summary`);
+ * `noRetry` when it is marked so, and `bodyIsError` when its body is an error
+ * itself, which JSON does not show.
  */
 export function describeError(error) {
   if (error === null || typeof error !== "object") {
@@ -460,6 +461,7 @@ export function describeError(error) {
     out[key] = jsonCopy(value);
   }
   if (error.body !== undefined) out.body = jsonCopy(error.body);
+  if (error.body instanceof Error) out.bodyIsError = true;
   if (error[NO_RETRY] === true) out.noRetry = true;
   return out;
 }

@@ -1,15 +1,15 @@
 {
   "testFiles": {
-    "run": 1053,
-    "withCalls": 1041,
+    "run": 1054,
+    "withCalls": 1042,
     "withoutCalls": 12,
     "results": {
-      "passed": 1053
+      "passed": 1054
     }
   },
   "tests": {
     "results": {
-      "passed": 2280
+      "passed": 2283
     },
     "repeatedNames": [
       {
@@ -19,7 +19,7 @@
     ]
   },
   "calls": {
-    "total": 7914,
+    "total": 7919,
     "nested": 1,
     "outsideTests": 0,
     "withPinnedClockOrRandom": 32,
@@ -28,7 +28,7 @@
       "alibaba": 158,
       "anthropic": 9,
       "b2": 11,
-      "bach": 44,
+      "bach": 49,
       "binance": 87,
       "dolthub": 19,
       "dropbox": 15,
@@ -63,10 +63,10 @@
       "zaicoding": 3
     },
     "outcomes": {
-      "error": 338,
-      "ok": 7576
+      "error": 339,
+      "ok": 7580
     },
-    "returnedTheRecordedAnswer": 7176,
+    "returnedTheRecordedAnswer": 7180,
     "runDependentValuesReplaced": {
       "jti": 1,
       "now": 9,
@@ -79,13 +79,13 @@
     }
   },
   "clients": {
-    "total": 2351,
+    "total": 2354,
     "byFactory": {
       "createAgnes": 4,
       "createAlibaba": 24,
       "createAnthropic": 6,
       "createB2": 2,
-      "createBach": 7,
+      "createBach": 10,
       "createBinance": 22,
       "createDoltHub": 19,
       "createDropbox": 4,
@@ -141,16 +141,16 @@
       "$bytes (digest only)": 21,
       "$fn": 2,
       "$headers": 1,
-      "$responder": 7176,
+      "$responder": 7180,
       "$undefined": 261
     }
   },
   "endpoints": {
-    "mapped": 7905,
+    "mapped": 7910,
     "unmapped": 9,
     "byKind": {
       "alias": 319,
-      "endpoint": 7586,
+      "endpoint": 7591,
       "helper": 3,
       "variant": 6
     },
@@ -197,7 +197,7 @@
     ]
   },
   "inputs": {
-    "recoveredExactly": 7903,
+    "recoveredExactly": 7908,
     "recoveredWithNote": 0,
     "recoveredAgainstVariantOf": 6,
     "recoveredAgainstLegacyOf": 0,
@@ -218,22 +218,22 @@
     ]
   },
   "exchanges": {
-    "attributed": 7512,
+    "attributed": 7517,
     "unattributed": 40,
     "attributedWithoutAnswer": 0,
     "callsWithNone": 403,
-    "callsWithOne": 7509,
+    "callsWithOne": 7514,
     "callsWithMoreThanOne": 2,
     "checkedAgainstRecordings": {
-      "found": 7552,
+      "found": 7557,
       "differs": 0,
       "missing": 0,
       "unanswered": 0
     }
   },
   "recordings": {
-    "total": 1255,
-    "usedByCalls": 1255,
+    "total": 1258,
+    "usedByCalls": 1258,
     "notUsedByCalls": 0,
     "unused": []
   }

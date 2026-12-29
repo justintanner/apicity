@@ -165,8 +165,10 @@ pub(crate) fn first_difference(expected: &Value, actual: &Value, at: &str) -> Op
 }
 
 /// The first property only some error classes have that is not the oracle's.
+/// `bodyIsError` says that the body is an error of JavaScript's: only the
+/// runtime of the JavaScript clients can hand that on.
 fn diff_extra(expected: &Value, error: &Error) -> Option<String> {
-    const TOLD_APART: [&str; 5] = ["name", "message", "status", "code", "body"];
+    const TOLD_APART: [&str; 6] = ["name", "message", "status", "code", "body", "bodyIsError"];
     let hint = error
         .hint
         .clone()

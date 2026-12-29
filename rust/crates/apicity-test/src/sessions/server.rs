@@ -138,6 +138,10 @@ fn masked(text: &str) -> String {
     parts.collect::<Vec<&str>>().join("\"")
 }
 
+/// How long the client gets to read what the server says before it resets the
+/// connection. macOS throws away what nobody has read by then, Linux does not.
+const TIME_TO_READ: Duration = Duration::from_millis(200);
+
 /// Break the connection off so that the client is told: a reset and no end.
 fn reset(socket: &TcpStream) {
     let _ = SockRef::from(socket).set_linger(Some(Duration::ZERO));
@@ -208,6 +212,9 @@ fn serve(listener: &TcpListener, answer: &Value, notes: &Notes) -> io::Result<()
     match answer["then"].as_str() {
         Some("end") => socket.shutdown(Shutdown::Write)?,
         Some("reset") => {
+            if !says.is_empty() {
+                thread::sleep(TIME_TO_READ);
+            }
             reset(&socket);
             return Ok(());
         }

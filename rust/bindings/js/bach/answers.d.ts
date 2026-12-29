@@ -21,9 +21,59 @@ export interface BachBatchUploadCommitResponse {
   [key: string]: unknown;
 }
 
-/** `TASK_SUCCEEDED` means that the batch is processed, not that every asset passed. */
-/** `TASK_SUCCEEDED` means that the batch is processed, not that every asset passed. */
+export interface BachBatchUploadResult {
+  /**
+   * Position in the batch, from 0: `files` first, then the assets in `items`.
+   * Bach does not sort the results by it, so match by `index`.
+   */
+  index: number;
+  /**
+   * The asset's `image_name`, or the file's entry in `image_names`. Absent
+   * when you gave none: a `File`'s own name does not come back.
+   */
+  image_name?: string;
+  /** Signed link, good for 30 days; only on `TASK_SUCCEEDED`. */
+  image_url?: string;
+  status: BachBatchUploadResultStatus;
+  /** Failure reason; only on `TASK_FAILED`. */
+  error_message?: string;
+  [key: string]: unknown;
+}
+
+export type BachBatchUploadResultStatus = "TASK_SUCCEEDED" | "TASK_FAILED" | (string & {});
+
+/** `TASK_SUCCEEDED` means that the batch is finished, not that every asset passed. */
+/** `TASK_SUCCEEDED` means that the batch is finished, not that every asset passed. */
 export type BachBatchUploadStatus = "TASK_PENDING" | "TASK_PROCESSING" | "TASK_SUCCEEDED" | (string & {});
+
+export interface BachBatchUploadStatusData {
+  batch_id: string;
+  total_count: number;
+  processed_count: number;
+  success_count: number;
+  failed_count: number;
+  /** Not in the docs, but in every recorded answer. */
+  pending_count?: number;
+  /**
+   * `TASK_SUCCEEDED` means that the batch is finished, not that every asset
+   * was uploaded: each result has its own `status`.
+   */
+  status: BachBatchUploadStatus;
+  /** One result for each asset; absent until the batch is finished. */
+  results?: BachBatchUploadResult[];
+  [key: string]: unknown;
+}
+
+export interface BachBatchUploadStatusResponse {
+  /** 200 on success; any other code rejects with `BachError`. */
+  code: number;
+  /** Documented, but absent from every recorded success. */
+  message?: string;
+  data: BachBatchUploadStatusData;
+  /** Response time, Unix seconds. */
+  timestamp?: number;
+  [key: string]: unknown;
+}
 
 export interface BachVideoTask {
   task_id: string;

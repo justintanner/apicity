@@ -10,7 +10,9 @@ use crate::redact::{discreet, hidden_key, key_of, redacted};
 use crate::refusal::admitted;
 use crate::request::{build_request, Context, Input, PreparedRequest};
 use crate::response::{interpret, stream_decoder, HttpResponse, Output};
-use crate::silence::{failed, raw, worded, Raised, Silence, StatusLine, Timer, LONGEST_MS};
+use crate::silence::{
+    failed, raw, reworded, worded, Raised, Silence, StatusLine, Timer, LONGEST_MS,
+};
 use crate::spec::{EndpointSpec, ProviderSpec, SilenceRule};
 use crate::sse::StreamDecoder;
 
@@ -220,13 +222,18 @@ impl<'a> Call<'a> {
     /// The `fetch` that the package was given raised an error of the
     /// package's own class: see [`Call::unanswered`].
     pub fn raised(&mut self, own: Error) -> Result<Step> {
-        if self.silence_rule().is_some_and(|rule| rule.wraps_own) {
-            let name = own.name.as_deref().unwrap_or_default();
-            let message = own.message.as_str();
-            return self.unanswered(Silence::Lost, Raised { name, message });
-        }
-        let step = self.instead(Silence::Lost, own)?;
+        let error = match self.silence_rule() {
+            Some(rule) => reworded(rule, own, self.url()),
+            None => own,
+        };
+        let step = self.instead(Silence::Lost, error)?;
         self.guarded(step)
+    }
+
+    /// Whether the error for the request that is out, when it gets no answer,
+    /// has as its `body` what `fetch` raised.
+    pub fn hands_on_raised(&self) -> bool {
+        self.silence_rule().is_some_and(|rule| rule.raised_is_body)
     }
 
     fn instead_of(&mut self, silence: Silence, raised: Raised) -> Result<Step> {

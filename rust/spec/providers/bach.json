@@ -28,10 +28,15 @@
   {
    "path": "api.vdr.batchUpload",
    "callable": false,
-   "children": 1
+   "children": 2
   },
   {
    "path": "api.vdr.batchUpload.commit",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.vdr.batchUpload.status",
    "callable": true,
    "children": 0
   },
@@ -1042,6 +1047,69 @@
       "object"
      ],
      "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "fails": 4,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "bach",
+   "dotPath": "api.vdr.batchUpload.status",
+   "method": "GET",
+   "fullUrl": "https://api-gen-na.bach.art/api/vdr/batch-upload/status/{batchId}",
+   "docsUrl": "https://www.bach.art/api/docs/upload_references",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.vdr.batchUpload.status",
+   "callShape": {
+    "provider": "bach",
+    "method": "GET",
+    "dotPath": "api.vdr.batchUpload.status",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api-gen-na.bach.art/api/vdr/batch-upload/status/{batchId}",
+    "base": 35,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 2
     }
    ],
    "response": {

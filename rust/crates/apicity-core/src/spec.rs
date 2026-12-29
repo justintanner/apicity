@@ -389,9 +389,16 @@ pub struct SilenceRule {
     /// `cut`. Its status, at `{status}`, is the answer's unless this names one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub failed: Option<Refusal>,
+    /// The error for a lost connection has as its `body` what `fetch` raised,
+    /// of which `lost` holds the JSON.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub raised_is_body: bool,
     /// An error of the package's own class, raised by the `fetch` of its
-    /// caller, is worded like a lost connection. Without this the package
-    /// lets it through.
+    /// caller, gets this message, with its status at `{status}`. Without this
+    /// the package lets it through.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own_message: Option<String>,
+    /// Such an error is worded like a lost connection.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub wraps_own: bool,
 }

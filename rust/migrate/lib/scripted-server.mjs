@@ -39,6 +39,12 @@ function frameOf(data, isBinary) {
   return { text: data.toString().replaceAll(RANDOM_ID, "<random id>") };
 }
 
+/**
+ * How long the client gets to read what the server says before it resets the
+ * connection. macOS throws away what nobody has read by then, Linux does not.
+ */
+const TIME_TO_READ_MS = 200;
+
 const bytesOf = ({ text, base64 }) =>
   text ?? Buffer.from(base64 ?? "", "base64");
 
@@ -83,7 +89,12 @@ export class ScriptedServer {
     if (accept !== undefined) this.accept(accept, request, socket, head);
     else if (says !== undefined) socket.write(says);
     if (then === "end") socket.end();
-    if (then === "reset") socket.resetAndDestroy();
+    if (then === "reset") this.reset(socket, says ? TIME_TO_READ_MS : 0);
+  }
+
+  reset(socket, afterMs) {
+    const timer = setTimeout(() => socket.resetAndDestroy(), afterMs);
+    socket.on("close", () => clearTimeout(timer));
   }
 
   accept(added, request, socket, head) {

@@ -11,6 +11,69 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  OpenF1CarDataResponse,
+  OpenF1ChampionshipDriverResponse,
+  OpenF1ChampionshipTeamResponse,
+  OpenF1DriversResponse,
+  OpenF1IntervalsResponse,
+  OpenF1LapResponse,
+  OpenF1LocationResponse,
+  OpenF1MeetingsResponse,
+  OpenF1OvertakeResponse,
+  OpenF1PitStopResponse,
+  OpenF1PositionResponse,
+  OpenF1RaceControlMessageResponse,
+  OpenF1SessionResponse,
+  OpenF1SessionResultResponse,
+  OpenF1StartingGridEntryResponse,
+  OpenF1StintResponse,
+  OpenF1TeamRadioResponse,
+  OpenF1TokenResponse,
+  OpenF1WeatherResponse,
+} from "./answers.js";
+export type {
+  OpenF1CarData,
+  OpenF1CarDataResponse,
+  OpenF1ChampionshipDriver,
+  OpenF1ChampionshipDriverResponse,
+  OpenF1ChampionshipTeam,
+  OpenF1ChampionshipTeamResponse,
+  OpenF1Driver,
+  OpenF1DriversResponse,
+  OpenF1Interval,
+  OpenF1IntervalGap,
+  OpenF1IntervalsResponse,
+  OpenF1Lap,
+  OpenF1LapResponse,
+  OpenF1Location,
+  OpenF1LocationResponse,
+  OpenF1Meeting,
+  OpenF1MeetingsResponse,
+  OpenF1Overtake,
+  OpenF1OvertakeResponse,
+  OpenF1PitStop,
+  OpenF1PitStopResponse,
+  OpenF1Position,
+  OpenF1PositionResponse,
+  OpenF1RaceControlMessage,
+  OpenF1RaceControlMessageResponse,
+  OpenF1Session,
+  OpenF1SessionResponse,
+  OpenF1SessionResult,
+  OpenF1SessionResultDuration,
+  OpenF1SessionResultGapToLeader,
+  OpenF1SessionResultResponse,
+  OpenF1StartingGridEntry,
+  OpenF1StartingGridEntryResponse,
+  OpenF1Stint,
+  OpenF1StintResponse,
+  OpenF1TeamRadio,
+  OpenF1TeamRadioResponse,
+  OpenF1TokenResponse,
+  OpenF1Weather,
+  OpenF1WeatherResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -200,7 +263,7 @@ export type OpenF1Provider = {
    * @see https://openf1.org/auth.html
    */
   token: {
-    (request: TokenRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: TokenRequest, signal?: AbortSignal): Promise<OpenF1TokenResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<TokenRequest>;
   };
@@ -210,7 +273,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#car-data
      */
     carData: {
-      (request?: V1CarDataRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1CarDataRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1CarDataRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1CarDataResponse>;
+      (request?: V1CarDataRequest, signal?: AbortSignal): Promise<string | OpenF1CarDataResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1CarDataRequest>;
     };
@@ -219,7 +284,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#drivers-championship-beta
      */
     championshipDrivers: {
-      (request?: V1ChampionshipDriversRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1ChampionshipDriversRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1ChampionshipDriversRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1ChampionshipDriverResponse>;
+      (request?: V1ChampionshipDriversRequest, signal?: AbortSignal): Promise<string | OpenF1ChampionshipDriverResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1ChampionshipDriversRequest>;
     };
@@ -228,7 +295,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#teams-championship-beta
      */
     championshipTeams: {
-      (request?: V1ChampionshipTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1ChampionshipTeamsRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1ChampionshipTeamsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1ChampionshipTeamResponse>;
+      (request?: V1ChampionshipTeamsRequest, signal?: AbortSignal): Promise<string | OpenF1ChampionshipTeamResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1ChampionshipTeamsRequest>;
     };
@@ -237,7 +306,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#drivers
      */
     drivers: {
-      (request?: V1DriversRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1DriversRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1DriversRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1DriversResponse>;
+      (request?: V1DriversRequest, signal?: AbortSignal): Promise<string | OpenF1DriversResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1DriversRequest>;
     };
@@ -246,7 +317,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#intervals
      */
     intervals: {
-      (request?: V1IntervalsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1IntervalsRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1IntervalsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1IntervalsResponse>;
+      (request?: V1IntervalsRequest, signal?: AbortSignal): Promise<string | OpenF1IntervalsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1IntervalsRequest>;
     };
@@ -255,7 +328,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#laps
      */
     laps: {
-      (request?: V1LapsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LapsRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1LapsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1LapResponse>;
+      (request?: V1LapsRequest, signal?: AbortSignal): Promise<string | OpenF1LapResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LapsRequest>;
     };
@@ -264,7 +339,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#location
      */
     location: {
-      (request?: V1LocationRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LocationRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1LocationRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1LocationResponse>;
+      (request?: V1LocationRequest, signal?: AbortSignal): Promise<string | OpenF1LocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LocationRequest>;
     };
@@ -273,7 +350,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#meetings
      */
     meetings: {
-      (request?: V1MeetingsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1MeetingsRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1MeetingsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1MeetingsResponse>;
+      (request?: V1MeetingsRequest, signal?: AbortSignal): Promise<string | OpenF1MeetingsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1MeetingsRequest>;
     };
@@ -282,7 +361,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#overtakes
      */
     overtakes: {
-      (request?: V1OvertakesRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1OvertakesRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1OvertakesRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1OvertakeResponse>;
+      (request?: V1OvertakesRequest, signal?: AbortSignal): Promise<string | OpenF1OvertakeResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1OvertakesRequest>;
     };
@@ -291,7 +372,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#position
      */
     position: {
-      (request?: V1PositionRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1PositionRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1PositionRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1PositionResponse>;
+      (request?: V1PositionRequest, signal?: AbortSignal): Promise<string | OpenF1PositionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1PositionRequest>;
     };
@@ -300,7 +383,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#pit
      */
     pit: {
-      (request?: V1PitRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1PitRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1PitRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1PitStopResponse>;
+      (request?: V1PitRequest, signal?: AbortSignal): Promise<string | OpenF1PitStopResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1PitRequest>;
     };
@@ -309,7 +394,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#race-control
      */
     raceControl: {
-      (request?: V1RaceControlRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1RaceControlRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1RaceControlRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1RaceControlMessageResponse>;
+      (request?: V1RaceControlRequest, signal?: AbortSignal): Promise<string | OpenF1RaceControlMessageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1RaceControlRequest>;
     };
@@ -318,7 +405,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#session-result
      */
     sessionResult: {
-      (request?: V1SessionResultRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SessionResultRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1SessionResultRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1SessionResultResponse>;
+      (request?: V1SessionResultRequest, signal?: AbortSignal): Promise<string | OpenF1SessionResultResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SessionResultRequest>;
     };
@@ -327,7 +416,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#sessions
      */
     sessions: {
-      (request?: V1SessionsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SessionsRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1SessionsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1SessionResponse>;
+      (request?: V1SessionsRequest, signal?: AbortSignal): Promise<string | OpenF1SessionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SessionsRequest>;
     };
@@ -336,7 +427,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#starting-grid
      */
     startingGrid: {
-      (request?: V1StartingGridRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1StartingGridRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1StartingGridRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1StartingGridEntryResponse>;
+      (request?: V1StartingGridRequest, signal?: AbortSignal): Promise<string | OpenF1StartingGridEntryResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1StartingGridRequest>;
     };
@@ -345,7 +438,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#stints
      */
     stints: {
-      (request?: V1StintsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1StintsRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1StintsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1StintResponse>;
+      (request?: V1StintsRequest, signal?: AbortSignal): Promise<string | OpenF1StintResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1StintsRequest>;
     };
@@ -354,7 +449,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#team-radio
      */
     teamRadio: {
-      (request?: V1TeamRadioRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1TeamRadioRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1TeamRadioRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1TeamRadioResponse>;
+      (request?: V1TeamRadioRequest, signal?: AbortSignal): Promise<string | OpenF1TeamRadioResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1TeamRadioRequest>;
     };
@@ -363,7 +460,9 @@ export type OpenF1Provider = {
      * @see https://openf1.org/docs/#weather
      */
     weather: {
-      (request?: V1WeatherRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1WeatherRequest & { csv: true }, signal?: AbortSignal): Promise<string>;
+      (request?: V1WeatherRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1WeatherResponse>;
+      (request?: V1WeatherRequest, signal?: AbortSignal): Promise<string | OpenF1WeatherResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1WeatherRequest>;
     };

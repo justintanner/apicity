@@ -11,6 +11,32 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  XMediaUploadAppendResponse,
+  XMediaUploadFinalizeResponse,
+  XMediaUploadInitializeResponse,
+  XMediaUploadStatusResponse,
+  XOAuthTokenResponse,
+  XTweetCreateResponse,
+  XTweetLookupResponse,
+  XUsersMeResponse,
+} from "./answers.js";
+export type {
+  XApiProblem,
+  XMediaProcessingInfo,
+  XMediaUploadAppendResponse,
+  XMediaUploadFinalizeResponse,
+  XMediaUploadInitializeData,
+  XMediaUploadInitializeResponse,
+  XMediaUploadStatusResponse,
+  XOAuthTokenResponse,
+  XTweet,
+  XTweetCreateResponse,
+  XTweetLookupResponse,
+  XUser,
+  XUsersMeIncludes,
+  XUsersMeResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -64,7 +90,7 @@ export type XProvider = {
            * @see https://docs.x.com/x-api/media/media-upload-initialize
            */
           initialize: {
-            (request?: PostV2MediaUploadInitializeRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: PostV2MediaUploadInitializeRequest, signal?: AbortSignal): Promise<XMediaUploadInitializeResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostV2MediaUploadInitializeRequest>;
             /** A recorded example. */
@@ -75,7 +101,7 @@ export type XProvider = {
            * @see https://docs.x.com/x-api/media/append-media-upload
            */
           append: {
-            (id: string, request: PostV2MediaUploadAppendRequest, signal?: AbortSignal): Promise<Json>;
+            (id: string, request: PostV2MediaUploadAppendRequest, signal?: AbortSignal): Promise<XMediaUploadAppendResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostV2MediaUploadAppendRequest>;
           };
@@ -84,7 +110,7 @@ export type XProvider = {
            * @see https://docs.x.com/x-api/media/finalize-media-upload
            */
           finalize: {
-            (id: string, signal?: AbortSignal): Promise<Json>;
+            (id: string, signal?: AbortSignal): Promise<XMediaUploadFinalizeResponse>;
           };
         };
       };
@@ -93,7 +119,7 @@ export type XProvider = {
        * @see https://docs.x.com/x-api/posts/create-post
        */
       tweets: {
-        (request?: PostV2TweetsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: PostV2TweetsRequest, signal?: AbortSignal): Promise<XTweetCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV2TweetsRequest>;
         /** A recorded example. */
@@ -108,7 +134,7 @@ export type XProvider = {
        * @see https://docs.x.com/x-api/posts/get-post-by-id
        */
       tweets: {
-        (id: string, request?: GetV2TweetsRequest, signal?: AbortSignal): Promise<Json>;
+        (id: string, request?: GetV2TweetsRequest, signal?: AbortSignal): Promise<XTweetLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<GetV2TweetsRequest>;
       };
@@ -118,7 +144,7 @@ export type XProvider = {
          * @see https://docs.x.com/x-api/media/get-media-upload-status
          */
         upload: {
-          (mediaId: string, signal?: AbortSignal): Promise<Json>;
+          (mediaId: string, signal?: AbortSignal): Promise<XMediaUploadStatusResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -129,7 +155,7 @@ export type XProvider = {
          * @see https://docs.x.com/x-api/users/get-my-user
          */
         me: {
-          (request?: GetV2UsersMeRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: GetV2UsersMeRequest, signal?: AbortSignal): Promise<XUsersMeResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV2UsersMeRequest>;
         };
@@ -150,7 +176,7 @@ export type XOAuthProvider = {
          * @see https://docs.x.com/x-api/fundamentals/authentication/oauth-2-0/user-access-token
          */
         token: {
-          (request: CreateXoAuthPostV2Oauth2TokenRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CreateXoAuthPostV2Oauth2TokenRequest, signal?: AbortSignal): Promise<XOAuthTokenResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CreateXoAuthPostV2Oauth2TokenRequest>;
         };

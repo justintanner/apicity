@@ -11,6 +11,13 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  QuoSendMessageResponse,
+} from "./answers.js";
+export type {
+  QuoMessage,
+  QuoSendMessageResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -52,7 +59,7 @@ export type QuoProvider = {
      * @see https://www.quo.com/docs/mdx/api-reference/messages/send-a-text-message
      */
     messages: {
-      (request: V1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1MessagesRequest, signal?: AbortSignal): Promise<QuoSendMessageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1MessagesRequest>;
     };

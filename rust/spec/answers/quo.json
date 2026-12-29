@@ -1,0 +1,8 @@
+{"answers":{
+"POST v1.messages":[{"gives":"Promise<QuoSendMessageResponse>"}]
+},
+"types":{
+"QuoMessage":"export interface QuoMessage {\n  id: string;\n  to: string[];\n  from: string;\n  text: string;\n  phoneNumberId: string | null;\n  conversationId: string;\n  direction: string;\n  userId: string;\n  status: string;\n  createdAt: string;\n  updatedAt: string;\n  [key: string]: unknown;\n}",
+"QuoSendMessageResponse":"export interface QuoSendMessageResponse {\n  data: QuoMessage;\n  [key: string]: unknown;\n}"
+},
+"inner":[]}

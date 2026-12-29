@@ -5,8 +5,10 @@ use std::collections::HashMap;
 use apicity_check::SchemaId;
 use apicity_core::local;
 use apicity_core::session;
-use apicity_core::spec::{EndpointSpec, HandsOver, ProviderSpec};
+use apicity_core::spec::{EndpointSpec, ProviderSpec};
+use indexmap::IndexMap;
 
+use crate::answers::Way;
 use crate::beside::{self, Other};
 use crate::helpers;
 use crate::model::{self, Declared, Node, Provider, Signature};
@@ -35,52 +37,6 @@ fn declared_type(argument: &Declared) -> &'static str {
         "file" => "FileInput",
         _ => "unknown",
     }
-}
-
-/// What the functions return that send nothing: they sign a URL.
-const PRESIGNED: &str = "{ url: string; headers: Record<string, string>; expiresAt: string }";
-
-/// What a call resolves to.
-fn result_type(endpoint: &EndpointSpec, is_lazy: bool) -> String {
-    if local::is_local(endpoint) {
-        return PRESIGNED.to_string();
-    }
-    match endpoint.hands_over {
-        Some(HandsOver::Response) => return "Promise<Response>".to_string(),
-        Some(HandsOver::Within | HandsOver::Stream) => return "Promise<Download>".to_string(),
-        None => {}
-    }
-    let Some(response) = &endpoint.response else {
-        return "Promise<unknown>".to_string();
-    };
-    if model::always_streams(endpoint) {
-        return if is_lazy {
-            "AsyncIterable<Json>"
-        } else {
-            "Promise<AsyncIterable<Json>>"
-        }
-        .to_string();
-    }
-    let whole = match response.ok.as_str() {
-        "text" => "string",
-        "void" => "void",
-        "bytes" => match response.bytes_as.as_deref() {
-            Some("Response") => "Response",
-            Some("Uint8Array") | Some("Buffer") => "Uint8Array",
-            _ => "ArrayBuffer",
-        },
-        _ => "Json",
-    };
-    if response.stream.is_some() {
-        return format!("Promise<{whole} | AsyncIterable<Json>>");
-    }
-    if !response.cases.is_empty() {
-        return "Promise<Json | string>".to_string();
-    }
-    if response.invalid.as_deref() == Some("text") {
-        return format!("Promise<{whole} | string>");
-    }
-    format!("Promise<{whole}>")
 }
 
 /// The parameters after the URL placeholders: declared arguments, or one
@@ -122,18 +78,21 @@ fn tail_parameters(
 /// The request of a function that takes its signal inside it.
 const WITH_SIGNAL: &str = "{ [field: string]: unknown; signal?: AbortSignal }";
 
-fn call_signature(lead: &[String], tail: &[String], result: &str, signal_option: bool) -> String {
-    let mut parameters: Vec<String> = lead.to_vec();
-    parameters.extend_from_slice(tail);
-    if result != PRESIGNED {
-        let signal = if signal_option {
-            "options?: { signal?: AbortSignal }"
-        } else {
-            "signal?: AbortSignal"
-        };
-        parameters.push(signal.to_string());
-    }
-    format!("({}): {result}", parameters.join(", "))
+/// The parameter `request` for the calls that `when` tells from others: they
+/// have this value in this field, and may leave a `false` out.
+fn told_apart(request: &str, when: &IndexMap<String, bool>) -> String {
+    let (name, kind) = request.split_once(": ").unwrap_or((request, "unknown"));
+    let is_given = when.values().any(|value| *value);
+    let (name, mark) = if is_given {
+        (name.trim_end_matches('?'), "")
+    } else {
+        (name, "?")
+    };
+    let fields = when
+        .iter()
+        .map(|(field, value)| format!("{}{mark}: {value}", js_key(field)));
+    let fields: Vec<String> = fields.collect();
+    format!("{name}: {kind} & {{ {} }}", fields.join("; "))
 }
 
 /// How a function is called that opens a WebSocket session: with what its
@@ -159,19 +118,48 @@ fn session_signature(endpoint: &EndpointSpec, name: &str, request: Option<&str>)
     }
 }
 
-/// Every way `endpoint` can be called: one signature, or two when a leading
-/// URL placeholder may be left out.
+/// A signature, from its parameters and what it gives.
+fn written(parameters: &[String], way: &Way) -> String {
+    let generic = if way.generic.is_empty() {
+        String::new()
+    } else {
+        format!("<{}>", way.generic.join(", "))
+    };
+    format!("{generic}({}): {}", parameters.join(", "), way.gives)
+}
+
+/// Every way `endpoint` can be called: one signature, two when a leading URL
+/// placeholder may be left out, or one more for each value of a field that
+/// changes what the call gives.
 fn call_signatures(
+    provider: &Provider,
     endpoint: &EndpointSpec,
     request: Option<&str>,
-    is_lazy: bool,
-    signal_option: bool,
 ) -> Vec<String> {
     if let Some(name) = &endpoint.session {
         return vec![session_signature(endpoint, name, request)];
     }
+    let answers = &provider.answers;
+    // Loading the provider fails when there is none.
+    let Some(usual) = answers.usual(endpoint) else {
+        return Vec::new();
+    };
+    if provider.has_own_signal(endpoint) {
+        return vec![written(&[format!("request: {WITH_SIGNAL}")], usual)];
+    }
+    // What only signs a URL has nothing to be stopped in.
+    let signal = (!local::is_local(endpoint)).then(|| {
+        if provider.spec.provider == "zaicoding" {
+            "options?: { signal?: AbortSignal }".to_string()
+        } else {
+            "signal?: AbortSignal".to_string()
+        }
+    });
+    let call = |lead: &[String], tail: &[String], way: &Way| {
+        let parameters = lead.iter().chain(tail).chain(&signal).cloned();
+        written(&parameters.collect::<Vec<String>>(), way)
+    };
     let signature = model::signature(endpoint);
-    let result = result_type(endpoint, is_lazy);
     let tail = tail_parameters(endpoint, &signature, request);
     let all: Vec<String> = signature
         .positional
@@ -185,7 +173,12 @@ fn call_signatures(
         .map(|entry| format!("{}: string", entry.param))
         .collect();
     if required.len() == all.len() || !signature.declared.is_empty() {
-        return vec![call_signature(&all, &tail, &result, signal_option)];
+        let told = answers.ways(endpoint).iter().filter_map(|way| {
+            let (request, others) = tail.split_first()?;
+            let request = told_apart(request, way.when.as_ref()?);
+            Some(call(&all, &[&[request], others].concat(), way))
+        });
+        return told.chain([call(&all, &tail, usual)]).collect();
     }
     // With the optional placeholder given, the request may be left out.
     let loose: Vec<String> = tail
@@ -193,8 +186,8 @@ fn call_signatures(
         .map(|text| text.replacen(": ", "?: ", 1).replace("??", "?"))
         .collect();
     vec![
-        call_signature(&required, &tail, &result, signal_option),
-        call_signature(&all, &loose, &result, signal_option),
+        call(&required, &tail, usual),
+        call(&all, &loose, answers.by_id(endpoint).unwrap_or(usual)),
     ]
 }
 
@@ -232,22 +225,11 @@ fn node_type(types: &Types, node: &Node, depth: usize) -> String {
     let Some((endpoint, request)) = called else {
         return members.unwrap_or_else(|| "{}".to_string());
     };
-    let signatures = if types.provider.has_own_signal(endpoint) {
-        vec![format!(
-            "(request: {WITH_SIGNAL}): {}",
-            result_type(endpoint, false)
-        )]
-    } else {
-        call_signatures(
-            endpoint,
-            request.as_deref(),
-            types.provider.is_lazy(endpoint),
-            types.provider.spec.provider == "zaicoding",
-        )
-    };
+    let signatures = call_signatures(types.provider, endpoint, request.as_deref());
     let pad = "  ".repeat(depth + 1);
     let mut out = String::from("{\n");
     for signature in signatures {
+        let signature = signature.replace('\n', &format!("\n{pad}"));
         out.push_str(&format!("{pad}{signature};\n"));
     }
     if let Some(request) = request {
@@ -445,6 +427,7 @@ pub fn index_dts(provider: &Provider) -> String {
     if !provider.tables.named().is_empty() {
         out.push_str("import type * as zod from \"./zod.js\";\n");
     }
+    out.push_str(&provider.answers.exports_dts());
     out.push('\n');
     out.push_str(&format!(
         "export type {{\n  {},\n}};\n\n",

@@ -13,6 +13,190 @@ import type {
   TranscriptionFeed,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  AnthropicMessagesResponse,
+  AnthropicStreamEvent,
+  FireworksAccount,
+  FireworksApiKey,
+  FireworksAudioBatchJob,
+  FireworksAudioBatchSubmitResponse,
+  FireworksBatchJob,
+  FireworksBatchJobListResponse,
+  FireworksChatResponse,
+  FireworksChatStreamChunk,
+  FireworksCompletionResponse,
+  FireworksCompletionStreamChunk,
+  FireworksDataset,
+  FireworksDatasetGetDownloadEndpointResponse,
+  FireworksDatasetGetUploadEndpointResponse,
+  FireworksDeployedModel,
+  FireworksDeployment,
+  FireworksDeploymentShape,
+  FireworksDeploymentShapeVersion,
+  FireworksDpoJob,
+  FireworksDpoJobListResponse,
+  FireworksEmbeddingResponse,
+  FireworksEvaluationJob,
+  FireworksEvaluator,
+  FireworksGetBuildLogEndpointResponse,
+  FireworksGetDownloadEndpointResponse,
+  FireworksGetExecutionLogEndpointResponse,
+  FireworksGetSourceCodeSignedUrlResponse,
+  FireworksGetUploadEndpointEvaluatorResponse,
+  FireworksGetUploadEndpointResponse,
+  FireworksListAccountsResponse,
+  FireworksListApiKeysResponse,
+  FireworksListDatasetsResponse,
+  FireworksListDeployedModelsResponse,
+  FireworksListDeploymentShapeVersionsResponse,
+  FireworksListDeploymentsResponse,
+  FireworksListEvaluationJobsResponse,
+  FireworksListEvaluatorsResponse,
+  FireworksListModelsResponse,
+  FireworksListSecretsResponse,
+  FireworksListUsersResponse,
+  FireworksMetricsFileEndpointResponse,
+  FireworksModel,
+  FireworksRFTJob,
+  FireworksRFTListResponse,
+  FireworksRerankResponse,
+  FireworksRlorTrainerJob,
+  FireworksRlorTrainerJobListResponse,
+  FireworksSFTJob,
+  FireworksSFTListResponse,
+  FireworksSecret,
+  FireworksTranscriptionResponse,
+  FireworksTranslationResponse,
+  FireworksUser,
+  FireworksValidateUploadResponse,
+} from "./answers.js";
+export type {
+  AnthropicMessagesResponse,
+  AnthropicRedactedThinkingBlock,
+  AnthropicResponseContentBlock,
+  AnthropicStopReason,
+  AnthropicStreamEvent,
+  AnthropicTextBlock,
+  AnthropicThinkingBlock,
+  FireworksAcceleratorType,
+  FireworksAccount,
+  FireworksAccountState,
+  FireworksAccountSuspendState,
+  FireworksAccountType,
+  FireworksApiKey,
+  FireworksAudioBatchJob,
+  FireworksAudioBatchJobStatus,
+  FireworksAudioBatchSubmitResponse,
+  FireworksAutoscalingPolicy,
+  FireworksAwsS3Config,
+  FireworksAzureBlobStorageConfig,
+  FireworksBaseModelDetails,
+  FireworksBaseTrainingConfig,
+  FireworksBatchInferenceParameters,
+  FireworksBatchJob,
+  FireworksBatchJobListResponse,
+  FireworksBatchJobProgress,
+  FireworksBatchJobState,
+  FireworksChatChoice,
+  FireworksChatResponse,
+  FireworksChatStreamChoice,
+  FireworksChatStreamChunk,
+  FireworksChatStreamDelta,
+  FireworksCheckpointFormat,
+  FireworksCodeSnippets,
+  FireworksCompletionChoice,
+  FireworksCompletionResponse,
+  FireworksCompletionStreamChoice,
+  FireworksCompletionStreamChunk,
+  FireworksConversationConfig,
+  FireworksCriterion,
+  FireworksCriterionType,
+  FireworksDataset,
+  FireworksDatasetEvaluationResult,
+  FireworksDatasetFormat,
+  FireworksDatasetGetDownloadEndpointResponse,
+  FireworksDatasetGetUploadEndpointResponse,
+  FireworksDatasetSplitted,
+  FireworksDatasetState,
+  FireworksDatasetStatus,
+  FireworksDatasetTransformed,
+  FireworksDeployedModel,
+  FireworksDeployedModelRef,
+  FireworksDeployedModelState,
+  FireworksDeployment,
+  FireworksDeploymentPrecision,
+  FireworksDeploymentShape,
+  FireworksDeploymentShapeVersion,
+  FireworksDeploymentState,
+  FireworksDpoJob,
+  FireworksDpoJobListResponse,
+  FireworksEmbeddingData,
+  FireworksEmbeddingResponse,
+  FireworksEmbeddingUsage,
+  FireworksEvaluationJob,
+  FireworksEvaluationJobState,
+  FireworksEvaluator,
+  FireworksEvaluatorSource,
+  FireworksEvaluatorSourceType,
+  FireworksEvaluatorState,
+  FireworksGetBuildLogEndpointResponse,
+  FireworksGetDownloadEndpointResponse,
+  FireworksGetExecutionLogEndpointResponse,
+  FireworksGetSourceCodeSignedUrlResponse,
+  FireworksGetUploadEndpointEvaluatorResponse,
+  FireworksGetUploadEndpointResponse,
+  FireworksListAccountsResponse,
+  FireworksListApiKeysResponse,
+  FireworksListDatasetsResponse,
+  FireworksListDeployedModelsResponse,
+  FireworksListDeploymentShapeVersionsResponse,
+  FireworksListDeploymentsResponse,
+  FireworksListEvaluationJobsResponse,
+  FireworksListEvaluatorsResponse,
+  FireworksListModelsResponse,
+  FireworksListSecretsResponse,
+  FireworksListUsersResponse,
+  FireworksMetricsFileEndpointResponse,
+  FireworksModel,
+  FireworksModelKind,
+  FireworksModelState,
+  FireworksModelStatus,
+  FireworksPEFTDetails,
+  FireworksRFTInferenceParams,
+  FireworksRFTJob,
+  FireworksRFTListResponse,
+  FireworksRLLossConfig,
+  FireworksRLLossMethod,
+  FireworksReplicaStats,
+  FireworksRerankResponse,
+  FireworksRerankResult,
+  FireworksRerankUsage,
+  FireworksRlorRewardWeight,
+  FireworksRlorTrainerJob,
+  FireworksRlorTrainerJobListResponse,
+  FireworksSFTAwsS3Config,
+  FireworksSFTAzureBlobStorageConfig,
+  FireworksSFTEstimatedCost,
+  FireworksSFTJob,
+  FireworksSFTJobProgress,
+  FireworksSFTListResponse,
+  FireworksSFTStatus,
+  FireworksSFTWandbConfig,
+  FireworksSecret,
+  FireworksSnapshotType,
+  FireworksStatusCode,
+  FireworksTEFTDetails,
+  FireworksToolCall,
+  FireworksTrainingRegion,
+  FireworksTranscriptionResponse,
+  FireworksTranslationResponse,
+  FireworksUsage,
+  FireworksUser,
+  FireworksUserRole,
+  FireworksUserState,
+  FireworksValidateUploadResponse,
+  FireworksWandbConfig,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -209,7 +393,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         completions: {
-          (request: InferenceV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: InferenceV1ChatCompletionsRequest, signal?: AbortSignal): Promise<FireworksChatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<InferenceV1ChatCompletionsRequest>;
           /** A recorded example. */
@@ -221,7 +405,7 @@ export type FireworksProvider = {
        * @see https://docs.fireworks.ai/api-reference
        */
       completions: {
-        (request: InferenceV1CompletionsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: InferenceV1CompletionsRequest, signal?: AbortSignal): Promise<FireworksCompletionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<InferenceV1CompletionsRequest>;
         /** A recorded example. */
@@ -232,7 +416,7 @@ export type FireworksProvider = {
        * @see https://docs.fireworks.ai/api-reference
        */
       embeddings: {
-        (request: InferenceV1EmbeddingsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: InferenceV1EmbeddingsRequest, signal?: AbortSignal): Promise<FireworksEmbeddingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<InferenceV1EmbeddingsRequest>;
         /** A recorded example. */
@@ -243,7 +427,7 @@ export type FireworksProvider = {
        * @see https://docs.fireworks.ai/api-reference
        */
       rerank: {
-        (request: InferenceV1RerankRequest, signal?: AbortSignal): Promise<Json>;
+        (request: InferenceV1RerankRequest, signal?: AbortSignal): Promise<FireworksRerankResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<InferenceV1RerankRequest>;
         /** A recorded example. */
@@ -254,7 +438,7 @@ export type FireworksProvider = {
        * @see https://docs.fireworks.ai/api-reference
        */
       messages: {
-        (request: InferenceV1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: InferenceV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessagesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<InferenceV1MessagesRequest>;
         /** A recorded example. */
@@ -266,7 +450,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         transcriptions: {
-          (request: InferenceV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: InferenceV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksTranscriptionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<InferenceV1AudioTranscriptionsRequest>;
         } & {
@@ -285,7 +469,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         translations: {
-          (request: InferenceV1AudioTranslationsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: InferenceV1AudioTranslationsRequest, signal?: AbortSignal): Promise<FireworksTranslationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<InferenceV1AudioTranslationsRequest>;
         };
@@ -295,7 +479,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           transcriptions: {
-            (request: InferenceV1AudioBatchTranscriptionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: InferenceV1AudioBatchTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AudioBatchTranscriptionsRequest>;
           };
@@ -304,7 +488,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           translations: {
-            (request: InferenceV1AudioBatchTranslationsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: InferenceV1AudioBatchTranslationsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AudioBatchTranslationsRequest>;
           };
@@ -313,7 +497,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, batchId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, batchId: string, signal?: AbortSignal): Promise<FireworksAudioBatchJob>;
           };
         };
       };
@@ -323,7 +507,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         list: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListAccountsResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -332,7 +516,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         get: {
-          (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksAccount>;
         };
         users: {
           /**
@@ -340,7 +524,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListUsersResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -349,7 +533,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<FireworksUser>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsUsersCreateRequest>;
           };
@@ -358,14 +542,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksUser>;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/users/{userId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           update: {
-            (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
           } & {
@@ -374,7 +558,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             post: {
-              (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
             };
@@ -384,7 +568,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           post: {
-            (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<FireworksUser>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsUsersCreateRequest>;
           };
@@ -395,7 +579,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListApiKeysResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -404,7 +588,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, userId: string, request: InferenceV1AccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, userId: string, request: InferenceV1AccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<FireworksApiKey>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsApiKeysCreateRequest>;
           };
@@ -413,7 +597,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, userId: string, request: InferenceV1AccountsApiKeysDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, userId: string, request: InferenceV1AccountsApiKeysDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsApiKeysDeleteRequest>;
           };
@@ -424,7 +608,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListSecretsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -433,7 +617,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsSecretsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsSecretsCreateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsSecretsCreateRequest>;
           };
@@ -442,14 +626,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, secretId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, secretId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksSecret>;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/secrets/{secretId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           update: {
-            (accountId: string, secretId: string, request: InferenceV1AccountsSecretsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, secretId: string, request: InferenceV1AccountsSecretsUpdateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsSecretsUpdateRequest>;
           };
@@ -458,7 +642,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, secretId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, secretId: string, signal?: AbortSignal): Promise<Record<string, never>>;
           };
         };
         models: {
@@ -467,7 +651,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: InferenceV1AccountsModelsListRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: InferenceV1AccountsModelsListRequest, signal?: AbortSignal): Promise<FireworksListModelsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsListRequest>;
             /** A recorded example. */
@@ -478,7 +662,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsCreateRequest>;
           };
@@ -487,7 +671,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsGetRequest>;
           };
@@ -496,7 +680,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           update: {
-            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
           } & {
@@ -505,7 +689,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             post: {
-              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
             };
@@ -515,7 +699,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, modelId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, modelId: string, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsDeleteRequest>;
           };
@@ -524,7 +708,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           prepare: {
-            (accountId: string, modelId: string, request: InferenceV1AccountsModelsPrepareRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, modelId: string, request: InferenceV1AccountsModelsPrepareRequest, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsPrepareRequest>;
           };
@@ -533,7 +717,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           getUploadEndpoint: {
-            (accountId: string, modelId: string, request: InferenceV1AccountsModelsGetUploadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, modelId: string, request: InferenceV1AccountsModelsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsGetUploadEndpointRequest>;
           };
@@ -542,7 +726,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           getDownloadEndpoint: {
-            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetDownloadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsGetDownloadEndpointRequest>;
           };
@@ -551,7 +735,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           validateUpload: {
-            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsValidateUploadRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, modelId: string, request?: InferenceV1AccountsModelsValidateUploadRequest, signal?: AbortSignal): Promise<FireworksValidateUploadResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsValidateUploadRequest>;
           };
@@ -560,7 +744,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           post: {
-            (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsModelsCreateRequest>;
           };
@@ -571,7 +755,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDatasetsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -580,7 +764,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsDatasetsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsDatasetsCreateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDatasetsCreateRequest>;
           };
@@ -589,14 +773,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, datasetId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, datasetId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDataset>;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           update: {
-            (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsUpdateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDatasetsUpdateRequest>;
           };
@@ -605,14 +789,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, datasetId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, datasetId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}:getUploadEndpoint`
            * @see https://docs.fireworks.ai/api-reference
            */
           getUploadEndpoint: {
-            (accountId: string, datasetId: string, request: InferenceV1AccountsDatasetsGetUploadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, datasetId: string, request: InferenceV1AccountsDatasetsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetUploadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetUploadEndpointRequest>;
           };
@@ -621,7 +805,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           getDownloadEndpoint: {
-            (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetDownloadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetDownloadEndpointRequest>;
           };
@@ -630,7 +814,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           validateUpload: {
-            (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsValidateUploadRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsValidateUploadRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDatasetsValidateUploadRequest>;
           };
@@ -641,7 +825,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsBatchInferenceJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsBatchInferenceJobsCreateRequest, signal?: AbortSignal): Promise<FireworksBatchJob>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsBatchInferenceJobsCreateRequest>;
           };
@@ -650,14 +834,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksBatchJob>;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/batchInferenceJobs`
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksBatchJobListResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -666,7 +850,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
           };
         };
         supervisedFineTuningJobs: {
@@ -675,7 +859,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (request: InferenceV1AccountsSupervisedFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: InferenceV1AccountsSupervisedFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsCreateRequest>;
           };
@@ -684,7 +868,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksSFTListResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -693,14 +877,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksSFTJob>;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{param}/supervisedFineTuningJobs/{param}`
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (request?: InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest>;
           };
@@ -709,7 +893,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           resume: {
-            (request: InferenceV1AccountsSupervisedFineTuningJobsResumeRequest, signal?: AbortSignal): Promise<Json>;
+            (request: InferenceV1AccountsSupervisedFineTuningJobsResumeRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsResumeRequest>;
           };
@@ -720,7 +904,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDeploymentsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -729,7 +913,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
           } & {
@@ -738,7 +922,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             post: {
-              (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
             };
@@ -748,14 +932,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<FireworksDeployment>;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/deployments/{deploymentId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           update: {
-            (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
           } & {
@@ -764,7 +948,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             post: {
-              (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
             };
@@ -774,14 +958,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, deploymentId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deploymentId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/deployments/{deploymentId}:scale`
            * @see https://docs.fireworks.ai/api-reference
            */
           scale: {
-            (accountId: string, deploymentId: string, request: InferenceV1AccountsDeploymentsScaleRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deploymentId: string, request: InferenceV1AccountsDeploymentsScaleRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDeploymentsScaleRequest>;
           };
@@ -790,14 +974,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           undelete: {
-            (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<FireworksDeployment>;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/deployments`
            * @see https://docs.fireworks.ai/api-reference
            */
           post: {
-            (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
           } & {
@@ -806,7 +990,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             post: {
-              (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
             };
@@ -818,7 +1002,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDeployedModelsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -827,7 +1011,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsDeployedModelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsDeployedModelsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsCreateRequest>;
           };
@@ -836,14 +1020,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, deployedModelId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deployedModelId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDeployedModel>;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/deployedModels/{deployedModelId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           update: {
-            (accountId: string, deployedModelId: string, request?: InferenceV1AccountsDeployedModelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deployedModelId: string, request?: InferenceV1AccountsDeployedModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsUpdateRequest>;
           };
@@ -852,7 +1036,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, deployedModelId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, deployedModelId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
           };
         };
         deploymentShapes: {
@@ -861,7 +1045,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDeploymentShape>;
           };
           versions: {
             /**
@@ -869,7 +1053,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDeploymentShapeVersionsResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -878,7 +1062,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, shapeId: string, versionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, shapeId: string, versionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDeploymentShapeVersion>;
             };
           };
         };
@@ -888,7 +1072,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsDpoJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsDpoJobsCreateRequest, signal?: AbortSignal): Promise<FireworksDpoJob>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsDpoJobsCreateRequest>;
           };
@@ -897,14 +1081,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDpoJob>;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/dpoJobs`
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDpoJobListResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -913,21 +1097,21 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/dpoJobs/{jobId}:resume`
            * @see https://docs.fireworks.ai/api-reference
            */
           resume: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksDpoJob>;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/dpoJobs/{jobId}:getMetricsFileEndpoint`
            * @see https://docs.fireworks.ai/api-reference
            */
           getMetricsFileEndpoint: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksMetricsFileEndpointResponse>;
           };
         };
         evaluators: {
@@ -936,7 +1120,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsEvaluatorsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsEvaluatorsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsCreateRequest>;
           };
@@ -945,7 +1129,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListEvaluatorsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -954,14 +1138,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksEvaluator>;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           update: {
-            (accountId: string, evaluatorId: string, request?: InferenceV1AccountsEvaluatorsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluatorId: string, request?: InferenceV1AccountsEvaluatorsUpdateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsUpdateRequest>;
           };
@@ -970,14 +1154,14 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:getUploadEndpoint`
            * @see https://docs.fireworks.ai/api-reference
            */
           getUploadEndpoint: {
-            (accountId: string, evaluatorId: string, request: InferenceV1AccountsEvaluatorsGetUploadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluatorId: string, request: InferenceV1AccountsEvaluatorsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointEvaluatorResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsGetUploadEndpointRequest>;
           };
@@ -986,21 +1170,21 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           validateUpload: {
-            (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:getBuildLogEndpoint`
            * @see https://docs.fireworks.ai/api-reference
            */
           getBuildLogEndpoint: {
-            (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksGetBuildLogEndpointResponse>;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:getSourceCodeSignedUrl`
            * @see https://docs.fireworks.ai/api-reference
            */
           getSourceCodeSignedUrl: {
-            (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksGetSourceCodeSignedUrlResponse>;
           };
         };
         evaluationJobs: {
@@ -1009,7 +1193,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsEvaluationJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsEvaluationJobsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluationJob>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsEvaluationJobsCreateRequest>;
           };
@@ -1018,7 +1202,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListEvaluationJobsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1027,21 +1211,21 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, evaluationJobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluationJobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksEvaluationJob>;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/evaluationJobs/{evaluationJobId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluationJobs/{evaluationJobId}:getExecutionLogEndpoint`
            * @see https://docs.fireworks.ai/api-reference
            */
           getExecutionLogEndpoint: {
-            (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<FireworksGetExecutionLogEndpointResponse>;
           };
         };
         reinforcementFineTuningJobs: {
@@ -1050,7 +1234,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsReinforcementFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsReinforcementFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRFTJob>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsReinforcementFineTuningJobsCreateRequest>;
           };
@@ -1059,7 +1243,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRFTListResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1068,21 +1252,21 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRFTJob>;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/reinforcementFineTuningJobs/{jobId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/reinforcementFineTuningJobs/{jobId}:resume`
            * @see https://docs.fireworks.ai/api-reference
            */
           resume: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksRFTJob>;
           };
         };
         rlorTrainerJobs: {
@@ -1091,7 +1275,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           create: {
-            (accountId: string, request: InferenceV1AccountsRlorTrainerJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request: InferenceV1AccountsRlorTrainerJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsCreateRequest>;
           };
@@ -1100,7 +1284,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRlorTrainerJobListResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1109,21 +1293,21 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/rlorTrainerJobs/{jobId}`
            * @see https://docs.fireworks.ai/api-reference
            */
           delete: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/rlorTrainerJobs/{jobId}:executeTrainStep`
            * @see https://docs.fireworks.ai/api-reference
            */
           executeTrainStep: {
-            (accountId: string, jobId: string, request: InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, request: InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest>;
           };
@@ -1132,7 +1316,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           resume: {
-            (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
           };
         };
       };
@@ -1147,7 +1331,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           completions: {
-            (request: InferenceV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: InferenceV1ChatCompletionsRequest, signal?: AbortSignal): Promise<FireworksChatResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1159,7 +1343,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         completions: {
-          (request: InferenceV1CompletionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: InferenceV1CompletionsRequest, signal?: AbortSignal): Promise<FireworksCompletionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<InferenceV1CompletionsRequest>;
           /** A recorded example. */
@@ -1170,7 +1354,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         embeddings: {
-          (request: InferenceV1EmbeddingsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: InferenceV1EmbeddingsRequest, signal?: AbortSignal): Promise<FireworksEmbeddingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<InferenceV1EmbeddingsRequest>;
           /** A recorded example. */
@@ -1181,7 +1365,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         rerank: {
-          (request: InferenceV1RerankRequest, signal?: AbortSignal): Promise<Json>;
+          (request: InferenceV1RerankRequest, signal?: AbortSignal): Promise<FireworksRerankResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<InferenceV1RerankRequest>;
           /** A recorded example. */
@@ -1192,7 +1376,7 @@ export type FireworksProvider = {
          * @see https://docs.fireworks.ai/api-reference
          */
         messages: {
-          (request: InferenceV1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: InferenceV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<InferenceV1MessagesRequest>;
           /** A recorded example. */
@@ -1204,7 +1388,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           transcriptions: {
-            (request: InferenceV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: InferenceV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksTranscriptionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AudioTranscriptionsRequest>;
           } & {
@@ -1223,7 +1407,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           translations: {
-            (request: InferenceV1AudioTranslationsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: InferenceV1AudioTranslationsRequest, signal?: AbortSignal): Promise<FireworksTranslationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<InferenceV1AudioTranslationsRequest>;
           };
@@ -1233,7 +1417,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             transcriptions: {
-              (request: InferenceV1AudioBatchTranscriptionsRequest, signal?: AbortSignal): Promise<Json>;
+              (request: InferenceV1AudioBatchTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AudioBatchTranscriptionsRequest>;
             };
@@ -1242,7 +1426,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             translations: {
-              (request: InferenceV1AudioBatchTranslationsRequest, signal?: AbortSignal): Promise<Json>;
+              (request: InferenceV1AudioBatchTranslationsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AudioBatchTranslationsRequest>;
             };
@@ -1255,7 +1439,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsUsersCreateRequest>;
             };
@@ -1264,7 +1448,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, userId: string, request: PostInferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, userId: string, request: PostInferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostInferenceV1AccountsUsersUpdateRequest>;
             } & {
@@ -1273,7 +1457,7 @@ export type FireworksProvider = {
                * @see https://docs.fireworks.ai/api-reference
                */
               post: {
-                (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+                (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksUser>;
               };
             };
           };
@@ -1283,7 +1467,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsCreateRequest>;
             };
@@ -1292,7 +1476,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             prepare: {
-              (accountId: string, modelId: string, request: InferenceV1AccountsModelsPrepareRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, request: InferenceV1AccountsModelsPrepareRequest, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsPrepareRequest>;
             };
@@ -1301,7 +1485,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             getUploadEndpoint: {
-              (accountId: string, modelId: string, request: InferenceV1AccountsModelsGetUploadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, request: InferenceV1AccountsModelsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsGetUploadEndpointRequest>;
             };
@@ -1312,7 +1496,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
             } & {
@@ -1321,7 +1505,7 @@ export type FireworksProvider = {
                * @see https://docs.fireworks.ai/api-reference
                */
               post: {
-                (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+                (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
               };
@@ -1331,7 +1515,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             undelete: {
-              (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<FireworksDeployment>;
             };
           };
           deployedModels: {
@@ -1340,7 +1524,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsDeployedModelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsDeployedModelsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsCreateRequest>;
             };
@@ -1351,7 +1535,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, userId: string, request: InferenceV1AccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, userId: string, request: InferenceV1AccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<FireworksApiKey>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsApiKeysCreateRequest>;
             };
@@ -1362,7 +1546,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsSecretsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsSecretsCreateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsSecretsCreateRequest>;
             };
@@ -1373,7 +1557,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsDatasetsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsDatasetsCreateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDatasetsCreateRequest>;
             };
@@ -1382,7 +1566,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             getUploadEndpoint: {
-              (accountId: string, datasetId: string, request: InferenceV1AccountsDatasetsGetUploadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, datasetId: string, request: InferenceV1AccountsDatasetsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetUploadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetUploadEndpointRequest>;
             };
@@ -1391,7 +1575,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             validateUpload: {
-              (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsValidateUploadRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsValidateUploadRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDatasetsValidateUploadRequest>;
             };
@@ -1402,7 +1586,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsBatchInferenceJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsBatchInferenceJobsCreateRequest, signal?: AbortSignal): Promise<FireworksBatchJob>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsBatchInferenceJobsCreateRequest>;
             };
@@ -1413,7 +1597,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (request: InferenceV1AccountsSupervisedFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (request: InferenceV1AccountsSupervisedFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsCreateRequest>;
             };
@@ -1422,7 +1606,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             resume: {
-              (request: InferenceV1AccountsSupervisedFineTuningJobsResumeRequest, signal?: AbortSignal): Promise<Json>;
+              (request: InferenceV1AccountsSupervisedFineTuningJobsResumeRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsResumeRequest>;
             };
@@ -1433,7 +1617,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsDpoJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsDpoJobsCreateRequest, signal?: AbortSignal): Promise<FireworksDpoJob>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDpoJobsCreateRequest>;
             };
@@ -1442,7 +1626,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             resume: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksDpoJob>;
             };
           };
           evaluators: {
@@ -1451,7 +1635,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsEvaluatorsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsEvaluatorsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsCreateRequest>;
             };
@@ -1460,7 +1644,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             getUploadEndpoint: {
-              (accountId: string, evaluatorId: string, request: InferenceV1AccountsEvaluatorsGetUploadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluatorId: string, request: InferenceV1AccountsEvaluatorsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointEvaluatorResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsGetUploadEndpointRequest>;
             };
@@ -1469,7 +1653,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             validateUpload: {
-              (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
             };
           };
           evaluationJobs: {
@@ -1478,7 +1662,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsEvaluationJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsEvaluationJobsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluationJob>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsEvaluationJobsCreateRequest>;
             };
@@ -1489,7 +1673,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsReinforcementFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsReinforcementFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRFTJob>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsReinforcementFineTuningJobsCreateRequest>;
             };
@@ -1498,7 +1682,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             resume: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksRFTJob>;
             };
           };
           rlorTrainerJobs: {
@@ -1507,7 +1691,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             create: {
-              (accountId: string, request: InferenceV1AccountsRlorTrainerJobsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request: InferenceV1AccountsRlorTrainerJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsCreateRequest>;
             };
@@ -1516,7 +1700,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             executeTrainStep: {
-              (accountId: string, jobId: string, request: InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, request: InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest>;
             };
@@ -1525,7 +1709,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             resume: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
             };
           };
         };
@@ -1540,7 +1724,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             completions: {
-              (request: PostStreamInferenceV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<Json>;
+              (request: PostStreamInferenceV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<FireworksChatStreamChunk>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostStreamInferenceV1ChatCompletionsRequest>;
               /** A recorded example. */
@@ -1552,7 +1736,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           completions: {
-            (request: PostStreamInferenceV1CompletionsRequest, signal?: AbortSignal): AsyncIterable<Json>;
+            (request: PostStreamInferenceV1CompletionsRequest, signal?: AbortSignal): AsyncIterable<FireworksCompletionStreamChunk>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostStreamInferenceV1CompletionsRequest>;
             /** A recorded example. */
@@ -1563,7 +1747,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           messages: {
-            (request: PostStreamInferenceV1MessagesRequest, signal?: AbortSignal): AsyncIterable<Json>;
+            (request: PostStreamInferenceV1MessagesRequest, signal?: AbortSignal): AsyncIterable<AnthropicStreamEvent>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostStreamInferenceV1MessagesRequest>;
             /** A recorded example. */
@@ -1582,7 +1766,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           list: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListAccountsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1591,7 +1775,7 @@ export type FireworksProvider = {
            * @see https://docs.fireworks.ai/api-reference
            */
           get: {
-            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksAccount>;
           };
           users: {
             /**
@@ -1599,7 +1783,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListUsersResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1608,7 +1792,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksUser>;
             };
           };
           apiKeys: {
@@ -1617,7 +1801,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, userId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListApiKeysResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1628,7 +1812,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListSecretsResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1637,7 +1821,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, secretId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, secretId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksSecret>;
             };
           };
           models: {
@@ -1646,7 +1830,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: InferenceV1AccountsModelsListRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: InferenceV1AccountsModelsListRequest, signal?: AbortSignal): Promise<FireworksListModelsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsListRequest>;
               /** A recorded example. */
@@ -1657,7 +1841,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsGetRequest>;
             };
@@ -1666,7 +1850,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             getDownloadEndpoint: {
-              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetDownloadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsGetDownloadEndpointRequest>;
             };
@@ -1675,7 +1859,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             validateUpload: {
-              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsValidateUploadRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsValidateUploadRequest, signal?: AbortSignal): Promise<FireworksValidateUploadResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsValidateUploadRequest>;
             };
@@ -1686,7 +1870,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDatasetsResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1695,14 +1879,14 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, datasetId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, datasetId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDataset>;
             };
             /**
              * `GET https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}:getDownloadEndpoint`
              * @see https://docs.fireworks.ai/api-reference
              */
             getDownloadEndpoint: {
-              (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetDownloadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetDownloadEndpointRequest>;
             };
@@ -1713,7 +1897,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksBatchJobListResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1722,7 +1906,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksBatchJob>;
             };
           };
           supervisedFineTuningJobs: {
@@ -1731,7 +1915,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksSFTListResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1740,7 +1924,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksSFTJob>;
             };
           };
           deployments: {
@@ -1749,7 +1933,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDeploymentsResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1758,7 +1942,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deploymentId: string, signal?: AbortSignal): Promise<FireworksDeployment>;
             };
           };
           deploymentShapes: {
@@ -1767,7 +1951,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDeploymentShape>;
             };
             versions: {
               /**
@@ -1775,7 +1959,7 @@ export type FireworksProvider = {
                * @see https://docs.fireworks.ai/api-reference
                */
               list: {
-                (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+                (accountId: string, shapeId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDeploymentShapeVersionsResponse>;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -1784,7 +1968,7 @@ export type FireworksProvider = {
                * @see https://docs.fireworks.ai/api-reference
                */
               get: {
-                (accountId: string, shapeId: string, versionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+                (accountId: string, shapeId: string, versionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDeploymentShapeVersion>;
               };
             };
           };
@@ -1794,7 +1978,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListDeployedModelsResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1803,7 +1987,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, deployedModelId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deployedModelId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDeployedModel>;
             };
           };
           dpoJobs: {
@@ -1812,7 +1996,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDpoJobListResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1821,14 +2005,14 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksDpoJob>;
             };
             /**
              * `GET https://api.fireworks.ai/v1/accounts/{accountId}/dpoJobs/{jobId}:getMetricsFileEndpoint`
              * @see https://docs.fireworks.ai/api-reference
              */
             getMetricsFileEndpoint: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<FireworksMetricsFileEndpointResponse>;
             };
           };
           evaluators: {
@@ -1837,7 +2021,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListEvaluatorsResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1846,21 +2030,21 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksEvaluator>;
             };
             /**
              * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:getBuildLogEndpoint`
              * @see https://docs.fireworks.ai/api-reference
              */
             getBuildLogEndpoint: {
-              (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksGetBuildLogEndpointResponse>;
             };
             /**
              * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:getSourceCodeSignedUrl`
              * @see https://docs.fireworks.ai/api-reference
              */
             getSourceCodeSignedUrl: {
-              (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluatorId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksGetSourceCodeSignedUrlResponse>;
             };
           };
           evaluationJobs: {
@@ -1869,7 +2053,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksListEvaluationJobsResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1878,14 +2062,14 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, evaluationJobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluationJobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksEvaluationJob>;
             };
             /**
              * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluationJobs/{evaluationJobId}:getExecutionLogEndpoint`
              * @see https://docs.fireworks.ai/api-reference
              */
             getExecutionLogEndpoint: {
-              (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<FireworksGetExecutionLogEndpointResponse>;
             };
           };
           reinforcementFineTuningJobs: {
@@ -1894,7 +2078,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRFTListResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1903,7 +2087,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRFTJob>;
             };
           };
           rlorTrainerJobs: {
@@ -1912,7 +2096,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             list: {
-              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRlorTrainerJobListResponse>;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1921,7 +2105,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
             };
           };
         };
@@ -1932,7 +2116,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             get: {
-              (accountId: string, batchId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, batchId: string, signal?: AbortSignal): Promise<FireworksAudioBatchJob>;
             };
           };
         };
@@ -1949,7 +2133,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
             } & {
@@ -1958,7 +2142,7 @@ export type FireworksProvider = {
                * @see https://docs.fireworks.ai/api-reference
                */
               post: {
-                (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+                (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
               };
@@ -1970,7 +2154,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
             } & {
@@ -1979,7 +2163,7 @@ export type FireworksProvider = {
                * @see https://docs.fireworks.ai/api-reference
                */
               post: {
-                (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+                (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
               };
@@ -1991,7 +2175,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsUpdateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDatasetsUpdateRequest>;
             };
@@ -2002,7 +2186,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
             } & {
@@ -2011,7 +2195,7 @@ export type FireworksProvider = {
                * @see https://docs.fireworks.ai/api-reference
                */
               post: {
-                (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+                (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
               };
@@ -2021,7 +2205,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             scale: {
-              (accountId: string, deploymentId: string, request: InferenceV1AccountsDeploymentsScaleRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deploymentId: string, request: InferenceV1AccountsDeploymentsScaleRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeploymentsScaleRequest>;
             };
@@ -2032,7 +2216,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, deployedModelId: string, request?: InferenceV1AccountsDeployedModelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deployedModelId: string, request?: InferenceV1AccountsDeployedModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsUpdateRequest>;
             };
@@ -2043,7 +2227,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, secretId: string, request: InferenceV1AccountsSecretsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, secretId: string, request: InferenceV1AccountsSecretsUpdateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsSecretsUpdateRequest>;
             };
@@ -2054,7 +2238,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             update: {
-              (accountId: string, evaluatorId: string, request?: InferenceV1AccountsEvaluatorsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluatorId: string, request?: InferenceV1AccountsEvaluatorsUpdateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsUpdateRequest>;
             };
@@ -2073,7 +2257,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, userId: string, request: InferenceV1AccountsApiKeysDeleteRequest, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, userId: string, request: InferenceV1AccountsApiKeysDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsApiKeysDeleteRequest>;
             };
@@ -2084,7 +2268,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, secretId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, secretId: string, signal?: AbortSignal): Promise<Record<string, never>>;
             };
           };
           models: {
@@ -2093,7 +2277,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, modelId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, modelId: string, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsModelsDeleteRequest>;
             };
@@ -2104,7 +2288,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, datasetId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, datasetId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
             };
           };
           batchInferenceJobs: {
@@ -2113,7 +2297,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
             };
           };
           supervisedFineTuningJobs: {
@@ -2122,7 +2306,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (request?: InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest>;
             };
@@ -2133,7 +2317,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, deploymentId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deploymentId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Record<string, unknown>>;
             };
           };
           deployedModels: {
@@ -2142,7 +2326,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, deployedModelId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, deployedModelId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
             };
           };
           dpoJobs: {
@@ -2151,7 +2335,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
             };
           };
           evaluators: {
@@ -2160,7 +2344,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluatorId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
             };
           };
           evaluationJobs: {
@@ -2169,7 +2353,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, evaluationJobId: string, signal?: AbortSignal): Promise<Record<string, unknown>>;
             };
           };
           reinforcementFineTuningJobs: {
@@ -2178,7 +2362,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
             };
           };
           rlorTrainerJobs: {
@@ -2187,7 +2371,7 @@ export type FireworksProvider = {
              * @see https://docs.fireworks.ai/api-reference
              */
             delete: {
-              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Json>;
+              (accountId: string, jobId: string, signal?: AbortSignal): Promise<Record<string, never>>;
             };
           };
         };

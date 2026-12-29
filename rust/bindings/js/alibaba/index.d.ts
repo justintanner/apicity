@@ -17,6 +17,29 @@ import type {
   AlibabaRealtimeSessionOptions,
 } from "./realtime.js";
 import type * as zod from "./zod.js";
+import type {
+  AlibabaChatResponse,
+  AlibabaChatStreamChunk,
+  AlibabaImageGenerationSubmitResponse,
+  AlibabaModelListResponse,
+  AlibabaMultimodalGenerationResponse,
+  AlibabaSpeechSynthesizerResponse,
+  AlibabaTaskStatusResponse,
+  AlibabaUploadPolicyResponse,
+  AlibabaVideoSynthesisSubmitResponse,
+  AlibabaVoiceEnrollmentResponse,
+} from "./answers.js";
+export type {
+  AlibabaChatResponse,
+  AlibabaChatStreamChunk,
+  AlibabaImageGenerationSubmitResponse,
+  AlibabaModelListResponse,
+  AlibabaSpeechSynthesizerResponse,
+  AlibabaTaskStatusResponse,
+  AlibabaUploadPolicyResponse,
+  AlibabaVideoSynthesisSubmitResponse,
+  AlibabaVoiceEnrollmentResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -117,7 +140,7 @@ export type AlibabaProvider = {
            * @see https://help.aliyun.com/zh/model-studio
            */
           completions: {
-            (request: PostCompatibleModeV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: PostCompatibleModeV1ChatCompletionsRequest, signal?: AbortSignal): Promise<AlibabaChatResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostCompatibleModeV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -135,7 +158,7 @@ export type AlibabaProvider = {
              * @see https://help.aliyun.com/zh/model-studio
              */
             completions: {
-              (request: PostStreamCompatibleModeV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<Json>;
+              (request: PostStreamCompatibleModeV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<AlibabaChatStreamChunk>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostStreamCompatibleModeV1ChatCompletionsRequest>;
               /** A recorded example. */
@@ -155,7 +178,7 @@ export type AlibabaProvider = {
                * @see https://help.aliyun.com/zh/model-studio
                */
               videoSynthesis: {
-                (request: PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest, signal?: AbortSignal): Promise<Json>;
+                (request: PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest, signal?: AbortSignal): Promise<AlibabaVideoSynthesisSubmitResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest>;
                 /** A recorded example. */
@@ -167,7 +190,7 @@ export type AlibabaProvider = {
                * `POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation`
                */
               generation: {
-                (request: PostApiV1ServicesAigcImageGenerationGenerationRequest, signal?: AbortSignal): Promise<Json>;
+                (request: PostApiV1ServicesAigcImageGenerationGenerationRequest, signal?: AbortSignal): Promise<AlibabaImageGenerationSubmitResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiV1ServicesAigcImageGenerationGenerationRequest>;
                 /** A recorded example. */
@@ -180,7 +203,7 @@ export type AlibabaProvider = {
                * @see https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit
                */
               generation: {
-                (request: PostApiV1ServicesAigcMultimodalGenerationGenerationRequest, signal?: AbortSignal): Promise<Json>;
+                (request: PostApiV1ServicesAigcMultimodalGenerationGenerationRequest, signal?: AbortSignal): Promise<AlibabaMultimodalGenerationResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiV1ServicesAigcMultimodalGenerationGenerationRequest>;
                 /** A recorded example. */
@@ -195,7 +218,7 @@ export type AlibabaProvider = {
                * @see https://www.alibabacloud.com/help/en/model-studio/qwen-audio-tts-http-api
                */
               speechSynthesizer: {
-                (request: PostApiV1ServicesAudioTtsSpeechSynthesizerRequest, signal?: AbortSignal): Promise<Json>;
+                (request: PostApiV1ServicesAudioTtsSpeechSynthesizerRequest, signal?: AbortSignal): Promise<AlibabaSpeechSynthesizerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiV1ServicesAudioTtsSpeechSynthesizerRequest>;
                 /** A recorded example. */
@@ -206,7 +229,7 @@ export type AlibabaProvider = {
                * @see https://www.alibabacloud.com/help/en/model-studio/voice-clone-design-http-api
                */
               customization: {
-                (request: PostApiV1ServicesAudioTtsCustomizationRequest, signal?: AbortSignal): Promise<Json>;
+                (request: PostApiV1ServicesAudioTtsCustomizationRequest, signal?: AbortSignal): Promise<AlibabaVoiceEnrollmentResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiV1ServicesAudioTtsCustomizationRequest>;
                 /** A recorded example. */
@@ -226,7 +249,7 @@ export type AlibabaProvider = {
          * @see https://help.aliyun.com/zh/model-studio
          */
         models: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<AlibabaModelListResponse>;
         };
       };
     };
@@ -237,14 +260,14 @@ export type AlibabaProvider = {
          * @see https://help.aliyun.com/zh/model-studio
          */
         tasks: {
-          (taskId: string, signal?: AbortSignal): Promise<Json>;
+          (taskId: string, signal?: AbortSignal): Promise<AlibabaTaskStatusResponse>;
         };
         /**
          * `GET https://dashscope.aliyuncs.com/api/v1/uploads`
          * @see https://help.aliyun.com/zh/model-studio
          */
         uploads: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AlibabaUploadPolicyResponse>;
           /** A recorded example. */
           readonly example: Json;
         };

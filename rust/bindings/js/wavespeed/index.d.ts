@@ -11,6 +11,16 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  WaveSpeedPredictionResponse,
+} from "./answers.js";
+export type {
+  WaveSpeedPrediction,
+  WaveSpeedPredictionResponse,
+  WaveSpeedPredictionStatus,
+  WaveSpeedPredictionTimings,
+  WaveSpeedPredictionUrls,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -696,7 +706,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/docs/get-result
          */
         result: {
-          (id: string, signal?: AbortSignal): Promise<Json>;
+          (id: string, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
         };
       };
       aceMusic: {
@@ -705,7 +715,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/ace-music/ace-music-v1
          */
         aceMusicV1: {
-          (request: ApiV3AceMusicAceMusicV1Request, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3AceMusicAceMusicV1Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3AceMusicAceMusicV1Request>;
           /** A recorded example. */
@@ -719,7 +729,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0/text-to-video
            */
           textToVideo: {
-            (request: ApiV3AlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0TextToVideoRequest>;
             /** A recorded example. */
@@ -730,7 +740,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3AlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0ImageToVideoRequest>;
             /** A recorded example. */
@@ -741,7 +751,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video-spicy
            */
           imageToVideoSpicy: {
-            (request: ApiV3AlibabaWan3p0ImageToVideoSpicyRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0ImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0ImageToVideoSpicyRequest>;
             /** A recorded example. */
@@ -752,7 +762,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0/video-edit
            */
           videoEdit: {
-            (request: ApiV3AlibabaWan3p0VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0VideoEditRequest>;
             /** A recorded example. */
@@ -763,7 +773,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0/video-extend
            */
           videoExtend: {
-            (request: ApiV3AlibabaWan3p0VideoExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0VideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0VideoExtendRequest>;
             /** A recorded example. */
@@ -774,7 +784,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3AlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -787,7 +797,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-edit
            */
           videoEdit: {
-            (request: ApiV3AlibabaWan3p0PrimeVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0PrimeVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeVideoEditRequest>;
             /** A recorded example. */
@@ -798,7 +808,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-extend
            */
           videoExtend: {
-            (request: ApiV3AlibabaWan3p0PrimeVideoExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0PrimeVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeVideoExtendRequest>;
             /** A recorded example. */
@@ -809,7 +819,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0-prime/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3AlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeReferenceToVideoRequest>;
             /** A recorded example. */
@@ -820,7 +830,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0-prime/text-to-video
            */
           textToVideo: {
-            (request: ApiV3AlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeTextToVideoRequest>;
             /** A recorded example. */
@@ -831,7 +841,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0-prime/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3AlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeImageToVideoRequest>;
             /** A recorded example. */
@@ -842,7 +852,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-3.0-prime/image-to-video-spicy
            */
           imageToVideoSpicy: {
-            (request: ApiV3AlibabaWan3p0PrimeImageToVideoSpicyRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan3p0PrimeImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeImageToVideoSpicyRequest>;
             /** A recorded example. */
@@ -855,7 +865,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happyhorse-1.1/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3AlibabaHappyhorse1p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappyhorse1p1ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappyhorse1p1ImageToVideoRequest>;
             /** A recorded example. */
@@ -866,7 +876,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happyhorse-1.1/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3AlibabaHappyhorse1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappyhorse1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappyhorse1p1ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -879,7 +889,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happyhorse-1.0/video-edit
            */
           videoEdit: {
-            (request: ApiV3AlibabaHappyhorse1p0VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappyhorse1p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappyhorse1p0VideoEditRequest>;
             /** A recorded example. */
@@ -892,7 +902,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3AlibabaHappywanImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanImageToVideoRequest>;
             /** A recorded example. */
@@ -903,7 +913,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/image-to-video-spicy
            */
           imageToVideoSpicy: {
-            (request: ApiV3AlibabaHappywanImageToVideoSpicyRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanImageToVideoSpicyRequest>;
             /** A recorded example. */
@@ -914,7 +924,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/video-edit
            */
           videoEdit: {
-            (request: ApiV3AlibabaHappywanVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanVideoEditRequest>;
             /** A recorded example. */
@@ -925,7 +935,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/text-to-video
            */
           textToVideo: {
-            (request: ApiV3AlibabaHappywanTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanTextToVideoRequest>;
             /** A recorded example. */
@@ -936,7 +946,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3AlibabaHappywanReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanReferenceToVideoRequest>;
             /** A recorded example. */
@@ -947,7 +957,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/video-extend
            */
           videoExtend: {
-            (request: ApiV3AlibabaHappywanVideoExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanVideoExtendRequest>;
             /** A recorded example. */
@@ -958,7 +968,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/motion-control
            */
           motionControl: {
-            (request: ApiV3AlibabaHappywanMotionControlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanMotionControlRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanMotionControlRequest>;
             /** A recorded example. */
@@ -969,7 +979,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan/talking-avatar
            */
           talkingAvatar: {
-            (request: ApiV3AlibabaHappywanTalkingAvatarRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanTalkingAvatarRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanTalkingAvatarRequest>;
             /** A recorded example. */
@@ -982,7 +992,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3AlibabaHappywanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeImageToVideoRequest>;
             /** A recorded example. */
@@ -993,7 +1003,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/image-to-video-spicy
            */
           imageToVideoSpicy: {
-            (request: ApiV3AlibabaHappywanPrimeImageToVideoSpicyRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeImageToVideoSpicyRequest>;
             /** A recorded example. */
@@ -1004,7 +1014,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/video-edit
            */
           videoEdit: {
-            (request: ApiV3AlibabaHappywanPrimeVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeVideoEditRequest>;
             /** A recorded example. */
@@ -1015,7 +1025,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/text-to-video
            */
           textToVideo: {
-            (request: ApiV3AlibabaHappywanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeTextToVideoRequest>;
             /** A recorded example. */
@@ -1026,7 +1036,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3AlibabaHappywanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1037,7 +1047,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/video-extend
            */
           videoExtend: {
-            (request: ApiV3AlibabaHappywanPrimeVideoExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeVideoExtendRequest>;
             /** A recorded example. */
@@ -1048,7 +1058,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/motion-control
            */
           motionControl: {
-            (request: ApiV3AlibabaHappywanPrimeMotionControlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeMotionControlRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeMotionControlRequest>;
             /** A recorded example. */
@@ -1059,7 +1069,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/happywan-prime/talking-avatar
            */
           talkingAvatar: {
-            (request: ApiV3AlibabaHappywanPrimeTalkingAvatarRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaHappywanPrimeTalkingAvatarRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeTalkingAvatarRequest>;
             /** A recorded example. */
@@ -1072,7 +1082,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/alibaba/wan-2.7/video-edit
            */
           videoEdit: {
-            (request: ApiV3AlibabaWan2p7VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3AlibabaWan2p7VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan2p7VideoEditRequest>;
             /** A recorded example. */
@@ -1087,7 +1097,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/heygen/video-1.0/text-to-video
            */
           textToVideo: {
-            (request: ApiV3HeygenVideo1p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3HeygenVideo1p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3HeygenVideo1p0TextToVideoRequest>;
             /** A recorded example. */
@@ -1098,7 +1108,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/heygen/video-1.0/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3HeygenVideo1p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3HeygenVideo1p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3HeygenVideo1p0ImageToVideoRequest>;
             /** A recorded example. */
@@ -1109,7 +1119,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/heygen/video-1.0/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3HeygenVideo1p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3HeygenVideo1p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3HeygenVideo1p0ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1121,7 +1131,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/heygen/voice
          */
         voice: {
-          (request: ApiV3HeygenVoiceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3HeygenVoiceRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3HeygenVoiceRequest>;
           /** A recorded example. */
@@ -1132,7 +1142,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/heygen/voice/turbo
            */
           turbo: {
-            (request: ApiV3HeygenVoiceTurboRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3HeygenVoiceTurboRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3HeygenVoiceTurboRequest>;
             /** A recorded example. */
@@ -1147,7 +1157,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3/text-to-video
            */
           textToVideo: {
-            (request: ApiV3MinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3TextToVideoRequest>;
             /** A recorded example. */
@@ -1158,7 +1168,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3MinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3ImageToVideoRequest>;
             /** A recorded example. */
@@ -1169,7 +1179,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3MinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1182,7 +1192,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3-highspeed/text-to-video
            */
           textToVideo: {
-            (request: ApiV3MinimaxH3HighspeedTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3HighspeedTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3HighspeedTextToVideoRequest>;
             /** A recorded example. */
@@ -1193,7 +1203,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3-highspeed/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3MinimaxH3HighspeedImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3HighspeedImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3HighspeedImageToVideoRequest>;
             /** A recorded example. */
@@ -1204,7 +1214,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3-highspeed/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3MinimaxH3HighspeedReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3HighspeedReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3HighspeedReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1217,7 +1227,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3-lite/text-to-video
            */
           textToVideo: {
-            (request: ApiV3MinimaxH3LiteTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3LiteTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3LiteTextToVideoRequest>;
             /** A recorded example. */
@@ -1228,7 +1238,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3-lite/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3MinimaxH3LiteImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3LiteImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3LiteImageToVideoRequest>;
             /** A recorded example. */
@@ -1239,7 +1249,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/minimax/h3-lite/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3MinimaxH3LiteReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MinimaxH3LiteReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MinimaxH3LiteReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1254,7 +1264,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3BytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6ImageToVideoRequest>;
             /** A recorded example. */
@@ -1265,7 +1275,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3BytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1276,7 +1286,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6/video-edit
            */
           videoEdit: {
-            (request: ApiV3BytedanceSeedance2p6VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6VideoEditRequest>;
             /** A recorded example. */
@@ -1287,7 +1297,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6/video-extend
            */
           videoExtend: {
-            (request: ApiV3BytedanceSeedance2p6VideoExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6VideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6VideoExtendRequest>;
             /** A recorded example. */
@@ -1298,7 +1308,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video
            */
           textToVideo: {
-            (request: ApiV3BytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6TextToVideoRequest>;
             /** A recorded example. */
@@ -1311,7 +1321,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6-flash/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3BytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashImageToVideoRequest>;
             /** A recorded example. */
@@ -1322,7 +1332,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6-flash/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3BytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1333,7 +1343,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6-flash/video-edit
            */
           videoEdit: {
-            (request: ApiV3BytedanceSeedance2p6FlashVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashVideoEditRequest>;
             /** A recorded example. */
@@ -1344,7 +1354,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6-flash/video-extend
            */
           videoExtend: {
-            (request: ApiV3BytedanceSeedance2p6FlashVideoExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6FlashVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashVideoExtendRequest>;
             /** A recorded example. */
@@ -1355,7 +1365,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.6-flash/text-to-video
            */
           textToVideo: {
-            (request: ApiV3BytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashTextToVideoRequest>;
             /** A recorded example. */
@@ -1368,7 +1378,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5/text-to-video
            */
           textToVideo: {
-            (request: ApiV3BytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5TextToVideoRequest>;
             /** A recorded example. */
@@ -1379,7 +1389,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3BytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5ImageToVideoRequest>;
             /** A recorded example. */
@@ -1390,7 +1400,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5/video-edit
            */
           videoEdit: {
-            (request: ApiV3BytedanceSeedance2p5VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5VideoEditRequest>;
             /** A recorded example. */
@@ -1401,7 +1411,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3BytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1414,7 +1424,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3BytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashImageToVideoRequest>;
             /** A recorded example. */
@@ -1425,7 +1435,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video-spicy
            */
           imageToVideoSpicy: {
-            (request: ApiV3BytedanceSeedance2p5FlashImageToVideoSpicyRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5FlashImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashImageToVideoSpicyRequest>;
             /** A recorded example. */
@@ -1436,7 +1446,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video-turbo
            */
           imageToVideoTurbo: {
-            (request: ApiV3BytedanceSeedance2p5FlashImageToVideoTurboRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5FlashImageToVideoTurboRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashImageToVideoTurboRequest>;
             /** A recorded example. */
@@ -1447,7 +1457,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5-flash/motion-control
            */
           motionControl: {
-            (request: ApiV3BytedanceSeedance2p5FlashMotionControlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5FlashMotionControlRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashMotionControlRequest>;
             /** A recorded example. */
@@ -1458,7 +1468,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.5-flash/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3BytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1471,7 +1481,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.0/text-to-video
            */
           textToVideo: {
-            (request: ApiV3BytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0TextToVideoRequest>;
             /** A recorded example. */
@@ -1482,7 +1492,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.0/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3BytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0ImageToVideoRequest>;
             /** A recorded example. */
@@ -1493,7 +1503,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.0/video-edit
            */
           videoEdit: {
-            (request: ApiV3BytedanceSeedance2p0VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0VideoEditRequest>;
             /** A recorded example. */
@@ -1504,7 +1514,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedance-2.0/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3BytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1516,7 +1526,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/bytedance/seedream-v5.5
          */
         seedreamV5p5: {
-          (request: ApiV3BytedanceSeedreamV5p5Request, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3BytedanceSeedreamV5p5Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3BytedanceSeedreamV5p5Request>;
           /** A recorded example. */
@@ -1527,7 +1537,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedream-v5.5/edit
            */
           edit: {
-            (request: ApiV3BytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedreamV5p5EditRequest>;
             /** A recorded example. */
@@ -1538,7 +1548,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/bytedance/seedream-v5.5/layer-decomposition
            */
           layerDecomposition: {
-            (request: ApiV3BytedanceSeedreamV5p5LayerDecompositionRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BytedanceSeedreamV5p5LayerDecompositionRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BytedanceSeedreamV5p5LayerDecompositionRequest>;
             /** A recorded example. */
@@ -1553,7 +1563,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3/text-to-video
            */
           textToVideo: {
-            (request: ApiV3BlackForestLabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3TextToVideoRequest>;
             /** A recorded example. */
@@ -1564,7 +1574,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3BlackForestLabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3ImageToVideoRequest>;
             /** A recorded example. */
@@ -1577,7 +1587,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image
            */
           textToImage: {
-            (request: ApiV3BlackForestLabsFlux3p1ImageTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3p1ImageTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1ImageTextToImageRequest>;
             /** A recorded example. */
@@ -1588,7 +1598,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/edit
            */
           edit: {
-            (request: ApiV3BlackForestLabsFlux3p1ImageEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3p1ImageEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1ImageEditRequest>;
             /** A recorded example. */
@@ -1601,7 +1611,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3BlackForestLabsFlux3p1VideoImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3p1VideoImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoImageToVideoRequest>;
             /** A recorded example. */
@@ -1612,7 +1622,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3BlackForestLabsFlux3p1VideoReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3p1VideoReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1623,7 +1633,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/text-to-video
            */
           textToVideo: {
-            (request: ApiV3BlackForestLabsFlux3p1VideoTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3p1VideoTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoTextToVideoRequest>;
             /** A recorded example. */
@@ -1634,7 +1644,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/video-edit
            */
           videoEdit: {
-            (request: ApiV3BlackForestLabsFlux3p1VideoVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3BlackForestLabsFlux3p1VideoVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoVideoEditRequest>;
             /** A recorded example. */
@@ -1649,7 +1659,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-omni-1.1-flash/text-to-video
            */
           textToVideo: {
-            (request: ApiV3GoogleGeminiOmni1p1FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleGeminiOmni1p1FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashTextToVideoRequest>;
             /** A recorded example. */
@@ -1660,7 +1670,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-omni-1.1-flash/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3GoogleGeminiOmni1p1FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleGeminiOmni1p1FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashImageToVideoRequest>;
             /** A recorded example. */
@@ -1671,7 +1681,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-omni-1.1-flash/video-edit
            */
           videoEdit: {
-            (request: ApiV3GoogleGeminiOmni1p1FlashVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleGeminiOmni1p1FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashVideoEditRequest>;
             /** A recorded example. */
@@ -1682,7 +1692,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-omni-1.1-flash/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1695,7 +1705,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-omni-1.2-flash/text-to-video
            */
           textToVideo: {
-            (request: ApiV3GoogleGeminiOmni1p2FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleGeminiOmni1p2FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p2FlashTextToVideoRequest>;
             /** A recorded example. */
@@ -1706,7 +1716,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-omni-1.2-flash/video-edit
            */
           videoEdit: {
-            (request: ApiV3GoogleGeminiOmni1p2FlashVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleGeminiOmni1p2FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p2FlashVideoEditRequest>;
             /** A recorded example. */
@@ -1717,7 +1727,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-omni-1.2-flash/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3GoogleGeminiOmni1p2FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleGeminiOmni1p2FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p2FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1730,7 +1740,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/nano-banana-2.1/text-to-image
            */
           textToImage: {
-            (request: ApiV3GoogleNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleNanoBanana2p1TextToImageRequest>;
             /** A recorded example. */
@@ -1741,7 +1751,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/nano-banana-2.1/edit
            */
           edit: {
-            (request: ApiV3GoogleNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleNanoBanana2p1EditRequest>;
             /** A recorded example. */
@@ -1754,7 +1764,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/nano-banana-3/text-to-image
            */
           textToImage: {
-            (request: ApiV3GoogleNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleNanoBanana3TextToImageRequest>;
             /** A recorded example. */
@@ -1765,7 +1775,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/nano-banana-3/edit
            */
           edit: {
-            (request: ApiV3GoogleNanoBanana3EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleNanoBanana3EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleNanoBanana3EditRequest>;
             /** A recorded example. */
@@ -1776,7 +1786,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/nano-banana-3/text-to-vector
            */
           textToVector: {
-            (request: ApiV3GoogleNanoBanana3TextToVectorRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleNanoBanana3TextToVectorRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleNanoBanana3TextToVectorRequest>;
             /** A recorded example. */
@@ -1787,7 +1797,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition
            */
           layerDecomposition: {
-            (request: ApiV3GoogleNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleNanoBanana3LayerDecompositionRequest>;
             /** A recorded example. */
@@ -1798,7 +1808,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/nano-banana-3/upscale
            */
           upscale: {
-            (request: ApiV3GoogleNanoBanana3UpscaleRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleNanoBanana3UpscaleRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleNanoBanana3UpscaleRequest>;
             /** A recorded example. */
@@ -1811,7 +1821,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/lyria-3-pro/music
            */
           music: {
-            (request: ApiV3GoogleLyria3ProMusicRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleLyria3ProMusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleLyria3ProMusicRequest>;
             /** A recorded example. */
@@ -1824,7 +1834,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/lyria-3.5/music
            */
           music: {
-            (request: ApiV3GoogleLyria3p5MusicRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleLyria3p5MusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleLyria3p5MusicRequest>;
             /** A recorded example. */
@@ -1837,7 +1847,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/lyria-4/music
            */
           music: {
-            (request: ApiV3GoogleLyria4MusicRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3GoogleLyria4MusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleLyria4MusicRequest>;
             /** A recorded example. */
@@ -1850,7 +1860,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech
            */
           textToSpeech: {
-            (request?: ApiV3GoogleGemini3p8FlashTextToSpeechRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiV3GoogleGemini3p8FlashTextToSpeechRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3GoogleGemini3p8FlashTextToSpeechRequest>;
             /** A recorded example. */
@@ -1865,7 +1875,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/x-ai/grok-imagine-video-v1.5/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3XAiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3XAiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3XAiGrokImagineVideoV1p5ImageToVideoRequest>;
             /** A recorded example. */
@@ -1876,7 +1886,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/x-ai/grok-imagine-video-v1.5/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3XAiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3XAiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3XAiGrokImagineVideoV1p5ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1889,7 +1899,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/x-ai/grok-imagine-image-v2.0/text-to-image
            */
           textToImage: {
-            (request: ApiV3XAiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3XAiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3XAiGrokImagineImageV2p0TextToImageRequest>;
             /** A recorded example. */
@@ -1904,7 +1914,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/wavespeed-ai/minimax-h3/video-edit
            */
           videoEdit: {
-            (request: ApiV3WavespeedAiMinimaxH3VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3WavespeedAiMinimaxH3VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3VideoEditRequest>;
             /** A recorded example. */
@@ -1915,7 +1925,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/wavespeed-ai/minimax-h3/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3WavespeedAiMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3WavespeedAiMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3ImageToVideoRequest>;
             /** A recorded example. */
@@ -1926,7 +1936,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/wavespeed-ai/minimax-h3/text-to-video
            */
           textToVideo: {
-            (request: ApiV3WavespeedAiMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3WavespeedAiMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3TextToVideoRequest>;
             /** A recorded example. */
@@ -1937,7 +1947,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/wavespeed-ai/minimax-h3/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3WavespeedAiMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3WavespeedAiMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1950,7 +1960,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/wavespeed-ai/minimax-h3-singularity/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3WavespeedAiMinimaxH3SingularityImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3WavespeedAiMinimaxH3SingularityImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3SingularityImageToVideoRequest>;
             /** A recorded example. */
@@ -1961,7 +1971,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/wavespeed-ai/minimax-h3-singularity/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3WavespeedAiMinimaxH3SingularityReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3WavespeedAiMinimaxH3SingularityReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3SingularityReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1975,7 +1985,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/runwayml/aleph-2
          */
         aleph2: {
-          (request: ApiV3RunwaymlAleph2Request, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3RunwaymlAleph2Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3RunwaymlAleph2Request>;
           /** A recorded example. */
@@ -1989,7 +1999,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3KwaivgiKlingV4p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0ImageToVideoRequest>;
             /** A recorded example. */
@@ -2000,7 +2010,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-extend
            */
           videoExtend: {
-            (request: ApiV3KwaivgiKlingV4p0VideoExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0VideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0VideoExtendRequest>;
             /** A recorded example. */
@@ -2011,7 +2021,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-edit
            */
           videoEdit: {
-            (request: ApiV3KwaivgiKlingV4p0VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0VideoEditRequest>;
             /** A recorded example. */
@@ -2022,7 +2032,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3KwaivgiKlingV4p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2033,7 +2043,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video
            */
           textToVideo: {
-            (request: ApiV3KwaivgiKlingV4p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0TextToVideoRequest>;
             /** A recorded example. */
@@ -2046,7 +2056,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3KwaivgiKlingV4p0FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashImageToVideoRequest>;
             /** A recorded example. */
@@ -2057,7 +2067,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/video-edit
            */
           videoEdit: {
-            (request: ApiV3KwaivgiKlingV4p0FlashVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashVideoEditRequest>;
             /** A recorded example. */
@@ -2068,7 +2078,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3KwaivgiKlingV4p0FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2079,7 +2089,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/text-to-video
            */
           textToVideo: {
-            (request: ApiV3KwaivgiKlingV4p0FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingV4p0FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashTextToVideoRequest>;
             /** A recorded example. */
@@ -2092,7 +2102,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-video-o3-pro/video-edit
            */
           videoEdit: {
-            (request: ApiV3KwaivgiKlingVideoO3ProVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingVideoO3ProVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingVideoO3ProVideoEditRequest>;
             /** A recorded example. */
@@ -2105,7 +2115,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/edit
            */
           edit: {
-            (request: ApiV3KwaivgiKlingImageV4p0EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingImageV4p0EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0EditRequest>;
             /** A recorded example. */
@@ -2116,7 +2126,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/image-set
            */
           imageSet: {
-            (request: ApiV3KwaivgiKlingImageV4p0ImageSetRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingImageV4p0ImageSetRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0ImageSetRequest>;
             /** A recorded example. */
@@ -2127,7 +2137,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/long-image
            */
           longImage: {
-            (request: ApiV3KwaivgiKlingImageV4p0LongImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingImageV4p0LongImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0LongImageRequest>;
             /** A recorded example. */
@@ -2138,7 +2148,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/text-to-image
            */
           textToImage: {
-            (request: ApiV3KwaivgiKlingImageV4p0TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3KwaivgiKlingImageV4p0TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0TextToImageRequest>;
             /** A recorded example. */
@@ -2153,7 +2163,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.6-flare/text-to-image
            */
           textToImage: {
-            (request: ApiV3OpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6FlareTextToImageRequest>;
             /** A recorded example. */
@@ -2164,7 +2174,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.6-flare/edit
            */
           edit: {
-            (request: ApiV3OpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6FlareEditRequest>;
             /** A recorded example. */
@@ -2177,7 +2187,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.6-sunburst/text-to-image
            */
           textToImage: {
-            (request: ApiV3OpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6SunburstTextToImageRequest>;
             /** A recorded example. */
@@ -2188,7 +2198,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.6-sunburst/edit
            */
           edit: {
-            (request: ApiV3OpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6SunburstEditRequest>;
             /** A recorded example. */
@@ -2201,7 +2211,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.5-sunburst/text-to-image
            */
           textToImage: {
-            (request: ApiV3OpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5SunburstTextToImageRequest>;
             /** A recorded example. */
@@ -2212,7 +2222,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.5-sunburst/edit
            */
           edit: {
-            (request: ApiV3OpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5SunburstEditRequest>;
             /** A recorded example. */
@@ -2225,7 +2235,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.5-flare/text-to-image
            */
           textToImage: {
-            (request: ApiV3OpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5FlareTextToImageRequest>;
             /** A recorded example. */
@@ -2236,7 +2246,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2.5-flare/edit
            */
           edit: {
-            (request: ApiV3OpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5FlareEditRequest>;
             /** A recorded example. */
@@ -2249,7 +2259,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2/text-to-image
            */
           textToImage: {
-            (request: ApiV3OpenaiGptImage2TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2TextToImageRequest>;
             /** A recorded example. */
@@ -2260,7 +2270,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/openai/gpt-image-2/edit
            */
           edit: {
-            (request: ApiV3OpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3OpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3OpenaiGptImage2EditRequest>;
             /** A recorded example. */
@@ -2275,7 +2285,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/pruna-ai/p-video-2-pro/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3PrunaAiPVideo2ProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3PrunaAiPVideo2ProImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3PrunaAiPVideo2ProImageToVideoRequest>;
             /** A recorded example. */
@@ -2290,7 +2300,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/sand-ai/magi-2/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3SandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3SandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3SandAiMagi2ImageToVideoRequest>;
             /** A recorded example. */
@@ -2301,7 +2311,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/sand-ai/magi-2/text-to-video
            */
           textToVideo: {
-            (request: ApiV3SandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3SandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3SandAiMagi2TextToVideoRequest>;
             /** A recorded example. */
@@ -2312,7 +2322,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/sand-ai/magi-2/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3SandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3SandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3SandAiMagi2ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2327,7 +2337,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/skywork-ai/skyreels-v4/text-to-video
            */
           textToVideo: {
-            (request: ApiV3SkyworkAiSkyreelsV4TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3SkyworkAiSkyreelsV4TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3SkyworkAiSkyreelsV4TextToVideoRequest>;
             /** A recorded example. */
@@ -2338,7 +2348,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/skywork-ai/skyreels-v4/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3SkyworkAiSkyreelsV4ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3SkyworkAiSkyreelsV4ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3SkyworkAiSkyreelsV4ImageToVideoRequest>;
             /** A recorded example. */
@@ -2349,7 +2359,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/skywork-ai/skyreels-v4/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3SkyworkAiSkyreelsV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3SkyworkAiSkyreelsV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3SkyworkAiSkyreelsV4ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2364,7 +2374,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/microsoft/mai-image-2.7/edit
            */
           edit: {
-            (request: ApiV3MicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7EditRequest>;
             /** A recorded example. */
@@ -2375,7 +2385,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/microsoft/mai-image-2.7/text-to-image
            */
           textToImage: {
-            (request: ApiV3MicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7TextToImageRequest>;
             /** A recorded example. */
@@ -2388,7 +2398,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/microsoft/mai-image-2.7-flash/edit
            */
           edit: {
-            (request: ApiV3MicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7FlashEditRequest>;
             /** A recorded example. */
@@ -2399,7 +2409,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/microsoft/mai-image-2.7-flash/text-to-image
            */
           textToImage: {
-            (request: ApiV3MicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7FlashTextToImageRequest>;
             /** A recorded example. */
@@ -2413,7 +2423,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/elevenlabs/eleven-v4
          */
         elevenV4: {
-          (request: ApiV3ElevenlabsElevenV4Request, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3ElevenlabsElevenV4Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ElevenlabsElevenV4Request>;
           /** A recorded example. */
@@ -2424,7 +2434,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo
          */
         elevenV4Turbo: {
-          (request: ApiV3ElevenlabsElevenV4TurboRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3ElevenlabsElevenV4TurboRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ElevenlabsElevenV4TurboRequest>;
           /** A recorded example. */
@@ -2435,7 +2445,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/elevenlabs/music
          */
         music: {
-          (request: ApiV3ElevenlabsMusicRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3ElevenlabsMusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ElevenlabsMusicRequest>;
           /** A recorded example. */
@@ -2446,7 +2456,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/elevenlabs/music-v2
          */
         musicV2: {
-          (request: ApiV3ElevenlabsMusicV2Request, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3ElevenlabsMusicV2Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ElevenlabsMusicV2Request>;
           /** A recorded example. */
@@ -2457,7 +2467,7 @@ export type WaveSpeedProvider = {
          * @see https://wavespeed.ai/models/elevenlabs/scribe-v3
          */
         scribeV3: {
-          (request: ApiV3ElevenlabsScribeV3Request, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3ElevenlabsScribeV3Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ElevenlabsScribeV3Request>;
           /** A recorded example. */
@@ -2471,7 +2481,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm
            */
           generateBgm: {
-            (request: ApiV3MurekaAiMurekaV9GenerateBgmRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MurekaAiMurekaV9GenerateBgmRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9GenerateBgmRequest>;
             /** A recorded example. */
@@ -2482,7 +2492,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-song
            */
           generateSong: {
-            (request: ApiV3MurekaAiMurekaV9GenerateSongRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MurekaAiMurekaV9GenerateSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9GenerateSongRequest>;
             /** A recorded example. */
@@ -2495,7 +2505,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm
            */
           generateBgm: {
-            (request: ApiV3MurekaAiMurekaV9p5GenerateBgmRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MurekaAiMurekaV9p5GenerateBgmRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p5GenerateBgmRequest>;
             /** A recorded example. */
@@ -2506,7 +2516,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song
            */
           generateSong: {
-            (request: ApiV3MurekaAiMurekaV9p5GenerateSongRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MurekaAiMurekaV9p5GenerateSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p5GenerateSongRequest>;
             /** A recorded example. */
@@ -2517,7 +2527,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song
            */
           promptToSong: {
-            (request?: ApiV3MurekaAiMurekaV9p5PromptToSongRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiV3MurekaAiMurekaV9p5PromptToSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p5PromptToSongRequest>;
             /** A recorded example. */
@@ -2532,7 +2542,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/pixverse/pixverse-v7/image-to-video
            */
           imageToVideo: {
-            (request: ApiV3PixversePixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3PixversePixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3PixversePixverseV7ImageToVideoRequest>;
             /** A recorded example. */
@@ -2543,7 +2553,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/pixverse/pixverse-v7/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3PixversePixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3PixversePixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3PixversePixverseV7ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2554,7 +2564,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/pixverse/pixverse-v7/text-to-video
            */
           textToVideo: {
-            (request: ApiV3PixversePixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3PixversePixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3PixversePixverseV7TextToVideoRequest>;
             /** A recorded example. */
@@ -2569,7 +2579,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/meta/muse-image-2/text-to-image
            */
           textToImage: {
-            (request: ApiV3MetaMuseImage2TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MetaMuseImage2TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MetaMuseImage2TextToImageRequest>;
             /** A recorded example. */
@@ -2582,7 +2592,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/meta/muse-video-2/text-to-video
            */
           textToVideo: {
-            (request: ApiV3MetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MetaMuseVideo2TextToVideoRequest>;
             /** A recorded example. */
@@ -2593,7 +2603,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/meta/muse-video-2/reference-to-video
            */
           referenceToVideo: {
-            (request: ApiV3MetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MetaMuseVideo2ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2604,7 +2614,7 @@ export type WaveSpeedProvider = {
            * @see https://wavespeed.ai/models/meta/muse-video-2/video-edit
            */
           videoEdit: {
-            (request: ApiV3MetaMuseVideo2VideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3MetaMuseVideo2VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MetaMuseVideo2VideoEditRequest>;
             /** A recorded example. */

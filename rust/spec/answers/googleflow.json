@@ -1,0 +1,32 @@
+{"answers":{
+"DELETE v1.accounts":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.accounts":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.accounts":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.accounts.captchaProviders":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.accounts.captchaProviders":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.accounts.captchaStats":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.accounts.retrieve":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.assets":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.assets.retrieve":[{"gives":"Promise<GoogleFlowResponse>"}],
+"DELETE v1.characters":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.characters":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.characters":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.characters.retrieve":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.images":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.images.upscale":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.jobs":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.jobs.retrieve":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.videos":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.videos.concatenate":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.videos.extend":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.videos.gif":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.videos.upscale":[{"gives":"Promise<GoogleFlowResponse>"}],
+"DELETE v1.voices":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.voices":[{"gives":"Promise<GoogleFlowResponse>"}],
+"POST v1.voices":[{"gives":"Promise<GoogleFlowResponse>"}],
+"GET v1.voices.retrieve":[{"gives":"Promise<GoogleFlowResponse>"}]
+},
+"types":{
+"GoogleFlowResponse":"export interface GoogleFlowResponse {\n  [key: string]: unknown;\n}"
+},
+"inner":[]}

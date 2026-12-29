@@ -17,6 +17,139 @@ import type {
   XaiSttSessionOptions,
 } from "./realtime.js";
 import type * as zod from "./zod.js";
+import type {
+  XaiApiKeyInfo,
+  XaiBatch,
+  XaiBatchListResponse,
+  XaiBatchRequestListResponse,
+  XaiBatchResultListResponse,
+  XaiBillingPostpaidInvoicePreviewResponse,
+  XaiBillingPostpaidSpendingLimitsResponse,
+  XaiBillingPrepaidBalanceResponse,
+  XaiBillingUsageResponse,
+  XaiChatResponse,
+  XaiCollection,
+  XaiCollectionListResponse,
+  XaiCustomVoice,
+  XaiCustomVoiceDeleteResponse,
+  XaiCustomVoiceListResponse,
+  XaiDeferredChatCompletionResult,
+  XaiDocument,
+  XaiDocumentListResponse,
+  XaiDocumentSearchResponse,
+  XaiFileListResponse,
+  XaiFileObject,
+  XaiFilePublicUrlResponse,
+  XaiFilePublicUrlRevokeResponse,
+  XaiGrokImagineVideo15ImageToVideoResponse,
+  XaiImageDeferredResult,
+  XaiImageGenerationModel,
+  XaiImageGenerationModelListResponse,
+  XaiImageResponse,
+  XaiLanguageModel,
+  XaiLanguageModelListResponse,
+  XaiManagementApiKeyListResponse,
+  XaiModel,
+  XaiModelListResponse,
+  XaiRealtimeClientSecretResponse,
+  XaiResponseCompactResponse,
+  XaiResponseDeleteResponse,
+  XaiResponseResponse,
+  XaiSttResponse,
+  XaiTokenizeTextResponse,
+  XaiVideoAsyncResponse,
+  XaiVideoGenerationModel,
+  XaiVideoGenerationModelListResponse,
+  XaiVideoResult,
+} from "./answers.js";
+export type {
+  XaiApiKeyInfo,
+  XaiBatch,
+  XaiBatchListResponse,
+  XaiBatchRequestListResponse,
+  XaiBatchRequestMetadata,
+  XaiBatchResultItem,
+  XaiBatchResultListResponse,
+  XaiBatchState,
+  XaiBillingBalanceChangeOrigin,
+  XaiBillingInvoiceLine,
+  XaiBillingPaymentProcessor,
+  XaiBillingPostpaidInvoicePreviewResponse,
+  XaiBillingPostpaidSpendingLimitsResponse,
+  XaiBillingPrepaidBalanceChange,
+  XaiBillingPrepaidBalanceResponse,
+  XaiBillingTopupStatus,
+  XaiBillingUsageDataPoint,
+  XaiBillingUsageResponse,
+  XaiBillingUsageTimeSeries,
+  XaiChatChoice,
+  XaiChatResponse,
+  XaiChunkConfiguration,
+  XaiCollection,
+  XaiCollectionListResponse,
+  XaiCustomVoice,
+  XaiCustomVoiceDeleteResponse,
+  XaiCustomVoiceListResponse,
+  XaiDeferredChatCompletionResult,
+  XaiDocument,
+  XaiDocumentFileMetadata,
+  XaiDocumentListResponse,
+  XaiDocumentSearchMatch,
+  XaiDocumentSearchResponse,
+  XaiFieldDefinition,
+  XaiFileListResponse,
+  XaiFileObject,
+  XaiFilePublicUrlResponse,
+  XaiFilePublicUrlRevokeResponse,
+  XaiGeneratedImage,
+  XaiGrokImagineVideo15ImageToVideoResponse,
+  XaiImageDeferredResult,
+  XaiImageFileOutput,
+  XaiImageGenerationModel,
+  XaiImageGenerationModelListResponse,
+  XaiImageResponse,
+  XaiImageUsage,
+  XaiLanguageModel,
+  XaiLanguageModelListResponse,
+  XaiManagementApiKey,
+  XaiManagementApiKeyListResponse,
+  XaiModel,
+  XaiModelListResponse,
+  XaiRealtimeClientSecretResponse,
+  XaiResponseAnnotation,
+  XaiResponseCompactResponse,
+  XaiResponseCompactUsage,
+  XaiResponseDeleteResponse,
+  XaiResponseFileSearchCallItem,
+  XaiResponseFunctionCallItem,
+  XaiResponseOutputContent,
+  XaiResponseOutputItem,
+  XaiResponseOutputMessage,
+  XaiResponseOutputText,
+  XaiResponseReasoning,
+  XaiResponseReasoningItem,
+  XaiResponseReasoningSummaryText,
+  XaiResponseRefusal,
+  XaiResponseResponse,
+  XaiResponseTextFormat,
+  XaiResponseTool,
+  XaiResponseUsage,
+  XaiResponseWebSearchCallItem,
+  XaiSttChannel,
+  XaiSttResponse,
+  XaiSttWord,
+  XaiToken,
+  XaiTokenizeTextResponse,
+  XaiToolCall,
+  XaiUsage,
+  XaiUsdCents,
+  XaiVideoAsyncResponse,
+  XaiVideoData,
+  XaiVideoGenerationModel,
+  XaiVideoGenerationModelListResponse,
+  XaiVideoResult,
+  XaiVideoUsage,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -140,7 +273,7 @@ export type XaiProvider = {
        * @see https://docs.x.ai/docs/api-reference
        */
       responses: {
-        (request: PostV1ResponsesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1ResponsesRequest, signal?: AbortSignal): Promise<XaiResponseResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1ResponsesRequest>;
         /** A recorded example. */
@@ -151,7 +284,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         compact: {
-          (request: PostV1ResponsesCompactRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ResponsesCompactRequest, signal?: AbortSignal): Promise<XaiResponseCompactResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ResponsesCompactRequest>;
           /** A recorded example. */
@@ -164,7 +297,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         completions: {
-          (request: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<XaiChatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ChatCompletionsRequest>;
           /** A recorded example. */
@@ -177,7 +310,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/developers/rest-api-reference/inference/images
          */
         generations: {
-          (request: PostV1ImagesGenerationsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ImagesGenerationsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ImagesGenerationsRequest>;
           /** A recorded example. */
@@ -188,7 +321,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/developers/rest-api-reference/inference/images
          */
         edits: {
-          (request: PostV1ImagesEditsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ImagesEditsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ImagesEditsRequest>;
           /** A recorded example. */
@@ -201,7 +334,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         generations: {
-          (request?: PostV1VideosGenerationsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+          (request?: PostV1VideosGenerationsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiVideoAsyncResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1VideosGenerationsRequest>;
           /** A recorded example. */
@@ -212,7 +345,7 @@ export type XaiProvider = {
            * @see https://docs.x.ai/developers/model-capabilities/video/image-to-video
            */
           imageToVideo: {
-            (request?: PostV1VideosGenerationsImageToVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<unknown>;
+            (request?: PostV1VideosGenerationsImageToVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiGrokImagineVideo15ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostV1VideosGenerationsImageToVideoRequest>;
           };
@@ -222,7 +355,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         edits: {
-          (request: PostV1VideosEditsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1VideosEditsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiVideoAsyncResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1VideosEditsRequest>;
           /** A recorded example. */
@@ -233,7 +366,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         extensions: {
-          (request: PostV1VideosExtensionsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1VideosExtensionsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiVideoAsyncResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1VideosExtensionsRequest>;
           /** A recorded example. */
@@ -245,7 +378,7 @@ export type XaiProvider = {
        * @see https://docs.x.ai/docs/api-reference
        */
       files: {
-        (file: FileInput, filename: string, purpose?: string, signal?: AbortSignal): Promise<Json>;
+        (file: FileInput, filename: string, purpose?: string, signal?: AbortSignal): Promise<XaiFileObject>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1FilesRequest>;
       } & {
@@ -254,7 +387,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/developers/files/public-urls
          */
         publicUrl: {
-          (fileId: string, request?: PostV1FilesPublicUrlRequest, signal?: AbortSignal): Promise<Json>;
+          (fileId: string, request?: PostV1FilesPublicUrlRequest, signal?: AbortSignal): Promise<XaiFilePublicUrlResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1FilesPublicUrlRequest>;
           /** A recorded example. */
@@ -265,7 +398,7 @@ export type XaiProvider = {
            * @see https://docs.x.ai/developers/files/public-urls
            */
           revoke: {
-            (fileId: string, signal?: AbortSignal): Promise<Json>;
+            (fileId: string, signal?: AbortSignal): Promise<XaiFilePublicUrlRevokeResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -276,7 +409,7 @@ export type XaiProvider = {
        * @see https://docs.x.ai/docs/api-reference
        */
       batches: {
-        (request: PostV1BatchesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1BatchesRequest, signal?: AbortSignal): Promise<XaiBatch>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1BatchesRequest>;
         /** A recorded example. */
@@ -287,7 +420,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         cancel: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<XaiBatch>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -309,7 +442,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         search: {
-          (request: PostV1DocumentsSearchRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1DocumentsSearchRequest, signal?: AbortSignal): Promise<XaiDocumentSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1DocumentsSearchRequest>;
           /** A recorded example. */
@@ -321,7 +454,7 @@ export type XaiProvider = {
        * @see https://docs.x.ai/docs/api-reference
        */
       tokenizeText: {
-        (request: PostV1TokenizeTextRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1TokenizeTextRequest, signal?: AbortSignal): Promise<XaiTokenizeTextResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1TokenizeTextRequest>;
         /** A recorded example. */
@@ -333,7 +466,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         clientSecrets: {
-          (request?: PostV1RealtimeClientSecretsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: PostV1RealtimeClientSecretsRequest, signal?: AbortSignal): Promise<XaiRealtimeClientSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1RealtimeClientSecretsRequest>;
           /** A recorded example. */
@@ -356,7 +489,7 @@ export type XaiProvider = {
        * @see https://docs.x.ai/developers/model-capabilities/audio/speech-to-text
        */
       stt: {
-        (request?: PostV1SttRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: PostV1SttRequest, signal?: AbortSignal): Promise<XaiSttResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1SttRequest>;
       };
@@ -365,7 +498,7 @@ export type XaiProvider = {
        * @see https://docs.x.ai/developers/model-capabilities/audio/custom-voices
        */
       customVoices: {
-        (request: PostV1CustomVoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1CustomVoicesRequest, signal?: AbortSignal): Promise<XaiCustomVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1CustomVoicesRequest>;
       };
@@ -377,7 +510,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         collections: {
-          (request: PostManagementApiV1CollectionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostManagementApiV1CollectionsRequest, signal?: AbortSignal): Promise<XaiCollection>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostManagementApiV1CollectionsRequest>;
           /** A recorded example. */
@@ -402,7 +535,7 @@ export type XaiProvider = {
              * @see https://docs.x.ai/developers/rest-api-reference/management/billing
              */
             usage: {
-              (teamId: string, request: PostManagementApiV1BillingTeamsUsageRequest, signal?: AbortSignal): Promise<Json>;
+              (teamId: string, request: PostManagementApiV1BillingTeamsUsageRequest, signal?: AbortSignal): Promise<XaiBillingUsageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostManagementApiV1BillingTeamsUsageRequest>;
             };
@@ -418,14 +551,14 @@ export type XaiProvider = {
        * @see https://docs.x.ai/developers/rest-api-reference/inference/other
        */
       apiKey: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<XaiApiKeyInfo>;
       };
       /**
        * `GET https://api.x.ai/v1/responses/{id}`
        * @see https://docs.x.ai/docs/api-reference
        */
       responses: {
-        (id: string, signal?: AbortSignal): Promise<Json>;
+        (id: string, signal?: AbortSignal): Promise<XaiResponseResponse>;
       };
       chat: {
         /**
@@ -433,7 +566,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         deferredCompletion: {
-          (requestId: string, signal?: AbortSignal): Promise<Json>;
+          (requestId: string, signal?: AbortSignal): Promise<XaiDeferredChatCompletionResult>;
         };
       };
       /**
@@ -441,22 +574,22 @@ export type XaiProvider = {
        * @see https://docs.x.ai/docs/api-reference
        */
       videos: {
-        (requestId: string, signal?: AbortSignal): Promise<Json>;
+        (requestId: string, signal?: AbortSignal): Promise<XaiVideoResult>;
       };
       /**
        * `GET https://api.x.ai/v1/images/{requestId}`
        * @see https://docs.x.ai/developers/rest-api-reference/inference/images
        */
       images: {
-        (requestId: string, signal?: AbortSignal): Promise<Json>;
+        (requestId: string, signal?: AbortSignal): Promise<XaiImageDeferredResult>;
       };
       /**
        * `GET https://api.x.ai/v1/files{query}`
        * @see https://docs.x.ai/docs/api-reference
        */
       files: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (fileId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiFileListResponse>;
+        (fileId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiFileObject>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -473,54 +606,54 @@ export type XaiProvider = {
        * @see https://docs.x.ai/docs/api-reference
        */
       models: {
-        (signal?: AbortSignal): Promise<Json>;
-        (modelId: string, signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<XaiModelListResponse | XaiModel>;
+        (modelId: string, signal?: AbortSignal): Promise<XaiModelListResponse | XaiModel>;
       };
       /**
        * `GET https://api.x.ai/v1/language-models`
        * @see https://docs.x.ai/docs/api-reference
        */
       languageModels: {
-        (signal?: AbortSignal): Promise<Json>;
-        (modelId: string, signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<XaiLanguageModelListResponse | XaiLanguageModel>;
+        (modelId: string, signal?: AbortSignal): Promise<XaiLanguageModelListResponse | XaiLanguageModel>;
       };
       /**
        * `GET https://api.x.ai/v1/image-generation-models`
        * @see https://docs.x.ai/docs/api-reference
        */
       imageGenerationModels: {
-        (signal?: AbortSignal): Promise<Json>;
-        (modelId: string, signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<XaiImageGenerationModelListResponse | XaiImageGenerationModel>;
+        (modelId: string, signal?: AbortSignal): Promise<XaiImageGenerationModelListResponse | XaiImageGenerationModel>;
       };
       /**
        * `GET https://api.x.ai/v1/video-generation-models`
        * @see https://docs.x.ai/docs/api-reference
        */
       videoGenerationModels: {
-        (signal?: AbortSignal): Promise<Json>;
-        (modelId: string, signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<XaiVideoGenerationModelListResponse | XaiVideoGenerationModel>;
+        (modelId: string, signal?: AbortSignal): Promise<XaiVideoGenerationModelListResponse | XaiVideoGenerationModel>;
       };
       /**
        * `GET https://api.x.ai/v1/batches{query}`
        * @see https://docs.x.ai/docs/api-reference
        */
       batches: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiBatchListResponse | XaiBatch>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiBatchListResponse | XaiBatch>;
       } & {
         /**
          * `GET https://api.x.ai/v1/batches/{batchId}/requests{query}`
          * @see https://docs.x.ai/docs/api-reference
          */
         requests: {
-          (batchId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiBatchRequestListResponse>;
         };
         /**
          * `GET https://api.x.ai/v1/batches/{batchId}/results{query}`
          * @see https://docs.x.ai/docs/api-reference
          */
         results: {
-          (batchId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiBatchResultListResponse>;
         };
       };
       /**
@@ -528,8 +661,8 @@ export type XaiProvider = {
        * @see https://docs.x.ai/developers/model-capabilities/audio/custom-voices
        */
       customVoices: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (voiceId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiCustomVoiceListResponse | XaiCustomVoice>;
+        (voiceId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiCustomVoiceListResponse | XaiCustomVoice>;
       } & {
         /**
          * `GET https://api.x.ai/v1/custom-voices/{voiceId}/audio`
@@ -547,23 +680,25 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         collections: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiCollectionListResponse | XaiCollection>;
+          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiCollectionListResponse | XaiCollection>;
         } & {
           /**
            * `GET https://management-api.x.ai/v1/collections/{collectionId}/documents{query}`
            * @see https://docs.x.ai/docs/api-reference
            */
           documents: {
-            (collectionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-            (collectionId: string, fileId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (collectionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiDocumentListResponse | XaiDocument>;
+            (collectionId: string, fileId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiDocumentListResponse | XaiDocument>;
           } & {
             /**
              * `GET https://management-api.x.ai/v1/collections/{collectionId}/documents:batchGet{query}`
              * @see https://docs.x.ai/docs/api-reference
              */
             batchGet: {
-              (collectionId: string, fileIds: string[], signal?: AbortSignal): Promise<Json>;
+              (collectionId: string, fileIds: string[], signal?: AbortSignal): Promise<{
+                documents: XaiDocument[];
+              }>;
             };
           };
         };
@@ -575,7 +710,7 @@ export type XaiProvider = {
                * @see https://docs.x.ai/developers/rest-api-reference/management/billing
                */
               balance: {
-                (teamId: string, signal?: AbortSignal): Promise<Json>;
+                (teamId: string, signal?: AbortSignal): Promise<XaiBillingPrepaidBalanceResponse>;
               };
             };
             postpaid: {
@@ -585,7 +720,7 @@ export type XaiProvider = {
                  * @see https://docs.x.ai/developers/rest-api-reference/management/billing
                  */
                 preview: {
-                  (teamId: string, signal?: AbortSignal): Promise<Json>;
+                  (teamId: string, signal?: AbortSignal): Promise<XaiBillingPostpaidInvoicePreviewResponse>;
                 };
               };
               /**
@@ -593,7 +728,7 @@ export type XaiProvider = {
                * @see https://docs.x.ai/developers/rest-api-reference/management/billing
                */
               spendingLimits: {
-                (teamId: string, signal?: AbortSignal): Promise<Json>;
+                (teamId: string, signal?: AbortSignal): Promise<XaiBillingPostpaidSpendingLimitsResponse>;
               };
             };
           };
@@ -606,7 +741,7 @@ export type XaiProvider = {
            * @see https://docs.x.ai/developers/rest-api-reference/management/auth
            */
           apiKeys: {
-            (teamId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (teamId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<XaiManagementApiKeyListResponse>;
           };
         };
       };
@@ -619,21 +754,24 @@ export type XaiProvider = {
        * @see https://docs.x.ai/docs/api-reference
        */
       responses: {
-        (id: string, signal?: AbortSignal): Promise<Json>;
+        (id: string, signal?: AbortSignal): Promise<XaiResponseDeleteResponse>;
       };
       /**
        * `DELETE https://api.x.ai/v1/files/{fileId}`
        * @see https://docs.x.ai/docs/api-reference
        */
       files: {
-        (fileId: string, signal?: AbortSignal): Promise<Json>;
+        (fileId: string, signal?: AbortSignal): Promise<{
+          id: string;
+          deleted: boolean;
+        }>;
       };
       /**
        * `DELETE https://api.x.ai/v1/custom-voices/{voiceId}`
        * @see https://docs.x.ai/developers/model-capabilities/audio/custom-voices
        */
       customVoices: {
-        (voiceId: string, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, signal?: AbortSignal): Promise<XaiCustomVoiceDeleteResponse>;
       };
     };
     managementApi: {
@@ -664,7 +802,7 @@ export type XaiProvider = {
          * @see https://docs.x.ai/docs/api-reference
          */
         collections: {
-          (collectionId: string, request?: PutManagementApiV1CollectionsRequest, signal?: AbortSignal): Promise<Json>;
+          (collectionId: string, request?: PutManagementApiV1CollectionsRequest, signal?: AbortSignal): Promise<XaiCollection>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PutManagementApiV1CollectionsRequest>;
           /** A recorded example. */
@@ -680,7 +818,7 @@ export type XaiProvider = {
        * @see https://docs.x.ai/developers/model-capabilities/audio/custom-voices
        */
       customVoices: {
-        (voiceId: string, request?: PatchV1CustomVoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, request?: PatchV1CustomVoicesRequest, signal?: AbortSignal): Promise<XaiCustomVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PatchV1CustomVoicesRequest>;
       };

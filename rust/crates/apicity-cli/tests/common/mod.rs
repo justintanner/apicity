@@ -8,10 +8,10 @@
 //! loud failure, never a skip.
 //!
 //! Every run gets a sandbox of its own: an empty `HOME`, an empty working
-//! directory and an empty `TMPDIR`. The environment is cleared; `PATH` is
-//! `/usr/bin:/bin`, so no credential helper (`op`), agent CLI (`claude`,
-//! `codex`) or other tool installed on this machine can be reached, and Node
-//! is started by its absolute path.
+//! directory and an empty `TMPDIR`. The environment is cleared. Only the
+//! sandbox's `bin/` is on `PATH`, even when a fixture is missing or cannot
+//! be executed. Scripts bring their own links to the utilities they need.
+//! Node is started by its absolute path.
 //!
 //! Every run is also inside a network jail (see [`jail`]): only this
 //! machine's own addresses can be reached, so a CLI can talk to the test's
@@ -44,16 +44,12 @@ use std::fs;
 use std::io::Read;
 use std::num::NonZeroUsize;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::{symlink, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Condvar, Mutex, OnceLock};
 use std::thread;
-
-/// The `PATH` both CLIs run under. It holds the system tools and nothing
-/// installed for a user.
-pub const SAFE_PATH: &str = "/usr/bin:/bin";
 
 /// The macOS sandbox profile both CLIs run under: every outbound connection
 /// is refused except to this machine itself. Name lookups go through a local
@@ -201,8 +197,8 @@ pub fn rust_bin() -> &'static Path {
     Path::new(env!("CARGO_BIN_EXE_apicity"))
 }
 
-/// One run's private directories: `home`, `work` (the working directory) and
-/// `tmp`, removed when the sandbox is dropped.
+/// One run's private directories: `bin`, `home`, `work` (the working directory)
+/// and `tmp`, removed when the sandbox is dropped.
 pub struct Sandbox {
     pub root: PathBuf,
     /// The origin of the case's local server, when it has one.
@@ -222,7 +218,7 @@ impl Sandbox {
             SANDBOX_COUNTER.fetch_add(1, Ordering::SeqCst)
         ));
         let _ = fs::remove_dir_all(&root);
-        for name in ["home", "work", "tmp"] {
+        for name in ["bin", "home", "work", "tmp"] {
             fs::create_dir_all(root.join(name)).expect("a sandbox directory must be creatable");
         }
         Self { root, server: None }
@@ -245,6 +241,24 @@ impl Sandbox {
 
     pub fn tmp(&self) -> PathBuf {
         self.root.join("tmp")
+    }
+
+    /// Reject a ':' in the temporary directory that would add a PATH entry.
+    pub fn search_path(&self) -> String {
+        std::env::join_paths([self.root.join("bin")])
+            .expect("the sandbox must be a single PATH entry")
+            .into_string()
+            .expect("the sandbox path must be UTF-8")
+    }
+
+    /// Put individual utilities on PATH without exposing their neighbours.
+    pub fn link_tools(&self, tools: &[&str]) {
+        for tool in tools {
+            let source = Path::new(tool);
+            assert!(source.is_absolute() && source.is_file(), "missing {tool}");
+            let name = source.file_name().expect("a utility has a name");
+            symlink(source, self.root.join("bin").join(name)).expect("a fixture tool must link");
+        }
     }
 
     /// `{sandbox}` in an argument, a variable or a file's content stands for
@@ -342,6 +356,8 @@ pub struct Case {
     /// Files to write into the sandbox before the run: path below the
     /// sandbox root, content.
     pub files: Vec<(String, Vec<u8>)>,
+    /// Absolute paths to utilities used by the case's scripts.
+    pub tools: Vec<&'static str>,
     /// What plain files cannot express (links, modes, pipes), done after
     /// they are written. It is given the sandbox root.
     pub arrange: Option<fn(&Path)>,
@@ -364,6 +380,11 @@ pub fn line(text: &str) -> Case {
 }
 
 impl Case {
+    pub fn tools(mut self, paths: &[&'static str]) -> Self {
+        self.tools.extend_from_slice(paths);
+        self
+    }
+
     pub fn env(mut self, name: &str, value: &str) -> Self {
         self.env.push((name.to_string(), value.to_string()));
         self
@@ -452,6 +473,7 @@ fn write_case_files(case: &Case, sandbox: &Sandbox) {
             make_executable(&target);
         }
     }
+    sandbox.link_tools(&case.tools);
     if let Some(arrange) = case.arrange {
         arrange(&sandbox.root);
     }
@@ -500,9 +522,10 @@ fn environment(case: &Case, sandbox: &Sandbox) -> Vec<(String, String)> {
     let mut env = vec![
         ("HOME".to_string(), path_of(sandbox.home())),
         ("TMPDIR".to_string(), path_of(sandbox.tmp())),
-        ("PATH".to_string(), SAFE_PATH.to_string()),
+        ("PATH".to_string(), sandbox.search_path()),
     ];
     for (name, value) in &case.env {
+        assert_ne!(name, "PATH", "put fixture programs in the sandbox's bin/");
         env.retain(|(known, _)| known != name);
         env.push((name.clone(), sandbox.expand(value)));
     }

@@ -57,8 +57,35 @@ fn with_claude(case: Case, script: &str) -> Case {
     let program = format!(
         "#!/bin/sh\nrecord=\"{{sandbox}}/{PLUGINS}\"\necho \"claude $*\" >> \"{{sandbox}}/claude.log\"\n{script}\n"
     );
-    case.env("PATH", "{sandbox}/bin:/usr/bin:/bin")
+    case.tools(&["/bin/mkdir", "/usr/bin/dirname", "/bin/rm"])
         .file("bin/claude", &program)
+}
+
+/// An absent or non-executable fixture must never fall through to a real
+/// helper. Check the search path without trying to start anything on it.
+#[test]
+fn both_clis_search_only_the_sandbox_for_helpers() {
+    let sandbox = common::Sandbox::new();
+    for case in [
+        line("doctor"),
+        with_op(line("doctor"), "[]"),
+        with_claude(line("setup claude"), ""),
+    ] {
+        for cli in [Cli::TypeScript, Cli::Rust] {
+            let command = common::command_for(cli, &case, &sandbox);
+            let path = command
+                .get_envs()
+                .find(|(name, _)| *name == "PATH")
+                .and_then(|(_, value)| value)
+                .expect("an unset PATH can fall back to the system directories");
+            assert_eq!(
+                std::env::split_paths(path).collect::<Vec<_>>(),
+                [sandbox.root.join("bin")],
+                "{cli:?} {}",
+                case.label()
+            );
+        }
+    }
 }
 
 /// Installs the plugin the way Claude Code records it.

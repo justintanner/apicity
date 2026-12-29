@@ -3715,7 +3715,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "GET v1.models.pricing",
       "GET v1.models.requests.byEndpoint",
       "DELETE v1.models.requests.payloads",
-      "GET v1.models.requests.payloads",
       "GET v1.models.usage",
       "GET v1.serverless.apps.queue",
       "POST v1.serverless.logs.stream",

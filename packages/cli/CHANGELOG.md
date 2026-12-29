@@ -100,6 +100,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- No longer lists fal `GET v1.models.requests.payloads`, which sent DELETE and so erased the stored input and output of a request for good. To erase them, pass `--method DELETE`. Without it, `apicity fal v1.models.requests.payloads` still exits `ambiguous` and sends nothing (ac-1fu8xu).
+
 - `kie api.v1.jobs.recordInfo` now saves each segment mask once. The path appears beside its `maskUrl` as `maskUrl_savedTo` and in `resultJson_savedTo` when the link appears in `resultJson` (ac-9r8m2q).
 
 - X media status accepts `--mediaId 123` or `--data '{"media_id":"123"}'`. xAI batchGet accepts `--data '{"fileIds":["f1","f2"]}'`. Bare JSON strings and arrays still work for these calls. Quote the X ID in JSON. The ElevenLabs RAG overview takes no ID. Use `.ragIndex.get --documentationId` for a single document. Discovery lists additional arguments in `dataParams`. The CLI rejects unexpected request bodies before sending anything (ac-za4kjn).

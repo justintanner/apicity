@@ -6,7 +6,8 @@
  *   // Docs: <docsUrl>
  *
  * Exits non-zero if any endpoint is missing the comment, has malformed lines,
- * or has a docs URL whose hostname isn't on the per-provider allow-list.
+ * has a docs URL whose hostname isn't on the per-provider allow-list, or sends
+ * another HTTP method than the one it is filed under.
  *
  * Usage:
  *   node scripts/check-endpoint-comments.mjs [--provider openai]
@@ -196,6 +197,34 @@ export function findInternalOverloadPlaceholders(url) {
   return urlPlaceholders(url).filter(isInternalOverloadName);
 }
 
+// Calls filed under one HTTP method that send another, each with the reason it
+// is right. A call filed under GET must send GET: fal's
+// `get.v1.models.requests.payloads` sent DELETE, and this check took its method
+// from the name alone (ac-1fu8xu).
+const SENDS_ANOTHER_METHOD = {
+  "fireworks inference.v1.accounts.apiKeys.delete":
+    "Fireworks deletes a key with POST .../apiKeys:delete",
+  "fireworks post.inference.v1.accounts.users.update":
+    "older name of patch.inference.v1.accounts.users.update",
+};
+
+/**
+ * Say how the method an endpoint is filed under differs from the one its body
+ * sends, or return `null` when they agree, when the body's method cannot be
+ * read, or when the difference is a listed one.
+ *
+ * @param {{ provider: string, fullDotPath: string, method: string | null, bodyMethod: string | null }} endpoint
+ * @returns {string | null}
+ */
+export function findMethodMismatch(endpoint) {
+  const { provider, fullDotPath, method, bodyMethod } = endpoint;
+  if (!method || !bodyMethod || method === bodyMethod) return null;
+  if (Object.hasOwn(SENDS_ANOTHER_METHOD, `${provider} ${fullDotPath}`)) {
+    return null;
+  }
+  return `filed under ${method} as ${fullDotPath} but sends ${bodyMethod}`;
+}
+
 function parseArgs(argv) {
   const options = {
     providers: new Set(),
@@ -344,6 +373,8 @@ async function main() {
     const { method: commentMethod, url: commentUrl } = parsedMethod;
     const [, commentDocs] = docsMatch;
 
+    const mismatch = findMethodMismatch(ep);
+    if (mismatch) errors.push(`${relFile}: ${label}: ${mismatch}`);
     if (ep.method && commentMethod !== ep.method) {
       errors.push(
         `${relFile}: ${label}: comment method ${commentMethod} does not match code-derived ${ep.method}`

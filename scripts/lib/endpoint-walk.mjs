@@ -1409,6 +1409,7 @@ async function* walkAllEndpointsRaw(project, options = {}) {
             dotPath: logical,
             fullDotPath: full,
             method: method || null,
+            bodyMethod: methodFromBody || null,
             path: pth || null,
             fullUrl,
             stringOverload: stringOverload ?? null,

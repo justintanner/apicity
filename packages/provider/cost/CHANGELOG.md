@@ -431,6 +431,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Drops the billing record of fal `GET v1.models.requests.payloads`, an endpoint fal does not have (ac-1fu8xu).
+
 - Price KIE Suno Max Mode at the 2026-12-14 feed: `max_mode: true` is 24 credits ($0.12) on `ai-music-api/generate`, `suno/extend`, `suno/upload-cover`, `suno/mashup-generate`, `suno/add-vocals-generate` and `suno/add-instrumental-generate`, and 10 credits ($0.05) on `suno/replace-music-section-generate`. The base rows stay 12 credits ($0.06) and 5 credits ($0.025). Omitting the flag keeps the base rate. `source.asOf` on those entries is `2026-12-14`. (ac-3ks7cb)
 
 - Map Google `generateContent` `usageMetadata` `AUDIO` prompt, candidate, and cache token details to `audioInputTokens`, `audioOutputTokens`, and `cacheReadAudioInputTokens` in `extractActual` alongside `IMAGE`, deriving USD for models with `modalityRates.audio` (such as Gemini TTS and Gemini Transcribe Live) while keeping models without a matching modality rate fail-closed with `uncoveredCharge` (ac-qpj9qd).

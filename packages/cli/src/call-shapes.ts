@@ -5415,15 +5415,6 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     injected: [],
     derived: [],
   },
-  "fal\tGET\tv1.models.requests.payloads": {
-    provider: "fal",
-    method: "GET",
-    dotPath: "v1.models.requests.payloads",
-    positional: [],
-    fields: [{ placeholder: "param", property: "request_id" }],
-    injected: [],
-    derived: [],
-  },
   "fal\tGET\tv1.queue.result": {
     provider: "fal",
     method: "GET",

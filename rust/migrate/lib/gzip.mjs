@@ -1,6 +1,6 @@
 // Gzip whose bytes depend on the content only. The header of a gzip file
 // carries a modification time and the operating system that wrote it; both
-// are fixed here, so the same trace is the same file on every machine.
+// are fixed here, so the same spec is the same file on every machine.
 import zlib from "node:zlib";
 
 const MTIME_OFFSET = 4;

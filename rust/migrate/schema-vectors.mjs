@@ -23,7 +23,7 @@ import {
 
 import fs from "node:fs";
 import path from "node:path";
-import zlib from "node:zlib";
+import { gzipText } from "./lib/gzip.mjs";
 
 import {
   Dice,
@@ -119,7 +119,7 @@ async function main() {
     }
     fs.writeFileSync(
       path.join(out, `${provider}.jsonl.gz`),
-      zlib.gzipSync(`${lines.join("\n")}\n`, { level: 9 })
+      gzipText(`${lines.join("\n")}\n`)
     );
   }
   console.error(JSON.stringify(totals));

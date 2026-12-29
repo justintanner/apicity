@@ -11,9 +11,9 @@
 // knows exactly which endpoints need a hand-written driver.
 import fs from "node:fs";
 import path from "node:path";
-import { gzipSync } from "node:zlib";
 
 import { firstPinnedFraction, LIMIT_REACHED } from "./lib/capture.mjs";
+import { gzipText } from "./lib/gzip.mjs";
 import {
   inferKeyless,
   inferRefusals,
@@ -2408,7 +2408,7 @@ function main() {
     const lines = vectors.map((vector) => JSON.stringify(vector)).join("\n");
     fs.writeFileSync(
       path.join(VECTOR_DIR, `${raw.provider}.jsonl.gz`),
-      gzipSync(`${lines}\n`, { level: 9 })
+      gzipText(`${lines}\n`)
     );
   }
   if (only.length === 0) {

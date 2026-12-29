@@ -445,6 +445,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/s3`, `@apicity/b2`: A request, or a presigned URL, now reaches the bucket and the key that it names, or none. A bucket name that a host name cannot hold was dropped, changed or cut there: deleting `backups/db.sql` from `my bucket` reached `db.sql` in a bucket called `backups`, `MyBucket` became `mybucket`, and `a/b` sent the signed request to the host `a`. Such a name now goes in the path. S3 takes an old name with capitals there and refuses the others, so write a name as the bucket has it: `MyBucket` no longer reaches `mybucket`. A key with `..` as one of its parts reached another object and is now refused before it is sent. A `.` part is still dropped, so `./a.png` reaches `a.png`. An Object Lambda `requestRoute` that would change the host is refused too (ac-jc5etk).
+
 - `@apicity/cost`: `apicity-paygate grant mint` leaves no draft file behind when it cannot put the grant in place. The draft held a valid grant (ac-s835sc).
 
 - `@apicity/cost`, `@apicity/kie`, `@apicity/xai`, `@apicity/cli`: Pay gate: an OTP now covers everything the approved request sends. The request hash left out a member named `__proto__` and the value of a `Date` or a `URL` object, so two requests that differed only there shared one approval. A request that uses the same object twice is no longer refused as circular. The hash of plain JSON is unchanged (ac-clozuw).

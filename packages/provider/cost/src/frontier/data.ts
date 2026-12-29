@@ -143,7 +143,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-28",
+    capturedOn: "2026-12-29",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -160,7 +160,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-26",
+    capturedOn: "2026-12-29",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -2581,7 +2581,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-28",
+    capturedOn: "2026-12-29",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2592,10 +2592,18 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Qwen-Audio-4-TTS",
+        creator: "Alibaba",
+        score: 1370,
+        elo: 1370,
+        endpoints: [],
+      },
+      {
+        rank: 2,
         model: "Qwen-Audio-3.1-TTS-Plus",
         creator: "Alibaba",
-        score: 1367,
-        elo: 1367,
+        score: 1365,
+        elo: 1365,
         endpoints: [
           {
             provider: "alibaba",
@@ -2611,19 +2619,19 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Mistral Voxtral 3.1 TTS",
         creator: "Mistral",
-        score: 1349,
-        elo: 1349,
+        score: 1348,
+        elo: 1348,
         endpoints: [],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "Fish Audio S3 Pro",
         creator: "Fish Audio",
-        score: 1346,
-        elo: 1346,
+        score: 1345,
+        elo: 1345,
         endpoints: [
           {
             provider: "machgen",
@@ -2634,11 +2642,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Eleven v4 Turbo",
         creator: "ElevenLabs",
-        score: 1345,
-        elo: 1345,
+        score: 1344,
+        elo: 1344,
         endpoints: [
           {
             provider: "fal",
@@ -2663,11 +2671,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Eleven v4",
         creator: "ElevenLabs",
-        score: 1344,
-        elo: 1344,
+        score: 1343,
+        elo: 1343,
         endpoints: [
           {
             provider: "fal",
@@ -2698,15 +2706,15 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Gradium TTS",
         creator: "Gradium",
-        score: 1325,
-        elo: 1325,
+        score: 1324,
+        elo: 1324,
         endpoints: [],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "StepAudio 3 TTS",
         creator: "StepFun",
         score: 1311,
@@ -2714,19 +2722,11 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "MOSS-TTS-2.0-Pro-Preview",
         creator: "MOSS AI",
-        score: 1310,
-        elo: 1310,
-        endpoints: [],
-      },
-      {
-        rank: 9,
-        model: "Lightning V3.1 Pro (Oct 2026)",
-        creator: "Smallest.ai",
-        score: 1303,
-        elo: 1303,
+        score: 1309,
+        elo: 1309,
         endpoints: [],
       },
       {
@@ -2743,7 +2743,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-26",
+    capturedOn: "2026-12-29",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2754,10 +2754,10 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
-        model: "QwenAudio4-TTS-Preview",
+        model: "Qwen-Audio-4-TTS",
         creator: "Alibaba",
-        score: 1265,
-        elo: 1265,
+        score: 1274,
+        elo: 1274,
         endpoints: [],
       },
       {

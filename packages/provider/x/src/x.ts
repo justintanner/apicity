@@ -70,8 +70,11 @@ export function createX(opts: XOptions): XProvider {
     signal?: AbortSignal
   ): Promise<T> {
     try {
-      const res = await transport.raw(path, { method: "POST", signal });
-      return (await res.json()) as T;
+      return await transport.raw(
+        path,
+        { method: "POST", signal },
+        async (res) => (await res.json()) as T
+      );
     } catch (error) {
       if (error instanceof XError) throw error;
       throw new XError(`X request failed: ${error}`, 500);

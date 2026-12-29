@@ -74,12 +74,14 @@ function isGoogleFlowErrorBody(value: unknown): value is GoogleFlowErrorBody {
 function attachAbortHandler(
   signal: AbortSignal,
   controller: AbortController
-): void {
+): () => void {
   if (signal.aborted) {
     controller.abort();
-    return;
+    return () => {};
   }
-  signal.addEventListener("abort", () => controller.abort(), { once: true });
+  const onAbort = (): void => controller.abort();
+  signal.addEventListener("abort", onAbort, { once: true });
+  return () => signal.removeEventListener("abort", onAbort);
 }
 
 function formatErrorMessage(status: number, body: unknown): string {
@@ -188,10 +190,9 @@ export function createGoogleFlow(opts: GoogleFlowOptions): GoogleFlowProvider {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {
@@ -247,9 +248,11 @@ export function createGoogleFlow(opts: GoogleFlowOptions): GoogleFlowProvider {
 
       return (await res.json()) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof GoogleFlowError) throw error;
       throw new GoogleFlowError(`Google Flow request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 

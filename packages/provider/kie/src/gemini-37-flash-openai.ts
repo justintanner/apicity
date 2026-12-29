@@ -169,18 +169,23 @@ function throwIfKieErrorEnvelope(body: unknown): void {
 }
 
 async function* parseChatCompletionsStream(
-  res: Response
+  res: Response,
+  onDone?: () => void
 ): AsyncIterable<KieGemini37FlashOpenaiChatCompletionChunk> {
-  for await (const data of sseDataToIterable(res)) {
-    if (data === "[DONE]") {
-      break;
-    }
+  try {
+    for await (const data of sseDataToIterable(res)) {
+      if (data === "[DONE]") {
+        break;
+      }
 
-    try {
-      yield JSON.parse(data) as KieGemini37FlashOpenaiChatCompletionChunk;
-    } catch {
-      // Ignore keep-alive or non-JSON stream lines.
+      try {
+        yield JSON.parse(data) as KieGemini37FlashOpenaiChatCompletionChunk;
+      } catch {
+        // Ignore keep-alive or non-JSON stream lines.
+      }
     }
+  } finally {
+    onDone?.();
   }
 }
 
@@ -225,7 +230,7 @@ export function createGemini37FlashOpenaiProvider(
                 signal?: AbortSignal
               ): Promise<KieGemini37FlashOpenaiChatCompletionsResult> {
                 try {
-                  const res = await transport.raw(
+                  const { response: res, release } = await transport.open(
                     "/gemini-3-7-flash-openai/v1/chat/completions",
                     {
                       method: "POST",
@@ -234,13 +239,19 @@ export function createGemini37FlashOpenaiProvider(
                     }
                   );
 
-                  if (isEventStream(res)) {
-                    return parseChatCompletionsStream(res);
-                  }
+                  let handedOff = false;
+                  try {
+                    if (isEventStream(res)) {
+                      handedOff = true;
+                      return parseChatCompletionsStream(res, release);
+                    }
 
-                  const data = (await res.json()) as unknown;
-                  throwIfKieErrorEnvelope(data);
-                  return data as KieGemini37FlashOpenaiChatCompletionResponse;
+                    const data = (await res.json()) as unknown;
+                    throwIfKieErrorEnvelope(data);
+                    return data as KieGemini37FlashOpenaiChatCompletionResponse;
+                  } finally {
+                    if (!handedOff) release();
+                  }
                 } catch (error) {
                   if (error instanceof KieError) throw error;
                   if (error instanceof SyntaxError) {

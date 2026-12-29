@@ -169,18 +169,23 @@ function throwIfKieErrorEnvelope(body: unknown): void {
 }
 
 async function* parseChatCompletionsStream(
-  res: Response
+  res: Response,
+  onDone?: () => void
 ): AsyncIterable<KieGemini3ProChatCompletionChunk> {
-  for await (const data of sseDataToIterable(res)) {
-    if (data === "[DONE]") {
-      break;
-    }
+  try {
+    for await (const data of sseDataToIterable(res)) {
+      if (data === "[DONE]") {
+        break;
+      }
 
-    try {
-      yield JSON.parse(data) as KieGemini3ProChatCompletionChunk;
-    } catch {
-      // Ignore keep-alive or non-JSON stream lines.
+      try {
+        yield JSON.parse(data) as KieGemini3ProChatCompletionChunk;
+      } catch {
+        // Ignore keep-alive or non-JSON stream lines.
+      }
     }
+  } finally {
+    onDone?.();
   }
 }
 
@@ -225,7 +230,7 @@ export function createGemini3ProProvider(
                 signal?: AbortSignal
               ): Promise<KieGemini3ProChatCompletionsResult> {
                 try {
-                  const res = await transport.raw(
+                  const { response: res, release } = await transport.open(
                     "/gemini-3-pro/v1/chat/completions",
                     {
                       method: "POST",
@@ -234,13 +239,19 @@ export function createGemini3ProProvider(
                     }
                   );
 
-                  if (isEventStream(res)) {
-                    return parseChatCompletionsStream(res);
-                  }
+                  let handedOff = false;
+                  try {
+                    if (isEventStream(res)) {
+                      handedOff = true;
+                      return parseChatCompletionsStream(res, release);
+                    }
 
-                  const data = (await res.json()) as unknown;
-                  throwIfKieErrorEnvelope(data);
-                  return data as KieGemini3ProChatCompletionResponse;
+                    const data = (await res.json()) as unknown;
+                    throwIfKieErrorEnvelope(data);
+                    return data as KieGemini3ProChatCompletionResponse;
+                  } finally {
+                    if (!handedOff) release();
+                  }
                 } catch (error) {
                   if (error instanceof KieError) throw error;
                   if (error instanceof SyntaxError) {

@@ -21,12 +21,14 @@ type AuthenticatedMethod = "GET" | "POST" | "PUT" | "DELETE";
 export function attachAbortHandler(
   signal: AbortSignal,
   controller: AbortController
-): void {
+): () => void {
   if (signal.aborted) {
     controller.abort();
-    return;
+    return () => {};
   }
-  signal.addEventListener("abort", () => controller.abort(), { once: true });
+  const onAbort = (): void => controller.abort();
+  signal.addEventListener("abort", onAbort, { once: true });
+  return () => signal.removeEventListener("abort", onAbort);
 }
 
 // Polymarket's APIs return errors with several shapes — Gamma typically
@@ -203,7 +205,9 @@ export function createRequestHelpers(
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -221,9 +225,11 @@ export function createRequestHelpers(
       }
       return await readSuccessBody<T>(res);
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof PolymarketError) throw error;
       throw new PolymarketError(`Polymarket request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -233,7 +239,9 @@ export function createRequestHelpers(
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -251,9 +259,11 @@ export function createRequestHelpers(
       }
       return await readSuccessBody<T>(res);
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof PolymarketError) throw error;
       throw new PolymarketError(`Polymarket request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -263,7 +273,9 @@ export function createRequestHelpers(
   ): Promise<ArrayBuffer> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -281,9 +293,11 @@ export function createRequestHelpers(
       }
       return await res.arrayBuffer();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof PolymarketError) throw error;
       throw new PolymarketError(`Polymarket request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -293,7 +307,9 @@ export function createRequestHelpers(
   ): Promise<string> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -311,9 +327,11 @@ export function createRequestHelpers(
       }
       return await res.text();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof PolymarketError) throw error;
       throw new PolymarketError(`Polymarket request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -327,7 +345,9 @@ export function createRequestHelpers(
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -347,9 +367,11 @@ export function createRequestHelpers(
       }
       return await readSuccessBody<T>(res);
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof PolymarketError) throw error;
       throw new PolymarketError(`Polymarket request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 

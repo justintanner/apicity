@@ -81,7 +81,13 @@ export class ScriptedServer {
     socket.on("error", () => {});
     const { accept, says, then } = this.answer;
     if (accept !== undefined) this.accept(accept, request, socket, head);
-    else if (says !== undefined) socket.write(says);
+    else if (says !== undefined) {
+      // Keep the partial response queued until the immediate reset discards
+      // it. Otherwise Linux can deliver the 401 before the reset reaches the
+      // client, changing the recorded connection failure into an HTTP error.
+      if (then === "reset") socket.cork();
+      socket.write(says);
+    }
     if (then === "end") socket.end();
     if (then === "reset") socket.resetAndDestroy();
   }

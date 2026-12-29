@@ -22,7 +22,7 @@ import {
 
 import fs from "node:fs";
 import path from "node:path";
-import { gzipSync } from "node:zlib";
+import { gzipText } from "./lib/gzip.mjs";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
 const SPEC = process.env.APICITY_SPEC_OUT ?? path.join(REPO, "rust/spec");
@@ -91,7 +91,7 @@ for (const [provider, spec] of Object.entries(PROVIDERS)) {
 }
 const text = `${lines.map((line) => JSON.stringify(line)).join("\n")}\n`;
 const file = path.join(SPEC, "schema-documents.jsonl.gz");
-fs.writeFileSync(file, gzipSync(text, { level: 9 }));
+fs.writeFileSync(file, gzipText(text));
 console.error(
   `${lines.length} documents, ${text.length} bytes, ` +
     `${fs.statSync(file).size} packed`

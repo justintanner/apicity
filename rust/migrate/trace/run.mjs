@@ -12,7 +12,7 @@ import path from "node:path";
 import { collectFiles, collectViolations } from "./lib/collect.mjs";
 import { leakedNames, tracedEnvironment } from "./lib/env.mjs";
 import { fixtureIndex } from "./lib/fixtures.mjs";
-import { gzipText } from "./lib/gzip.mjs";
+import { gzipText } from "../lib/gzip.mjs";
 import { buildTraces, loadBinder } from "./lib/merge.mjs";
 import { REPO, TRACES_DIR } from "./lib/paths.mjs";
 import { recordingIds, recordingsFingerprint } from "./lib/recordings.mjs";

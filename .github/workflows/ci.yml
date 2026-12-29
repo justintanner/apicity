@@ -164,6 +164,80 @@ jobs:
       - name: Integration tests (replay)
         run: pnpm run test:run
 
+  rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      CARGO_BUILD_JOBS: "3"
+      # Avoid fat LTO on every test binary on the shared runner.
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          # The spec includes Unicode ranges from this version of Node.
+          node-version: "22.17.1"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Build the TypeScript packages used as the oracle
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Regenerate the spec and reject drift
+        run: node rust/migrate/all.mjs --check
+
+      - name: Build the Rust workspace and WebAssembly modules
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          # Include the test dependencies before disconnecting the network.
+          cargo fetch --manifest-path rust/Cargo.toml --locked
+          cargo build --manifest-path rust/Cargo.toml --release --workspace --locked
+          node rust/migrate/wasm.mjs
+
+      - name: Check generated bindings
+        working-directory: rust
+        run: |
+          # Only the three binaries differ across build hosts. Replace those
+          # with the ones just generated before checking the entire tree.
+          out="$RUNNER_TEMP/bindings"
+          ./target/release/apicity-codegen --out "$out"
+          for file in js/runtime/apicity_core.wasm js/cost/apicity_cost.wasm js/har/apicity_har.wasm; do
+            test -s "bindings/$file"
+            cp -f "$out/$file" "bindings/$file"
+          done
+          ./target/release/apicity-codegen --check
+
+      - name: Test JavaScript bindings with the rebuilt modules
+        run: |
+          pnpm exec tsc -p rust/bindings/js/tsconfig.json
+          # The Linux WebSocket reset cases are tracked separately in ac-qao4oy.
+          for suite in vectors answers cost har members; do
+            node "rust/bindings/js/test/$suite.test.mjs"
+          done
+
+      - name: Run the workspace tests and replays with only loopback
+        working-directory: rust
+        run: |
+          # Only namespace setup needs privilege. Run the tests as the runner.
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env "HOME=$HOME" "PATH=$PATH" "RUSTUP_TOOLCHAIN=$RUSTUP_TOOLCHAIN" \
+            "CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS" "CARGO_PROFILE_RELEASE_LTO=$CARGO_PROFILE_RELEASE_LTO" \
+            "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$CARGO_PROFILE_RELEASE_CODEGEN_UNITS" bash -euc '
+              cargo test --release --workspace --locked --offline
+              ./target/release/apicity-test all
+            '
+
   endpoint-telegram:
     if: github.event_name == 'push'
     needs: test

@@ -13,6 +13,27 @@ use std::process::{Child, Command, Stdio};
 use common::shapes::stable;
 use common::{line, node, repo_root, require_network_jail, run, Case, Cli, Outcome, Sandbox};
 
+#[test]
+fn the_jail_checks_every_interface_in_its_own_namespace() {
+    let sandbox = Sandbox::new();
+    let net = sandbox.work();
+    let flags = net.join("eth0/flags");
+    let loopback = "Inter-| Receive | Transmit\n face |bytes\n    lo: 0\n";
+    let both = format!("{loopback}  eth0: 0\n");
+    let allowed = |devices| common::only_loopback_in(devices, &net);
+
+    fs::create_dir(net.join("eth0")).unwrap();
+    assert!(!allowed(""));
+    assert!(!allowed(&both)); // no flags
+    fs::write(&flags, "unknown").unwrap();
+    assert!(!allowed(&both));
+    fs::write(&flags, "0x1003\n").unwrap();
+    assert!(!allowed(&both));
+    assert!(allowed(loopback)); // the outer namespace still has eth0
+    fs::write(&flags, "0x1002\n").unwrap();
+    assert!(allowed(&both));
+}
+
 /// An authority, and a certificate for this machine that it signed.
 const MAKE_CERTIFICATES: &str = r#"
 set -e

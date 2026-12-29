@@ -69,7 +69,7 @@ describe("Rust workspace CI", () => {
     let offset = 0;
     for (const command of [
       "core.autocrlf false",
-      "pnpm run build",
+      'pnpm -r --filter "./packages/**" run build',
       "cargo build",
       "cargo test",
       "apicity-test.exe all",

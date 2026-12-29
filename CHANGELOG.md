@@ -445,6 +445,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Security:** `@apicity/har` now removes the bot token from Telegram file links (`https://api.telegram.org/file/bot<token>/...`), as it already did for Bot API calls. Before, a recording of a call that was given such a link, for example as an image input, kept the token (ac-mx0vs1).
+
 - **Security:** errors no longer quote the caller's API key. Node's `fetch` refuses a header value with a line break or NUL character inside and quotes the whole value in its error. 31 packages copied that text into their own error, so an API key read from a file with two lines could end up in a log. They now refuse such a value before `fetch` sees it, with an error that names the header only. A line break at the end of a key is still trimmed. `@apicity/telegram` and `@apicity/thesportsdb`, which put the key in the address, also leave it out when `fetch` quotes an address it cannot read (ac-xe33p6).
 
 - `@apicity/fal` no longer erases data from a call named GET. `fal.get.v1.models.requests.payloads` sent DELETE, and fal then erases the stored input and output of the request for good. fal has no GET there, so the call now sends nothing and rejects with a `FalError` (status 405). To erase them, call `fal.v1.models.requests.payloads`, which sends DELETE as before. `@apicity/cli` and `@apicity/cost` no longer list `GET v1.models.requests.payloads` (ac-1fu8xu).

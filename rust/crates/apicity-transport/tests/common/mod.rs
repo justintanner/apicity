@@ -5,6 +5,7 @@
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
+use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
@@ -60,6 +61,14 @@ pub enum Canned {
         content_type: &'static str,
         start: &'static str,
         then: Then,
+    },
+    /// This chunk again and again, with a pause after each, until the reader
+    /// hangs up. Then `left` is told how many it was.
+    Endless {
+        content_type: &'static str,
+        chunk: &'static str,
+        pause: Duration,
+        left: Sender<usize>,
     },
     /// These header lines, byte for byte, above an empty JSON object.
     Headed(Vec<u8>),
@@ -147,6 +156,24 @@ fn write_answer(mut stream: TcpStream, canned: Canned) {
             if let Then::Silence(time) = then {
                 thread::sleep(time);
             }
+        }
+        Canned::Endless {
+            content_type,
+            chunk,
+            pause,
+            left,
+        } => {
+            let head = format!(
+                "HTTP/1.1 200 OK\r\ncontent-type: {content_type}\r\ntransfer-encoding: chunked\r\n\r\n"
+            );
+            let _ = stream.write_all(head.as_bytes());
+            let chunk = format!("{:x}\r\n{chunk}\r\n", chunk.len());
+            let mut sent = 0;
+            while stream.write_all(chunk.as_bytes()).is_ok() {
+                sent += 1;
+                thread::sleep(pause);
+            }
+            let _ = left.send(sent);
         }
         Canned::Headed(lines) => {
             let _ = stream.write_all(b"HTTP/1.1 200 OK\r\ncontent-length: 2\r\n");

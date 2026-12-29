@@ -4,6 +4,7 @@
 mod common;
 
 use std::net::TcpListener;
+use std::ops::ControlFlow;
 use std::time::{Duration, Instant};
 
 use apicity_core::{Context, ErrorKind, Input, Output};
@@ -190,7 +191,10 @@ fn a_stream_hands_over_each_item_as_it_arrives() {
     });
     let started = Instant::now();
     let mut arrivals: Vec<(Value, Duration)> = Vec::new();
-    let mut on_item = |item: &Value| arrivals.push((item.clone(), started.elapsed()));
+    let mut on_item = |item: &Value| {
+        arrivals.push((item.clone(), started.elapsed()));
+        ControlFlow::Continue(())
+    };
     let mut hooks = Hooks {
         on_item: Some(&mut on_item),
         ..Hooks::default()

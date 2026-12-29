@@ -1371,10 +1371,11 @@ impl<'a> GeminiPostV1ModelsGemini36Flash<'a> {
     /// - `tools`: array, optional
     /// - `generationConfig`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn stream_generate_content_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(71, "POST", "gemini.v1.models.gemini36Flash.streamGenerateContent"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn stream_generate_content_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(71, "POST", "gemini.v1.models.gemini36Flash.streamGenerateContent"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1409,10 +1410,11 @@ impl<'a> GeminiPostV1ModelsGemini37Flash<'a> {
     /// - `tools`: array, optional
     /// - `generationConfig`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn stream_generate_content_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(72, "POST", "gemini.v1.models.gemini37Flash.streamGenerateContent"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn stream_generate_content_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(72, "POST", "gemini.v1.models.gemini37Flash.streamGenerateContent"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1447,10 +1449,11 @@ impl<'a> GeminiPostV1ModelsGemini38Flash<'a> {
     /// - `tools`: array, optional
     /// - `generationConfig`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn stream_generate_content_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(73, "POST", "gemini.v1.models.gemini38Flash.streamGenerateContent"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn stream_generate_content_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(73, "POST", "gemini.v1.models.gemini38Flash.streamGenerateContent"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1485,10 +1488,11 @@ impl<'a> GeminiPostV1ModelsGemini4Neon<'a> {
     /// - `tools`: array, optional
     /// - `generationConfig`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn stream_generate_content_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(74, "POST", "gemini.v1.models.gemini4Neon.streamGenerateContent"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn stream_generate_content_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(74, "POST", "gemini.v1.models.gemini4Neon.streamGenerateContent"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1580,10 +1584,11 @@ impl<'a> Gemini31ProPostV1Chat<'a> {
     /// - `include_thoughts`: boolean, optional
     /// - `reasoning_effort`: enum, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(64, "POST", "gemini31Pro.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(64, "POST", "gemini31Pro.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1646,10 +1651,11 @@ impl<'a> Gpt52PostV1Chat<'a> {
     /// - `tools`: array, optional
     /// - `reasoning_effort`: enum, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(75, "POST", "gpt52.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(75, "POST", "gpt52.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1718,10 +1724,11 @@ impl<'a> Gemini36FlashOpenaiPostV1Chat<'a> {
     /// - `reasoning_effort`: enum, optional
     /// - `response_format`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(65, "POST", "gemini36FlashOpenai.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(65, "POST", "gemini36FlashOpenai.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1790,10 +1797,11 @@ impl<'a> Gemini37FlashOpenaiPostV1Chat<'a> {
     /// - `reasoning_effort`: enum, optional
     /// - `response_format`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(66, "POST", "gemini37FlashOpenai.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(66, "POST", "gemini37FlashOpenai.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1862,10 +1870,11 @@ impl<'a> Gemini38FlashOpenaiPostV1Chat<'a> {
     /// - `reasoning_effort`: enum, optional
     /// - `response_format`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(67, "POST", "gemini38FlashOpenai.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(67, "POST", "gemini38FlashOpenai.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -1934,10 +1943,11 @@ impl<'a> Gemini4ArgonOpenaiPostV1Chat<'a> {
     /// - `reasoning_effort`: enum, optional
     /// - `response_format`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(68, "POST", "gemini4ArgonOpenai.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(68, "POST", "gemini4ArgonOpenai.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2006,10 +2016,11 @@ impl<'a> Gemini4NeonOpenaiPostV1Chat<'a> {
     /// - `reasoning_effort`: enum, optional
     /// - `response_format`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(69, "POST", "gemini4NeonOpenai.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(69, "POST", "gemini4NeonOpenai.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2078,10 +2089,11 @@ impl<'a> Gemini3ProPostV1Chat<'a> {
     /// - `reasoning_effort`: enum, optional
     /// - `response_format`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(70, "POST", "gemini3Pro.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(70, "POST", "gemini3Pro.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2190,10 +2202,11 @@ impl<'a> PostCodexV1<'a> {
     /// - `tools`: array, optional
     /// - `tool_choice`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn responses_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(63, "POST", "codex.v1.responses"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn responses_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(63, "POST", "codex.v1.responses"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2242,10 +2255,11 @@ impl<'a> PostGrokV1<'a> {
     /// - `tools`: array, optional
     /// - `tool_choice`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn responses_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(76, "POST", "grok.v1.responses"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn responses_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(76, "POST", "grok.v1.responses"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2300,10 +2314,11 @@ impl<'a> PostOpenaiV1<'a> {
     /// - `tool_choice`: any, optional
     /// - `text`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn responses_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(78, "POST", "openai.v1.responses"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn responses_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(78, "POST", "openai.v1.responses"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2352,10 +2367,11 @@ impl<'a> PostXaiV1<'a> {
     /// - `tools`: array, optional
     /// - `tool_choice`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn responses_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(80, "POST", "xai.v1.responses"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn responses_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(80, "POST", "xai.v1.responses"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2746,10 +2762,11 @@ impl<'a> PostApiV1<'a> {
     /// - `tools`: array, optional
     /// - `tool_choice`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn responses_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(38, "POST", "api.v1.responses"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn responses_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(38, "POST", "api.v1.responses"), client::given(&[], request.into()), on_item)
     }
 
     /// The `post.api.v1.jobs` namespace.

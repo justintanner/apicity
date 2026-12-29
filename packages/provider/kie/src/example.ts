@@ -288,11 +288,12 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "runByDefault": false
   },
   "POST api.v1.jobs.createTask": {
-    "source": "kie/grok-video-upscale",
+    "source": "kie/suno-speech",
     "payload": {
-      "model": "grok-imagine/upscale",
+      "model": "ai-music-api/speech",
       "input": {
-        "task_id": "d43f0d0ab29f28fdfcf68a9dccbd7a42"
+        "customMode": true,
+        "script": "Hello."
       }
     },
     "tier": "prohibitive",

@@ -451,6 +451,7 @@ export const MODEL_SLUGS = {
     "suno/midi-generate": "suno",
     // All Suno versions on createTask share this slug.
     "ai-music-api/generate": "suno",
+    "ai-music-api/speech": "suno",
   },
 
   zaicoding: {
@@ -1865,6 +1866,7 @@ export const MODEL_DISPLAY = {
     "suno/persona-generate": "Suno Persona",
     "suno/midi-generate": "Suno MIDI",
     "ai-music-api/generate": "Suno",
+    "ai-music-api/speech": "Suno Speech",
   },
 
   zaicoding: {

@@ -237,6 +237,8 @@
 
 ### Changed
 
+- Widen `WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema`, `WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema`, and `WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema` (`api.v3.murekaAi.murekaV9p5.{generateBgm,generateSong,promptToSong}`) with optional integer `duration` (120–300 seconds), matching WaveSpeed's schemas read 2026-12-29. The mutual-exclusion rules against `reference_id`, `vocal_id`, and `melody_id` on `generateSong` and `reference_id` and `vocal_id` on `promptToSong` are documented in the field descriptions without adding a `.refine()` so `.pick()`, `.omit()`, and `.partial()` continue working on the exported schemas. Not breaking: `duration` is optional; zero spend (ac-f113mg).
+
 - Add optional `dynamic_range` (`"sdr"` | `"hdr"`, WaveSpeed default `"sdr"`) to `WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema`, `WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema`, and `WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema` (`api.v3.alibaba.happywanPrime.{textToVideo,imageToVideo,referenceToVideo}`), with a refinement requiring `resolution: "4k"` when `dynamic_range` is `"hdr"` while keeping the existing frame and reference refinements. The other five `happywanPrime` schemas (`imageToVideoSpicy`, `videoEdit`, `videoExtend`, `motionControl`, `talkingAvatar`) and all plain `happywan` schemas stay unchanged. Verified against WaveSpeed's 2026-12-26 model catalog, model pages, and free quotes with zero spend (ac-ckdzcb).
 
 - `WaveSpeedElevenlabsElevenV4RequestSchema` and `WaveSpeedElevenlabsElevenV4TurboRequestSchema` accept `text` up to 10,000 characters again, up from 5,000. WaveSpeed's published schemas and free price quotes, read 2026-12-25, set the same limit (ac-n3cd5e).

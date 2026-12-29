@@ -2315,7 +2315,7 @@ describe("wavespeed heygen/voice", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -2332,6 +2332,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
       prompt?: string;
       repeat?: string;
       characters?: number;
+      duration?: number;
       output_format?: string;
       price: number;
       discounted_price: number;
@@ -2348,23 +2349,25 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
     expect(evidence.page.base_price / 1e6).toBe(0.225);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-29, list price.
   it.each(evidence.quotes)(
     "matches the $price quote for $case",
     ({
       prompt,
       repeat,
       characters,
+      duration,
       output_format,
       price,
       discounted_price,
     }) => {
       const result = estimate(evidence.model, {
         prompt: prompt ?? repeat!.repeat(characters!),
+        ...(duration === undefined ? {} : { duration }),
         ...(output_format === undefined ? {} : { output_format }),
       });
       expect(result.warnings).toEqual([]);
@@ -2457,7 +2460,7 @@ describe("wavespeed heygen/voice/turbo", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-song-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-song-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -2477,6 +2480,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       prompt?: string;
       promptRepeat?: string;
       promptCharacters?: number;
+      duration?: number;
       gender?: string;
       output_format?: string;
       reference_id?: string;
@@ -2497,11 +2501,11 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
     expect(evidence.page.base_price / 1e6).toBe(0.225);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-29, list price.
   it.each(evidence.quotes)(
     "matches the $price quote for $case",
     ({
@@ -2511,6 +2515,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       prompt,
       promptRepeat,
       promptCharacters,
+      duration,
       gender,
       output_format,
       reference_id,
@@ -2527,6 +2532,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       const result = estimate(evidence.model, {
         lyrics: lyrics ?? repeat!.repeat(characters!),
         ...(resolvedPrompt === undefined ? {} : { prompt: resolvedPrompt }),
+        ...(duration === undefined ? {} : { duration }),
         ...(gender === undefined ? {} : { gender }),
         ...(output_format === undefined ? {} : { output_format }),
         ...(reference_id === undefined ? {} : { reference_id }),
@@ -2552,7 +2558,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -2570,6 +2576,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       promptRepeat?: string;
       promptCharacters?: number;
       styles?: string[];
+      duration?: number;
       output_format?: string;
       reference_id?: string;
       vocal_id?: string;
@@ -2588,11 +2595,11 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
     expect(evidence.page.base_price / 1e6).toBe(0.75);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-29, list price.
   it.each(evidence.quotes)(
     "matches the $price quote for $case",
     ({
@@ -2600,6 +2607,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       promptRepeat,
       promptCharacters,
       styles,
+      duration,
       output_format,
       reference_id,
       vocal_id,
@@ -2614,6 +2622,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       const result = estimate(evidence.model, {
         ...(resolvedPrompt === undefined ? {} : { prompt: resolvedPrompt }),
         ...(styles === undefined ? {} : { styles }),
+        ...(duration === undefined ? {} : { duration }),
         ...(output_format === undefined ? {} : { output_format }),
         ...(reference_id === undefined ? {} : { reference_id }),
         ...(vocal_id === undefined ? {} : { vocal_id }),

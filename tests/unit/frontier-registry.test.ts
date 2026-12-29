@@ -231,29 +231,29 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 const I2V_UNMAPPED = ["Utopai X"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1367],
-  [2, "Mistral Voxtral 3.1 TTS", "Mistral", 1349],
-  [3, "Fish Audio S3 Pro", "Fish Audio", 1346],
-  [4, "Eleven v4 Turbo", "ElevenLabs", 1345],
-  [5, "Eleven v4", "ElevenLabs", 1344],
-  [6, "Gradium TTS", "Gradium", 1325],
-  [7, "StepAudio 3 TTS", "StepFun", 1311],
-  [8, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1310],
-  [9, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1303],
+  [1, "Qwen-Audio-4-TTS", "Alibaba", 1370],
+  [2, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1365],
+  [3, "Mistral Voxtral 3.1 TTS", "Mistral", 1348],
+  [4, "Fish Audio S3 Pro", "Fish Audio", 1345],
+  [5, "Eleven v4 Turbo", "ElevenLabs", 1344],
+  [6, "Eleven v4", "ElevenLabs", 1343],
+  [7, "Gradium TTS", "Gradium", 1324],
+  [8, "StepAudio 3 TTS", "StepFun", 1311],
+  [9, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1309],
   [10, "Simba 3.5", "SpeechifyAI", 1302],
 ];
 const TTS_UNMAPPED = [
+  "Qwen-Audio-4-TTS",
   "Mistral Voxtral 3.1 TTS",
   "Gradium TTS",
   "StepAudio 3 TTS",
   "MOSS-TTS-2.0-Pro-Preview",
-  "Lightning V3.1 Pro (Oct 2026)",
   "Simba 3.5",
 ];
 
 const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
   [
-    [1, "QwenAudio4-TTS-Preview", "Alibaba", 1265],
+    [1, "Qwen-Audio-4-TTS", "Alibaba", 1274],
     [2, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1245],
     [3, "Seed TTS 3.0", "ByteDance Seed", 1235],
     [4, "Qwen-Audio-3.1-TTS-Flash", "Alibaba", 1221],
@@ -265,7 +265,7 @@ const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
     [10, "Mistral Voxtral 3.1 TTS", "Mistral", 1164],
   ];
 const TTS_CLONE_UNMAPPED = [
-  "QwenAudio4-TTS-Preview",
+  "Qwen-Audio-4-TTS",
   "MOSS-TTS-2.0-Pro-Preview",
   "Seed TTS 3.0",
   "Simba 3.5",
@@ -2646,8 +2646,8 @@ describe("frontier speech snapshots", () => {
 
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(tts.snapshot.capturedOn).toBe("2026-12-28");
-    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-26");
+    expect(tts.snapshot.capturedOn).toBe("2026-12-29");
+    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-29");
     expect(
       tts.snapshot.entries.map((entry) => [
         entry.rank,
@@ -2894,8 +2894,9 @@ describe("frontier speech snapshots", () => {
     expect(tts.endpointMap["Fish Audio Drama 3"]).toBeUndefined();
     expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toBeUndefined();
     expect(tts.endpointMap["Sonic 3.6"]).toBeUndefined();
+    expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toBeUndefined();
+    expect(tts.endpointMap["Qwen-Audio-4-TTS"]).toEqual([]);
     expect(tts.endpointMap["Gradium TTS"]).toEqual([]);
-    expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toEqual([]);
 
     expect(ttsClone.endpointMap["HeyGen Voice"]).toEqual([
       {
@@ -2929,6 +2930,8 @@ describe("frontier speech snapshots", () => {
     // elevenlabs v1.textToSpeech endpoints stay on tts.
     expect(ttsClone.endpointMap["Eleven v4"]).toBeUndefined();
     expect(ttsClone.endpointMap["Eleven v4 Turbo"]).toBeUndefined();
+    expect(ttsClone.endpointMap["QwenAudio4-TTS-Preview"]).toBeUndefined();
+    expect(ttsClone.endpointMap["Qwen-Audio-4-TTS"]).toEqual([]);
 
     expect(tts.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([
       {
@@ -4824,17 +4827,19 @@ describe("frontier generated registry", () => {
       doc.indexOf("## speech-to-speech (`s2s`)")
     );
     expect(ttsSection).not.toContain("no data yet");
-    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-28");
-    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-26");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-29");
+    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-29");
+    expect(ttsSection).toContain("Qwen-Audio-4-TTS");
     expect(ttsSection).toContain("Gradium TTS");
     expect(ttsSection).not.toContain("Sonic 3.6");
+    expect(ttsSection).not.toContain("Lightning V3.1 Pro (Oct 2026)");
+    expect(ttsSection).not.toContain("QwenAudio4-TTS-Preview");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4Turbo`");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4`");
-    expect(ttsSection).toContain("Lightning V3.1 Pro (Oct 2026)");
     expect(ttsSection).not.toContain("Gemini 3.8 Flash TTS");
     expect(ttsSection).toContain("fal `heygen.heygenVoice`");
     expect(ttsSection).toContain("wavespeed `api.v3.heygen.voice`");

@@ -305,7 +305,9 @@ export const BachBatchUploadAssetSchema = z.strictObject({
   image_name: z
     .string()
     .optional()
-    .describe("Name for the asset, returned in the results."),
+    .describe(
+      "Name for the asset, returned in the results and used in its link. Give each asset its own name or none: a repeated name replaces the earlier asset."
+    ),
   format: BachBatchUploadFormatSchema.optional().describe(
     "File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`."
   ),

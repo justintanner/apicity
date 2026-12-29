@@ -572,10 +572,16 @@ same task id again.
 `api.vdr.batchUpload.commit` uploads reference images, videos or audio for free
 from public URLs or Base64 data (`upload_type` `url` or `base64`; the field
 names say image for all three) and answers with `data.batch_id`. The CLI does
-not send local files to it yet.
+not send local files to it yet. `api.vdr.batchUpload.status` reads the batch for
+free until `data.status` is `TASK_SUCCEEDED`, which means finished: each item of
+`data.results` has its own `status`, with an `image_url` good for 30 days (pass
+it to `api.vdr.video.v2`) or an `error_message`. Match results by `index`. Give
+each asset its own `image_name` or none: a repeated name replaces the earlier
+file.
 
 ```bash
 apicity bach api.vdr.batchUpload.commit --data '{"upload_type":"url","images":[{"image_data":"<url>"}]}' --json
+apicity bach api.vdr.batchUpload.status --batchId <batch_id> --json
 apicity bach api.vdr.video.v2 --data '{"model_name":"Bach-1.0-Pro","input":{"task":"i2v","prompt":"<prompt>","duration":5,"resolution":"480p","image_url":"<url>"}}' --json
 apicity bach api.vdr.video.v2.retrieve --taskId <task_id> --json
 ```

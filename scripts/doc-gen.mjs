@@ -544,6 +544,31 @@ function formatUsageSnippet(
       "});",
     ].join("\n");
   }
+  if (providerName === "bach" && dotPath === "api.vdr.batchUpload.status") {
+    return [
+      "// Upload an image, wait for its link, then make a video from it.",
+      "const { data: batch } = await bach.api.vdr.batchUpload.commit({",
+      '  upload_type: "url",',
+      '  images: [{ image_data: "https://example.com/first.png" }],',
+      "});",
+      `let upload = await ${call}(batch.batch_id);`,
+      'while (upload.data.status !== "TASK_SUCCEEDED") {',
+      "  await new Promise((resolve) => setTimeout(resolve, 3000));",
+      `  upload = await ${call}(batch.batch_id);`,
+      "}",
+      "// The batch is finished, but each file has its own status.",
+      "const file = upload.data.results?.find((result) => result.index === 0);",
+      "if (!file?.image_url) throw new Error(file?.error_message);",
+      "const created = await bach.api.vdr.video.v2({",
+      "  input: {",
+      '    task: "i2v",',
+      '    prompt: "The camera slowly pushes in.",',
+      '    resolution: "480p",',
+      "    image_url: file.image_url,",
+      "  },",
+      "});",
+    ].join("\n");
+  }
   if (providerName === "bach" && dotPath === "api.vdr.video.v2.retrieve") {
     return `const task = await ${call}("task_id");`;
   }
@@ -1324,13 +1349,19 @@ const PROVIDER_NOTES = new Map([
       "or Base64 data as `{ upload_type, images }`, and local files as",
       "`{ files }` (a `File`, or a `Blob` with a media `type`), with `items`",
       "for a list of URLs or Base64 data in the same batch. Raise `timeout`",
-      "for large files. Reading a batch's asset URLs",
-      "(`GET /batch-upload/status/{batch_id}`) is not wrapped yet. The key",
-      "starts with `sk-bach-` and goes in `Authorization:",
+      "for large files. `api.vdr.batchUpload.status(batchId)` reads the batch",
+      "for free until `data.status` is `TASK_SUCCEEDED`. That means finished,",
+      "not that every file was uploaded: each item of `data.results` has its",
+      "own `status`, with an `image_url` good for 30 days or an",
+      "`error_message`. Match results by `index`, because their order varies.",
+      "Give each URL or Base64 asset its own `image_name` or none: a repeated",
+      "name replaces the earlier file, and its link can go on serving the old",
+      "one.",
+      "The key starts with `sk-bach-` and goes in `Authorization:",
       "Bearer`; Bach's older Access Key and Secret Key pairs, which sign a",
       "token, are not supported. Errors answer `{ code, message, data? }` and",
       "reject with `BachError`, which keeps the HTTP status, the body and",
-      "that `code` (1000 for invalid input, 1200 for an unknown task, 1100",
+      "that `code` (1000 for invalid input, 1200 for an unknown task or batch, 1100",
       "for a rejected key).",
     ].join(" "),
   ],

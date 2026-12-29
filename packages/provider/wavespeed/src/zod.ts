@@ -5282,11 +5282,11 @@ export const WaveSpeedHeygenVoiceRequestSchema = z.object({
 
 // mureka-ai/mureka-v9.5/generate-bgm, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/generate-bgm,
-// read 2026-12-12). One request returns one background-music track. The
-// schema sets no maxLength on `prompt`; its description names Mureka's
-// official 1,024-character limit, which fal's Mureka V9.5 instrumental schema
-// enforces too. The model's price takes no inputs, so the free
-// /api/v3/model/price quote validates none of these fields.
+// read 2026-12-12; `duration` added 2026-12-29). One request returns one
+// background-music track. The schema sets no maxLength on `prompt`; its
+// description names Mureka's official 1,024-character limit, which fal's
+// Mureka V9.5 instrumental schema enforces too. The model's price takes no
+// inputs, so the free /api/v3/model/price quote validates none of these fields.
 export const WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema = z.object({
   prompt: z
     .string()
@@ -5294,6 +5294,15 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema = z.object({
     .max(1024)
     .describe(
       "Describe the background music: mood, genre, instruments and use. Mureka's official limit is 1,024 characters."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(120)
+    .max(300)
+    .optional()
+    .describe(
+      "Target length of the track in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length."
     ),
   output_format: z
     .enum(["mp3", "wav", "flac"])
@@ -5319,9 +5328,13 @@ export const WaveSpeedHeygenVoiceTurboRequestSchema = z.object(
 
 // mureka-ai/mureka-v9.5/generate-song, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/generate-song,
-// read 2026-12-12). One request returns one vocal song. The schema sets no
-// maxLength on `lyrics` or `prompt`; their descriptions name Mureka's official
-// 5,000-character lyrics limit and 1,024-character style prompt limit. The
+// read 2026-12-12; `duration` added 2026-12-29). One request returns one vocal
+// song. The schema sets no maxLength on `lyrics` or `prompt`; their
+// descriptions name Mureka's official 5,000-character lyrics limit and
+// 1,024-character style prompt limit. The `duration` mutual-exclusion rule
+// against `reference_id`, `vocal_id`, and `melody_id` stays in the field
+// description rather than a `.refine()` so `.pick()`, `.omit()`, and
+// `.partial()` continue working on this exported schema in Zod 4.6. The
 // model's price takes no inputs, so the free /api/v3/model/price quote
 // validates none of these fields.
 export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
@@ -5338,6 +5351,15 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
     .optional()
     .describe(
       "Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(120)
+    .max(300)
+    .optional()
+    .describe(
+      "Target length of the song in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length. Cannot be combined with reference_id, vocal_id, or melody_id."
     ),
   gender: z
     .enum(["female", "male"])
@@ -5367,11 +5389,15 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
 
 // mureka-ai/mureka-v9.5/prompt-to-song, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/prompt-to-song,
-// read 2026-12-12). One request returns one song. The schema requires no
-// field (its required example is `{}`) and sets no maxLength on `prompt`; the
-// prompt's description names a 2,000-character limit. `styles` takes up to 13
-// of the 13 listed styles. The model's price takes no inputs, so the free
-// /api/v3/model/price quote validates none of these fields.
+// read 2026-12-12; `duration` added 2026-12-29). One request returns one song.
+// The schema requires no field (its required example is `{}`) and sets no
+// maxLength on `prompt`; the prompt's description names a 2,000-character
+// limit. `styles` takes up to 13 of the 13 listed styles. The `duration`
+// mutual-exclusion rule against `reference_id` and `vocal_id` stays in the
+// field description rather than a `.refine()` so `.pick()`, `.omit()`, and
+// `.partial()` continue working on this exported schema in Zod 4.6. The
+// model's price takes no inputs, so the free /api/v3/model/price quote
+// validates none of these fields.
 export const WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema = z.object({
   prompt: z
     .string()
@@ -5401,6 +5427,15 @@ export const WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema = z.object({
     .max(13)
     .optional()
     .describe("Optional music styles used to guide generation."),
+  duration: z
+    .number()
+    .int()
+    .min(120)
+    .max(300)
+    .optional()
+    .describe(
+      "Target length of the song in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length. Cannot be combined with reference_id or vocal_id."
+    ),
   output_format: z
     .enum(["mp3", "wav", "flac"])
     .optional()

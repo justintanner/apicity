@@ -3220,7 +3220,7 @@ describe("frontier music snapshots", () => {
       min: 0.225,
       max: 0.225,
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
     // WaveSpeed's Mureka V9.5 song leaf takes lyrics, so it belongs on
     // music-vocal and stays off music-instrumental.
@@ -3243,7 +3243,7 @@ describe("frontier music snapshots", () => {
       min: 0.225,
       max: 0.225,
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
     // WaveSpeed's Mureka V9.5 prompt-to-song leaf takes a prompt and music
     // styles but no lyrics; it writes a whole song, so it is mapped on
@@ -3260,7 +3260,7 @@ describe("frontier music snapshots", () => {
       min: 0.75,
       max: 0.75,
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
     // WaveSpeed's Mureka V9 BGM leaf documents background music and takes no
     // lyrics; it bills $0.07 per generated track (number_of_songs 1-3).

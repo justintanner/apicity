@@ -5179,7 +5179,7 @@ describe("wavespeed heygen/voice", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -5189,6 +5189,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
       "x-order-properties": string[];
       properties: {
         prompt: { type: string; minLength: number; description: string };
+        duration: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          description: string;
+        };
         output_format: { type: string; default: string; enum: string[] };
       };
     };
@@ -5227,6 +5233,11 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
     expect(catalog.properties.prompt.description).toContain(
       "up to 1024 characters"
     );
+    expect(catalog.properties.duration).toMatchObject({
+      type: "integer",
+      minimum: 120,
+      maximum: 300,
+    });
     expect(catalog.properties.output_format).toMatchObject({
       type: "string",
       default: "mp3",
@@ -5252,22 +5263,35 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
       { case: "off-list output_format ogg", status: 200, price: 0.225 },
       { case: "empty prompt", status: 200, price: 0.225 },
       { case: "missing prompt", status: 200, price: 0.225 },
+      { case: "duration 119 (below min)", status: 200, price: 0.225 },
+      { case: "duration 301 (above max)", status: 200, price: 0.225 },
+      { case: "duration 120.5 (non-integer)", status: 200, price: 0.225 },
     ]);
     for (const [label, payload] of [
       ["1025-character prompt", { prompt: "a".repeat(1025) }],
       ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
       ["empty prompt", { prompt: "" }],
       ["missing prompt", {}],
+      ["duration below 120", { ...RECORDED, duration: 119 }],
+      ["duration above 300", { ...RECORDED, duration: 301 }],
+      ["non-integer duration", { ...RECORDED, duration: 120.5 }],
+      ["string duration", { ...RECORDED, duration: "180" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
   });
 
-  it("accepts every output format and a 1,024-character prompt", () => {
+  it("accepts every output format, duration 120-300 s, and a 1,024-character prompt", () => {
     for (const output_format of catalog.properties.output_format.enum) {
       expect(
         schema.safeParse({ ...RECORDED, output_format }).success,
         output_format
+      ).toBe(true);
+    }
+    for (const duration of [120, 240, 300]) {
+      expect(
+        schema.safeParse({ ...RECORDED, duration }).success,
+        String(duration)
       ).toBe(true);
     }
     expect(schema.safeParse({ prompt: "a".repeat(1024) }).success).toBe(true);
@@ -5442,7 +5466,7 @@ describe("wavespeed heygen/voice/turbo", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-song-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-song-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -5453,6 +5477,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       properties: {
         lyrics: { type: string; minLength: number; description: string };
         prompt: { type: string; description: string };
+        duration: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          description: string;
+        };
         gender: { type: string; enum: string[] };
         output_format: { type: string; default: string; enum: string[] };
         reference_id: { type: string };
@@ -5498,6 +5528,20 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
     expect(catalog.properties.prompt.description).toContain(
       "up to 1024 characters"
     );
+    expect(catalog.properties.duration).toMatchObject({
+      type: "integer",
+      minimum: 120,
+      maximum: 300,
+    });
+    // Exclusivity with reference_id/vocal_id/melody_id stays in the field
+    // description (not a refinement) so .pick()/.omit()/.partial() keep
+    // working on the exported schema.
+    expect(schema.shape.duration.description).toContain(
+      "reference_id, vocal_id, or melody_id"
+    );
+    expect(() => schema.pick({ lyrics: true, duration: true })).not.toThrow();
+    expect(() => schema.omit({ melody_id: true })).not.toThrow();
+    expect(() => schema.partial()).not.toThrow();
     expect(catalog.properties.gender).toMatchObject({
       type: "string",
       enum: ["female", "male"],
@@ -5532,6 +5576,9 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       { case: "off-list output_format ogg", status: 200, price: 0.225 },
       { case: "empty lyrics", status: 200, price: 0.225 },
       { case: "missing lyrics", status: 200, price: 0.225 },
+      { case: "duration 119 (below min)", status: 200, price: 0.225 },
+      { case: "duration 301 (above max)", status: 200, price: 0.225 },
+      { case: "duration 120.5 (non-integer)", status: 200, price: 0.225 },
     ]);
     for (const [label, payload] of [
       ["5001-character lyrics", { lyrics: "a".repeat(5001) }],
@@ -5540,12 +5587,16 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
       ["empty lyrics", { lyrics: "" }],
       ["missing lyrics", {}],
+      ["duration below 120", { ...RECORDED, duration: 119 }],
+      ["duration above 300", { ...RECORDED, duration: 301 }],
+      ["non-integer duration", { ...RECORDED, duration: 120.5 }],
+      ["string duration", { ...RECORDED, duration: "180" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
   });
 
-  it("accepts every enum value, optional IDs, and boundary lengths", () => {
+  it("accepts every enum value, duration 120-300 s, optional IDs, and boundary lengths", () => {
     for (const gender of catalog.properties.gender.enum) {
       expect(schema.safeParse({ ...RECORDED, gender }).success, gender).toBe(
         true
@@ -5555,6 +5606,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       expect(
         schema.safeParse({ ...RECORDED, output_format }).success,
         output_format
+      ).toBe(true);
+    }
+    for (const duration of [120, 240, 300]) {
+      expect(
+        schema.safeParse({ ...RECORDED, duration }).success,
+        String(duration)
       ).toBe(true);
     }
     expect(
@@ -5576,7 +5633,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -5590,6 +5647,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
           type: string;
           maxItems: number;
           items: { type: string; enum: string[] };
+        };
+        duration: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          description: string;
         };
         output_format: { type: string; default: string; enum: string[] };
         reference_id: { type: string };
@@ -5637,6 +5700,20 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       catalog.properties.styles.items.enum
     );
     expect(catalog.properties.styles.items.enum).toHaveLength(13);
+    expect(catalog.properties.duration).toMatchObject({
+      type: "integer",
+      minimum: 120,
+      maximum: 300,
+    });
+    // Exclusivity with reference_id/vocal_id stays in the field description
+    // (not a refinement) so .pick()/.omit()/.partial() keep working on the
+    // exported schema.
+    expect(schema.shape.duration.description).toContain(
+      "reference_id or vocal_id"
+    );
+    expect(() => schema.pick({ prompt: true, duration: true })).not.toThrow();
+    expect(() => schema.omit({ vocal_id: true })).not.toThrow();
+    expect(() => schema.partial()).not.toThrow();
     expect(catalog.properties.output_format).toMatchObject({
       type: "string",
       default: "mp3",
@@ -5666,6 +5743,9 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       { case: "off-list output_format ogg", status: 200, price: 0.75 },
       { case: "styles as a string", status: 200, price: 0.75 },
       { case: "unknown field lyrics", status: 200, price: 0.75 },
+      { case: "duration 119 (below min)", status: 200, price: 0.75 },
+      { case: "duration 301 (above max)", status: 200, price: 0.75 },
+      { case: "duration 120.5 (non-integer)", status: 200, price: 0.75 },
     ]);
     const styles = catalog.properties.styles.items.enum;
     for (const [label, payload] of [
@@ -5674,6 +5754,10 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       ["14 styles", { ...RECORDED, styles: [...styles, "pop"] }],
       ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
       ["styles as a string", { ...RECORDED, styles: "pop" }],
+      ["duration below 120", { ...RECORDED, duration: 119 }],
+      ["duration above 300", { ...RECORDED, duration: 301 }],
+      ["non-integer duration", { ...RECORDED, duration: 120.5 }],
+      ["string duration", { ...RECORDED, duration: "180" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
@@ -5681,7 +5765,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
     expect(schema.parse({ ...RECORDED, lyrics: "La la la" })).toEqual(RECORDED);
   });
 
-  it("accepts an empty body, every enum value, optional IDs, and boundary lengths", () => {
+  it("accepts an empty body, every enum value, duration 120-300 s, optional IDs, and boundary lengths", () => {
     expect(schema.safeParse({}).success).toBe(true);
     for (const style of catalog.properties.styles.items.enum) {
       expect(
@@ -5693,6 +5777,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       expect(
         schema.safeParse({ ...RECORDED, output_format }).success,
         output_format
+      ).toBe(true);
+    }
+    for (const duration of [120, 240, 300]) {
+      expect(
+        schema.safeParse({ ...RECORDED, duration }).success,
+        String(duration)
       ).toBe(true);
     }
     expect(

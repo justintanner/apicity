@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import {
   FalAlibabaHappyWanImageToVideoRequest,
   FalAlibabaHappyWanImageToVideoResponse,
@@ -1108,7 +1109,7 @@ const providerFetch = new WeakMap<object, typeof fetch>();
 
 export function createFal(opts: FalOptions): FalProvider {
   const baseURL = opts.baseURL ?? "https://api.fal.ai/v1";
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
 
   async function makeRequest<T>(

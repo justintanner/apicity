@@ -288,9 +288,10 @@ export function createTelegram(
   opts: Telegram.TelegramOptions
 ): Telegram.TelegramProvider {
   const parsedOptions = TelegramOptionsSchema.parse(opts);
+  const token = encodeToken(parsedOptions.botToken);
   const baseURL = (
     parsedOptions.baseURL ?? "https://api.telegram.org/bot{token}"
-  ).replace("{token}", encodeToken(parsedOptions.botToken));
+  ).replace("{token}", token);
   const fetchImpl = parsedOptions.fetch ?? fetch;
   const timeout = parsedOptions.timeout ?? 30000;
 
@@ -332,7 +333,9 @@ export function createTelegram(
       return (await res.json()) as TResponse;
     } catch (error) {
       if (error instanceof TelegramError) throw error;
-      throw new TelegramError("Telegram request failed: " + error, 500);
+      // The address holds the token, and fetch may quote the address.
+      const reason = String(error).replaceAll(token, "[REDACTED]");
+      throw new TelegramError("Telegram request failed: " + reason, 500);
     } finally {
       clearTimeout(timeoutId);
     }

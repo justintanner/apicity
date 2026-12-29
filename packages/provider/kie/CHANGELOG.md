@@ -323,6 +323,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
+
 - `SunoMusicGenerateInputSchema` (`ai-music-api/generate`) accepts optional `max_mode`. KIE documents it as custom-mode only, so simple mode refuses it, and bills it at double the 12-credit base (24 credits, $0.12) as of 2026-12-14. A request that omits it still validates and still estimates at 12 credits. (ac-3ks7cb)
 
 - `post.api.v1.veo.extend` accepts `model: "lite"` (`VeoExtendRequestSchema`, `VeoExtendRequest`), the only extension tier KIE still serves. KIE retired `fast` and `quality` on 2026-12-09 and answers them with code 505 "fast and quality are no longer available. Please use lite."; on generate it retired `veo3` and `veo3_fast` the same day and serves only `veo3_lite`. The `model` descriptions on both schemas, the `VeoModel` and `VeoExtendRequest` JSDoc and the README notes on both endpoints record the retirement. The retired values stay accepted so existing callers keep validating. (ac-50eo2h)

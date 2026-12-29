@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { BachError, isBachErrorBody } from "./types";
 import type {
@@ -21,7 +22,7 @@ export function createBach(options: BachOptions = {}): BachProvider {
   const baseURL = trimTrailingSlashes(
     options.baseURL ?? "https://api-gen-na.bach.art/api/vdr"
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 60000;
 
   function apiKey(): string {

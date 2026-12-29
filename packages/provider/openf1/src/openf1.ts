@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { OpenF1Error } from "./types";
 import type {
@@ -402,7 +403,7 @@ export function createOpenF1(opts?: OpenF1Options): OpenF1Provider {
     /\/+$/,
     ""
   );
-  const doFetch = opts?.fetch ?? fetch;
+  const doFetch = guardHeaders(opts?.fetch ?? fetch);
   const timeout = opts?.timeout ?? 30000;
 
   async function parseBody(res: Response): Promise<unknown> {

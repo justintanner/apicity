@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { ElevenLabsOptions, ElevenLabsProvider } from "./types";
 import { createElevenLabsContext } from "./transport";
 import { attachExamples } from "./example";
@@ -50,7 +51,7 @@ function mergeInto(
 
 export function createElevenLabs(opts: ElevenLabsOptions): ElevenLabsProvider {
   const baseURL = opts.baseURL ?? "https://api.elevenlabs.io";
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
 
   const ctx = createElevenLabsContext({

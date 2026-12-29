@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import {
   YouTubeOptions,
   YouTubeProvider,
@@ -64,7 +65,7 @@ export function parseTranscriptXml(
 
 export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
   const baseURL = opts?.baseURL ?? "https://www.googleapis.com/youtube/v3";
-  const doFetch = opts?.fetch ?? fetch;
+  const doFetch = guardHeaders(opts?.fetch ?? fetch);
   const timeout = opts?.timeout ?? 30000;
 
   function attachAbortHandler(

@@ -2,6 +2,7 @@
 // Edit the canonical file and run `pnpm run gen:shared`.
 import { createHash, createHmac } from "node:crypto";
 
+import { guardHeaders } from "./guard-headers";
 import { S3Error } from "./s3-types";
 import type {
   S3AbortMultipartUploadRequest,
@@ -1604,7 +1605,7 @@ export function createS3(opts: S3Options): S3Provider {
   const endpoint = (
     opts.endpoint ?? endpointForRegion(opts.region, baseURL)
   ).replace(/\/+$/, "");
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
 
   function readErrorFromBody(res: Response, body: string): S3Error {

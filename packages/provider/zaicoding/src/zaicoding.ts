@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import {
   ZaiCodingError,
   ZaiCodingOptions,
@@ -11,6 +12,13 @@ import {
 } from "./types";
 import { ZaiCodingChatRequestSchema } from "./zod";
 import { attachExamples } from "./example";
+
+interface SendInit {
+  method: "GET" | "POST";
+  headers?: Record<string, string>;
+  body?: string;
+  signal?: AbortSignal;
+}
 
 /**
  * Z.ai GLM Coding Plan provider.
@@ -28,26 +36,22 @@ export function createZaiCoding(
     throw new ZaiCodingError("ZAI_CODING_PLAN_API_KEY is required");
   }
   const baseURL = options.baseUrl ?? "https://api.z.ai";
-  const fetchImpl = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 30000;
 
   async function send(
     path: string,
-    init: RequestInit,
+    init: SendInit,
     auth: "bearer" | "raw"
   ): Promise<Response> {
     const url = new URL(path, baseURL);
-    const headers = new Headers(init.headers);
-    if (!headers.has("Authorization")) {
+    // A plain object, so that doFetch sees a bad key before Headers quotes it.
+    const headers: Record<string, string> = {
+      ...init.headers,
       // Chat uses a Bearer token; the monitor endpoints take the raw key.
-      headers.set(
-        "Authorization",
-        auth === "bearer" ? `Bearer ${apiKey}` : apiKey
-      );
-    }
-    if (init.body !== undefined && !headers.has("Content-Type")) {
-      headers.set("Content-Type", "application/json");
-    }
+      Authorization: auth === "bearer" ? `Bearer ${apiKey}` : apiKey,
+    };
+    if (init.body !== undefined) headers["Content-Type"] = "application/json";
 
     // Fall back to a client-side timeout when the caller doesn't pass a signal.
     const controller = new AbortController();
@@ -56,7 +60,7 @@ export function createZaiCoding(
 
     let response: Response;
     try {
-      response = await fetchImpl(url.toString(), {
+      response = await doFetch(url.toString(), {
         ...init,
         headers,
         signal: requestSignal,

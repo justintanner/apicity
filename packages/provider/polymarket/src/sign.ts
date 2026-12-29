@@ -7,6 +7,7 @@ import {
   type Hex,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
+import { guardHeaders } from "./guard-headers";
 import {
   attachAbortHandler,
   formatErrorMessage,
@@ -243,7 +244,7 @@ async function marketOrderMetadata(
   signal?: AbortSignal
 ): Promise<{ tickSize: TickSize; negRisk: boolean }> {
   const baseURL = opts.clobBaseURL ?? DEFAULT_CLOB_HOST;
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
   const tickUrl = new URL(`${baseURL}/tick-size`);
   tickUrl.searchParams.set("token_id", tokenId);

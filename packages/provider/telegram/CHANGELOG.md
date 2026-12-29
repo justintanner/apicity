@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- An error no longer quotes the bot token. It is part of the address, and Node's `fetch` quotes an address it cannot read, such as one from a `baseURL` without `https://` (ac-xe33p6).
+
 ## [0.2.3] - 2026-06-06
 
 ### Added

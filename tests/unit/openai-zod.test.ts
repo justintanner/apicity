@@ -308,6 +308,13 @@ describe("OpenAI Zod schemas", () => {
       expect(json).toContain("WIDTHxHEIGHT");
     });
 
+    it("accepts edit state through the documented length limit", () => {
+      const state = "a".repeat(33_555_456);
+      expect(edit({ encrypted_edit_state: state }).success).toBe(true);
+      expect(edit({ encrypted_edit_state: state + "a" }).success).toBe(false);
+      expect(edit({ encrypted_edit_state: 1 }).success).toBe(false);
+    });
+
     it("accepts GPT Image 2.6 complexity, markup, gif frames, and rejects svg", () => {
       expect(
         edit({

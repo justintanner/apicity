@@ -400,6 +400,7 @@ export interface OpenAiEmbeddingResponse {
 // Image edit response
 export interface OpenAiImageData {
   b64_json?: string | null;
+  encrypted_edit_state?: string;
   revised_prompt?: string | null;
   url?: string | null;
 }
@@ -431,6 +432,7 @@ export interface OpenAiImageEditResponse {
 // Image generation response
 export interface OpenAiGeneratedImage {
   b64_json?: string;
+  encrypted_edit_state?: string;
   url?: string;
   revised_prompt?: string;
 }

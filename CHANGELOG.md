@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **wavespeed**: Mureka V9.6 background music at `api.v3.murekaAi.murekaV9p6.generateBgm` (`POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm`), the second source after fal for `music-instrumental` #3 in the frontier registry. Supply a `prompt`, and optionally a target `duration` of 120–300 seconds and MP3, WAV or FLAC output. `@apicity/cost` prices each track at a flat $0.225. The recorded track billed $0.225 (ac-xvnwqs).
 
+- **openai** now accepts `encrypted_edit_state` on `v1.images.edits` for multi-turn image editing. Eligible edits and generations expose the state on each returned image (ac-p2vf6u).
+
 - **wavespeed**: Mureka V9.6 song generation at `api.v3.murekaAi.murekaV9p6.generateSong` (`POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song`), the second source after fal for `music-vocal` #1 in the frontier registry. Supply `lyrics`, and optionally a style `prompt`, a target `duration` of 120–300 seconds, a vocal `gender` and MP3, WAV or FLAC output. `@apicity/cost` prices each song at a flat $0.225. The recorded song billed $0.225 (ac-rv7rrt).
 
 - **bach** now replays successful text-to-video and image-only reference-to-video tasks at 480p. The tests verify that `@apicity/cost` matches the billed output for both clips ($0.15 for 5 seconds and $0.12 for 4 seconds) (ac-z7np5j).
@@ -456,6 +458,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@apicity/google` `v1.projects.locations.global.publishers.google.models.generateContent` supports Gemini Nano Banana 3 (`gemini-nano-banana-3`, GA 2026-12-08, global endpoint only). `imageConfig.imageSize` accepts `"8K"`, which the route refuses before fetch for any other model, and the 14-input-image limit now covers Nano Banana 3 too. `@apicity/cost` prices it at Google's Standard rates, the same as Nano Banana 2.1: $1.50/1M input tokens ($0.15 cached), $7.50/1M text and thinking output, and $30/1M image output tokens, so a 1K image (1,120 tokens) is about $0.034 and an 8K image (11,340 tokens) about $0.34 (ac-lxt0db).
 
 ### Fixed
+
+- **openai** now sends input arrays to `v1.images.edits` as ordered `image[]` fields. This fixes the HTTP 400 `duplicate_parameter` error when editing with multiple images. A single file still uses `image` (ac-p2vf6u).
 
 - Finished, failed, and cancelled requests across 25 provider packages (`@apicity/alibaba`, `@apicity/anthropic`, `@apicity/b2`, `@apicity/binance`, `@apicity/dolthub`, `@apicity/dropbox`, `@apicity/elevenlabs`, `@apicity/fal`, `@apicity/fireworks`, `@apicity/free-media-upload`, `@apicity/google`, `@apicity/googleflow`, `@apicity/kie`, `@apicity/kimicoding`, `@apicity/meta`, `@apicity/openai`, `@apicity/openf1`, `@apicity/openligadb`, `@apicity/polymarket`, `@apicity/s3`, `@apicity/simplefunctions`, `@apicity/thesportsdb`, `@apicity/x`, `@apicity/xai`, `@apicity/youtube`) now remove their abort listener from the caller's `AbortSignal` once the response body or stream has finished, failed, or been left (including `break` on SSE streams and `cancel()` on S3/B2 streams), while keeping the signal connected for mid-body/mid-stream cancellation and unread `Response` returns. Leaving a stream early now closes the connection, so the provider stops sending. Before, `attachAbortHandler` registered an anonymous listener that was never detached, so reusing one long-lived `AbortSignal` accumulated one listener and `AbortController` closure per call (ac-nr4d2c).
 

@@ -3,6 +3,8 @@
 //! traffic does. Both CLIs trust it when `NODE_EXTRA_CA_CERTS` says so, and
 //! must refuse it when not.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

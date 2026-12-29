@@ -7,6 +7,7 @@ use crate::jstext::{js_key_order, node_join};
 use crate::session::Session;
 use crate::v8_json;
 use apicity_node::fs::{can_access, is_directory, is_regular_file, read_text, EXECUTABLE};
+use apicity_node::path::PATH_DELIMITER;
 
 /// What `claude plugin marketplace add` clones, and the name the
 /// marketplace and the plugin are known by afterwards.
@@ -15,15 +16,44 @@ pub const MARKETPLACE_NAME: &str = "apicity";
 pub const PLUGIN_KEY: &str = "apicity@apicity";
 const PLUGIN_PREFIX: &str = "apicity@";
 
+/// Candidate filenames for `name` in one directory: bare `name` on Unix, or
+/// each `PATHEXT` extension on Windows so `.exe`/`.cmd` shims win over
+/// extensionless shell scripts.
+fn binary_candidates(dir: &str, name: &str, session: &Session) -> Vec<String> {
+    #[cfg(not(windows))]
+    {
+        let _ = session;
+        vec![node_join(&[dir, name])]
+    }
+    #[cfg(windows)]
+    {
+        let pathext = session
+            .env
+            .truthy("PATHEXT")
+            .unwrap_or(".COM;.EXE;.BAT;.CMD");
+        let mut candidates = Vec::new();
+        for ext in pathext.split(';').filter(|ext| !ext.is_empty()) {
+            let suffix = ext.to_ascii_lowercase();
+            candidates.push(node_join(&[dir, &format!("{name}{suffix}")]));
+        }
+        candidates
+    }
+}
+
 /// Walk `PATH` for one program, then the `~/.local/bin` both Claude Code
 /// and Codex install into.
 fn find_binary(name: &str, session: &Session) -> Option<String> {
-    let on_path = session.env.get("PATH").unwrap_or_default().split(':');
-    let local = node_join(&[&session.home(), ".local", "bin", name]);
-    on_path
+    let on_path = session
+        .env
+        .get("PATH")
+        .unwrap_or_default()
+        .split(PATH_DELIMITER)
         .filter(|directory| !directory.is_empty())
-        .map(|directory| node_join(&[directory, name]))
-        .chain(std::iter::once(local))
+        .map(str::to_string);
+    let local_bin = node_join(&[&session.home(), ".local", "bin"]);
+    on_path
+        .chain(std::iter::once(local_bin))
+        .flat_map(|directory| binary_candidates(&directory, name, session))
         .find(|path| is_regular_file(path) && can_access(path, EXECUTABLE))
 }
 

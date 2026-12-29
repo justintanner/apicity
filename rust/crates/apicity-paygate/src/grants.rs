@@ -2,16 +2,18 @@
 //! paid endpoint of one provider be called for a while.
 
 use std::collections::HashMap;
-use std::fs::{self, OpenOptions, Permissions};
+use std::fs;
 use std::io::{self, Write};
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 
 use apicity_core::paygate::grant_file_name;
 use apicity_cost::date::iso_string;
 use apicity_cost::js::trim;
 use apicity_cost::paid_endpoints;
-use apicity_node::fs::{entry_names, is_directory, make_directories, read_text, syscall_error};
+use apicity_node::fs::{
+    entry_names, is_directory, make_directories, open_create_truncate, read_text, rename_error,
+    set_mode, syscall_error,
+};
 use apicity_node::home_directory;
 use apicity_node::path::join;
 use apicity_paygate::{grant_directory, Variables};
@@ -27,7 +29,12 @@ impl Environment {
         let text = |value: std::ffi::OsString| value.to_string_lossy().into_owned();
         Self(
             std::env::vars_os()
-                .map(|(name, value)| (text(name), text(value)))
+                .map(|(name, value)| {
+                    let key = text(name);
+                    #[cfg(windows)]
+                    let key = key.to_ascii_uppercase();
+                    (key, text(value))
+                })
                 .collect(),
         )
     }
@@ -35,10 +42,11 @@ impl Environment {
 
 impl Variables for Environment {
     fn value(&self, name: &str) -> Option<&str> {
-        self.0
-            .get(name)
-            .map(String::as_str)
-            .filter(|value| !value.is_empty())
+        #[cfg(windows)]
+        let found = self.0.get(&name.to_ascii_uppercase());
+        #[cfg(not(windows))]
+        let found = self.0.get(name);
+        found.map(String::as_str).filter(|value| !value.is_empty())
     }
 }
 
@@ -49,18 +57,8 @@ fn directory(options: &Options) -> String {
     }
 }
 
-fn set_mode(path: &str, mode: u32) -> Result<(), String> {
-    fs::set_permissions(path, Permissions::from_mode(mode))
-        .map_err(|error| syscall_error(&error, "chmod", path))
-}
-
 fn write_private(path: &str, text: &str) -> io::Result<()> {
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(true)
-        .mode(0o600)
-        .open(path)?;
+    let mut file = open_create_truncate(path, 0o600)?;
     file.write_all(text.as_bytes())
 }
 
@@ -69,8 +67,7 @@ fn write_private(path: &str, text: &str) -> io::Result<()> {
 fn write_by(draft: &str, target: &str, text: &str) -> Result<(), String> {
     write_private(draft, text).map_err(|error| syscall_error(&error, "open", draft))?;
     set_mode(draft, 0o600)?;
-    fs::rename(draft, target)
-        .map_err(|error| format!("{} -> '{target}'", syscall_error(&error, "rename", draft)))
+    fs::rename(draft, target).map_err(|error| rename_error(&error, draft, target))
 }
 
 /// Write a grant for its owner alone, whole or not at all.

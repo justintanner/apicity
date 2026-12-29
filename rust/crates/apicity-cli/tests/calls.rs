@@ -3,6 +3,8 @@
 //! they write and the requests the server receives must be equal. The
 //! normalisations are listed in `common/calls.rs`.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::sync::Arc;

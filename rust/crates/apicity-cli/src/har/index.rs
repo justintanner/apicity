@@ -48,11 +48,33 @@ pub fn read_index(directory: &str) -> Result<Vec<Value>, String> {
 /// directory is not one this CLI wrote.
 pub fn indexed_path(directory: &str, file: &str) -> Result<String, String> {
     let target = node_resolve(directory, file);
-    let root = directory.trim_end_matches('/');
-    let inside = match target.strip_prefix(root) {
-        Some("") => true,
-        Some(rest) => rest.starts_with('/') && !rest.starts_with("/.."),
-        None => false,
+    let inside = {
+        #[cfg(not(windows))]
+        {
+            let root = directory.trim_end_matches('/');
+            match target.strip_prefix(root) {
+                Some("") => true,
+                Some(rest) => rest.starts_with('/') && !rest.starts_with("/.."),
+                None => false,
+            }
+        }
+        #[cfg(windows)]
+        {
+            let root = node_resolve(directory, "");
+            let target_lc = target.to_lowercase();
+            let root_lc = root.to_lowercase();
+            if target_lc == root_lc {
+                true
+            } else if root_lc.ends_with('\\') {
+                target_lc
+                    .strip_prefix(&root_lc)
+                    .is_some_and(|rest| !rest.starts_with(".."))
+            } else {
+                target_lc
+                    .strip_prefix(&root_lc)
+                    .is_some_and(|rest| rest.starts_with('\\') && !rest.starts_with("\\.."))
+            }
+        }
     };
     match inside {
         true => Ok(target),
@@ -66,11 +88,15 @@ mod tests {
 
     #[test]
     fn a_row_stays_in_its_directory() {
-        assert_eq!(indexed_path("/a/b", "c/d.har").unwrap(), "/a/b/c/d.har");
-        assert_eq!(indexed_path("/a/b", "").unwrap(), "/a/b");
-        for file in ["../c.har", "/etc/hosts", "c/../../x", "..x"] {
-            assert!(indexed_path("/a/b", file).is_err(), "{file}");
+        #[cfg(not(windows))]
+        let (root, joined, escaped) = ("/a/b", "/a/b/c/d.har", "/etc/hosts");
+        #[cfg(windows)]
+        let (root, joined, escaped) = ("C:\\a\\b", "C:\\a\\b\\c\\d.har", "D:\\etc\\hosts");
+        assert_eq!(indexed_path(root, "c/d.har").unwrap(), joined);
+        assert_eq!(indexed_path(root, "").unwrap(), root);
+        for file in ["../c.har", escaped, "c/../../x", "..x"] {
+            assert!(indexed_path(root, file).is_err(), "{file}");
         }
-        assert!(indexed_path("/a/b", "../bc/d").is_err());
+        assert!(indexed_path(root, "../bc/d").is_err());
     }
 }

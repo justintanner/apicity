@@ -5,6 +5,8 @@
 //! `gate: "sdk"` row inside its provider's package. Both kinds are here,
 //! because the Rust CLI decides both itself.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

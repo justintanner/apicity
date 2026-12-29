@@ -7,7 +7,6 @@
 
 use std::fs;
 use std::io::Write;
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 
 use apicity_core::node_base64::decode_lenient;
@@ -18,7 +17,9 @@ use sha2::{Digest, Sha256};
 use crate::json_text::js_number;
 use crate::jstext::node_join;
 use crate::v8_json;
-use apicity_node::fs::{can_access, EXECUTABLE, READABLE, WRITABLE};
+use apicity_node::fs::{
+    can_access, make_directories_io, open_create_new, set_mode_io, EXECUTABLE, READABLE, WRITABLE,
+};
 
 const DEFAULT_OTP_TTL_SECONDS: i64 = 600;
 const MARKER_EXT: &str = ".consumed";
@@ -110,12 +111,9 @@ impl PaygateLedgerStore {
     fn try_prepare(&self) -> std::io::Result<()> {
         let directory = &self.options.ledger_dir;
         let existed = Path::new(directory).exists();
-        fs::DirBuilder::new()
-            .recursive(true)
-            .mode_bits(0o700)
-            .create(directory)?;
+        make_directories_io(directory, 0o700)?;
         if !existed {
-            fs::set_permissions(directory, fs::Permissions::from_mode(0o700))?;
+            set_mode_io(directory, 0o700)?;
         }
         if !can_access(directory, READABLE | WRITABLE | EXECUTABLE) {
             return Err(std::io::Error::from(std::io::ErrorKind::PermissionDenied));
@@ -147,17 +145,6 @@ impl PaygateLedgerStore {
     }
 }
 
-/// `mkdir` with a mode, on the builder std gives.
-trait ModeBits {
-    fn mode_bits(&mut self, mode: u32) -> &mut Self;
-}
-
-impl ModeBits for fs::DirBuilder {
-    fn mode_bits(&mut self, mode: u32) -> &mut Self {
-        std::os::unix::fs::DirBuilderExt::mode(self, mode)
-    }
-}
-
 impl ReplayStore for PaygateLedgerStore {
     fn has(&mut self, jti: &str) -> Result<bool, PayGateError> {
         self.prepare()?;
@@ -166,11 +153,7 @@ impl ReplayStore for PaygateLedgerStore {
 
     fn add(&mut self, jti: &str) -> Result<(), PayGateError> {
         self.prepare()?;
-        let opened = fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(self.marker_path(jti));
+        let opened = open_create_new(&self.marker_path(jti), 0o600);
         let mut file = match opened {
             Ok(file) => file,
             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
@@ -217,8 +200,12 @@ mod tests {
         assert_eq!(ledger.add("abc").unwrap_err().code, "otp-replayed");
         let marker = fs::read_to_string(ledger.marker_path("abc")).unwrap();
         assert_eq!(marker, "{\"v\":1,\"exp\":2000}\n");
-        let mode = fs::metadata(&directory).unwrap().permissions().mode() & 0o777;
-        assert_eq!(mode, 0o700);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = fs::metadata(&directory).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o700);
+        }
         // Past its `exp`, the marker is pruned by the next call.
         let mut later = store(&directory, 2_001_000);
         assert_eq!(later.has("abc"), Ok(false));
@@ -227,11 +214,15 @@ mod tests {
 
     #[test]
     fn a_directory_that_cannot_be_made_is_refused() {
-        let mut ledger = store("/dev/null/ledger", 1_000_000);
+        let blocker = scratch("blocker");
+        fs::write(&blocker, b"not a directory").unwrap();
+        let nested = node_join(&[&blocker, "ledger"]);
+        let mut ledger = store(&nested, 1_000_000);
         assert_eq!(
             ledger.has("abc").unwrap_err().code,
             "paygate-ledger-unwritable"
         );
+        let _ = fs::remove_file(&blocker);
     }
 
     #[test]

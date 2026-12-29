@@ -31,7 +31,7 @@ pub struct SubprocessResult {
 }
 
 #[cfg(unix)]
-fn terminate(child: &mut Child) {
+fn terminate(child: &mut Child) -> bool {
     extern "C" {
         fn kill(pid: i32, signal: i32) -> i32;
     }
@@ -41,11 +41,12 @@ fn terminate(child: &mut Child) {
     unsafe {
         kill(child.id() as i32, SIGTERM);
     }
+    true
 }
 
 #[cfg(not(unix))]
-fn terminate(child: &mut Child) {
-    let _ = child.kill();
+fn terminate(child: &mut Child) -> bool {
+    child.kill().is_ok()
 }
 
 fn read_all(stream: Option<impl Read + Send + 'static>) -> thread::JoinHandle<String> {
@@ -70,8 +71,7 @@ fn wait_bounded(child: &mut Child, timeout: Duration) -> Option<(ExitStatus, boo
             Err(_) => return None,
         }
         if !signalled && Instant::now() >= deadline {
-            terminate(child);
-            signalled = true;
+            signalled = terminate(child);
         }
         thread::sleep(Duration::from_millis(2));
     }
@@ -133,13 +133,31 @@ pub fn run_subprocess(
             ..SubprocessResult::default()
         };
     };
-    let signal = ending_signal(&status);
+    #[cfg(unix)]
+    let (code, timed_out, foreign_signal) = {
+        let signal = ending_signal(&status);
+        (
+            status.code().unwrap_or(1),
+            signal.is_some(),
+            signal.filter(|_| !overstayed),
+        )
+    };
+    #[cfg(not(unix))]
+    let (code, timed_out, foreign_signal) = (
+        if overstayed {
+            1
+        } else {
+            status.code().unwrap_or(1)
+        },
+        overstayed,
+        None,
+    );
     SubprocessResult {
-        code: status.code().unwrap_or(1),
+        code,
         stdout,
         stderr,
-        timed_out: signal.is_some(),
-        foreign_signal: signal.filter(|_| !overstayed),
+        timed_out,
+        foreign_signal,
         ..SubprocessResult::default()
     }
 }
@@ -156,6 +174,7 @@ mod tests {
         assert_eq!(result.stderr, "spawn apicity-no-such-binary ENOENT");
     }
 
+    #[cfg(unix)]
     #[test]
     fn output_and_status_come_back() {
         let result = run_subprocess(
@@ -170,6 +189,22 @@ mod tests {
         assert!(!result.timed_out);
     }
 
+    #[cfg(windows)]
+    #[test]
+    fn output_and_status_come_back() {
+        let result = run_subprocess(
+            "cmd.exe",
+            &["/C", "echo out& echo err 1>&2& exit /b 3"],
+            Duration::from_secs(5),
+            &[],
+        );
+        assert_eq!(result.code, 3);
+        assert_eq!(result.stdout.trim(), "out");
+        assert_eq!(result.stderr.trim(), "err");
+        assert!(!result.timed_out);
+    }
+
+    #[cfg(unix)]
     #[test]
     fn the_deadline_ends_a_child_that_overstays() {
         let result = run_subprocess(
@@ -183,6 +218,21 @@ mod tests {
         assert_eq!(result.code, 1);
     }
 
+    #[cfg(windows)]
+    #[test]
+    fn the_deadline_ends_a_child_that_overstays() {
+        let result = run_subprocess(
+            "ping.exe",
+            &["-n", "6", "127.0.0.1"],
+            Duration::from_millis(150),
+            &[],
+        );
+        assert!(result.timed_out);
+        assert_eq!(result.foreign_signal, None);
+        assert_eq!(result.code, 1);
+    }
+
+    #[cfg(unix)]
     #[test]
     fn a_signal_from_elsewhere_is_told_apart_from_the_deadline() {
         let result = run_subprocess(

@@ -3,6 +3,8 @@
 //! to three places of a request hold a value that does not belong there, and
 //! now and then a path argument does. The same ones in every run.
 
+#![cfg(unix)]
+
 mod common;
 
 use common::dice::Dice;

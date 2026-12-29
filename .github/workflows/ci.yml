@@ -237,6 +237,49 @@ jobs:
               ./target/release/apicity-test all
             '
 
+  rust-windows:
+    runs-on: windows-2025
+    timeout-minutes: 180
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      CARGO_BUILD_JOBS: "3"
+      # Avoid fat LTO on every test binary on the shared runner.
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+    steps:
+      - name: Keep LF line endings in checked-out specs and recordings
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Build the TypeScript packages used as the oracle
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          pnpm install --frozen-lockfile
+          pnpm -r --filter "./packages/**" run build
+
+      - name: Build and test the Rust workspace on Windows
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal
+          cargo build --manifest-path rust/Cargo.toml --release --workspace --locked
+          cargo test --manifest-path rust/Cargo.toml --release --workspace --locked
+          .\rust\target\release\apicity-test.exe all
+
   endpoint-telegram:
     if: github.event_name == 'push'
     needs: test

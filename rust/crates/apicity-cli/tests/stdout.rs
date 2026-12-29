@@ -2,6 +2,8 @@
 //! pipe that refuses to wait, a reader that has left. The answer of a paid
 //! call must never get lost in silence.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

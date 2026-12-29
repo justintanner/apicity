@@ -11,12 +11,23 @@ pub struct Env {
 }
 
 impl Env {
+    fn key(name: &str) -> String {
+        #[cfg(windows)]
+        {
+            name.to_ascii_uppercase()
+        }
+        #[cfg(not(windows))]
+        {
+            name.to_string()
+        }
+    }
+
     /// A copy of the process environment.
     pub fn from_process() -> Self {
         let vars = std::env::vars_os()
             .map(|(key, value)| {
                 (
-                    key.to_string_lossy().into_owned(),
+                    Self::key(&key.to_string_lossy()),
                     value.to_string_lossy().into_owned(),
                 )
             })
@@ -28,14 +39,18 @@ impl Env {
     pub fn from_pairs<'a>(pairs: impl IntoIterator<Item = (&'a str, &'a str)>) -> Self {
         let vars = pairs
             .into_iter()
-            .map(|(key, value)| (key.to_string(), value.to_string()))
+            .map(|(key, value)| (Self::key(key), value.to_string()))
             .collect();
         Self { vars }
     }
 
     /// The value of `name`, empty or not.
     pub fn get(&self, name: &str) -> Option<&str> {
-        self.vars.get(name).map(String::as_str)
+        #[cfg(windows)]
+        let found = self.vars.get(&name.to_ascii_uppercase());
+        #[cfg(not(windows))]
+        let found = self.vars.get(name);
+        found.map(String::as_str)
     }
 
     /// The value of `name` when it is set and not empty: JavaScript's
@@ -49,7 +64,7 @@ impl Env {
     }
 
     pub fn set(&mut self, name: &str, value: &str) {
-        self.vars.insert(name.to_string(), value.to_string());
+        self.vars.insert(Self::key(name), value.to_string());
     }
 }
 
@@ -83,10 +98,14 @@ impl Session {
 
 /// The home directory an environment names: its `HOME`, else the account's.
 pub fn home_of(env: &Env) -> String {
-    match env.get("HOME") {
-        Some(home) => home.to_string(),
-        None => apicity_node::home_directory(),
+    if let Some(home) = env.get("HOME") {
+        return home.to_string();
     }
+    #[cfg(windows)]
+    if let Some(profile) = env.truthy("USERPROFILE") {
+        return profile.to_string();
+    }
+    apicity_node::home_directory()
 }
 
 impl apicity_paygate::Variables for Env {

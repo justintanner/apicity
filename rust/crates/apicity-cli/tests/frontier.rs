@@ -1,6 +1,8 @@
 //! Tier 3, differential: `frontier`, bare and for every task type under
 //! every name it goes by.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::collections::BTreeSet;

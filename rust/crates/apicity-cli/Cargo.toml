@@ -33,8 +33,9 @@ webpki-roots = "0.26"
 # The URL parser `apicity-har` already brings: recordings name a request by
 # the URL as `fetch` writes it.
 url = "2.5"
-# The host's time zone, for a `--since` without an offset. The differential
-# tests also use it, to give each CLI a pseudo-terminal for its stdout.
+# The host's time zone on Unix, for a `--since` without an offset. The
+# differential tests also use it, to give each CLI a pseudo-terminal.
+[target.'cfg(unix)'.dependencies]
 libc = "0.2"
 
 [dev-dependencies]

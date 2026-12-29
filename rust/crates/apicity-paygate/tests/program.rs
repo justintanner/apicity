@@ -6,6 +6,7 @@
 
 use std::collections::BTreeMap;
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -85,7 +86,7 @@ impl Home {
         let path = std::env::temp_dir().join(unique);
         let _ = fs::remove_dir_all(&path);
         fs::create_dir_all(&path).expect("a home");
-        let path = path.canonicalize().expect("a home");
+        let path = strip_verbatim(path.canonicalize().expect("a home"));
         let home = Self { program, path };
         home.write("secret", &format!("  {SECRET}\n"));
         home.write("empty", " \n");
@@ -113,13 +114,18 @@ impl Home {
     }
 
     fn run_with(&self, arguments: &[&str], variables: &[(&str, &str)]) -> Said {
-        let output = self
-            .command()
+        let mut command = self.command();
+        command
             .args(arguments)
             .current_dir(&self.path)
             .env_clear()
             .env("PATH", std::env::var_os("PATH").unwrap_or_default())
-            .env("HOME", &self.path)
+            .env("HOME", &self.path);
+        #[cfg(windows)]
+        if let Some(root) = std::env::var_os("SYSTEMROOT") {
+            command.env("SYSTEMROOT", root);
+        }
+        let output = command
             .envs(variables.iter().copied())
             .output()
             .expect("the program runs");
@@ -155,9 +161,12 @@ impl Home {
         while let Some(directory) = left.pop() {
             for entry in fs::read_dir(&directory).expect("a directory") {
                 let path = entry.expect("an entry").path();
+                #[cfg(unix)]
                 let mode = path.metadata().expect("its mode").permissions().mode() & 0o777;
+                #[cfg(not(unix))]
+                let mode = 0;
                 let name = path.strip_prefix(&self.path).expect("below the home");
-                found.insert(name.to_string_lossy().into_owned(), mode);
+                found.insert(name.to_string_lossy().replace('\\', "/"), mode);
                 if path.is_dir() {
                     left.push(path);
                 }
@@ -165,6 +174,20 @@ impl Home {
         }
         found
     }
+}
+
+/// Remove the `\\?\` prefix `canonicalize` adds to Windows drive paths so
+/// both programs see the same form in `HOME` and `cwd`.
+fn strip_verbatim(path: PathBuf) -> PathBuf {
+    #[cfg(windows)]
+    if let Some(text) = path.to_str() {
+        if let Some(stripped) = text.strip_prefix("\\\\?\\") {
+            if stripped.as_bytes().get(1) == Some(&b':') {
+                return PathBuf::from(stripped);
+            }
+        }
+    }
+    path
 }
 
 impl Drop for Home {

@@ -2,6 +2,8 @@
 //! TypeScript package tests itself with, over hand-made ones
 //! (`common/corpora.rs`) and over the repository's own recordings.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::collections::HashSet;

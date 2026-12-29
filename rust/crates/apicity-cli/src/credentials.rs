@@ -408,7 +408,10 @@ mod tests {
         assert!(from_env.named);
         let bare = session_without_env_file();
         let default = locate_env_file(&bare, &bare.env, &CredentialFlags::default());
-        assert_eq!(default.path, "/h/.config/apicity/.env");
+        assert_eq!(
+            default.path,
+            node_join(&["/h", ".config", "apicity", ".env"])
+        );
         assert!(!default.named);
     }
 

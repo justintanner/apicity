@@ -6,8 +6,6 @@
 //! CLI. A hand-written skill is also "a directory with a SKILL.md in it", so
 //! a marker file decides, never the look of a directory.
 
-use std::os::unix::fs::symlink;
-
 use serde_json::{Map, Value};
 
 use crate::args::parse_global_flags;
@@ -18,7 +16,8 @@ use crate::plugin::detect_claude;
 use crate::session::Session;
 use crate::version::package_version;
 use apicity_node::fs::{
-    entry_names, look_at, make_directories, read_text, remove_tree, syscall_error, write_text,
+    entry_names, look_at, make_directories, read_text, remove_link as node_remove_link,
+    remove_tree, symlink_error, write_text,
 };
 
 /// The skill, built into the program.
@@ -33,7 +32,10 @@ const OWNERSHIP_MARKER_TEXT: &str = "This skill is managed by the apicity CLI. \
 pub const INSTALLED_VERSION_FILE: &str = ".installed-version";
 /// Where every link this CLI writes points; a link to anywhere else is
 /// somebody's own and is never touched.
+#[cfg(not(windows))]
 const CLAUDE_SKILL_LINK_TARGET: &str = "../../.agents/skills/apicity";
+#[cfg(windows)]
+const CLAUDE_SKILL_LINK_TARGET: &str = "..\\..\\.agents\\skills\\apicity";
 
 const MANAGED_FILES: [&str; 3] = [
     SKILL_FILENAME,
@@ -47,10 +49,11 @@ const DIRECTORY_MODE: u32 = 0o777;
 type MakeLink = fn(&str, &str) -> Result<(), String>;
 
 fn make_link(target: &str, path: &str) -> Result<(), String> {
-    symlink(target, path).map_err(|error| {
-        let link = format!("{target}' -> '{path}");
-        syscall_error(&error, "symlink", &link)
-    })
+    #[cfg(unix)]
+    let result = std::os::unix::fs::symlink(target, path);
+    #[cfg(windows)]
+    let result = std::os::windows::fs::symlink_dir(target, path);
+    result.map_err(|error| symlink_error(&error, target, path))
 }
 
 /// A failure of the file system, reported as its own message.
@@ -128,7 +131,7 @@ fn link_target(path: &str) -> Option<String> {
 }
 
 fn remove_link(path: &str) -> CliResult<()> {
-    std::fs::remove_file(path).map_err(|error| failed(syscall_error(&error, "unlink", path)))
+    node_remove_link(path).map_err(failed)
 }
 
 /// Clear the way for a fresh link, removing only what this CLI wrote.
@@ -303,12 +306,12 @@ mod tests {
     }
 
     fn no_links(target: &str, path: &str) -> Result<(), String> {
-        let error = std::io::Error::from_raw_os_error(1);
-        Err(syscall_error(
-            &error,
-            "symlink",
-            &format!("{target}' -> '{path}"),
-        ))
+        #[cfg(unix)]
+        let raw = libc::EPERM;
+        #[cfg(windows)]
+        let raw = 1314; // ERROR_PRIVILEGE_NOT_HELD -> EPERM
+        let error = std::io::Error::from_raw_os_error(raw);
+        Err(symlink_error(&error, target, path))
     }
 
     /// No file system in reach of a test refuses links, so the refusal is
@@ -331,11 +334,29 @@ mod tests {
                 SKILL
             );
         }
-        install_with(&session, make_link).unwrap();
-        assert_eq!(
-            link_target(&link).as_deref(),
-            Some(CLAUDE_SKILL_LINK_TARGET)
-        );
+        let linked = install_with(&session, make_link).unwrap();
+        #[cfg(unix)]
+        {
+            assert!(linked.get("notice").is_none());
+            assert_eq!(
+                link_target(&link).as_deref(),
+                Some(CLAUDE_SKILL_LINK_TARGET)
+            );
+        }
+        #[cfg(windows)]
+        {
+            if linked.get("notice").is_none() {
+                assert_eq!(
+                    link_target(&link).as_deref(),
+                    Some(CLAUDE_SKILL_LINK_TARGET)
+                );
+            } else {
+                assert_eq!(
+                    read_text(&node_join(&[&link, SKILL_FILENAME])).unwrap(),
+                    SKILL
+                );
+            }
+        }
         install_with(&session, no_links).unwrap();
         let removed = remove_skill(&session).unwrap();
         assert_eq!(

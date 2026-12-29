@@ -7,9 +7,9 @@
 
 use std::fs;
 use std::io::Read;
-use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 
 use apicity_core::spec::{CallShape, CallShapeArgument};
+use apicity_node::path::is_inside;
 use base64::Engine;
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
@@ -252,22 +252,189 @@ fn reject_other_references(
 
 /// True when `path` is `root` or lies below it. Both are resolved paths.
 fn inside(path: &str, root: &str) -> bool {
-    if path == root || root == "/" {
-        return true;
+    is_inside(path, root)
+}
+
+/// Platform identity of an underlying file (inode on Unix, file index on
+/// Windows), used to recognize hard links to protected credential files and
+/// detect swaps between stat and open.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct FileId {
+    volume: u64,
+    index: u64,
+}
+
+#[cfg(unix)]
+mod platform {
+    use std::fs::{self, File, Metadata};
+    use std::io;
+    use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+
+    use super::FileId;
+
+    /// The checked path is opened as itself, and a FIFO that slipped in cannot
+    /// block the read.
+    const OPEN_FLAGS: i32 = libc::O_NOFOLLOW | libc::O_NONBLOCK;
+
+    pub fn path_file_id(_path: &str, stat: &Metadata) -> Option<FileId> {
+        Some(FileId {
+            volume: stat.dev(),
+            index: stat.ino(),
+        })
     }
-    path.strip_prefix(root)
-        .is_some_and(|rest| rest.starts_with('/'))
+
+    pub fn is_regular_disk_file(_path: &str, stat: &Metadata) -> bool {
+        stat.is_file()
+    }
+
+    pub fn is_unreadable_mode(stat: &Metadata) -> bool {
+        stat.mode() & 0o444 == 0
+    }
+
+    pub fn open_checked(path: &str) -> io::Result<File> {
+        fs::OpenOptions::new()
+            .read(true)
+            .custom_flags(OPEN_FLAGS)
+            .open(path)
+    }
+
+    pub fn verify_opened(file: &File, stat: &Metadata, expected: Option<FileId>) -> Option<u64> {
+        let opened = file.metadata().ok()?;
+        let id = FileId {
+            volume: opened.dev(),
+            index: opened.ino(),
+        };
+        let same = opened.is_file() && Some(id) == expected && opened.len() == stat.len();
+        same.then_some(opened.len())
+    }
+}
+
+#[cfg(windows)]
+mod platform {
+    use std::ffi::c_void;
+    use std::fs::{self, File, Metadata};
+    use std::io;
+    use std::os::windows::fs::OpenOptionsExt;
+    use std::os::windows::io::AsRawHandle;
+
+    use super::FileId;
+
+    const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+    const FILE_ATTRIBUTE_DIRECTORY: u32 = 0x10;
+    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+    const FILE_TYPE_DISK: u32 = 1;
+    const SHARE_ALL: u32 = 1 | 2 | 4;
+
+    #[repr(C)]
+    struct FileTime {
+        low: u32,
+        high: u32,
+    }
+
+    #[repr(C)]
+    struct ByHandleFileInformation {
+        attributes: u32,
+        creation_time: FileTime,
+        last_access_time: FileTime,
+        last_write_time: FileTime,
+        volume_serial_number: u32,
+        file_size_high: u32,
+        file_size_low: u32,
+        number_of_links: u32,
+        file_index_high: u32,
+        file_index_low: u32,
+    }
+
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetFileInformationByHandle(
+            handle: *mut c_void,
+            info: *mut ByHandleFileInformation,
+        ) -> i32;
+        fn GetFileType(handle: *mut c_void) -> u32;
+    }
+
+    fn handle_disk_info(file: &File) -> Option<ByHandleFileInformation> {
+        let handle = file.as_raw_handle();
+        // SAFETY: `handle` is a live OS file handle owned by `file`.
+        unsafe {
+            if GetFileType(handle) != FILE_TYPE_DISK {
+                return None;
+            }
+            let mut info: ByHandleFileInformation = std::mem::zeroed();
+            if GetFileInformationByHandle(handle, &mut info) == 0 {
+                return None;
+            }
+            Some(info)
+        }
+    }
+
+    fn id_of(info: &ByHandleFileInformation) -> FileId {
+        FileId {
+            volume: u64::from(info.volume_serial_number),
+            index: (u64::from(info.file_index_high) << 32) | u64::from(info.file_index_low),
+        }
+    }
+
+    fn size_of(info: &ByHandleFileInformation) -> u64 {
+        (u64::from(info.file_size_high) << 32) | u64::from(info.file_size_low)
+    }
+
+    fn open_metadata_only(path: &str) -> Option<File> {
+        fs::OpenOptions::new()
+            .access_mode(0)
+            .share_mode(SHARE_ALL)
+            .open(path)
+            .ok()
+    }
+
+    pub fn path_file_id(path: &str, _stat: &Metadata) -> Option<FileId> {
+        let file = open_metadata_only(path)?;
+        let info = handle_disk_info(&file)?;
+        Some(id_of(&info))
+    }
+
+    pub fn is_regular_disk_file(path: &str, stat: &Metadata) -> bool {
+        if !stat.is_file() {
+            return false;
+        }
+        let Some(file) = open_metadata_only(path) else {
+            return false;
+        };
+        handle_disk_info(&file).is_some_and(|info| info.attributes & FILE_ATTRIBUTE_DIRECTORY == 0)
+    }
+
+    pub fn is_unreadable_mode(_stat: &Metadata) -> bool {
+        false
+    }
+
+    pub fn open_checked(path: &str) -> io::Result<File> {
+        fs::OpenOptions::new()
+            .read(true)
+            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+            .open(path)
+    }
+
+    pub fn verify_opened(file: &File, stat: &Metadata, expected: Option<FileId>) -> Option<u64> {
+        let info = handle_disk_info(file)?;
+        let is_plain_file =
+            info.attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT) == 0;
+        let size = size_of(&info);
+        let same = is_plain_file && Some(id_of(&info)) == expected && size == stat.len();
+        same.then_some(size)
+    }
 }
 
 /// The CLI's own directories and credential files, as they resolve now.
 struct ProtectedLocations {
     roots: Vec<String>,
-    credentials: Vec<(u64, u64)>,
+    credentials: Vec<FileId>,
 }
 
 impl ProtectedLocations {
-    fn covers(&self, path: &str, dev: u64, ino: u64) -> bool {
-        self.roots.iter().any(|root| inside(path, root)) || self.credentials.contains(&(dev, ino))
+    fn covers(&self, path: &str, id: Option<FileId>) -> bool {
+        self.roots.iter().any(|root| inside(path, root))
+            || id.is_some_and(|id| self.credentials.contains(&id))
     }
 }
 
@@ -318,8 +485,10 @@ fn protected_locations(options: &FileOptions) -> CliResult<ProtectedLocations> {
     let roots = existing(&directories, cwd)?;
     let credentials = existing(&files, cwd)?
         .iter()
-        .filter_map(|path| fs::metadata(path).ok())
-        .map(|stat| (stat.dev(), stat.ino()))
+        .filter_map(|path| {
+            let stat = fs::metadata(path).ok()?;
+            platform::path_file_id(path, &stat)
+        })
         .collect();
     Ok(ProtectedLocations { roots, credentials })
 }
@@ -328,30 +497,21 @@ fn cannot_upload(reference: &FileReference, reason: &str) -> CliError {
     CliError::usage(format!("cannot upload {}. {reason}", reference.file))
 }
 
-/// The checked path is opened as itself, and a FIFO that slipped in cannot
-/// block the read.
-const OPEN_FLAGS: i32 = libc::O_NOFOLLOW | libc::O_NONBLOCK;
-
 /// Read exactly the bytes of the file that was checked.
-fn read_checked(reference: &FileReference, path: &str, stat: &fs::Metadata) -> CliResult<Vec<u8>> {
+fn read_checked(
+    reference: &FileReference,
+    path: &str,
+    stat: &fs::Metadata,
+    expected_id: Option<FileId>,
+) -> CliResult<Vec<u8>> {
     let unreadable = || cannot_upload(reference, "The path is missing or unreadable");
-    let mut file = fs::OpenOptions::new()
-        .read(true)
-        .custom_flags(OPEN_FLAGS)
-        .open(path)
-        .map_err(|_| unreadable())?;
-    let opened = file.metadata().map_err(|_| unreadable())?;
-    let same = opened.is_file()
-        && opened.dev() == stat.dev()
-        && opened.ino() == stat.ino()
-        && opened.size() == stat.size();
-    if !same {
+    let mut file = platform::open_checked(path).map_err(|_| unreadable())?;
+    let Some(wanted) = platform::verify_opened(&file, stat, expected_id) else {
         return Err(cannot_upload(
             reference,
             "The file changed while opening it",
         ));
-    }
-    let wanted = opened.size();
+    };
     let mut bytes = Vec::with_capacity(wanted as usize);
     file.by_ref()
         .take(wanted)
@@ -359,7 +519,7 @@ fn read_checked(reference: &FileReference, path: &str, stat: &fs::Metadata) -> C
         .map_err(|_| unreadable())?;
     let grown = file
         .metadata()
-        .map(|now| now.size() != wanted)
+        .map(|now| now.len() != wanted)
         .unwrap_or(true);
     if bytes.len() as u64 != wanted || grown {
         return Err(cannot_upload(
@@ -384,19 +544,20 @@ fn read_upload(
     let real = fs::canonicalize(node_resolve(cwd, &reference.file)).map_err(|_| unreadable())?;
     let path = real.to_string_lossy().into_owned();
     let stat = fs::metadata(&path).map_err(|_| unreadable())?;
-    if protected.covers(&path, stat.dev(), stat.ino()) {
+    let file_id = platform::path_file_id(&path, &stat);
+    if protected.covers(&path, file_id) {
         return Err(cannot_upload(
             reference,
             "This is a protected Apicity file or directory",
         ));
     }
-    if !stat.is_file() {
+    if !platform::is_regular_disk_file(&path, &stat) {
         return Err(cannot_upload(reference, "A regular file is required"));
     }
-    if stat.mode() & 0o444 == 0 {
+    if platform::is_unreadable_mode(&stat) {
         return Err(cannot_upload(reference, "The file is unreadable"));
     }
-    if stat.size() > MAX_BYTES {
+    if stat.len() > MAX_BYTES {
         return Err(cannot_upload(
             reference,
             "The file exceeds the 512 MiB limit",
@@ -409,7 +570,7 @@ fn read_upload(
     if !valid_part_name(Some(&text(&name))) {
         return Err(cannot_upload(reference, "A valid filename is required"));
     }
-    let bytes = read_checked(reference, &path, &stat)?;
+    let bytes = read_checked(reference, &path, &stat, file_id)?;
     // A `File` keeps its type in lower case.
     let kind = match &reference.kind {
         Some(kind) => kind.to_ascii_lowercase(),

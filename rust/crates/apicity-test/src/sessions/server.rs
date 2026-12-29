@@ -3,6 +3,7 @@
 
 use std::io::{self, ErrorKind, Read, Write};
 use std::net::{Shutdown, TcpListener, TcpStream};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -44,6 +45,7 @@ pub struct Seen {
 struct Notes {
     seen: Mutex<Seen>,
     news: Condvar,
+    reset: AtomicBool,
 }
 
 impl Notes {
@@ -145,41 +147,54 @@ const TIME_TO_READ: Duration = Duration::from_millis(200);
 /// Break the connection off so that the client is told: a reset and no end.
 fn reset(socket: &TcpStream) {
     let _ = SockRef::from(socket).set_linger(Some(Duration::ZERO));
+    #[cfg(not(windows))]
     let _ = socket.shutdown(Shutdown::Read);
 }
 
 /// Note what the client sends until it is gone.
-fn listen(socket: &TcpStream, notes: &Notes) {
-    let mut frames = WebSocket::from_raw_socket(socket, Role::Server, None);
-    let left = loop {
-        match frames.read() {
-            Ok(Message::Text(text)) => {
-                notes.note(|seen| seen.frames.push(json!({ "text": masked(text.as_str()) })));
+fn listen(socket: Arc<TcpStream>, notes: &Notes) {
+    #[cfg(windows)]
+    let _ = socket.set_read_timeout(Some(Duration::from_millis(10)));
+    let left = {
+        let mut frames = WebSocket::from_raw_socket(socket.as_ref(), Role::Server, None);
+        loop {
+            if notes.reset.load(Ordering::Acquire) {
+                break json!({ "code": 1006, "reason": "" });
             }
-            Ok(Message::Binary(bytes)) => {
-                notes.note(|seen| seen.frames.push(json!({ "base64": BASE64.encode(&bytes) })));
+            match frames.read() {
+                Ok(Message::Text(text)) => {
+                    notes.note(|seen| seen.frames.push(json!({ "text": masked(text.as_str()) })));
+                }
+                Ok(Message::Binary(bytes)) => {
+                    notes.note(|seen| seen.frames.push(json!({ "base64": BASE64.encode(&bytes) })));
+                }
+                Ok(Message::Pong(data)) => {
+                    let data = String::from_utf8_lossy(&data).into_owned();
+                    notes.note(|seen| seen.frames.push(json!({ "pong": data })));
+                }
+                Ok(Message::Close(goodbye)) => {
+                    let _ = frames.flush();
+                    break match goodbye {
+                        Some(goodbye) => {
+                            json!({ "code": u16::from(goodbye.code), "reason": goodbye.reason.as_str() })
+                        }
+                        None => json!({ "code": 1005, "reason": "" }),
+                    };
+                }
+                Ok(_) => {}
+                Err(tungstenite::Error::Io(ref error))
+                    if matches!(error.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => {}
+                Err(_) => break json!({ "code": 1006, "reason": "" }),
             }
-            Ok(Message::Pong(data)) => {
-                let data = String::from_utf8_lossy(&data).into_owned();
-                notes.note(|seen| seen.frames.push(json!({ "pong": data })));
-            }
-            Ok(Message::Close(goodbye)) => {
-                let _ = frames.flush();
-                break match goodbye {
-                    Some(goodbye) => {
-                        json!({ "code": u16::from(goodbye.code), "reason": goodbye.reason.as_str() })
-                    }
-                    None => json!({ "code": 1005, "reason": "" }),
-                };
-            }
-            Ok(_) => {}
-            Err(_) => break json!({ "code": 1006, "reason": "" }),
         }
     };
-    let _ = socket.shutdown(Shutdown::Both);
+    if !notes.reset.load(Ordering::Acquire) {
+        let _ = socket.shutdown(Shutdown::Both);
+    }
+    notes.lock().socket = None;
+    drop(socket);
     notes.note(|seen| {
         seen.left = Some(left);
-        seen.socket = None;
     });
 }
 
@@ -204,7 +219,7 @@ fn serve(listener: &TcpListener, answer: &Value, notes: &Notes) -> io::Result<()
         // Noted first: the client may act as soon as it has the answer.
         notes.note(|seen| seen.socket = Some(Arc::clone(&socket)));
         socket.as_ref().write_all(acceptance.as_bytes())?;
-        listen(&socket, notes);
+        listen(socket, notes);
         return Ok(());
     }
     let says = answer["says"].as_str().unwrap_or_default();
@@ -295,8 +310,13 @@ impl ScriptedServer {
             "close" => write(goodbye(step)),
             "drop" => drop(socket.shutdown(Shutdown::Write)),
             "reset" => {
+                #[cfg(windows)]
+                thread::sleep(Duration::from_millis(20));
+                self.notes.reset.store(true, Ordering::Release);
                 self.notes.lock().socket = None;
                 reset(&socket);
+                drop(socket);
+                self.wait(|seen| seen.left.is_some());
             }
             other => panic!("a server cannot {other}"),
         }

@@ -6,6 +6,8 @@
 //! compared member by member; what is normalised in them is listed in
 //! `common/recordings.rs`.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::fs;

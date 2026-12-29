@@ -57,6 +57,29 @@ describe("Rust workspace CI", () => {
     expect(tests[0]).toContain("apicity-test all");
   });
 
+  it("builds and tests the Rust workspace on Windows", () => {
+    const windows = jobs["rust-windows"];
+    expect(windows).toBeDefined();
+    expect(windows["runs-on"]).toMatch(/^windows-/);
+    expect(windows["continue-on-error"]).toBeFalsy();
+    for (const step of windows.steps) {
+      expect(step["continue-on-error"]).toBeFalsy();
+    }
+    const script = windows.steps.flatMap((step) => step.run ?? []).join("\n");
+    let offset = 0;
+    for (const command of [
+      "core.autocrlf false",
+      'pnpm -r --filter "./packages/**" run build',
+      "cargo build",
+      "cargo test",
+      "apicity-test.exe all",
+    ]) {
+      const position = script.indexOf(command, offset);
+      expect(position, command).toBeGreaterThanOrEqual(offset);
+      offset = position + command.length;
+    }
+  });
+
   it("can reproduce the committed compressed vectors byte for byte", () => {
     for (const file of [
       "vectors/xai.jsonl.gz",

@@ -3,6 +3,8 @@
 //! with `null` for one and without a key; and answered with failures, with
 //! streams and with answers that break off. The server is a real local one.
 
+#![cfg(unix)]
+
 mod common;
 
 use std::slice::from_ref;

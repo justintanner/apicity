@@ -137,6 +137,11 @@ cargo test --release -p apicity-cli --no-run
 unshare -rn sh -c 'ip link set lo up && cargo test --release --offline -p apicity-cli'
 ```
 
+On Windows, `cargo test --release --workspace` runs every crate's unit tests,
+the `apicity-paygate` differential suite against Node, and the Windows CLI
+integration tests (`crates/apicity-cli/tests/windows.rs`); the Unix
+differential tests require a POSIX pseudo-terminal and network jail.
+
 ## Generate it again
 
 ```bash
@@ -288,4 +293,3 @@ node bench/load.mjs                        # the first call of a new process
 
 - The repository's tooling: `scripts/`, the HAR viewer, the Telegram report and
   the vitest suite stay JavaScript and TypeScript.
-- Windows.

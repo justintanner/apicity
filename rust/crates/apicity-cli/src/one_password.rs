@@ -10,12 +10,13 @@ use std::time::Duration;
 use indexmap::IndexMap;
 
 use crate::json_text::quote;
-use crate::jstext::js_trim;
+use crate::jstext::{js_trim, node_join};
 use crate::providers::{is_credential_optional, provider_info};
 use crate::random::{random_uuid, temp_suffix};
 use crate::session::Env;
 use crate::subprocess::{run_subprocess, SubprocessResult};
 use crate::v8_json;
+use apicity_node::fs::open_create_truncate;
 
 /// Every `op` call gets ten seconds.
 pub const DEFAULT_OP_TIMEOUT: Duration = Duration::from_millis(10_000);
@@ -186,32 +187,39 @@ pub fn list_one_password_item_titles(
 
 /// `os.tmpdir()`.
 fn temp_root() -> String {
-    let named = ["TMPDIR", "TMP", "TEMP"]
-        .iter()
-        .find_map(|name| std::env::var(name).ok().filter(|value| !value.is_empty()));
-    let root = named.unwrap_or_else(|| "/tmp".to_string());
-    if root.len() > 1 && root.ends_with('/') {
-        return root[..root.len() - 1].to_string();
+    #[cfg(windows)]
+    {
+        let named = ["TEMP", "TMP"]
+            .iter()
+            .find_map(|name| std::env::var(name).ok().filter(|value| !value.is_empty()));
+        let root = named.unwrap_or_else(|| std::env::temp_dir().to_string_lossy().into_owned());
+        let trimmed = root.trim_end_matches(['\\', '/']);
+        if trimmed.len() == 2 && trimmed.as_bytes()[1] == b':' {
+            return format!("{trimmed}\\");
+        }
+        return if trimmed.is_empty() {
+            root
+        } else {
+            trimmed.to_string()
+        };
     }
-    root
+    #[cfg(not(windows))]
+    {
+        let named = ["TMPDIR", "TMP", "TEMP"]
+            .iter()
+            .find_map(|name| std::env::var(name).ok().filter(|value| !value.is_empty()));
+        let root = named.unwrap_or_else(|| "/tmp".to_string());
+        if root.len() > 1 && root.ends_with('/') {
+            return root[..root.len() - 1].to_string();
+        }
+        root
+    }
 }
 
-#[cfg(unix)]
 fn write_private(path: &str, content: &str) -> std::io::Result<()> {
     use std::io::Write;
-    use std::os::unix::fs::OpenOptionsExt;
-    let mut file = fs::OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(true)
-        .mode(0o600)
-        .open(path)?;
+    let mut file = open_create_truncate(path, 0o600)?;
     file.write_all(content.as_bytes())
-}
-
-#[cfg(not(unix))]
-fn write_private(path: &str, content: &str) -> std::io::Result<()> {
-    fs::write(path, content)
 }
 
 #[cfg(unix)]
@@ -236,9 +244,12 @@ pub fn inject_one_password_secrets(
     timeout: Duration,
     token: Option<&str>,
 ) -> Result<String, String> {
-    let dir = format!("{}/apicity-op-inject-{}", temp_root(), temp_suffix());
+    let dir = node_join(&[
+        &temp_root(),
+        &format!("apicity-op-inject-{}", temp_suffix()),
+    ]);
     create_private_dir(&dir).map_err(|error| error.to_string())?;
-    let file = format!("{dir}/template");
+    let file = node_join(&[&dir, "template"]);
     let outcome = write_private(&file, template)
         .map_err(|error| error.to_string())
         .and_then(|()| run_op(&["inject", "--in-file", &file], timeout, token));

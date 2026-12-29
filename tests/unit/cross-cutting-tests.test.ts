@@ -13,6 +13,7 @@ import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 const RECORDING_ENUMERATION_TESTS = [
   "tests/integration/upload-recordings.test.ts",
   "tests/integration/multipart-recordings.test.ts",
+  "tests/unit/retired-input-images.test.ts",
 ] as const;
 
 // Surface-inventory suite (compares committed TSVs to the live endpoint map).

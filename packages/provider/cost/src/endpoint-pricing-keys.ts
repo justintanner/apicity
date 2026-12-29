@@ -929,6 +929,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "mureka-ai/mureka-v9.5/generate-song",
   "wavespeed POST api.v3.murekaAi.murekaV9p5.promptToSong":
     "mureka-ai/mureka-v9.5/prompt-to-song",
+  "wavespeed POST api.v3.murekaAi.murekaV9p6.generateSong":
+    "mureka-ai/mureka-v9.6/generate-song",
   "wavespeed POST api.v3.openai.gptImage2.edit": "openai/gpt-image-2/edit",
   "wavespeed POST api.v3.openai.gptImage2.textToImage":
     "openai/gpt-image-2/text-to-image",

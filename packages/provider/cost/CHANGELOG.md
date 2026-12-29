@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `mureka-ai/mureka-v9.6/generate-song` (`POST api.v3.murekaAi.murekaV9p6.generateSong`, slug `mureka`, display `Mureka V9.6 Song`, tier `expensive`) at a flat $0.225 per song (`asOf: "2026-12-29"`), whatever the lyrics, prompt, duration, gender, output format or file IDs. The `music-vocal` frontier now lists WaveSpeed after fal for Mureka V9.6 at rank 1 (ac-rv7rrt).
+
 - Classify Bach `GET api.vdr.batchUpload.status` as a free upload status query ($0, tier `expensive`, below the prohibitive video create) (ac-ocr53o).
 
 - Classify Bach `POST api.vdr.batchUpload.commit` as a free upload of reference media ($0, tier `expensive`, below the prohibitive video create) (ac-k6phks).

@@ -5,6 +5,12 @@
       "dotPath": "mureka.v9p6.generate.song",
       "pricingKey": "mureka/v9.6/generate/song",
       "note": "Dedicated Mureka 9.6 vocal song route; supply lyrics ($0.15/song) or prompt only ($0.50/song); num_outputs 1-3 billed per song."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.murekaAi.murekaV9p6.generateSong",
+      "pricingKey": "mureka-ai/mureka-v9.6/generate-song",
+      "note": "Lyrics-based song generation; set duration (120-300 seconds) for a target length; one song per request at a flat price."
     }
   ],
   "ACE Music v1": [

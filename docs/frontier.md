@@ -657,11 +657,11 @@ $0.80, $6.40, $6.40 and $24.00), stated in response.done usage.
 captured 2026-12-28. Ranks music generation models on tracks with singing or
 vocal elements, by Elo from blind pairwise comparisons of two tracks generated
 from the same prompt, judged by validated private evaluators. Prices as of
-2026-10-05, 2026-11-04, 2026-12-11, 2026-12-14 and 2026-12-28.
+2026-10-05, 2026-11-04, 2026-12-11, 2026-12-14, 2026-12-28 and 2026-12-29.
 
 | Rank | Model           | Creator    | Elo  | Price                                                              | apicity endpoints                                                                                                                                                                                                                                                                               |
 | ---- | --------------- | ---------- | ---- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Mureka V9.6     | Mureka     | 1167 | 0.15-0.5 USD/generation                                            | [fal `mureka.v9p6.generate.song`](../packages/provider/fal/README.md#mureka)                                                                                                                                                                                                                    |
+| 1    | Mureka V9.6     | Mureka     | 1167 | 0.15-0.5 USD/generation, 0.225 USD/generation                      | [fal `mureka.v9p6.generate.song`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p6.generateSong`](../packages/provider/wavespeed/README.md#murekaai)                                                                                                          |
 | 2    | ACE Music v1    | ACE Studio | 1155 | 0.15 USD/generation                                                | [wavespeed `api.v3.aceMusic.aceMusicV1`](../packages/provider/wavespeed/README.md#acemusic)                                                                                                                                                                                                     |
 | 3    | Suno v6.1       | Suno       | 1150 | 0.06-0.12 USD/generation                                           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                                                                          |
 | 4    | Suno v6         | Suno       | 1149 | 0.06-0.12 USD/generation                                           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                                                                          |
@@ -674,6 +674,9 @@ from the same prompt, judged by validated private evaluators. Prices as of
 
 Mureka V9.6: Dedicated Mureka 9.6 vocal song route; supply lyrics ($0.15/song)
 or prompt only ($0.50/song); num_outputs 1-3 billed per song.
+
+Mureka V9.6: Lyrics-based song generation; set duration (120-300 seconds) for a
+target length; one song per request at a flat price.
 
 ACE Music v1: Describe the style in prompt and supply the sung lines in lyrics.
 Omit lyrics for an instrumental. One flat price per song.

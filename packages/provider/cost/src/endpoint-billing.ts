@@ -8164,6 +8164,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["POST api.v3.murekaAi.murekaV9p5.promptToSong"]
   ),
   ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "generations",
+      source: {
+        url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song",
+        asOf: "2026-12-29",
+      },
+    },
+    ["POST api.v3.murekaAi.murekaV9p6.generateSong"]
+  ),
+  ...rows(
     "x",
     {
       kind: "unpriced",

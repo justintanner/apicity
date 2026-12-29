@@ -1499,6 +1499,7 @@ export const MODEL_SLUGS = {
     "mureka-ai/mureka-v9.5/generate-bgm": "mureka",
     "mureka-ai/mureka-v9.5/generate-song": "mureka",
     "mureka-ai/mureka-v9.5/prompt-to-song": "mureka",
+    "mureka-ai/mureka-v9.6/generate-song": "mureka",
   },
 } as const;
 
@@ -2949,6 +2950,7 @@ export const MODEL_DISPLAY = {
     "mureka-ai/mureka-v9.5/generate-bgm": "Mureka V9.5 BGM",
     "mureka-ai/mureka-v9.5/generate-song": "Mureka V9.5 Song",
     "mureka-ai/mureka-v9.5/prompt-to-song": "Mureka V9.5 Prompt-to-Song",
+    "mureka-ai/mureka-v9.6/generate-song": "Mureka V9.6 Song",
   },
 } as const;
 

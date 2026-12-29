@@ -70,6 +70,7 @@ import {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -93,6 +94,7 @@ import {
   WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequestSchema,
 } from "@apicity/wavespeed/zod";
 import aceMusic from "../fixtures/wavespeed-evidence/ace-music-ace-music-v1-2026-12-28.json";
+import murekaV9p6Song from "../fixtures/wavespeed-evidence/mureka-ai-mureka-v9-6-generate-song-2026-12-29.json";
 
 interface CapturedRequest {
   url: string;
@@ -5702,6 +5704,96 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
     ).toBe(true);
     expect(schema.safeParse({ styles: [] }).success).toBe(true);
     expect(schema.safeParse({ prompt: 42 }).success).toBe(false);
+  });
+});
+
+describe("wavespeed mureka-ai/mureka-v9.6/generate-song", () => {
+  const schema = WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema;
+  const catalog = murekaV9p6Song.request_schema;
+  const lyrics = "La la la";
+  // The fixture stores a long run of one character as that character plus its
+  // length in `repeat`.
+  const body = ({
+    inputs,
+    repeat = {},
+  }: {
+    inputs: Record<string, unknown>;
+    repeat?: Record<string, number | undefined>;
+  }) => {
+    const full = { ...inputs };
+    for (const [key, count] of Object.entries(repeat))
+      full[key] = String(inputs[key]).repeat(count ?? 1);
+    return full;
+  };
+
+  it("submits lyrics alone without injecting the optional fields", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const { murekaAi } = createWaveSpeed({ apiKey: "ws-key", fetch }).api.v3;
+    const { generateSong } = murekaAi.murekaV9p6;
+    expect(generateSong.schema).toBe(schema);
+
+    await generateSong(schema.parse({ lyrics }));
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual({ lyrics });
+  });
+
+  it("matches the catalog fields, enums and duration range", () => {
+    const { properties } = catalog;
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema)).toMatchObject({
+      required: catalog.required,
+      additionalProperties: catalog.additionalProperties,
+      properties: {
+        // The catalog sets no maxLength; descriptions name Mureka's limits.
+        lyrics: { minLength: properties.lyrics.minLength, maxLength: 5000 },
+        prompt: { maxLength: 1024 },
+        duration: {
+          type: "integer",
+          minimum: properties.duration.minimum,
+          maximum: properties.duration.maximum,
+        },
+        gender: { enum: properties.gender.enum },
+        output_format: { enum: properties.output_format.enum },
+      },
+    });
+    expect(properties.lyrics).not.toHaveProperty("maxLength");
+    expect(properties.lyrics.description).toContain("up to 5000 characters");
+    expect(properties.prompt).not.toHaveProperty("maxLength");
+    expect(properties.prompt.description).toContain("up to 1024 characters");
+    expect(properties.duration.description).toContain(
+      "Cannot be combined with reference_id, vocal_id or melody_id."
+    );
+  });
+
+  it.each(murekaV9p6Song.quotes)("accepts the quoted body: $case", (row) => {
+    expect(schema.parse(body(row))).toEqual(body(row));
+  });
+
+  // The free quote priced every one of these; the schema still refuses them.
+  it.each(murekaV9p6Song.unvalidated)("refuses $case", (row) => {
+    expect(row).toMatchObject({ status: 200, price: 0.225 });
+    expect(schema.safeParse(body(row)).success).toBe(false);
+  });
+
+  it("combines the three file IDs, but none of them with duration", () => {
+    const ids = {
+      reference_id: "ref_123",
+      vocal_id: "voc_123",
+      melody_id: "mel_123",
+    };
+    expect(schema.safeParse({ lyrics, ...ids }).success).toBe(true);
+    const refused = schema.safeParse({ lyrics, ...ids, duration: 120 });
+    expect(refused.error?.issues).toMatchObject([
+      {
+        path: ["duration"],
+        message:
+          "duration cannot be combined with reference_id, vocal_id or melody_id.",
+      },
+    ]);
   });
 });
 

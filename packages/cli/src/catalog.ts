@@ -186,9 +186,16 @@ export function findEntries(
   );
 }
 
-// Paths whose only method erases something for good, although their name does
-// not say so.
-const UNSAID_DELETES = new Set(["fal v1.models.requests.payloads"]);
+// Paths whose only method deletes something, although their name does not say
+// so.
+const UNSAID_DELETES = new Set([
+  "fal v1.models.requests.payloads",
+  "fireworks inference.v1.accounts.apiKeys",
+  "simplefunctions api.dashboard2.marketWatch.panels",
+  "simplefunctions api.portfolio.secrets",
+  "simplefunctions api.thesis.positions",
+  "simplefunctions api.thesis.strategies",
+]);
 
 /** Refuse to call one of those paths without `--method DELETE`. */
 export function assertDeleteIsNamed(
@@ -197,7 +204,7 @@ export function assertDeleteIsNamed(
 ): void {
   const name = `${entry.provider} ${entry.dotPath}`;
   if (method !== undefined || !UNSAID_DELETES.has(name)) return;
-  throw new CliError("ambiguous", `${name} erases data for good`, {
+  throw new CliError("ambiguous", `${name} only deletes`, {
     hint: "to do that, pass --method DELETE",
     meta: { methods: [entry.method] },
   });

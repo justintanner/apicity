@@ -479,6 +479,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `@apicity/fal` no longer erases data from a call named GET. `fal.get.v1.models.requests.payloads` sent DELETE, and fal then erases the stored input and output of the request for good. fal has no GET there, so the call now sends nothing and rejects with a `FalError` (status 405). To erase them, call `fal.v1.models.requests.payloads`, which sends DELETE as before. `@apicity/cli` and `@apicity/cost` no longer list `GET v1.models.requests.payloads` (ac-1fu8xu).
 
+- `@apicity/cli` no longer deletes on a bare call to five paths whose name does not say that they delete: `fireworks inference.v1.accounts.apiKeys` and `simplefunctions` `api.dashboard2.marketWatch.panels`, `api.portfolio.secrets`, `api.thesis.positions` and `api.thesis.strategies`. The call exits `ambiguous` (8) and sends nothing. A script that deletes with one of them has to add `--method DELETE` (ac-pnxdpd).
+
 - `@apicity/cli` now saves the masks returned by `kie api.v1.jobs.recordInfo`. Each `maskUrl` is downloaded once, even when KIE repeats it in `resultJson` (ac-9r8m2q).
 
 - `@apicity/cli` now passes X media status IDs and xAI batchGet file IDs to the correct arguments. The ElevenLabs RAG overview has its own URL again. Use `.ragIndex.get --documentationId` for a single document and quote X media IDs in JSON. Calls with an unexpected request body fail before sending a request (ac-za4kjn).

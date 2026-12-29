@@ -50,19 +50,22 @@ describe("withRetry", () => {
     expect(fn).toHaveBeenCalledTimes(3);
   });
 
-  it("should retry on transient errors (500)", async () => {
-    const error = { status: 500 };
-    const fn = vi
-      .fn()
-      .mockRejectedValueOnce(error)
-      .mockResolvedValue("success");
+  it.each([408, 418, 500])(
+    "should retry on transient errors (%i)",
+    async (status) => {
+      const error = { status };
+      const fn = vi
+        .fn()
+        .mockRejectedValueOnce(error)
+        .mockResolvedValue("success");
 
-    const wrapped = withRetry(fn, { retries: 2, baseMs: 10, jitter: false });
-    const result = await runWithFakeTimers(() => wrapped("request"));
+      const wrapped = withRetry(fn, { retries: 2, baseMs: 10, jitter: false });
+      const result = await runWithFakeTimers(() => wrapped("request"));
 
-    expect(result).toBe("success");
-    expect(fn).toHaveBeenCalledTimes(2);
-  });
+      expect(result).toBe("success");
+      expect(fn).toHaveBeenCalledTimes(2);
+    }
+  );
 
   it("should retry on transient errors (503)", async () => {
     const error = { status: 503 };

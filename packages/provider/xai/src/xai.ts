@@ -119,6 +119,7 @@ import {
 } from "./zod";
 import { attachExamples } from "./example";
 import { checkHeaders } from "./guard-headers";
+import { isTransientError, NO_RETRY } from "./middleware";
 import { createTransport, type Transport } from "./transport";
 import { withPaidGate } from "./with-paid-gate";
 
@@ -200,6 +201,7 @@ function appendOptionalFormField(
 
 const DEFAULT_VIDEO_POLL_INTERVAL_MS = 5000;
 const DEFAULT_VIDEO_MAX_POLLS = 60;
+const MAX_CONSECUTIVE_POLL_FAILURES = 3;
 
 function normalizeImageReference(image: XaiImageReference): XaiImageReference {
   const { image_url, ...rest } = image;
@@ -498,23 +500,60 @@ export function createXai(opts: XaiOptions): XaiProvider {
         start
       );
     }
+
+    // Once xAI accepts the job, retrying this helper would buy another video.
+    try {
+      return await pollVideo(start.request_id, maxPolls, pollIntervalMs);
+    } catch (error) {
+      // An injected fetch can reject with a frozen XaiError. A TypeError
+      // from marking it would itself trigger a retry.
+      const failure =
+        error instanceof XaiError && !Object.isExtensible(error)
+          ? new XaiError(error.message, error.status, error.body, error.code)
+          : error;
+      if (typeof failure === "object" && failure !== null) {
+        Object.defineProperty(failure, NO_RETRY, { value: true });
+      }
+      throw failure;
+    }
+  }
+
+  async function pollVideo(
+    requestId: string,
+    maxPolls: number,
+    pollIntervalMs: number
+  ): Promise<XaiGrokImagineVideo15ImageToVideoResponse> {
+    const path = `/videos/${encodeURIComponent(requestId)}`;
     let lastStatus: XaiVideoResult | undefined;
+    let consecutiveFailures = 0;
 
     for (let poll = 0; poll < maxPolls; poll++) {
-      const status = await makeRequest<XaiVideoResult>(
-        "GET",
-        `/videos/${encodeURIComponent(start.request_id)}`,
-        undefined
-      );
+      if (poll > 0) await waitForPollInterval(pollIntervalMs);
+
+      let status: XaiVideoResult;
+      try {
+        status = await makeRequest<XaiVideoResult>("GET", path);
+      } catch (error) {
+        consecutiveFailures++;
+        if (
+          !isTransientError(error) ||
+          consecutiveFailures >= MAX_CONSECUTIVE_POLL_FAILURES ||
+          poll + 1 >= maxPolls
+        ) {
+          throw error;
+        }
+        continue;
+      }
+      consecutiveFailures = 0;
       lastStatus = {
         ...status,
-        request_id: status.request_id ?? start.request_id,
+        request_id: status.request_id ?? requestId,
       };
 
       if (status.status === "done") {
         if (!status.video?.url) {
           throw new XaiError(
-            `XAI video generation completed without a video URL: ${start.request_id}`,
+            `XAI video generation completed without a video URL: ${requestId}`,
             502,
             lastStatus
           );
@@ -522,7 +561,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         return {
           ...status,
           status: "done",
-          request_id: start.request_id,
+          request_id: requestId,
           video: status.video,
           model: status.model ?? XAI_GROK_IMAGINE_VIDEO_1_5_PREVIEW,
         };
@@ -530,21 +569,17 @@ export function createXai(opts: XaiOptions): XaiProvider {
 
       if (status.status === "failed" || status.status === "expired") {
         throw new XaiError(
-          `XAI video generation ${status.status}: ${start.request_id}`,
+          `XAI video generation ${status.status}: ${requestId}`,
           500,
           lastStatus
         );
       }
-
-      if (poll < maxPolls - 1) {
-        await waitForPollInterval(pollIntervalMs);
-      }
     }
 
     throw new XaiError(
-      `XAI video generation timed out after ${maxPolls} polls: ${start.request_id}`,
+      `XAI video generation timed out after ${maxPolls} polls: ${requestId}`,
       408,
-      lastStatus ?? { request_id: start.request_id }
+      lastStatus ?? { request_id: requestId }
     );
   }
 

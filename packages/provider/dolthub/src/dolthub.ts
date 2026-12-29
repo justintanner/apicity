@@ -282,7 +282,7 @@ export function createDoltHub(opts?: DoltHubOptions): DoltHubProvider {
     ): Promise<DoltHubSqlReadResponse> => {
       const owner = encodeURIComponent(req.owner);
       const database = encodeURIComponent(req.database);
-      const refPath = req.ref ? `/${req.ref}` : "";
+      const refPath = req.ref ? `/${encodeURIComponent(req.ref)}` : "";
       const query = buildQuery({ q: req.query });
       return makeJsonRequest<DoltHubSqlReadResponse>(
         "GET",

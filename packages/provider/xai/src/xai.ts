@@ -489,6 +489,15 @@ export function createXai(opts: XaiOptions): XaiProvider {
       "/videos/generations",
       generationRequest
     );
+    if (!start.request_id) {
+      // The status of the answer. `withRetry` would take a 5xx as a reason to
+      // start, and pay for, another video.
+      throw new XaiError(
+        "XAI video generation started without a request_id",
+        200,
+        start
+      );
+    }
     let lastStatus: XaiVideoResult | undefined;
 
     for (let poll = 0; poll < maxPolls; poll++) {
@@ -638,7 +647,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       ): Promise<XaiBatch> {
         return await makeRequest(
           "POST",
-          `/batches/${batchId}:cancel`,
+          `/batches/${encodeURIComponent(batchId)}:cancel`,
           {},
           signal
         );
@@ -653,7 +662,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         ): Promise<void> {
           await makeRequest(
             "POST",
-            `/batches/${batchId}/requests`,
+            `/batches/${encodeURIComponent(batchId)}/requests`,
             req,
             signal
           );
@@ -685,7 +694,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         ): Promise<void> {
           await makeManagementRequest(
             "POST",
-            `/collections/${collectionId}/documents/${fileId}`,
+            `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(fileId)}`,
             req ?? {},
             signal
           );
@@ -757,7 +766,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiModel>(
         "GET",
-        `/models/${modelIdOrSignal}`,
+        `/models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -779,7 +788,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiLanguageModel>(
         "GET",
-        `/language-models/${modelIdOrSignal}`,
+        `/language-models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -801,7 +810,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiImageGenerationModel>(
         "GET",
-        `/image-generation-models/${modelIdOrSignal}`,
+        `/image-generation-models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -823,7 +832,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiVideoGenerationModel>(
         "GET",
-        `/video-generation-models/${modelIdOrSignal}`,
+        `/video-generation-models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -845,7 +854,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof paramsOrIdOrSignal === "string") {
       return makeRequest<XaiBatch>(
         "GET",
-        `/batches/${paramsOrIdOrSignal}`,
+        `/batches/${encodeURIComponent(paramsOrIdOrSignal)}`,
         undefined,
         signal
       );
@@ -870,7 +879,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       const query = buildQuery(params ?? {});
       return await makeRequest(
         "GET",
-        `/batches/${batchId}/requests${query}`,
+        `/batches/${encodeURIComponent(batchId)}/requests${query}`,
         undefined,
         signal
       );
@@ -885,7 +894,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       const query = buildQuery(params ?? {});
       return await makeRequest(
         "GET",
-        `/batches/${batchId}/results${query}`,
+        `/batches/${encodeURIComponent(batchId)}/results${query}`,
         undefined,
         signal
       );
@@ -901,7 +910,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof paramsOrIdOrSignal === "string") {
       return makeManagementRequest<XaiCollection>(
         "GET",
-        `/collections/${paramsOrIdOrSignal}`,
+        `/collections/${encodeURIComponent(paramsOrIdOrSignal)}`,
         undefined,
         signal
       );
@@ -926,7 +935,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       if (typeof paramsOrFileId === "string") {
         return makeManagementRequest<XaiDocument>(
           "GET",
-          `/collections/${collectionId}/documents/${paramsOrFileId}`,
+          `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(paramsOrFileId)}`,
           undefined,
           signal
         );
@@ -934,7 +943,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       const query = buildManagementQuery(paramsOrFileId ?? {});
       return makeManagementRequest<XaiDocumentListResponse>(
         "GET",
-        `/collections/${collectionId}/documents${query}`,
+        `/collections/${encodeURIComponent(collectionId)}/documents${query}`,
         undefined,
         signal
       );
@@ -953,7 +962,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         const query = params ? `?${params}` : "";
         return await makeManagementRequest(
           "GET",
-          `/collections/${collectionId}/documents:batchGet${query}`,
+          `/collections/${encodeURIComponent(collectionId)}/documents:batchGet${query}`,
           undefined,
           signal
         );
@@ -974,7 +983,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     ): Promise<void> {
       await makeManagementRequest(
         "DELETE",
-        `/collections/${collectionId}`,
+        `/collections/${encodeURIComponent(collectionId)}`,
         undefined,
         signal
       );
@@ -989,7 +998,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       ): Promise<void> {
         await makeManagementRequest(
           "DELETE",
-          `/collections/${collectionId}/documents/${fileId}`,
+          `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(fileId)}`,
           undefined,
           signal
         );
@@ -1007,7 +1016,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     ): Promise<XaiCollection> {
       return await makeManagementRequest(
         "PUT",
-        `/collections/${collectionId}`,
+        `/collections/${encodeURIComponent(collectionId)}`,
         req,
         signal
       );
@@ -1569,7 +1578,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
             ): Promise<XaiVideoResult> {
               return await makeRequest(
                 "GET",
-                `/videos/${requestId}`,
+                `/videos/${encodeURIComponent(requestId)}`,
                 undefined,
                 signal
               );
@@ -1692,7 +1701,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
             ): Promise<{ id: string; deleted: boolean }> {
               return await makeRequest(
                 "DELETE",
-                `/files/${fileId}`,
+                `/files/${encodeURIComponent(fileId)}`,
                 undefined,
                 signal
               );
@@ -1729,7 +1738,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
                 ): Promise<void> {
                   await makeManagementRequest(
                     "PATCH",
-                    `/collections/${collectionId}/documents/${fileId}`,
+                    `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(fileId)}`,
                     undefined,
                     signal
                   );

@@ -148,6 +148,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Ids in an address are escaped. One with a slash, a question mark or a number sign in it made the call reach another address. If you escaped one yourself, pass it as it is now. This covers batches, collections, documents, models, videos and files. `v1.videos.generations.imageToVideo` also reports a start answer that has no `request_id` at once, with the status of that answer, so `withRetry` does not pay for another video. It polled `/videos/undefined` until it timed out (ac-hs6fqf).
+
 - Pay gate: an OTP now covers everything the approved request sends. The request hash left out a member named `__proto__` and the value of a `Date` or a `URL` object, so two requests that differed only there shared one approval. A request that uses the same object twice is no longer refused as circular. The hash of plain JSON is unchanged (ac-clozuw).
 
 - `ws.v1.realtime({ model })` now signs in on the `WebSocket` built into Node and Bun. They read headers from the second argument and the call gave them as a third one, so the connection went out without an `Authorization` header. Where a socket cannot carry a header, in browsers and Workers, the token now goes in the `xai-client-secret.<token>` subprotocol that xAI documents: pass an ephemeral `token` there. The `ws` package and React Native work as before (ac-i3xeu9).

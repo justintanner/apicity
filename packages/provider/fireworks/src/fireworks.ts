@@ -745,7 +745,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksUser> => {
             return await makeModelsRequest<FireworksUser>(
               "POST",
-              `/v1/accounts/${accountId}/users`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/users`,
               req,
               options as Record<string, string | number | boolean | undefined>,
               signal
@@ -767,7 +767,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksUser> => {
             return await makeModelsRequest<FireworksUser>(
               "PATCH",
-              `/v1/accounts/${accountId}/users/${userId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}`,
               req,
               undefined,
               signal
@@ -783,7 +783,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             ): Promise<FireworksUser> {
               return await makeModelsRequest<FireworksUser>(
                 "PATCH",
-                `/v1/accounts/${accountId}/users/${userId}`,
+                `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}`,
                 req,
                 undefined,
                 signal
@@ -804,7 +804,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksModel> => {
             return await makeModelsRequest<FireworksModel>(
               "POST",
-              `/v1/accounts/${accountId}/models`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models`,
               req,
               undefined,
               signal
@@ -826,7 +826,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<Record<string, never>> => {
             return await makeModelsRequest<Record<string, never>>(
               "POST",
-              `/v1/accounts/${accountId}/models/${modelId}:prepare`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}:prepare`,
               req,
               undefined,
               signal
@@ -848,7 +848,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksGetUploadEndpointResponse> => {
             return await makeModelsRequest<FireworksGetUploadEndpointResponse>(
               "POST",
-              `/v1/accounts/${accountId}/models/${modelId}:getUploadEndpoint`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}:getUploadEndpoint`,
               req,
               undefined,
               signal
@@ -872,7 +872,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDeployment> => {
             return await makeModelsRequest<FireworksDeployment>(
               "POST",
-              `/v1/accounts/${accountId}/deployments`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/deployments`,
               req,
               options as Record<string, string | number | boolean | undefined>,
               signal
@@ -893,7 +893,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDeployment> => {
           return await makeModelsRequest<FireworksDeployment>(
             "POST",
-            `/v1/accounts/${accountId}/deployments/${deploymentId}:undelete`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deployments/${encodeURIComponent(deploymentId)}:undelete`,
             {},
             undefined,
             signal
@@ -913,7 +913,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDeployedModel> => {
             return await makeModelsRequest<FireworksDeployedModel>(
               "POST",
-              `/v1/accounts/${accountId}/deployedModels`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/deployedModels`,
               req,
               options as Record<string, string | number | boolean | undefined>,
               signal
@@ -937,7 +937,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksApiKey> => {
             return await makeModelsRequest<FireworksApiKey>(
               "POST",
-              `/v1/accounts/${accountId}/users/${userId}/apiKeys`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}/apiKeys`,
               req,
               undefined,
               signal
@@ -960,7 +960,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksSecret> => {
             return await makeModelsRequest<FireworksSecret>(
               "POST",
-              `/v1/accounts/${accountId}/secrets`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/secrets`,
               req,
               undefined,
               signal
@@ -983,7 +983,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDataset> => {
             return await makeModelsRequest<FireworksDataset>(
               "POST",
-              `/v1/accounts/${accountId}/datasets`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/datasets`,
               req,
               undefined,
               signal
@@ -1005,7 +1005,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDatasetGetUploadEndpointResponse> => {
             return await makeModelsRequest<FireworksDatasetGetUploadEndpointResponse>(
               "POST",
-              `/v1/accounts/${accountId}/datasets/${datasetId}:getUploadEndpoint`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/datasets/${encodeURIComponent(datasetId)}:getUploadEndpoint`,
               req,
               undefined,
               signal
@@ -1027,7 +1027,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<Record<string, unknown>> => {
             return await makeModelsRequest<Record<string, unknown>>(
               "POST",
-              `/v1/accounts/${accountId}/datasets/${datasetId}:validateUpload`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/datasets/${encodeURIComponent(datasetId)}:validateUpload`,
               req ?? {},
               undefined,
               signal
@@ -1050,7 +1050,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksBatchJob> => {
             return await makeModelsRequest<FireworksBatchJob>(
               "POST",
-              `/v1/accounts/${accountId}/batchInferenceJobs`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/batchInferenceJobs`,
               req,
               undefined,
               signal
@@ -1077,7 +1077,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             }
             return await makeModelsRequest<FireworksSFTJob>(
               "POST",
-              `/v1/accounts/${accountId}/supervisedFineTuningJobs`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/supervisedFineTuningJobs`,
               body,
               Object.keys(query).length > 0 ? query : undefined,
               signal
@@ -1097,7 +1097,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksSFTJob> => {
             return await makeModelsRequest<FireworksSFTJob>(
               "POST",
-              `/v1/accounts/${req.accountId}/supervisedFineTuningJobs/${req.jobId}:resume`,
+              `/v1/accounts/${encodeURIComponent(req.accountId)}/supervisedFineTuningJobs/${encodeURIComponent(req.jobId)}:resume`,
               {},
               undefined,
               signal
@@ -1120,7 +1120,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDpoJob> => {
             return await makeModelsRequest<FireworksDpoJob>(
               "POST",
-              `/v1/accounts/${accountId}/dpoJobs`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/dpoJobs`,
               req,
               undefined,
               signal
@@ -1141,7 +1141,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDpoJob> => {
           return await makeModelsRequest<FireworksDpoJob>(
             "POST",
-            `/v1/accounts/${accountId}/dpoJobs/${jobId}:resume`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/dpoJobs/${encodeURIComponent(jobId)}:resume`,
             {},
             undefined,
             signal
@@ -1160,7 +1160,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksEvaluator> => {
             return await makeModelsRequest<FireworksEvaluator>(
               "POST",
-              `/v1/accounts/${accountId}/evaluatorsV2`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/evaluatorsV2`,
               req,
               undefined,
               signal
@@ -1182,7 +1182,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksGetUploadEndpointEvaluatorResponse> => {
             return await makeModelsRequest<FireworksGetUploadEndpointEvaluatorResponse>(
               "POST",
-              `/v1/accounts/${accountId}/evaluators/${evaluatorId}:getUploadEndpoint`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/evaluators/${encodeURIComponent(evaluatorId)}:getUploadEndpoint`,
               req,
               undefined,
               signal
@@ -1203,7 +1203,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, unknown>> => {
           return await makeModelsRequest<Record<string, unknown>>(
             "POST",
-            `/v1/accounts/${accountId}/evaluators/${evaluatorId}:validateUpload`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluators/${encodeURIComponent(evaluatorId)}:validateUpload`,
             {},
             undefined,
             signal
@@ -1222,7 +1222,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksEvaluationJob> => {
             return await makeModelsRequest<FireworksEvaluationJob>(
               "POST",
-              `/v1/accounts/${accountId}/evaluationJobs`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/evaluationJobs`,
               req,
               undefined,
               signal
@@ -1250,7 +1250,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             }
             return await makeModelsRequest<FireworksRFTJob>(
               "POST",
-              `/v1/accounts/${accountId}/reinforcementFineTuningJobs`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/reinforcementFineTuningJobs`,
               body,
               Object.keys(query).length > 0 ? query : undefined,
               signal
@@ -1271,7 +1271,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksRFTJob> => {
           return await makeModelsRequest<FireworksRFTJob>(
             "POST",
-            `/v1/accounts/${accountId}/reinforcementFineTuningJobs/${jobId}:resume`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/reinforcementFineTuningJobs/${encodeURIComponent(jobId)}:resume`,
             {},
             undefined,
             signal
@@ -1290,7 +1290,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksRlorTrainerJob> => {
             return await makeModelsRequest<FireworksRlorTrainerJob>(
               "POST",
-              `/v1/accounts/${accountId}/rlorTrainerJobs`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/rlorTrainerJobs`,
               req,
               undefined,
               signal
@@ -1312,7 +1312,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<Record<string, unknown>> => {
             return await makeModelsRequest<Record<string, unknown>>(
               "POST",
-              `/v1/accounts/${accountId}/rlorTrainerJobs/${jobId}:executeTrainStep`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/rlorTrainerJobs/${encodeURIComponent(jobId)}:executeTrainStep`,
               req,
               undefined,
               signal
@@ -1333,7 +1333,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksRlorTrainerJob> => {
           return await makeModelsRequest<FireworksRlorTrainerJob>(
             "POST",
-            `/v1/accounts/${accountId}/rlorTrainerJobs/${jobId}:resume`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/rlorTrainerJobs/${encodeURIComponent(jobId)}:resume`,
             {},
             undefined,
             signal
@@ -1410,7 +1410,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
       ): Promise<FireworksAccount> => {
         return await makeModelsRequest<FireworksAccount>(
           "GET",
-          `/v1/accounts/${accountId}`,
+          `/v1/accounts/${encodeURIComponent(accountId)}`,
           undefined,
           params as Record<string, string | number | boolean | undefined>,
           signal
@@ -1427,7 +1427,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListUsersResponse> => {
           return await makeModelsRequest<FireworksListUsersResponse>(
             "GET",
-            `/v1/accounts/${accountId}/users`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/users`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1444,7 +1444,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksUser> => {
           return await makeModelsRequest<FireworksUser>(
             "GET",
-            `/v1/accounts/${accountId}/users/${userId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1463,7 +1463,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListApiKeysResponse> => {
           return await makeModelsRequest<FireworksListApiKeysResponse>(
             "GET",
-            `/v1/accounts/${accountId}/users/${userId}/apiKeys`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}/apiKeys`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1481,7 +1481,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListSecretsResponse> => {
           return await makeModelsRequest<FireworksListSecretsResponse>(
             "GET",
-            `/v1/accounts/${accountId}/secrets`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/secrets`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1498,7 +1498,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksSecret> => {
           return await makeModelsRequest<FireworksSecret>(
             "GET",
-            `/v1/accounts/${accountId}/secrets/${secretId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/secrets/${encodeURIComponent(secretId)}`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1517,7 +1517,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksListModelsResponse> => {
             return await makeModelsRequest<FireworksListModelsResponse>(
               "GET",
-              `/v1/accounts/${accountId}/models`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models`,
               undefined,
               req as Record<string, string | number | boolean | undefined>,
               signal
@@ -1539,7 +1539,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksModel> => {
             return await makeModelsRequest<FireworksModel>(
               "GET",
-              `/v1/accounts/${accountId}/models/${modelId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}`,
               undefined,
               req as Record<string, string | number | boolean | undefined>,
               signal
@@ -1561,7 +1561,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksGetDownloadEndpointResponse> => {
             return await makeModelsRequest<FireworksGetDownloadEndpointResponse>(
               "GET",
-              `/v1/accounts/${accountId}/models/${modelId}:getDownloadEndpoint`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}:getDownloadEndpoint`,
               undefined,
               req as Record<string, string | number | boolean | undefined>,
               signal
@@ -1583,7 +1583,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksValidateUploadResponse> => {
             return await makeModelsRequest<FireworksValidateUploadResponse>(
               "GET",
-              `/v1/accounts/${accountId}/models/${modelId}:validateUpload`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}:validateUpload`,
               undefined,
               req as Record<string, string | number | boolean | undefined>,
               signal
@@ -1605,7 +1605,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListDatasetsResponse> => {
           return await makeModelsRequest<FireworksListDatasetsResponse>(
             "GET",
-            `/v1/accounts/${accountId}/datasets`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/datasets`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1622,7 +1622,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDataset> => {
           return await makeModelsRequest<FireworksDataset>(
             "GET",
-            `/v1/accounts/${accountId}/datasets/${datasetId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/datasets/${encodeURIComponent(datasetId)}`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -1640,7 +1640,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDatasetGetDownloadEndpointResponse> => {
             return await makeModelsRequest<FireworksDatasetGetDownloadEndpointResponse>(
               "GET",
-              `/v1/accounts/${accountId}/datasets/${datasetId}:getDownloadEndpoint`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/datasets/${encodeURIComponent(datasetId)}:getDownloadEndpoint`,
               undefined,
               req as Record<string, string | number | boolean | undefined>,
               signal
@@ -1662,7 +1662,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksBatchJobListResponse> => {
           return await makeModelsRequest<FireworksBatchJobListResponse>(
             "GET",
-            `/v1/accounts/${accountId}/batchInferenceJobs`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/batchInferenceJobs`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -1678,7 +1678,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksBatchJob> => {
           return await makeModelsRequest<FireworksBatchJob>(
             "GET",
-            `/v1/accounts/${accountId}/batchInferenceJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/batchInferenceJobs/${encodeURIComponent(jobId)}`,
             undefined,
             undefined,
             signal
@@ -1702,7 +1702,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           if (params.orderBy) query.orderBy = params.orderBy;
           return await makeModelsRequest<FireworksSFTListResponse>(
             "GET",
-            `/v1/accounts/${accountId}/supervisedFineTuningJobs`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/supervisedFineTuningJobs`,
             undefined,
             Object.keys(query).length > 0 ? query : undefined,
             signal
@@ -1717,7 +1717,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksSFTJob> => {
           return await makeModelsRequest<FireworksSFTJob>(
             "GET",
-            `/v1/accounts/${req.accountId}/supervisedFineTuningJobs/${req.jobId}`,
+            `/v1/accounts/${encodeURIComponent(req.accountId)}/supervisedFineTuningJobs/${encodeURIComponent(req.jobId)}`,
             undefined,
             undefined,
             signal
@@ -1735,7 +1735,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListDeploymentsResponse> => {
           return await makeModelsRequest<FireworksListDeploymentsResponse>(
             "GET",
-            `/v1/accounts/${accountId}/deployments`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deployments`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1751,7 +1751,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDeployment> => {
           return await makeModelsRequest<FireworksDeployment>(
             "GET",
-            `/v1/accounts/${accountId}/deployments/${deploymentId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deployments/${encodeURIComponent(deploymentId)}`,
             undefined,
             undefined,
             signal
@@ -1770,7 +1770,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDeploymentShape> => {
           return await makeModelsRequest<FireworksDeploymentShape>(
             "GET",
-            `/v1/accounts/${accountId}/deploymentShapes/${shapeId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deploymentShapes/${encodeURIComponent(shapeId)}`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1788,7 +1788,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksListDeploymentShapeVersionsResponse> => {
             return await makeModelsRequest<FireworksListDeploymentShapeVersionsResponse>(
               "GET",
-              `/v1/accounts/${accountId}/deploymentShapes/${shapeId}/versions`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/deploymentShapes/${encodeURIComponent(shapeId)}/versions`,
               undefined,
               params as Record<string, string | number | boolean | undefined>,
               signal
@@ -1806,7 +1806,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDeploymentShapeVersion> => {
             return await makeModelsRequest<FireworksDeploymentShapeVersion>(
               "GET",
-              `/v1/accounts/${accountId}/deploymentShapes/${shapeId}/versions/${versionId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/deploymentShapes/${encodeURIComponent(shapeId)}/versions/${encodeURIComponent(versionId)}`,
               undefined,
               params as Record<string, string | number | boolean | undefined>,
               signal
@@ -1825,7 +1825,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListDeployedModelsResponse> => {
           return await makeModelsRequest<FireworksListDeployedModelsResponse>(
             "GET",
-            `/v1/accounts/${accountId}/deployedModels`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deployedModels`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1842,7 +1842,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDeployedModel> => {
           return await makeModelsRequest<FireworksDeployedModel>(
             "GET",
-            `/v1/accounts/${accountId}/deployedModels/${deployedModelId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deployedModels/${encodeURIComponent(deployedModelId)}`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1860,7 +1860,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDpoJobListResponse> => {
           return await makeModelsRequest<FireworksDpoJobListResponse>(
             "GET",
-            `/v1/accounts/${accountId}/dpoJobs`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/dpoJobs`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -1877,7 +1877,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksDpoJob> => {
           return await makeModelsRequest<FireworksDpoJob>(
             "GET",
-            `/v1/accounts/${accountId}/dpoJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/dpoJobs/${encodeURIComponent(jobId)}`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -1893,7 +1893,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksMetricsFileEndpointResponse> => {
           return await makeModelsRequest<FireworksMetricsFileEndpointResponse>(
             "GET",
-            `/v1/accounts/${accountId}/dpoJobs/${jobId}:getMetricsFileEndpoint`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/dpoJobs/${encodeURIComponent(jobId)}:getMetricsFileEndpoint`,
             undefined,
             undefined,
             signal
@@ -1911,7 +1911,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListEvaluatorsResponse> => {
           return await makeModelsRequest<FireworksListEvaluatorsResponse>(
             "GET",
-            `/v1/accounts/${accountId}/evaluators`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluators`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1928,7 +1928,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksEvaluator> => {
           return await makeModelsRequest<FireworksEvaluator>(
             "GET",
-            `/v1/accounts/${accountId}/evaluators/${evaluatorId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluators/${encodeURIComponent(evaluatorId)}`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1945,7 +1945,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksGetBuildLogEndpointResponse> => {
           return await makeModelsRequest<FireworksGetBuildLogEndpointResponse>(
             "GET",
-            `/v1/accounts/${accountId}/evaluators/${evaluatorId}:getBuildLogEndpoint`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluators/${encodeURIComponent(evaluatorId)}:getBuildLogEndpoint`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1962,7 +1962,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksGetSourceCodeSignedUrlResponse> => {
           return await makeModelsRequest<FireworksGetSourceCodeSignedUrlResponse>(
             "GET",
-            `/v1/accounts/${accountId}/evaluators/${evaluatorId}:getSourceCodeSignedUrl`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluators/${encodeURIComponent(evaluatorId)}:getSourceCodeSignedUrl`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1980,7 +1980,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksListEvaluationJobsResponse> => {
           return await makeModelsRequest<FireworksListEvaluationJobsResponse>(
             "GET",
-            `/v1/accounts/${accountId}/evaluationJobs`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluationJobs`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -1997,7 +1997,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksEvaluationJob> => {
           return await makeModelsRequest<FireworksEvaluationJob>(
             "GET",
-            `/v1/accounts/${accountId}/evaluationJobs/${evaluationJobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluationJobs/${encodeURIComponent(evaluationJobId)}`,
             undefined,
             params as Record<string, string | number | boolean | undefined>,
             signal
@@ -2013,7 +2013,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksGetExecutionLogEndpointResponse> => {
           return await makeModelsRequest<FireworksGetExecutionLogEndpointResponse>(
             "GET",
-            `/v1/accounts/${accountId}/evaluationJobs/${evaluationJobId}:getExecutionLogEndpoint`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluationJobs/${encodeURIComponent(evaluationJobId)}:getExecutionLogEndpoint`,
             undefined,
             undefined,
             signal
@@ -2031,7 +2031,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksRFTListResponse> => {
           return await makeModelsRequest<FireworksRFTListResponse>(
             "GET",
-            `/v1/accounts/${accountId}/reinforcementFineTuningJobs`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/reinforcementFineTuningJobs`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -2048,7 +2048,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksRFTJob> => {
           return await makeModelsRequest<FireworksRFTJob>(
             "GET",
-            `/v1/accounts/${accountId}/reinforcementFineTuningJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/reinforcementFineTuningJobs/${encodeURIComponent(jobId)}`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -2066,7 +2066,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksRlorTrainerJobListResponse> => {
           return await makeModelsRequest<FireworksRlorTrainerJobListResponse>(
             "GET",
-            `/v1/accounts/${accountId}/rlorTrainerJobs`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/rlorTrainerJobs`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -2083,7 +2083,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksRlorTrainerJob> => {
           return await makeModelsRequest<FireworksRlorTrainerJob>(
             "GET",
-            `/v1/accounts/${accountId}/rlorTrainerJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/rlorTrainerJobs/${encodeURIComponent(jobId)}`,
             undefined,
             req as Record<string, string | number | boolean | undefined>,
             signal
@@ -2103,7 +2103,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<FireworksAudioBatchJob> => {
           return await makeModelsRequest<FireworksAudioBatchJob>(
             "GET",
-            `/v1/accounts/${accountId}/batch_job/${batchId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/batch_job/${encodeURIComponent(batchId)}`,
             undefined,
             undefined,
             signal
@@ -2129,7 +2129,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksUser> => {
             return await makeModelsRequest<FireworksUser>(
               "PATCH",
-              `/v1/accounts/${accountId}/users/${userId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}`,
               req,
               undefined,
               signal
@@ -2145,7 +2145,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             ): Promise<FireworksUser> {
               return await makeModelsRequest<FireworksUser>(
                 "PATCH",
-                `/v1/accounts/${accountId}/users/${userId}`,
+                `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}`,
                 req,
                 undefined,
                 signal
@@ -2167,7 +2167,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksModel> => {
             return await makeModelsRequest<FireworksModel>(
               "PATCH",
-              `/v1/accounts/${accountId}/models/${modelId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}`,
               req,
               undefined,
               signal
@@ -2183,7 +2183,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             ): Promise<FireworksModel> {
               return await makeModelsRequest<FireworksModel>(
                 "PATCH",
-                `/v1/accounts/${accountId}/models/${modelId}`,
+                `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}`,
                 req,
                 undefined,
                 signal
@@ -2205,7 +2205,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDataset> => {
             return await makeModelsRequest<FireworksDataset>(
               "PATCH",
-              `/v1/accounts/${accountId}/datasets/${datasetId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/datasets/${encodeURIComponent(datasetId)}`,
               req,
               undefined,
               signal
@@ -2229,7 +2229,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDeployment> => {
             return await makeModelsRequest<FireworksDeployment>(
               "PATCH",
-              `/v1/accounts/${accountId}/deployments/${deploymentId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/deployments/${encodeURIComponent(deploymentId)}`,
               req,
               undefined,
               signal
@@ -2245,7 +2245,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             ): Promise<FireworksDeployment> {
               return await makeModelsRequest<FireworksDeployment>(
                 "PATCH",
-                `/v1/accounts/${accountId}/deployments/${deploymentId}`,
+                `/v1/accounts/${encodeURIComponent(accountId)}/deployments/${encodeURIComponent(deploymentId)}`,
                 req,
                 undefined,
                 signal
@@ -2265,7 +2265,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<Record<string, unknown>> => {
             return await makeModelsRequest<Record<string, unknown>>(
               "PATCH",
-              `/v1/accounts/${accountId}/deployments/${deploymentId}:scale`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/deployments/${encodeURIComponent(deploymentId)}:scale`,
               req,
               undefined,
               signal
@@ -2289,7 +2289,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksDeployedModel> => {
             return await makeModelsRequest<FireworksDeployedModel>(
               "PATCH",
-              `/v1/accounts/${accountId}/deployedModels/${deployedModelId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/deployedModels/${encodeURIComponent(deployedModelId)}`,
               req,
               undefined,
               signal
@@ -2313,7 +2313,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksSecret> => {
             return await makeModelsRequest<FireworksSecret>(
               "PATCH",
-              `/v1/accounts/${accountId}/secrets/${secretId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/secrets/${encodeURIComponent(secretId)}`,
               req,
               undefined,
               signal
@@ -2338,7 +2338,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<FireworksEvaluator> => {
             return await makeModelsRequest<FireworksEvaluator>(
               "PATCH",
-              `/v1/accounts/${accountId}/evaluators/${evaluatorId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/evaluators/${encodeURIComponent(evaluatorId)}`,
               req,
               options as Record<string, string | number | boolean | undefined>,
               signal
@@ -2368,7 +2368,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<Record<string, never>> => {
             return await makeModelsRequest<Record<string, never>>(
               "POST",
-              `/v1/accounts/${accountId}/users/${userId}/apiKeys:delete`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/users/${encodeURIComponent(userId)}/apiKeys:delete`,
               req,
               undefined,
               signal
@@ -2390,7 +2390,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, never>> => {
           return await makeModelsRequest<Record<string, never>>(
             "DELETE",
-            `/v1/accounts/${accountId}/secrets/${secretId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/secrets/${encodeURIComponent(secretId)}`,
             undefined,
             undefined,
             signal
@@ -2409,7 +2409,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<Record<string, never>> => {
             return await makeModelsRequest<Record<string, never>>(
               "DELETE",
-              `/v1/accounts/${accountId}/models/${modelId}`,
+              `/v1/accounts/${encodeURIComponent(accountId)}/models/${encodeURIComponent(modelId)}`,
               undefined,
               undefined,
               signal
@@ -2431,7 +2431,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, unknown>> => {
           return await makeModelsRequest<Record<string, unknown>>(
             "DELETE",
-            `/v1/accounts/${accountId}/datasets/${datasetId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/datasets/${encodeURIComponent(datasetId)}`,
             undefined,
             undefined,
             signal
@@ -2449,7 +2449,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, never>> => {
           return await makeModelsRequest<Record<string, never>>(
             "DELETE",
-            `/v1/accounts/${accountId}/batchInferenceJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/batchInferenceJobs/${encodeURIComponent(jobId)}`,
             undefined,
             undefined,
             signal
@@ -2467,7 +2467,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
           ): Promise<Record<string, never>> => {
             return await makeModelsRequest<Record<string, never>>(
               "DELETE",
-              `/v1/accounts/${req.accountId}/supervisedFineTuningJobs/${req.jobId}`,
+              `/v1/accounts/${encodeURIComponent(req.accountId)}/supervisedFineTuningJobs/${encodeURIComponent(req.jobId)}`,
               undefined,
               undefined,
               signal
@@ -2490,7 +2490,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, unknown>> => {
           return await makeModelsRequest<Record<string, unknown>>(
             "DELETE",
-            `/v1/accounts/${accountId}/deployments/${deploymentId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deployments/${encodeURIComponent(deploymentId)}`,
             undefined,
             options as Record<string, string | number | boolean | undefined>,
             signal
@@ -2508,7 +2508,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, unknown>> => {
           return await makeModelsRequest<Record<string, unknown>>(
             "DELETE",
-            `/v1/accounts/${accountId}/deployedModels/${deployedModelId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/deployedModels/${encodeURIComponent(deployedModelId)}`,
             undefined,
             undefined,
             signal
@@ -2526,7 +2526,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, never>> => {
           return await makeModelsRequest<Record<string, never>>(
             "DELETE",
-            `/v1/accounts/${accountId}/dpoJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/dpoJobs/${encodeURIComponent(jobId)}`,
             undefined,
             undefined,
             signal
@@ -2544,7 +2544,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, unknown>> => {
           return await makeModelsRequest<Record<string, unknown>>(
             "DELETE",
-            `/v1/accounts/${accountId}/evaluators/${evaluatorId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluators/${encodeURIComponent(evaluatorId)}`,
             undefined,
             undefined,
             signal
@@ -2562,7 +2562,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, unknown>> => {
           return await makeModelsRequest<Record<string, unknown>>(
             "DELETE",
-            `/v1/accounts/${accountId}/evaluationJobs/${evaluationJobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/evaluationJobs/${encodeURIComponent(evaluationJobId)}`,
             undefined,
             undefined,
             signal
@@ -2580,7 +2580,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, never>> => {
           return await makeModelsRequest<Record<string, never>>(
             "DELETE",
-            `/v1/accounts/${accountId}/reinforcementFineTuningJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/reinforcementFineTuningJobs/${encodeURIComponent(jobId)}`,
             undefined,
             undefined,
             signal
@@ -2598,7 +2598,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
         ): Promise<Record<string, never>> => {
           return await makeModelsRequest<Record<string, never>>(
             "DELETE",
-            `/v1/accounts/${accountId}/rlorTrainerJobs/${jobId}`,
+            `/v1/accounts/${encodeURIComponent(accountId)}/rlorTrainerJobs/${encodeURIComponent(jobId)}`,
             undefined,
             undefined,
             signal

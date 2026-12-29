@@ -3429,6 +3429,21 @@ export const wavespeed: Record<string, ModelPricing> = {
   },
   // base_price 225000 micros, min_price 225000, discount_rate 100 on
   // 2026-12-29 (model page). The page record is fixed-price (variable_price
+  // false, price_unit "run", no price_inputs), and llms.txt prices one BGM
+  // track at $0.225 whatever the duration and output_format. Free quotes
+  // (POST /api/v3/model/price) read 2026-12-29 returned $0.225 for the
+  // recorded prompt, a 1- and a 1,024-character prompt, 120 and 300 seconds,
+  // and each output_format. One request returns one track.
+  "mureka-ai/mureka-v9.6/generate-bgm": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.225 },
+    source: source("mureka-ai/mureka-v9.6/generate-bgm", "2026-12-29"),
+  },
+  // base_price 225000 micros, min_price 225000, discount_rate 100 on
+  // 2026-12-29 (model page). The page record is fixed-price (variable_price
   // false, price_unit "run", no price_inputs), and llms.txt prices one song at
   // $0.225 with no charges for gender, duration, output_format, reference_id,
   // vocal_id, or melody_id. Free quotes (POST /api/v3/model/price) read

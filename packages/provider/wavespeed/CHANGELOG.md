@@ -10,6 +10,8 @@
 
 ### Added
 
+- Add `api.v3.murekaAi.murekaV9p6.generateBgm` (`WaveSpeedMurekaAiMurekaV9p6GenerateBgmMethod`, `WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest`, `WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema`) for Mureka V9.6 background music. Supply a `prompt` (1–1,024 characters), and optionally a target `duration` (120–300 seconds) and `output_format` (`mp3`, `wav` or `flac`). Poll `api.v3.predictions.result` for the track URL (ac-xvnwqs).
+
 - Add `api.v3.murekaAi.murekaV9p6.generateSong` (`WaveSpeedMurekaAiMurekaV9p6GenerateSongMethod`, `WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest`, `WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema`) for Mureka V9.6 songs, on the new `api.v3.murekaAi.murekaV9p6` namespace (`WaveSpeedMurekaAiMurekaV9p6Namespace`). Supply `lyrics` (1–5,000 characters), and optionally a style `prompt` (up to 1,024 characters), `gender`, `output_format` (`mp3`, `wav` or `flac`) and either a target `duration` (120–300 seconds) or Mureka file IDs (`reference_id`, `vocal_id`, `melody_id`); the schema refuses `duration` together with a file ID. Poll `api.v3.predictions.result` for the song URL (ac-rv7rrt).
 
 - Add `api.v3.aceMusic.aceMusicV1` for ACE Music v1. Describe the style in `prompt` and optionally supply `lyrics` for vocals. Choose a target length of 30–360 seconds and MP3, WAV or FLAC output. Poll `api.v3.predictions.result` for the song URL (ac-3btkh2).

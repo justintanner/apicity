@@ -713,13 +713,13 @@ is no lyrics field); optional reference image. One song per run at a flat price.
 captured 2026-12-28. Ranks music generation models on tracks without vocals, by
 Elo from blind pairwise comparisons of two tracks generated from the same
 prompt, judged by validated private evaluators. Prices as of 2026-10-05,
-2026-12-11, 2026-12-14, 2026-12-24, 2026-12-25 and 2026-12-28.
+2026-12-11, 2026-12-14, 2026-12-24, 2026-12-25, 2026-12-28 and 2026-12-29.
 
 | Rank | Model          | Creator | Elo  | Price                                                         | apicity endpoints                                                                                                                                                                                                                                |
 | ---- | -------------- | ------- | ---- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1    | Suno v6.1      | Suno    | 1148 | 0.06-0.12 USD/generation                                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                           |
 | 2    | Suno v6        | Suno    | 1147 | 0.06-0.12 USD/generation                                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                           |
-| 3    | Mureka V9.6    | Mureka  | 1141 | 0.15 USD/generation                                           | [fal `mureka.v9p6.generate.instrumental`](../packages/provider/fal/README.md#mureka)                                                                                                                                                             |
+| 3    | Mureka V9.6    | Mureka  | 1141 | 0.15 USD/generation, 0.225 USD/generation                     | [fal `mureka.v9p6.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p6.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)                                                    |
 | 4    | Suno v6-mini   | Suno    | 1108 | 0.06-0.12 USD/generation                                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                           |
 | 5    | Suno v6.1-wild | Suno    | 1092 | 0.06-0.12 USD/generation                                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                           |
 | 6    | Mureka V9.5    | Mureka  | 1080 | dynamic, 0.225 USD/generation                                 | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)                                                     |
@@ -734,6 +734,9 @@ Suno v6: Set input.model to "V6" and input.instrumental to true.
 
 Mureka V9.6: Dedicated Mureka 9.6 instrumental route; supply prompt or
 instrumental_id; flat $0.15 per track (num_outputs 1-3).
+
+Mureka V9.6: Background music without vocals; set duration (120-300 seconds) for
+a target length; one track per request at a flat price.
 
 Suno v6-mini: Set input.model to "V6_MINI" and input.instrumental to true.
 

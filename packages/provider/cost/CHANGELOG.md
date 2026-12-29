@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Classify Bach `GET api.vdr.batchUpload.status` as a free upload status query ($0, tier `expensive`, below the prohibitive video create) (ac-ocr53o).
+
 - Classify Bach `POST api.vdr.batchUpload.commit` as a free upload of reference media ($0, tier `expensive`, below the prohibitive video create) (ac-k6phks).
 
 - Price KIE `ai-music-api/speech` (Suno Speech) at a flat 12 credits ($0.06) per request across both modes (Simple and Advanced) and all five versions (`V6_MINI` default, `V6`, `V6_WILD`, `V6_1`, `V6_1_WILD`), with no Max Mode multiplier and no top-up bonus assumed — matching the public feed row (`Suno, Generate Speech`), `GET /api/v1/models` `pricingDesc`, `GET /api/v1/models/ai-music-api/speech/price` and `https://kie.ai/suno-api?model=ai-music-api%2Fspeech` (301-redirects to `https://kie.ai/music-api?model=ai-music-api%2Fspeech`; `asOf: "2026-12-28"`, slug `suno`, display `Suno Speech`). Adds an exact reconciliation mapping so `"Suno, Generate Speech"` compares strictly against `ai-music-api/speech` (separately from `suno/generate` and `ai-music-api/generate`) even when the query anchor is absent. The recorded minimal call (`customMode: true`, `script: "Hello."`) returned two MP3 tracks (14.4 s and 19.16 s) and billed 12 credits ($0.06; wallet 6546.93 → 6534.93) (ac-3dxy1s).

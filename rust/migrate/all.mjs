@@ -5,13 +5,16 @@
 //
 // Run it after `pnpm run build`. `--traces` also runs the integration suite
 // under the tracer (`trace/run.mjs`), which finds out what every recording is
-// used for; that takes some minutes more.
+// used for; that takes some minutes more. Some steps try the requests it
+// finds, and it needs what they say of the endpoints: when it finds others
+// than before, all of them run once more.
 //
 // Exits 1 when a script fails. With --check, also fail if the regenerated
 // spec differs from HEAD, including new files.
 import "./lib/clean-env.mjs";
 
 import { execFileSync, spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -109,15 +112,34 @@ function compareVersions() {
   console.log(`rust/Cargo.toml does not have the packages' version ${version}`);
 }
 
-const asked = process.argv.slice(2);
-const steps = asked.includes("--traces") ? [...STEPS, TRACES] : STEPS;
-for (const step of steps) {
-  try {
-    await take(step);
-  } catch (error) {
-    console.error(error.message);
-    process.exit(1);
+/** Everything the tracer has written, as one digest. */
+function traced() {
+  const folder = path.join(HERE, "../spec/traces");
+  const digest = createHash("sha256");
+  for (const name of fs.readdirSync(folder).sort()) {
+    digest.update(name).update(fs.readFileSync(path.join(folder, name)));
   }
+  return digest.digest("hex");
+}
+
+async function takeAll(steps) {
+  for (const step of steps) await take(step);
+}
+
+async function deriveAll(withTraces) {
+  await takeAll(STEPS);
+  if (!withTraces) return;
+  const before = traced();
+  await take(TRACES);
+  if (traced() !== before) await takeAll(STEPS);
+}
+
+const asked = process.argv.slice(2);
+try {
+  await deriveAll(asked.includes("--traces"));
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
 }
 compareVersions();
 const changed = changedFiles();

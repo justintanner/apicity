@@ -246,13 +246,16 @@ async function jsonRequest<T>(
   signal?: AbortSignal
 ): Promise<T> {
   const hasBody = body !== undefined && method !== "GET" && method !== "DELETE";
-  const res = await transport.raw(withQuery(path, query), {
-    method,
-    headers: hasBody ? { "Content-Type": "application/json" } : undefined,
-    body: hasBody ? JSON.stringify(body) : undefined,
-    signal,
-  });
-  return await readJsonResponse<T>(res);
+  return await transport.raw(
+    withQuery(path, query),
+    {
+      method,
+      headers: hasBody ? { "Content-Type": "application/json" } : undefined,
+      body: hasBody ? JSON.stringify(body) : undefined,
+      signal,
+    },
+    (res) => readJsonResponse<T>(res)
+  );
 }
 
 export function createFireworks(opts: FireworksOptions): FireworksProvider {
@@ -315,23 +318,27 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
     body: unknown,
     signal?: AbortSignal
   ): AsyncIterable<T> {
-    const res = await transport.raw(path, {
+    const { response: res, release } = await transport.open(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
       signal,
     });
 
-    for await (const { data } of sseToIterable(res)) {
-      if (data === "[DONE]") {
-        break;
-      }
+    try {
+      for await (const { data } of sseToIterable(res)) {
+        if (data === "[DONE]") {
+          break;
+        }
 
-      try {
-        yield JSON.parse(data) as T;
-      } catch {
-        // ignore non-JSON lines
+        try {
+          yield JSON.parse(data) as T;
+        } catch {
+          // ignore non-JSON lines
+        }
       }
+    } finally {
+      release();
     }
   }
 
@@ -341,24 +348,28 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
     req: AnthropicMessagesRequest,
     signal?: AbortSignal
   ): AsyncIterable<AnthropicStreamEvent> {
-    const res = await transport.raw("/messages", {
+    const { response: res, release } = await transport.open("/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req),
       signal,
     });
 
-    for await (const { event, data } of sseToIterable(res)) {
-      if (event === "message_stop") {
-        break;
-      }
+    try {
+      for await (const { event, data } of sseToIterable(res)) {
+        if (event === "message_stop") {
+          break;
+        }
 
-      try {
-        const parsed: AnthropicStreamEvent = JSON.parse(data);
-        yield parsed;
-      } catch {
-        // ignore non-JSON lines
+        try {
+          const parsed: AnthropicStreamEvent = JSON.parse(data);
+          yield parsed;
+        } catch {
+          // ignore non-JSON lines
+        }
       }
+    } finally {
+      release();
     }
   }
 

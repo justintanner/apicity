@@ -45,6 +45,9 @@ pub struct Error {
     /// The provider has taken the job: to call again would start, and pay
     /// for, another one.
     pub no_retry: bool,
+    /// The class and message of the error that is the JavaScript error's
+    /// `body`, of which `body` here holds the JSON.
+    pub raised: Option<(String, String)>,
 }
 
 impl Error {
@@ -59,6 +62,7 @@ impl Error {
             hint: None,
             extra: serde_json::Map::new(),
             no_retry: false,
+            raised: None,
         }
     }
 
@@ -113,6 +117,11 @@ impl Error {
 
     pub fn with_body(mut self, body: Value) -> Self {
         self.body = Some(body);
+        self
+    }
+
+    pub fn with_raised(mut self, name: &str, message: &str) -> Self {
+        self.raised = Some((name.to_string(), message.to_string()));
         self
     }
 

@@ -1014,16 +1014,27 @@ function escapePath(path: string): string {
 function attachAbortHandler(
   signal: AbortSignal | undefined,
   controller: AbortController
-): void {
-  if (!signal) return;
+): () => void {
+  if (!signal) return () => {};
+
+  if (signal.aborted) {
+    // Already aborted, abort our controller too
+    controller.abort();
+    return () => {};
+  }
 
   // Handle both standard AbortSignal and node-fetch's AbortSignal
   if (typeof signal.addEventListener === "function") {
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
-  } else if (signal.aborted) {
-    // Already aborted, abort our controller too
-    controller.abort();
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => {
+      if (typeof signal.removeEventListener === "function") {
+        signal.removeEventListener("abort", onAbort);
+      }
+    };
   }
+
+  return () => {};
 }
 
 // Build query string from parameters (no case conversion)
@@ -1066,22 +1077,49 @@ function isFalApiErrorResponse(data: unknown): data is FalApiErrorResponse {
 }
 
 // SSE stream parser: yields parsed data payloads from an SSE Response
-async function* sseToIterable<T>(res: Response): AsyncIterable<T> {
-  if (!res.body) return;
+async function* sseToIterable<T>(
+  res: Response,
+  onDone?: () => void
+): AsyncIterable<T> {
+  if (!res.body) {
+    onDone?.();
+    return;
+  }
   const reader = (res.body as ReadableStream<Uint8Array>).getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let doneReading = false;
 
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) {
+        doneReading = true;
+        break;
+      }
 
-    buffer += decoder.decode(value, { stream: true });
+      buffer += decoder.decode(value, { stream: true });
 
-    const parts = buffer.split(/\r?\n\r?\n/);
-    for (let i = 0; i < parts.length - 1; i++) {
-      const chunk = parts[i];
-      const lines = chunk.split(/\r?\n/);
+      const parts = buffer.split(/\r?\n\r?\n/);
+      for (let i = 0; i < parts.length - 1; i++) {
+        const chunk = parts[i];
+        const lines = chunk.split(/\r?\n/);
+        for (const line of lines) {
+          const trimmed = line.trimStart();
+          if (trimmed.startsWith("data:")) {
+            const payload = trimmed.slice(5).trim();
+            if (payload) {
+              yield JSON.parse(payload) as T;
+            }
+          }
+        }
+      }
+      buffer = parts[parts.length - 1];
+    }
+
+    const trailing = buffer.trim();
+    if (trailing.length) {
+      const lines = trailing.split(/\r?\n/);
       for (const line of lines) {
         const trimmed = line.trimStart();
         if (trimmed.startsWith("data:")) {
@@ -1092,21 +1130,12 @@ async function* sseToIterable<T>(res: Response): AsyncIterable<T> {
         }
       }
     }
-    buffer = parts[parts.length - 1];
-  }
-
-  const trailing = buffer.trim();
-  if (trailing.length) {
-    const lines = trailing.split(/\r?\n/);
-    for (const line of lines) {
-      const trimmed = line.trimStart();
-      if (trimmed.startsWith("data:")) {
-        const payload = trimmed.slice(5).trim();
-        if (payload) {
-          yield JSON.parse(payload) as T;
-        }
-      }
+  } finally {
+    if (!doneReading) {
+      await reader.cancel().catch(() => {});
     }
+    reader.releaseLock();
+    onDone?.();
   }
 }
 
@@ -1129,10 +1158,7 @@ export function createFal(opts: FalOptions): FalProvider {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = attachAbortHandler(signal, controller);
 
     const base = customBaseURL ?? baseURL;
     const url =
@@ -1193,9 +1219,11 @@ export function createFal(opts: FalOptions): FalProvider {
 
       return (await res.json()) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof FalError) throw error;
       throw new FalError(`Fal request failed: ${error}`, 500, "server_error");
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort();
     }
   }
 
@@ -1204,16 +1232,15 @@ export function createFal(opts: FalOptions): FalProvider {
     queryParams: Record<string, unknown>,
     body?: unknown,
     signal?: AbortSignal
-  ): Promise<Response> {
+  ): Promise<{ res: Response; detach: () => void }> {
     const qs = buildQueryString(queryParams);
     const url = `${baseURL}${path}${qs}`;
 
     const controller = new AbortController();
-    // No timeout for stream — connections are long-lived
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    // No timeout for stream — connections are long-lived. Relay through a
+    // per-stream controller so the caller's signal detaches synchronously in
+    // sseToIterable's finally even when fetch's own abort hook lingers.
+    const detach = attachAbortHandler(signal, controller);
 
     const requestInit: RequestInit = {
       method: "POST",
@@ -1229,74 +1256,8 @@ export function createFal(opts: FalOptions): FalProvider {
       requestInit.body = JSON.stringify(body);
     }
 
-    const res = await doFetch(url, requestInit);
-
-    if (!res.ok) {
-      let errorData: unknown;
-      try {
-        errorData = await res.json();
-      } catch {
-        errorData = null;
-      }
-
-      if (isFalApiErrorResponse(errorData)) {
-        throw new FalError(
-          errorData.error.message,
-          res.status,
-          errorData.error.type,
-          errorData.error.request_id,
-          errorData.error.docs_url,
-          errorData
-        );
-      }
-
-      throw new FalError(
-        `Fal API error: ${res.status}`,
-        res.status,
-        "server_error",
-        undefined,
-        undefined,
-        errorData
-      );
-    }
-
-    return res;
-  }
-
-  async function makeRawRequest(
-    method: "GET" | "POST",
-    path: string,
-    body?: FormData,
-    signal?: AbortSignal,
-    queryParams?: Record<string, unknown>
-  ): Promise<Response> {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
-
-    let url = `${baseURL}${path}`;
-    if (queryParams) {
-      url += buildQueryString(queryParams);
-    }
-
-    const requestInit: RequestInit = {
-      method,
-      headers: {
-        Authorization: `Key ${opts.apiKey}`,
-      },
-      signal: controller.signal,
-    };
-
-    if (body) {
-      requestInit.body = body;
-    }
-
     try {
       const res = await doFetch(url, requestInit);
-      clearTimeout(timeoutId);
 
       if (!res.ok) {
         let errorData: unknown;
@@ -1327,11 +1288,105 @@ export function createFal(opts: FalOptions): FalProvider {
         );
       }
 
-      return res;
+      return { res, detach };
     } catch (error) {
+      detach();
+      throw error;
+    }
+  }
+
+  async function makeRawRequest<T>(
+    method: "GET" | "POST",
+    path: string,
+    body: FormData | undefined,
+    signal: AbortSignal | undefined,
+    queryParams: Record<string, unknown> | undefined,
+    read: (res: Response) => Promise<T>
+  ): Promise<T>;
+  async function makeRawRequest(
+    method: "GET" | "POST",
+    path: string,
+    body?: FormData,
+    signal?: AbortSignal,
+    queryParams?: Record<string, unknown>
+  ): Promise<Response>;
+  async function makeRawRequest<T>(
+    method: "GET" | "POST",
+    path: string,
+    body?: FormData,
+    signal?: AbortSignal,
+    queryParams?: Record<string, unknown>,
+    read?: (res: Response) => Promise<T>
+  ): Promise<T | Response> {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
+    const detachAbort = attachAbortHandler(signal, controller);
+
+    let url = `${baseURL}${path}`;
+    if (queryParams) {
+      url += buildQueryString(queryParams);
+    }
+
+    const requestInit: RequestInit = {
+      method,
+      headers: {
+        Authorization: `Key ${opts.apiKey}`,
+      },
+      signal: controller.signal,
+    };
+
+    if (body) {
+      requestInit.body = body;
+    }
+
+    let res: Response;
+    try {
+      res = await doFetch(url, requestInit);
       clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        let errorData: unknown;
+        try {
+          errorData = await res.json();
+        } catch {
+          errorData = null;
+        }
+
+        if (isFalApiErrorResponse(errorData)) {
+          throw new FalError(
+            errorData.error.message,
+            res.status,
+            errorData.error.type,
+            errorData.error.request_id,
+            errorData.error.docs_url,
+            errorData
+          );
+        }
+
+        throw new FalError(
+          `Fal API error: ${res.status}`,
+          res.status,
+          "server_error",
+          undefined,
+          undefined,
+          errorData
+        );
+      }
+    } catch (error) {
+      detachAbort();
       if (error instanceof FalError) throw error;
       throw new FalError(`Fal request failed: ${error}`, 500, "server_error");
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (!read) {
+      return res;
+    }
+    try {
+      return await read(res);
+    } finally {
+      detachAbort();
     }
   }
 
@@ -6868,13 +6923,13 @@ export function createFal(opts: FalOptions): FalProvider {
           body?: FalLabelFilter[],
           signal?: AbortSignal
         ): Promise<AsyncIterable<FalLogEntry>> {
-          const res = await makeStreamPostWithQuery(
+          const { res, detach } = await makeStreamPostWithQuery(
             "/serverless/logs/stream",
             buildLogsQueryParams(params),
             body,
             signal
           );
-          return sseToIterable<FalLogEntry>(res);
+          return sseToIterable<FalLogEntry>(res, detach);
         },
         {
           schema: FalLogsStreamRequestSchema,
@@ -6945,14 +7000,14 @@ export function createFal(opts: FalOptions): FalProvider {
             queryParams.unzip = "true";
           }
 
-          const res = await makeRawRequest(
+          return await makeRawRequest(
             "POST",
             `/serverless/files/file/local/${escapePath(params.target_path)}`,
             formData,
             signal,
-            Object.keys(queryParams).length > 0 ? queryParams : undefined
+            Object.keys(queryParams).length > 0 ? queryParams : undefined,
+            async (res) => (await res.json()) as boolean
           );
-          return (await res.json()) as boolean;
         },
         {
           schema: FalFilesUploadLocalRequestSchema,
@@ -6982,10 +7037,7 @@ export function createFal(opts: FalOptions): FalProvider {
     metrics: async function metrics(signal?: AbortSignal): Promise<string> {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-      if (signal) {
-        attachAbortHandler(signal, controller);
-      }
+      const detachAbort = attachAbortHandler(signal, controller);
 
       try {
         const res = await doFetch(`${baseURL}/serverless/metrics`, {
@@ -7028,9 +7080,11 @@ export function createFal(opts: FalOptions): FalProvider {
 
         return await res.text();
       } catch (error) {
-        clearTimeout(timeoutId);
         if (error instanceof FalError) throw error;
         throw new FalError(`Fal request failed: ${error}`, 500, "server_error");
+      } finally {
+        clearTimeout(timeoutId);
+        detachAbort();
       }
     },
   };
@@ -7260,10 +7314,7 @@ export function createFal(opts: FalOptions): FalProvider {
     metrics: async function metrics(signal?: AbortSignal): Promise<string> {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-      if (signal) {
-        attachAbortHandler(signal, controller);
-      }
+      const detachAbort = attachAbortHandler(signal, controller);
 
       try {
         const res = await doFetch(`${baseURL}/serverless/metrics`, {
@@ -7306,9 +7357,11 @@ export function createFal(opts: FalOptions): FalProvider {
 
         return await res.text();
       } catch (error) {
-        clearTimeout(timeoutId);
         if (error instanceof FalError) throw error;
         throw new FalError(`Fal request failed: ${error}`, 500, "server_error");
+      } finally {
+        clearTimeout(timeoutId);
+        detachAbort();
       }
     },
   };
@@ -7469,14 +7522,14 @@ export function createFal(opts: FalOptions): FalProvider {
           queryParams.unzip = "true";
         }
 
-        const res = await makeRawRequest(
+        return await makeRawRequest(
           "POST",
           `/serverless/files/file/local/${escapePath(params.target_path)}`,
           formData,
           signal,
-          Object.keys(queryParams).length > 0 ? queryParams : undefined
+          Object.keys(queryParams).length > 0 ? queryParams : undefined,
+          async (res) => (await res.json()) as boolean
         );
-        return (await res.json()) as boolean;
       },
       {
         schema: FalFilesUploadLocalRequestSchema,
@@ -7505,13 +7558,13 @@ export function createFal(opts: FalOptions): FalProvider {
         body?: FalLabelFilter[],
         signal?: AbortSignal
       ): Promise<AsyncIterable<FalLogEntry>> {
-        const res = await makeStreamPostWithQuery(
+        const { res, detach } = await makeStreamPostWithQuery(
           "/serverless/logs/stream",
           buildLogsQueryParams(params),
           body,
           signal
         );
-        return sseToIterable<FalLogEntry>(res);
+        return sseToIterable<FalLogEntry>(res, detach);
       },
       {
         schema: FalLogsStreamRequestSchema,

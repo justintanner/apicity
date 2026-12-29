@@ -343,12 +343,14 @@ function formatErrorMessage(status: number, body: unknown): string {
 function attachAbortHandler(
   signal: AbortSignal,
   controller: AbortController
-): void {
+): () => void {
   if (signal.aborted) {
     controller.abort();
-    return;
+    return () => {};
   }
-  signal.addEventListener("abort", () => controller.abort(), { once: true });
+  const onAbort = (): void => controller.abort();
+  signal.addEventListener("abort", onAbort, { once: true });
+  return () => signal.removeEventListener("abort", onAbort);
 }
 
 function addQueryValue(
@@ -432,10 +434,9 @@ export function createOpenF1(opts?: OpenF1Options): OpenF1Provider {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {};
@@ -468,9 +469,11 @@ export function createOpenF1(opts?: OpenF1Options): OpenF1Provider {
       const body = await parseBody(res);
       return body as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof OpenF1Error) throw error;
       throw new OpenF1Error(`OpenF1 request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -480,10 +483,9 @@ export function createOpenF1(opts?: OpenF1Options): OpenF1Provider {
   ): Promise<OpenF1TokenResponse> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     const form = new URLSearchParams();
     form.set("username", req.username);
@@ -513,9 +515,11 @@ export function createOpenF1(opts?: OpenF1Options): OpenF1Provider {
       const body = await parseBody(res);
       return body as OpenF1TokenResponse;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof OpenF1Error) throw error;
       throw new OpenF1Error(`OpenF1 request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 

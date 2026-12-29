@@ -855,6 +855,39 @@ describe("bach batch upload", () => {
     expect(JSON.parse(String(form.get("items")))).toEqual(items);
   });
 
+  it("queries a batch by its encoded id and passes on an unfinished answer", async () => {
+    // Recorded 2026-12-29: `results` is absent until the batch is finished.
+    const processing = {
+      code: 200,
+      data: {
+        batch_id: "x1y2z3a4b5c6",
+        total_count: 40,
+        processed_count: 4,
+        success_count: 4,
+        failed_count: 0,
+        pending_count: 36,
+        status: "TASK_PROCESSING",
+      },
+      timestamp: 1798528600,
+    };
+    const { requests, fetch } = capture(() => jsonResponse(processing));
+    const bach = createBach({ apiKey: "sk-bach-key", fetch });
+
+    const upload = await bach.api.vdr.batchUpload.status("a/b c?d");
+
+    expect(upload).toEqual(processing);
+    expect(upload.data.results).toBeUndefined();
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api-gen-na.bach.art/api/vdr/batch-upload/status/a%2Fb%20c%3Fd"
+    );
+    expect(requests[0].init.method).toBe("GET");
+    expect(requests[0].init.headers).toEqual({
+      Authorization: "Bearer sk-bach-key",
+    });
+    expect(requests[0].init.body).toBeUndefined();
+  });
+
   it("reports a timeout as 408 and a caller abort as 499 for a form", async () => {
     const req = { files: [new File(["x"], "a.png")] };
     const timedOut = await rejection(

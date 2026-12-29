@@ -120,23 +120,27 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
     body: unknown,
     signal?: AbortSignal
   ): AsyncIterable<T> {
-    const res = await transport.raw(path, {
+    const { response: res, release } = await transport.open(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
       signal,
     });
 
-    for await (const { data } of sseToIterable(res)) {
-      if (data === "[DONE]") {
-        break;
-      }
+    try {
+      for await (const { data } of sseToIterable(res)) {
+        if (data === "[DONE]") {
+          break;
+        }
 
-      try {
-        yield JSON.parse(data) as T;
-      } catch {
-        // ignore non-JSON lines
+        try {
+          yield JSON.parse(data) as T;
+        } catch {
+          // ignore non-JSON lines
+        }
       }
+    } finally {
+      release();
     }
   }
 

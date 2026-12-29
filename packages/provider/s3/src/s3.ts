@@ -190,12 +190,45 @@ function endpointForRegion(region: string, usEastOneBaseURL: string): string {
 function attachAbortHandler(
   signal: AbortSignal,
   controller: AbortController
-): void {
+): () => void {
   if (signal.aborted) {
     controller.abort();
-    return;
+    return () => {};
   }
-  signal.addEventListener("abort", () => controller.abort(), { once: true });
+  const onAbort = (): void => controller.abort();
+  signal.addEventListener("abort", onAbort, { once: true });
+  return () => signal.removeEventListener("abort", onAbort);
+}
+
+function wrapStreamWithCleanup(
+  body: ReadableStream<Uint8Array> | null,
+  cleanup: () => void
+): ReadableStream<Uint8Array> | null {
+  if (!body) {
+    cleanup();
+    return null;
+  }
+  const reader = body.getReader();
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const { value, done } = await reader.read();
+        if (done) {
+          cleanup();
+          controller.close();
+          return;
+        }
+        controller.enqueue(value);
+      } catch (error) {
+        cleanup();
+        controller.error(error);
+      }
+    },
+    async cancel(reason) {
+      cleanup();
+      await reader.cancel(reason);
+    },
+  });
 }
 
 function awsEncode(value: string): string {
@@ -1661,18 +1694,15 @@ export function createS3(opts: S3Options): S3Provider {
     return res.status === 301 || res.status === 307 || res.status === 400;
   }
 
-  async function makeSignedRequest(
+  async function openSignedRequest(
     method: HttpMethod,
     path: string,
     config: SignedRequestConfig = {},
     signal?: AbortSignal
-  ): Promise<Response> {
+  ): Promise<{ res: Response; detach: () => void }> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detach = signal ? attachAbortHandler(signal, controller) : () => {};
 
     try {
       const bodyBytes = await bodyToBytes(config.body);
@@ -1723,11 +1753,50 @@ export function createS3(opts: S3Options): S3Provider {
         throw await readError(res);
       }
 
-      return res;
+      return { res, detach };
     } catch (error) {
-      clearTimeout(timeoutId);
+      detach();
       if (error instanceof S3Error) throw error;
       throw new S3Error(`S3 request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+
+  async function makeSignedRequest<T>(
+    method: HttpMethod,
+    path: string,
+    config: SignedRequestConfig | undefined,
+    signal: AbortSignal | undefined,
+    read: (res: Response) => Promise<T>
+  ): Promise<T>;
+  async function makeSignedRequest(
+    method: HttpMethod,
+    path: string,
+    config?: SignedRequestConfig,
+    signal?: AbortSignal
+  ): Promise<Response>;
+  async function makeSignedRequest<T>(
+    method: HttpMethod,
+    path: string,
+    config: SignedRequestConfig = {},
+    signal?: AbortSignal,
+    read?: (res: Response) => Promise<T>
+  ): Promise<T | Response> {
+    const { res, detach } = await openSignedRequest(
+      method,
+      path,
+      config,
+      signal
+    );
+    if (!read) {
+      detach();
+      return res;
+    }
+    try {
+      return await read(res);
+    } finally {
+      detach();
     }
   }
 
@@ -1810,8 +1879,13 @@ export function createS3(opts: S3Options): S3Provider {
       _req?: S3ListBucketsRequest,
       signal?: AbortSignal
     ): Promise<S3ListBucketsResponse> => {
-      const res = await makeSignedRequest("GET", "/", undefined, signal);
-      return parseListBuckets(await res.text());
+      return await makeSignedRequest(
+        "GET",
+        "/",
+        undefined,
+        signal,
+        async (res) => parseListBuckets(await res.text())
+      );
     },
     { schema: S3ListBucketsRequestSchema }
   );
@@ -1829,16 +1903,16 @@ export function createS3(opts: S3Options): S3Provider {
         "continuation-token": params.continuationToken,
         "max-directory-buckets": params.maxDirectoryBuckets,
       });
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${query}`,
         {
           baseOverride: `https://s3express-control.${opts.region}.amazonaws.com`,
           signingService: "s3express",
         },
-        signal
+        signal,
+        async (res) => parseListDirectoryBuckets(await res.text())
       );
-      return parseListDirectoryBuckets(await res.text());
     },
     { schema: S3ListDirectoryBucketsRequestSchema }
   );
@@ -1897,7 +1971,7 @@ export function createS3(opts: S3Options): S3Provider {
         s3ExpressZonalBase(req.bucket, opts.region, opts.endpoint);
       }
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?session`,
         {
@@ -1908,9 +1982,9 @@ export function createS3(opts: S3Options): S3Provider {
           headers: createSessionHeaders(req),
           signingService: "s3express",
         },
-        signal
+        signal,
+        async (res) => parseCreateSession(await res.text(), res.headers)
       );
-      return parseCreateSession(await res.text(), res.headers);
     },
     { schema: S3CreateSessionRequestSchema }
   );
@@ -1986,16 +2060,16 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketLocationResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?location`,
         {
           bucket: req.bucket,
           headers: bucketRequestHeaders(req.expectedBucketOwner),
         },
-        signal
+        signal,
+        async (res) => parseBucketLocation(await res.text())
       );
-      return parseBucketLocation(await res.text());
     },
     { schema: S3BucketRequestSchema }
   );
@@ -2009,16 +2083,16 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketVersioningResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?versioning`,
         {
           bucket: req.bucket,
           headers: bucketRequestHeaders(req.expectedBucketOwner),
         },
-        signal
+        signal,
+        async (res) => parseBucketVersioning(await res.text())
       );
-      return parseBucketVersioning(await res.text());
     },
     { schema: S3GetBucketVersioningRequestSchema }
   );
@@ -2068,13 +2142,14 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetObjectLockConfigurationResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?object-lock`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) =>
+          parseObjectLockConfiguration(await res.text(), res.headers)
       );
-      return parseObjectLockConfiguration(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2112,13 +2187,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?cors`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2176,13 +2251,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?lifecycle`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2220,13 +2295,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?lifecycle`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2284,13 +2359,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?encryption`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2348,13 +2423,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketPolicyResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?policy`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => parseBucketPolicy(await res.text(), res.headers)
       );
-      return parseBucketPolicy(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2418,13 +2493,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketPolicyStatusResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?policyStatus`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => parseBucketPolicyStatus(await res.text(), res.headers)
       );
-      return parseBucketPolicyStatus(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2438,13 +2513,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketTaggingResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?tagging`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => parseBucketTagging(await res.text(), res.headers)
       );
-      return parseBucketTagging(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2503,13 +2578,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?publicAccessBlock`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2567,13 +2642,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?ownershipControls`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2631,13 +2706,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?website`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2695,13 +2770,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?logging`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2739,13 +2814,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?notification`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2783,13 +2858,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?notification`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2827,13 +2902,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?replication`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2891,13 +2966,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketRequestPaymentResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?requestPayment`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => parseBucketRequestPayment(await res.text(), res.headers)
       );
-      return parseBucketRequestPayment(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2936,13 +3011,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketAbacResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?abac`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => parseBucketAbac(await res.text(), res.headers)
       );
-      return parseBucketAbac(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -2980,13 +3055,14 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketAccelerateConfigurationResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?accelerate`,
         { bucket: req.bucket, headers: bucketConfigWithPayerHeaders(req) },
-        signal
+        signal,
+        async (res) =>
+          parseBucketAccelerateConfiguration(await res.text(), res.headers)
       );
-      return parseBucketAccelerateConfiguration(await res.text(), res.headers);
     },
     { schema: S3BucketConfigWithPayerRequestSchema }
   );
@@ -3024,13 +3100,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketAclResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?acl`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => parseBucketAcl(await res.text(), res.headers)
       );
-      return parseBucketAcl(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -3116,13 +3192,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?metadataConfiguration`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -3180,13 +3256,13 @@ export function createS3(opts: S3Options): S3Provider {
       signal?: AbortSignal
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?metadataTable`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigRequestSchema }
   );
@@ -3272,13 +3348,13 @@ export function createS3(opts: S3Options): S3Provider {
         { "continuation-token": req.continuationToken },
         "&"
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?intelligent-tiering${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3ListBucketConfigsRequestSchema }
   );
@@ -3293,13 +3369,13 @@ export function createS3(opts: S3Options): S3Provider {
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
       const query = buildQuery({ id: req.id }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?intelligent-tiering${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigWithIdRequestSchema }
   );
@@ -3363,13 +3439,13 @@ export function createS3(opts: S3Options): S3Provider {
         { "continuation-token": req.continuationToken },
         "&"
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?metrics${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3ListBucketConfigsRequestSchema }
   );
@@ -3384,13 +3460,13 @@ export function createS3(opts: S3Options): S3Provider {
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
       const query = buildQuery({ id: req.id }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?metrics${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigWithIdRequestSchema }
   );
@@ -3454,13 +3530,13 @@ export function createS3(opts: S3Options): S3Provider {
         { "continuation-token": req.continuationToken },
         "&"
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?inventory${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3ListBucketConfigsRequestSchema }
   );
@@ -3475,13 +3551,13 @@ export function createS3(opts: S3Options): S3Provider {
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
       const query = buildQuery({ id: req.id }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?inventory${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigWithIdRequestSchema }
   );
@@ -3545,13 +3621,13 @@ export function createS3(opts: S3Options): S3Provider {
         { "continuation-token": req.continuationToken },
         "&"
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?analytics${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3ListBucketConfigsRequestSchema }
   );
@@ -3566,13 +3642,13 @@ export function createS3(opts: S3Options): S3Provider {
     ): Promise<S3GetBucketConfigResponse> => {
       const bucket = awsEncode(req.bucket);
       const query = buildQuery({ id: req.id }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?analytics${query}`,
         { bucket: req.bucket, headers: bucketConfigHeaders(req) },
-        signal
+        signal,
+        async (res) => bucketXmlConfigResponse(await res.text(), res.headers)
       );
-      return bucketXmlConfigResponse(await res.text(), res.headers);
     },
     { schema: S3BucketConfigWithIdRequestSchema }
   );
@@ -3649,13 +3725,13 @@ export function createS3(opts: S3Options): S3Provider {
         headers["x-amz-optional-object-attributes"] =
           req.optionalObjectAttributes.join(",");
       }
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}${query}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseListObjects(await res.text(), res.headers)
       );
-      return parseListObjects(await res.text(), res.headers);
     },
     { schema: S3ListObjectsRequestSchema }
   );
@@ -3681,13 +3757,13 @@ export function createS3(opts: S3Options): S3Provider {
         },
         "&"
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?list-type=2${query}`,
         { bucket: req.bucket },
-        signal
+        signal,
+        async (res) => parseListObjectsV2(await res.text())
       );
-      return parseListObjectsV2(await res.text());
     },
     { schema: S3ListObjectsV2RequestSchema }
   );
@@ -3718,13 +3794,13 @@ export function createS3(opts: S3Options): S3Provider {
         req.expectedBucketOwner,
         req.requestPayer
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?versions${query}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseListObjectVersions(await res.text(), res.headers)
       );
-      return parseListObjectVersions(await res.text(), res.headers);
     },
     { schema: S3ListObjectVersionsRequestSchema }
   );
@@ -3811,13 +3887,13 @@ export function createS3(opts: S3Options): S3Provider {
       if (req.checksumAlgorithm) {
         headers["x-amz-checksum-algorithm"] = req.checksumAlgorithm;
       }
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "PUT",
         `/${bucket}/${key}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseCopyObject(await res.text(), res.headers)
       );
-      return parseCopyObject(await res.text(), res.headers);
     },
     { schema: S3CopyObjectRequestSchema }
   );
@@ -3866,16 +3942,16 @@ export function createS3(opts: S3Options): S3Provider {
       const headers: Record<string, string> = {};
       if (req.range) headers.Range = req.range;
       const query = queryForVersion(req.versionId);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}${query}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => ({
+          ...objectHeaders(res),
+          body: await res.arrayBuffer(),
+        })
       );
-      return {
-        ...objectHeaders(res),
-        body: await res.arrayBuffer(),
-      };
     },
     { schema: S3GetObjectRequestSchema }
   );
@@ -3893,7 +3969,7 @@ export function createS3(opts: S3Options): S3Provider {
       const headers: Record<string, string> = {};
       if (req.range) headers.Range = req.range;
       const query = queryForVersion(req.versionId);
-      const res = await makeSignedRequest(
+      const { res, detach } = await openSignedRequest(
         "GET",
         `/${bucket}/${key}${query}`,
         { bucket: req.bucket, headers },
@@ -3901,7 +3977,7 @@ export function createS3(opts: S3Options): S3Provider {
       );
       return {
         ...objectHeaders(res),
-        body: res.body,
+        body: wrapStreamWithCleanup(res.body, detach),
       };
     },
     { schema: S3GetObjectRequestSchema }
@@ -3986,13 +4062,13 @@ export function createS3(opts: S3Options): S3Provider {
         headers["x-amz-sdk-checksum-algorithm"] = req.checksumAlgorithm;
       }
       if (req.mfa) headers["x-amz-mfa"] = req.mfa;
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "POST",
         `/${bucket}?delete`,
         { bucket: req.bucket, body: bodyBytes, headers },
-        signal
+        signal,
+        async (res) => parseDeleteObjects(await res.text(), res.headers)
       );
-      return parseDeleteObjects(await res.text(), res.headers);
     },
     { schema: S3DeleteObjectsRequestSchema }
   );
@@ -4008,16 +4084,16 @@ export function createS3(opts: S3Options): S3Provider {
       const bucket = awsEncode(req.bucket);
       const key = encodeS3Key(req.key);
       const query = buildQuery({ versionId: req.versionId }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}?tagging${query}`,
         {
           bucket: req.bucket,
           headers: bucketRequestHeaders(req.expectedBucketOwner),
         },
-        signal
+        signal,
+        async (res) => parseObjectTagging(await res.text(), res.headers)
       );
-      return parseObjectTagging(await res.text(), res.headers);
     },
     { schema: S3ObjectTaggingRequestSchema }
   );
@@ -4092,13 +4168,13 @@ export function createS3(opts: S3Options): S3Provider {
       const bucket = awsEncode(req.bucket);
       const key = encodeS3Key(req.key);
       const query = buildQuery({ versionId: req.versionId }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}?acl${query}`,
         { bucket: req.bucket, headers: objectGovernanceHeaders(req) },
-        signal
+        signal,
+        async (res) => parseObjectAcl(await res.text(), res.headers)
       );
-      return parseObjectAcl(await res.text(), res.headers);
     },
     { schema: S3ObjectGovernanceRequestSchema }
   );
@@ -4173,13 +4249,13 @@ export function createS3(opts: S3Options): S3Provider {
       const headers = objectGovernanceHeaders(req);
       headers["x-amz-object-attributes"] = req.objectAttributes.join(",");
       addSseCustomerHeaders(headers, req);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}?attributes${query}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseObjectAttributes(await res.text(), res.headers)
       );
-      return parseObjectAttributes(await res.text(), res.headers);
     },
     { schema: S3GetObjectAttributesRequestSchema }
   );
@@ -4228,13 +4304,13 @@ export function createS3(opts: S3Options): S3Provider {
       const bucket = awsEncode(req.bucket);
       const key = encodeS3Key(req.key);
       const query = buildQuery({ versionId: req.versionId }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}?legal-hold${query}`,
         { bucket: req.bucket, headers: objectGovernanceHeaders(req) },
-        signal
+        signal,
+        async (res) => parseObjectLegalHold(await res.text(), res.headers)
       );
-      return parseObjectLegalHold(await res.text(), res.headers);
     },
     { schema: S3ObjectGovernanceRequestSchema }
   );
@@ -4277,13 +4353,13 @@ export function createS3(opts: S3Options): S3Provider {
       const bucket = awsEncode(req.bucket);
       const key = encodeS3Key(req.key);
       const query = buildQuery({ versionId: req.versionId }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}?retention${query}`,
         { bucket: req.bucket, headers: objectGovernanceHeaders(req) },
-        signal
+        signal,
+        async (res) => parseObjectRetention(await res.text(), res.headers)
       );
-      return parseObjectRetention(await res.text(), res.headers);
     },
     { schema: S3ObjectGovernanceRequestSchema }
   );
@@ -4328,16 +4404,16 @@ export function createS3(opts: S3Options): S3Provider {
       const bucket = awsEncode(req.bucket);
       const key = encodeS3Key(req.key);
       const query = buildQuery({ versionId: req.versionId }, "&");
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}?torrent${query}`,
         { bucket: req.bucket, headers: objectGovernanceHeaders(req) },
-        signal
+        signal,
+        async (res) => ({
+          ...objectConfigResponse(res),
+          body: await res.arrayBuffer(),
+        })
       );
-      return {
-        ...objectConfigResponse(res),
-        body: await res.arrayBuffer(),
-      };
     },
     { schema: S3ObjectGovernanceRequestSchema }
   );
@@ -4359,16 +4435,16 @@ export function createS3(opts: S3Options): S3Provider {
         headers["x-amz-expected-bucket-owner"] = req.expectedBucketOwner;
       }
       addSseCustomerHeaders(headers, req);
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "POST",
         `/${bucket}/${key}?select&select-type=2`,
         { bucket: req.bucket, body: req.body, headers },
-        signal
+        signal,
+        async (res) => ({
+          ...objectConfigResponse(res),
+          body: await res.arrayBuffer(),
+        })
       );
-      return {
-        ...objectConfigResponse(res),
-        body: await res.arrayBuffer(),
-      };
     },
     { schema: S3SelectObjectContentRequestSchema }
   );
@@ -4451,13 +4527,13 @@ export function createS3(opts: S3Options): S3Provider {
         headers["x-amz-website-redirect-location"] =
           req.websiteRedirectLocation;
       }
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "POST",
         `/${bucket}/${key}?uploads`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseCreateMultipartUpload(await res.text(), res.headers)
       );
-      return parseCreateMultipartUpload(await res.text(), res.headers);
     },
     { schema: S3CreateMultipartUploadRequestSchema }
   );
@@ -4557,13 +4633,13 @@ export function createS3(opts: S3Options): S3Provider {
         headers["x-amz-source-expected-bucket-owner"] =
           req.sourceExpectedBucketOwner;
       }
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "PUT",
         `/${bucket}/${key}${query}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseUploadPartCopy(await res.text(), res.headers)
       );
-      return parseUploadPartCopy(await res.text(), res.headers);
     },
     { schema: S3UploadPartCopyRequestSchema }
   );
@@ -4593,7 +4669,7 @@ export function createS3(opts: S3Options): S3Provider {
       if (req.mpuObjectSize !== undefined) {
         headers["x-amz-mp-object-size"] = String(req.mpuObjectSize);
       }
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "POST",
         `/${bucket}/${key}${query}`,
         {
@@ -4601,9 +4677,10 @@ export function createS3(opts: S3Options): S3Provider {
           body: createCompleteMultipartUploadBody(req.parts),
           headers,
         },
-        signal
+        signal,
+        async (res) =>
+          parseCompleteMultipartUpload(await res.text(), res.headers)
       );
-      return parseCompleteMultipartUpload(await res.text(), res.headers);
     },
     { schema: S3CompleteMultipartUploadRequestSchema }
   );
@@ -4663,13 +4740,13 @@ export function createS3(opts: S3Options): S3Provider {
         req.expectedBucketOwner,
         req.requestPayer
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}/${key}${query}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseListParts(await res.text(), res.headers)
       );
-      return parseListParts(await res.text(), res.headers);
     },
     { schema: S3ListPartsRequestSchema }
   );
@@ -4700,13 +4777,13 @@ export function createS3(opts: S3Options): S3Provider {
         req.expectedBucketOwner,
         req.requestPayer
       );
-      const res = await makeSignedRequest(
+      return await makeSignedRequest(
         "GET",
         `/${bucket}?uploads${query}`,
         { bucket: req.bucket, headers },
-        signal
+        signal,
+        async (res) => parseListMultipartUploads(await res.text(), res.headers)
       );
-      return parseListMultipartUploads(await res.text(), res.headers);
     },
     { schema: S3ListMultipartUploadsRequestSchema }
   );

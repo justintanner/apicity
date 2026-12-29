@@ -13,13 +13,18 @@ import type {
 import type * as zod from "./zod.js";
 import type {
   BachBatchUploadCommitResponse,
+  BachBatchUploadStatusResponse,
   BachVideoTaskCreateResponse,
   BachVideoTaskResponse,
 } from "./answers.js";
 export type {
   BachBatchUploadCommitData,
   BachBatchUploadCommitResponse,
+  BachBatchUploadResult,
+  BachBatchUploadResultStatus,
   BachBatchUploadStatus,
+  BachBatchUploadStatusData,
+  BachBatchUploadStatusResponse,
   BachVideoTask,
   BachVideoTaskCreateData,
   BachVideoTaskCreateResponse,
@@ -91,6 +96,13 @@ export type BachProvider = {
           readonly schema: RequestSchema<ApiVdrBatchUploadCommitRequest>;
           /** A recorded example. */
           readonly example: Json;
+        };
+        /**
+         * `GET https://api-gen-na.bach.art/api/vdr/batch-upload/status/{batchId}`
+         * @see https://www.bach.art/api/docs/upload_references
+         */
+        status: {
+          (batchId: string, signal?: AbortSignal): Promise<BachBatchUploadStatusResponse>;
         };
       };
       video: {

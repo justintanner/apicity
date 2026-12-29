@@ -398,6 +398,17 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
   },
   {
     match: {
+      provider: "bach",
+      method: "GET",
+      dotPath: "api.vdr.batchUpload.status",
+    },
+    tier: "expensive",
+    rationale:
+      "Free upload status query (billing row: free); a priced " +
+      "provider is never cheap, so it sits below the prohibitive create",
+  },
+  {
+    match: {
       provider: "firecrawl",
       method: "GET",
       dotPath: "v2.team.creditUsage",

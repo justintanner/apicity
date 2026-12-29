@@ -38,6 +38,11 @@ export interface RawRequestOptions extends TransportCallOptions {
   body?: BodyInit | null;
 }
 
+export interface RawResponseHandle {
+  response: Response;
+  release: () => void;
+}
+
 export interface Transport {
   postJson<T>(
     path: string,
@@ -54,25 +59,40 @@ export interface Transport {
   ): Promise<T>;
   getText(path: string, opts?: TransportCallOptions): Promise<string>;
   getBinary(path: string, opts?: TransportCallOptions): Promise<ArrayBuffer>;
+  raw<T>(
+    path: string,
+    opts: RawRequestOptions,
+    read: (res: Response) => Promise<T>
+  ): Promise<T>;
   raw(path: string, opts?: RawRequestOptions): Promise<Response>;
+  open(path: string, opts?: RawRequestOptions): Promise<RawResponseHandle>;
 }
 
-// Helper function to safely handle AbortSignal across different environments
+// Helper function to safely handle AbortSignal across different environments.
+// Returns a cleanup callback that removes the listener from `signal`.
 export function attachAbortHandler(
   signal: AbortSignal | undefined,
   controller: AbortController
-): void {
-  if (!signal) return;
+): () => void {
+  if (!signal) return () => {};
 
   if (signal.aborted) {
     controller.abort();
-    return;
+    return () => {};
   }
 
   // Handle both standard AbortSignal and node-fetch's AbortSignal
   if (typeof signal.addEventListener === "function") {
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => {
+      if (typeof signal.removeEventListener === "function") {
+        signal.removeEventListener("abort", onAbort);
+      }
+    };
   }
+
+  return () => {};
 }
 
 function providerName(errorClassName: string): string {
@@ -120,17 +140,17 @@ export function createTransport<E extends Error>(
     return new cfg.errorClass(parsed.message, res.status, body, parsed.code);
   }
 
-  async function request(
+  async function openRaw(
     path: string,
     init: RequestInit,
     opts: TransportCallOptions = {}
-  ): Promise<Response> {
+  ): Promise<RawResponseHandle> {
     const controller = new AbortController();
     const timeoutId = setTimeout(
       () => controller.abort(),
       opts.timeoutMs ?? cfg.timeoutMs
     );
-    attachAbortHandler(opts.signal, controller);
+    const release = attachAbortHandler(opts.signal, controller);
 
     try {
       const res = await doFetch(`${opts.baseUrl ?? cfg.baseUrl}${path}`, {
@@ -147,8 +167,9 @@ export function createTransport<E extends Error>(
         throw await parseError(res);
       }
 
-      return res;
+      return { response: res, release };
     } catch (error) {
+      release();
       if (error instanceof cfg.errorClass) {
         throw error;
       }
@@ -159,15 +180,53 @@ export function createTransport<E extends Error>(
     }
   }
 
-  async function wrapFailure<T>(fn: () => Promise<T>): Promise<T> {
+  async function requestAndRead<T>(
+    path: string,
+    init: RequestInit,
+    opts: TransportCallOptions | undefined,
+    read: (res: Response) => Promise<T>
+  ): Promise<T> {
+    const { response, release } = await openRaw(path, init, opts);
     try {
-      return await fn();
+      return await read(response);
     } catch (error) {
       if (error instanceof cfg.errorClass) {
         throw error;
       }
 
       throw new cfg.errorClass(`${requestFailedPrefix}: ${error}`, 500, null);
+    } finally {
+      release();
+    }
+  }
+
+  async function raw<T>(
+    path: string,
+    opts: RawRequestOptions,
+    read: (res: Response) => Promise<T>
+  ): Promise<T>;
+  async function raw(path: string, opts?: RawRequestOptions): Promise<Response>;
+  async function raw<T>(
+    path: string,
+    opts: RawRequestOptions = {},
+    read?: (res: Response) => Promise<T>
+  ): Promise<T | Response> {
+    const { response, release } = await openRaw(
+      path,
+      {
+        method: opts.method ?? "GET",
+        body: opts.body,
+        headers: opts.headers,
+      },
+      opts
+    );
+    if (!read) {
+      return response;
+    }
+    try {
+      return await read(response);
+    } finally {
+      release();
     }
   }
 
@@ -177,36 +236,39 @@ export function createTransport<E extends Error>(
       body: unknown,
       opts?: TransportCallOptions
     ): Promise<T> {
-      return await wrapFailure(async () => {
-        const res = await request(
-          path,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body),
-          },
-          opts
-        );
-        return (await res.json()) as T;
-      });
+      return await requestAndRead(
+        path,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        },
+        opts,
+        async (res) => (await res.json()) as T
+      );
     },
 
     async getJson<T>(path: string, opts?: TransportCallOptions): Promise<T> {
-      return await wrapFailure(async () => {
-        const res = await request(path, { method: "GET" }, opts);
-        return (await res.json()) as T;
-      });
+      return await requestAndRead(
+        path,
+        { method: "GET" },
+        opts,
+        async (res) => (await res.json()) as T
+      );
     },
 
     async del<T>(path: string, opts?: TransportCallOptions): Promise<T> {
-      return await wrapFailure(async () => {
-        const res = await request(path, { method: "DELETE" }, opts);
-        return (await res.json()) as T;
-      });
+      return await requestAndRead(
+        path,
+        { method: "DELETE" },
+        opts,
+        async (res) => (await res.json()) as T
+      );
     },
 
     async emptyPost(path: string, opts?: TransportCallOptions): Promise<void> {
-      await request(path, { method: "POST" }, opts);
+      const { release } = await openRaw(path, { method: "POST" }, opts);
+      release();
     },
 
     async postForm<T>(
@@ -214,31 +276,42 @@ export function createTransport<E extends Error>(
       body: BodyInit,
       opts?: TransportCallOptions
     ): Promise<T> {
-      return await wrapFailure(async () => {
-        const res = await request(path, { method: "POST", body }, opts);
-        return (await res.json()) as T;
-      });
+      return await requestAndRead(
+        path,
+        { method: "POST", body },
+        opts,
+        async (res) => (await res.json()) as T
+      );
     },
 
     async getText(path: string, opts?: TransportCallOptions): Promise<string> {
-      return await wrapFailure(async () => {
-        const res = await request(path, { method: "GET" }, opts);
-        return await res.text();
-      });
+      return await requestAndRead(
+        path,
+        { method: "GET" },
+        opts,
+        async (res) => await res.text()
+      );
     },
 
     async getBinary(
       path: string,
       opts?: TransportCallOptions
     ): Promise<ArrayBuffer> {
-      return await wrapFailure(async () => {
-        const res = await request(path, { method: "GET" }, opts);
-        return await res.arrayBuffer();
-      });
+      return await requestAndRead(
+        path,
+        { method: "GET" },
+        opts,
+        async (res) => await res.arrayBuffer()
+      );
     },
 
-    async raw(path: string, opts: RawRequestOptions = {}): Promise<Response> {
-      return await request(
+    raw,
+
+    async open(
+      path: string,
+      opts: RawRequestOptions = {}
+    ): Promise<RawResponseHandle> {
+      return await openRaw(
         path,
         {
           method: opts.method ?? "GET",

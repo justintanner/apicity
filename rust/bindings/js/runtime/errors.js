@@ -121,9 +121,13 @@ function instanceOf(provider, error) {
   return new Class(error);
 }
 
-/** An error the core describes, as an instance of the class it names. */
-export function errorOf(provider, said) {
-  const error = instanceOf(provider, said);
+/**
+ * An error the core describes, as an instance of the class it names. `raised`
+ * describes another one that is its `body`.
+ */
+export function errorOf(provider, { raised, ...said }) {
+  const facts = raised ? { ...said, body: errorOf(provider, raised) } : said;
+  const error = instanceOf(provider, facts);
   return said.noRetry ? marked(error) : error;
 }
 

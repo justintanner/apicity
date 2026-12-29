@@ -71,12 +71,14 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
   function attachAbortHandler(
     signal: AbortSignal,
     controller: AbortController
-  ): void {
+  ): () => void {
     if (signal.aborted) {
       controller.abort();
-      return;
+      return () => {};
     }
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => signal.removeEventListener("abort", onAbort);
   }
 
   // YouTube Data API errors come as
@@ -110,10 +112,9 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {};
@@ -151,9 +152,11 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
 
       return (await res.json()) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof YouTubeError) throw error;
       throw new YouTubeError(`YouTube request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -242,10 +245,9 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-      if (signal) {
-        attachAbortHandler(signal, controller);
-      }
+      const detachAbort = signal
+        ? attachAbortHandler(signal, controller)
+        : undefined;
 
       try {
         const res = await doFetch(`${uploadBaseURL}/videos${query}`, {
@@ -276,9 +278,11 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
 
         return (await res.json()) as import("./types").YouTubeVideosInsertResponse;
       } catch (error) {
-        clearTimeout(timeoutId);
         if (error instanceof YouTubeError) throw error;
         throw new YouTubeError(`YouTube request failed: ${error}`, 500);
+      } finally {
+        clearTimeout(timeoutId);
+        detachAbort?.();
       }
     },
     { schema: YouTubeVideosInsertRequestSchema }
@@ -355,112 +359,112 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
+      const detachAbort = signal
+        ? attachAbortHandler(signal, controller)
+        : undefined;
 
-      if (signal) {
-        attachAbortHandler(signal, controller);
-      }
-
-      let watchHtml: string;
       try {
-        const watchRes = await doFetch(
-          `https://www.youtube.com/watch?v=${videoId}`,
-          {
-            method: "GET",
-            headers: {
-              "User-Agent":
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            },
-            signal: controller.signal,
+        let watchHtml: string;
+        try {
+          const watchRes = await doFetch(
+            `https://www.youtube.com/watch?v=${videoId}`,
+            {
+              method: "GET",
+              headers: {
+                "User-Agent":
+                  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+              },
+              signal: controller.signal,
+            }
+          );
+          if (!watchRes.ok) {
+            throw new YouTubeError(
+              `Failed to fetch watch page: ${watchRes.status}`,
+              watchRes.status
+            );
           }
-        );
-        if (!watchRes.ok) {
+          watchHtml = await watchRes.text();
+        } catch (error) {
+          if (error instanceof YouTubeError) throw error;
           throw new YouTubeError(
-            `Failed to fetch watch page: ${watchRes.status}`,
-            watchRes.status
+            `YouTube watch page request failed: ${error}`,
+            500
           );
         }
-        watchHtml = await watchRes.text();
-      } catch (error) {
-        clearTimeout(timeoutId);
-        if (error instanceof YouTubeError) throw error;
-        throw new YouTubeError(
-          `YouTube watch page request failed: ${error}`,
-          500
-        );
-      }
 
-      let playerResponse: unknown;
-      try {
-        playerResponse = extractPlayerResponse(watchHtml);
-      } catch {
-        clearTimeout(timeoutId);
-        throw new YouTubeError(
-          "Could not extract player response from watch page. The video may be private, unavailable, or age-restricted.",
-          404
-        );
-      }
-      if (!playerResponse) {
-        clearTimeout(timeoutId);
-        throw new YouTubeError(
-          "Could not extract player response from watch page. The video may be private, unavailable, or age-restricted.",
-          404
-        );
-      }
+        let playerResponse: unknown;
+        try {
+          playerResponse = extractPlayerResponse(watchHtml);
+        } catch {
+          throw new YouTubeError(
+            "Could not extract player response from watch page. The video may be private, unavailable, or age-restricted.",
+            404
+          );
+        }
+        if (!playerResponse) {
+          throw new YouTubeError(
+            "Could not extract player response from watch page. The video may be private, unavailable, or age-restricted.",
+            404
+          );
+        }
 
-      const captions = (
-        playerResponse as {
-          captions?: {
-            playerCaptionsTracklistRenderer?: {
-              captionTracks?: Array<{
-                baseUrl: string;
-                name?: { simpleText?: string };
-                languageCode?: string;
-                kind?: string;
-              }>;
+        const captions = (
+          playerResponse as {
+            captions?: {
+              playerCaptionsTracklistRenderer?: {
+                captionTracks?: Array<{
+                  baseUrl: string;
+                  name?: { simpleText?: string };
+                  languageCode?: string;
+                  kind?: string;
+                }>;
+              };
             };
-          };
-        }
-      )?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+          }
+        )?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
 
-      if (!captions || captions.length === 0) {
-        clearTimeout(timeoutId);
-        throw new YouTubeError(
-          "No captions available for this video. Captions may be disabled or the video may not have any.",
-          404
-        );
-      }
-
-      let track = captions[0];
-      if (req.lang) {
-        const preferred = captions.find((c) => c.languageCode === req.lang);
-        if (preferred) track = preferred;
-      }
-
-      let xmlText: string;
-      try {
-        const captionRes = await doFetch(track.baseUrl, {
-          method: "GET",
-          signal: controller.signal,
-        });
-        if (!captionRes.ok) {
+        if (!captions || captions.length === 0) {
           throw new YouTubeError(
-            `Failed to fetch captions: ${captionRes.status}`,
-            captionRes.status
+            "No captions available for this video. Captions may be disabled or the video may not have any.",
+            404
           );
         }
-        xmlText = await captionRes.text();
-      } catch (error) {
+
+        let track = captions[0];
+        if (req.lang) {
+          const preferred = captions.find((c) => c.languageCode === req.lang);
+          if (preferred) track = preferred;
+        }
+
+        let xmlText: string;
+        try {
+          const captionRes = await doFetch(track.baseUrl, {
+            method: "GET",
+            signal: controller.signal,
+          });
+          if (!captionRes.ok) {
+            throw new YouTubeError(
+              `Failed to fetch captions: ${captionRes.status}`,
+              captionRes.status
+            );
+          }
+          xmlText = await captionRes.text();
+        } catch (error) {
+          if (error instanceof YouTubeError) throw error;
+          throw new YouTubeError(
+            `YouTube caption request failed: ${error}`,
+            500
+          );
+        }
+
+        const segments = parseTranscriptXml(xmlText);
+        const plainText = segments.map((s) => s.text).join(" ");
+
+        return { segments, plainText };
+      } finally {
         clearTimeout(timeoutId);
-        if (error instanceof YouTubeError) throw error;
-        throw new YouTubeError(`YouTube caption request failed: ${error}`, 500);
+        detachAbort?.();
       }
-
-      clearTimeout(timeoutId);
-
-      const segments = parseTranscriptXml(xmlText);
-      const plainText = segments.map((s) => s.text).join(" ");
-
-      return { segments, plainText };
     },
     { schema: YouTubeGetTranscriptRequestSchema }
   );
@@ -483,10 +487,9 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-      if (signal) {
-        attachAbortHandler(signal, controller);
-      }
+      const detachAbort = signal
+        ? attachAbortHandler(signal, controller)
+        : undefined;
 
       try {
         const res = await doFetch(
@@ -534,12 +537,14 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
           providerUrl: String(data.provider_url ?? ""),
         };
       } catch (error) {
-        clearTimeout(timeoutId);
         if (error instanceof YouTubeError) throw error;
         throw new YouTubeError(
           `YouTube metadata request failed: ${error}`,
           500
         );
+      } finally {
+        clearTimeout(timeoutId);
+        detachAbort?.();
       }
     },
     { schema: YouTubeGetVideoMetadataRequestSchema }

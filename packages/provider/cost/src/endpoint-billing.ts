@@ -80,6 +80,19 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "bach",
     {
+      kind: "free",
+      reason:
+        "Free upload status query; Bach's price page bills generated and reference video seconds only",
+      source: {
+        url: "https://www.bach.art/api/docs/pricing",
+        asOf: "2026-12-29",
+      },
+    },
+    ["GET api.vdr.batchUpload.status"]
+  ),
+  ...rows(
+    "bach",
+    {
       kind: "metered",
       unit: "seconds",
       reason:

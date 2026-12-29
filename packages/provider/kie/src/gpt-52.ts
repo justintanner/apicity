@@ -167,18 +167,23 @@ function throwIfKieErrorEnvelope(body: unknown): void {
 }
 
 async function* parseChatCompletionsStream(
-  res: Response
+  res: Response,
+  onDone?: () => void
 ): AsyncIterable<KieGpt52ChatCompletionChunk> {
-  for await (const data of sseDataToIterable(res)) {
-    if (data === "[DONE]") {
-      break;
-    }
+  try {
+    for await (const data of sseDataToIterable(res)) {
+      if (data === "[DONE]") {
+        break;
+      }
 
-    try {
-      yield JSON.parse(data) as KieGpt52ChatCompletionChunk;
-    } catch {
-      // Ignore keep-alive or non-JSON stream lines.
+      try {
+        yield JSON.parse(data) as KieGpt52ChatCompletionChunk;
+      } catch {
+        // Ignore keep-alive or non-JSON stream lines.
+      }
     }
+  } finally {
+    onDone?.();
   }
 }
 
@@ -224,7 +229,7 @@ export function createGpt52Provider(
                 signal?: AbortSignal
               ): Promise<KieGpt52ChatCompletionsResult> {
                 try {
-                  const res = await transport.raw(
+                  const { response: res, release } = await transport.open(
                     "/gpt-5-2/v1/chat/completions",
                     {
                       method: "POST",
@@ -233,13 +238,19 @@ export function createGpt52Provider(
                     }
                   );
 
-                  if (isEventStream(res)) {
-                    return parseChatCompletionsStream(res);
-                  }
+                  let handedOff = false;
+                  try {
+                    if (isEventStream(res)) {
+                      handedOff = true;
+                      return parseChatCompletionsStream(res, release);
+                    }
 
-                  const data = (await res.json()) as unknown;
-                  throwIfKieErrorEnvelope(data);
-                  return data as KieGpt52ChatCompletionResponse;
+                    const data = (await res.json()) as unknown;
+                    throwIfKieErrorEnvelope(data);
+                    return data as KieGpt52ChatCompletionResponse;
+                  } finally {
+                    if (!handedOff) release();
+                  }
                 } catch (error) {
                   if (error instanceof KieError) throw error;
                   if (error instanceof SyntaxError) {

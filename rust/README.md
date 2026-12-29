@@ -188,6 +188,12 @@ In the JavaScript clients:
 - `PRICING` is a copy: changing a row changes no estimate.
 - S3 and B2 send your own headers with their names in lower case.
 
+In the Rust client:
+
+- A call blocks and there is no abort signal. Set a timeout with
+  `client().set_timeout`. A stream is given to a closure item by item, which
+  leaves it by returning `ControlFlow::Break(())`.
+
 In every client and the command line:
 
 - Whole numbers beyond 2^53 keep all their digits in a request.

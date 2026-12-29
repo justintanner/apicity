@@ -184,10 +184,11 @@ impl<'a> PostStreamCodingV1Chat<'a> {
     /// - `tool_choice`: any, optional
     /// - `reasoning_effort`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(6, "POST", "stream.coding.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(6, "POST", "stream.coding.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -232,10 +233,11 @@ impl<'a> PostStreamCodingV1<'a> {
     /// - `tool_choice`: any, optional
     /// - `thinking`: object, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn messages_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(5, "POST", "stream.coding.v1.messages"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn messages_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(5, "POST", "stream.coding.v1.messages"), client::given(&[], request.into()), on_item)
     }
 
     /// The `post.stream.coding.v1.chat` namespace.

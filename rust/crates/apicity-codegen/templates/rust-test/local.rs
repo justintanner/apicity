@@ -4,6 +4,7 @@
 
 mod server;
 
+use std::ops::ControlFlow;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use apicity::flow2api::Flow2Api;
@@ -155,8 +156,8 @@ fn a_file_is_uploaded_as_multipart() {
     assert!(body.contains("name=\"purpose\"\r\n\r\nbatch\r\n"));
 }
 
-#[test]
-fn a_stream_arrives_item_by_item() {
+/// A client whose server streams two items to every request, and a request.
+fn two_items() -> (Flow2Api, Value) {
     let server = serve(Canned {
         status: 200,
         content_type: "text/event-stream",
@@ -164,8 +165,14 @@ fn a_stream_arrives_item_by_item() {
     });
     let mut flow = Flow2Api::new("k");
     flow.client().set_base_url(server.base.as_str());
-    let mut items: Vec<Value> = Vec::new();
     let request = json!({"model": "m", "messages": [], "stream": true});
+    (flow, request)
+}
+
+#[test]
+fn a_stream_arrives_item_by_item() {
+    let (flow, request) = two_items();
+    let mut items: Vec<Value> = Vec::new();
     let output = flow
         .v1()
         .chat()
@@ -175,6 +182,22 @@ fn a_stream_arrives_item_by_item() {
     assert_eq!(items, vec![json!({"n": 1}), json!({"n": 2})]);
     let whole = flow.v1().chat().completions(request).expect("whole");
     assert_eq!(whole, Output::Events(items));
+}
+
+#[test]
+fn a_stream_can_be_left() {
+    let (flow, request) = two_items();
+    let mut items: Vec<Value> = Vec::new();
+    let output = flow
+        .v1()
+        .chat()
+        .completions_streaming(request, |item| {
+            items.push(item.clone());
+            ControlFlow::Break(())
+        })
+        .expect("no error");
+    assert_eq!(output, Output::Events(Vec::new()));
+    assert_eq!(items, vec![json!({"n": 1})]);
 }
 
 /// A one-time password for `request` that is good for a minute.

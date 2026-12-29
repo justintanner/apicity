@@ -267,10 +267,11 @@ impl<'a> PostStreamV1<'a> {
     /// - `service_tier`: enum, optional
     /// - `container`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn messages_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(23, "POST", "v1.messages.stream"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn messages_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(23, "POST", "v1.messages.stream"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -678,10 +679,11 @@ impl<'a> V1Messages<'a> {
     /// - `service_tier`: enum, optional
     /// - `container`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn stream_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(23, "POST", "v1.messages.stream"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn stream_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(23, "POST", "v1.messages.stream"), client::given(&[], request.into()), on_item)
     }
 
     /// `POST https://api.anthropic.com/v1/messages/count_tokens`

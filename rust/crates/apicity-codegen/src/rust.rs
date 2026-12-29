@@ -241,7 +241,15 @@ impl Variant {
         match self {
             Variant::Plain => None,
             Variant::Approved => Some("otp: &str".to_string()),
-            Variant::Streaming => Some("mut on_item: impl FnMut(&Value)".to_string()),
+            Variant::Streaming => Some("on_item: impl FnMut(&Value) -> F".to_string()),
+        }
+    }
+
+    /// What it is generic over.
+    fn generics(self) -> &'static str {
+        match self {
+            Variant::Plain | Variant::Approved => "",
+            Variant::Streaming => "<F: client::Flow>",
         }
     }
 
@@ -252,7 +260,7 @@ impl Variant {
                 "    ///\n    /// With the one-time password that approves this request, for a client whose\n    /// pay gate is armed.\n"
             }
             Variant::Streaming => {
-                "    ///\n    /// Hands each item of a streamed answer to `on_item` as it arrives; an\n    /// answer that does not stream is returned whole.\n"
+                "    ///\n    /// Hands each item of a streamed answer to `on_item` as it arrives, until that\n    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned\n    /// whole.\n"
             }
         }
     }
@@ -277,7 +285,8 @@ fn endpoint_method(
     let mut out = endpoint_docs(endpoint, "    ");
     out.push_str(variant.docs());
     out.push_str(&format!(
-        "    pub fn {name}({}) -> Result<{returns}> {{\n",
+        "    pub fn {name}{}({}) -> Result<{returns}> {{\n",
+        variant.generics(),
         parameters.join(", ")
     ));
     for line in &arguments.setup {
@@ -295,7 +304,7 @@ fn endpoint_method(
     let call = match variant {
         Variant::Plain => format!("{client}.call({target}, {given})"),
         Variant::Approved => format!("{client}.call({target}, {given}.approved_by(otp))"),
-        Variant::Streaming => format!("{client}.call_streaming({target}, {given}, &mut on_item)"),
+        Variant::Streaming => format!("{client}.call_streaming({target}, {given}, on_item)"),
     };
     match narrow {
         Some(helper) => out.push_str(&format!("        client::{helper}({call})\n")),
@@ -648,6 +657,6 @@ pub fn lib_rs(providers: &[Provider]) -> String {
     for provider in providers {
         out.push_str(&format!("pub mod {};\n", module_name(&provider.spec)));
     }
-    out.push_str("\npub use apicity_core::{paygate, Error, ErrorKind, Output, Payload, Result};\npub use apicity_transport::{Closed, Connection, Events, Quiet, Transcription, Transport};\npub use client::{Client, File};\n");
+    out.push_str("\npub use apicity_core::{paygate, Error, ErrorKind, Output, Payload, Result};\npub use apicity_transport::{Closed, Connection, Events, Quiet, Transcription, Transport};\npub use client::{Client, File, Flow};\n");
     out
 }

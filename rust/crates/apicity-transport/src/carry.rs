@@ -1,6 +1,7 @@
 //! Carry one call: send each request it asks for and give it the answers,
 //! until it is done.
 
+use std::ops::ControlFlow;
 use std::time::Instant;
 
 use apicity_core::{
@@ -14,6 +15,9 @@ use crate::unanswered::Unanswered;
 /// Given the package's description of one request, return its signed fields.
 pub type HeaderSigner = dyn Fn(&Value) -> Result<Value> + Send + Sync;
 
+/// Takes an item of a stream and says whether to go on.
+type OnItem<'a> = &'a mut dyn FnMut(&Value) -> ControlFlow<()>;
+
 /// What a caller may watch while a call runs, and how much of the answers it
 /// wants besides what the package reads.
 #[derive(Default)]
@@ -24,9 +28,10 @@ pub struct Hooks<'a> {
     /// Told about every request and its answer once they are over, a failed
     /// one included.
     pub on_exchange: Option<&'a mut dyn FnMut(&Exchange)>,
-    /// Given each item of a streamed answer as it arrives. Without it a
-    /// stream is collected and returned whole.
-    pub on_item: Option<&'a mut dyn FnMut(&Value)>,
+    /// Given each item of a streamed answer as it arrives. When it breaks,
+    /// the caller has left: the call is over and the connection is closed.
+    /// Without it a stream is collected and returned whole.
+    pub on_item: Option<OnItem<'a>>,
     /// Read every body to its end, for the record `on_exchange` makes: also
     /// one the package leaves unread, and a stream past its end marker.
     pub whole_bodies: bool,
@@ -42,12 +47,13 @@ fn tell(hook: &mut Option<&mut dyn FnMut(&Exchange)>, exchange: &Exchange) {
 }
 
 /// Hand out what a decoder completed: to the caller's hook when there is
-/// one, else into the list the call returns.
-fn deliver(found: Vec<Value>, hooks: &mut Hooks, kept: &mut Vec<Value>) {
-    match hooks.on_item.as_mut() {
-        Some(on_item) => found.iter().for_each(on_item),
-        None => kept.extend(found),
-    }
+/// one, until it breaks, else into the list the call returns.
+fn deliver(found: Vec<Value>, hooks: &mut Hooks, kept: &mut Vec<Value>) -> ControlFlow<()> {
+    let Some(on_item) = hooks.on_item.as_mut() else {
+        kept.extend(found);
+        return ControlFlow::Continue(());
+    };
+    found.iter().try_for_each(on_item)
 }
 
 /// What a call has to go on.
@@ -69,8 +75,9 @@ fn why_cut(exchange: &Exchange) -> Option<Unanswered> {
 }
 
 /// Read a streamed answer and hand out its items as they arrive. It is over
-/// when the decoder says so, whether or not the server closes the connection.
-/// What came before a failure has been handed out by then.
+/// when the decoder says so, whether or not the server closes the connection,
+/// or when the caller leaves. What came before a failure has been handed out
+/// by then.
 fn read_stream(
     call: &Call,
     mut decoder: StreamDecoder,
@@ -83,15 +90,17 @@ fn read_stream(
         let Some(bytes) = exchange.read_on(arriving) else {
             break;
         };
-        deliver(decoder.feed(bytes), hooks, &mut kept);
+        if deliver(decoder.feed(bytes), hooks, &mut kept).is_break() {
+            return Ok(Output::Events(kept));
+        }
     }
     if let Some(why) = why_cut(exchange) {
         return Err(call.stream_broken_off(why.silence, why.raised()));
     }
-    deliver(decoder.finish(), hooks, &mut kept);
+    let has_left = deliver(decoder.finish(), hooks, &mut kept).is_break();
     match decoder.take_failure() {
-        Some(error) => Err(error),
-        None => Ok(Output::Events(kept)),
+        Some(error) if !has_left => Err(error),
+        _ => Ok(Output::Events(kept)),
     }
 }
 

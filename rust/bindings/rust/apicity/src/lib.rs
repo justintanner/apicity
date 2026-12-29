@@ -60,4 +60,4 @@ pub mod zaicoding;
 
 pub use apicity_core::{paygate, Error, ErrorKind, Output, Payload, Result};
 pub use apicity_transport::{Closed, Connection, Events, Quiet, Transcription, Transport};
-pub use client::{Client, File};
+pub use client::{Client, File, Flow};

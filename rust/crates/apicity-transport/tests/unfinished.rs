@@ -8,6 +8,8 @@
 mod common;
 
 use std::net::SocketAddr;
+use std::ops::ControlFlow;
+use std::sync::mpsc::channel;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -214,10 +216,41 @@ fn a_stream_is_over_at_its_end_marker() {
     }
 }
 
+#[test]
+fn a_caller_can_leave_a_stream() {
+    let (left, chunks) = channel();
+    let (base, _) = serve(Canned::Endless {
+        content_type: "text/event-stream",
+        chunk: "data: {\"n\":1}\n\ndata: {\"n\":2}\n\n",
+        pause: Duration::from_millis(5),
+        left,
+    });
+    let mut items = Vec::new();
+    let mut on_item = |item: &Value| {
+        items.push(item["n"].clone());
+        match items.len() {
+            3 => ControlFlow::Break(()),
+            _ => ControlFlow::Continue(()),
+        }
+    };
+    let mut hooks = Hooks {
+        on_item: Some(&mut on_item),
+        ..Hooks::default()
+    };
+    let output = promptly(|| answer(context(&base), CHAT, &mut hooks));
+    assert_eq!(output.expect("no error"), Output::Events(Vec::new()));
+    assert_eq!(items, [1, 2, 1]);
+    let sent = chunks.recv_timeout(PROMPT);
+    assert!(sent.is_ok(), "the connection is still open");
+}
+
 /// The items a hook was given and the error the call ended with.
 fn items_and_error(context: Context, key: (&str, &str, &str)) -> (Vec<Value>, Error) {
     let mut items = Vec::new();
-    let mut on_item = |item: &Value| items.push(item.clone());
+    let mut on_item = |item: &Value| {
+        items.push(item.clone());
+        ControlFlow::Continue(())
+    };
     let mut hooks = Hooks {
         on_item: Some(&mut on_item),
         ..Hooks::default()

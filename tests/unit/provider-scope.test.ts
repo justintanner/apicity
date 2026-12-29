@@ -111,6 +111,7 @@ describe("resolveProviderScope", () => {
       tests: [
         `${integrationDir}/telegram-chat-admin-shapes.test.ts`,
         `${integrationDir}/telegram-send-all-types.test.ts`,
+        `${functionalDir}/telegram-requests.test.ts`,
         `${functionalDir}/telegram-send-methods.test.ts`,
         `${unitDir}/telegram-endpoints.test.ts`,
         `${unitDir}/telegram-zod.test.ts`,

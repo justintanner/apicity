@@ -266,6 +266,14 @@ function toRequestBody(req: Record<string, unknown>): {
   return { body: form };
 }
 
+function parseErrorBody(text: string): unknown {
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return text || null;
+  }
+}
+
 function errorCode(body: unknown): string | undefined {
   if (typeof body === "object" && body !== null) {
     const code = (body as { error_code?: number }).error_code;
@@ -295,6 +303,13 @@ export function createTelegram(
   const fetchImpl = parsedOptions.fetch ?? fetch;
   const timeout = parsedOptions.timeout ?? 30000;
 
+  // The address holds the token, and an error may repeat the address.
+  function withoutToken(text: string): string {
+    return text
+      .replaceAll(token, "[REDACTED]")
+      .replaceAll(parsedOptions.botToken, "[REDACTED]");
+  }
+
   async function makeRequest<TResponse>(
     path: string,
     rawReq: unknown,
@@ -316,12 +331,7 @@ export function createTelegram(
       });
 
       if (!res.ok) {
-        let errorBody: unknown = null;
-        try {
-          errorBody = await res.json();
-        } catch {
-          errorBody = await res.text();
-        }
+        const errorBody = parseErrorBody(withoutToken(await res.text()));
         throw new TelegramError(
           errorMessage(res.status, errorBody),
           res.status,
@@ -333,8 +343,7 @@ export function createTelegram(
       return (await res.json()) as TResponse;
     } catch (error) {
       if (error instanceof TelegramError) throw error;
-      // The address holds the token, and fetch may quote the address.
-      const reason = String(error).replaceAll(token, "[REDACTED]");
+      const reason = withoutToken(String(error));
       throw new TelegramError("Telegram request failed: " + reason, 500);
     } finally {
       clearTimeout(timeoutId);

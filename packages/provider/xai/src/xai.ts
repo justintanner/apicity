@@ -118,6 +118,7 @@ import {
   computeXaiVideoModeGroups,
 } from "./zod";
 import { attachExamples } from "./example";
+import { checkHeaders } from "./guard-headers";
 import { createTransport, type Transport } from "./transport";
 import { withPaidGate } from "./with-paid-gate";
 
@@ -339,6 +340,32 @@ function waitForPollInterval(ms: number, signal?: AbortSignal): Promise<void> {
     };
     signal?.addEventListener("abort", onAbort, { once: true });
   });
+}
+
+interface HeaderOptions {
+  headers: Record<string, string>;
+}
+
+// Node, Bun, Deno and the `ws` package read the options from the second
+// argument, React Native only from the third.
+type WebSocketWithHeaders = new (
+  url: string,
+  options: HeaderOptions,
+  sameOptions: HeaderOptions
+) => WebSocket;
+
+function openBearerWebSocket(url: string, token: string): WebSocket {
+  const options = { headers: { Authorization: `Bearer ${token}` } };
+  checkHeaders(options.headers);
+  try {
+    const Socket = WebSocket as unknown as WebSocketWithHeaders;
+    return new Socket(url, options, options);
+  } catch {
+    // Browsers and Workers cannot set a header on a socket and refuse the
+    // options. xAI takes the token in the subprotocol there. A URL that is
+    // wrong is refused again here.
+    return new WebSocket(url, [`xai-client-secret.${token}`]);
+  }
 }
 
 export function createXai(opts: XaiOptions): XaiProvider {
@@ -1721,26 +1748,17 @@ export function createXai(opts: XaiOptions): XaiProvider {
               const model = connectOpts?.model;
 
               // Voice-agent connection: ?model= query string + Authorization
-              // header (no subprotocols). Otherwise, OpenAI-compat subprotocol auth.
-              let ws: WebSocket;
-              if (model) {
-                const url = `${wsBaseURL}/realtime?model=${encodeURIComponent(model)}`;
-                // Node `ws` accepts a third-arg options object with `headers`;
-                // browsers ignore it. Cast keeps TS happy across DOM/Node lib defs.
-                ws = new (WebSocket as unknown as new (
-                  url: string,
-                  protocols: string[] | undefined,
-                  opts: { headers: Record<string, string> }
-                ) => WebSocket)(url, undefined, {
-                  headers: { Authorization: `Bearer ${token}` },
-                });
-              } else {
-                ws = new WebSocket(`${wsBaseURL}/realtime`, [
-                  "realtime",
-                  `openai-insecure-api-key.${token}`,
-                  "openai-beta.realtime-v1",
-                ]);
-              }
+              // header. Otherwise, OpenAI-compat subprotocol auth.
+              const ws = model
+                ? openBearerWebSocket(
+                    `${wsBaseURL}/realtime?model=${encodeURIComponent(model)}`,
+                    token
+                  )
+                : new WebSocket(`${wsBaseURL}/realtime`, [
+                    "realtime",
+                    `openai-insecure-api-key.${token}`,
+                    "openai-beta.realtime-v1",
+                  ]);
 
               let resolveNext:
                 | ((value: IteratorResult<XaiRealtimeServerEvent>) => void)

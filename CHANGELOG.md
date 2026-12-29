@@ -445,6 +445,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/xai` `ws.v1.realtime({ model })` now signs in on the `WebSocket` built into Node and Bun. They read headers from the second argument and the call gave them as a third one, so the connection went out without an `Authorization` header. Where a socket cannot carry a header, in browsers and Workers, the token now goes in the `xai-client-secret.<token>` subprotocol that xAI documents: pass an ephemeral `token` there. The `ws` package and React Native work as before (ac-i3xeu9).
+
 - **Security:** `@apicity/har` now removes the bot token from Telegram file links (`https://api.telegram.org/file/bot<token>/...`), as it already did for Bot API calls. Before, a recording of a call that was given such a link, for example as an image input, kept the token (ac-mx0vs1).
 
 - **Security:** errors no longer quote the caller's API key. Node's `fetch` refuses a header value with a line break or NUL character inside and quotes the whole value in its error. 31 packages copied that text into their own error, so an API key read from a file with two lines could end up in a log. They now refuse such a value before `fetch` sees it, with an error that names the header only. A line break at the end of a key is still trimmed. `@apicity/telegram` and `@apicity/thesportsdb`, which put the key in the address, also leave it out when `fetch` quotes an address it cannot read (ac-xe33p6).

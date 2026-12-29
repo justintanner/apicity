@@ -1115,7 +1115,9 @@ export interface XaiRealtimeConnectOptions {
   // When set, the model is sent as a ?model=<value> query parameter and the
   // connection uses Authorization-header bearer auth instead of the
   // OpenAI-compat subprotocols. Required for voice-agent models like
-  // "grok-voice-think-fast-1.0".
+  // "grok-voice-think-fast-1.0". Browsers and Workers cannot set that header,
+  // so the token goes in the `xai-client-secret.<token>` subprotocol there: pass
+  // an ephemeral one from `post.v1.realtime.clientSecrets`.
   model?: string;
 }
 

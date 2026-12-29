@@ -5148,6 +5148,30 @@ export const kie: Record<string, ModelPricing> = {
     "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate"
   ),
 
+  // Suno Speech on createTask: model "ai-music-api/speech", with optional Suno
+  // version in input.model (V6_MINI default, V6, V6_WILD, V6_1, V6_1_WILD) and
+  // camelCase customMode switching Simple vs Advanced mode. Flat 12 credits
+  // ($0.06) per request across both modes and all five versions (no Max Mode
+  // multiplier, no top-up bonus assumed). The public model-pricing feed row
+  // ("Suno, Generate Speech", anchor https://kie.ai/suno-api?model=ai-music-api%2Fspeech,
+  // which 301-redirects to https://kie.ai/music-api?model=ai-music-api%2Fspeech),
+  // GET /api/v1/models pricingDesc and GET /api/v1/models/ai-music-api/speech/price
+  // (read 2026-12-28; archived in
+  // tests/fixtures/kie-pricing-evidence/suno-speech-2026-12-28.json) all agree.
+  // Verified against the 2026-12-28 recorded minimal call (two tracks, 14.4 s
+  // and 19.16 s, billed 12 credits = $0.06; wallet 6546.93 -> 6534.93).
+  "ai-music-api/speech": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.06 },
+    source: pricePage(
+      "https://kie.ai/suno-api?model=ai-music-api%2Fspeech",
+      "2026-12-28"
+    ),
+  },
+
   // Suno: keyed by endpoint, NOT by audio model version. The kie payload's
   // `model` field is V3_5/.../V5_5 (audio version), but pricing is the
   // same across versions and varies per endpoint. Callers pass the

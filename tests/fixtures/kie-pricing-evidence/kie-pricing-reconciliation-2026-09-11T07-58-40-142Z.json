@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 211,
-      "pricingKeys": 277,
-      "slugKeys": 279,
-      "displayKeys": 279,
+      "models": 212,
+      "pricingKeys": 278,
+      "slugKeys": 280,
+      "displayKeys": 280,
       "schemaWithoutPricing": 4,
       "pricingOnly": 70,
       "endpoints": 81
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:a4bc56efb126395fefa9f2b3601104024896b36f2d708b0bcb0fce5d195584f5",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:c8aa567d3710b8872c77fc64ec9e8a284193f3c2320904a4c1d03cf816eac9ef",
-      "packages/provider/kie/src/kie.ts": "sha256:ec9cb58d0b219d7201ed29e97d75069a1b484773bcfed4b362226517a04fd3a3",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:96a8b7ba4c7e6cb631fb96e7bb04fac704eb8949d6d2410c7e9e3acd52493315",
-      "packages/provider/cost/src/slugs.ts": "sha256:6495f548ef83d1ddce6b7448d449f9c8e9579b4bf40e082ae49f8a7007b6ee5f",
+      "packages/provider/kie/src/zod.ts": "sha256:6828d02fb33c20eca9dfc602134635d34a4a2bf821233875775eb92bc7087dc9",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:3e1c343f6ac0bce673dd6ceb7abb241e84499d88ca697b020f71774aa2921ea6",
+      "packages/provider/kie/src/kie.ts": "sha256:9344654a0da44aeaf9a4b72e8e91616f07fae398642b32d9eb49b378b037aef4",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:d6238ab66582898e32fc8970c179a663ae4dbde3804771fe6ae1bcf8cde31683",
+      "packages/provider/cost/src/slugs.ts": "sha256:2471240ba53e85bebb0b407c8f071400f89719adcccc80b560080ff1e0594bd7",
       "scripts/endpoint-docs.tsv": "sha256:2680d94aa5915bfa5811ba975fc25ddafd0f635c7f6e72e458bd2d70ec7539fe"
     }
   },
@@ -21679,6 +21679,15 @@
         "rationale": "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence."
       },
       {
+        "id": "ai-music-api/speech",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "ai-music-api/speech",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The model has a populated runtime pricing key and is missing from the frozen official snapshot."
+      },
+      {
         "id": "recraft/crisp-upscale",
         "descriptor": true,
         "guard": true,
@@ -24820,6 +24829,12 @@
         "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
       },
       {
+        "key": "ai-music-api/speech",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
         "key": "suno/generate",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
@@ -26461,6 +26476,10 @@
       {
         "key": "ai-music-api/generate",
         "disposition": "supported"
+      },
+      {
+        "key": "ai-music-api/speech",
+        "disposition": "supported"
       }
     ],
     "displays": [
@@ -27579,6 +27598,10 @@
       {
         "key": "ai-music-api/generate",
         "disposition": "supported"
+      },
+      {
+        "key": "ai-music-api/speech",
+        "disposition": "supported"
       }
     ],
     "schemaWithoutPricing": [
@@ -28209,16 +28232,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 211,
-        "descriptors": 211,
-        "guards": 211,
+        "count": 212,
+        "descriptors": 212,
+        "guards": 212,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 112
+          "upstream-unmappable": 113
         },
         "unclassified": 0
       },
@@ -28236,20 +28259,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 277,
+        "count": 278,
         "dispositionCounts": {
           "supported": 147,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 130
+          "upstream-unmappable": 131
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 279,
+        "count": 280,
         "dispositionCounts": {
-          "supported": 279,
+          "supported": 280,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28258,9 +28281,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 279,
+        "count": 280,
         "dispositionCounts": {
-          "supported": 279,
+          "supported": 280,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -30097,6 +30120,13 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/bytedance-seed-audio-1-5-text-to-audio-2026-12-28.json: the feed row \"Seed Audio 1.5, text to audio, output audio\" (0.45 credits = $0.00225 per second), GET /api/v1/models pricingDesc, GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price and https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio read 2026-12-28",
         "rationale": "Seed Audio 1.5 Text to Audio was added after the frozen September catalog; this live per-second output audio rate is backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "ai-music-api/speech",
+        "variant": "",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-speech-2026-12-28.json: the feed row \"Suno, Generate Speech\" (12 credits = $0.06 per request), GET /api/v1/models pricingDesc, GET /api/v1/models/ai-music-api/speech/price and https://kie.ai/suno-api?model=ai-music-api%2Fspeech read 2026-12-28",
+        "rationale": "Suno Speech (ai-music-api/speech) was added after the frozen September catalog; this live per-request flat rate (all modes and versions, no Max Mode multiplier) is backed by the dated supplemental feed capture."
       },
       {
         "key": "nano-banana-3-segment",

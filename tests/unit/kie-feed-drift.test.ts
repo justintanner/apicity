@@ -2217,6 +2217,79 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-3dxy1s wraps ai-music-api/speech (Suno Speech). Its single feed row
+    // ("Suno, Generate Speech") bills 12 credits ($0.06) per request — the same
+    // base price as both music keys (ai-music-api/generate and suno/generate).
+    // Verify it maps specifically to ai-music-api/speech (not suno/generate or
+    // ai-music-api/generate), both with and without the ?model= anchor query.
+    it("maps Suno Generate Speech to ai-music-api/speech separately from both music keys", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/suno-speech-2026-12-28.json"
+      );
+      expect(rows).toHaveLength(1);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(1);
+      expect(result.same).toBe(1);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+      expect(result.uncoveredKeys).not.toContain("ai-music-api/speech");
+      // Speech must not accidentally cover either music key.
+      expect(result.uncoveredKeys).toContain("ai-music-api/generate");
+      expect(result.uncoveredKeys).toContain("suno/generate");
+
+      // Without the anchor query param, "Suno, Generate Speech" must STILL
+      // resolve to ai-music-api/speech instead of substring-matching legacy
+      // suno/generate, while Generate Music resolves to ai-music-api/generate.
+      const withoutQueryAndMusic = await reportFor([
+        {
+          ...rows[0]!,
+          anchor: "https://kie.ai/suno-api",
+        },
+        {
+          modelDescription: "Suno, Generate Music",
+          interfaceType: "music",
+          provider: "Suno",
+          creditPrice: "12.0",
+          creditUnit: "per request",
+          usdPrice: "0.06",
+          falPrice: "",
+          discountRate: 0,
+          anchor: "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
+          discountPrice: false,
+        },
+      ]);
+      expect(withoutQueryAndMusic.compared).toBe(2);
+      expect(withoutQueryAndMusic.same).toBe(2);
+      expect(withoutQueryAndMusic.differ).toEqual([]);
+      expect(withoutQueryAndMusic.uncoveredKeys).not.toContain(
+        "ai-music-api/speech"
+      );
+      expect(withoutQueryAndMusic.uncoveredKeys).not.toContain(
+        "ai-music-api/generate"
+      );
+      expect(withoutQueryAndMusic.uncoveredKeys).toContain("suno/generate");
+
+      // Moving the speech row's price must flag ai-music-api/speech (not
+      // suno/generate or ai-music-api/generate), proving the exact key agrees
+      // even though all three share the $0.06 base price.
+      const moved = await reportFor(
+        rows.map((row) => ({
+          ...row,
+          anchor: "https://kie.ai/suno-api",
+          creditPrice: "20.0",
+          usdPrice: "0.10",
+        }))
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "ai-music-api/speech",
+          variant: "",
+          tableUsd: 0.06,
+          feedUsd: [0.1, 0.1],
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

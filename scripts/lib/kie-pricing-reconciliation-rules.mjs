@@ -808,6 +808,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Seed Audio 1.5 Text to Audio was added after the frozen September catalog; this live per-second output audio rate is backed by the dated supplemental feed capture.",
   },
+  {
+    key: "ai-music-api/speech",
+    variant: "",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/suno-speech-2026-12-28.json: the feed row "Suno, Generate Speech" (12 credits = $0.06 per request), GET /api/v1/models pricingDesc, GET /api/v1/models/ai-music-api/speech/price and https://kie.ai/suno-api?model=ai-music-api%2Fspeech read 2026-12-28',
+    rationale:
+      "Suno Speech (ai-music-api/speech) was added after the frozen September catalog; this live per-request flat rate (all modes and versions, no Max Mode multiplier) is backed by the dated supplemental feed capture.",
+  },
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,
@@ -1229,6 +1238,13 @@ export const EXPLICIT_OPERATION_MAPPINGS = Object.freeze([
     key: "suno/sounds-generate",
     patterns: [/suno,\s*generate sounds?/i],
   },
+  // Suno Generate Speech must resolve to ai-music-api/speech before
+  // descriptionNamesKey can substring-match legacy "suno/generate"
+  // ("sunogenerate" inside "sunogeneratespeech").
+  {
+    key: "ai-music-api/speech",
+    patterns: [/suno,\s*generate speech\b/i],
+  },
   {
     key: "kling-4.0/keyframe-to-video",
     patterns: [/kling 4\.0,\s*HDR add-on/i],
@@ -1317,6 +1333,7 @@ const FAMILY_MAPPING_RULES = Object.freeze([
   [/suno,.*generate persona/i, "suno/persona-generate"],
   [/suno,.*generate midi/i, "suno/midi-generate"],
   [/suno,.*generate sounds/i, "suno/sounds-generate"],
+  [/suno,.*generate speech\b/i, "ai-music-api/speech"],
   [/suno,.*mashup/i, "suno/mashup-generate"],
   [/suno,.*replace music section/i, "suno/replace-music-section-generate"],
   [/suno,.*convert-to-wav/i, "suno/wav-generate"],
@@ -1891,6 +1908,14 @@ const PAYLOAD_RULES = Object.freeze([
     matches: (key) => key === "bytedance/seed-audio-1-5-text-to-audio",
     apply: (input) => {
       input.prompt = 'A narrator says: "Hello."';
+    },
+  },
+  {
+    family: "suno-speech-input",
+    matches: (key) => key === "ai-music-api/speech",
+    apply: (input) => {
+      input.customMode = false;
+      input.prompt = "audit";
     },
   },
   {

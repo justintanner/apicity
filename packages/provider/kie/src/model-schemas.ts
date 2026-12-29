@@ -71,6 +71,7 @@ import {
   Qwen21ResolutionSchema,
   SunoMusicGenerateInputSchema,
   SunoMusicModelSchema,
+  SunoSpeechModelSchema,
   Wan27VideoEditDurationValues,
   ViduQ4ResolutionSchema,
   ViduQ4ReferenceAspectRatioSchema,
@@ -7766,6 +7767,64 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         maxItems: 1,
         description: SunoMusicGenerateInputSchema.shape.midi_urls.description,
         items: { type: "string" },
+      },
+    },
+  },
+
+  // https://docs.kie.ai/suno-api/generate-speech (Suno Speech on createTask)
+  "ai-music-api/speech": {
+    type: "audio",
+    fields: {
+      customMode: {
+        type: "boolean",
+        required: true,
+        description:
+          "Mode switch. Required. false is Simple (scene prompt; the model writes the script), true is Advanced (explicit script plus optional voice/style controls)",
+      },
+      model: {
+        type: "string",
+        enum: SunoSpeechModelSchema.options,
+        default: "V6_MINI",
+        description:
+          "Optional, available in both modes. Suno model version used for speech (default V6_MINI): V6_MINI, V6, V6_WILD, V6_1 or V6_1_WILD",
+      },
+      prompt: {
+        type: "string",
+        minLength: 1,
+        maxLength: 3000,
+        description:
+          "Simple mode only (customMode: false). Required scene description; the model writes the script. After trimming whitespace, 1-3,000 characters",
+      },
+      script: {
+        type: "string",
+        minLength: 1,
+        maxLength: 5000,
+        description:
+          "Advanced mode only (customMode: true). Required text to be spoken. After trimming whitespace, 1-5,000 characters; multiline is supported",
+      },
+      tone: {
+        type: "string",
+        maxLength: 1000,
+        description:
+          "Advanced mode only, optional. Tone, rhythm, emotion, setting, accent and accompaniment style. After trimming whitespace, 0-1,000 characters",
+      },
+      variety: {
+        type: "integer",
+        minimum: 0,
+        maximum: 4,
+        description:
+          "Advanced mode only, optional. Integer from 0 (exact style) to 4 (unreasonably varied)",
+      },
+      vocalGender: {
+        type: "string",
+        enum: ["f", "m"],
+        description:
+          "Advanced mode only, optional. Vocal gender: f or m (case-insensitive). Do not send female or male",
+      },
+      backgroundMusic: {
+        type: "boolean",
+        description:
+          "Advanced mode only, optional. Whether to add background music (true: on, false: off)",
       },
     },
   },

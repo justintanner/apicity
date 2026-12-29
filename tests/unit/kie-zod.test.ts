@@ -1393,6 +1393,20 @@ const BYTEDANCE_SEED_AUDIO_REJECTED_MODELS = [
   "BYTEDANCE/SEED-AUDIO-1-5-TEXT-TO-AUDIO",
 ] as const;
 
+// Suno unified createTask models (ai-music-api/*): enum-only with no open
+// alias hatch, so unlisted ai-music-api/* ids are rejected locally.
+const AI_MUSIC_API_EXACT_ONLY_MODELS = [
+  "ai-music-api/generate",
+  "ai-music-api/speech",
+] as const;
+
+const AI_MUSIC_API_REJECTED_MODELS = [
+  "ai-music-api/speech-bogus",
+  "ai-music-api/tts",
+  "suno/speech",
+  "AI-MUSIC-API/SPEECH",
+] as const;
+
 // Google Imagen 4 + namespaced Nano Banana: five exact market ids, no open
 // google/ alias hatch (product segments are not a version grammar).
 const GOOGLE_IMAGEN_NANO_BANANA_EXACT_ONLY_MODELS = [
@@ -1684,6 +1698,21 @@ describe("TRI-001 KieMediaModelSchema", () => {
 
   it.each(BYTEDANCE_SEED_AUDIO_REJECTED_MODELS)(
     "rejects the unlisted ByteDance Seed Audio model %j",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
+    }
+  );
+
+  it.each(AI_MUSIC_API_EXACT_ONLY_MODELS)(
+    "keeps Suno createTask model %s reachable only through the enum",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
+      expect(mediaAliasPatterns.filter((re) => re.test(model))).toEqual([]);
+    }
+  );
+
+  it.each(AI_MUSIC_API_REJECTED_MODELS)(
+    "rejects the unlisted Suno createTask model %j",
     (model) => {
       expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
     }

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
+
 ### Added
 
 - Support `happywan-prime-us`, the US (Virginia) deployment of `happywan-prime`, on `api.v1.services.aigc.videoGeneration.videoSynthesis` with every `happywan-prime` rule. It needs a `baseURL` of `https://{WorkspaceId}.us-east-1.maas.aliyuncs.com` and a key from that US workspace. Added from Alibaba's published documentation, with no recorded call (ac-0wp8pf).

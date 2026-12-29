@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import {
   DoltHubOptions,
   DoltHubProvider,
@@ -70,7 +71,7 @@ import {
 
 export function createDoltHub(opts?: DoltHubOptions): DoltHubProvider {
   const baseURL = opts?.baseURL ?? "https://www.dolthub.com";
-  const doFetch = opts?.fetch ?? fetch;
+  const doFetch = guardHeaders(opts?.fetch ?? fetch);
   const timeout = opts?.timeout ?? 30000;
 
   function attachAbortHandler(

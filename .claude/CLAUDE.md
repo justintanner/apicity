@@ -160,6 +160,7 @@ packages/provider/<name>/
     <name>.ts      # Factory function + core implementation
     sse.ts         # SSE stream parsing (alibaba, anthropic, fireworks, flow2api, free-media-upload, kie, kimicoding)
     middleware.ts  # retry/fallback/rate-limit helpers; synced into 11 recipients
+    guard-headers.ts # refuses a header value, such as an API key, that fetch would quote in its error; synced into 31 packages
     zod.ts         # Zod request schemas, attached to endpoints as .schema (all providers)
 ```
 

@@ -1,0 +1,195 @@
+{
+  "asOf": "2026-12-29",
+  "model": "mureka-ai/mureka-v9.6/generate-bgm",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/mureka-ai/mureka-v9.6/generate-bgm",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "duration": {
+        "description": "Target length of the track in seconds, 120 to 300. The result can run slightly shorter or longer. If not specified, the model chooses the length.",
+        "maximum": 300,
+        "minimum": 120,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "output_format": {
+        "default": "mp3",
+        "description": "Output audio format after re-uploading to WaveSpeed CDN.",
+        "enum": ["mp3", "wav", "flac"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Prompt describing the background music. Official limit: up to 1024 characters.",
+        "minLength": 1,
+        "type": "string",
+        "x-rows": 4,
+        "x-ui-component": "textarea"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": ["prompt", "duration", "output_format"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm",
+  "page": {
+    "model_uuid": "mureka-ai/mureka-v9.6/generate-bgm",
+    "base_price": 225000,
+    "min_price": 225000,
+    "discount_rate": 100,
+    "variable_price": false,
+    "price_unit": "run",
+    "price_inputs": []
+  },
+  "llmsPricing": "Pricing is fixed at **$0.225 per BGM track**. Each request generates one track. `duration` and `output_format` do not change the price.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "Calm piano"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "one character",
+      "inputs": {
+        "prompt": "a"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "1024-character prompt",
+      "inputs": {
+        "prompt": "a"
+      },
+      "repeat": {
+        "prompt": 1024
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "duration 120",
+      "inputs": {
+        "prompt": "Calm piano",
+        "duration": 120
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "duration 300",
+      "inputs": {
+        "prompt": "Calm piano",
+        "duration": 300
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "output_format mp3",
+      "inputs": {
+        "prompt": "Calm piano",
+        "output_format": "mp3"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "output_format wav",
+      "inputs": {
+        "prompt": "Calm piano",
+        "output_format": "wav"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "output_format flac",
+      "inputs": {
+        "prompt": "Calm piano",
+        "output_format": "flac"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "duration 300 with output_format flac",
+      "inputs": {
+        "prompt": "Calm piano",
+        "duration": 300,
+        "output_format": "flac"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "1025-character prompt",
+      "inputs": {
+        "prompt": "a"
+      },
+      "repeat": {
+        "prompt": 1025
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration 119",
+      "inputs": {
+        "prompt": "Calm piano",
+        "duration": 119
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration 301",
+      "inputs": {
+        "prompt": "Calm piano",
+        "duration": 301
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration 120.5",
+      "inputs": {
+        "prompt": "Calm piano",
+        "duration": 120.5
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "off-list output_format ogg",
+      "inputs": {
+        "prompt": "Calm piano",
+        "output_format": "ogg"
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "empty prompt",
+      "inputs": {
+        "prompt": ""
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "missing prompt",
+      "inputs": {},
+      "status": 200,
+      "price": 0.225
+    }
+  ]
+}

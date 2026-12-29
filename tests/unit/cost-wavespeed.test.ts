@@ -10,6 +10,7 @@ import {
 } from "@apicity/cost";
 import type { CostHints } from "@apicity/cost";
 import aceMusic from "../fixtures/wavespeed-evidence/ace-music-ace-music-v1-2026-12-28.json";
+import murekaV9p6Bgm from "../fixtures/wavespeed-evidence/mureka-ai-mureka-v9-6-generate-bgm-2026-12-29.json";
 import murekaV9p6Song from "../fixtures/wavespeed-evidence/mureka-ai-mureka-v9-6-generate-song-2026-12-29.json";
 
 const estimate = (
@@ -2631,6 +2632,45 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
     expect(result.warnings).toEqual([]);
     expect(result.usd).toBeCloseTo(0.75, 9);
   });
+});
+
+describe("wavespeed mureka-ai/mureka-v9.6/generate-bgm", () => {
+  const { model, page, pageUrl, asOf, quotes } = murekaV9p6Bgm;
+
+  it("bills one track at the published flat rate", () => {
+    expect(page).toMatchObject({
+      base_price: 225000,
+      min_price: 225000,
+      discount_rate: 100,
+      variable_price: false,
+      price_unit: "run",
+      price_inputs: [],
+    });
+    expect(PRICING.wavespeed[model]).toMatchObject({
+      unit: "generations",
+      source: { url: pageUrl, asOf },
+    });
+    expect(
+      classifyEndpoint(
+        "wavespeed",
+        "POST",
+        "api.v3.murekaAi.murekaV9p6.generateBgm"
+      )
+    ).toBe("expensive");
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-29, list price.
+  it.each(quotes)(
+    "matches the $price quote for $case",
+    ({ inputs, price, discounted_price }) => {
+      expect(price).toBe(page.base_price / 1_000_000);
+      expect(discounted_price).toBe(price);
+      expect(estimate(model, inputs)).toMatchObject({
+        usd: price,
+        warnings: [],
+      });
+    }
+  );
 });
 
 describe("wavespeed mureka-ai/mureka-v9.6/generate-song", () => {

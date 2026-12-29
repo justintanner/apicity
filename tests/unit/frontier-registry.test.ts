@@ -3094,15 +3094,31 @@ describe("frontier music snapshots", () => {
     );
   });
 
-  it("maps Mureka V9.6 on the instrumental board to fal's own V9.6 route", () => {
+  it("maps Mureka V9.6 on the instrumental board to fal and WaveSpeed", () => {
     const track = {
       provider: "fal",
       dotPath: "mureka.v9p6.generate.instrumental",
       pricingKey: "mureka/v9.6/generate/instrumental",
     };
+    const wavespeedTrack = {
+      provider: "wavespeed",
+      dotPath: "api.v3.murekaAi.murekaV9p6.generateBgm",
+      pricingKey: "mureka-ai/mureka-v9.6/generate-bgm",
+    };
     expect(instrumental.endpointMap["Mureka V9.6"]).toEqual([
       { ...track, note: expect.stringContaining("flat $0.15 per track") },
+      {
+        ...wavespeedTrack,
+        note: "Background music without vocals; set duration (120-300 seconds) for a target length; one track per request at a flat price.",
+      },
     ]);
+    expect(frontierPrice(wavespeedTrack)).toEqual({
+      unit: "generations",
+      min: 0.225,
+      max: 0.225,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm",
+      asOf: "2026-12-29",
+    });
     expect(frontierPrice(track)).toEqual({
       unit: "generations",
       min: 0.15,
@@ -4896,6 +4912,9 @@ describe("frontier generated registry", () => {
     );
     expect(musicSection).toContain(
       "wavespeed `api.v3.murekaAi.murekaV9p6.generateSong`"
+    );
+    expect(musicSection).toContain(
+      "wavespeed `api.v3.murekaAi.murekaV9p6.generateBgm`"
     );
     expect(musicSection).toContain(
       "| 0.03-0.5 USD/generation, 0.07 USD/generation "

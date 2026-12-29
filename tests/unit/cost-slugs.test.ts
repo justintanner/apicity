@@ -536,6 +536,12 @@ describe("MODEL_SLUGS", () => {
     expect(
       MODEL_DISPLAY.wavespeed["mureka-ai/mureka-v9.5/prompt-to-song"]
     ).toBe("Mureka V9.5 Prompt-to-Song");
+    expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.6/generate-bgm"]).toBe(
+      MODEL_SLUGS.fal["mureka/v9.6/generate/instrumental"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["mureka-ai/mureka-v9.6/generate-bgm"]).toBe(
+      "Mureka V9.6 BGM"
+    );
     expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.6/generate-song"]).toBe(
       MODEL_SLUGS.fal["mureka/v9.6/generate/song"]
     );

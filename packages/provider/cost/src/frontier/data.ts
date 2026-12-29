@@ -3231,6 +3231,12 @@ export const FRONTIER = {
             pricingKey: "mureka/v9.6/generate/instrumental",
             note: "Dedicated Mureka 9.6 instrumental route; supply prompt or instrumental_id; flat $0.15 per track (num_outputs 1-3).",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.murekaAi.murekaV9p6.generateBgm",
+            pricingKey: "mureka-ai/mureka-v9.6/generate-bgm",
+            note: "Background music without vocals; set duration (120-300 seconds) for a target length; one track per request at a flat price.",
+          },
         ],
       },
       {

@@ -1435,6 +1435,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.murekaAi.murekaV9p6.generateBgm": {
+    "source": "wavespeed/mureka-ai-mureka-v9-6-generate-bgm",
+    "payload": {
+      "prompt": "Calm piano"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.murekaAi.murekaV9p6.generateSong": {
     "source": "wavespeed/mureka-ai-mureka-v9-6-generate-song",
     "payload": {

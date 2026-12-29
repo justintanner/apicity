@@ -1203,8 +1203,10 @@ export const AlibabaMultimodalGenerationRequestSchema = z
   ])
   .refine(
     (v) => {
-      const parts = v.input.messages[0].content;
-      const { text, image } = countAlibabaImageContentParts(parts);
+      // No message at all: the `messages` rule has reported that already.
+      const [message] = v.input.messages;
+      if (!message) return true;
+      const { text, image } = countAlibabaImageContentParts(message.content);
       return text === 1 && image <= 3;
     },
     {
@@ -1214,9 +1216,9 @@ export const AlibabaMultimodalGenerationRequestSchema = z
   )
   .refine(
     (v) => {
-      if (!QWEN_IMAGE_EDIT_MODEL_SET.has(v.model)) return true;
-      const parts = v.input.messages[0].content;
-      return countAlibabaImageContentParts(parts).image >= 1;
+      const [message] = v.input.messages;
+      if (!message || !QWEN_IMAGE_EDIT_MODEL_SET.has(v.model)) return true;
+      return countAlibabaImageContentParts(message.content).image >= 1;
     },
     {
       message: "qwen-image-edit* models require at least 1 image part",

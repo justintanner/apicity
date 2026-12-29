@@ -820,9 +820,10 @@ export const GoogleInteractionCreateRequestSchema = z
         let videos = 0;
         for (const step of value.input) {
           if (step.type === "user_input" && Array.isArray(step.content)) {
+            // A step's content is not checked in full, so it may hold a null.
             for (const block of step.content) {
-              if (block.type === "image") images++;
-              if (block.type === "video") videos++;
+              if (block?.type === "image") images++;
+              if (block?.type === "video") videos++;
             }
           }
         }

@@ -607,6 +607,17 @@ describe("Google Vertex Interactions API schemas and global routes", () => {
     ).toBe(false);
   });
 
+  it("does not throw on a null in a Gemini Omni step", () => {
+    const request = {
+      model: "gemini-omni-1.2-flash",
+      input: [{ type: "user_input", content: [null] }],
+    };
+
+    expect(() =>
+      GoogleInteractionCreateRequestSchema.safeParse(request)
+    ).not.toThrow();
+  });
+
   it("validates Gemini Omni 1.2/1.1 video generation, edit, delivery, and limit rules", () => {
     // Minimal 1.2 T2V inline 3s 360p
     expect(

@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **kie** adds Suno v6.1-wild (`input.model: "V6_1_WILD"`) to `ai-music-api/generate`. Both music frontiers now list it at $0.06 per request or $0.12 with Max Mode (ac-kda36g).
 
+- **fal** supports multi-turn GPT Image 2.6 edits on Flare and Sunburst. Set `return_edit_state: true`, then send the returned `encrypted_edit_state` with the latest image first in `image_urls` to continue the edit (ac-6jq02e).
+
 - **fal**: Mureka V9.6 instrumental generation at `run.mureka.v9p6.generate.instrumental` (`POST https://fal.run/mureka/v9.6/generate/instrumental`, `music-instrumental` #3 in the frontier registry). Supply a `prompt` or the ID of an uploaded instrumental reference; one request returns up to three tracks without vocals as MP3, WAV or FLAC. `@apicity/cost` prices each track at $0.15. The recorded track billed $0.15 (ac-5cvfuf).
 
 - **kie** adds Suno v6.1 to `ai-music-api/generate` on `api.v1.jobs.createTask`. Set `input.model` to `"V6_1"` for vocals or instrumentals. Both music frontiers now list KIE at $0.06 per request or $0.12 with Max Mode (ac-d1ymn4).

@@ -11377,8 +11377,26 @@ const FalOpenaiGptImage2p6SunburstEditImageSizeSchema = z.object({
     .describe("The height of the generated image."),
 });
 
-// Pinned to the live queue OpenAPI read on 2026-11-11
-// (sha256 ccc9a7eda628e6472b96bf68e444e31741395974914b0ddc5e8b6190f6cbd0dc). Field order follows x-fal-order-properties.
+const falOpenaiGptImage2p6EditStateFields = {
+  return_edit_state: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Request encrypted_edit_state to preserve details in a later edit. Requires a single PNG, JPEG or WebP output without a mask or markup. Reference images are sent unchanged."
+    ),
+  encrypted_edit_state: z
+    .string()
+    .min(1)
+    .max(33_555_456)
+    .nullable()
+    .optional()
+    .describe(
+      "To continue an edit, send the latest state unchanged and put its image first in image_urls, followed by at most one reference image. Continued edits use more input tokens and return the next state."
+    ),
+};
+
+// Pinned to the live queue OpenAPI read on 2026-12-29
+// (sha256 3f2e184f2ba410517b9eeca063c32ac88e3a203c14cb7052b97152a9e75a6c90). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/openai/gpt-image-2.6/sunburst/edit/api
 export const FalOpenaiGptImage2p6SunburstEditRequestSchema = z.object({
   prompt: z
@@ -11478,6 +11496,7 @@ export const FalOpenaiGptImage2p6SunburstEditRequestSchema = z.object({
     .max(2000)
     .default(200)
     .describe("GIF only: milliseconds per frame, rounded to 10 ms."),
+  ...falOpenaiGptImage2p6EditStateFields,
   sync_mode: z
     .boolean()
     .default(false)
@@ -11515,8 +11534,8 @@ const FalOpenaiGptImage2p6FlareEditImageSizeSchema = z.object({
     .describe("The height of the generated image."),
 });
 
-// Pinned to the live queue OpenAPI read on 2026-11-11
-// (sha256 1620a82cfa986ed100e7ab80467fae9a56f370a7872a5311abd620a5b263dba2). Field order follows x-fal-order-properties.
+// Pinned to the live queue OpenAPI read on 2026-12-29
+// (sha256 e02cdf68c2f804755ef6345aa6cc07a2687eb02a447a27bcd6953fddf017b08a). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/openai/gpt-image-2.6/flare/edit/api
 export const FalOpenaiGptImage2p6FlareEditRequestSchema = z.object({
   prompt: z
@@ -11616,6 +11635,7 @@ export const FalOpenaiGptImage2p6FlareEditRequestSchema = z.object({
     .max(2000)
     .default(200)
     .describe("GIF only: milliseconds per frame, rounded to 10 ms."),
+  ...falOpenaiGptImage2p6EditStateFields,
   sync_mode: z
     .boolean()
     .default(false)

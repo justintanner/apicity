@@ -1,0 +1,13 @@
+{"headers":{"accept":"Accept","accept-language":"Accept-Language","referer":"Referer","user-agent":"User-Agent"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"TiktokCreativeCenterError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"statusCode","at":2}]},
+"constants":{},
+"lazy":[],
+"callbacks":{},
+"members":{},
+"exports":{"index":["TiktokCreativeCenterGetTopContentsListRequestSchema","TiktokCreativeCenterOrderByMetricSchema","TiktokCreativeCenterPeriodDimensionSchema"],"zod":["TiktokCreativeCenterGetTopContentsListRequestSchema","TiktokCreativeCenterOrderByMetricSchema","TiktokCreativeCenterPeriodDimensionSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

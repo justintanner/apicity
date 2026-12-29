@@ -1,0 +1,7 @@
+{"imports":{"asString":["pricing/helpers","asString"],"hintSeconds":["pricing/helpers","hintSeconds"]},
+"exports":["agnes"],
+"items":[
+["const","WHOLE_SECONDS",["re","^[1-9]\\d*$",""]],
+["fn","outputSeconds",["f",[["e",["i","payload"],null],["e",["i","hints"],null]],["blk",[["var",[[["i","seconds"],["()",["i","asString"],[[".",["i","payload"],"seconds"]]]]]],["if",["bin","!==",["i","seconds"],["i","undefined"]],["ret",["?:",["()",[".",["i","WHOLE_SECONDS"],"test"],[["i","seconds"]]],["()",["i","Number"],[["i","seconds"]]],["i","undefined"]]],null],["ret",["()",["i","hintSeconds"],[["i","hints"]]]]]]]],
+["const","agnes",["o",[["p","agnes-video-3.0-preview",["o",[["p","kind","perUnit"],["p","unit","seconds"],["p","units",["i","outputSeconds"]],["p","select",["a",[["o",[["p","name","size"],["p","pick",["f",[["e",["i","p"],null]],["e",["?:",["bin","===",[".",["i","p"],"size"],["i","undefined"]],"1080P",["()",["i","asString"],[[".",["i","p"],"size"]]]]]]],["p","required",true]]]]]],["p","rates",["o",[["p","1080P",0.08]]]],["p","source",["o",[["p","url","https://wiki.agnes-ai.com/en/docs/pricing"],["p","asOf","2026-12-12"]]]]]]]]]]
+]}

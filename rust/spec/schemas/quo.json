@@ -1,0 +1,24 @@
+{"endpoints":{"POST v1.messages":0},
+"guards":{},
+"parameters":{},
+"checks":{},
+"carried":{},
+"named":{"QuoE164PhoneNumberSchema":4,"QuoPhoneNumberIdSchema":3,"QuoSendMessageRequestSchema":0,"QuoUserIdSchema":8},
+"maps":{},
+"nodes":[
+{"kind":{"object":{"shape":[["content",1],["from",2],["to",5],["phoneNumberId",6],["userId",7],["setInboxStatus",9]]}}},
+{"kind":"string","checks":[{"rule":{"min_length":1}},{"rule":{"max_length":1600}},{"rule":{"refine":{"call":0}},"error":"Message content must include a non-whitespace character"}]},
+{"kind":{"union":[3,4]}},
+{"kind":"string","checks":[{"rule":{"regex":["^PN[A-Za-z0-9]+$",""]}}]},
+{"kind":"string","checks":[{"rule":{"regex":["^\\+[1-9]\\d{1,14}$",""]}}]},
+{"kind":{"array":4},"checks":[{"rule":{"min_length":1}},{"rule":{"max_length":10}}]},
+{"kind":{"optional":3},"absent":"allowed","optional":true},
+{"kind":{"optional":8},"absent":"allowed","optional":true},
+{"kind":"string","checks":[{"rule":{"regex":["^US[A-Za-z0-9]+$",""]}}]},
+{"kind":{"optional":10},"absent":"allowed","optional":true},
+{"kind":{"one_of":["done"]},"literal":true}
+],
+"code":{"functions":[
+{"names":{},"code":["f",[["e",["i","content"],null]],["e",["bin",">",[".",["()",[".",["i","content"],"trim"],[]],"length"],0]]]}
+],
+"values":[]}}

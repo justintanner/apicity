@@ -1,0 +1,610 @@
+{
+ "provider": "tiktok-creative-center",
+ "package": "@apicity/tiktok-creative-center",
+ "factory": "createTiktokCreativeCenter",
+ "envVar": "",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": true,
+ "driver": "http",
+ "tree": [
+  {
+   "path": "ads",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ads.creativeOne",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ads.creativeOne.report",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "ads.creativeOne.report.creativeCenterGetTopContentsList",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ads.creativeOne.report.getTopContentsOverview",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "TiktokCreativeCenterError": [
+      "i",
+      "#1"
+     ],
+     "orText": [
+      "i",
+      "#2"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ],
+            [
+             "k",
+             "text",
+             [
+              "i",
+              "text"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "TiktokCreativeCenterError"
+         ],
+         [
+          [
+           "t",
+           "TikTok Creative Center error ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ": "
+            ],
+            [
+             [
+              "()",
+              [
+               ".",
+               [
+                "i",
+                "text"
+               ],
+               "slice"
+              ],
+              [
+               0,
+               200
+              ]
+             ],
+             ""
+            ]
+           ]
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orText"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "statusCode"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "i",
+          "body"
+         ]
+        ],
+        [
+         "p",
+         "statusCode",
+         [
+          "i",
+          "statusCode"
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "TiktokCreativeCenterError"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "i",
+        "text"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "TiktokCreativeCenterError",
+   "failure": 0,
+   "invalid": {
+    "message": "TikTok Creative Center answered without BaseResp.StatusCode",
+    "body": "text"
+   },
+   "invalidEmpty": {
+    "message": "TikTok Creative Center answered without BaseResp.StatusCode",
+    "body": "text"
+   },
+   "notObject": {
+    "message": "TikTok Creative Center answered without BaseResp.StatusCode",
+    "body": "json"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'countryCode')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'countryCode')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "timesBody": true,
+   "lost": {
+    "name": "TiktokCreativeCenterError",
+    "message": "TikTok Creative Center request failed: {reason}",
+    "status": 500
+   },
+   "late": {
+    "name": "TiktokCreativeCenterError",
+    "message": "TikTok Creative Center request timed out",
+    "status": 408
+   },
+   "stopped": {
+    "name": "TiktokCreativeCenterError",
+    "message": "TikTok Creative Center request aborted by caller",
+    "status": 499
+   },
+   "cut": {
+    "name": "TiktokCreativeCenterError",
+    "message": "TikTok Creative Center request failed: {reason}",
+    "status": 500
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "tiktok-creative-center",
+   "dotPath": "ads.creativeOne.report.creativeCenterGetTopContentsList",
+   "method": "GET",
+   "fullUrl": "https://ads.tiktok.com/CreativeOne/Report/CreativeCenterGetTopContentsList{query}",
+   "docsUrl": "https://ads.tiktok.com/creative/creativeCenter/trends/video",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "ads.creativeOne.report.creativeCenterGetTopContentsList",
+   "example": {
+    "source": "tiktok-creative-center/top-contents-list-th-weekly-organic",
+    "payload": {
+     "countryCode": "TH",
+     "periodDimension": 3,
+     "periodEndTimestamp": 1792886400,
+     "orderByMetric": 1,
+     "organicOnly": true,
+     "contentLabelIDs": "",
+     "page": 1,
+     "limit": 20
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://ads.tiktok.com/CreativeOne/Report/CreativeCenterGetTopContentsList",
+    "base": 22,
+    "query": [
+     {
+      "name": "countryCode",
+      "path": [
+       "countryCode"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "periodDimension",
+      "path": [
+       "periodDimension"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "periodEndTimestamp",
+      "path": [
+       "periodEndTimestamp"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "orderByMetric",
+      "path": [
+       "orderByMetric"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "organicOnly",
+      "path": [
+       "organicOnly"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "contentLabelIDs",
+      "path": [
+       "contentLabelIDs"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "page",
+      "path": [
+       "page"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "accept",
+      "value": "application/json, text/plain, */*"
+     },
+     {
+      "name": "accept-language",
+      "value": "en-US,en;q=0.9"
+     },
+     {
+      "name": "referer",
+      "value": "https://ads.tiktok.com/creative/creativeCenter/trends/video"
+     },
+     {
+      "name": "user-agent",
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
+     }
+    ],
+    "options": [
+     {
+      "name": "userAgent",
+      "headers": [
+       {
+        "name": "user-agent",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "tiktok-envelope",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "tiktok-creative-center",
+   "dotPath": "ads.creativeOne.report.getTopContentsOverview",
+   "method": "GET",
+   "fullUrl": "https://ads.tiktok.com/CreativeOne/Report/GetTopContentsOverview",
+   "docsUrl": "https://ads.tiktok.com/creative/creativeCenter/trends/video",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "ads.creativeOne.report.getTopContentsOverview",
+   "callShape": {
+    "provider": "tiktok-creative-center",
+    "method": "GET",
+    "dotPath": "ads.creativeOne.report.getTopContentsOverview",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "example": {
+    "source": "static:tiktok-creative-center-overview",
+    "payload": {},
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://ads.tiktok.com/CreativeOne/Report/GetTopContentsOverview",
+    "base": 22,
+    "headers": [
+     {
+      "name": "accept",
+      "value": "application/json, text/plain, */*"
+     },
+     {
+      "name": "accept-language",
+      "value": "en-US,en;q=0.9"
+     },
+     {
+      "name": "referer",
+      "value": "https://ads.tiktok.com/creative/creativeCenter/trends/video"
+     },
+     {
+      "name": "user-agent",
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
+     }
+    ],
+    "options": [
+     {
+      "name": "userAgent",
+      "headers": [
+       {
+        "name": "user-agent",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "tiktok-envelope",
+    "errors": 0
+   }
+  }
+ ]
+}

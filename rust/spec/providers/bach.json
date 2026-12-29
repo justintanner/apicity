@@ -1,0 +1,969 @@
+{
+ "provider": "bach",
+ "package": "@apicity/bach",
+ "factory": "createBach",
+ "envVar": "BACH_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "hidesKey": "every",
+ "readsEnv": true,
+ "tree": [
+  {
+   "path": "api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.vdr",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.vdr.video",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.vdr.video.v2",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "api.vdr.video.v2.retrieve",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "BachError": [
+      "i",
+      "#1"
+     ],
+     "isBachErrorBody": [
+      "i",
+      "#2"
+     ],
+     "orText": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ],
+            [
+             "k",
+             "text",
+             [
+              "i",
+              "text"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orText"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ],
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "?:",
+           [
+            "()",
+            [
+             "i",
+             "isBachErrorBody"
+            ],
+            [
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ],
+           [
+            "i",
+            "body"
+           ],
+           [
+            "o",
+            [
+             [
+              "p",
+              "message",
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "text"
+                ],
+                "slice"
+               ],
+               [
+                0,
+                200
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "BachError"
+         ],
+         [
+          [
+           "t",
+           "Bach API error ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ": "
+            ],
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "i",
+          "body"
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "BachError"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "value"
+          ],
+          [
+           "null"
+          ]
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          "object"
+         ]
+        ],
+        [
+         "ret",
+         false
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "&&",
+           [
+            "&&",
+            [
+             "bin",
+             "in",
+             "code",
+             [
+              "i",
+              "value"
+             ]
+            ],
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "value"
+               ],
+               "code"
+              ]
+             ],
+             "number"
+            ]
+           ],
+           [
+            "bin",
+            "!==",
+            [
+             ".",
+             [
+              "i",
+              "value"
+             ],
+             "code"
+            ],
+            200
+           ]
+          ],
+          [
+           "bin",
+           "in",
+           "message",
+           [
+            "i",
+            "value"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            ".",
+            [
+             "i",
+             "value"
+            ],
+            "message"
+           ]
+          ],
+          "string"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "i",
+        "text"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isOne": [
+      "i",
+      "#2"
+     ],
+     "made": [
+      "i",
+      "#0"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "()",
+        [
+         "i",
+         "isOne"
+        ],
+        [
+         [
+          ".",
+          [
+           "i",
+           "answer"
+          ],
+          "body"
+         ]
+        ]
+       ],
+       [
+        "()",
+        [
+         "i",
+         "made"
+        ],
+        [
+         [
+          "i",
+          "answer"
+         ]
+        ]
+       ],
+       [
+        "i",
+        "undefined"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "value"
+          ],
+          [
+           "null"
+          ]
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          "object"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            false
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "&&",
+            [
+             "&&",
+             [
+              "&&",
+              [
+               "&&",
+               [
+                "bin",
+                "in",
+                "code",
+                [
+                 "i",
+                 "value"
+                ]
+               ],
+               [
+                "bin",
+                "===",
+                [
+                 "typeof",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "value"
+                  ],
+                  "code"
+                 ]
+                ],
+                "number"
+               ]
+              ],
+              [
+               "bin",
+               "!==",
+               [
+                ".",
+                [
+                 "i",
+                 "value"
+                ],
+                "code"
+               ],
+               200
+              ]
+             ],
+             [
+              "bin",
+              "in",
+              "message",
+              [
+               "i",
+               "value"
+              ]
+             ]
+            ],
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "value"
+               ],
+               "message"
+              ]
+             ],
+             "string"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "helpers": [
+  {
+   "name": "isBachErrorBody",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "value",
+     "type": "unknown"
+    }
+   ],
+   "returns": "boolean",
+   "call": 5
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "BachError",
+   "failure": 0,
+   "invalid": {
+    "message": "Bach API returned invalid JSON",
+    "body": "text"
+   },
+   "invalidEmpty": {
+    "message": "Bach API returned invalid JSON",
+    "body": "text"
+   },
+   "notObject": {
+    "message": "Bach API returned invalid JSON",
+    "body": "json"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "BachError",
+   "message": "Bach API key is required. Pass apiKey or set BACH_API_KEY.",
+   "status": 401
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 60000,
+   "timesBody": true,
+   "lost": {
+    "name": "BachError",
+    "message": "Bach request failed: {reason}",
+    "status": 500
+   },
+   "late": {
+    "name": "BachError",
+    "message": "Bach request timed out",
+    "status": 408
+   },
+   "stopped": {
+    "name": "BachError",
+    "message": "Bach request aborted by caller",
+    "status": 499
+   },
+   "cut": {
+    "name": "BachError",
+    "message": "Bach request failed: {reason}",
+    "status": 500
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "bach",
+   "dotPath": "api.vdr.video.v2",
+   "method": "POST",
+   "fullUrl": "https://api-gen-na.bach.art/api/vdr/video/v2",
+   "docsUrl": "https://www.bach.art/api/docs/create_task",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "api.vdr.video.v2",
+   "example": {
+    "source": "bach/video-v2-i2v",
+    "payload": {
+     "model_name": "Bach-1.0-Pro",
+     "input": {
+      "task": "i2v",
+      "prompt": "He walks toward the camera down the centre of the soi, lower… <truncated 633 chars>",
+      "duration": 5,
+      "resolution": "480p",
+      "image_url": "https://raw.githubusercontent.com/justintanner/apicity/3523af7baf2a84e1c0d2ca32d0835fb9296e4733/tests/fixtures/stills/soi-wires.jpg"
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api-gen-na.bach.art/api/vdr/video/v2",
+    "base": 35,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "fails": 4,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "bach",
+   "dotPath": "api.vdr.video.v2.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api-gen-na.bach.art/api/vdr/video/v2/{taskId}",
+   "docsUrl": "https://www.bach.art/api/docs/query_task",
+   "pathParams": [
+    "taskId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.vdr.video.v2.retrieve",
+   "callShape": {
+    "provider": "bach",
+    "method": "GET",
+    "dotPath": "api.vdr.video.v2.retrieve",
+    "positional": [
+     {
+      "placeholder": "taskId",
+      "param": "taskId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api-gen-na.bach.art/api/vdr/video/v2/{taskId}",
+    "base": 35,
+    "path": {
+     "taskId": {
+      "from": "positional",
+      "name": "taskId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "fails": 4,
+    "errors": 0
+   }
+  }
+ ]
+}

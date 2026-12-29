@@ -1,0 +1,240 @@
+{
+  "testFiles": {
+    "run": 1050,
+    "withCalls": 1038,
+    "withoutCalls": 12,
+    "results": {
+      "passed": 1050
+    }
+  },
+  "tests": {
+    "results": {
+      "passed": 2273
+    },
+    "repeatedNames": [
+      {
+        "name": "tests/integration/polymarket-clob-auth-structure.test.ts > polymarket clob authenticated structure > rejects malformed builder codes before fetching metadata",
+        "times": 3
+      }
+    ]
+  },
+  "calls": {
+    "total": 7894,
+    "nested": 1,
+    "outsideTests": 0,
+    "withPinnedClockOrRandom": 32,
+    "byProvider": {
+      "agnes": 127,
+      "alibaba": 158,
+      "anthropic": 9,
+      "b2": 11,
+      "bach": 41,
+      "binance": 87,
+      "dolthub": 19,
+      "dropbox": 15,
+      "elevenlabs": 182,
+      "endless": 2,
+      "fal": 646,
+      "firecrawl": 4,
+      "fireworks": 47,
+      "flow2api": 15,
+      "free-media-upload": 10,
+      "google": 23,
+      "googleflow": 43,
+      "kie": 1929,
+      "kimicoding": 7,
+      "machgen": 580,
+      "meta": 6,
+      "nunchux": 504,
+      "omkar": 2,
+      "openai": 55,
+      "openf1": 41,
+      "polymarket": 88,
+      "quo": 1,
+      "s3": 39,
+      "simplefunctions": 88,
+      "telegram": 20,
+      "thesportsdb": 19,
+      "tiktok-creative-center": 1,
+      "wavespeed": 2823,
+      "x": 12,
+      "xai": 228,
+      "youtube": 9,
+      "zaicoding": 3
+    },
+    "outcomes": {
+      "error": 337,
+      "ok": 7557
+    },
+    "returnedTheRecordedAnswer": 7157,
+    "runDependentValuesReplaced": {
+      "jti": 1,
+      "now": 9,
+      "otp": 524
+    },
+    "streams": {
+      "done": 20,
+      "open": 1,
+      "unread": 2
+    }
+  },
+  "clients": {
+    "total": 2344,
+    "byFactory": {
+      "createAgnes": 4,
+      "createAlibaba": 24,
+      "createAnthropic": 6,
+      "createB2": 2,
+      "createBach": 4,
+      "createBinance": 22,
+      "createDoltHub": 19,
+      "createDropbox": 4,
+      "createElevenLabs": 59,
+      "createEndless": 2,
+      "createFal": 875,
+      "createFirecrawl": 4,
+      "createFireworks": 59,
+      "createFlow2Api": 15,
+      "createFreeMediaUpload": 10,
+      "createGoogle": 19,
+      "createGoogleFlow": 11,
+      "createKie": 273,
+      "createKimiCoding": 7,
+      "createMachGen": 87,
+      "createMeta": 2,
+      "createNunchux": 31,
+      "createOmkar": 2,
+      "createOpenAi": 44,
+      "createOpenF1": 41,
+      "createPolymarket": 56,
+      "createQuo": 2,
+      "createS3": 7,
+      "createSimpleFunctions": 41,
+      "createTelegram": 4,
+      "createTheSportsDB": 10,
+      "createTiktokCreativeCenter": 1,
+      "createWaveSpeed": 412,
+      "createX": 8,
+      "createXai": 165,
+      "createYouTube": 9,
+      "createZaiCoding": 3
+    }
+  },
+  "markers": {
+    "clientOptions": {
+      "$fn": 351,
+      "$undefined": 23
+    },
+    "arguments": {
+      "$blob (base64)": 28,
+      "$blob (path)": 86,
+      "$blob (zeros)": 22,
+      "$bytes (path)": 1,
+      "$otp": 262,
+      "$text (path)": 109,
+      "$text (zeros)": 11,
+      "$undefined": 5
+    },
+    "outcomes": {
+      "$asyncIterable": 23,
+      "$bytes (base64)": 6,
+      "$bytes (digest only)": 21,
+      "$fn": 2,
+      "$headers": 1,
+      "$responder": 7157,
+      "$undefined": 261
+    }
+  },
+  "endpoints": {
+    "mapped": 7885,
+    "unmapped": 9,
+    "byKind": {
+      "alias": 319,
+      "endpoint": 7566,
+      "helper": 3,
+      "variant": 6
+    },
+    "unmappedAccessPaths": [
+      {
+        "function": "fireworks inference.v1.audio.transcriptions.streaming (helper)",
+        "count": 3
+      },
+      {
+        "function": "alibaba post.stream.compatibleMode.v1.chat.completions (variant)",
+        "count": 1
+      },
+      {
+        "function": "fireworks post.stream.inference.v1.chat.completions (variant)",
+        "count": 1
+      },
+      {
+        "function": "fireworks post.stream.inference.v1.completions (variant)",
+        "count": 1
+      },
+      {
+        "function": "fireworks post.stream.inference.v1.messages (variant)",
+        "count": 1
+      },
+      {
+        "function": "kimicoding post.stream.coding.v1.chat.completions (variant)",
+        "count": 1
+      },
+      {
+        "function": "kimicoding post.stream.coding.v1.messages (variant)",
+        "count": 1
+      }
+    ],
+    "collisions": [
+      {
+        "provider": "binance",
+        "accessPath": "dapi.v1.ping",
+        "endpoints": [
+          "GET dapi.v1.ping",
+          "GET public.coinMFutures.dapi.v1.ping"
+        ],
+        "calls": 1
+      }
+    ]
+  },
+  "inputs": {
+    "recoveredExactly": 7883,
+    "recoveredWithNote": 0,
+    "recoveredAgainstVariantOf": 6,
+    "recoveredAgainstLegacyOf": 0,
+    "notRecovered": 5,
+    "notes": [
+      {
+        "note": "variant: recovered against the endpoint named in variantOf",
+        "count": 6
+      },
+      {
+        "note": "none: the function is not a catalog endpoint",
+        "count": 3
+      },
+      {
+        "note": "none: bindArguments does not pass an empty object on as the body",
+        "count": 2
+      }
+    ]
+  },
+  "exchanges": {
+    "attributed": 7492,
+    "unattributed": 40,
+    "attributedWithoutAnswer": 0,
+    "callsWithNone": 403,
+    "callsWithOne": 7489,
+    "callsWithMoreThanOne": 2,
+    "checkedAgainstRecordings": {
+      "found": 7532,
+      "differs": 0,
+      "missing": 0,
+      "unanswered": 0
+    }
+  },
+  "recordings": {
+    "total": 1248,
+    "usedByCalls": 1248,
+    "notUsedByCalls": 0,
+    "unused": []
+  }
+}

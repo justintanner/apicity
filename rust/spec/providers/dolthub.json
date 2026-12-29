@@ -1,0 +1,3518 @@
+{
+ "provider": "dolthub",
+ "package": "@apicity/dolthub",
+ "factory": "createDoltHub",
+ "envVar": "DOLTHUB_API_KEY",
+ "optionKey": "apiToken",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "tree": [
+  {
+   "path": "v1alpha1",
+   "callable": false,
+   "children": 5
+  },
+  {
+   "path": "v1alpha1.sql",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "v1alpha1.sql.read",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.sql.write",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.sql.writePoll",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.database",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1alpha1.database.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.branches",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1alpha1.branches.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.branches.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.pulls",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "v1alpha1.pulls.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.pulls.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.pulls.get",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.pulls.merge",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1alpha1.user",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1alpha1.user.get",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.v2",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "api.v2.databases",
+   "callable": false,
+   "children": 5
+  },
+  {
+   "path": "api.v2.databases.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.branches",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "api.v2.databases.branches.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.branches.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.pulls",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "api.v2.databases.pulls.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.pulls.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.pulls.get",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.pulls.merge",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.forks",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.v2.databases.forks.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.sql",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "api.v2.databases.sql.read",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.databases.sql.write",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.operations",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.v2.operations.get",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v2.user",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.v2.user.get",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "orNull": [
+      "i",
+      "#1"
+     ],
+     "v2Error": [
+      "i",
+      "#2"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "()",
+       [
+        "i",
+        "v2Error"
+       ],
+       [
+        [
+         ".",
+         [
+          "i",
+          "answer"
+         ],
+         "status"
+        ],
+        [
+         "()",
+         [
+          "i",
+          "orNull"
+         ],
+         [
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "DoltHubError": [
+      "i",
+      "#3"
+     ],
+     "v2ProblemDetails": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ],
+            [
+             "k",
+             "title",
+             [
+              "i",
+              "title"
+             ],
+             null
+            ],
+            [
+             "k",
+             "detail",
+             [
+              "i",
+              "detail"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "v2ProblemDetails"
+           ],
+           [
+            [
+             "i",
+             "body"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "summary"
+          ],
+          [
+           "??",
+           [
+            "i",
+            "detail"
+           ],
+           [
+            "i",
+            "title"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           "?:",
+           [
+            "i",
+            "summary"
+           ],
+           [
+            "t",
+            "DoltHub API error ",
+            [
+             [
+              [
+               "i",
+               "status"
+              ],
+              ": "
+             ],
+             [
+              [
+               "i",
+               "summary"
+              ],
+              ""
+             ]
+            ]
+           ],
+           [
+            "t",
+            "DoltHub API error: ",
+            [
+             [
+              [
+               "i",
+               "status"
+              ],
+              ""
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "DoltHubError"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "o",
+           [
+            [
+             "p",
+             "code",
+             [
+              "i",
+              "code"
+             ]
+            ],
+            [
+             "p",
+             "title",
+             [
+              "i",
+              "title"
+             ]
+            ],
+            [
+             "p",
+             "detail",
+             [
+              "i",
+              "detail"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "details"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "DoltHubError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "?.",
+          [
+           "i",
+           "details"
+          ],
+          "code"
+         ]
+        ],
+        [
+         "p",
+         "title",
+         [
+          "?.",
+          [
+           "i",
+           "details"
+          ],
+          "title"
+         ]
+        ],
+        [
+         "p",
+         "detail",
+         [
+          "?.",
+          [
+           "i",
+           "details"
+          ],
+          "detail"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            "i",
+            "body"
+           ]
+          ],
+          "object"
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          []
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "b"
+          ],
+          [
+           "i",
+           "body"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "status",
+           [
+            "?:",
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "b"
+               ],
+               "status"
+              ]
+             ],
+             "number"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "b"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "undefined"
+            ]
+           ]
+          ],
+          [
+           "p",
+           "code",
+           [
+            "?:",
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "b"
+               ],
+               "code"
+              ]
+             ],
+             "string"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "b"
+             ],
+             "code"
+            ],
+            [
+             "i",
+             "undefined"
+            ]
+           ]
+          ],
+          [
+           "p",
+           "title",
+           [
+            "?:",
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "b"
+               ],
+               "title"
+              ]
+             ],
+             "string"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "b"
+             ],
+             "title"
+            ],
+            [
+             "i",
+             "undefined"
+            ]
+           ]
+          ],
+          [
+           "p",
+           "detail",
+           [
+            "?:",
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "b"
+               ],
+               "detail"
+              ]
+             ],
+             "string"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "b"
+             ],
+             "detail"
+            ],
+            [
+             "i",
+             "undefined"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "DoltHubError": [
+      "i",
+      "#3"
+     ],
+     "formatErrorMessage": [
+      "i",
+      "#6"
+     ],
+     "orNull": [
+      "i",
+      "#1"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "formatErrorMessage"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "DoltHubError"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "i",
+            "body"
+           ]
+          ],
+          "object"
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "b"
+             ],
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            ".",
+            [
+             "i",
+             "b"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "DoltHub API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   "i",
+                   "b"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            "?.",
+            [
+             ".",
+             [
+              "i",
+              "b"
+             ],
+             "error"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "DoltHub API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "b"
+                   ],
+                   "error"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "t",
+         "DoltHub API error: ",
+         [
+          [
+           [
+            "i",
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "DoltHubError",
+   "failure": 0,
+   "invalid": {
+    "message": "DoltHub request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "DoltHub request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  },
+  {
+   "name": "DoltHubError",
+   "failure": 5,
+   "invalid": {
+    "message": "DoltHub request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "DoltHub request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'owner')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'owner')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'database')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'database')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'id')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "DoltHubError",
+    "message": "DoltHub request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "DoltHubError",
+    "message": "DoltHub request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "DoltHubError",
+    "body": null,
+    "message": "DoltHub API error: {status}"
+   },
+   "stopped": {
+    "name": "DoltHubError",
+    "message": "DoltHub request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "DoltHubError",
+    "message": "DoltHub request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.create",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.create",
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v2/databases",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "pick": [
+      "owner",
+      "name",
+      "visibility",
+      "description"
+     ]
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.forks.create",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/forks",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.forks.create",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "api.v2.databases.forks.create",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/forks",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "fields": [
+      {
+       "name": "owner",
+       "path": [
+        "newOwner"
+       ]
+      }
+     ]
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "unwrap": [
+     "data"
+    ],
+    "unwrapFallback": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.branches.create",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/branches",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.branches.create",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "api.v2.databases.branches.create",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/branches",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "pick": [
+      "name",
+      "from"
+     ]
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.branches.list",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/branches{query}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.branches.list",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "api.v2.databases.branches.list",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/branches",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "page_token",
+      "path": [
+       "pageToken"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.pulls.list",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls{query}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.pulls.list",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "api.v2.databases.pulls.list",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "page_token",
+      "path": [
+       "pageToken"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.pulls.create",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.pulls.create",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "api.v2.databases.pulls.create",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "fields": [
+      {
+       "name": "title",
+       "path": [
+        "title"
+       ]
+      },
+      {
+       "name": "description",
+       "path": [
+        "description"
+       ]
+      },
+      {
+       "name": "from_branch",
+       "fields": [
+        {
+         "name": "database",
+         "fields": [
+          {
+           "name": "owner",
+           "path": [
+            "from_branch",
+            "database",
+            "owner"
+           ]
+          },
+          {
+           "name": "name",
+           "path": [
+            "from_branch",
+            "database",
+            "name"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "branch_name",
+         "path": [
+          "from_branch",
+          "branch_name"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "to_branch",
+       "fields": [
+        {
+         "name": "database",
+         "fields": [
+          {
+           "name": "owner",
+           "path": [
+            "to_branch",
+            "database",
+            "owner"
+           ]
+          },
+          {
+           "name": "name",
+           "path": [
+            "to_branch",
+            "database",
+            "name"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "branch_name",
+         "path": [
+          "to_branch",
+          "branch_name"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "from_branch"
+      ]
+     ],
+     "kinds": [
+      "null"
+     ],
+     "error": 2
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "from_branch"
+      ]
+     ],
+     "kinds": [
+      "undefined"
+     ],
+     "error": 3
+    },
+    {
+     "cause": "noField",
+     "fields": [
+      [
+       "from_branch",
+       "database"
+      ]
+     ],
+     "error": 0
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "to_branch"
+      ]
+     ],
+     "kinds": [
+      "null"
+     ],
+     "error": 2
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "to_branch"
+      ]
+     ],
+     "kinds": [
+      "undefined"
+     ],
+     "error": 3
+    },
+    {
+     "cause": "noField",
+     "fields": [
+      [
+       "to_branch",
+       "database"
+      ]
+     ],
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.pulls.get",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls/{pullNumber}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database",
+    "pull_number"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.pulls.get",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "api.v2.databases.pulls.get",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     },
+     {
+      "placeholder": "pullNumber",
+      "property": "pull_number"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls/{pullNumber}",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     },
+     "pullNumber": {
+      "from": "field",
+      "path": [
+       "pull_number"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.pulls.merge",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls/{pullNumber}/merge",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database",
+    "pullNumber"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.pulls.merge",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "api.v2.databases.pulls.merge",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     },
+     {
+      "placeholder": "pullNumber",
+      "property": "pullNumber"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls/{pullNumber}/merge",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     },
+     "pullNumber": {
+      "from": "field",
+      "path": [
+       "pullNumber"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "unwrap": [
+     "data"
+    ],
+    "unwrapFallback": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.sql.read",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/sql{query}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.sql.read",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "api.v2.databases.sql.read",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/sql",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "ref",
+      "path": [
+       "ref"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "q",
+      "path": [
+       "query"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "unwrap": [
+     "data"
+    ],
+    "unwrapFallback": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.databases.sql.write",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/sql-writes",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.databases.sql.write",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "api.v2.databases.sql.write",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v2/databases/{owner}/{database}/sql-writes",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "fields": [
+      {
+       "name": "from_branch",
+       "path": [
+        "fromBranch"
+       ]
+      },
+      {
+       "name": "to_branch",
+       "path": [
+        "toBranch"
+       ]
+      },
+      {
+       "name": "q",
+       "path": [
+        "query"
+       ]
+      }
+     ]
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "unwrap": [
+     "data"
+    ],
+    "unwrapFallback": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.operations.get",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v2/operations/{operationId}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/operations",
+   "pathParams": [],
+   "requestParams": [
+    "id"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.operations.get",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "api.v2.operations.get",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "operationId",
+      "property": "id"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v2/operations/{operationId}",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "operationId": {
+      "from": "field",
+      "path": [
+       "id"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 4
+    },
+    {
+     "cause": "nullRequest",
+     "error": 5
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "unwrap": [
+     "data"
+    ],
+    "unwrapFallback": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "api.v2.user.get",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v2/user",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/v2/user",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.v2.user.get",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "api.v2.user.get",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v2/user",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "unwrap": [
+     "data"
+    ],
+    "unwrapFallback": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.branches.create",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/branches",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.branches.create",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "v1alpha1.branches.create",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/branches",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "pick": [
+      "revisionType",
+      "revisionName",
+      "newBranchName"
+     ]
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.branches.list",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/branches",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.branches.list",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "v1alpha1.branches.list",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/branches",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.database.create",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/database",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/database",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.database.create",
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v1alpha1/database",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.pulls",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls/{pullId}",
+   "docsUrl": "",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database",
+    "pullId"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.pulls.get",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "v1alpha1.pulls",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     },
+     {
+      "placeholder": "pullId",
+      "property": "pullId"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls/{pullId}",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     },
+     "pullId": {
+      "from": "field",
+      "path": [
+       "pullId"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.pulls.create",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.pulls.create",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "v1alpha1.pulls.create",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "pick": [
+      "title",
+      "description",
+      "fromBranchOwnerName",
+      "fromBranchRepoName",
+      "fromBranchName",
+      "toBranchOwnerName",
+      "toBranchRepoName",
+      "toBranchName"
+     ]
+    },
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.pulls.list",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls{query}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.pulls.list",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "v1alpha1.pulls.list",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "pageToken",
+      "path": [
+       "pageToken"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "filterByState",
+      "path": [
+       "filterByState"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "filterByReviewStatus",
+      "path": [
+       "filterByReviewStatus"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "query",
+      "path": [
+       "query"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.pulls.merge",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls/{pullId}/merge",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/database",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database",
+    "pullId"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.pulls.merge",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "v1alpha1.pulls.merge",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     },
+     {
+      "placeholder": "pullId",
+      "property": "pullId"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls/{pullId}/merge",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     },
+     "pullId": {
+      "from": "field",
+      "path": [
+       "pullId"
+      ],
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.sql.read",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}{refPath}{query}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/sql",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database",
+    "ref"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.sql.read",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "v1alpha1.sql.read",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     },
+     {
+      "placeholder": "refPath",
+      "property": "ref"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}{refPath}",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     },
+     "refPath": {
+      "from": "field",
+      "path": [
+       "ref"
+      ],
+      "encode": "raw",
+      "prefix": "/"
+     }
+    },
+    "query": [
+     {
+      "name": "q",
+      "path": [
+       "query"
+      ],
+      "array": "text",
+      "sendsNull": true
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.sql.write",
+   "method": "POST",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/write/{fromBranch}/{toBranch}{query}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/sql",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database",
+    "fromBranch",
+    "toBranch"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.sql.write",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "POST",
+    "dotPath": "v1alpha1.sql.write",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     },
+     {
+      "placeholder": "fromBranch",
+      "property": "fromBranch"
+     },
+     {
+      "placeholder": "toBranch",
+      "property": "toBranch"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/write/{fromBranch}/{toBranch}",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     },
+     "fromBranch": {
+      "from": "field",
+      "path": [
+       "fromBranch"
+      ],
+      "encode": "component"
+     },
+     "toBranch": {
+      "from": "field",
+      "path": [
+       "toBranch"
+      ],
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "q",
+      "path": [
+       "query"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.sql.writePoll",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/write{query}",
+   "docsUrl": "https://www.dolthub.com/docs/products/dolthub/api/sql",
+   "pathParams": [],
+   "requestParams": [
+    "owner",
+    "database"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.sql.writePoll",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "v1alpha1.sql.writePoll",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "owner",
+      "property": "owner"
+     },
+     {
+      "placeholder": "database",
+      "property": "database"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v1alpha1/{owner}/{database}/write",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "path": {
+     "owner": {
+      "from": "field",
+      "path": [
+       "owner"
+      ],
+      "encode": "component"
+     },
+     "database": {
+      "from": "field",
+      "path": [
+       "database"
+      ],
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "operationName",
+      "path": [
+       "operationName"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "dolthub",
+   "dotPath": "v1alpha1.user",
+   "method": "GET",
+   "fullUrl": "https://www.dolthub.com/api/v1alpha1/user",
+   "docsUrl": "",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1alpha1.user.get",
+   "callShape": {
+    "provider": "dolthub",
+    "method": "GET",
+    "dotPath": "v1alpha1.user",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.dolthub.com/api/v1alpha1/user",
+    "base": 23,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "token {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  }
+ ]
+}

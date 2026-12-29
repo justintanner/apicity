@@ -1,0 +1,13 @@
+{"headers":{"authorization":"Authorization","content-type":"Content-Type"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"BachError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2}]},
+"constants":{},
+"lazy":[],
+"callbacks":{},
+"members":{},
+"exports":{"index":["BachVideoAspectRatioSchema","BachVideoModelSchema","BachVideoReferenceInputSchema","BachVideoReferenceInputTypeSchema","BachVideoResolutionSchema","BachVideoTaskModeSchema","BachVideoTaskTypeSchema","BachVideoV2InputSchema","BachVideoV2RequestObjectSchema","BachVideoV2RequestSchema"],"zod":["BachVideoAspectRatioSchema","BachVideoModelSchema","BachVideoReferenceInputSchema","BachVideoReferenceInputTypeSchema","BachVideoResolutionSchema","BachVideoTaskModeSchema","BachVideoTaskTypeSchema","BachVideoV2InputSchema","BachVideoV2RequestObjectSchema","BachVideoV2RequestSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

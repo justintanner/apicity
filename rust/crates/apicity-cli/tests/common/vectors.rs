@@ -1,0 +1,377 @@
+//! Every endpoint both CLIs know, as a call: the inputs are the ones the
+//! request vectors in `rust/spec/vectors` were recorded with.
+
+use std::io::Read;
+use std::path::PathBuf;
+
+use apicity_core::EndpointSpec;
+use indexmap::{IndexMap, IndexSet};
+use serde_json::{json, Value};
+
+use super::calls::endpoint_of;
+use super::server::{Answer, Pace};
+use super::sweep::Swept;
+use super::{case, repo_root, Case};
+
+/// Fake credentials for every provider, so every endpoint gets as far as
+/// sending its request.
+pub fn with_credentials(case: Case, provider: &str) -> Case {
+    let spec = apicity_spec::provider(provider).expect("a provider of the spec");
+    match provider {
+        "s3" => case
+            .env("S3_ACCESS_KEY_ID", "AKIAFAKE")
+            .env("S3_SECRET_ACCESS_KEY", "fake/secret")
+            .env("S3_ENDPOINT", "{server}"),
+        "b2" => case
+            .env("B2_ACCESS_KEY_ID", "AKIAFAKE")
+            .env("B2_SECRET_ACCESS_KEY", "fake/secret")
+            .env("B2_REGION", "us-west-004")
+            .env("B2_ENDPOINT", "{server}"),
+        "polymarket" => case
+            .env(
+                "POLYMARKET_CLOB_API_KEY",
+                "00000000-0000-0000-0000-000000000001",
+            )
+            .env("POLYMARKET_CLOB_API_SECRET", "c2VjcmV0LXNlY3JldC1zZWNyZXQ=")
+            .env("POLYMARKET_CLOB_API_PASSPHRASE", "passphrase")
+            // The well-known first test account of every Ethereum tool.
+            .env(
+                "POLYMARKET_ADDRESS",
+                "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            )
+            .env(
+                "POLYMARKET_PRIVATE_KEY",
+                "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+            )
+            .env("POLYMARKET_SIGNATURE_TYPE", "0"),
+        _ if spec.env_var.is_empty() => case,
+        _ => case.env(&spec.env_var, "test-key"),
+    }
+}
+
+/// Signed headers carry the time of the call; everything else is compared.
+pub fn loose_headers(provider: &str) -> &'static [&'static str] {
+    match provider {
+        "s3" | "b2" => &["authorization"],
+        "polymarket" => &["poly_signature", "poly_timestamp"],
+        _ => &[],
+    }
+}
+
+/// A file in a recorded input is written as bytes; the CLI takes files only
+/// at declared arguments, so elsewhere its text stands in for it.
+fn without_blobs(value: &Value) -> Value {
+    match value {
+        Value::Object(map) if map.contains_key("$blob") => Value::String("file text".to_string()),
+        Value::Object(map) => Value::Object(
+            map.iter()
+                .map(|(key, item)| (key.clone(), without_blobs(item)))
+                .collect(),
+        ),
+        Value::Array(items) => Value::Array(items.iter().map(without_blobs).collect()),
+        other => other.clone(),
+    }
+}
+
+fn vector_file(provider: &str) -> PathBuf {
+    repo_root().join(format!("rust/spec/vectors/{provider}.jsonl.gz"))
+}
+
+fn vector_lines(provider: &str) -> Vec<Value> {
+    let path = vector_file(provider);
+    let file = std::fs::File::open(&path)
+        .unwrap_or_else(|error| panic!("{} must be readable: {error}", path.display()));
+    let mut text = String::new();
+    flate2::read::GzDecoder::new(file)
+        .read_to_string(&mut text)
+        .expect("a vector file is gzipped text");
+    text.lines()
+        .map(|line| serde_json::from_str(line).expect("a vector is one JSON line"))
+        .collect()
+}
+
+fn text_of<'a>(vector: &'a Value, key: &str) -> &'a str {
+    vector[key].as_str().unwrap_or_default()
+}
+
+/// One vector for every endpoint of a provider: the one of this name, or the
+/// `full` one of an endpoint that has none of that name, as when the path is
+/// all it takes. Functions that are no endpoint have vectors too; the CLIs do
+/// not know them, so they are left out.
+fn one_for_each_endpoint(name: &str, provider: &str) -> Vec<Value> {
+    let mut chosen: IndexMap<(String, String), Value> = IndexMap::new();
+    for vector in vector_lines(provider) {
+        let (method, dot_path) = (text_of(&vector, "method"), text_of(&vector, "dotPath"));
+        if apicity_spec::endpoint(provider, method, dot_path).is_none() {
+            continue;
+        }
+        let key = (method.to_string(), dot_path.to_string());
+        let is_wanted = text_of(&vector, "name") == name;
+        let is_stand_in = text_of(&vector, "name") == "full" && !chosen.contains_key(&key);
+        if is_wanted || is_stand_in {
+            chosen.insert(key, vector);
+        }
+    }
+    chosen.into_values().collect()
+}
+
+/// The command line that gives an endpoint a vector's input.
+pub fn command_line(vector: &Value) -> Case {
+    let mut call = case(&[
+        text_of(vector, "provider"),
+        text_of(vector, "dotPath"),
+        "--method",
+        text_of(vector, "method"),
+        "--base-url",
+        "{server}",
+    ]);
+    let input = &vector["input"];
+    for (name, value) in input["positional"].as_object().into_iter().flatten() {
+        call = call.arg(&format!("--{name}={}", value.as_str().unwrap_or_default()));
+    }
+    match input.get("body") {
+        Some(body) => call.arg("--data").arg(&without_blobs(body).to_string()),
+        None => call,
+    }
+}
+
+/// The same with a fake key in the environment.
+pub fn command_with_key(vector: &Value) -> Case {
+    with_credentials(command_line(vector), text_of(vector, "provider"))
+}
+
+/// The vector's call with its path arguments and no request at all.
+pub fn without_request(vector: &Value) -> Value {
+    let mut bare = vector.clone();
+    if let Some(input) = bare["input"].as_object_mut() {
+        input.shift_remove("body");
+    }
+    bare
+}
+
+/// The vector's call with its path arguments and `null` for a request.
+pub fn with_null_request(vector: &Value) -> Value {
+    let mut empty = without_request(vector);
+    empty["input"]["body"] = Value::Null;
+    empty
+}
+
+/// The body of a provider's vectors of this name, with its endpoint.
+pub fn bodies_named(name: &str, provider: &str) -> Vec<(&'static EndpointSpec, Value)> {
+    vector_lines(provider)
+        .iter()
+        .filter(|vector| text_of(vector, "name") == name)
+        .filter_map(|vector| {
+            let body = without_blobs(vector["input"].get("body")?);
+            let (method, dot_path) = (text_of(vector, "method"), text_of(vector, "dotPath"));
+            let (_, endpoint) = apicity_spec::endpoint(provider, method, dot_path)?;
+            Some((endpoint, body))
+        })
+        .collect()
+}
+
+/// Every endpoint, called with its vector of this name; the `n`th call is
+/// answered with the `n`th of `answers`, over and over.
+pub fn calls_named(name: &str, answers: &[Answer]) -> Vec<Swept> {
+    calls_from(name, answers, command_with_key)
+}
+
+/// The same, with the command line a vector becomes left to the caller.
+pub fn calls_from(name: &str, answers: &[Answer], command: fn(&Value) -> Case) -> Vec<Swept> {
+    apicity_spec::provider_names()
+        .flat_map(|provider| {
+            one_for_each_endpoint(name, provider)
+                .into_iter()
+                .map(|vector| (command(&vector), provider))
+                .collect::<Vec<_>>()
+        })
+        .zip(answers.iter().cycle())
+        .map(|((case, provider), answer)| Swept {
+            case,
+            answer: answer.clone(),
+            loose_headers: loose_headers(provider),
+        })
+        .collect()
+}
+
+/// The first `most` calls of each provider.
+pub fn first_of_each_provider(calls: Vec<Swept>, most: usize) -> Vec<Swept> {
+    let mut taken: IndexMap<String, usize> = IndexMap::new();
+    let is_wanted = |call: &Swept| {
+        let count = taken.entry(call.case.args[0].clone()).or_default();
+        *count += 1;
+        *count <= most
+    };
+    calls.into_iter().filter(is_wanted).collect()
+}
+
+/// One call for every way a provider's failures are read: its endpoints share
+/// a few.
+pub fn one_of_each_reader(calls: Vec<Swept>) -> Vec<Swept> {
+    let mut taken: IndexSet<String> = IndexSet::new();
+    let is_new = |call: &Swept| {
+        let response = endpoint_of(&call.case).and_then(|endpoint| endpoint.response);
+        let rules = response.map(|response| (response.errors, response.fails));
+        taken.insert(format!("{} {rules:?}", call.case.args[0]))
+    };
+    calls.into_iter().filter(is_new).collect()
+}
+
+/// Every field some package looks for in the JSON of a failure, by its path.
+/// `everyLookup` in `rust/migrate/lib/lookups.mjs` finds them. Two in one
+/// line only count together.
+const EXPLAINING_FIELDS: [&str; 28] = [
+    "code",
+    "code message",
+    "data.code",
+    "description",
+    "detail",
+    "detail.0.msg",
+    "detail.code detail.message",
+    "detail.message",
+    "detail.status",
+    "error",
+    "error detail",
+    "error.code",
+    "error.code error.message",
+    "error.docs_url",
+    "error.error_user_msg",
+    "error.errors.0.message",
+    "error.message",
+    "error.status",
+    "error.type",
+    "error_code",
+    "error_summary",
+    "errors.0.message",
+    "message",
+    "msg",
+    "status",
+    "success",
+    "title",
+    "type",
+];
+
+/// `value` with `text` at the path `keys`; a number is a place in a list.
+fn with_text_at(value: Value, keys: &[&str], text: &str) -> Value {
+    let Some((key, rest)) = keys.split_first() else {
+        return Value::String(text.to_string());
+    };
+    if key.parse::<usize>().is_ok() {
+        return Value::Array(vec![with_text_at(Value::Null, rest, text)]);
+    }
+    let mut fields = value.as_object().cloned().unwrap_or_default();
+    let inner = fields.shift_remove(*key).unwrap_or_default();
+    fields.insert(key.to_string(), with_text_at(inner, rest, text));
+    Value::Object(fields)
+}
+
+/// A failure that is explained in these fields and nowhere else.
+fn explained_in(paths: &str) -> Answer {
+    let body = paths.split(' ').fold(Value::Null, |body, path| {
+        let keys: Vec<&str> = path.split('.').collect();
+        with_text_at(body, &keys, &format!("words in {path}"))
+    });
+    Answer::status_json(400, &body.to_string())
+}
+
+/// Codes that are no HTTP status. A package can make its provider's code the
+/// status of the error, whatever it is.
+const ODD_CODES: [&str; 3] = ["-1", "1.5", "70000"];
+
+/// A failure a provider reports in a good answer.
+fn failed_with(code: &str) -> Answer {
+    Answer::json(&format!(
+        r#"{{"code":{code},"msg":"words in msg","data":null}}"#
+    ))
+}
+
+pub fn explained_answers() -> Vec<Answer> {
+    let explained = EXPLAINING_FIELDS.into_iter().map(explained_in);
+    explained
+        .chain(ODD_CODES.into_iter().map(failed_with))
+        .collect()
+}
+
+pub fn ordinary_answer() -> Answer {
+    Answer::json(r#"{"id":"x","ok":true,"n":[1,2.5]}"#)
+}
+
+const EVENTS: &str = "data: {\"a\":1}\n\ndata: {\"b\":2}\n\ndata: [DONE]\n\n";
+
+pub fn stream_answer(events: &str) -> Answer {
+    Answer::new(200, "text/event-stream", events.as_bytes())
+}
+
+/// Connections that break: before the answer, and within a result, a stream,
+/// an explained error and a plain one.
+pub fn broken_answers() -> Vec<Answer> {
+    vec![
+        ordinary_answer().pace(Pace::Dropped),
+        ordinary_answer().pace(Pace::BrokenOff),
+        stream_answer(EVENTS).pace(Pace::BrokenOff),
+        Answer::status_json(500, r#"{"error":{"message":"it broke down"}}"#).pace(Pace::BrokenOff),
+        Answer::new(429, "text/plain", b"slow down, please").pace(Pace::BrokenOff),
+    ]
+}
+
+/// What a call for a stream may be answered with.
+pub fn stream_answers() -> Vec<Answer> {
+    vec![
+        stream_answer(EVENTS),
+        stream_answer(EVENTS).pace(Pace::BrokenOff),
+        stream_answer("data: {\"a\":1}\n\ndata: {\"b\":"),
+        stream_answer("data: {\"a\":1}\n\ndata: {\"b\":2}\n\n"),
+        stream_answer("event: error\ndata: {\"error\":{\"message\":\"no\"}}\n\n"),
+        stream_answer(": ping\r\n\r\ndata: {\"a\":1}\r\n\r\ndata:[DONE]\r\n\r\n"),
+        stream_answer(""),
+        ordinary_answer(),
+        ordinary_answer().pace(Pace::BrokenOff),
+        Answer::status_json(500, r#"{"error":{"message":"it broke down"}}"#),
+        Answer::status_json(500, r#"{"error":{"message":"it broke down"}}"#).pace(Pace::BrokenOff),
+    ]
+}
+
+/// The vector's call, asking for a stream.
+pub fn with_stream(vector: &Value) -> Value {
+    let mut streaming = vector.clone();
+    if !streaming["input"]["body"].is_object() {
+        streaming["input"]["body"] = json!({});
+    }
+    streaming["input"]["body"]["stream"] = json!(true);
+    streaming
+}
+
+/// Whether the endpoint of a call can hand out its answer item by item.
+pub fn can_stream(call: &Swept) -> bool {
+    let response = endpoint_of(&call.case).and_then(|endpoint| endpoint.response);
+    response.is_some_and(|response| response.stream.is_some())
+}
+
+/// Answers no caller hopes for. Their number shares no factor with the
+/// usual size of a family of endpoints, so most providers meet each.
+pub fn unwelcome_answers() -> Vec<Answer> {
+    vec![
+        Answer::status_json(
+            400,
+            r#"{"error":{"message":"bad size","code":"invalid","type":"t"}}"#,
+        ),
+        Answer::status_json(401, r#"{"error":"bad key","message":"who are you"}"#),
+        Answer::status_json(
+            402,
+            r#"{"detail":{"status":"quota","message":"no credits left"}}"#,
+        ),
+        Answer::status_json(403, r#"{"code":403,"msg":"not allowed","data":null}"#),
+        Answer::new(404, "text/html", b"<html><body>Not Found</body></html>"),
+        Answer::status_json(
+            422,
+            r#"{"detail":[{"loc":["body","size"],"msg":"field required"}]}"#,
+        ),
+        Answer::status_json(429, r#"{"error":{"message":"slow down"}}"#).header("retry-after", "7"),
+        Answer::new(500, "", b""),
+        Answer::status_json(503, r#"["a","list"]"#),
+        Answer::new(200, "application/json", b"{\"cut\": "),
+        Answer::new(200, "text/plain", b"plain words"),
+        Answer::new(200, "application/json", b""),
+        Answer::status_json(200, r#"{"code":500,"msg":"inner failure","data":null}"#),
+    ]
+}

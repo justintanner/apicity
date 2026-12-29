@@ -1,0 +1,356 @@
+{
+  "name": "@apicity/rust-bindings",
+  "version": "0.34.4",
+  "private": true,
+  "description": "Apicity provider clients generated from the Rust runtime: one WebAssembly core, one module per provider.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    "./runtime": {
+      "types": "./runtime/core.d.ts",
+      "default": "./runtime/core.js"
+    },
+    "./cost": {
+      "types": "./cost/index.d.ts",
+      "default": "./cost/index.js"
+    },
+    "./har": {
+      "types": "./har/index.d.ts",
+      "default": "./har/index.js"
+    },
+    "./agnes": {
+      "types": "./agnes/index.d.ts",
+      "default": "./agnes/index.js"
+    },
+    "./agnes/zod": {
+      "types": "./agnes/zod.d.ts",
+      "default": "./agnes/zod.js"
+    },
+    "./alibaba": {
+      "types": "./alibaba/index.d.ts",
+      "default": "./alibaba/index.js"
+    },
+    "./alibaba/zod": {
+      "types": "./alibaba/zod.d.ts",
+      "default": "./alibaba/zod.js"
+    },
+    "./alibaba/realtime": {
+      "types": "./alibaba/realtime.d.ts",
+      "default": "./alibaba/realtime.js"
+    },
+    "./anthropic": {
+      "types": "./anthropic/index.d.ts",
+      "default": "./anthropic/index.js"
+    },
+    "./anthropic/zod": {
+      "types": "./anthropic/zod.d.ts",
+      "default": "./anthropic/zod.js"
+    },
+    "./b2": {
+      "types": "./b2/index.d.ts",
+      "default": "./b2/index.js"
+    },
+    "./b2/zod": {
+      "types": "./b2/zod.d.ts",
+      "default": "./b2/zod.js"
+    },
+    "./bach": {
+      "types": "./bach/index.d.ts",
+      "default": "./bach/index.js"
+    },
+    "./bach/zod": {
+      "types": "./bach/zod.d.ts",
+      "default": "./bach/zod.js"
+    },
+    "./binance": {
+      "types": "./binance/index.d.ts",
+      "default": "./binance/index.js"
+    },
+    "./binance/zod": {
+      "types": "./binance/zod.d.ts",
+      "default": "./binance/zod.js"
+    },
+    "./dolthub": {
+      "types": "./dolthub/index.d.ts",
+      "default": "./dolthub/index.js"
+    },
+    "./dolthub/zod": {
+      "types": "./dolthub/zod.d.ts",
+      "default": "./dolthub/zod.js"
+    },
+    "./dropbox": {
+      "types": "./dropbox/index.d.ts",
+      "default": "./dropbox/index.js"
+    },
+    "./dropbox/zod": {
+      "types": "./dropbox/zod.d.ts",
+      "default": "./dropbox/zod.js"
+    },
+    "./elevenlabs": {
+      "types": "./elevenlabs/index.d.ts",
+      "default": "./elevenlabs/index.js"
+    },
+    "./elevenlabs/zod": {
+      "types": "./elevenlabs/zod.d.ts",
+      "default": "./elevenlabs/zod.js"
+    },
+    "./elevenlabs/realtime": {
+      "types": "./elevenlabs/realtime.d.ts",
+      "default": "./elevenlabs/realtime.js"
+    },
+    "./endless": {
+      "types": "./endless/index.d.ts",
+      "default": "./endless/index.js"
+    },
+    "./endless/zod": {
+      "types": "./endless/zod.d.ts",
+      "default": "./endless/zod.js"
+    },
+    "./fal": {
+      "types": "./fal/index.d.ts",
+      "default": "./fal/index.js"
+    },
+    "./fal/zod": {
+      "types": "./fal/zod.d.ts",
+      "default": "./fal/zod.js"
+    },
+    "./fal/realtime": {
+      "types": "./fal/realtime.d.ts",
+      "default": "./fal/realtime.js"
+    },
+    "./firecrawl": {
+      "types": "./firecrawl/index.d.ts",
+      "default": "./firecrawl/index.js"
+    },
+    "./firecrawl/zod": {
+      "types": "./firecrawl/zod.d.ts",
+      "default": "./firecrawl/zod.js"
+    },
+    "./fireworks": {
+      "types": "./fireworks/index.d.ts",
+      "default": "./fireworks/index.js"
+    },
+    "./fireworks/zod": {
+      "types": "./fireworks/zod.d.ts",
+      "default": "./fireworks/zod.js"
+    },
+    "./flow2api": {
+      "types": "./flow2api/index.d.ts",
+      "default": "./flow2api/index.js"
+    },
+    "./flow2api/zod": {
+      "types": "./flow2api/zod.d.ts",
+      "default": "./flow2api/zod.js"
+    },
+    "./free-media-upload": {
+      "types": "./free-media-upload/index.d.ts",
+      "default": "./free-media-upload/index.js"
+    },
+    "./free-media-upload/zod": {
+      "types": "./free-media-upload/zod.d.ts",
+      "default": "./free-media-upload/zod.js"
+    },
+    "./google": {
+      "types": "./google/index.d.ts",
+      "default": "./google/index.js"
+    },
+    "./google/zod": {
+      "types": "./google/zod.d.ts",
+      "default": "./google/zod.js"
+    },
+    "./google/realtime": {
+      "types": "./google/realtime.d.ts",
+      "default": "./google/realtime.js"
+    },
+    "./googleflow": {
+      "types": "./googleflow/index.d.ts",
+      "default": "./googleflow/index.js"
+    },
+    "./googleflow/zod": {
+      "types": "./googleflow/zod.d.ts",
+      "default": "./googleflow/zod.js"
+    },
+    "./kie": {
+      "types": "./kie/index.d.ts",
+      "default": "./kie/index.js"
+    },
+    "./kie/zod": {
+      "types": "./kie/zod.d.ts",
+      "default": "./kie/zod.js"
+    },
+    "./kimicoding": {
+      "types": "./kimicoding/index.d.ts",
+      "default": "./kimicoding/index.js"
+    },
+    "./kimicoding/zod": {
+      "types": "./kimicoding/zod.d.ts",
+      "default": "./kimicoding/zod.js"
+    },
+    "./machgen": {
+      "types": "./machgen/index.d.ts",
+      "default": "./machgen/index.js"
+    },
+    "./machgen/zod": {
+      "types": "./machgen/zod.d.ts",
+      "default": "./machgen/zod.js"
+    },
+    "./meta": {
+      "types": "./meta/index.d.ts",
+      "default": "./meta/index.js"
+    },
+    "./meta/zod": {
+      "types": "./meta/zod.d.ts",
+      "default": "./meta/zod.js"
+    },
+    "./nunchux": {
+      "types": "./nunchux/index.d.ts",
+      "default": "./nunchux/index.js"
+    },
+    "./nunchux/zod": {
+      "types": "./nunchux/zod.d.ts",
+      "default": "./nunchux/zod.js"
+    },
+    "./omkar": {
+      "types": "./omkar/index.d.ts",
+      "default": "./omkar/index.js"
+    },
+    "./omkar/zod": {
+      "types": "./omkar/zod.d.ts",
+      "default": "./omkar/zod.js"
+    },
+    "./openai": {
+      "types": "./openai/index.d.ts",
+      "default": "./openai/index.js"
+    },
+    "./openai/zod": {
+      "types": "./openai/zod.d.ts",
+      "default": "./openai/zod.js"
+    },
+    "./openai/realtime": {
+      "types": "./openai/realtime.d.ts",
+      "default": "./openai/realtime.js"
+    },
+    "./openf1": {
+      "types": "./openf1/index.d.ts",
+      "default": "./openf1/index.js"
+    },
+    "./openf1/zod": {
+      "types": "./openf1/zod.d.ts",
+      "default": "./openf1/zod.js"
+    },
+    "./openligadb": {
+      "types": "./openligadb/index.d.ts",
+      "default": "./openligadb/index.js"
+    },
+    "./openligadb/zod": {
+      "types": "./openligadb/zod.d.ts",
+      "default": "./openligadb/zod.js"
+    },
+    "./polymarket": {
+      "types": "./polymarket/index.d.ts",
+      "default": "./polymarket/index.js"
+    },
+    "./polymarket/zod": {
+      "types": "./polymarket/zod.d.ts",
+      "default": "./polymarket/zod.js"
+    },
+    "./quo": {
+      "types": "./quo/index.d.ts",
+      "default": "./quo/index.js"
+    },
+    "./quo/zod": {
+      "types": "./quo/zod.d.ts",
+      "default": "./quo/zod.js"
+    },
+    "./s3": {
+      "types": "./s3/index.d.ts",
+      "default": "./s3/index.js"
+    },
+    "./s3/zod": {
+      "types": "./s3/zod.d.ts",
+      "default": "./s3/zod.js"
+    },
+    "./simplefunctions": {
+      "types": "./simplefunctions/index.d.ts",
+      "default": "./simplefunctions/index.js"
+    },
+    "./simplefunctions/zod": {
+      "types": "./simplefunctions/zod.d.ts",
+      "default": "./simplefunctions/zod.js"
+    },
+    "./telegram": {
+      "types": "./telegram/index.d.ts",
+      "default": "./telegram/index.js"
+    },
+    "./telegram/zod": {
+      "types": "./telegram/zod.d.ts",
+      "default": "./telegram/zod.js"
+    },
+    "./thesportsdb": {
+      "types": "./thesportsdb/index.d.ts",
+      "default": "./thesportsdb/index.js"
+    },
+    "./thesportsdb/zod": {
+      "types": "./thesportsdb/zod.d.ts",
+      "default": "./thesportsdb/zod.js"
+    },
+    "./tiktok-creative-center": {
+      "types": "./tiktok-creative-center/index.d.ts",
+      "default": "./tiktok-creative-center/index.js"
+    },
+    "./tiktok-creative-center/zod": {
+      "types": "./tiktok-creative-center/zod.d.ts",
+      "default": "./tiktok-creative-center/zod.js"
+    },
+    "./wavespeed": {
+      "types": "./wavespeed/index.d.ts",
+      "default": "./wavespeed/index.js"
+    },
+    "./wavespeed/zod": {
+      "types": "./wavespeed/zod.d.ts",
+      "default": "./wavespeed/zod.js"
+    },
+    "./x": {
+      "types": "./x/index.d.ts",
+      "default": "./x/index.js"
+    },
+    "./x/zod": {
+      "types": "./x/zod.d.ts",
+      "default": "./x/zod.js"
+    },
+    "./xai": {
+      "types": "./xai/index.d.ts",
+      "default": "./xai/index.js"
+    },
+    "./xai/zod": {
+      "types": "./xai/zod.d.ts",
+      "default": "./xai/zod.js"
+    },
+    "./xai/realtime": {
+      "types": "./xai/realtime.d.ts",
+      "default": "./xai/realtime.js"
+    },
+    "./youtube": {
+      "types": "./youtube/index.d.ts",
+      "default": "./youtube/index.js"
+    },
+    "./youtube/zod": {
+      "types": "./youtube/zod.d.ts",
+      "default": "./youtube/zod.js"
+    },
+    "./zaicoding": {
+      "types": "./zaicoding/index.d.ts",
+      "default": "./zaicoding/index.js"
+    },
+    "./zaicoding/zod": {
+      "types": "./zaicoding/zod.d.ts",
+      "default": "./zaicoding/zod.js"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}

@@ -1,0 +1,3 @@
+{
+"agnes-video-3.0-preview":{"kind":"perUnit","unit":"seconds","select":[{"name":"size","required":true}],"rates":{"1080P":0.08},"source":{"url":"https://wiki.agnes-ai.com/en/docs/pricing","asOf":"2026-12-12"}}
+}

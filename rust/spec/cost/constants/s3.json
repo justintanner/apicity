@@ -1,0 +1,3 @@
+{
+"S3_EXCLUSIONS":"S3 request-only estimate: storage, egress and non-AWS endpoints are excluded."
+}

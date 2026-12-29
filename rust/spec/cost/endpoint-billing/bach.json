@@ -1,0 +1,5 @@
+[
+{"at":2,"billing":{"kind":"free","reason":"Free video task status query; Bach's price page bills generated and reference video seconds only","source":{"url":"https://www.bach.art/api/docs/pricing","asOf":"2026-12-27"}},"rows":[["GET","api.vdr.video.v2.retrieve"]]},
+{"at":3,"billing":{"kind":"metered","unit":"seconds","reason":"Bach 1.0 Pro bills generated and reference video seconds by output resolution (480p $0.03/s, 1080p $0.12/s, 4k $0.24/s); reference images and audio are free.","source":{"url":"https://www.bach.art/api/docs/pricing","asOf":"2026-12-27"}},"rows":[["POST","api.vdr.video.v2"]]},
+{"at":116,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]}
+]

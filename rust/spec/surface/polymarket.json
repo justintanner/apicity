@@ -1,0 +1,13 @@
+{"headers":{"content-type":"Content-Type","poly_address":"POLY_ADDRESS","poly_api_key":"POLY_API_KEY","poly_nonce":"POLY_NONCE","poly_passphrase":"POLY_PASSPHRASE","poly_signature":"POLY_SIGNATURE","poly_timestamp":"POLY_TIMESTAMP"},
+"carrier":"object",
+"bare":"none",
+"forms":[],
+"errors":{"PolymarketError":[{"name":"status","at":0},{"name":"body","at":1,"fallback":null}]},
+"constants":{},
+"lazy":[],
+"callbacks":{"signer":"clobL2HeaderSigner"},
+"members":{},
+"exports":{"index":[],"zod":["PolymarketBytes32HexSchema","PolymarketClobBalanceAllowanceQuerySchema","PolymarketClobBatchPricesHistoryRequestSchema","PolymarketClobBuilderTradesQuerySchema","PolymarketClobCancelMarketOrdersRequestSchema","PolymarketClobCancelOrderRequestSchema","PolymarketClobCancelOrdersRequestSchema","PolymarketClobDropNotificationsQuerySchema","PolymarketClobHeartbeatRequestSchema","PolymarketClobL1HeadersSchema","PolymarketClobLiveActivityRequestSchema","PolymarketClobNotificationsQuerySchema","PolymarketClobOrderScoringQuerySchema","PolymarketClobOrderTypeSchema","PolymarketClobOrdersScoringQuerySchema","PolymarketClobOrdersScoringRequestSchema","PolymarketClobPlaceOrderRequestSchema","PolymarketClobPostOrderRequestSchema","PolymarketClobPostOrdersRequestSchema","PolymarketClobPriceHistoryIntervalSchema","PolymarketClobPricesBatchRequestSchema","PolymarketClobPricesQuerySchema","PolymarketClobRebatesCurrentQuerySchema","PolymarketClobRewardPercentagesQuerySchema","PolymarketClobRewardsCurrentQuerySchema","PolymarketClobRewardsMarketQuerySchema","PolymarketClobRewardsMultiMarketsQuerySchema","PolymarketClobRewardsUserMarketsQuerySchema","PolymarketClobRewardsUserQuerySchema","PolymarketClobRewardsUserTotalQuerySchema","PolymarketClobSideSchema","PolymarketClobSignatureTypeSchema","PolymarketClobSignedOrderSchema","PolymarketClobTokenBatchRequestSchema","PolymarketClobTokenIdsQuerySchema","PolymarketClobUserOrdersQuerySchema","PolymarketClobUserTradesQuerySchema","PolymarketOptionsSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

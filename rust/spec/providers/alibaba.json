@@ -1,0 +1,1694 @@
+{
+ "provider": "alibaba",
+ "package": "@apicity/alibaba",
+ "factory": "createAlibaba",
+ "envVar": "DASHSCOPE_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "tree": [
+  {
+   "path": "post",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "post.compatibleMode",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.compatibleMode.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.compatibleMode.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.compatibleMode.v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.stream",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.compatibleMode",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.compatibleMode.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.compatibleMode.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.compatibleMode.v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.v1.services",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.api.v1.services.aigc",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "post.api.v1.services.aigc.videoGeneration",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.v1.services.aigc.videoGeneration.videoSynthesis",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.api.v1.services.aigc.imageGeneration",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.v1.services.aigc.imageGeneration.generation",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.api.v1.services.aigc.multimodalGeneration",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.v1.services.aigc.multimodalGeneration.generation",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.api.v1.services.audio",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.v1.services.audio.tts",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.api.v1.services.audio.tts.speechSynthesizer",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.api.v1.services.audio.tts.customization",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.compatibleMode",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.compatibleMode.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.compatibleMode.v1.models",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.api.v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.api.v1.tasks",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.api.v1.uploads",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ws",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.apiWs",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.apiWs.v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "ws.apiWs.v1.inference",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ws.apiWs.v1.realtime",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "AlibabaError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "i",
+            "body"
+           ]
+          ],
+          "object"
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "if",
+           [
+            "bin",
+            "in",
+            "error",
+            [
+             "i",
+             "body"
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "err"
+                ],
+                [
+                 ".",
+                 [
+                  "i",
+                  "body"
+                 ],
+                 "error"
+                ]
+               ]
+              ]
+             ],
+             [
+              "if",
+              [
+               "bin",
+               "===",
+               [
+                "typeof",
+                [
+                 "?.",
+                 [
+                  "i",
+                  "err"
+                 ],
+                 "message"
+                ]
+               ],
+               "string"
+              ],
+              [
+               "blk",
+               [
+                [
+                 "var",
+                 [
+                  [
+                   [
+                    "i",
+                    "message"
+                   ],
+                   [
+                    "t",
+                    "Alibaba API error ",
+                    [
+                     [
+                      [
+                       "i",
+                       "status"
+                      ],
+                      ": "
+                     ],
+                     [
+                      [
+                       ".",
+                       [
+                        "i",
+                        "err"
+                       ],
+                       "message"
+                      ],
+                      ""
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "ret",
+                 [
+                  "?:",
+                  [
+                   "bin",
+                   "===",
+                   [
+                    "typeof",
+                    [
+                     ".",
+                     [
+                      "i",
+                      "err"
+                     ],
+                     "code"
+                    ]
+                   ],
+                   "string"
+                  ],
+                  [
+                   "o",
+                   [
+                    [
+                     "p",
+                     "message",
+                     [
+                      "i",
+                      "message"
+                     ]
+                    ],
+                    [
+                     "p",
+                     "code",
+                     [
+                      ".",
+                      [
+                       "i",
+                       "err"
+                      ],
+                      "code"
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "o",
+                   [
+                    [
+                     "p",
+                     "message",
+                     [
+                      "i",
+                      "message"
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              null
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "native"
+             ],
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            "&&",
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "native"
+               ],
+               "code"
+              ]
+             ],
+             "string"
+            ],
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "native"
+               ],
+               "message"
+              ]
+             ],
+             "string"
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "o",
+               [
+                [
+                 "p",
+                 "message",
+                 [
+                  "t",
+                  "Alibaba API error ",
+                  [
+                   [
+                    [
+                     "i",
+                     "status"
+                    ],
+                    ": "
+                   ],
+                   [
+                    [
+                     ".",
+                     [
+                      "i",
+                      "native"
+                     ],
+                     "code"
+                    ],
+                    ": "
+                   ],
+                   [
+                    [
+                     ".",
+                     [
+                      "i",
+                      "native"
+                     ],
+                     "message"
+                    ],
+                    ""
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "p",
+                 "code",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "native"
+                  ],
+                  "code"
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              ".",
+              [
+               "i",
+               "native"
+              ],
+              "message"
+             ]
+            ],
+            "string"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "o",
+               [
+                [
+                 "p",
+                 "message",
+                 [
+                  "t",
+                  "Alibaba API error ",
+                  [
+                   [
+                    [
+                     "i",
+                     "status"
+                    ],
+                    ": "
+                   ],
+                   [
+                    [
+                     ".",
+                     [
+                      "i",
+                      "native"
+                     ],
+                     "message"
+                    ],
+                    ""
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "message",
+           [
+            "t",
+            "Alibaba API error: ",
+            [
+             [
+              [
+               "i",
+               "status"
+              ],
+              ""
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "AlibabaError",
+   "failure": 0,
+   "invalid": {
+    "message": "Alibaba request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "Alibaba request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  },
+  {
+   "name": "AlibabaError",
+   "failure": 0
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Invalid URL",
+   "extra": {
+    "code": "ERR_INVALID_URL",
+    "input": "{value}"
+   }
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'action')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'action')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "AlibabaError",
+    "message": "Alibaba request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "AlibabaError",
+    "message": "Alibaba request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "stopped": {
+    "name": "AlibabaError",
+    "message": "Alibaba request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "AlibabaError",
+    "message": "Alibaba request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "alibaba",
+   "dotPath": "api.v1.services.aigc.imageGeneration.generation",
+   "method": "POST",
+   "fullUrl": "https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation",
+   "docsUrl": "",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.api.v1.services.aigc.imageGeneration.generation",
+   "example": {
+    "source": "alibaba/wan-image-t2i",
+    "payload": {
+     "model": "wan2.7-image-pro",
+     "input": {
+      "messages": [
+       {
+        "role": "user",
+        "content": [
+         {
+          "text": "A flower shop with exquisite windows, a beautiful wooden door, and flowers on display"
+         }
+        ]
+       }
+      ]
+     },
+     "parameters": {
+      "size": "2K",
+      "n": 1,
+      "watermark": false,
+      "thinking_mode": true
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation",
+    "base": 30,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-dashscope-async",
+      "value": "enable"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "api.v1.services.aigc.multimodalGeneration.generation",
+   "method": "POST",
+   "fullUrl": "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+   "docsUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.api.v1.services.aigc.multimodalGeneration.generation",
+   "example": {
+    "source": "alibaba/qwen-image-edit-single",
+    "payload": {
+     "model": "qwen-image-edit",
+     "input": {
+      "messages": [
+       {
+        "role": "user",
+        "content": [
+         {
+          "image": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250925/fpakfo/image36.webp"
+         },
+         {
+          "text": "Add a small red bird perched on the bicycle seat."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+    "base": 30,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "api.v1.services.aigc.videoGeneration.videoSynthesis",
+   "method": "POST",
+   "fullUrl": "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+   "docsUrl": "https://help.aliyun.com/zh/model-studio",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.api.v1.services.aigc.videoGeneration.videoSynthesis",
+   "example": {
+    "source": "alibaba/wan-3-0-video",
+    "payload": {
+     "model": "wan3.0-video",
+     "input": {
+      "prompt": "A red cube slowly rotates on a white table"
+     },
+     "parameters": {
+      "resolution": "480P",
+      "duration": 2
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+    "base": 30,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-dashscope-async",
+      "value": "enable"
+     },
+     {
+      "name": "x-dashscope-ossresourceresolve",
+      "value": "enable"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "api.v1.services.audio.tts.customization",
+   "method": "POST",
+   "fullUrl": "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/customization",
+   "docsUrl": "https://www.alibabacloud.com/help/en/model-studio/voice-clone-design-http-api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.api.v1.services.audio.tts.customization",
+   "example": {
+    "source": "alibaba/voice-enrollment-basic",
+    "payload": {
+     "model": "voice-enrollment",
+     "input": {
+      "action": "list_voice",
+      "prefix": "apicity",
+      "page_size": 10
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/customization",
+    "base": 30,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "api.v1.services.audio.tts.speechSynthesizer",
+   "method": "POST",
+   "fullUrl": "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+   "docsUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-tts-http-api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.api.v1.services.audio.tts.speechSynthesizer",
+   "example": {
+    "source": "alibaba/qwen-audio-3-1-tts-plus",
+    "payload": {
+     "model": "qwen-audio-3.1-tts-plus",
+     "input": {
+      "text": "Hello.",
+      "voice": "longanhuan_v3.1"
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+    "base": 30,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "api.v1.tasks",
+   "method": "GET",
+   "fullUrl": "https://dashscope.aliyuncs.com/api/v1/tasks/{taskId}",
+   "docsUrl": "https://help.aliyun.com/zh/model-studio",
+   "pathParams": [
+    "taskId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.api.v1.tasks",
+   "callShape": {
+    "provider": "alibaba",
+    "method": "GET",
+    "dotPath": "api.v1.tasks",
+    "positional": [
+     {
+      "placeholder": "taskId",
+      "param": "taskId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://dashscope.aliyuncs.com/api/v1/tasks/{taskId}",
+    "base": 30,
+    "baseMode": "origin",
+    "path": {
+     "taskId": {
+      "from": "positional",
+      "name": "taskId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "api.v1.uploads",
+   "method": "GET",
+   "fullUrl": "https://dashscope.aliyuncs.com/api/v1/uploads",
+   "docsUrl": "https://help.aliyun.com/zh/model-studio",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.api.v1.uploads",
+   "example": {
+    "source": "alibaba/uploads-policy",
+    "payload": {
+     "action": "getPolicy",
+     "model": "qwen-image-edit"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://dashscope.aliyuncs.com/api/v1/uploads",
+    "base": 30,
+    "baseMode": "origin",
+    "query": [
+     {
+      "name": "action",
+      "path": [
+       "action"
+      ],
+      "array": "text",
+      "always": true
+     },
+     {
+      "name": "model",
+      "path": [
+       "model"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    },
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "compatibleMode.v1.chat.completions",
+   "method": "POST",
+   "fullUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+   "docsUrl": "https://help.aliyun.com/zh/model-studio",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.compatibleMode.v1.chat.completions",
+   "example": {
+    "source": "alibaba/chat-hello",
+    "payload": {
+     "model": "qwen3-max",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say hello in one sentence."
+      }
+     ],
+     "temperature": 0,
+     "max_tokens": 64
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "base": 49,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "compatibleMode.v1.models",
+   "method": "GET",
+   "fullUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+   "docsUrl": "https://help.aliyun.com/zh/model-studio",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.compatibleMode.v1.models",
+   "callShape": {
+    "provider": "alibaba",
+    "method": "GET",
+    "dotPath": "compatibleMode.v1.models",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+    "base": 49,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "apiWs.v1.inference",
+   "method": "WS",
+   "fullUrl": "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
+   "docsUrl": "https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "ws.apiWs.v1.inference",
+   "http": null,
+   "transport": "websocket",
+   "session": "alibaba-inference"
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "apiWs.v1.realtime",
+   "method": "WS",
+   "fullUrl": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+   "docsUrl": "https://www.alibabacloud.com/help/en/model-studio/audio-realtime-websocket-access",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "ws.apiWs.v1.realtime",
+   "http": null,
+   "transport": "websocket",
+   "session": "alibaba-realtime"
+  }
+ ],
+ "functions": [
+  {
+   "provider": "alibaba",
+   "dotPath": "stream.compatibleMode.v1.chat.completions",
+   "method": "POST",
+   "fullUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+   "docsUrl": "https://help.aliyun.com/zh/model-studio",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.stream.compatibleMode.v1.chat.completions",
+   "example": {
+    "source": "alibaba/chat-hello",
+    "payload": {
+     "model": "qwen3-max",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say hello in one sentence."
+      }
+     ],
+     "temperature": 0,
+     "max_tokens": 64
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "base": 49,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "own",
+     "post": {
+      "stream": true
+     }
+    }
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "sse",
+    "stream": {
+     "data": "json",
+     "done": "[DONE]"
+    },
+    "errors": 1
+   }
+  }
+ ]
+}

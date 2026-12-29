@@ -1,0 +1,65 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/apicity-abi",
+  "crates/apicity-script",
+  "crates/apicity-check",
+  "crates/apicity-core",
+  "crates/apicity-spec",
+  "crates/apicity-transport",
+  "crates/apicity-har",
+  "crates/apicity-har-wasm",
+  "crates/apicity-cost",
+  "crates/apicity-cost-wasm",
+  "crates/apicity-node",
+  "crates/apicity-paygate",
+  "crates/apicity-cli",
+  "crates/apicity-codegen",
+  "crates/apicity-wasm",
+  "bindings/rust/apicity",
+  "crates/apicity-test",
+  "crates/apicity-vectors",
+]
+
+[workspace.package]
+version = "0.34.4"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/justintanner/apicity"
+rust-version = "1.88"
+
+[workspace.dependencies]
+apicity-abi = { path = "crates/apicity-abi" }
+apicity-script = { path = "crates/apicity-script" }
+apicity-check = { path = "crates/apicity-check" }
+apicity-core = { path = "crates/apicity-core" }
+apicity-spec = { path = "crates/apicity-spec" }
+apicity-transport = { path = "crates/apicity-transport" }
+apicity-har = { path = "crates/apicity-har" }
+apicity-cost = { path = "crates/apicity-cost" }
+apicity-node = { path = "crates/apicity-node" }
+apicity-paygate = { path = "crates/apicity-paygate" }
+apicity-vectors = { path = "crates/apicity-vectors" }
+serde = { version = "1", features = ["derive"] }
+# `float_roundtrip`: without it a number can be read one bit off, and an
+# order is then signed for another amount than the caller asked for.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+indexmap = { version = "2", features = ["serde"] }
+flate2 = "1"
+base64 = "0.22"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+getrandom = "0.2"
+ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
+
+[workspace.lints.clippy]
+# One error at most ends a call: its size costs nothing.
+result_large_err = "allow"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

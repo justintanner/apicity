@@ -1,0 +1,13 @@
+{"headers":{"authorization":"Authorization","content-type":"Content-Type"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"KimiCodingError":[{"name":"status","at":0},{"name":"body","at":1,"fallback":null}]},
+"constants":{"KIMI_CODING_MODELS":["k3","k3-256k","kimi-for-coding","kimi-for-coding-highspeed"],"KIMI_CODING_REASONING_EFFORTS":["low","high","max"]},
+"lazy":["POST stream.coding.v1.messages","POST stream.coding.v1.chat.completions"],
+"callbacks":{},
+"members":{},
+"exports":{"index":["KIMI_CODING_MODELS","KIMI_CODING_REASONING_EFFORTS"],"zod":["Base64ImageSourceSchema","ChatMessageSchema","ChatRequestSchema","ContentBlockSchema","CountTokensRequestSchema","EmbeddingRequestSchema","ImageContentBlockSchema","ImageSourceSchema","KimiCodingOptionsSchema","OpenAiChatCompletionRequestSchema","OpenAiChatContentPartSchema","OpenAiChatImageUrlPartSchema","OpenAiChatMessageSchema","OpenAiChatTextPartSchema","OpenAiChatToolCallSchema","OpenAiToolChoiceSchema","OpenAiToolFunctionSchema","OpenAiToolSchema","SystemPromptSchema","TextContentBlockSchema","ThinkingConfigSchema","ToolChoiceSchema","ToolResultContentBlockSchema","ToolSchema","ToolUseContentBlockSchema","UrlImageSourceSchema"]},
+"beside":{"createRateLimiter":"createRateLimiter","sseToIterable":"sseToIterable","withFallback":"withFallback","withRateLimit":"withRateLimit","withRetry":"withRetry","withStreamFallback":"withStreamFallback","withStreamRetry":"withStreamRetry"},
+"others":{},
+"parts":{}}

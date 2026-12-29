@@ -1,0 +1,13 @@
+{"headers":{"authorization":"Authorization","content-type":"Content-Type"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"FirecrawlError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2}]},
+"constants":{},
+"lazy":[],
+"callbacks":{},
+"members":{},
+"exports":{"index":["FirecrawlAlexandriaCallSchema","FirecrawlV2ScrapeRequestSchema"],"zod":["FirecrawlAlexandriaCallSchema","FirecrawlV2ScrapeRequestSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

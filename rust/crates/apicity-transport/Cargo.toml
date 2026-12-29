@@ -1,0 +1,32 @@
+[package]
+name = "apicity-transport"
+description = "The blocking HTTP transport that carries apicity-core's requests."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+apicity-core.workspace = true
+base64.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+httparse = "1.10"
+serde_json.workspace = true
+sha1 = "0.10"
+# WebSocket messages; the handshake is this crate's own.
+tungstenite = { version = "0.30", default-features = false }
+ureq.workspace = true
+url = "2.5"
+# The certificate authorities `ureq` trusts, for the sockets beside it.
+webpki-roots = "0.26"
+
+[dev-dependencies]
+apicity-spec.workspace = true
+indexmap.workspace = true
+# Certificates for the servers of the tests.
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+
+[lints]
+workspace = true

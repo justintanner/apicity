@@ -1,0 +1,5 @@
+{
+"post":{"kind":"perUnit","unit":"requests","select":[{"name":"URL in text"}],"rates":{"plain":0.015,"with-url":0.2},"source":{"url":"https://docs.x.com/x-api/getting-started/pricing.md","asOf":"2026-11-04"}},
+"posts-read":{"kind":"perUnit","unit":"resources","select":[],"rates":{"":0.005},"warn":true,"source":{"url":"https://docs.x.com/x-api/getting-started/pricing.md","asOf":"2026-11-04"}},
+"users-read":{"kind":"perUnit","unit":"resources","select":[],"rates":{"":0.01},"warn":true,"source":{"url":"https://docs.x.com/x-api/getting-started/pricing.md","asOf":"2026-11-04"}}
+}

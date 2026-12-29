@@ -1,0 +1,611 @@
+{"provider":"openai","module":"index","name":"firstContent","args":[{"choices":[{"message":{"content":"c"}},{"message":{}}]}],"outcome":{"ok":true,"value":"c"}}
+{"provider":"openai","module":"index","name":"firstContent","args":[{"choices":[{"message":{"content":null}}]}],"outcome":{"ok":true,"value":""}}
+{"provider":"openai","module":"index","name":"firstContent","args":[{"choices":[{"message":{"content":""}}]}],"outcome":{"ok":true,"value":""}}
+{"provider":"openai","module":"index","name":"firstContent","args":[{"choices":[{}]}],"outcome":{"ok":true,"value":""}}
+{"provider":"openai","module":"index","name":"firstContent","args":[{"choices":[]}],"outcome":{"ok":true,"value":""}}
+{"provider":"openai","module":"index","name":"firstContent","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'choices')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'choices')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[true],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[0],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[1.5],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":["text"],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[[]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[["a",null,2]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[{}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"firstContent","args":[{"a":1}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading '0')"}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:undefined;base64,undefined"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["","abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[" ","abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64, ","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["a/b c?&=é+%'*~","abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,a/b c?&=é+%'*~","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["line\nbreak","abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,line\nbreak","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[null,"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,null","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[true,"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,true","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[0,"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,0","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[1.5,"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,1.5","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["text","abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,text","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[[],"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[["a",null,2],"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,a,,2","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[{},"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,[object Object]","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":[{"a":1},"abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,[object Object]","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:undefined;base64,abc"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc"," ","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data: ;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","a/b c?&=é+%'*~","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:a/b c?&=é+%'*~;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","line\nbreak","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:line\nbreak;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",null,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:null;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",true,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:true;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",0,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:0;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",1.5,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:1.5;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","text","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:text;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",[],"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",["a",null,2],"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:a,,2;base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",{},"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:[object Object];base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc",{"a":1},"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:[object Object];base64,abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc","low"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":"low"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc","high"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":"high"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",null],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",true],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":true}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",0],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",1.5],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":1.5}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc","text"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":"text"}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",[]],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":[]}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",["a",null,2]],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":["a",null,2]}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",{}],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":{}}}}}
+{"provider":"openai","module":"index","name":"imageBase64Part","args":["abc","abc",{"a":1}],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"data:abc;base64,abc","detail":{"a":1}}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":{"$undefined":true}}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[" ","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":" ","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["a/b c?&=é+%'*~","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"a/b c?&=é+%'*~","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["line\nbreak","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"line\nbreak","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[null,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":null,"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[true,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":true,"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[0,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":0,"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[1.5,"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":1.5,"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["text","auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"text","detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[[],"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":[],"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[["a",null,2],"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":["a",null,2],"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[{},"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":{},"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":[{"a":1},"auto"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":{"a":1},"detail":"auto"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc","low"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":"low"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc","high"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":"high"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",null],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",true],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":true}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",0],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",1.5],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":1.5}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc","text"],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":"text"}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",[]],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":[]}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",["a",null,2]],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":["a",null,2]}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",{}],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":{}}}}}
+{"provider":"openai","module":"index","name":"imageUrlPart","args":["abc",{"a":1}],"outcome":{"ok":true,"value":{"type":"image_url","image_url":{"url":"abc","detail":{"a":1}}}}}
+{"provider":"openai","module":"index","name":"textPart","args":[],"outcome":{"ok":true,"value":{"type":"text","text":{"$undefined":true}}}}
+{"provider":"openai","module":"index","name":"textPart","args":["abc"],"outcome":{"ok":true,"value":{"type":"text","text":"abc"}}}
+{"provider":"openai","module":"index","name":"textPart","args":[""],"outcome":{"ok":true,"value":{"type":"text","text":""}}}
+{"provider":"openai","module":"index","name":"textPart","args":[" "],"outcome":{"ok":true,"value":{"type":"text","text":" "}}}
+{"provider":"openai","module":"index","name":"textPart","args":["a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":{"type":"text","text":"a/b c?&=é+%'*~"}}}
+{"provider":"openai","module":"index","name":"textPart","args":["line\nbreak"],"outcome":{"ok":true,"value":{"type":"text","text":"line\nbreak"}}}
+{"provider":"openai","module":"index","name":"textPart","args":[null],"outcome":{"ok":true,"value":{"type":"text","text":null}}}
+{"provider":"openai","module":"index","name":"textPart","args":[true],"outcome":{"ok":true,"value":{"type":"text","text":true}}}
+{"provider":"openai","module":"index","name":"textPart","args":[0],"outcome":{"ok":true,"value":{"type":"text","text":0}}}
+{"provider":"openai","module":"index","name":"textPart","args":[1.5],"outcome":{"ok":true,"value":{"type":"text","text":1.5}}}
+{"provider":"openai","module":"index","name":"textPart","args":["text"],"outcome":{"ok":true,"value":{"type":"text","text":"text"}}}
+{"provider":"openai","module":"index","name":"textPart","args":[[]],"outcome":{"ok":true,"value":{"type":"text","text":[]}}}
+{"provider":"openai","module":"index","name":"textPart","args":[["a",null,2]],"outcome":{"ok":true,"value":{"type":"text","text":["a",null,2]}}}
+{"provider":"openai","module":"index","name":"textPart","args":[{}],"outcome":{"ok":true,"value":{"type":"text","text":{}}}}
+{"provider":"openai","module":"index","name":"textPart","args":[{"a":1}],"outcome":{"ok":true,"value":{"type":"text","text":{"a":1}}}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[{"reference":true,"imageToVideo":true}],"outcome":{"ok":true,"value":"Only one video mode can be active per request: reference (reference_images/reference_image_file_ids/reference_audios) cannot be combined with image-to-video (image/image_file_id)"}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[{"reference":false,"imageToVideo":true,"lastFrame":true,"keyframes":true,"videoEdit":true}],"outcome":{"ok":true,"value":"Only one video mode can be active per request: video editing (video/video_file_id) cannot be combined with image-to-video (image/image_file_id) or last frame (last_frame/last_frame_file_id) or keyframes (keyframes)"}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[{"reference":true,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":true}],"outcome":{"ok":true,"value":"Only one video mode can be active per request: video editing (video/video_file_id) cannot be combined with reference (reference_images/reference_image_file_ids/reference_audios)"}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'videoEdit')"}}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'videoEdit')"}}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[true],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[0],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[1.5],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":["text"],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[[]],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[["a",null,2]],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[{}],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"buildXaiVideoModeExclusivityMessage","args":[{"a":1}],"outcome":{"ok":true,"value":"Only one video mode can be active per request: undefined cannot be combined with "}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video-1.5","prompt":"p"}],"outcome":{"ok":true,"value":[]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video","prompt":"p","duration":20}],"outcome":{"ok":true,"value":[]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video-1.5","image":{"url":"u"}}],"outcome":{"ok":true,"value":[]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video-1.5","image":{"url":"u"},"reference_images":[{"url":"a"},{"url":"b"}]}],"outcome":{"ok":true,"value":[]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video-1.5","prompt":"p","duration":30,"reference_images":[{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"}]}],"outcome":{"ok":true,"value":[{"kind":"duration","path":["duration"],"message":"duration must be at most 15 seconds when using references"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video","prompt":"p","duration":15,"reference_images":[{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"}],"reference_audios":[{"url":"x"},{"url":"y"},{"url":"z"},{"url":"w"}]}],"outcome":{"ok":true,"value":[{"kind":"legacy-image-count","path":["reference_images"],"message":"reference_images must contain at most 7 items on grok-imagine-video"},{"kind":"audio-count","path":["reference_audios"],"message":"reference_audios must contain at most 3 items"},{"kind":"voice-id","path":["reference_audios",0,"voice_id"],"message":"voice_id must not be empty or whitespace-only"},{"kind":"voice-id","path":["reference_audios",1,"voice_id"],"message":"voice_id must not be empty or whitespace-only"},{"kind":"voice-id","path":["reference_audios",2,"voice_id"],"message":"voice_id must not be empty or whitespace-only"},{"kind":"voice-id","path":["reference_audios",3,"voice_id"],"message":"voice_id must not be empty or whitespace-only"},{"kind":"audio-model","path":["model"],"message":"reference_audios requires the grok-imagine-video-1.5 model family"},{"kind":"duration","path":["duration"],"message":"duration must be at most 10 seconds for legacy reference-to-video"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video-1.5","last_frame":{"url":"l"}}],"outcome":{"ok":true,"value":[]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video-1.5","image":{"url":"u"},"last_frame":{"url":"l"},"video":{"url":"v"}}],"outcome":{"ok":true,"value":[{"kind":"mode","path":[],"message":"Only one video mode can be active per request: video editing (video/video_file_id) cannot be combined with image-to-video (image/image_file_id) or last frame (last_frame/last_frame_file_id)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"grok-imagine-video-1.5","duration":3,"keyframes":[{"url":"a","time":0},{"url":"b","time":1.1},{"url":"c","time":9},{"url":"d","time":-1}]}],"outcome":{"ok":true,"value":[{"kind":"keyframe-time","path":["keyframes",0,"timestamp_s"],"message":"timestamp_s must be a number greater than 0"},{"kind":"keyframe-time","path":["keyframes",1,"timestamp_s"],"message":"timestamp_s must be a number greater than 0"},{"kind":"keyframe-time","path":["keyframes",2,"timestamp_s"],"message":"timestamp_s must be a number greater than 0"},{"kind":"keyframe-time","path":["keyframes",3,"timestamp_s"],"message":"timestamp_s must be a number greater than 0"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"model":"another-model","prompt":"p","keyframes":[{"url":"a"}]}],"outcome":{"ok":true,"value":[{"kind":"frame-model","path":["model"],"message":"keyframes requires the grok-imagine-video-1.5 model family"},{"kind":"keyframe-time","path":["keyframes",0,"timestamp_s"],"message":"timestamp_s must be a number greater than 0"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"prompt":"p","reference_images":[]}],"outcome":{"ok":true,"value":[]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'reference_images')"}}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'reference_images')"}}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[true],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[0],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[1.5],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":["text"],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[[]],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[["a",null,2]],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{}],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"collectXaiVideoReferenceIssues","args":[{"a":1}],"outcome":{"ok":true,"value":[{"kind":"prompt","path":["prompt"],"message":"prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)"}]}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video-1.5","prompt":"p"}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video","prompt":"p","duration":20}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video-1.5","image":{"url":"u"}}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":true,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video-1.5","image":{"url":"u"},"reference_images":[{"url":"a"},{"url":"b"}]}],"outcome":{"ok":true,"value":{"reference":true,"imageToVideo":true,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video-1.5","prompt":"p","duration":30,"reference_images":[{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"}]}],"outcome":{"ok":true,"value":{"reference":true,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video","prompt":"p","duration":15,"reference_images":[{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"},{"url":"a"}],"reference_audios":[{"url":"x"},{"url":"y"},{"url":"z"},{"url":"w"}]}],"outcome":{"ok":true,"value":{"reference":true,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video-1.5","last_frame":{"url":"l"}}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":true,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video-1.5","image":{"url":"u"},"last_frame":{"url":"l"},"video":{"url":"v"}}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":true,"lastFrame":true,"keyframes":false,"videoEdit":true}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"grok-imagine-video-1.5","duration":3,"keyframes":[{"url":"a","time":0},{"url":"b","time":1.1},{"url":"c","time":9},{"url":"d","time":-1}]}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":true,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"model":"another-model","prompt":"p","keyframes":[{"url":"a"}]}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":true,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"prompt":"p","reference_images":[]}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'reference_images')"}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'reference_images')"}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[true],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[0],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[1.5],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":["text"],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[[]],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[["a",null,2]],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"computeXaiVideoModeGroups","args":[{"a":1}],"outcome":{"ok":true,"value":{"reference":false,"imageToVideo":false,"lastFrame":false,"keyframes":false,"videoEdit":false}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["grok-imagine-video"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["grok-imagine-video-1.5"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["grok-imagine-video-1.5-preview"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["grok-imagine-video-1.5-lite"],"outcome":{"ok":true,"value":true}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["grok-imagine-video-1.5-2026-10-01"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["grok-imagine-video-2"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'startsWith')"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["abc"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[""],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[" "],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["line\nbreak"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'startsWith')"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[true],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[0],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[1.5],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[[]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[["a",null,2]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[{}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15LiteModel","args":[{"a":1}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["grok-imagine-video"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["grok-imagine-video-1.5"],"outcome":{"ok":true,"value":true}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["grok-imagine-video-1.5-preview"],"outcome":{"ok":true,"value":true}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["grok-imagine-video-1.5-lite"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["grok-imagine-video-1.5-2026-10-01"],"outcome":{"ok":true,"value":true}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["grok-imagine-video-2"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'startsWith')"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["abc"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[""],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[" "],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["line\nbreak"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'startsWith')"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[true],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[0],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[1.5],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[[]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[["a",null,2]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[{}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideo15Model","args":[{"a":1}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.startsWith is not a function"}}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["grok-imagine-video"],"outcome":{"ok":true,"value":true}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["grok-imagine-video-1.5"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["grok-imagine-video-1.5-preview"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["grok-imagine-video-1.5-lite"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["grok-imagine-video-1.5-2026-10-01"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["grok-imagine-video-2"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["abc"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[""],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[" "],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["line\nbreak"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[null],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[true],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[0],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[1.5],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[[]],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[["a",null,2]],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[{}],"outcome":{"ok":true,"value":false}}
+{"provider":"xai","module":"zod","name":"isXaiGrokImagineVideoLegacyModel","args":[{"a":1}],"outcome":{"ok":true,"value":false}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[{"a":1,"b":"x y&z=é","c":true}],"outcome":{"ok":true,"value":"?a=1&b=x+y%26z%3D%C3%A9&c=true"}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[{"list":["a b",2,null,false],"none":null,"empty":""}],"outcome":{"ok":true,"value":"?list=a+b&list=2&list=null&list=false&none=null&empty="}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[{"1":"one","2":"two","b":1}],"outcome":{"ok":true,"value":"?1=one&2=two&b=1"}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[{"odd name[]":"*~'()!","nested":{"a":1},"pairs":[[1,2],{"a":1}]}],"outcome":{"ok":true,"value":"?odd+name%5B%5D=*%7E%27%28%29%21&nested=%5Bobject+Object%5D&pairs=1%2C2&pairs=%5Bobject+Object%5D"}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[{"list":[]}],"outcome":{"ok":true,"value":""}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[true],"outcome":{"ok":true,"value":""}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[0],"outcome":{"ok":true,"value":""}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[1.5],"outcome":{"ok":true,"value":""}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":["text"],"outcome":{"ok":true,"value":"?0=t&1=e&2=x&3=t"}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[[]],"outcome":{"ok":true,"value":""}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[["a",null,2]],"outcome":{"ok":true,"value":"?0=a&1=null&2=2"}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[{}],"outcome":{"ok":true,"value":""}}
+{"provider":"fal","module":"index","name":"buildQueryString","args":[{"a":1}],"outcome":{"ok":true,"value":"?a=1"}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["gemini-live"],"outcome":{"ok":true,"value":"publishers/google/models/gemini-live"}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["gemini-live",{"project":"p","location":"us-central1"}],"outcome":{"ok":true,"value":"projects/p/locations/us-central1/publishers/google/models/gemini-live"}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["gemini-live",{"project":"p","location":"global"}],"outcome":{"ok":true,"value":"projects/p/locations/global/publishers/google/models/gemini-live"}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["gemini-live",{"project":"p/q","location":"global"}],"outcome":{"ok":false,"error":{"name":"GoogleError","message":"Google Vertex project ID must not be empty","status":400,"body":null}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["gemini-live",{"project":" ","location":"global"}],"outcome":{"ok":false,"error":{"name":"GoogleError","message":"Google Vertex project ID must not be empty","status":400,"body":null}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["gemini-live",{"project":"p","location":"US Central"}],"outcome":{"ok":false,"error":{"name":"GoogleError","message":"Google Vertex location must be a non-empty region, multi-region or 'global' (e.g. 'us', 'us-central1')","status":400,"body":null}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["publishers/google/models/x"],"outcome":{"ok":false,"error":{"name":"GoogleError","message":"Google Live model ID must be a non-empty id such as 'gemini-transcribe-live-1'","status":400,"body":null}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'project')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["",null],"outcome":{"ok":false,"error":{"name":"GoogleError","message":"Google Live model ID must be a non-empty id such as 'gemini-transcribe-live-1'","status":400,"body":null}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[" ",null],"outcome":{"ok":false,"error":{"name":"GoogleError","message":"Google Live model ID must be a non-empty id such as 'gemini-transcribe-live-1'","status":400,"body":null}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["a/b c?&=é+%'*~",null],"outcome":{"ok":false,"error":{"name":"GoogleError","message":"Google Live model ID must be a non-empty id such as 'gemini-transcribe-live-1'","status":400,"body":null}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["line\nbreak",null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'project')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[null,null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[true,null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.trim is not a function"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[0,null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.trim is not a function"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[1.5,null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.trim is not a function"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["text",null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'project')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[[],null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.trim is not a function"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[["a",null,2],null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.trim is not a function"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[{},null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.trim is not a function"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":[{"a":1},null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"model.trim is not a function"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc"],"outcome":{"ok":true,"value":"publishers/google/models/abc"}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",true],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",0],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",1.5],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc","text"],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",[]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",["a",null,2]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",{}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"google","module":"index","name":"googleLiveModelName","args":["abc",{"a":1}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'trim')"}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{"taskId":"a","data":{"taskId":"b","task_id":"c"}}],"outcome":{"ok":true,"value":"a"}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{"taskId":"","data":{"taskId":"b","task_id":"c"}}],"outcome":{"ok":true,"value":"b"}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{"taskId":5,"data":{"taskId":"","task_id":"c"}}],"outcome":{"ok":true,"value":"c"}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{"data":{"task_id":5}}],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{"data":"text"}],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{"data":null}],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[null],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[true],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[0],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[1.5],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":["text"],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[[]],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[["a",null,2]],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{}],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"extractKieWebhookTaskId","args":[{"a":1}],"outcome":{"ok":true,"value":{"$undefined":true}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["task-1",1700000000,"whsec"],"outcome":{"ok":true,"value":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["task-1","1700000000","whsec"],"outcome":{"ok":true,"value":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["é.ü",1.5,"sécret"],"outcome":{"ok":true,"value":"ihTX2u+4ubxZdRsqhuxFF5+Aq8k0xXwuMaGamZ5i0Uw="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["","",""],"outcome":{"ok":true,"value":"DQq3i6vM5HtoYJRqrXINzBNjD3AHQ2S2VmXEyu+4Hs8="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received undefined","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc","abc"],"outcome":{"ok":true,"value":"Q+gL3JPPxupSYKlEt654BzvJGfM5Ir7Fv1QznyAAUTw="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["","abc","abc"],"outcome":{"ok":true,"value":"hVKHP5vKWJ+cxb8BFVsEY9yrIK0Br39NHoAFFSXm6wM="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[" ","abc","abc"],"outcome":{"ok":true,"value":"3pb5+XozgW0XKm37+kQuyYAJOgxOmr3FiRogZJvR/X8="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["a/b c?&=é+%'*~","abc","abc"],"outcome":{"ok":true,"value":"e+Jh9ZaY+WTFMQvwOzjiz0WZl6Otw6qblM0dhaYlznY="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["line\nbreak","abc","abc"],"outcome":{"ok":true,"value":"lBfwJQK6JDEiZmcM7e4W3EkjLz05K4qomhiVIjTJiPo="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[null,"abc","abc"],"outcome":{"ok":true,"value":"HsYhZp6iLGjmAxWyyMhc82CSJFFvM6WlIei67s7wPUs="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[true,"abc","abc"],"outcome":{"ok":true,"value":"fFOvT0SYLoyJmn/PNK31Sx2Y0j2txYrvQTY35s3VEbM="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[0,"abc","abc"],"outcome":{"ok":true,"value":"SWhf9JkTkcvjLsg0VwZkHecCdxT8ZKcpQg5m/f0Ox4o="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[1.5,"abc","abc"],"outcome":{"ok":true,"value":"FADA5DeRFcbeF7l8WbbAZFJohH5fMU61W771oqmoOxo="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["text","abc","abc"],"outcome":{"ok":true,"value":"GHsS9hC+BVhnO03SL2tgtSY11IkXtz7oF5wOyuF6PU0="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[[],"abc","abc"],"outcome":{"ok":true,"value":"hVKHP5vKWJ+cxb8BFVsEY9yrIK0Br39NHoAFFSXm6wM="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[["a",null,2],"abc","abc"],"outcome":{"ok":true,"value":"qolntoXF0oRrX0bRn2vjb9/LPU8uwU3WyZcoqvOuYf8="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[{},"abc","abc"],"outcome":{"ok":true,"value":"P5w7UYd+L0uXC9Gn55//O61175U8REMp5fa77CoMG4c="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":[{"a":1},"abc","abc"],"outcome":{"ok":true,"value":"P5w7UYd+L0uXC9Gn55//O61175U8REMp5fa77CoMG4c="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc"],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received undefined","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","","abc"],"outcome":{"ok":true,"value":"7QuuWMH1/7aiB903Jk4fb7gs6/0HK7oBDYQ0CtPeG4E="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc"," ","abc"],"outcome":{"ok":true,"value":"+5vhZF/2itnYlzz94sWRC792Y3QRVQ8f8S689bO53cY="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","a/b c?&=é+%'*~","abc"],"outcome":{"ok":true,"value":"ci8bbXJROlxtJ4eMK4CsfYCbgExkRKTVzI/4tmxom68="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","line\nbreak","abc"],"outcome":{"ok":true,"value":"/k2KCXYPymy5rBYAIbRdp5YmC19upGeI8lG3DuVamL4="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",null,"abc"],"outcome":{"ok":true,"value":"BZao+usFIrnnyXhGbWca2+I7GxLgxKVK3FNEs6YBU7I="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",true,"abc"],"outcome":{"ok":true,"value":"+xZ9JdwigNfGc+vnblGXNGNHQkElG4/wwN95lBFnW6Y="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",0,"abc"],"outcome":{"ok":true,"value":"e0N9gmdWZ1iGQLHQpwjFPcpjX8lXZmvcMekRIGF/AUw="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",1.5,"abc"],"outcome":{"ok":true,"value":"1ZUjdDrJY2/bY5uN/zMYDoamdh9hrLNlahzZeK9U+Eo="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","text","abc"],"outcome":{"ok":true,"value":"nHUeyb6ZM3NnZvk1k9xzApIMEtu3zST9cNtpJGk9VAc="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",[],"abc"],"outcome":{"ok":true,"value":"7QuuWMH1/7aiB903Jk4fb7gs6/0HK7oBDYQ0CtPeG4E="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",["a",null,2],"abc"],"outcome":{"ok":true,"value":"tU6N2UX57SCOcnlw6n8PjrmipR3sGoRUKI2y0El4h3g="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",{},"abc"],"outcome":{"ok":true,"value":"RswqJNe3+a20uJvTZ7wd2f91FCEuCtWerNffHljusAk="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc",{"a":1},"abc"],"outcome":{"ok":true,"value":"RswqJNe3+a20uJvTZ7wd2f91FCEuCtWerNffHljusAk="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc"],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received undefined","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",""],"outcome":{"ok":true,"value":"BhmvaQM0c0k8SVF1fvnCYhtiiEroJIiHfjRY03JnaO4="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc"," "],"outcome":{"ok":true,"value":"KRuhn1GatNdbvbo2lUTwLA+8NqWXNd2Sbb8JvapfqNQ="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc","a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":"YGiiEzIW/03Xa1vHfQYjds2lCP5QJ8BVfFOHzO+PmVw="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc","line\nbreak"],"outcome":{"ok":true,"value":"9qauQwpeMGBfPW7bmpSGuEDdBpOZBgENGKbUOmFX6j0="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received null","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",true],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received type boolean (true)","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",0],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received type number (0)","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",1.5],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received type number (1.5)","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc","text"],"outcome":{"ok":true,"value":"vazeEld/49+gAZ1Bt2M2XhyZulAMaNq2Y2a3J3bV4ug="}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",[]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received an instance of Array","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",["a",null,2]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received an instance of Array","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",{}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received an instance of Object","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"signKieWebhook","args":["abc","abc",{"a":1}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"The \"key\" argument must be of type string or an instance of ArrayBuffer, Buffer, TypedArray, DataView, KeyObject, or CryptoKey. Received an instance of Object","code":"ERR_INVALID_ARG_TYPE"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"whsec","headers":{"X-Webhook-Timestamp":"1700000000","x-webhook-signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="},"body":{"data":{"task_id":"task-1"}}}],"outcome":{"ok":true,"value":true}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"whsec","headers":{"x-webhook-timestamp":[1700000000,5],"X-WEBHOOK-SIGNATURE":["cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8=","b"]},"body":{"taskId":"task-1"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"another","headers":{"X-Webhook-Timestamp":"1700000000","x-webhook-signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="},"body":{"data":{"task_id":"task-1"}}}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"","headers":{"X-Webhook-Timestamp":"1700000000","x-webhook-signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="},"body":{"data":{"task_id":"task-1"}}}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"headers":{"X-Webhook-Timestamp":"1700000000","x-webhook-signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="},"body":{"data":{"task_id":"task-1"}}}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"whsec","headers":{"X-Webhook-Timestamp":"1700000000","x-webhook-signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="},"body":{"taskId":"task-2"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"whsec","headers":{"X-Webhook-Timestamp":"1700000000","x-webhook-signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="},"body":null}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"whsec","headers":{},"body":{"data":{"task_id":"task-1"}}}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"secret":"whsec","headers":{"X-Webhook-Timestamp":"1700000000","x-webhook-signature":""},"body":{"data":{"task_id":"task-1"}}}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of undefined (reading 'headers')"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot read properties of null (reading 'headers')"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[true],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[0],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[1.5],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":["text"],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[[]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[["a",null,2]],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookRequest","args":[{"a":1}],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","timestamp":1700000000,"signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}],"outcome":{"ok":true,"value":true}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","timestamp":"1700000000","signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}],"outcome":{"ok":true,"value":true}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","timestamp":1700000001,"signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","timestamp":1700000000,"signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8= "}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","timestamp":1700000000,"signature":"cts5px04+2rpwlqithhrvax3mvirkcltwsbrsyojra8="}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","timestamp":1700000000,"signature":""}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"task-1","timestamp":1700000000,"signature":5}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"","taskId":"task-1","timestamp":1700000000,"signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":null,"taskId":"task-1","timestamp":1700000000,"signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"secret":"whsec","taskId":"","timestamp":1700000000,"signature":"cts5PX04+2rpwlQiThHRVAX3mVIrkcltWsBrsYojRA8="}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{}],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot destructure property 'secret' of 'input' as it is undefined."}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot destructure property 'secret' of 'input' as it is null."}}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[true],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[0],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[1.5],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[[]],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[["a",null,2]],"outcome":{"ok":true,"value":false}}
+{"provider":"kie","module":"index","name":"verifyKieWebhookSignature","args":[{"a":1}],"outcome":{"ok":true,"value":false}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":{"$undefined":true},"data":{"$undefined":true}}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc","image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["","image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":""}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[" ","image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":" "}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["a/b c?&=é+%'*~","image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"a/b c?&=é+%'*~"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["line\nbreak","image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"line\nbreak"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[null,"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":null}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[true,"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":true}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[0,"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":0}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[1.5,"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":1.5}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["text","image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"text"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[[],"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":[]}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[["a",null,2],"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":["a",null,2]}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[{},"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":{}}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":[{"a":1},"image/jpeg"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":{"a":1}}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":{"$undefined":true},"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc","image/png"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/png","data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc","image/gif"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/gif","data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc","image/webp"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"image/webp","data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",null],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":null,"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",true],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":true,"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",0],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":0,"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",1.5],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":1.5,"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc","text"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":"text","data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",[]],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":[],"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",["a",null,2]],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":["a",null,2],"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",{}],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":{},"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageBase64","args":["abc",{"a":1}],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"base64","media_type":{"a":1},"data":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":{"$undefined":true}}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":["abc"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":"abc"}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[""],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":""}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[" "],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":" "}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":["a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":"a/b c?&=é+%'*~"}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":["line\nbreak"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":"line\nbreak"}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[null],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":null}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[true],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":true}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[0],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":0}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[1.5],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":1.5}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":["text"],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":"text"}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[[]],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":[]}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[["a",null,2]],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":["a",null,2]}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[{}],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":{}}}}}
+{"provider":"kimicoding","module":"index","name":"imageUrl","args":[{"a":1}],"outcome":{"ok":true,"value":{"type":"image","source":{"type":"url","url":{"a":1}}}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[],"outcome":{"ok":true,"value":{"type":"text","text":{"$undefined":true}}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":["abc"],"outcome":{"ok":true,"value":{"type":"text","text":"abc"}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[""],"outcome":{"ok":true,"value":{"type":"text","text":""}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[" "],"outcome":{"ok":true,"value":{"type":"text","text":" "}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":["a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":{"type":"text","text":"a/b c?&=é+%'*~"}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":["line\nbreak"],"outcome":{"ok":true,"value":{"type":"text","text":"line\nbreak"}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[null],"outcome":{"ok":true,"value":{"type":"text","text":null}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[true],"outcome":{"ok":true,"value":{"type":"text","text":true}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[0],"outcome":{"ok":true,"value":{"type":"text","text":0}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[1.5],"outcome":{"ok":true,"value":{"type":"text","text":1.5}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":["text"],"outcome":{"ok":true,"value":{"type":"text","text":"text"}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[[]],"outcome":{"ok":true,"value":{"type":"text","text":[]}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[["a",null,2]],"outcome":{"ok":true,"value":{"type":"text","text":["a",null,2]}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[{}],"outcome":{"ok":true,"value":{"type":"text","text":{}}}}
+{"provider":"kimicoding","module":"index","name":"textBlock","args":[{"a":1}],"outcome":{"ok":true,"value":{"type":"text","text":{"a":1}}}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[],"outcome":{"ok":true,"value":"/"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":["getmatchdata","bl1",2024,true],"outcome":{"ok":true,"value":"/getmatchdata/bl1/2024/true"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":["a b/c","é?","~*'()"],"outcome":{"ok":true,"value":"/a%20b%2Fc/%C3%A9%3F/~*'()"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":["",null,["x","y"],{"a":1}],"outcome":{"ok":true,"value":"//null/x%2Cy/%5Bobject%20Object%5D"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[null],"outcome":{"ok":true,"value":"/null"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[true],"outcome":{"ok":true,"value":"/true"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[0],"outcome":{"ok":true,"value":"/0"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[1.5],"outcome":{"ok":true,"value":"/1.5"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":["text"],"outcome":{"ok":true,"value":"/text"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[[]],"outcome":{"ok":true,"value":"/"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[["a",null,2]],"outcome":{"ok":true,"value":"/a%2C%2C2"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[{}],"outcome":{"ok":true,"value":"/%5Bobject%20Object%5D"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBPath","args":[{"a":1}],"outcome":{"ok":true,"value":"/%5Bobject%20Object%5D"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[{"a":1,"b":"x y&z=é","c":true}],"outcome":{"ok":true,"value":"?a=1&b=x+y%26z%3D%C3%A9&c=true"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[{"list":["a b",2,null,false],"none":null,"empty":""}],"outcome":{"ok":true,"value":"?list=a+b&list=2&list=null&list=false&empty="}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[{"1":"one","2":"two","b":1}],"outcome":{"ok":true,"value":"?1=one&2=two&b=1"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[{"odd name[]":"*~'()!","nested":{"a":1},"pairs":[[1,2],{"a":1}]}],"outcome":{"ok":true,"value":"?odd+name%5B%5D=*%7E%27%28%29%21&nested=%5Bobject+Object%5D&pairs=1%2C2&pairs=%5Bobject+Object%5D"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[{"list":[]}],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[null],"outcome":{"ok":false,"error":{"name":"TypeError","message":"Cannot convert undefined or null to object"}}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[true],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[0],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[1.5],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":["text"],"outcome":{"ok":true,"value":"?0=t&1=e&2=x&3=t"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[[]],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[["a",null,2]],"outcome":{"ok":true,"value":"?0=a&2=2"}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[{}],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"buildOpenLigaDBQuery","args":[{"a":1}],"outcome":{"ok":true,"value":"?a=1"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[],"outcome":{"ok":true,"value":"undefined"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":["abc"],"outcome":{"ok":true,"value":"abc"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[""],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[" "],"outcome":{"ok":true,"value":"%20"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":["a/b c?&=é+%'*~"],"outcome":{"ok":true,"value":"a%2Fb%20c%3F%26%3D%C3%A9%2B%25'*~"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":["line\nbreak"],"outcome":{"ok":true,"value":"line%0Abreak"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[null],"outcome":{"ok":true,"value":"null"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[true],"outcome":{"ok":true,"value":"true"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[0],"outcome":{"ok":true,"value":"0"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[1.5],"outcome":{"ok":true,"value":"1.5"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":["text"],"outcome":{"ok":true,"value":"text"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[[]],"outcome":{"ok":true,"value":""}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[["a",null,2]],"outcome":{"ok":true,"value":"a%2C%2C2"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[{}],"outcome":{"ok":true,"value":"%5Bobject%20Object%5D"}}
+{"provider":"openligadb","module":"index","name":"encodeOpenLigaDBPathSegment","args":[{"a":1}],"outcome":{"ok":true,"value":"%5Bobject%20Object%5D"}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"error":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"error":{"message":5}}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"error":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"error":{"code":5,"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"error":{}}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"error":null}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"detail":"d"}],"outcome":{"ok":true,"value":true}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"detail":[{"msg":"d"}]}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"detail":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"detail":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"detail":null,"error":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"code":500,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"code":200,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"code":"500","message":"m"}],"outcome":{"ok":true,"value":true}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"success":false,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"success":true,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"success":false}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[null],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[true],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[0],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[1.5],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[[]],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[["a",null,2]],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{}],"outcome":{"ok":true,"value":false}}
+{"provider":"nunchux","module":"index","name":"isNunchuxErrorBody","args":[{"a":1}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"error":{"message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"error":{"message":5}}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"error":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"error":{"code":5,"message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"error":{}}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"error":null}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"detail":"d"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"detail":[{"msg":"d"}]}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"detail":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"detail":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"detail":null,"error":{"message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"code":500,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"code":200,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"code":"500","message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"success":false,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"success":true,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"success":false}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[null],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[true],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[0],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[1.5],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[[]],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[["a",null,2]],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{}],"outcome":{"ok":true,"value":false}}
+{"provider":"agnes","module":"index","name":"isAgnesErrorBody","args":[{"a":1}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"error":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"error":{"message":5}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"error":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"error":{"code":5,"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"error":{}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"error":null}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"detail":"d"}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"detail":[{"msg":"d"}]}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"detail":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"detail":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"detail":null,"error":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"code":500,"message":"m"}],"outcome":{"ok":true,"value":true}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"code":200,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"code":"500","message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"success":false,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"success":true,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"success":false}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[null],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[true],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[0],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[1.5],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[[]],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[["a",null,2]],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{}],"outcome":{"ok":true,"value":false}}
+{"provider":"bach","module":"index","name":"isBachErrorBody","args":[{"a":1}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"error":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"error":{"message":5}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"error":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"error":{"code":5,"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"error":{}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"error":null}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"detail":"d"}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"detail":[{"msg":"d"}]}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"detail":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"detail":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"detail":null,"error":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"code":500,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"code":200,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"code":"500","message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"success":false,"error":"e"}],"outcome":{"ok":true,"value":true}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"success":true,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"success":false}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[null],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[true],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[0],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[1.5],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[[]],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[["a",null,2]],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{}],"outcome":{"ok":true,"value":false}}
+{"provider":"firecrawl","module":"index","name":"isFirecrawlErrorBody","args":[{"a":1}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"error":{"message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"error":{"message":5}}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"error":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"error":{"code":5,"message":"m"}}],"outcome":{"ok":true,"value":true}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"error":{}}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"error":null}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"detail":"d"}],"outcome":{"ok":true,"value":true}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"detail":[{"msg":"d"}]}],"outcome":{"ok":true,"value":true}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"detail":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"detail":{"code":"c","message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"detail":null,"error":{"message":"m"}}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"code":500,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"code":200,"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"code":"500","message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"success":false,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"success":true,"error":"e"}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"success":false}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"message":"m"}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[null],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[true],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[0],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[1.5],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":["text"],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[[]],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[["a",null,2]],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{}],"outcome":{"ok":true,"value":false}}
+{"provider":"flow2api","module":"index","name":"isFlow2ApiErrorBody","args":[{"a":1}],"outcome":{"ok":true,"value":false}}

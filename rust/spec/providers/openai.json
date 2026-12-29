@@ -1,0 +1,5759 @@
+{
+ "provider": "openai",
+ "package": "@apicity/openai",
+ "factory": "createOpenAi",
+ "envVar": "OPENAI_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "tree": [
+  {
+   "path": "post",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1",
+   "callable": false,
+   "children": 17
+  },
+  {
+   "path": "post.v1.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.audio",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "post.v1.audio.speech",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.audio.transcriptions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.audio.translations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.embeddings",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.images",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "post.v1.images.generations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.images.edits",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.images.variations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.files",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.containers",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.uploads",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.moderations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.responses",
+   "callable": true,
+   "children": 3
+  },
+  {
+   "path": "post.v1.responses.compact",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.responses.inputTokens",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.responses.cancel",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.evals",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.conversations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.realtime",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.v1.realtime.calls",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.v1.realtime.calls.hangup",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.realtime.clientSecrets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.live",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1.live.sessions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.vectorStores",
+   "callable": true,
+   "children": 2
+  },
+  {
+   "path": "post.v1.vectorStores.files",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.vectorStores.search",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.batches",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.v1.batches.cancel",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.fineTuning",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.v1.fineTuning.jobs",
+   "callable": true,
+   "children": 3
+  },
+  {
+   "path": "post.v1.fineTuning.jobs.cancel",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.fineTuning.jobs.pause",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.fineTuning.jobs.resume",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.fineTuning.checkpoints",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1.fineTuning.checkpoints.permissions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.v1",
+   "callable": false,
+   "children": 9
+  },
+  {
+   "path": "get.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.chat.completions",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.chat.completions.messages",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.files",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.files.content",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.models",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.responses",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.responses.inputItems",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.conversations",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.conversations.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.batches",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.v1.organization.usage",
+   "callable": false,
+   "children": 8
+  },
+  {
+   "path": "get.v1.organization.usage.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.usage.embeddings",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.usage.moderations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.usage.images",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.usage.audioSpeeches",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.usage.audioTranscriptions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.usage.vectorStores",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.usage.codeInterpreterSessions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.costs",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.organization.projects",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.organization.projects.rateLimits",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.fineTuning",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.v1.fineTuning.jobs",
+   "callable": true,
+   "children": 2
+  },
+  {
+   "path": "get.v1.fineTuning.jobs.events",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.fineTuning.jobs.checkpoints",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.fineTuning.checkpoints",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.fineTuning.checkpoints.permissions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.vectorStores",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.vectorStores.files",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.codex",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.codex.usage",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1",
+   "callable": false,
+   "children": 5
+  },
+  {
+   "path": "delete.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.files",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.models",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.responses",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.fineTuning",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1.fineTuning.checkpoints",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1.fineTuning.checkpoints.permissions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ws",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.v1.live",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.v1.live.sessions",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "OpenAiError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "bin",
+           "===",
+           [
+            "typeof",
+            [
+             "i",
+             "body"
+            ]
+           ],
+           "object"
+          ],
+          [
+           "bin",
+           "!==",
+           [
+            "i",
+            "body"
+           ],
+           [
+            "null"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "in",
+          "error",
+          [
+           "i",
+           "body"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "err"
+             ],
+             [
+              ".",
+              [
+               "i",
+               "body"
+              ],
+              "error"
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            "?.",
+            [
+             "i",
+             "err"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "o",
+               [
+                [
+                 "p",
+                 "message",
+                 [
+                  "t",
+                  "OpenAI API error ",
+                  [
+                   [
+                    [
+                     "i",
+                     "status"
+                    ],
+                    ": "
+                   ],
+                   [
+                    [
+                     ".",
+                     [
+                      "i",
+                      "err"
+                     ],
+                     "message"
+                    ],
+                    ""
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "message",
+           [
+            "t",
+            "OpenAI API error: ",
+            [
+             [
+              [
+               "i",
+               "status"
+              ],
+              ""
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "response"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "??",
+            [
+             "?.",
+             [
+              "?.",
+              [
+               "[]",
+               [
+                ".",
+                [
+                 "i",
+                 "response"
+                ],
+                "choices"
+               ],
+               0
+              ],
+              "message"
+             ],
+             "content"
+            ],
+            ""
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "imageUrlPart": [
+      "i",
+      "#6"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "base64"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "mediaType"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "detail"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "()",
+            [
+             "i",
+             "imageUrlPart"
+            ],
+            [
+             [
+              "t",
+              "data:",
+              [
+               [
+                [
+                 "i",
+                 "mediaType"
+                ],
+                ";base64,"
+               ],
+               [
+                [
+                 "i",
+                 "base64"
+                ],
+                ""
+               ]
+              ]
+             ],
+             [
+              "i",
+              "detail"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "url"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "detail"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "type",
+           "image_url"
+          ],
+          [
+           "p",
+           "image_url",
+           [
+            "o",
+            [
+             [
+              "p",
+              "url",
+              [
+               "i",
+               "url"
+              ]
+             ],
+             [
+              "s",
+              [
+               "?:",
+               [
+                "i",
+                "detail"
+               ],
+               [
+                "o",
+                [
+                 [
+                  "p",
+                  "detail",
+                  [
+                   "i",
+                   "detail"
+                  ]
+                 ]
+                ]
+               ],
+               [
+                "o",
+                []
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "url"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "detail"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "o",
+            [
+             [
+              "p",
+              "type",
+              "image_url"
+             ],
+             [
+              "p",
+              "image_url",
+              [
+               "o",
+               [
+                [
+                 "p",
+                 "url",
+                 [
+                  "i",
+                  "url"
+                 ]
+                ],
+                [
+                 "s",
+                 [
+                  "?:",
+                  [
+                   "i",
+                   "detail"
+                  ],
+                  [
+                   "o",
+                   [
+                    [
+                     "p",
+                     "detail",
+                     [
+                      "i",
+                      "detail"
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "o",
+                   []
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "text"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "o",
+            [
+             [
+              "p",
+              "type",
+              "text"
+             ],
+             [
+              "p",
+              "text",
+              [
+               "i",
+               "text"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "helpers": [
+  {
+   "name": "firstContent",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "response",
+     "type": "unknown"
+    }
+   ],
+   "returns": "string",
+   "call": 4
+  },
+  {
+   "name": "imageBase64Part",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "base64",
+     "type": "string"
+    },
+    {
+     "name": "mediaType",
+     "type": "string"
+    },
+    {
+     "name": "detail",
+     "type": "\"auto\" | \"low\" | \"high\"",
+     "optional": true
+    }
+   ],
+   "returns": "{ type: \"image_url\"; image_url: { url: string; detail?: \"auto\" | \"low\" | \"high\" } }",
+   "call": 5
+  },
+  {
+   "name": "imageUrlPart",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "url",
+     "type": "string"
+    },
+    {
+     "name": "detail",
+     "type": "\"auto\" | \"low\" | \"high\"",
+     "optional": true
+    }
+   ],
+   "returns": "{ type: \"image_url\"; image_url: { url: string; detail?: \"auto\" | \"low\" | \"high\" } }",
+   "call": 7
+  },
+  {
+   "name": "textPart",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "text",
+     "type": "string"
+    }
+   ],
+   "returns": "{ type: \"text\"; text: string }",
+   "call": 8
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "OpenAiError",
+   "failure": 0
+  },
+  {
+   "name": "OpenAiError",
+   "failure": 0,
+   "invalid": {
+    "message": "OpenAI request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "OpenAI request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  },
+  {
+   "name": "OpenAiError",
+   "failure": 0,
+   "invalid": {
+    "message": "Realtime call response omitted its call ID",
+    "status": 502,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "Realtime call response omitted its call ID",
+    "status": 502,
+    "body": "null"
+   },
+   "notObject": {
+    "message": "Realtime call response omitted its call ID",
+    "status": 502,
+    "body": "null"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'file')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'file')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'image')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'image')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'sdp')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'sdp')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "OpenAiError",
+    "message": "OpenAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "OpenAiError",
+    "message": "OpenAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "stopped": {
+    "name": "OpenAiError",
+    "message": "OpenAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "OpenAiError",
+    "message": "OpenAI request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  },
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "OpenAiError",
+    "message": "OpenAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "OpenAiError",
+    "message": "OpenAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "OpenAiError",
+    "body": null,
+    "message": "OpenAI request failed: {error}",
+    "status": 500
+   },
+   "stopped": {
+    "name": "OpenAiError",
+    "message": "OpenAI request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "openai",
+   "dotPath": "v1.audio.speech",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/audio/speech",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.audio.speech",
+   "example": {
+    "source": "openai/speech-hello",
+    "payload": {
+     "model": "tts-1",
+     "input": "Hello, world!",
+     "voice": "alloy",
+     "response_format": "mp3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/audio/speech",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "bytes",
+    "as": "ArrayBuffer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.audio.transcriptions",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/audio/transcriptions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.audio.transcriptions",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/audio/transcriptions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "model",
+       "path": [
+        "model"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "response_format",
+       "path": [
+        "response_format"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "language",
+       "path": [
+        "language"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "prompt",
+       "path": [
+        "prompt"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "temperature",
+       "path": [
+        "temperature"
+       ],
+       "join": ",",
+       "sendsNull": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.audio.translations",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/audio/translations",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.audio.translations",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/audio/translations",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "model",
+       "path": [
+        "model"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "response_format",
+       "path": [
+        "response_format"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "prompt",
+       "path": [
+        "prompt"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "temperature",
+       "path": [
+        "temperature"
+       ],
+       "join": ",",
+       "sendsNull": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.batches",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/batches",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.batches",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.batches",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "idOrOpts"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "openai/batches-list-limit",
+    "payload": {
+     "limit": 2
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/batches",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text",
+      "without": "id"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.batches",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/batches",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.batches",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/batches",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.batches.cancel",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/batches/{id}/cancel",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.batches.cancel",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.batches.cancel",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/batches/{id}/cancel",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.chat.completions",
+   "method": "DELETE",
+   "fullUrl": "https://api.openai.com/v1/chat/completions/{id}",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.chat.completions",
+   "callShape": {
+    "provider": "openai",
+    "method": "DELETE",
+    "dotPath": "v1.chat.completions",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.openai.com/v1/chat/completions/{id}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.chat.completions",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/chat/completions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.chat.completions",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.chat.completions",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "idOrOpts"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "openai/stored-completions-list-limit",
+    "payload": {
+     "limit": 1
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/chat/completions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "after"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text",
+      "without": "id"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "order"
+       ]
+      }
+     },
+     {
+      "name": "metadata",
+      "path": [
+       "metadata"
+      ],
+      "array": "deep",
+      "when": {
+       "path": [
+        "metadata"
+       ]
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.chat.completions",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/chat/completions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.chat.completions",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.chat.completions",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "reqOrId"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "openai/chat-hello",
+    "payload": {
+     "model": "gpt-5.4-2026-03-05",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say hello in one sentence."
+      }
+     ],
+     "temperature": 0
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/chat/completions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.chat.completions.messages",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/chat/completions/{id}/messages",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.chat.completions.messages",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.chat.completions.messages",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/chat/completions/{id}/messages",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "after"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "order"
+       ]
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.containers",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/containers",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/containers/createContainers",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.containers",
+   "example": {
+    "source": "openai/containers-create",
+    "payload": {
+     "name": "apicity-container-create-test",
+     "expires_after": {
+      "anchor": "last_active_at",
+      "minutes": 20
+     },
+     "memory_limit": "1g",
+     "network_policy": {
+      "type": "disabled"
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/containers",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.completions",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/completions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/completions/create",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.completions",
+   "example": {
+    "source": "openai/completions-hello",
+    "payload": {
+     "model": "gpt-3.5-turbo-instruct",
+     "prompt": "Say this is a test",
+     "max_tokens": 7,
+     "temperature": 0
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/completions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.conversations",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/conversations",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.conversations",
+   "example": {
+    "source": "openai/conversations-create",
+    "payload": {
+     "items": [
+      {
+       "role": "user",
+       "content": "Hello, let's start a conversation."
+      }
+     ],
+     "metadata": {
+      "topic": "greeting"
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/conversations",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.conversations.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/conversations/{conversationId}",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/conversations/retrieve",
+   "pathParams": [
+    "conversationId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.conversations.retrieve",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.conversations.retrieve",
+    "positional": [
+     {
+      "placeholder": "conversationId",
+      "param": "conversationId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/conversations/{conversationId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "conversationId": {
+      "from": "positional",
+      "name": "conversationId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.embeddings",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/embeddings",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.embeddings",
+   "example": {
+    "source": "openai/embeddings-hello",
+    "payload": {
+     "model": "text-embedding-3-small",
+     "input": "Hello world"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/embeddings",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.evals",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/evals",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/evals/create",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.evals",
+   "example": {
+    "source": "openai/evals-create",
+    "payload": {
+     "name": "Apicity support ticket fixture",
+     "data_source_config": {
+      "type": "custom",
+      "item_schema": {
+       "type": "object",
+       "properties": {
+        "ticket": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "ticket",
+        "category"
+       ]
+      },
+      "include_sample_schema": true
+     },
+     "testing_criteria": [
+      {
+       "type": "string_check",
+       "name": "Category string match",
+       "input": "{{ sample.output_text }}",
+       "operation": "eq",
+       "reference": "{{ item.category }}"
+      }
+     ],
+     "metadata": {
+      "source": "apicity"
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/evals",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.files",
+   "method": "DELETE",
+   "fullUrl": "https://api.openai.com/v1/files/{id}",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.files",
+   "callShape": {
+    "provider": "openai",
+    "method": "DELETE",
+    "dotPath": "v1.files",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.openai.com/v1/files/{id}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.files",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/files",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.files",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.files",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "idOrOpts"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/files",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "purpose",
+      "path": [
+       "purpose"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.files",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/files",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.files",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/files",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "purpose",
+       "path": [
+        "purpose"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "expires_after",
+       "path": [
+        "expires_after"
+       ],
+       "sendsNull": true,
+       "jsonAlways": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.files.content",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/files/{id}/content",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.files.content",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.files.content",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/files/{id}/content",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "text",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.uploads",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/uploads",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/uploads/create",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.uploads",
+   "example": {
+    "source": "openai/uploads-create",
+    "payload": {
+     "purpose": "fine-tune",
+     "filename": "apicity-upload-create.jsonl",
+     "bytes": 18,
+     "mime_type": "application/jsonl",
+     "expires_after": {
+      "anchor": "created_at",
+      "seconds": 3600
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/uploads",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.checkpoints.permissions",
+   "method": "DELETE",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/checkpoints/{checkpoint}/permissions/{permissionId}",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "checkpoint",
+    "permissionId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.fineTuning.checkpoints.permissions",
+   "callShape": {
+    "provider": "openai",
+    "method": "DELETE",
+    "dotPath": "v1.fineTuning.checkpoints.permissions",
+    "positional": [
+     {
+      "placeholder": "checkpoint",
+      "param": "checkpoint",
+      "optional": false
+     },
+     {
+      "placeholder": "permissionId",
+      "param": "permissionId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.openai.com/v1/fine_tuning/checkpoints/{checkpoint}/permissions/{permissionId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "checkpoint": {
+      "from": "positional",
+      "name": "checkpoint",
+      "encode": "component"
+     },
+     "permissionId": {
+      "from": "positional",
+      "name": "permissionId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.checkpoints.permissions",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/checkpoints/{checkpoint}/permissions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "checkpoint"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.fineTuning.checkpoints.permissions",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.fineTuning.checkpoints.permissions",
+    "positional": [
+     {
+      "placeholder": "checkpoint",
+      "param": "checkpoint",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/fine_tuning/checkpoints/{checkpoint}/permissions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "checkpoint": {
+      "from": "positional",
+      "name": "checkpoint",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "after"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "order"
+       ]
+      }
+     },
+     {
+      "name": "project_id",
+      "path": [
+       "project_id"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "project_id"
+       ]
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.checkpoints.permissions",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/checkpoints/{checkpoint}/permissions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "checkpoint"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.fineTuning.checkpoints.permissions",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.fineTuning.checkpoints.permissions",
+    "positional": [
+     {
+      "placeholder": "checkpoint",
+      "param": "checkpoint",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/fine_tuning/checkpoints/{checkpoint}/permissions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "checkpoint": {
+      "from": "positional",
+      "name": "checkpoint",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.jobs",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/jobs",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.fineTuning.jobs",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.fineTuning.jobs",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "idOrOpts"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "openai/fine-tuning-jobs-list",
+    "payload": {
+     "limit": 5
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/fine_tuning/jobs",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "after"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text",
+      "without": "id"
+     },
+     {
+      "name": "metadata",
+      "path": [
+       "metadata"
+      ],
+      "array": "deep",
+      "when": {
+       "path": [
+        "metadata"
+       ]
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.jobs",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/jobs",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.fineTuning.jobs",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/fine_tuning/jobs",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.jobs.cancel",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/jobs/{id}/cancel",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.fineTuning.jobs.cancel",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.fineTuning.jobs.cancel",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/fine_tuning/jobs/{id}/cancel",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.jobs.checkpoints",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/jobs/{id}/checkpoints",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.fineTuning.jobs.checkpoints",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.fineTuning.jobs.checkpoints",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/fine_tuning/jobs/{id}/checkpoints",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "after"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.jobs.events",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/jobs/{id}/events",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.fineTuning.jobs.events",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.fineTuning.jobs.events",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/fine_tuning/jobs/{id}/events",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "after"
+       ]
+      }
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.jobs.pause",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/jobs/{id}/pause",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.fineTuning.jobs.pause",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.fineTuning.jobs.pause",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/fine_tuning/jobs/{id}/pause",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.fineTuning.jobs.resume",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/fine_tuning/jobs/{id}/resume",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.fineTuning.jobs.resume",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.fineTuning.jobs.resume",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/fine_tuning/jobs/{id}/resume",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.images.edits",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/images/edits",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.images.edits",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/images/edits",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "image",
+       "path": [
+        "image"
+       ],
+       "each": true,
+       "always": true
+      },
+      {
+       "name": "prompt",
+       "path": [
+        "prompt"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "mask",
+       "path": [
+        "mask"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "markup",
+       "path": [
+        "markup"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "model",
+       "path": [
+        "model"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "n",
+       "path": [
+        "n"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "size",
+       "path": [
+        "size"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "quality",
+       "path": [
+        "quality"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "complexity",
+       "path": [
+        "complexity"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "output_format",
+       "path": [
+        "output_format"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "frame_count",
+       "path": [
+        "frame_count"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "frame_duration_ms",
+       "path": [
+        "frame_duration_ms"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "response_format",
+       "path": [
+        "response_format"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "background",
+       "path": [
+        "background"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "moderation",
+       "path": [
+        "moderation"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "input_fidelity",
+       "path": [
+        "input_fidelity"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "output_compression",
+       "path": [
+        "output_compression"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "safety_identifier",
+       "path": [
+        "safety_identifier"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "user",
+       "path": [
+        "user"
+       ],
+       "join": ",",
+       "sendsNull": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 2
+    },
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.images.generations",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/images/generations",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.images.generations",
+   "example": {
+    "source": "openai/images-generations",
+    "payload": {
+     "prompt": "A white siamese cat",
+     "model": "dall-e-2",
+     "n": 1,
+     "size": "256x256"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/images/generations",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "own",
+     "pre": {
+      "moderation": "low"
+     }
+    }
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.images.variations",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/images/variations",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "post.v1.images.variations",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/images/variations",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "image",
+       "path": [
+        "image"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "model",
+       "path": [
+        "model"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "n",
+       "path": [
+        "n"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "response_format",
+       "path": [
+        "response_format"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "size",
+       "path": [
+        "size"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "user",
+       "path": [
+        "user"
+       ],
+       "join": ",",
+       "sendsNull": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 2
+    },
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.live.sessions",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/live/sessions",
+   "docsUrl": "https://developers.openai.com/api/reference/resources/live/methods/create",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.live.sessions",
+   "example": {
+    "source": "openai/live-sessions",
+    "payload": {
+     "session": {
+      "model": "gpt-live-1",
+      "instructions": "Be concise.",
+      "delegation": {
+       "type": "responses",
+       "responses": {
+        "model": "gpt-6.2-astra",
+        "reasoning": {
+         "effort": "medium"
+        }
+       }
+      }
+     },
+     "transport": {
+      "type": "webrtc",
+      "sdp": "v=0\r\no=- 7777353878328894189 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r… <truncated 1699 chars>"
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/live/sessions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.live.sessions",
+   "method": "WS",
+   "fullUrl": "wss://api.openai.com/v1/live/sessions",
+   "docsUrl": "https://developers.openai.com/api/reference/resources/live",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "ws.v1.live.sessions",
+   "http": null,
+   "transport": "websocket",
+   "session": "openai-live"
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.models",
+   "method": "DELETE",
+   "fullUrl": "https://api.openai.com/v1/models/{id}",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.models",
+   "callShape": {
+    "provider": "openai",
+    "method": "DELETE",
+    "dotPath": "v1.models",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.openai.com/v1/models/{id}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.models",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/models",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.models",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.models",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/models",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.moderations",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/moderations",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.moderations",
+   "example": {
+    "source": "openai/moderations-hello",
+    "payload": {
+     "input": "The weather is nice today.",
+     "model": "omni-moderation-latest"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/moderations",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.realtime.calls",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/realtime/calls",
+   "docsUrl": "https://developers.openai.com/api/docs/guides/voice-webrtc",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.realtime.calls",
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/realtime/calls",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "sdp",
+       "path": [
+        "sdp"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "session",
+       "path": [
+        "session"
+       ],
+       "jsonAlways": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 4
+    },
+    {
+     "cause": "nullRequest",
+     "error": 5
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "openai-realtime-call",
+    "errors": 2
+   },
+   "silence": [
+    1
+   ],
+   "headFirst": true
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.realtime.calls.hangup",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/realtime/calls/{call_id}/hangup",
+   "docsUrl": "https://developers.openai.com/api/reference/resources/realtime/subresources/calls/methods/hangup",
+   "pathParams": [
+    "callId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.realtime.calls.hangup",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.realtime.calls.hangup",
+    "positional": [
+     {
+      "placeholder": "call_id",
+      "param": "callId",
+      "optional": false,
+      "alias": "call_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/realtime/calls/{call_id}/hangup",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "call_id": {
+      "from": "positional",
+      "name": "callId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "void",
+    "errors": 0
+   },
+   "unread": true
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.realtime.clientSecrets",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/realtime/client_secrets",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/realtime-sessions/create-client-secret",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.realtime.clientSecrets",
+   "example": {
+    "source": "openai/realtime-client-secrets",
+    "payload": {
+     "expires_after": {
+      "anchor": "created_at",
+      "seconds": 600
+     },
+     "session": {
+      "type": "realtime",
+      "model": "gpt-realtime",
+      "instructions": "You are a concise test assistant."
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/realtime/client_secrets",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.costs",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/costs",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.costs",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/costs",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.projects",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/projects",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/projects",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.projects",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.organization.projects",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "idOrOpts"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/projects",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "id",
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.projects.rateLimits",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/projects/{projectId}/rate_limits",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/project-rate-limits",
+   "pathParams": [
+    "projectId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.projects.rateLimits",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.organization.projects.rateLimits",
+    "positional": [
+     {
+      "placeholder": "projectId",
+      "param": "projectId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/projects/{projectId}/rate_limits",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "projectId": {
+      "from": "positional",
+      "name": "projectId",
+      "encode": "component"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.audioSpeeches",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/audio_speeches",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.audioSpeeches",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/audio_speeches",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.audioTranscriptions",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/audio_transcriptions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.audioTranscriptions",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/audio_transcriptions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.codeInterpreterSessions",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/code_interpreter_sessions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.codeInterpreterSessions",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/code_interpreter_sessions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.completions",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/completions",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.completions",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/completions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.embeddings",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/embeddings",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.embeddings",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/embeddings",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.images",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/images",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.images",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/images",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.moderations",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/moderations",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.moderations",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/moderations",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.organization.usage.vectorStores",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/organization/usage/vector_stores",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/usage",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.organization.usage.vectorStores",
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/organization/usage/vector_stores",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "brackets",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.responses",
+   "method": "DELETE",
+   "fullUrl": "https://api.openai.com/v1/responses/{id}",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.responses",
+   "callShape": {
+    "provider": "openai",
+    "method": "DELETE",
+    "dotPath": "v1.responses",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.openai.com/v1/responses/{id}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.responses",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/responses/{id}",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.responses",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.responses",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/responses/{id}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "include",
+      "path": [
+       "include"
+      ],
+      "array": "brackets",
+      "sendsNull": true
+     },
+     {
+      "name": "stream",
+      "path": [
+       "stream"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.responses",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/responses",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.responses",
+   "example": {
+    "source": "openai/responses-hello",
+    "payload": {
+     "model": "gpt-4o-mini",
+     "input": "Say hello in one sentence.",
+     "temperature": 0,
+     "max_output_tokens": 100
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/responses",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.responses.cancel",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/responses/{id}/cancel",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.responses.cancel",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.responses.cancel",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/responses/{id}/cancel",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.responses.compact",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/responses/compact",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.responses.compact",
+   "example": {
+    "source": "openai/responses-compact",
+    "payload": {
+     "model": "gpt-5-nano",
+     "input": [
+      {
+       "role": "user",
+       "content": "Pick a color."
+      },
+      {
+       "role": "assistant",
+       "content": "Blue."
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/responses/compact",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.responses.inputItems",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/responses/{id}/input_items",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.responses.inputItems",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.responses.inputItems",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/responses/{id}/input_items",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "include",
+      "path": [
+       "include"
+      ],
+      "array": "brackets",
+      "sendsNull": true
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.responses.inputTokens",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/responses/input_tokens",
+   "docsUrl": "https://platform.openai.com/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.responses.inputTokens",
+   "example": {
+    "source": "openai/responses-input-tokens",
+    "payload": {
+     "model": "gpt-4o-mini",
+     "input": "Say hello in one sentence."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/responses/input_tokens",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.vectorStores",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/vector_stores",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/vector-stores/list",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.vectorStores",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.vectorStores",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "idOrOpts"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "openai/vector-stores-read",
+    "payload": {
+     "limit": 2,
+     "order": "desc"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/vector_stores",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text",
+      "without": "id"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "sendsNull": true,
+      "array": "brackets",
+      "without": "id"
+     },
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "before",
+      "path": [
+       "before"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.vectorStores",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/vector_stores",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/vector-stores/create",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.vectorStores",
+   "example": {
+    "source": "openai/vector-stores-read",
+    "payload": {
+     "name": "Apicity vector store read test",
+     "expires_after": {
+      "anchor": "last_active_at",
+      "days": 1
+     },
+     "metadata": {
+      "purpose": "integration-test"
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/vector_stores",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "openai-beta",
+      "value": "assistants=v2"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.vectorStores.files",
+   "method": "GET",
+   "fullUrl": "https://api.openai.com/v1/vector_stores/{vector_store_id}/files",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/vector-stores-files/listFiles",
+   "pathParams": [
+    "vectorStoreId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.vectorStores.files",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "v1.vectorStores.files",
+    "positional": [
+     {
+      "placeholder": "vector_store_id",
+      "param": "vectorStoreId",
+      "optional": false,
+      "alias": "vector_store_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/vector_stores/{vector_store_id}/files",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "vector_store_id": {
+      "from": "positional",
+      "name": "vectorStoreId",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "after",
+      "path": [
+       "after"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "before",
+      "path": [
+       "before"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "filter",
+      "path": [
+       "filter"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.vectorStores.files",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/vector_stores/{vector_store_id}/files",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/vector-stores-files/createFile",
+   "pathParams": [
+    "vectorStoreId"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.vectorStores.files",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.vectorStores.files",
+    "positional": [
+     {
+      "placeholder": "vector_store_id",
+      "param": "vectorStoreId",
+      "optional": false,
+      "alias": "vector_store_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "openai/vector-stores-files",
+    "payload": {
+     "file_id": "file-61HV7TmsFhPrM3W1x8K1oS"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/vector_stores/{vector_store_id}/files",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "vector_store_id": {
+      "from": "positional",
+      "name": "vectorStoreId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "v1.vectorStores.search",
+   "method": "POST",
+   "fullUrl": "https://api.openai.com/v1/vector_stores/{vector_store_id}/search",
+   "docsUrl": "https://platform.openai.com/docs/api-reference/vector-stores/search",
+   "pathParams": [
+    "vectorStoreId"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "post.v1.vectorStores.search",
+   "callShape": {
+    "provider": "openai",
+    "method": "POST",
+    "dotPath": "v1.vectorStores.search",
+    "positional": [
+     {
+      "placeholder": "vector_store_id",
+      "param": "vectorStoreId",
+      "optional": false,
+      "alias": "vector_store_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "openai/vector-stores-search",
+    "payload": {
+     "query": "return policy",
+     "max_num_results": 5
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/vector_stores/{vector_store_id}/search",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "vector_store_id": {
+      "from": "positional",
+      "name": "vectorStoreId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "openai",
+   "dotPath": "codex.usage",
+   "method": "GET",
+   "fullUrl": "https://chatgpt.com/backend-api/wham/usage",
+   "docsUrl": "https://developers.openai.com/codex/pricing",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.codex.usage",
+   "callShape": {
+    "provider": "openai",
+    "method": "GET",
+    "dotPath": "codex.usage",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://chatgpt.com/backend-api/wham/usage",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "user-agent",
+      "value": "codex-cli"
+     }
+    ],
+    "options": [
+     {
+      "name": "codexBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     },
+     {
+      "name": "chatgptAccountId",
+      "headers": [
+       {
+        "name": "chatgpt-account-id",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+# Apicity in Rust
+
+Every Apicity endpoint, the `apicity` command line and the `apicity-paygate`
+program, written in Rust. JavaScript, TypeScript and Rust clients are generated
+from the same description of the endpoints, and all of them run the same core.
+
+|                    |                                                                                |
+| ------------------ | ------------------------------------------------------------------------------ |
+| Endpoints          | 2,160 of 38 providers: all that the TypeScript packages have                   |
+| Command lines      | `apicity` and `apicity-paygate`, one binary each, without Node                 |
+| JavaScript clients | `bindings/js`: ES modules over the core as WebAssembly, with `.d.ts`           |
+| Rust client        | `bindings/rust/apicity`: a blocking method for every endpoint                  |
+| Libraries          | `@apicity/cost` and `@apicity/har`, as Rust crates and as generated JavaScript |
+
+The TypeScript packages in `packages/` are still here and unchanged. They are
+what the Rust is held against.
+
+## Use it
+
+```bash
+cd rust
+cargo build --release
+./target/release/apicity --help
+./target/release/apicity describe openai v1.chat.completions --method POST
+```
+
+```js
+import { createOpenAi } from "@apicity/rust-bindings/openai";
+
+const openai = createOpenAi({ apiKey: process.env.OPENAI_API_KEY });
+const answer = await openai.post.v1.chat.completions({
+  model: "gpt-5",
+  messages: [{ role: "user", content: "Say hello." }],
+});
+```
+
+```rust
+let openai = apicity::openai::OpenAi::from_env()?;
+let answer = openai.post().v1().chat().completions(
+    None,
+    json!({"model": "gpt-5", "messages": [{"role": "user", "content": "Say hello."}]}),
+)?;
+```
+
+Outside Node, or on Node before 20.16, `await init()` from
+`@apicity/rust-bindings/runtime` once before the first call. Nothing here is
+published to npm or crates.io.
+
+## How it fits together
+
+`migrate/` asks the built TypeScript packages what they do with every
+endpoint and writes the answers to `spec/`. The core runs that spec. It does no
+I/O itself: it says which request to send and is told what came back, so the
+same code serves the blocking transport, the command line and WebAssembly.
+
+| Crate                                                    | What it does                                                           |
+| -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `apicity-core`                                           | builds and signs requests, reads answers, the SDK's pay gate, sessions |
+| `apicity-spec`                                           | the spec, embedded                                                     |
+| `apicity-check`, `apicity-script`                        | judge a request as the packages' zod schemas do                        |
+| `apicity-transport`                                      | sends the core's requests: HTTP, streams, WebSocket                    |
+| `apicity-cost`, `apicity-har`                            | the two libraries                                                      |
+| `apicity-cli`, `apicity-paygate`, `apicity-node`         | the two programs, and what they keep of Node's wording                 |
+| `apicity-codegen`                                        | writes `bindings/`                                                     |
+| `apicity-wasm`, `-cost-wasm`, `-har-wasm`, `apicity-abi` | the WebAssembly modules behind the JavaScript                          |
+| `apicity-test`, `apicity-vectors`                        | the test runner, and what the crates' tests share                      |
+
+## Test it
+
+`apicity-test` is the test suite in Rust. It replays what the TypeScript
+packages did, and every recording in `tests/recordings`.
+
+```bash
+./target/release/apicity-test all          # vectors, sessions, recordings
+cargo test --release --workspace           # the crates' own tests
+APICITY_TEST_ROUND=1 cargo test --release -p apicity-cli --test grammar \
+  --test odd_requests                      # other random calls than usual
+node bindings/js/test/vectors.test.mjs     # the same vectors in JavaScript
+```
+
+`bindings/js/test` has four more: `cost`, `har`, `sessions` and `members`. The
+tests of the command lines run the TypeScript ones beside them, so build the
+packages first (`pnpm install && pnpm run build` at the root).
+
+The project's own vitest suite also runs on the generated JavaScript in place
+of the packages:
+
+```bash
+npx vitest run --config rust/suite/vitest.config.mjs
+```
+
+There 104 of its 17,255 tests fail; on the packages none does. 94 use `.schema`
+as a zod object, 3 change `PRICING` while they run, 5 hold a function from
+inside the KIE package against the error class of the bindings, one looks for a
+header name of S3 in the caller's capitals, and one knows the random number
+that Polymarket's package signs with.
+
+No test reaches a provider. The scripts here empty their environment first, so
+no key in your shell gets into a test or a file. The tests that start the
+command lines refuse to run without a network jail, which is `sandbox-exec` on
+macOS and `docker run --network none` elsewhere. The crates' own tests pass on
+macOS and on Linux, both on ARM.
+
+## Generate it again
+
+```bash
+node rust/migrate/all.mjs                  # spec/, from the TypeScript packages
+node rust/migrate/wasm.mjs                 # the core and libraries as WebAssembly
+cd rust
+cargo run --release -p apicity-codegen     # bindings/; --check only compares
+```
+
+Add `--traces` to the first command when recordings were added. An endpoint of
+a usual kind needs nothing else: the last 18 commits of `main` brought three,
+and none needed a hint.
+Set the version in `Cargo.toml` to that of the packages.
+
+Do not edit `spec/` or `bindings/` by hand. What the scripts cannot learn by
+asking is written down in `migrate/hints.mjs`, `own-checks.mjs`,
+`error-makers.mjs` and `unlisted.mjs`; each entry is checked against the
+packages.
+
+Written by hand in Rust, and so to be changed by hand when the TypeScript
+changes: S3 and B2, Polymarket, five endpoints that send several requests
+(three of YouTube's, one each of fal's and xAI's), the WebSocket sessions, the
+pay gate, the rules of `cost` and `har` that are no tables, and the two
+programs.
+
+## What differs from the TypeScript packages
+
+In the JavaScript clients:
+
+- `.schema` is not a zod object. It has `parse`, `safeParse`, `shape`,
+  `options`, `element` and `unwrap()` and writes its JSON Schema, but it cannot
+  be extended or handed to zod.
+- Answers are typed as `Json` or `unknown`, where the packages declare most of
+  them.
+- A missing key or a bad base URL is an error at the first call. Four packages
+  (alibaba, kimicoding, telegram, zaicoding) refuse to make the client.
+- `PRICING` is a copy: changing a row changes no estimate.
+- S3 and B2 send your own headers with their names in lower case.
+
+In every client and the command line:
+
+- Whole numbers beyond 2^53 keep all their digits in a request.
+- Your key is hidden where WaveSpeed's and TheSportsDB's packages print it.
+- JSON nested deeper than 128 levels is refused (512 in a recording).
+- A value of a type the endpoint does not take, or a required field left out,
+  can end differently. The TypeScript package then often fails before it sends
+  anything, where Rust sends what it was given. With every field of every
+  endpoint left out or given one of 14 odd values, 431 of 233,625 calls ended
+  differently.
+
+In the command line:
+
+- Header values outside ASCII are refused.
+- A `--timeout` beyond 24.8 days counts. Node's timer then ends the call at
+  once.
+- `NODE_EXTRA_CA_CERTS` works. `NODE_OPTIONS`, `NODE_TLS_REJECT_UNAUTHORIZED`
+  and `NODE_USE_ENV_PROXY` have no effect.
+- A recording says `"runtime": "rust"`, and requests carry other client-added
+  headers than Node's.
+
+In WebSocket sessions opened from Rust:
+
+- Compression is not offered, a proxy is not used, and there is no abort
+  signal: use `timeout` and `close()`.
+- xAI's voice agent gets the key. The TypeScript package sends none on Node.
+
+## Benchmarks
+
+Measured on 2026-12-29 against the packages of 0.34.4, on an Apple M1 Pro with
+Node 22.17.1 and Rust 1.100.1. Two other programs held one of the ten cores
+each. No figure holds a network: calls go to a server on the same machine or to
+a stand-in for `fetch`.
+
+The command line, from the start of the process to its end, median of 40 runs:
+
+| Command                          | TypeScript |    Rust | Faster |
+| -------------------------------- | ---------: | ------: | -----: |
+| `version`                        |      65 ms |  3.3 ms |    20× |
+| `commands --provider openai`     |     115 ms |  4.0 ms |    28× |
+| `commands --json`                |     117 ms | 19.9 ms |     6× |
+| `describe anthropic v1.messages` |     155 ms |  4.3 ms |    36× |
+| `describe fal v1.queue.submit`   |     217 ms |  7.7 ms |    28× |
+| a GET                            |     181 ms |  4.6 ms |    40× |
+| a POST                           |     183 ms |  4.6 ms |    40× |
+
+Node alone takes 32 ms to start. `commands --json` holds 80 MB of memory at
+most in TypeScript and 35 MB in Rust. The Rust program is one file of 12 MB.
+
+Inside a running process Rust is not faster everywhere:
+
+| Work                                          | TypeScript |   Rust | Generated JavaScript |
+| --------------------------------------------- | ---------: | -----: | -------------------: |
+| Build a request and read its answer           |    12.1 µs | 8.0 µs |              40.7 µs |
+| of which the stand-in for `fetch`             |     8.1 µs |   none |               8.0 µs |
+| Estimate what a call costs                    |     1.3 µs | 3.7 µs |              16.4 µs |
+| Read a recording and scrub it                 |     199 µs |  98 µs |               225 µs |
+| Load `quo` and make a first call, new process |      51 ms |      – |                42 ms |
+| Load `openai` and make a first call, the same |      65 ms |      – |                46 ms |
+| Load `fal` and make a first call, the same    |     123 ms |      – |                59 ms |
+
+- Per call Rust and TypeScript are about level: the stand-in also reads the
+  JSON of the answer, which is half of Rust's 8.0 µs.
+- The generated JavaScript loads sooner and is slower per call, since every
+  call crosses into WebAssembly as JSON. A provider's answer takes tens of
+  milliseconds at least, beside which neither shows.
+- Estimates are slower in Rust. Many price rules are JavaScript functions in
+  the package; Rust runs them in a small interpreter, and V8 compiles them.
+
+The tests: `apicity-test all` takes 5 s for 308,594 vectors, 3,192 WebSocket
+sessions and 7,489 recorded calls. The vitest suite takes 4 min 3 s for 17,255
+tests, 1 min 24 s of it for the 2,273 that replay recordings. They do not check
+the same things, so this compares the wait, not the work.
+
+```bash
+node bench/cli.mjs                         # the command lines
+./target/release/apicity-test bench        # a call, in Rust
+node bench/sdk.mjs ts                      # and in JavaScript: ts or wasm
+./target/release/apicity-test bench-library
+node bench/library.mjs ts                  # estimates and recordings
+node bench/load.mjs                        # the first call of a new process
+```
+
+## What is not here
+
+- The repository's tooling: `scripts/`, the HAR viewer, the Telegram report and
+  the vitest suite stay JavaScript and TypeScript.
+- A caller's own request signer or token provider in Rust. The generated
+  JavaScript takes both.
+- Windows.

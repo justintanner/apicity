@@ -1,0 +1,13 @@
+{"headers":{"authorization":"Authorization","content-type":"Content-Type"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"AgnesError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2},{"name":"type","at":3}]},
+"constants":{},
+"lazy":[],
+"callbacks":{},
+"members":{},
+"exports":{"index":["AgnesAgnesapiRequestSchema","AgnesV1VideosRequestSchema","AgnesVideoModelAliasSchema","AgnesVideoModelSchema"],"zod":["AgnesAgnesapiRequestSchema","AgnesV1VideosRequestSchema","AgnesVideoModelAliasSchema","AgnesVideoModelSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

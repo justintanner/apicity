@@ -1,0 +1,23 @@
+[package]
+name = "apicity-cost-wasm"
+description = "apicity-cost and the pay gate's tokens behind a plain C ABI, for WebAssembly: JSON in, JSON out."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+apicity-abi.workspace = true
+apicity-cost = { workspace = true, features = ["paygate"] }
+serde_json.workspace = true
+
+[dev-dependencies]
+apicity-vectors.workspace = true
+
+[lints]
+workspace = true

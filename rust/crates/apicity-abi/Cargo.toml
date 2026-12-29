@@ -1,0 +1,15 @@
+[package]
+name = "apicity-abi"
+description = "The memory a WebAssembly module of Apicity shares with its host: JSON in, JSON out."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

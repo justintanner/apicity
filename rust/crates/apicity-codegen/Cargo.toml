@@ -1,0 +1,21 @@
+[package]
+name = "apicity-codegen"
+description = "Generates the JavaScript, TypeScript and Rust bindings from the Apicity spec."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+apicity-check.workspace = true
+apicity-core.workspace = true
+apicity-cost.workspace = true
+apicity-har.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+
+[lints]
+workspace = true

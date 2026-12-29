@@ -1,0 +1,2469 @@
+{
+ "provider": "googleflow",
+ "package": "@apicity/googleflow",
+ "factory": "createGoogleFlow",
+ "envVar": "GOOGLE_FLOW_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "tree": [
+  {
+   "path": "v1",
+   "callable": false,
+   "children": 6
+  },
+  {
+   "path": "v1.accounts",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "v1.accounts.captchaProviders",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.assets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.characters",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.voices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.images",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "v1.images.upscale",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.videos",
+   "callable": true,
+   "children": 4
+  },
+  {
+   "path": "v1.videos.upscale",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.videos.gif",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.videos.extend",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.videos.concatenate",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1",
+   "callable": false,
+   "children": 6,
+   "same": "v1"
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1",
+   "callable": false,
+   "children": 5
+  },
+  {
+   "path": "get.v1.accounts",
+   "callable": true,
+   "children": 3
+  },
+  {
+   "path": "get.v1.accounts.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.accounts.captchaProviders",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.accounts.captchaStats",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.assets",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.assets.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.characters",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.characters.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.voices",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.voices.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.jobs",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.jobs.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "delete.v1.accounts",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.characters",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.voices",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "GoogleFlowError": [
+      "i",
+      "#1"
+     ],
+     "formatErrorMessage": [
+      "i",
+      "#2"
+     ],
+     "isGoogleFlowErrorBody": [
+      "i",
+      "#3"
+     ],
+     "orNull": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "code"
+          ],
+          [
+           "?:",
+           [
+            "&&",
+            [
+             "&&",
+             [
+              "()",
+              [
+               "i",
+               "isGoogleFlowErrorBody"
+              ],
+              [
+               [
+                "i",
+                "body"
+               ]
+              ]
+             ],
+             [
+              "bin",
+              "===",
+              [
+               "typeof",
+               [
+                ".",
+                [
+                 "i",
+                 "body"
+                ],
+                "error"
+               ]
+              ],
+              "object"
+             ]
+            ],
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "body"
+              ],
+              "error"
+             ],
+             [
+              "null"
+             ]
+            ]
+           ],
+           [
+            ".",
+            [
+             ".",
+             [
+              "i",
+              "body"
+             ],
+             "error"
+            ],
+            "status"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "formatErrorMessage"
+           ],
+           [
+            [
+             "i",
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "GoogleFlowError"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "GoogleFlowError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isGoogleFlowErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "()",
+         [
+          "i",
+          "isGoogleFlowErrorBody"
+         ],
+         [
+          [
+           "i",
+           "body"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "if",
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              ".",
+              [
+               "i",
+               "body"
+              ],
+              "error"
+             ]
+            ],
+            "string"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "Google API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   "i",
+                   "body"
+                  ],
+                  "error"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            "?.",
+            [
+             ".",
+             [
+              "i",
+              "body"
+             ],
+             "error"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "Google API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "body"
+                   ],
+                   "error"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            ".",
+            [
+             "i",
+             "body"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "Google API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   "i",
+                   "body"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "t",
+         "Google API error: ",
+         [
+          [
+           [
+            "i",
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "bin",
+           "===",
+           [
+            "typeof",
+            [
+             "i",
+             "value"
+            ]
+           ],
+           "object"
+          ],
+          [
+           "bin",
+           "!==",
+           [
+            "i",
+            "value"
+           ],
+           [
+            "null"
+           ]
+          ]
+         ],
+         [
+          "||",
+          [
+           "bin",
+           "in",
+           "error",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          [
+           "bin",
+           "in",
+           "message",
+           [
+            "i",
+            "value"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "GoogleFlowError",
+   "failure": 0,
+   "invalid": {
+    "message": "Google Flow request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "Google Flow request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "GoogleFlowError",
+   "message": "Invalid Google request: {issues}",
+   "status": 400,
+   "body": {
+    "issues": "{list}"
+   }
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "GoogleFlowError",
+    "message": "Google Flow request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "GoogleFlowError",
+    "message": "Google Flow request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "GoogleFlowError",
+    "body": null,
+    "message": "Google API error: {status}"
+   },
+   "stopped": {
+    "name": "GoogleFlowError",
+    "message": "Google Flow request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "GoogleFlowError",
+    "message": "Google Flow request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.accounts",
+   "method": "DELETE",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/accounts/{email}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/delete-google-flow-accounts-email",
+   "pathParams": [],
+   "requestParams": [
+    "email"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.accounts",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "DELETE",
+    "dotPath": "v1.accounts",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "email",
+      "property": "email"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.useapi.net/v1/google-flow/accounts/{email}",
+    "base": 37,
+    "path": {
+     "email": {
+      "from": "field",
+      "path": [
+       "email"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "omit": [
+      "email"
+     ],
+     "empty": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.accounts",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/accounts",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.accounts",
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/accounts",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.accounts",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/accounts",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-accounts",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.accounts",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "cookies": "SID=fixture;"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/accounts",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.accounts.captchaProviders",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/accounts/captcha-providers",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts-captcha-providers",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.accounts.captchaProviders",
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/accounts/captcha-providers",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.accounts.captchaProviders",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/accounts/captcha-providers",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-accounts-captcha-providers",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.accounts.captchaProviders",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "CapSolver": "provider-key"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/accounts/captcha-providers",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "empty": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.accounts.captchaStats",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/accounts/captcha-stats{query}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts-captcha-stats",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.accounts.captchaStats",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "date": "2026-06-25",
+     "limit": 10,
+     "provider": "CapSolver",
+     "anonymized": true
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/accounts/captcha-stats",
+    "base": 37,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "repeat",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.accounts.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/accounts/{email}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts-email",
+   "pathParams": [],
+   "requestParams": [
+    "email"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.accounts.retrieve",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "GET",
+    "dotPath": "v1.accounts.retrieve",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "email",
+      "property": "email"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/accounts/{email}",
+    "base": 37,
+    "path": {
+     "email": {
+      "from": "field",
+      "path": [
+       "email"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.assets",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/assets",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-assets-email",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.assets",
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/assets",
+    "base": 37,
+    "append": [
+     {
+      "path": [
+       "email"
+      ],
+      "encode": "segment"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "path": [
+       "contentType"
+      ]
+     }
+    ],
+    "body": {
+     "kind": "fetch",
+     "from": [
+      "body"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.assets.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/assets/{mediaGenerationId}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-assets-mediagenerationid",
+   "pathParams": [],
+   "requestParams": [
+    "mediaGenerationId"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.assets.retrieve",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "GET",
+    "dotPath": "v1.assets.retrieve",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "mediaGenerationId",
+      "property": "mediaGenerationId"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/assets/{mediaGenerationId}",
+    "base": 37,
+    "path": {
+     "mediaGenerationId": {
+      "from": "field",
+      "path": [
+       "mediaGenerationId"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.characters",
+   "method": "DELETE",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/characters/{ref}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/delete-google-flow-characters-ref",
+   "pathParams": [],
+   "requestParams": [
+    "ref"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.characters",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "DELETE",
+    "dotPath": "v1.characters",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "ref",
+      "property": "ref"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.useapi.net/v1/google-flow/characters/{ref}",
+    "base": 37,
+    "path": {
+     "ref": {
+      "from": "field",
+      "path": [
+       "ref"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "omit": [
+      "ref"
+     ],
+     "empty": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.characters",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/characters{query}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-characters",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.characters",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "email": "user@example.com"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/characters",
+    "base": 37,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "repeat",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.characters",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/characters",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-characters",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.characters",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "displayName": "Ari",
+     "imageReference_1": "media-1"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/characters",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.characters.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/characters/{ref}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-characters-ref",
+   "pathParams": [],
+   "requestParams": [
+    "ref"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.characters.retrieve",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "GET",
+    "dotPath": "v1.characters.retrieve",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "ref",
+      "property": "ref"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/characters/{ref}",
+    "base": 37,
+    "path": {
+     "ref": {
+      "from": "field",
+      "path": [
+       "ref"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.images",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/images",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-images",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.images",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "prompt": "A clean product photo",
+     "model": "nano-banana-pro",
+     "aspectRatio": "1:1",
+     "count": 1,
+     "captchaRetry": 5
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/images",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "trims": [
+     "replyUrl"
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.images.upscale",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/images/upscale",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-images-upscale",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.images.upscale",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "mediaGenerationId": "image-1",
+     "resolution": "2k"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/images/upscale",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.jobs",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/jobs{query}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-jobs",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.jobs",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "options": "history"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/jobs",
+    "base": 37,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "repeat",
+     "sendsNull": true
+    },
+    "querySlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.jobs.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/jobs/{jobId}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-jobs-jobid",
+   "pathParams": [],
+   "requestParams": [
+    "jobId"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.jobs.retrieve",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "GET",
+    "dotPath": "v1.jobs.retrieve",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "jobId",
+      "property": "jobId"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/jobs/{jobId}",
+    "base": 37,
+    "path": {
+     "jobId": {
+      "from": "field",
+      "path": [
+       "jobId"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.videos",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/videos",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.videos",
+   "example": {
+    "source": "google-flow/omni-1-2-t2v",
+    "payload": {
+     "prompt": "A red paper boat drifts slowly across a still pond.",
+     "model": "omni-flash-1.2",
+     "duration": 3,
+     "resolution": "360p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/videos",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.videos.concatenate",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/videos/concatenate",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-concatenate",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "v1.videos.concatenate",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "media": [
+      {
+       "mediaGenerationId": "video-1",
+       "trimStart": 1
+      },
+      {
+       "mediaGenerationId": "video-2",
+       "trimEnd": 1
+      }
+     ]
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/videos/concatenate",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.videos.extend",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/videos/extend",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-extend",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.videos.extend",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "mediaGenerationId": "video-1",
+     "prompt": "Continue the motion",
+     "captchaOrder": "AntiCaptcha,CapSolver"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/videos/extend",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "trims": [
+     "replyUrl"
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.videos.gif",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/videos/gif",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-gif",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "v1.videos.gif",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "mediaGenerationId": "video-1"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/videos/gif",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.videos.upscale",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/videos/upscale",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-upscale",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.videos.upscale",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "mediaGenerationId": "video-1",
+     "resolution": "1080p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/videos/upscale",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "trims": [
+     "replyUrl"
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.voices",
+   "method": "DELETE",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/voices/{ref}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/delete-google-flow-voices-ref",
+   "pathParams": [],
+   "requestParams": [
+    "ref"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.voices",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "DELETE",
+    "dotPath": "v1.voices",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "ref",
+      "property": "ref"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.useapi.net/v1/google-flow/voices/{ref}",
+    "base": 37,
+    "path": {
+     "ref": {
+      "from": "field",
+      "path": [
+       "ref"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none",
+     "omit": [
+      "ref"
+     ],
+     "empty": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.voices",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/voices{query}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-voices",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.voices",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "email": "user@example.com",
+     "source": "user"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/voices",
+    "base": 37,
+    "queryRest": {
+     "from": [],
+     "position": "end",
+     "array": "repeat",
+     "sendsNull": true
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.voices",
+   "method": "POST",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/voices",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/post-google-flow-voices",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.voices",
+   "example": {
+    "source": "google-flow/contracts",
+    "payload": {
+     "email": "user@example.com",
+     "voice": "Aoede",
+     "displayName": "Narrator",
+     "dialog": "Hello there",
+     "voicePerformance": "Warm and clear"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.useapi.net/v1/google-flow/voices",
+    "base": 37,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "googleflow",
+   "dotPath": "v1.voices.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.useapi.net/v1/google-flow/voices/{ref}",
+   "docsUrl": "https://useapi.net/docs/api-google-flow-v1/get-google-flow-voices-ref",
+   "pathParams": [],
+   "requestParams": [
+    "ref"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.voices.retrieve",
+   "callShape": {
+    "provider": "googleflow",
+    "method": "GET",
+    "dotPath": "v1.voices.retrieve",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "ref",
+      "property": "ref"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.useapi.net/v1/google-flow/voices/{ref}",
+    "base": 37,
+    "path": {
+     "ref": {
+      "from": "field",
+      "path": [
+       "ref"
+      ],
+      "encode": "segment"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  }
+ ]
+}

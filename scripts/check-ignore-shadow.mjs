@@ -147,6 +147,24 @@ const BASELINE = [
       "the formatting. Excludes cost/README.md, which is hand-written.",
   },
   {
+    id: "generated-rust-bindings",
+    axis: "both",
+    globs: ["rust/bindings/js/**"],
+    why:
+      "The JavaScript and TypeScript bindings `rust/crates/apicity-codegen` " +
+      "writes from `rust/spec`; `apicity-codegen --check` guards drift. The " +
+      "hand-written half is its `templates/`, which stay in both gates.",
+  },
+  {
+    id: "generated-rust-spec",
+    axis: PRETTIER,
+    globs: ["rust/spec/**"],
+    why:
+      "The endpoint spec, request schemas and golden vectors the scripts in " +
+      "`rust/migrate` record from the TypeScript packages. The scripts own " +
+      "the formatting, one value per line to keep diffs readable.",
+  },
+  {
     id: "beads-tool-state",
     axis: PRETTIER,
     globs: [".beads/**"],

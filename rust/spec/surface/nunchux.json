@@ -1,0 +1,13 @@
+{"headers":{"authorization":"Authorization","content-type":"Content-Type"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"NunchuxError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2}]},
+"constants":{},
+"lazy":[],
+"callbacks":{},
+"members":{},
+"exports":{"index":["NunchuxAlibabaVideoSynthesisRequestSchema","NunchuxBytedanceGenerationTasksRequestSchema","NunchuxBytedanceV2GenerationTasksRequestSchema","NunchuxGoogleInteractionsRequestSchema","NunchuxGoogleV2InteractionsRequestSchema","NunchuxKling4FlashImageToVideoRequestSchema","NunchuxKling4FlashOmniVideoRequestSchema","NunchuxKling4FlashTextToVideoRequestSchema","NunchuxKling4ImageToVideoRequestSchema","NunchuxKling4OmniVideoRequestSchema","NunchuxKling4TextToVideoRequestSchema","NunchuxKlingImage4RequestSchema","NunchuxMinimaxVideoGenerationRequestSchema","NunchuxOpenAiImagesEditsRequestSchema","NunchuxOpenAiImagesGenerationsRequestSchema","NunchuxSeedream55RequestSchema","NunchuxVideosGenerationsRequestSchema"],"zod":["NunchuxAlibabaVideoSynthesisRequestSchema","NunchuxBytedanceGenerationTasksRequestSchema","NunchuxBytedanceV2GenerationTasksRequestSchema","NunchuxGoogleInteractionsRequestSchema","NunchuxGoogleV2InteractionsRequestSchema","NunchuxKling4FlashImageToVideoRequestSchema","NunchuxKling4FlashOmniVideoRequestSchema","NunchuxKling4FlashTextToVideoRequestSchema","NunchuxKling4ImageToVideoRequestSchema","NunchuxKling4OmniVideoRequestSchema","NunchuxKling4TextToVideoRequestSchema","NunchuxKlingImage4RequestSchema","NunchuxMinimaxVideoGenerationRequestSchema","NunchuxOpenAiImagesEditsRequestSchema","NunchuxOpenAiImagesGenerationsRequestSchema","NunchuxSeedream55RequestSchema","NunchuxVideosGenerationsRequestSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

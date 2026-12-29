@@ -1,0 +1,8902 @@
+{
+ "provider": "xai",
+ "package": "@apicity/xai",
+ "factory": "createXai",
+ "envVar": "XAI_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "tree": [
+  {
+   "path": "post",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.v1",
+   "callable": false,
+   "children": 12
+  },
+  {
+   "path": "post.v1.responses",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.v1.responses.compact",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.images",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.v1.images.generations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.images.edits",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.videos",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "post.v1.videos.generations",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.v1.videos.generations.imageToVideo",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.videos.edits",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.videos.extensions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.files",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.v1.files.publicUrl",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.v1.files.publicUrl.revoke",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.batches",
+   "callable": true,
+   "children": 2
+  },
+  {
+   "path": "post.v1.batches.cancel",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.batches.requests",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.documents",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1.documents.search",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.tokenizeText",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.realtime",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1.realtime.clientSecrets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.tts",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.stt",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.customVoices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.managementApi",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.managementApi.v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.managementApi.v1.collections",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.managementApi.v1.collections.documents",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.managementApi.v1.billing",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.managementApi.v1.billing.teams",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.managementApi.v1.billing.teams.usage",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.v1",
+   "callable": false,
+   "children": 12
+  },
+  {
+   "path": "get.v1.apiKey",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.responses",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.chat.deferredCompletion",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.videos",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.images",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.files",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.files.content",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.models",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.languageModels",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.imageGenerationModels",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.videoGenerationModels",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.batches",
+   "callable": true,
+   "children": 2
+  },
+  {
+   "path": "get.v1.batches.requests",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.batches.results",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v1.customVoices",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.v1.customVoices.audio",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.managementApi",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.managementApi.v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.managementApi.v1.collections",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.managementApi.v1.collections.documents",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.managementApi.v1.collections.documents.batchGet",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.managementApi.v1.billing",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.managementApi.v1.billing.teams",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.managementApi.v1.billing.teams.prepaid",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.managementApi.v1.billing.teams.prepaid.balance",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.managementApi.v1.billing.teams.postpaid",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.managementApi.v1.billing.teams.postpaid.invoice",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.managementApi.v1.billing.teams.postpaid.invoice.preview",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.managementApi.v1.billing.teams.postpaid.spendingLimits",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.managementApi.auth",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.managementApi.auth.teams",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.managementApi.auth.teams.apiKeys",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "delete.v1",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "delete.v1.responses",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.files",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.v1.customVoices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.managementApi",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.managementApi.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.managementApi.v1.collections",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "delete.managementApi.v1.collections.documents",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "put",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "put.managementApi",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "put.managementApi.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "put.managementApi.v1.collections",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "patch",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "patch.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "patch.v1.customVoices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "patch.managementApi",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "patch.managementApi.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "patch.managementApi.v1.collections",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "patch.managementApi.v1.collections.documents",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ws",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "ws.v1.realtime",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ws.v1.stt",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "XaiError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isXaiErrorEnvelope": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "()",
+          [
+           "i",
+           "isXaiErrorEnvelope"
+          ],
+          [
+           [
+            "i",
+            "body"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "?.",
+            [
+             ".",
+             [
+              "i",
+              "body"
+             ],
+             "error"
+            ],
+            "message"
+           ]
+          ],
+          "string"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "message",
+              [
+               "t",
+               "XAI API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "body"
+                   ],
+                   "error"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "message",
+           [
+            "t",
+            "XAI API error: ",
+            [
+             [
+              [
+               "i",
+               "status"
+              ],
+              ""
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "&&",
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              "i",
+              "body"
+             ]
+            ],
+            "object"
+           ],
+           [
+            "bin",
+            "!==",
+            [
+             "i",
+             "body"
+            ],
+            [
+             "null"
+            ]
+           ]
+          ],
+          [
+           "bin",
+           "in",
+           "error",
+           [
+            "i",
+            "body"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            ".",
+            [
+             "i",
+             "body"
+            ],
+            "error"
+           ]
+          ],
+          "object"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_VIDEO_MODE_GROUP_LABELS": [
+      "i",
+      "@0"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "groups"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "active"
+          ],
+          [
+           "()",
+           [
+            ".",
+            [
+             "()",
+             [
+              ".",
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "Object"
+                ],
+                "keys"
+               ],
+               [
+                [
+                 "i",
+                 "XAI_VIDEO_MODE_GROUP_LABELS"
+                ]
+               ]
+              ],
+              "filter"
+             ],
+             [
+              [
+               "f",
+               [
+                [
+                 "e",
+                 [
+                  "i",
+                  "key"
+                 ],
+                 null
+                ]
+               ],
+               [
+                "e",
+                [
+                 "[]",
+                 [
+                  "i",
+                  "groups"
+                 ],
+                 [
+                  "i",
+                  "key"
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ],
+            "map"
+           ],
+           [
+            [
+             "f",
+             [
+              [
+               "e",
+               [
+                "i",
+                "key"
+               ],
+               null
+              ]
+             ],
+             [
+              "e",
+              [
+               "[]",
+               [
+                "i",
+                "XAI_VIDEO_MODE_GROUP_LABELS"
+               ],
+               [
+                "i",
+                "key"
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "pa",
+           [
+            [
+             "e",
+             [
+              "i",
+              "first"
+             ],
+             null
+            ],
+            [
+             "r",
+             [
+              "i",
+              "rest"
+             ]
+            ]
+           ]
+          ],
+          [
+           "i",
+           "active"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "bin",
+            "+",
+            [
+             "t",
+             "Only one video mode can be active per request: ",
+             [
+              [
+               [
+                "i",
+                "first"
+               ],
+               " cannot be "
+              ]
+             ]
+            ],
+            [
+             "t",
+             "combined with ",
+             [
+              [
+               [
+                "()",
+                [
+                 ".",
+                 [
+                  "i",
+                  "rest"
+                 ],
+                 "join"
+                ],
+                [
+                 " or "
+                ]
+               ],
+               ""
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_VIDEO_DEFAULT_DURATION": 8,
+     "XAI_VIDEO_INACTIVE_GROUPS": [
+      "i",
+      "@1"
+     ],
+     "XAI_VIDEO_KEYFRAME_COUNT_MESSAGE": "keyframes must contain at most 4 items",
+     "XAI_VIDEO_KEYFRAME_MAX": 4,
+     "XAI_VIDEO_KEYFRAME_SLOTS_PER_SECOND": 3,
+     "XAI_VIDEO_KEYFRAME_TIME_MESSAGE": "timestamp_s must be a number greater than 0",
+     "XAI_VIDEO_LEGACY_REFERENCE_DURATION_MAX": 10,
+     "XAI_VIDEO_LEGACY_REFERENCE_IMAGE_MAX": 7,
+     "XAI_VIDEO_PROMPT_MESSAGE": "prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)",
+     "XAI_VIDEO_REFERENCE_AUDIO_COUNT_MESSAGE": "reference_audios must contain at most 3 items",
+     "XAI_VIDEO_REFERENCE_AUDIO_MAX": 3,
+     "XAI_VIDEO_REFERENCE_AUDIO_MODEL_MESSAGE": "reference_audios requires the grok-imagine-video-1.5 model family",
+     "XAI_VIDEO_REFERENCE_AUDIO_VOICE_ID_MESSAGE": "voice_id must not be empty or whitespace-only",
+     "XAI_VIDEO_REFERENCE_DURATION_MAX": 15,
+     "XAI_VIDEO_REFERENCE_DURATION_MESSAGE": "duration must be at most 10 seconds for legacy reference-to-video",
+     "XAI_VIDEO_REFERENCE_IMAGE_COUNT_MESSAGE": "reference images must contain at most 14 items",
+     "XAI_VIDEO_REFERENCE_IMAGE_FILE_ID_COUNT_MESSAGE": "reference_image_file_ids must contain at most 14 items",
+     "XAI_VIDEO_REFERENCE_IMAGE_MAX": 14,
+     "XAI_VIDEO_REFERENCE_IMAGE_MODEL_MESSAGE": "reference images are not supported on grok-imagine-video-1.5-lite, which takes text and image to video only",
+     "buildXaiVideoModeExclusivityMessage": [
+      "i",
+      "#7"
+     ],
+     "computeXaiVideoModeGroups": [
+      "i",
+      "#8"
+     ],
+     "isXaiGrokImagineVideo15LiteModel": [
+      "i",
+      "#9"
+     ],
+     "isXaiGrokImagineVideo15Model": [
+      "i",
+      "#10"
+     ],
+     "isXaiGrokImagineVideoLegacyModel": [
+      "i",
+      "#11"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "candidate"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "issues"
+          ],
+          [
+           "a",
+           []
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "groups"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "computeXaiVideoModeGroups"
+           ],
+           [
+            [
+             "i",
+             "candidate"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "model"
+          ],
+          [
+           "?:",
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "model"
+             ]
+            ],
+            "string"
+           ],
+           [
+            ".",
+            [
+             "i",
+             "candidate"
+            ],
+            "model"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "frameModel"
+          ],
+          [
+           "||",
+           [
+            "bin",
+            "===",
+            [
+             "i",
+             "model"
+            ],
+            [
+             "i",
+             "undefined"
+            ]
+           ],
+           [
+            "()",
+            [
+             "i",
+             "isXaiGrokImagineVideo15Model"
+            ],
+            [
+             [
+              "i",
+              "model"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "legacyModel"
+          ],
+          [
+           "&&",
+           [
+            "bin",
+            "!==",
+            [
+             "i",
+             "model"
+            ],
+            [
+             "i",
+             "undefined"
+            ]
+           ],
+           [
+            "()",
+            [
+             "i",
+             "isXaiGrokImagineVideoLegacyModel"
+            ],
+            [
+             [
+              "i",
+              "model"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "&&",
+         [
+          ".",
+          [
+           "i",
+           "groups"
+          ],
+          "videoEdit"
+         ],
+         [
+          "||",
+          [
+           "||",
+           [
+            "||",
+            [
+             ".",
+             [
+              "i",
+              "groups"
+             ],
+             "reference"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "groups"
+             ],
+             "imageToVideo"
+            ]
+           ],
+           [
+            ".",
+            [
+             "i",
+             "groups"
+            ],
+            "lastFrame"
+           ]
+          ],
+          [
+           ".",
+           [
+            "i",
+            "groups"
+           ],
+           "keyframes"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "x",
+           [
+            "()",
+            [
+             ".",
+             [
+              "i",
+              "issues"
+             ],
+             "push"
+            ],
+            [
+             [
+              "o",
+              [
+               [
+                "p",
+                "kind",
+                "mode"
+               ],
+               [
+                "p",
+                "path",
+                [
+                 "a",
+                 []
+                ]
+               ],
+               [
+                "p",
+                "message",
+                [
+                 "()",
+                 [
+                  "i",
+                  "buildXaiVideoModeExclusivityMessage"
+                 ],
+                 [
+                  [
+                   "i",
+                   "groups"
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "if",
+         [
+          "&&",
+          [
+           "&&",
+           [
+            "!",
+            [
+             "i",
+             "frameModel"
+            ]
+           ],
+           [
+            ".",
+            [
+             "i",
+             "groups"
+            ],
+            "imageToVideo"
+           ]
+          ],
+          [
+           ".",
+           [
+            "i",
+            "groups"
+           ],
+           "reference"
+          ]
+         ],
+         [
+          "blk",
+          [
+           [
+            "x",
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "issues"
+              ],
+              "push"
+             ],
+             [
+              [
+               "o",
+               [
+                [
+                 "p",
+                 "kind",
+                 "mode"
+                ],
+                [
+                 "p",
+                 "path",
+                 [
+                  "a",
+                  []
+                 ]
+                ],
+                [
+                 "p",
+                 "message",
+                 [
+                  "()",
+                  [
+                   "i",
+                   "buildXaiVideoModeExclusivityMessage"
+                  ],
+                  [
+                   [
+                    "o",
+                    [
+                     [
+                      "s",
+                      [
+                       "i",
+                       "XAI_VIDEO_INACTIVE_GROUPS"
+                      ]
+                     ],
+                     [
+                      "p",
+                      "reference",
+                      true
+                     ],
+                     [
+                      "p",
+                      "imageToVideo",
+                      true
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ],
+         null
+        ]
+       ],
+       [
+        "forof",
+        [
+         "pa",
+         [
+          [
+           "e",
+           [
+            "i",
+            "field"
+           ],
+           null
+          ],
+          [
+           "e",
+           [
+            "i",
+            "message"
+           ],
+           null
+          ]
+         ]
+        ],
+        [
+         "a",
+         [
+          [
+           "a",
+           [
+            "reference_images",
+            [
+             "i",
+             "XAI_VIDEO_REFERENCE_IMAGE_COUNT_MESSAGE"
+            ]
+           ]
+          ],
+          [
+           "a",
+           [
+            "reference_image_file_ids",
+            [
+             "i",
+             "XAI_VIDEO_REFERENCE_IMAGE_FILE_ID_COUNT_MESSAGE"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "count"
+             ],
+             [
+              "??",
+              [
+               "?.",
+               [
+                "[]",
+                [
+                 "i",
+                 "candidate"
+                ],
+                [
+                 "i",
+                 "field"
+                ]
+               ],
+               "length"
+              ],
+              0
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            "&&",
+            [
+             "i",
+             "legacyModel"
+            ],
+            [
+             "bin",
+             ">",
+             [
+              "i",
+              "count"
+             ],
+             [
+              "i",
+              "XAI_VIDEO_LEGACY_REFERENCE_IMAGE_MAX"
+             ]
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "x",
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "issues"
+                ],
+                "push"
+               ],
+               [
+                [
+                 "o",
+                 [
+                  [
+                   "p",
+                   "kind",
+                   "legacy-image-count"
+                  ],
+                  [
+                   "p",
+                   "path",
+                   [
+                    "a",
+                    [
+                     [
+                      "i",
+                      "field"
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "p",
+                   "message",
+                   [
+                    "t",
+                    "",
+                    [
+                     [
+                      [
+                       "i",
+                       "field"
+                      ],
+                      " must contain at most "
+                     ],
+                     [
+                      [
+                       "i",
+                       "XAI_VIDEO_LEGACY_REFERENCE_IMAGE_MAX"
+                      ],
+                      " items on grok-imagine-video"
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           [
+            "if",
+            [
+             "bin",
+             ">",
+             [
+              "i",
+              "count"
+             ],
+             [
+              "i",
+              "XAI_VIDEO_REFERENCE_IMAGE_MAX"
+             ]
+            ],
+            [
+             "blk",
+             [
+              [
+               "x",
+               [
+                "()",
+                [
+                 ".",
+                 [
+                  "i",
+                  "issues"
+                 ],
+                 "push"
+                ],
+                [
+                 [
+                  "o",
+                  [
+                   [
+                    "p",
+                    "kind",
+                    "image-count"
+                   ],
+                   [
+                    "p",
+                    "path",
+                    [
+                     "a",
+                     [
+                      [
+                       "i",
+                       "field"
+                      ]
+                     ]
+                    ]
+                   ],
+                   [
+                    "p",
+                    "message",
+                    [
+                     "i",
+                     "message"
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ],
+            null
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "referenceAudios"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "candidate"
+           ],
+           "reference_audios"
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "bin",
+         ">",
+         [
+          "??",
+          [
+           "?.",
+           [
+            "i",
+            "referenceAudios"
+           ],
+           "length"
+          ],
+          0
+         ],
+         [
+          "i",
+          "XAI_VIDEO_REFERENCE_AUDIO_MAX"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "x",
+           [
+            "()",
+            [
+             ".",
+             [
+              "i",
+              "issues"
+             ],
+             "push"
+            ],
+            [
+             [
+              "o",
+              [
+               [
+                "p",
+                "kind",
+                "audio-count"
+               ],
+               [
+                "p",
+                "path",
+                [
+                 "a",
+                 [
+                  "reference_audios"
+                 ]
+                ]
+               ],
+               [
+                "p",
+                "message",
+                [
+                 "i",
+                 "XAI_VIDEO_REFERENCE_AUDIO_COUNT_MESSAGE"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "x",
+        [
+         "()",
+         [
+          "?.",
+          [
+           "i",
+           "referenceAudios"
+          ],
+          "forEach"
+         ],
+         [
+          [
+           "f",
+           [
+            [
+             "e",
+             [
+              "i",
+              "referenceAudio"
+             ],
+             null
+            ],
+            [
+             "e",
+             [
+              "i",
+              "index"
+             ],
+             null
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "voiceId"
+                ],
+                [
+                 "?:",
+                 [
+                  "&&",
+                  [
+                   "bin",
+                   "===",
+                   [
+                    "typeof",
+                    [
+                     "i",
+                     "referenceAudio"
+                    ]
+                   ],
+                   "object"
+                  ],
+                  [
+                   "bin",
+                   "!==",
+                   [
+                    "i",
+                    "referenceAudio"
+                   ],
+                   [
+                    "null"
+                   ]
+                  ]
+                 ],
+                 [
+                  ".",
+                  [
+                   "i",
+                   "referenceAudio"
+                  ],
+                  "voice_id"
+                 ],
+                 [
+                  "i",
+                  "undefined"
+                 ]
+                ]
+               ]
+              ]
+             ],
+             [
+              "if",
+              [
+               "||",
+               [
+                "bin",
+                "!==",
+                [
+                 "typeof",
+                 [
+                  "i",
+                  "voiceId"
+                 ]
+                ],
+                "string"
+               ],
+               [
+                "bin",
+                "===",
+                [
+                 ".",
+                 [
+                  "()",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "voiceId"
+                   ],
+                   "trim"
+                  ],
+                  []
+                 ],
+                 "length"
+                ],
+                0
+               ]
+              ],
+              [
+               "blk",
+               [
+                [
+                 "x",
+                 [
+                  "()",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "issues"
+                   ],
+                   "push"
+                  ],
+                  [
+                   [
+                    "o",
+                    [
+                     [
+                      "p",
+                      "kind",
+                      "voice-id"
+                     ],
+                     [
+                      "p",
+                      "path",
+                      [
+                       "a",
+                       [
+                        "reference_audios",
+                        [
+                         "i",
+                         "index"
+                        ],
+                        "voice_id"
+                       ]
+                      ]
+                     ],
+                     [
+                      "p",
+                      "message",
+                      [
+                       "i",
+                       "XAI_VIDEO_REFERENCE_AUDIO_VOICE_ID_MESSAGE"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              null
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "bin",
+           ">",
+           [
+            "??",
+            [
+             "?.",
+             [
+              "i",
+              "referenceAudios"
+             ],
+             "length"
+            ],
+            0
+           ],
+           0
+          ],
+          [
+           "bin",
+           "!==",
+           [
+            "i",
+            "model"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ],
+         [
+          "!",
+          [
+           "()",
+           [
+            "i",
+            "isXaiGrokImagineVideo15Model"
+           ],
+           [
+            [
+             "i",
+             "model"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "x",
+           [
+            "()",
+            [
+             ".",
+             [
+              "i",
+              "issues"
+             ],
+             "push"
+            ],
+            [
+             [
+              "o",
+              [
+               [
+                "p",
+                "kind",
+                "audio-model"
+               ],
+               [
+                "p",
+                "path",
+                [
+                 "a",
+                 [
+                  "model"
+                 ]
+                ]
+               ],
+               [
+                "p",
+                "message",
+                [
+                 "i",
+                 "XAI_VIDEO_REFERENCE_AUDIO_MODEL_MESSAGE"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "||",
+           [
+            "bin",
+            ">",
+            [
+             "??",
+             [
+              "?.",
+              [
+               ".",
+               [
+                "i",
+                "candidate"
+               ],
+               "reference_images"
+              ],
+              "length"
+             ],
+             0
+            ],
+            0
+           ],
+           [
+            "bin",
+            ">",
+            [
+             "??",
+             [
+              "?.",
+              [
+               ".",
+               [
+                "i",
+                "candidate"
+               ],
+               "reference_image_file_ids"
+              ],
+              "length"
+             ],
+             0
+            ],
+            0
+           ]
+          ],
+          [
+           "bin",
+           "!==",
+           [
+            "i",
+            "model"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ],
+         [
+          "()",
+          [
+           "i",
+           "isXaiGrokImagineVideo15LiteModel"
+          ],
+          [
+           [
+            "i",
+            "model"
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "x",
+           [
+            "()",
+            [
+             ".",
+             [
+              "i",
+              "issues"
+             ],
+             "push"
+            ],
+            [
+             [
+              "o",
+              [
+               [
+                "p",
+                "kind",
+                "image-model"
+               ],
+               [
+                "p",
+                "path",
+                [
+                 "a",
+                 [
+                  "model"
+                 ]
+                ]
+               ],
+               [
+                "p",
+                "message",
+                [
+                 "i",
+                 "XAI_VIDEO_REFERENCE_IMAGE_MODEL_MESSAGE"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "!",
+         [
+          "i",
+          "frameModel"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "forof",
+           [
+            "pa",
+            [
+             [
+              "e",
+              [
+               "i",
+               "field"
+              ],
+              null
+             ],
+             [
+              "e",
+              [
+               "i",
+               "present"
+              ],
+              null
+             ]
+            ]
+           ],
+           [
+            "a",
+            [
+             [
+              "a",
+              [
+               "last_frame",
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "last_frame"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ]
+              ]
+             ],
+             [
+              "a",
+              [
+               "last_frame_file_id",
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "last_frame_file_id"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ]
+              ]
+             ],
+             [
+              "a",
+              [
+               "keyframes",
+               [
+                ".",
+                [
+                 "i",
+                 "groups"
+                ],
+                "keyframes"
+               ]
+              ]
+             ]
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "if",
+              [
+               "!",
+               [
+                "i",
+                "present"
+               ]
+              ],
+              [
+               "cont"
+              ],
+              null
+             ],
+             [
+              "x",
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "issues"
+                ],
+                "push"
+               ],
+               [
+                [
+                 "o",
+                 [
+                  [
+                   "p",
+                   "kind",
+                   "frame-model"
+                  ],
+                  [
+                   "p",
+                   "path",
+                   [
+                    "a",
+                    [
+                     "model"
+                    ]
+                   ]
+                  ],
+                  [
+                   "p",
+                   "message",
+                   [
+                    "t",
+                    "",
+                    [
+                     [
+                      [
+                       "i",
+                       "field"
+                      ],
+                      " requires the grok-imagine-video-1.5 model family"
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "keyframes"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "candidate"
+           ],
+           "keyframes"
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "bin",
+         ">",
+         [
+          "??",
+          [
+           "?.",
+           [
+            "i",
+            "keyframes"
+           ],
+           "length"
+          ],
+          0
+         ],
+         [
+          "i",
+          "XAI_VIDEO_KEYFRAME_MAX"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "x",
+           [
+            "()",
+            [
+             ".",
+             [
+              "i",
+              "issues"
+             ],
+             "push"
+            ],
+            [
+             [
+              "o",
+              [
+               [
+                "p",
+                "kind",
+                "keyframe-count"
+               ],
+               [
+                "p",
+                "path",
+                [
+                 "a",
+                 [
+                  "keyframes"
+                 ]
+                ]
+               ],
+               [
+                "p",
+                "message",
+                [
+                 "i",
+                 "XAI_VIDEO_KEYFRAME_COUNT_MESSAGE"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "clipSeconds"
+          ],
+          [
+           "?:",
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "duration"
+             ]
+            ],
+            "number"
+           ],
+           [
+            ".",
+            [
+             "i",
+             "candidate"
+            ],
+            "duration"
+           ],
+           [
+            "i",
+            "XAI_VIDEO_DEFAULT_DURATION"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "slots"
+          ],
+          [
+           "new",
+           "Map",
+           []
+          ]
+         ]
+        ]
+       ],
+       [
+        "x",
+        [
+         "()",
+         [
+          "?.",
+          [
+           "i",
+           "keyframes"
+          ],
+          "forEach"
+         ],
+         [
+          [
+           "f",
+           [
+            [
+             "e",
+             [
+              "i",
+              "keyframe"
+             ],
+             null
+            ],
+            [
+             "e",
+             [
+              "i",
+              "index"
+             ],
+             null
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "path"
+                ],
+                [
+                 "a",
+                 [
+                  "keyframes",
+                  [
+                   "i",
+                   "index"
+                  ],
+                  "timestamp_s"
+                 ]
+                ]
+               ]
+              ]
+             ],
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "seconds"
+                ],
+                [
+                 "?:",
+                 [
+                  "&&",
+                  [
+                   "bin",
+                   "===",
+                   [
+                    "typeof",
+                    [
+                     "i",
+                     "keyframe"
+                    ]
+                   ],
+                   "object"
+                  ],
+                  [
+                   "bin",
+                   "!==",
+                   [
+                    "i",
+                    "keyframe"
+                   ],
+                   [
+                    "null"
+                   ]
+                  ]
+                 ],
+                 [
+                  ".",
+                  [
+                   "i",
+                   "keyframe"
+                  ],
+                  "timestamp_s"
+                 ],
+                 [
+                  "i",
+                  "undefined"
+                 ]
+                ]
+               ]
+              ]
+             ],
+             [
+              "if",
+              [
+               "||",
+               [
+                "||",
+                [
+                 "bin",
+                 "!==",
+                 [
+                  "typeof",
+                  [
+                   "i",
+                   "seconds"
+                  ]
+                 ],
+                 "number"
+                ],
+                [
+                 "!",
+                 [
+                  "()",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "Number"
+                   ],
+                   "isFinite"
+                  ],
+                  [
+                   [
+                    "i",
+                    "seconds"
+                   ]
+                  ]
+                 ]
+                ]
+               ],
+               [
+                "bin",
+                "<=",
+                [
+                 "i",
+                 "seconds"
+                ],
+                0
+               ]
+              ],
+              [
+               "blk",
+               [
+                [
+                 "x",
+                 [
+                  "()",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "issues"
+                   ],
+                   "push"
+                  ],
+                  [
+                   [
+                    "o",
+                    [
+                     [
+                      "p",
+                      "kind",
+                      "keyframe-time"
+                     ],
+                     [
+                      "p",
+                      "path",
+                      [
+                       "i",
+                       "path"
+                      ]
+                     ],
+                     [
+                      "p",
+                      "message",
+                      [
+                       "i",
+                       "XAI_VIDEO_KEYFRAME_TIME_MESSAGE"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "ret",
+                 null
+                ]
+               ]
+              ],
+              null
+             ],
+             [
+              "if",
+              [
+               "bin",
+               ">=",
+               [
+                "i",
+                "seconds"
+               ],
+               [
+                "i",
+                "clipSeconds"
+               ]
+              ],
+              [
+               "blk",
+               [
+                [
+                 "x",
+                 [
+                  "()",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "issues"
+                   ],
+                   "push"
+                  ],
+                  [
+                   [
+                    "o",
+                    [
+                     [
+                      "p",
+                      "kind",
+                      "keyframe-window"
+                     ],
+                     [
+                      "p",
+                      "path",
+                      [
+                       "i",
+                       "path"
+                      ]
+                     ],
+                     [
+                      "p",
+                      "message",
+                      [
+                       "t",
+                       "timestamp_s must be less than the clip duration of ",
+                       [
+                        [
+                         [
+                          "i",
+                          "clipSeconds"
+                         ],
+                         " seconds"
+                        ]
+                       ]
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "ret",
+                 null
+                ]
+               ]
+              ],
+              null
+             ],
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "slot"
+                ],
+                [
+                 "()",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "Math"
+                  ],
+                  "round"
+                 ],
+                 [
+                  [
+                   "bin",
+                   "*",
+                   [
+                    "i",
+                    "seconds"
+                   ],
+                   [
+                    "i",
+                    "XAI_VIDEO_KEYFRAME_SLOTS_PER_SECOND"
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ],
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "earlier"
+                ],
+                [
+                 "()",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "slots"
+                  ],
+                  "get"
+                 ],
+                 [
+                  [
+                   "i",
+                   "slot"
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ],
+             [
+              "if",
+              [
+               "bin",
+               "===",
+               [
+                "i",
+                "earlier"
+               ],
+               [
+                "i",
+                "undefined"
+               ]
+              ],
+              [
+               "blk",
+               [
+                [
+                 "x",
+                 [
+                  "()",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "slots"
+                   ],
+                   "set"
+                  ],
+                  [
+                   [
+                    "i",
+                    "slot"
+                   ],
+                   [
+                    "i",
+                    "index"
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "ret",
+                 null
+                ]
+               ]
+              ],
+              null
+             ],
+             [
+              "x",
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "issues"
+                ],
+                "push"
+               ],
+               [
+                [
+                 "o",
+                 [
+                  [
+                   "p",
+                   "kind",
+                   "keyframe-slot"
+                  ],
+                  [
+                   "p",
+                   "path",
+                   [
+                    "i",
+                    "path"
+                   ]
+                  ],
+                  [
+                   "p",
+                   "message",
+                   [
+                    "t",
+                    "keyframes ",
+                    [
+                     [
+                      [
+                       "i",
+                       "earlier"
+                      ],
+                      " and "
+                     ],
+                     [
+                      [
+                       "i",
+                       "index"
+                      ],
+                      " round to the same 1/3-second slot; keep keyframes at least 1/3 s apart"
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "&&",
+         [
+          ".",
+          [
+           "i",
+           "groups"
+          ],
+          "reference"
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            ".",
+            [
+             "i",
+             "candidate"
+            ],
+            "duration"
+           ]
+          ],
+          "number"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "maxDuration"
+             ],
+             [
+              "?:",
+              [
+               "i",
+               "legacyModel"
+              ],
+              [
+               "i",
+               "XAI_VIDEO_LEGACY_REFERENCE_DURATION_MAX"
+              ],
+              [
+               "i",
+               "XAI_VIDEO_REFERENCE_DURATION_MAX"
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            "bin",
+            ">",
+            [
+             ".",
+             [
+              "i",
+              "candidate"
+             ],
+             "duration"
+            ],
+            [
+             "i",
+             "maxDuration"
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "x",
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "issues"
+                ],
+                "push"
+               ],
+               [
+                [
+                 "o",
+                 [
+                  [
+                   "p",
+                   "kind",
+                   "duration"
+                  ],
+                  [
+                   "p",
+                   "path",
+                   [
+                    "a",
+                    [
+                     "duration"
+                    ]
+                   ]
+                  ],
+                  [
+                   "p",
+                   "message",
+                   [
+                    "?:",
+                    [
+                     "bin",
+                     "===",
+                     [
+                      "i",
+                      "maxDuration"
+                     ],
+                     [
+                      "i",
+                      "XAI_VIDEO_LEGACY_REFERENCE_DURATION_MAX"
+                     ]
+                    ],
+                    [
+                     "i",
+                     "XAI_VIDEO_REFERENCE_DURATION_MESSAGE"
+                    ],
+                    [
+                     "t",
+                     "duration must be at most ",
+                     [
+                      [
+                       [
+                        "i",
+                        "XAI_VIDEO_REFERENCE_DURATION_MAX"
+                       ],
+                       " seconds when using references"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "&&",
+           [
+            "!",
+            [
+             ".",
+             [
+              "i",
+              "groups"
+             ],
+             "imageToVideo"
+            ]
+           ],
+           [
+            "!",
+            [
+             ".",
+             [
+              "i",
+              "groups"
+             ],
+             "lastFrame"
+            ]
+           ]
+          ],
+          [
+           "!",
+           [
+            ".",
+            [
+             "i",
+             "groups"
+            ],
+            "keyframes"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            ".",
+            [
+             "i",
+             "candidate"
+            ],
+            "prompt"
+           ]
+          ],
+          "string"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "x",
+           [
+            "()",
+            [
+             ".",
+             [
+              "i",
+              "issues"
+             ],
+             "push"
+            ],
+            [
+             [
+              "o",
+              [
+               [
+                "p",
+                "kind",
+                "prompt"
+               ],
+               [
+                "p",
+                "path",
+                [
+                 "a",
+                 [
+                  "prompt"
+                 ]
+                ]
+               ],
+               [
+                "p",
+                "message",
+                [
+                 "i",
+                 "XAI_VIDEO_PROMPT_MESSAGE"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "i",
+            "issues"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_VIDEO_MODE_GROUP_LABELS": [
+      "i",
+      "@0"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "groups"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "active"
+          ],
+          [
+           "()",
+           [
+            ".",
+            [
+             "()",
+             [
+              ".",
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "Object"
+                ],
+                "keys"
+               ],
+               [
+                [
+                 "i",
+                 "XAI_VIDEO_MODE_GROUP_LABELS"
+                ]
+               ]
+              ],
+              "filter"
+             ],
+             [
+              [
+               "f",
+               [
+                [
+                 "e",
+                 [
+                  "i",
+                  "key"
+                 ],
+                 null
+                ]
+               ],
+               [
+                "e",
+                [
+                 "[]",
+                 [
+                  "i",
+                  "groups"
+                 ],
+                 [
+                  "i",
+                  "key"
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ],
+            "map"
+           ],
+           [
+            [
+             "f",
+             [
+              [
+               "e",
+               [
+                "i",
+                "key"
+               ],
+               null
+              ]
+             ],
+             [
+              "e",
+              [
+               "[]",
+               [
+                "i",
+                "XAI_VIDEO_MODE_GROUP_LABELS"
+               ],
+               [
+                "i",
+                "key"
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "pa",
+           [
+            [
+             "e",
+             [
+              "i",
+              "first"
+             ],
+             null
+            ],
+            [
+             "r",
+             [
+              "i",
+              "rest"
+             ]
+            ]
+           ]
+          ],
+          [
+           "i",
+           "active"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "bin",
+         "+",
+         [
+          "t",
+          "Only one video mode can be active per request: ",
+          [
+           [
+            [
+             "i",
+             "first"
+            ],
+            " cannot be "
+           ]
+          ]
+         ],
+         [
+          "t",
+          "combined with ",
+          [
+           [
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "rest"
+              ],
+              "join"
+             ],
+             [
+              " or "
+             ]
+            ],
+            ""
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "candidate"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "reference",
+           [
+            "||",
+            [
+             "||",
+             [
+              "bin",
+              ">",
+              [
+               "??",
+               [
+                "?.",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "reference_images"
+                ],
+                "length"
+               ],
+               0
+              ],
+              0
+             ],
+             [
+              "bin",
+              ">",
+              [
+               "??",
+               [
+                "?.",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "reference_image_file_ids"
+                ],
+                "length"
+               ],
+               0
+              ],
+              0
+             ]
+            ],
+            [
+             "bin",
+             ">",
+             [
+              "??",
+              [
+               "?.",
+               [
+                ".",
+                [
+                 "i",
+                 "candidate"
+                ],
+                "reference_audios"
+               ],
+               "length"
+              ],
+              0
+             ],
+             0
+            ]
+           ]
+          ],
+          [
+           "p",
+           "imageToVideo",
+           [
+            "||",
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "image"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ],
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "image_file_id"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ]
+           ]
+          ],
+          [
+           "p",
+           "lastFrame",
+           [
+            "||",
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "last_frame"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ],
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "last_frame_file_id"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ]
+           ]
+          ],
+          [
+           "p",
+           "keyframes",
+           [
+            "bin",
+            ">",
+            [
+             "??",
+             [
+              "?.",
+              [
+               ".",
+               [
+                "i",
+                "candidate"
+               ],
+               "keyframes"
+              ],
+              "length"
+             ],
+             0
+            ],
+            0
+           ]
+          ],
+          [
+           "p",
+           "videoEdit",
+           [
+            "||",
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "video"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ],
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "candidate"
+              ],
+              "video_file_id"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_GROK_IMAGINE_VIDEO_1_5_LITE": "grok-imagine-video-1.5-lite"
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "model"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "model"
+          ],
+          [
+           "i",
+           "XAI_GROK_IMAGINE_VIDEO_1_5_LITE"
+          ]
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "model"
+           ],
+           "startsWith"
+          ],
+          [
+           [
+            "t",
+            "",
+            [
+             [
+              [
+               "i",
+               "XAI_GROK_IMAGINE_VIDEO_1_5_LITE"
+              ],
+              "-"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_GROK_IMAGINE_VIDEO_1_5": "grok-imagine-video-1.5",
+     "isXaiGrokImagineVideo15LiteModel": [
+      "i",
+      "#9"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "model"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "()",
+         [
+          "i",
+          "isXaiGrokImagineVideo15LiteModel"
+         ],
+         [
+          [
+           "i",
+           "model"
+          ]
+         ]
+        ],
+        [
+         "ret",
+         false
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "model"
+          ],
+          [
+           "i",
+           "XAI_GROK_IMAGINE_VIDEO_1_5"
+          ]
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "model"
+           ],
+           "startsWith"
+          ],
+          [
+           [
+            "t",
+            "",
+            [
+             [
+              [
+               "i",
+               "XAI_GROK_IMAGINE_VIDEO_1_5"
+              ],
+              "-"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_GROK_IMAGINE_VIDEO": "grok-imagine-video"
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "model"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "model"
+          ],
+          [
+           "i",
+           "XAI_GROK_IMAGINE_VIDEO"
+          ]
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "re",
+            "^grok-imagine-video-\\d{4}-\\d{2}-\\d{2}$",
+            ""
+           ],
+           "test"
+          ],
+          [
+           [
+            "i",
+            "model"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "candidate"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "o",
+            [
+             [
+              "p",
+              "reference",
+              [
+               "||",
+               [
+                "||",
+                [
+                 "bin",
+                 ">",
+                 [
+                  "??",
+                  [
+                   "?.",
+                   [
+                    ".",
+                    [
+                     "i",
+                     "candidate"
+                    ],
+                    "reference_images"
+                   ],
+                   "length"
+                  ],
+                  0
+                 ],
+                 0
+                ],
+                [
+                 "bin",
+                 ">",
+                 [
+                  "??",
+                  [
+                   "?.",
+                   [
+                    ".",
+                    [
+                     "i",
+                     "candidate"
+                    ],
+                    "reference_image_file_ids"
+                   ],
+                   "length"
+                  ],
+                  0
+                 ],
+                 0
+                ]
+               ],
+               [
+                "bin",
+                ">",
+                [
+                 "??",
+                 [
+                  "?.",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "candidate"
+                   ],
+                   "reference_audios"
+                  ],
+                  "length"
+                 ],
+                 0
+                ],
+                0
+               ]
+              ]
+             ],
+             [
+              "p",
+              "imageToVideo",
+              [
+               "||",
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "image"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ],
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "image_file_id"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ]
+              ]
+             ],
+             [
+              "p",
+              "lastFrame",
+              [
+               "||",
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "last_frame"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ],
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "last_frame_file_id"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ]
+              ]
+             ],
+             [
+              "p",
+              "keyframes",
+              [
+               "bin",
+               ">",
+               [
+                "??",
+                [
+                 "?.",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "candidate"
+                  ],
+                  "keyframes"
+                 ],
+                 "length"
+                ],
+                0
+               ],
+               0
+              ]
+             ],
+             [
+              "p",
+              "videoEdit",
+              [
+               "||",
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "video"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ],
+               [
+                "bin",
+                "!==",
+                [
+                 ".",
+                 [
+                  "i",
+                  "candidate"
+                 ],
+                 "video_file_id"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_GROK_IMAGINE_VIDEO_1_5_LITE": "grok-imagine-video-1.5-lite"
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "model"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "||",
+            [
+             "bin",
+             "===",
+             [
+              "i",
+              "model"
+             ],
+             [
+              "i",
+              "XAI_GROK_IMAGINE_VIDEO_1_5_LITE"
+             ]
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "model"
+              ],
+              "startsWith"
+             ],
+             [
+              [
+               "t",
+               "",
+               [
+                [
+                 [
+                  "i",
+                  "XAI_GROK_IMAGINE_VIDEO_1_5_LITE"
+                 ],
+                 "-"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_GROK_IMAGINE_VIDEO_1_5": "grok-imagine-video-1.5",
+     "isXaiGrokImagineVideo15LiteModel": [
+      "i",
+      "#9"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "model"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "()",
+         [
+          "i",
+          "isXaiGrokImagineVideo15LiteModel"
+         ],
+         [
+          [
+           "i",
+           "model"
+          ]
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            false
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "||",
+            [
+             "bin",
+             "===",
+             [
+              "i",
+              "model"
+             ],
+             [
+              "i",
+              "XAI_GROK_IMAGINE_VIDEO_1_5"
+             ]
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "model"
+              ],
+              "startsWith"
+             ],
+             [
+              [
+               "t",
+               "",
+               [
+                [
+                 [
+                  "i",
+                  "XAI_GROK_IMAGINE_VIDEO_1_5"
+                 ],
+                 "-"
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "XAI_GROK_IMAGINE_VIDEO": "grok-imagine-video"
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "model"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "||",
+            [
+             "bin",
+             "===",
+             [
+              "i",
+              "model"
+             ],
+             [
+              "i",
+              "XAI_GROK_IMAGINE_VIDEO"
+             ]
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "re",
+               "^grok-imagine-video-\\d{4}-\\d{2}-\\d{2}$",
+               ""
+              ],
+              "test"
+             ],
+             [
+              [
+               "i",
+               "model"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": [
+   [
+    "o",
+    [
+     [
+      "p",
+      "videoEdit",
+      "video editing (video/video_file_id)"
+     ],
+     [
+      "p",
+      "reference",
+      "reference (reference_images/reference_image_file_ids/reference_audios)"
+     ],
+     [
+      "p",
+      "imageToVideo",
+      "image-to-video (image/image_file_id)"
+     ],
+     [
+      "p",
+      "lastFrame",
+      "last frame (last_frame/last_frame_file_id)"
+     ],
+     [
+      "p",
+      "keyframes",
+      "keyframes (keyframes)"
+     ]
+    ]
+   ],
+   [
+    "o",
+    [
+     [
+      "p",
+      "reference",
+      false
+     ],
+     [
+      "p",
+      "imageToVideo",
+      false
+     ],
+     [
+      "p",
+      "lastFrame",
+      false
+     ],
+     [
+      "p",
+      "keyframes",
+      false
+     ],
+     [
+      "p",
+      "videoEdit",
+      false
+     ]
+    ]
+   ]
+  ]
+ },
+ "helpers": [
+  {
+   "name": "buildXaiVideoModeExclusivityMessage",
+   "module": "zod",
+   "parameters": [
+    {
+     "name": "groups",
+     "type": "unknown"
+    }
+   ],
+   "returns": "string",
+   "call": 5
+  },
+  {
+   "name": "collectXaiVideoReferenceIssues",
+   "module": "zod",
+   "parameters": [
+    {
+     "name": "candidate",
+     "type": "unknown"
+    }
+   ],
+   "returns": "({ kind: \"mode\" | \"image-count\" | \"legacy-image-count\" | \"audio-count\" | \"voice-id\" | \"audio-model\" | \"image-model\" | \"frame-model\" | \"keyframe-count\" | \"keyframe-time\" | \"keyframe-window\" | \"keyframe-slot\" | \"duration\" | \"prompt\"; path: (string | number | Json)[]; message: string })[]",
+   "call": 6
+  },
+  {
+   "name": "computeXaiVideoModeGroups",
+   "module": "zod",
+   "parameters": [
+    {
+     "name": "candidate",
+     "type": "unknown"
+    }
+   ],
+   "returns": "{ reference: boolean; imageToVideo: boolean; lastFrame: boolean; keyframes: boolean; videoEdit: boolean }",
+   "call": 12
+  },
+  {
+   "name": "isXaiGrokImagineVideo15LiteModel",
+   "module": "zod",
+   "parameters": [
+    {
+     "name": "model",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "call": 13
+  },
+  {
+   "name": "isXaiGrokImagineVideo15Model",
+   "module": "zod",
+   "parameters": [
+    {
+     "name": "model",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "call": 14
+  },
+  {
+   "name": "isXaiGrokImagineVideoLegacyModel",
+   "module": "zod",
+   "parameters": [
+    {
+     "name": "model",
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "call": 15
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "XaiError",
+   "failure": 0,
+   "invalid": {
+    "message": "XAI request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "XAI request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  },
+  {
+   "name": "XaiError",
+   "failure": 0
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'file')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'file')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Failed to execute 'append' on 'FormData': parameter 2 is not of type 'Blob'"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'map')"
+  },
+  {
+   "name": "TypeError",
+   "message": "image_file_ids.map is not a function"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot destructure property 'image_url' of 'image' as it is null."
+  },
+  {
+   "name": "TypeError",
+   "message": "normalized.images?.map is not a function"
+  },
+  {
+   "name": "TypeError",
+   "message": "req.keyterm is not iterable"
+  },
+  {
+   "name": "XaiError",
+   "message": "Either file or url is required",
+   "status": 400,
+   "body": null
+  },
+  {
+   "name": "XaiError",
+   "message": "prompt is required unless the request pins a frame (image, image_file_id, last_frame, last_frame_file_id or keyframes)",
+   "status": 400,
+   "body": null
+  },
+  {
+   "name": "XaiError",
+   "message": "{issue}",
+   "status": 400,
+   "body": null
+  },
+  {
+   "name": "TypeError",
+   "message": "reference_image_file_ids.map is not a function"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "XaiError",
+    "message": "XAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "XaiError",
+    "message": "XAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "stopped": {
+    "name": "XaiError",
+    "message": "XAI request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "XaiError",
+    "message": "XAI request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.auth.teams.apiKeys",
+   "method": "GET",
+   "fullUrl": "https://management-api.x.ai/auth/teams/{teamId}/api-keys{query}",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/management/auth",
+   "pathParams": [
+    "teamId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.managementApi.auth.teams.apiKeys",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "managementApi.auth.teams.apiKeys",
+    "positional": [
+     {
+      "placeholder": "teamId",
+      "param": "teamId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://management-api.x.ai/auth/teams/{teamId}/api-keys",
+    "path": {
+     "teamId": {
+      "from": "positional",
+      "name": "teamId",
+      "encode": "component"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.apiKey",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/api-key",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/inference/other",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.apiKey",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.apiKey",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/api-key",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.batches",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/batches{query}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.batches",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.batches",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "paramsOrIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/batches",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "id",
+      "encode": "raw"
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "id",
+     "position": "end",
+     "array": "text"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.batches",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/batches",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.batches",
+   "example": {
+    "source": "xai/batch-get",
+    "payload": {
+     "name": "Get Test Batch"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/batches",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.batches.cancel",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/batches/{batchId}:cancel",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.batches.cancel",
+   "callShape": {
+    "provider": "xai",
+    "method": "POST",
+    "dotPath": "v1.batches.cancel",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "example": {
+    "source": "xai/batch-cancel",
+    "payload": {},
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/batches/{batchId}:cancel",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "const",
+     "text": "{}"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.batches.requests",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/batches/{batchId}/requests{query}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.batches.requests",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.batches.requests",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/batches/{batchId}/requests",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "raw"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "text"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.batches.requests",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/batches/{batchId}/requests",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.batches.requests",
+   "callShape": {
+    "provider": "xai",
+    "method": "POST",
+    "dotPath": "v1.batches.requests",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "xai/batch-requests",
+    "payload": {
+     "batch_requests": [
+      {
+       "batch_request_id": "test_req_0",
+       "batch_request": {
+        "chat_get_completion": {
+         "messages": [
+          {
+           "role": "user",
+           "content": "What is 2+2?"
+          }
+         ],
+         "model": "grok-3"
+        }
+       }
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/batches/{batchId}/requests",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "void",
+    "parse": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.batches.results",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/batches/{batchId}/results{query}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.batches.results",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.batches.results",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/batches/{batchId}/results",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "raw"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "text"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.billing.teams.postpaid.invoice.preview",
+   "method": "GET",
+   "fullUrl": "https://management-api.x.ai/v1/billing/teams/{teamId}/postpaid/invoice/preview",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/management/billing",
+   "pathParams": [
+    "teamId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.managementApi.v1.billing.teams.postpaid.invoice.preview",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "managementApi.v1.billing.teams.postpaid.invoice.preview",
+    "positional": [
+     {
+      "placeholder": "teamId",
+      "param": "teamId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://management-api.x.ai/v1/billing/teams/{teamId}/postpaid/invoice/preview",
+    "path": {
+     "teamId": {
+      "from": "positional",
+      "name": "teamId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.billing.teams.postpaid.spendingLimits",
+   "method": "GET",
+   "fullUrl": "https://management-api.x.ai/v1/billing/teams/{teamId}/postpaid/spending-limits",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/management/billing",
+   "pathParams": [
+    "teamId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.managementApi.v1.billing.teams.postpaid.spendingLimits",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "managementApi.v1.billing.teams.postpaid.spendingLimits",
+    "positional": [
+     {
+      "placeholder": "teamId",
+      "param": "teamId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://management-api.x.ai/v1/billing/teams/{teamId}/postpaid/spending-limits",
+    "path": {
+     "teamId": {
+      "from": "positional",
+      "name": "teamId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.billing.teams.prepaid.balance",
+   "method": "GET",
+   "fullUrl": "https://management-api.x.ai/v1/billing/teams/{teamId}/prepaid/balance",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/management/billing",
+   "pathParams": [
+    "teamId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.managementApi.v1.billing.teams.prepaid.balance",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "managementApi.v1.billing.teams.prepaid.balance",
+    "positional": [
+     {
+      "placeholder": "teamId",
+      "param": "teamId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://management-api.x.ai/v1/billing/teams/{teamId}/prepaid/balance",
+    "path": {
+     "teamId": {
+      "from": "positional",
+      "name": "teamId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.billing.teams.usage",
+   "method": "POST",
+   "fullUrl": "https://management-api.x.ai/v1/billing/teams/{teamId}/usage",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/management/billing",
+   "pathParams": [
+    "teamId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.managementApi.v1.billing.teams.usage",
+   "callShape": {
+    "provider": "xai",
+    "method": "POST",
+    "dotPath": "managementApi.v1.billing.teams.usage",
+    "positional": [
+     {
+      "placeholder": "teamId",
+      "param": "teamId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://management-api.x.ai/v1/billing/teams/{teamId}/usage",
+    "path": {
+     "teamId": {
+      "from": "positional",
+      "name": "teamId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.chat.completions",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/chat/completions",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.chat.completions",
+   "example": {
+    "source": "xai/chat-hello",
+    "payload": {
+     "model": "grok-3-fast",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say hello in one sentence."
+      }
+     ],
+     "temperature": 0
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/chat/completions",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.chat.deferredCompletion",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/chat/deferred-completion/{requestId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "requestId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.chat.deferredCompletion",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.chat.deferredCompletion",
+    "positional": [
+     {
+      "placeholder": "requestId",
+      "param": "requestId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/chat/deferred-completion/{requestId}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "requestId": {
+      "from": "positional",
+      "name": "requestId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "xai-deferred",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections",
+   "method": "DELETE",
+   "fullUrl": "https://management-api.x.ai/v1/collections/{collectionId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "collectionId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.managementApi.v1.collections",
+   "callShape": {
+    "provider": "xai",
+    "method": "DELETE",
+    "dotPath": "managementApi.v1.collections",
+    "positional": [
+     {
+      "placeholder": "collectionId",
+      "param": "collectionId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://management-api.x.ai/v1/collections/{collectionId}",
+    "path": {
+     "collectionId": {
+      "from": "positional",
+      "name": "collectionId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "void",
+    "parse": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections",
+   "method": "GET",
+   "fullUrl": "https://management-api.x.ai/v1/collections{query}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.managementApi.v1.collections",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "managementApi.v1.collections",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "paramsOrIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://management-api.x.ai/v1/collections",
+    "append": [
+     {
+      "name": "id",
+      "encode": "raw"
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "id",
+     "position": "end",
+     "array": "repeat"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections",
+   "method": "POST",
+   "fullUrl": "https://management-api.x.ai/v1/collections",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.managementApi.v1.collections",
+   "example": {
+    "source": "xai/collections-documents-add",
+    "payload": {
+     "collection_name": "test-collection-for-docs"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://management-api.x.ai/v1/collections",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections",
+   "method": "PUT",
+   "fullUrl": "https://management-api.x.ai/v1/collections/{collectionId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "collectionId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "put.managementApi.v1.collections",
+   "callShape": {
+    "provider": "xai",
+    "method": "PUT",
+    "dotPath": "managementApi.v1.collections",
+    "positional": [
+     {
+      "placeholder": "collectionId",
+      "param": "collectionId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "xai/collections-put-update",
+    "payload": {
+     "collection_name": "updated-collection-name"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "PUT",
+    "url": "https://management-api.x.ai/v1/collections/{collectionId}",
+    "path": {
+     "collectionId": {
+      "from": "positional",
+      "name": "collectionId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections.documents",
+   "method": "DELETE",
+   "fullUrl": "https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "collectionId",
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.managementApi.v1.collections.documents",
+   "callShape": {
+    "provider": "xai",
+    "method": "DELETE",
+    "dotPath": "managementApi.v1.collections.documents",
+    "positional": [
+     {
+      "placeholder": "collectionId",
+      "param": "collectionId",
+      "optional": false
+     },
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}",
+    "path": {
+     "collectionId": {
+      "from": "positional",
+      "name": "collectionId",
+      "encode": "raw"
+     },
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "void",
+    "parse": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections.documents",
+   "method": "GET",
+   "fullUrl": "https://management-api.x.ai/v1/collections/{collectionId}/documents{query}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "collectionId",
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.managementApi.v1.collections.documents",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "managementApi.v1.collections.documents",
+    "positional": [
+     {
+      "placeholder": "collectionId",
+      "param": "collectionId",
+      "optional": false
+     },
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": true,
+      "alias": "paramsOrFileId"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://management-api.x.ai/v1/collections/{collectionId}/documents",
+    "append": [
+     {
+      "name": "fileId",
+      "encode": "raw"
+     }
+    ],
+    "path": {
+     "collectionId": {
+      "from": "positional",
+      "name": "collectionId",
+      "encode": "raw"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "without": "fileId",
+     "position": "end",
+     "array": "repeat"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections.documents",
+   "method": "PATCH",
+   "fullUrl": "https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "collectionId",
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "patch.managementApi.v1.collections.documents",
+   "callShape": {
+    "provider": "xai",
+    "method": "PATCH",
+    "dotPath": "managementApi.v1.collections.documents",
+    "positional": [
+     {
+      "placeholder": "collectionId",
+      "param": "collectionId",
+      "optional": false
+     },
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "PATCH",
+    "url": "https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}",
+    "path": {
+     "collectionId": {
+      "from": "positional",
+      "name": "collectionId",
+      "encode": "raw"
+     },
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "void",
+    "parse": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections.documents",
+   "method": "POST",
+   "fullUrl": "https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "collectionId",
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.managementApi.v1.collections.documents",
+   "callShape": {
+    "provider": "xai",
+    "method": "POST",
+    "dotPath": "managementApi.v1.collections.documents",
+    "positional": [
+     {
+      "placeholder": "collectionId",
+      "param": "collectionId",
+      "optional": false
+     },
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "xai/collections-documents-add",
+    "payload": {},
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}",
+    "path": {
+     "collectionId": {
+      "from": "positional",
+      "name": "collectionId",
+      "encode": "raw"
+     },
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "own"
+    },
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "response": {
+    "ok": "void",
+    "parse": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "managementApi.v1.collections.documents.batchGet",
+   "method": "GET",
+   "fullUrl": "https://management-api.x.ai/v1/collections/{collectionId}/documents:batchGet{query}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "collectionId"
+   ],
+   "requestParams": [],
+   "dataParams": [
+    "fileIds"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.managementApi.v1.collections.documents.batchGet",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "managementApi.v1.collections.documents.batchGet",
+    "positional": [
+     {
+      "placeholder": "collectionId",
+      "param": "collectionId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "arguments": [
+     {
+      "param": "fileIds",
+      "alias": "file_ids",
+      "index": 1,
+      "optional": false,
+      "type": "string[]"
+     }
+    ],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://management-api.x.ai/v1/collections/{collectionId}/documents:batchGet",
+    "path": {
+     "collectionId": {
+      "from": "positional",
+      "name": "collectionId",
+      "encode": "raw"
+     }
+    },
+    "query": [
+     {
+      "name": "file_ids",
+      "path": [
+       "fileIds"
+      ],
+      "array": "repeat"
+     }
+    ],
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "managementApiKey",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "managementBaseURL",
+      "base": 30,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.customVoices",
+   "method": "DELETE",
+   "fullUrl": "https://api.x.ai/v1/custom-voices/{voiceId}",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/custom-voices",
+   "pathParams": [
+    "voiceId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.customVoices",
+   "callShape": {
+    "provider": "xai",
+    "method": "DELETE",
+    "dotPath": "v1.customVoices",
+    "positional": [
+     {
+      "placeholder": "voiceId",
+      "param": "voiceId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.x.ai/v1/custom-voices/{voiceId}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "voiceId": {
+      "from": "positional",
+      "name": "voiceId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.customVoices",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/custom-voices{query}",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/custom-voices",
+   "pathParams": [
+    "voiceId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.customVoices",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.customVoices",
+    "positional": [
+     {
+      "placeholder": "voiceId",
+      "param": "voiceId",
+      "optional": true,
+      "alias": "paramsOrVoiceIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/custom-voices",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "voiceId",
+      "encode": "component"
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "voiceId",
+     "position": "end",
+     "array": "text"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.customVoices",
+   "method": "PATCH",
+   "fullUrl": "https://api.x.ai/v1/custom-voices/{voiceId}",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/custom-voices",
+   "pathParams": [
+    "voiceId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "patch.v1.customVoices",
+   "callShape": {
+    "provider": "xai",
+    "method": "PATCH",
+    "dotPath": "v1.customVoices",
+    "positional": [
+     {
+      "placeholder": "voiceId",
+      "param": "voiceId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "PATCH",
+    "url": "https://api.x.ai/v1/custom-voices/{voiceId}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "voiceId": {
+      "from": "positional",
+      "name": "voiceId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.customVoices",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/custom-voices",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/custom-voices",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.customVoices",
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/custom-voices",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "reference"
+       }
+      },
+      {
+       "name": "name",
+       "path": [
+        "name"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "description",
+       "path": [
+        "description"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "gender",
+       "path": [
+        "gender"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "accent",
+       "path": [
+        "accent"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "age",
+       "path": [
+        "age"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "language",
+       "path": [
+        "language"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "use_case",
+       "path": [
+        "use_case"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "tone",
+       "path": [
+        "tone"
+       ],
+       "join": ",",
+       "sendsNull": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.customVoices.audio",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/custom-voices/{voiceId}/audio",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/custom-voices",
+   "pathParams": [
+    "voiceId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.customVoices.audio",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.customVoices.audio",
+    "positional": [
+     {
+      "placeholder": "voiceId",
+      "param": "voiceId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/custom-voices/{voiceId}/audio",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "voiceId": {
+      "from": "positional",
+      "name": "voiceId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "bytes",
+    "as": "ArrayBuffer",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.documents.search",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/documents/search",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.documents.search",
+   "example": {
+    "source": "xai/documents-search",
+    "payload": {
+     "query": "aurora-test-vector",
+     "source": {
+      "collection_ids": [
+       "collection_2afa52a6-f4ce-4f9c-985f-37203c4bbd45"
+      ]
+     },
+     "limit": 5
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/documents/search",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.files",
+   "method": "DELETE",
+   "fullUrl": "https://api.x.ai/v1/files/{fileId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.files",
+   "callShape": {
+    "provider": "xai",
+    "method": "DELETE",
+    "dotPath": "v1.files",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.x.ai/v1/files/{fileId}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.files",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/files{query}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.files",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.files",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": true,
+      "alias": "paramsOrFileIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "static:xai-files-public-url-filter",
+    "payload": {
+     "filter": "public_url != null",
+     "limit": 10
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/files",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "fileId",
+      "encode": "component"
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "fileId",
+     "position": "end",
+     "array": "text"
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.files",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/files",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "dataParams": [
+    "file",
+    "filename",
+    "purpose"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "post.v1.files",
+   "callShape": {
+    "provider": "xai",
+    "method": "POST",
+    "dotPath": "v1.files",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "arguments": [
+     {
+      "param": "file",
+      "index": 0,
+      "optional": false,
+      "type": "file"
+     },
+     {
+      "param": "filename",
+      "index": 1,
+      "optional": false,
+      "type": "string"
+     },
+     {
+      "param": "purpose",
+      "index": 2,
+      "optional": true,
+      "type": "string"
+     }
+    ],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/files",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ]
+       }
+      },
+      {
+       "name": "purpose",
+       "path": [
+        "purpose"
+       ]
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.files.content",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/files/{fileId}/content",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "get.v1.files.content",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.files.content",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/files/{fileId}/content",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "text",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.files.publicUrl",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/files/{fileId}/public-url",
+   "docsUrl": "https://docs.x.ai/developers/files/public-urls",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.files.publicUrl",
+   "callShape": {
+    "provider": "xai",
+    "method": "POST",
+    "dotPath": "v1.files.publicUrl",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "static:xai-files-public-url-create",
+    "payload": {
+     "expires_after": 86400
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/files/{fileId}/public-url",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "own"
+    }
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.files.publicUrl.revoke",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/files/{fileId}/public-url/revoke",
+   "docsUrl": "https://docs.x.ai/developers/files/public-urls",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.files.publicUrl.revoke",
+   "callShape": {
+    "provider": "xai",
+    "method": "POST",
+    "dotPath": "v1.files.publicUrl.revoke",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "example": {
+    "source": "static:xai-files-public-url-revoke",
+    "payload": {},
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/files/{fileId}/public-url/revoke",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "const",
+     "text": "{}"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.imageGenerationModels",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/image-generation-models",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "modelId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.imageGenerationModels",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.imageGenerationModels",
+    "positional": [
+     {
+      "placeholder": "modelId",
+      "param": "modelId",
+      "optional": true,
+      "alias": "modelIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/image-generation-models",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "modelId",
+      "encode": "raw"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.images",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/images/{requestId}",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/inference/images",
+   "pathParams": [
+    "requestId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.images",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.images",
+    "positional": [
+     {
+      "placeholder": "requestId",
+      "param": "requestId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/images/{requestId}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "requestId": {
+      "from": "positional",
+      "name": "requestId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.images.edits",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/images/edits",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/inference/images",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "sdk",
+   "billing": "metered",
+   "accessPath": "post.v1.images.edits",
+   "example": {
+    "source": "xai/imagine-billing-2-0-edit-auto-one-input",
+    "payload": {
+     "prompt": "Render this photo as a pencil sketch",
+     "model": "grok-imagine-image-2.0",
+     "image": {
+      "url": "https://raw.githubusercontent.com/justintanner/apicity/22505b16d876d3b024c304554ae0e16432b4e92d/tests/fixtures/man.jpg"
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/images/edits",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "rename": [
+     {
+      "field": "image_file_id",
+      "to": "image",
+      "key": "file_id"
+     },
+     {
+      "field": "image_file_ids",
+      "to": "images",
+      "key": "file_id",
+      "each": true
+     }
+    ],
+    "references": [
+     "image",
+     "images"
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": []
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "image_file_ids"
+      ]
+     ],
+     "kinds": [
+      "null"
+     ],
+     "when": {
+      "path": [
+       "images"
+      ],
+      "is": "absent"
+     },
+     "error": 3
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "image_file_ids"
+      ]
+     ],
+     "kinds": [
+      "object",
+      "string",
+      "scalar"
+     ],
+     "when": {
+      "path": [
+       "images"
+      ],
+      "is": "absent"
+     },
+     "error": 4
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "image"
+      ]
+     ],
+     "kinds": [
+      "null"
+     ],
+     "error": 5
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "images"
+      ]
+     ],
+     "kinds": [
+      "holed"
+     ],
+     "error": 5
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "images"
+      ]
+     ],
+     "kinds": [
+      "object",
+      "string",
+      "scalar"
+     ],
+     "error": 6
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.images.generations",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/images/generations",
+   "docsUrl": "https://docs.x.ai/developers/rest-api-reference/inference/images",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "sdk",
+   "billing": "metered",
+   "accessPath": "post.v1.images.generations",
+   "example": {
+    "source": "xai/image-generate-basic",
+    "payload": {
+     "prompt": "A simple red apple on a white background",
+     "model": "grok-imagine-image",
+     "n": 1
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/images/generations",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.languageModels",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/language-models",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "modelId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.languageModels",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.languageModels",
+    "positional": [
+     {
+      "placeholder": "modelId",
+      "param": "modelId",
+      "optional": true,
+      "alias": "modelIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/language-models",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "modelId",
+      "encode": "raw"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.models",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/models",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "modelId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.models",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.models",
+    "positional": [
+     {
+      "placeholder": "modelId",
+      "param": "modelId",
+      "optional": true,
+      "alias": "modelIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/models",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "modelId",
+      "encode": "raw"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.realtime.clientSecrets",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/realtime/client_secrets",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.realtime.clientSecrets",
+   "example": {
+    "source": "xai/realtime-client-secrets",
+    "payload": {
+     "model": "grok-2",
+     "voice": "echo"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/realtime/client_secrets",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.responses",
+   "method": "DELETE",
+   "fullUrl": "https://api.x.ai/v1/responses/{id}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.v1.responses",
+   "callShape": {
+    "provider": "xai",
+    "method": "DELETE",
+    "dotPath": "v1.responses",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.x.ai/v1/responses/{id}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.responses",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/responses/{id}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.responses",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.responses",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/responses/{id}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.responses",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/responses",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.responses",
+   "example": {
+    "source": "xai/responses-crud-create",
+    "payload": {
+     "model": "grok-4-fast",
+     "input": "Hello!"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/responses",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.responses.compact",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/responses/compact",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.responses.compact",
+   "example": {
+    "source": "xai/responses-compact",
+    "payload": {
+     "model": "grok-4-fast",
+     "input": [
+      {
+       "role": "system",
+       "content": "You are a concise science tutor."
+      },
+      {
+       "role": "user",
+       "content": "What is the Higgs boson?"
+      },
+      {
+       "role": "assistant",
+       "content": "The Higgs boson is an elementary particle that gives mass to other particles via the Higgs field."
+      },
+      {
+       "role": "user",
+       "content": "How does the Higgs mechanism work?"
+      },
+      {
+       "role": "assistant",
+       "content": "Through spontaneous symmetry breaking: the Higgs field has a nonzero vacuum value and particles acquire mass by coupling to it."
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/responses/compact",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.stt",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/stt",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/speech-to-text",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.stt",
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/stt",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "url",
+       "path": [
+        "url"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "model",
+       "path": [
+        "model"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "audio_format",
+       "path": [
+        "audio_format"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "sample_rate",
+       "path": [
+        "sample_rate"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "language",
+       "path": [
+        "language"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "format",
+       "path": [
+        "format"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "multichannel",
+       "path": [
+        "multichannel"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "channels",
+       "path": [
+        "channels"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "diarize",
+       "path": [
+        "diarize"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "keyterm",
+       "path": [
+        "keyterm"
+       ],
+       "each": true,
+       "iterates": true
+      },
+      {
+       "name": "filler_words",
+       "path": [
+        "filler_words"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "vad_threshold",
+       "path": [
+        "vad_threshold"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "redact",
+       "path": [
+        "redact"
+       ],
+       "each": true,
+       "sendsNull": true
+      },
+      {
+       "name": "show_redacted_text",
+       "path": [
+        "show_redacted_text"
+       ],
+       "join": ",",
+       "sendsNull": true
+      },
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "audio"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "keyterm"
+      ]
+     ],
+     "kinds": [
+      "null",
+      "scalar",
+      "object"
+     ],
+     "error": 7
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "null"
+     ],
+     "error": 2
+    },
+    {
+     "cause": "noField",
+     "fields": [
+      [
+       "file"
+      ],
+      [
+       "url"
+      ]
+     ],
+     "error": 8
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.stt",
+   "method": "WS",
+   "fullUrl": "wss://api.x.ai/v1/stt",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/speech-to-text",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "ws.v1.stt",
+   "http": null,
+   "transport": "websocket",
+   "session": "xai-stt"
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.tokenizeText",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/tokenize-text",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.tokenizeText",
+   "example": {
+    "source": "xai/tokenize-text",
+    "payload": {
+     "model": "grok-3",
+     "text": "Hello world!"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/tokenize-text",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.tts",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/tts",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.tts",
+   "example": {
+    "source": "xai/tts-welcome",
+    "payload": {
+     "text": "Welcome to xAI. How can I help you today?",
+     "voice_id": "eve",
+     "language": "en"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/tts",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "bytes",
+    "as": "ArrayBuffer",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.videoGenerationModels",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/video-generation-models",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "modelId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.v1.videoGenerationModels",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.videoGenerationModels",
+    "positional": [
+     {
+      "placeholder": "modelId",
+      "param": "modelId",
+      "optional": true,
+      "alias": "modelIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/video-generation-models",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "append": [
+     {
+      "name": "modelId",
+      "encode": "raw"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.videos",
+   "method": "GET",
+   "fullUrl": "https://api.x.ai/v1/videos/{requestId}",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [
+    "requestId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.videos",
+   "callShape": {
+    "provider": "xai",
+    "method": "GET",
+    "dotPath": "v1.videos",
+    "positional": [
+     {
+      "placeholder": "requestId",
+      "param": "requestId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.ai/v1/videos/{requestId}",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "path": {
+     "requestId": {
+      "from": "positional",
+      "name": "requestId",
+      "encode": "raw"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.videos.edits",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/videos/edits",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "sdk",
+   "billing": "metered",
+   "accessPath": "post.v1.videos.edits",
+   "example": {
+    "source": "static:xai-video-edit-reachable-sample",
+    "payload": {
+     "model": "grok-imagine-video",
+     "prompt": "Add a warm cinematic color grade to the scene",
+     "video": {
+      "url": "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4"
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/videos/edits",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "rename": [
+     {
+      "field": "video_file_id",
+      "to": "video",
+      "key": "file_id"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": []
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.videos.extensions",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/videos/extensions",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "sdk",
+   "billing": "metered",
+   "accessPath": "post.v1.videos.extensions",
+   "example": {
+    "source": "static:xai-video-extension-reachable-sample",
+    "payload": {
+     "model": "grok-imagine-video",
+     "prompt": "Continue the motion in the scene",
+     "video": {
+      "url": "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4"
+     },
+     "duration": 5
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/videos/extensions",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "rename": [
+     {
+      "field": "video_file_id",
+      "to": "video",
+      "key": "file_id"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": []
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.videos.generations",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/videos/generations",
+   "docsUrl": "https://docs.x.ai/docs/api-reference",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "sdk",
+   "billing": "metered",
+   "accessPath": "post.v1.videos.generations",
+   "example": {
+    "source": "xai/imagine-billing-video-1-0-720p",
+    "payload": {
+     "prompt": "A paper boat drifting across a calm pond",
+     "model": "grok-imagine-video",
+     "duration": 1,
+     "resolution": "720p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.ai/v1/videos/generations",
+    "base": 19,
+    "baseKeepsSlash": true,
+    "rename": [
+     {
+      "field": "image_file_id",
+      "to": "image",
+      "key": "file_id"
+     },
+     {
+      "field": "last_frame_file_id",
+      "to": "last_frame",
+      "key": "file_id"
+     },
+     {
+      "field": "video_file_id",
+      "to": "video",
+      "key": "file_id"
+     },
+     {
+      "field": "reference_image_file_ids",
+      "to": "reference_images",
+      "key": "file_id",
+      "each": true
+     }
+    ],
+    "defaults": [
+     {
+      "name": "model",
+      "value": "grok-imagine-video-1.5",
+      "when": {
+       "path": [
+        "reference_images"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "model",
+      "value": "grok-imagine-video-1.5",
+      "when": {
+       "path": [
+        "reference_image_file_ids"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "model",
+      "value": "grok-imagine-video-1.5",
+      "when": {
+       "path": [
+        "reference_audios"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "model",
+      "value": "grok-imagine-video-1.5",
+      "when": {
+       "path": [
+        "last_frame"
+       ],
+       "is": "given"
+      }
+     },
+     {
+      "name": "model",
+      "value": "grok-imagine-video-1.5",
+      "when": {
+       "path": [
+        "last_frame_file_id"
+       ],
+       "is": "given"
+      }
+     },
+     {
+      "name": "model",
+      "value": "grok-imagine-video-1.5",
+      "when": {
+       "path": [
+        "keyframes"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "model",
+      "value": "grok-imagine-video-1.5-preview"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": []
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 9
+    },
+    {
+     "cause": "rejected",
+     "check": "collectXaiVideoReferenceIssues",
+     "given": [
+      {
+       "field": []
+      }
+     ],
+     "error": 10
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "reference_image_file_ids"
+      ]
+     ],
+     "kinds": [
+      "null"
+     ],
+     "when": {
+      "path": [
+       "reference_images"
+      ],
+      "is": "absent"
+     },
+     "error": 3
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "reference_image_file_ids"
+      ]
+     ],
+     "kinds": [
+      "object",
+      "string",
+      "scalar"
+     ],
+     "when": {
+      "path": [
+       "reference_images"
+      ],
+      "is": "absent"
+     },
+     "error": 11
+    }
+   ],
+   "nullIsAbsent": true,
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "xai",
+   "dotPath": "v1.videos.generations.imageToVideo",
+   "method": "POST",
+   "fullUrl": "https://api.x.ai/v1/videos/generations",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/video/image-to-video",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "sdk",
+   "billing": "metered",
+   "accessPath": "post.v1.videos.generations.imageToVideo",
+   "http": null,
+   "transport": "flow"
+  }
+ ],
+ "functions": [
+  {
+   "provider": "xai",
+   "dotPath": "v1.realtime",
+   "method": "WS",
+   "fullUrl": "wss://api.x.ai/v1/realtime",
+   "docsUrl": "https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "ws.v1.realtime",
+   "http": null,
+   "transport": "websocket",
+   "session": "xai-feed"
+  }
+ ]
+}

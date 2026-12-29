@@ -1,0 +1,13 @@
+{"headers":{"api-key":"API-Key"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"OmkarError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2}]},
+"constants":{},
+"lazy":[],
+"callbacks":{},
+"members":{},
+"exports":{"index":["OmkarCountrySchema","OmkarExploreCategorySchema","OmkarFeedExploreRequestSchema","OmkarFeedTrendingRequestSchema"],"zod":["OmkarCountrySchema","OmkarExploreCategorySchema","OmkarFeedExploreRequestSchema","OmkarFeedTrendingRequestSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

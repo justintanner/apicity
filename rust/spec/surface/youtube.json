@@ -1,0 +1,13 @@
+{"headers":{"authorization":"Authorization","content-type":"Content-Type","user-agent":"User-Agent"},
+"carrier":"object",
+"bare":"empty",
+"forms":[],
+"errors":{"YouTubeError":[{"name":"status","at":0},{"name":"body","at":1,"fallback":null},{"name":"code","at":2}]},
+"constants":{},
+"lazy":[],
+"callbacks":{},
+"members":{},
+"exports":{"index":["YouTubeChannelsListRequestSchema","YouTubeGetTranscriptRequestSchema","YouTubeGetVideoMetadataRequestSchema","YouTubeOptionsSchema","YouTubeVideosInsertRequestSchema"],"zod":["YouTubeChannelsListRequestSchema","YouTubeGetTranscriptRequestSchema","YouTubeGetVideoMetadataRequestSchema","YouTubeLocalizationsInputSchema","YouTubeOptionsSchema","YouTubeRecordingDetailsInputSchema","YouTubeVideoSnippetInputSchema","YouTubeVideoStatusInputSchema","YouTubeVideosInsertRequestSchema"]},
+"beside":{},
+"others":{},
+"parts":{}}

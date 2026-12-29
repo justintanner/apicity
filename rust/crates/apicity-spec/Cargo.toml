@@ -1,0 +1,21 @@
+[package]
+name = "apicity-spec"
+description = "The Apicity endpoint spec, embedded: every provider, endpoint, request binding and schema."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+[dependencies]
+apicity-check.workspace = true
+apicity-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

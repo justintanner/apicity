@@ -1,0 +1,1863 @@
+{
+ "provider": "x",
+ "package": "@apicity/x",
+ "factory": "createX",
+ "envVar": "X_ACCESS_TOKEN",
+ "optionKey": "accessToken",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "tree": [
+  {
+   "path": "post",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v2",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.v2.media",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v2.media.upload",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "post.v2.media.upload.initialize",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v2.media.upload.append",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v2.media.upload.finalize",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v2.tweets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v2",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.v2.tweets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v2.media",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v2.media.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.v2.users",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v2.users.me",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "createXOAuth",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "createXOAuth.post",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "createXOAuth.post.v2",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "createXOAuth.post.v2.oauth2",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "createXOAuth.post.v2.oauth2.token",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "XError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "formatErrorMessage": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "()",
+          [
+           "i",
+           "formatErrorMessage"
+          ],
+          [
+           [
+            "i",
+            "status"
+           ],
+           [
+            "i",
+            "body"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "i",
+            "body"
+           ]
+          ],
+          "object"
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "b"
+             ],
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            "&&",
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "Array"
+              ],
+              "isArray"
+             ],
+             [
+              [
+               ".",
+               [
+                "i",
+                "b"
+               ],
+               "errors"
+              ]
+             ]
+            ],
+            [
+             "bin",
+             ">",
+             [
+              ".",
+              [
+               ".",
+               [
+                "i",
+                "b"
+               ],
+               "errors"
+              ],
+              "length"
+             ],
+             0
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "first"
+                ],
+                [
+                 "[]",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "b"
+                  ],
+                  "errors"
+                 ],
+                 0
+                ]
+               ]
+              ]
+             ],
+             [
+              "if",
+              [
+               "?.",
+               [
+                "i",
+                "first"
+               ],
+               "message"
+              ],
+              [
+               "blk",
+               [
+                [
+                 "ret",
+                 [
+                  "t",
+                  "X API error ",
+                  [
+                   [
+                    [
+                     "i",
+                     "status"
+                    ],
+                    ": "
+                   ],
+                   [
+                    [
+                     ".",
+                     [
+                      "i",
+                      "first"
+                     ],
+                     "message"
+                    ],
+                    ""
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              null
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            ".",
+            [
+             "i",
+             "b"
+            ],
+            "detail"
+           ],
+           [
+            "ret",
+            [
+             "t",
+             "X API error ",
+             [
+              [
+               [
+                "i",
+                "status"
+               ],
+               ": "
+              ],
+              [
+               [
+                ".",
+                [
+                 "i",
+                 "b"
+                ],
+                "detail"
+               ],
+               ""
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            ".",
+            [
+             "i",
+             "b"
+            ],
+            "title"
+           ],
+           [
+            "ret",
+            [
+             "t",
+             "X API error ",
+             [
+              [
+               [
+                "i",
+                "status"
+               ],
+               ": "
+              ],
+              [
+               [
+                ".",
+                [
+                 "i",
+                 "b"
+                ],
+                "title"
+               ],
+               ""
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "t",
+         "X API error: ",
+         [
+          [
+           [
+            "i",
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#6"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "formatErrorMessage": [
+      "i",
+      "#7"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "()",
+          [
+           "i",
+           "formatErrorMessage"
+          ],
+          [
+           [
+            "i",
+            "status"
+           ],
+           [
+            "i",
+            "body"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "i",
+            "body"
+           ]
+          ],
+          "object"
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "b"
+             ],
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            ".",
+            [
+             "i",
+             "b"
+            ],
+            "error_description"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "X OAuth error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   "i",
+                   "b"
+                  ],
+                  "error_description"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            ".",
+            [
+             "i",
+             "b"
+            ],
+            "error"
+           ],
+           [
+            "ret",
+            [
+             "t",
+             "X OAuth error ",
+             [
+              [
+               [
+                "i",
+                "status"
+               ],
+               ": "
+              ],
+              [
+               [
+                ".",
+                [
+                 "i",
+                 "b"
+                ],
+                "error"
+               ],
+               ""
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "t",
+         "X OAuth error: ",
+         [
+          [
+           [
+            "i",
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "XError",
+   "failure": 0,
+   "invalid": {
+    "message": "X request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "X request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  },
+  {
+   "name": "XError",
+   "failure": 5,
+   "invalid": {
+    "message": "X request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "X request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'media')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'media')"
+  },
+  {
+   "name": "TypeError",
+   "message": "values.join is not a function"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'grant_type')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "XError",
+    "message": "X request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "XError",
+    "message": "X request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "stopped": {
+    "name": "XError",
+    "message": "X request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "XError",
+    "message": "X request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "x",
+   "dotPath": "v2.media.upload",
+   "method": "GET",
+   "fullUrl": "https://api.x.com/2/media/upload{query}",
+   "docsUrl": "https://docs.x.com/x-api/media/get-media-upload-status",
+   "pathParams": [],
+   "requestParams": [],
+   "dataParams": [
+    "mediaId"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "get.v2.media.upload",
+   "callShape": {
+    "provider": "x",
+    "method": "GET",
+    "dotPath": "v2.media.upload",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "arguments": [
+     {
+      "param": "mediaId",
+      "alias": "media_id",
+      "index": 0,
+      "optional": false,
+      "type": "string"
+     }
+    ],
+    "body": "none"
+   },
+   "example": {
+    "source": "x/media-upload-status",
+    "payload": {
+     "media_id": "2050120900222296064"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.com/2/media/upload",
+    "base": 17,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "media_id",
+      "path": [
+       "mediaId"
+      ]
+     },
+     {
+      "name": "command",
+      "value": "STATUS"
+     }
+    ],
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "x",
+   "dotPath": "v2.media.upload.append",
+   "method": "POST",
+   "fullUrl": "https://api.x.com/2/media/upload/{id}/append",
+   "docsUrl": "https://docs.x.com/x-api/media/append-media-upload",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "post.v2.media.upload.append",
+   "callShape": {
+    "provider": "x",
+    "method": "POST",
+    "dotPath": "v2.media.upload.append",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.com/2/media/upload/{id}/append",
+    "base": 17,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "media",
+       "path": [
+        "media"
+       ],
+       "join": ",",
+       "always": true
+      },
+      {
+       "name": "segment_index",
+       "path": [
+        "segment_index"
+       ],
+       "join": ",",
+       "always": true
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "x",
+   "dotPath": "v2.media.upload.finalize",
+   "method": "POST",
+   "fullUrl": "https://api.x.com/2/media/upload/{id}/finalize",
+   "docsUrl": "https://docs.x.com/x-api/media/finalize-media-upload",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "post.v2.media.upload.finalize",
+   "callShape": {
+    "provider": "x",
+    "method": "POST",
+    "dotPath": "v2.media.upload.finalize",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.com/2/media/upload/{id}/finalize",
+    "base": 17,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "x",
+   "dotPath": "v2.media.upload.initialize",
+   "method": "POST",
+   "fullUrl": "https://api.x.com/2/media/upload/initialize",
+   "docsUrl": "https://docs.x.com/x-api/media/media-upload-initialize",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "post.v2.media.upload.initialize",
+   "example": {
+    "source": "x/media-upload-initialize",
+    "payload": {
+     "media_type": "video/mp4",
+     "total_bytes": 64,
+     "media_category": "tweet_video"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.com/2/media/upload/initialize",
+    "base": 17,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "x",
+   "dotPath": "v2.users.me",
+   "method": "GET",
+   "fullUrl": "https://api.x.com/2/users/me{query}",
+   "docsUrl": "https://docs.x.com/x-api/users/get-my-user",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "get.v2.users.me",
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.com/2/users/me",
+    "base": 17,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "user.fields",
+      "path": [
+       "user.fields"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "user.fields"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "expansions",
+      "path": [
+       "expansions"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "expansions"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "tweet.fields",
+      "path": [
+       "tweet.fields"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "tweet.fields"
+       ],
+       "is": "filled"
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "user.fields"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "user.fields"
+      ]
+     },
+     "error": 2
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "expansions"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "expansions"
+      ]
+     },
+     "error": 2
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "tweet.fields"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "tweet.fields"
+      ]
+     },
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "x",
+   "dotPath": "v2.tweets",
+   "method": "POST",
+   "fullUrl": "https://api.x.com/2/tweets",
+   "docsUrl": "https://docs.x.com/x-api/posts/create-post",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v2.tweets",
+   "example": {
+    "source": "x/tweets-create",
+    "payload": {
+     "text": "hello from @apicity/x"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.x.com/2/tweets",
+    "base": 17,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "x",
+   "dotPath": "v2.tweets",
+   "method": "GET",
+   "fullUrl": "https://api.x.com/2/tweets/{id}{query}",
+   "docsUrl": "https://docs.x.com/x-api/posts/get-post-by-id",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "get.v2.tweets",
+   "callShape": {
+    "provider": "x",
+    "method": "GET",
+    "dotPath": "v2.tweets",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.x.com/2/tweets/{id}",
+    "base": 17,
+    "baseKeepsSlash": true,
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "tweet.fields",
+      "path": [
+       "tweet.fields"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "tweet.fields"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "media.fields",
+      "path": [
+       "media.fields"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "media.fields"
+       ],
+       "is": "filled"
+      }
+     },
+     {
+      "name": "expansions",
+      "path": [
+       "expansions"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "expansions"
+       ],
+       "is": "filled"
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "tweet.fields"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "tweet.fields"
+      ]
+     },
+     "error": 2
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "expansions"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "expansions"
+      ]
+     },
+     "error": 2
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "media.fields"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "media.fields"
+      ]
+     },
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  }
+ ],
+ "functions": [
+  {
+   "provider": "x",
+   "dotPath": "createXOAuth.post.v2.oauth2.token",
+   "method": "POST",
+   "fullUrl": "https://api.x.com/2/oauth2/token",
+   "docsUrl": "https://docs.x.com/x-api/fundamentals/authentication/oauth-2-0/user-access-token",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "createXOAuth.post.v2.oauth2.token",
+   "http": null,
+   "transport": "flow",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  }
+ ]
+}

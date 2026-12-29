@@ -170,14 +170,17 @@ async function jsonRequest<T>(
   body?: unknown,
   signal?: AbortSignal
 ): Promise<T> {
-  const res = await transport.raw(path, {
-    method,
-    headers:
-      body === undefined ? undefined : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal,
-  });
-  return await readJsonResponse<T>(res);
+  return await transport.raw(
+    path,
+    {
+      method,
+      headers:
+        body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
+    },
+    (res) => readJsonResponse<T>(res)
+  );
 }
 
 function isAbortSignal(value: unknown): value is AbortSignal {
@@ -638,13 +641,16 @@ export function createXai(opts: XaiOptions): XaiProvider {
     body: unknown,
     signal?: AbortSignal
   ): Promise<ArrayBuffer> {
-    const res = await transport.raw(path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal,
-    });
-    return await readArrayBufferResponse(res);
+    return await transport.raw(
+      path,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal,
+      },
+      (res) => readArrayBufferResponse(res)
+    );
   }
 
   async function makeGetBinaryRequest(
@@ -1592,17 +1598,18 @@ export function createXai(opts: XaiOptions): XaiProvider {
                 requestId: string,
                 signal?: AbortSignal
               ): Promise<XaiDeferredChatCompletionResult> {
-                const res = await transport.raw(
+                return await transport.raw(
                   `/chat/deferred-completion/${encodeURIComponent(requestId)}`,
-                  { signal }
+                  { signal },
+                  async (res) => {
+                    if (res.status === 202) {
+                      return { ready: false, data: null };
+                    }
+
+                    const data = await readJsonResponse<XaiChatResponse>(res);
+                    return { ready: true, data };
+                  }
                 );
-
-                if (res.status === 202) {
-                  return { ready: false, data: null };
-                }
-
-                const data = await readJsonResponse<XaiChatResponse>(res);
-                return { ready: true, data };
               },
             },
             // GET https://api.x.ai/v1/videos/{requestId}

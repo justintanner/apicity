@@ -170,8 +170,8 @@ export function createAnthropic(opts: AnthropicOptions): AnthropicProvider {
     path: string,
     body: unknown,
     signal?: AbortSignal
-  ): Promise<Response> {
-    return await transport.raw(path, {
+  ) {
+    return await transport.open(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -236,12 +236,15 @@ export function createAnthropic(opts: AnthropicOptions): AnthropicProvider {
     apiKey?: string
   ): Promise<T> {
     try {
-      const res = await transport.raw(path, {
-        method: "POST",
-        signal,
-        headers: overrideHeaders(apiKey),
-      });
-      return (await res.json()) as T;
+      return await transport.raw(
+        path,
+        {
+          method: "POST",
+          signal,
+          headers: overrideHeaders(apiKey),
+        },
+        async (res) => (await res.json()) as T
+      );
     } catch (error) {
       if (error instanceof AnthropicError) throw error;
       throw new AnthropicError(`Anthropic request failed: ${error}`, 500);
@@ -372,8 +375,18 @@ export function createAnthropic(opts: AnthropicOptions): AnthropicProvider {
       req: AnthropicMessageRequest,
       signal?: AbortSignal
     ): Promise<AsyncIterable<AnthropicStreamEvent>> {
-      const res = await makeStreamRequest("/messages", req, signal);
-      return parseAnthropicStream(res);
+      const { response: res, release } = await makeStreamRequest(
+        "/messages",
+        req,
+        signal
+      );
+      return (async function* (): AsyncIterable<AnthropicStreamEvent> {
+        try {
+          yield* parseAnthropicStream(res);
+        } finally {
+          release();
+        }
+      })();
     },
     {
       schema: AnthropicMessageRequestSchema,

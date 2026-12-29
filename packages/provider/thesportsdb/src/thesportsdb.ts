@@ -180,12 +180,14 @@ export function createTheSportsDB(
   function attachAbortHandler(
     signal: AbortSignal,
     controller: AbortController
-  ): void {
+  ): () => void {
     if (signal.aborted) {
       controller.abort();
-      return;
+      return () => {};
     }
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => signal.removeEventListener("abort", onAbort);
   }
 
   function formatErrorMessage(status: number, body: unknown): string {
@@ -249,10 +251,9 @@ export function createTheSportsDB(
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const init: RequestInit = {
@@ -278,11 +279,13 @@ export function createTheSportsDB(
 
       return resBody as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof TheSportsDBError) throw error;
       // A V1 address holds the key, and fetch may quote the address.
       const reason = String(error).replaceAll(`/${apiKey}/`, "/[REDACTED]/");
       throw new TheSportsDBError(`TheSportsDB request failed: ${reason}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 

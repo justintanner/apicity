@@ -513,10 +513,9 @@ export function createOpenLigaDBRequest(
     const query = buildOpenLigaDBQuery(options.query ?? {});
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (options.signal) {
-      attachAbortHandler(options.signal, controller);
-    }
+    const detachAbort = options.signal
+      ? attachAbortHandler(options.signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {};
@@ -546,7 +545,6 @@ export function createOpenLigaDBRequest(
 
       return body as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof OpenLigaDBError) {
         throw error;
       }
@@ -554,6 +552,9 @@ export function createOpenLigaDBRequest(
         `OpenLigaDB request failed: ${formatThrown(error)}`,
         500
       );
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   };
 }
@@ -603,12 +604,14 @@ function isOpenLigaDBPathSegments(
 function attachAbortHandler(
   signal: AbortSignal,
   controller: AbortController
-): void {
+): () => void {
   if (signal.aborted) {
     controller.abort();
-    return;
+    return () => {};
   }
-  signal.addEventListener("abort", () => controller.abort(), { once: true });
+  const onAbort = (): void => controller.abort();
+  signal.addEventListener("abort", onAbort, { once: true });
+  return () => signal.removeEventListener("abort", onAbort);
 }
 
 async function readResponseBody(

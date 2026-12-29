@@ -551,13 +551,20 @@ fn a_recorded_use_names_the_end_of_the_grant() {
     );
 }
 
-/// Two calls racing on one password: exactly one goes out.
+/// Eight calls racing on one password: exactly one goes out.
 #[test]
 fn one_password_opens_one_call_even_in_a_race() {
+    common::require_network_jail();
     let server = Arc::new(Server::start(common::server::always(Answer::json("{}"))));
     let sandbox = Sandbox::with_server(&server.origin());
     let token = otp(&changed(&payload(&PLAIN), "exp", json!(FAR_FUTURE)));
-    let call = with_otp(armed(&PLAIN), &token);
+    // All eight calls share the sandbox. A per-call fixture would let run_in
+    // truncate the file while another process was reading it.
+    fs::write(sandbox.root.join(SECRET_FILE), SECRET).expect("write the shared test secret");
+    let call = unarmed(&PLAIN)
+        .arg("--paygate-secret-file")
+        .arg("secret.txt");
+    let call = with_otp(call, &token);
     let codes: Vec<i32> = thread::scope(|scope| {
         let runs: Vec<_> = (0..8)
             .map(|_| scope.spawn(|| run_in(Cli::Rust, &call, &sandbox).code))

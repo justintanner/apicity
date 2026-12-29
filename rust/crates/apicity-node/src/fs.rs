@@ -132,10 +132,44 @@ pub fn error_code(error: &io::Error) -> &'static str {
     code_and_text(error).0
 }
 
+/// On Windows, Node.js resolves paths via `path.toNamespacedPath` before
+/// calling libuv, so syscall errors report the resolved absolute path (without
+/// a `\\?\` namespace prefix). Empty paths stay empty.
+#[cfg(windows)]
+fn error_path(path: &str) -> String {
+    if path.is_empty() {
+        return String::new();
+    }
+    let cwd = std::env::current_dir()
+        .map(|dir| {
+            let text = dir.to_string_lossy();
+            if let Some(stripped) = text.strip_prefix("\\\\?\\") {
+                if stripped.as_bytes().get(1) == Some(&b':') {
+                    return stripped.to_string();
+                }
+            }
+            text.into_owned()
+        })
+        .unwrap_or_else(|_| "\\".to_string());
+    crate::path::resolve(&cwd, path)
+}
+
+#[cfg(not(windows))]
+fn error_path(path: &str) -> String {
+    path.to_string()
+}
+
 /// `CODE: description, syscall 'path'`.
 pub fn syscall_error(error: &io::Error, syscall: &str, path: &str) -> String {
     let (code, text) = code_and_text(error);
+    let path = error_path(path);
     format!("{code}: {text}, {syscall} '{path}'")
+}
+
+/// `CODE: description, rename 'from' -> 'to'`.
+pub fn rename_error(error: &io::Error, from: &str, to: &str) -> String {
+    let to = error_path(to);
+    format!("{} -> '{to}'", syscall_error(error, "rename", from))
 }
 
 /// The message of a failed `readFileSync(path)`. A directory opens fine and
@@ -149,6 +183,7 @@ pub fn read_file_error(error: &io::Error, path: &str) -> String {
     if code == "EISDIR" {
         return format!("{code}: {text}, read");
     }
+    let path = error_path(path);
     format!("{code}: {text}, open '{path}'")
 }
 
@@ -166,6 +201,7 @@ pub fn write_text(path: &str, text: &str) -> Result<(), String> {
     std::fs::write(path, text).map_err(|error| {
         #[cfg(windows)]
         if is_directory(path) {
+            let path = error_path(path);
             return format!("EISDIR: illegal operation on a directory, open '{path}'");
         }
         syscall_error(&error, "open", path)
@@ -268,6 +304,7 @@ pub fn entry_names(path: &str) -> Result<Vec<String>, String> {
     let message = |error: io::Error| {
         #[cfg(windows)]
         if is_regular_file(path) {
+            let path = error_path(path);
             return format!("ENOTDIR: not a directory, scandir '{path}'");
         }
         syscall_error(&error, "scandir", path)

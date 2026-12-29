@@ -11,8 +11,8 @@ use apicity_cost::date::iso_string;
 use apicity_cost::js::trim;
 use apicity_cost::paid_endpoints;
 use apicity_node::fs::{
-    entry_names, is_directory, make_directories, open_create_truncate, read_text, set_mode,
-    syscall_error,
+    entry_names, is_directory, make_directories, open_create_truncate, read_text, rename_error,
+    set_mode, syscall_error,
 };
 use apicity_node::home_directory;
 use apicity_node::path::join;
@@ -67,8 +67,7 @@ fn write_private(path: &str, text: &str) -> io::Result<()> {
 fn write_by(draft: &str, target: &str, text: &str) -> Result<(), String> {
     write_private(draft, text).map_err(|error| syscall_error(&error, "open", draft))?;
     set_mode(draft, 0o600)?;
-    fs::rename(draft, target)
-        .map_err(|error| format!("{} -> '{target}'", syscall_error(&error, "rename", draft)))
+    fs::rename(draft, target).map_err(|error| rename_error(&error, draft, target))
 }
 
 /// Write a grant for its owner alone, whole or not at all.

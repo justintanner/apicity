@@ -151,6 +151,16 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     derived: [],
     body: "none",
   },
+  "bach\tGET\tapi.vdr.batchUpload.status": {
+    provider: "bach",
+    method: "GET",
+    dotPath: "api.vdr.batchUpload.status",
+    positional: [{ placeholder: "batchId", param: "batchId", optional: false }],
+    fields: [],
+    injected: [],
+    derived: [],
+    body: "none",
+  },
   "bach\tGET\tapi.vdr.video.v2.retrieve": {
     provider: "bach",
     method: "GET",

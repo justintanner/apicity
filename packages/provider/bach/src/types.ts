@@ -9,7 +9,7 @@ export class BachError extends Error {
     message: string,
     public readonly status: number,
     public readonly body?: unknown,
-    /** Upstream envelope `code`, e.g. 1000 for invalid input or 1200 for an unknown task. */
+    /** Upstream envelope `code`, e.g. 1000 for invalid input or 1200 for an unknown task or batch. */
     public readonly code?: number
   ) {
     super(message);
@@ -28,7 +28,7 @@ export interface BachOptions {
 
 /**
  * Bach's error envelope. Recorded 2026-12-27: 1000 (400) for a refused create
- * body, 1200 (404) for an unknown task, and 1100 (401) for a rejected key.
+ * body, 1200 (404) for an unknown task or upload batch, and 1100 (401) for a rejected key.
  * Recorded 2026-12-29: 10004 (400) for an upload with an empty asset list; an
  * upload answers 10001 to 10016 and names the rule in `data.reason`.
  * Documented: 1101 (401) for a missing Authorization header and 1103 (401) for
@@ -201,7 +201,11 @@ export type BachBatchUploadFormat =
 export interface BachBatchUploadAsset {
   /** Public URL whose path ends in a supported extension, or Base64 data. */
   image_data: string;
-  /** Returned in the results. */
+  /**
+   * Returned in the results, and part of the asset's link. An asset with the
+   * name of an earlier one replaces it, and the link can go on serving the
+   * earlier file, so give each asset its own name or none.
+   */
   image_name?: string;
   /** For Base64 data without a data URL prefix, which needs it. */
   format?: BachBatchUploadFormat;
@@ -244,7 +248,7 @@ export type BachBatchUploadCommitRequest =
   | BachBatchUploadJsonRequest
   | BachBatchUploadFormRequest;
 
-/** `TASK_SUCCEEDED` means that the batch is processed, not that every asset passed. */
+/** `TASK_SUCCEEDED` means that the batch is finished, not that every asset passed. */
 export type BachBatchUploadStatus =
   | "TASK_PENDING"
   | "TASK_PROCESSING"
@@ -272,6 +276,59 @@ export interface BachBatchUploadCommitResponse {
   [key: string]: unknown;
 }
 
+export type BachBatchUploadResultStatus =
+  | "TASK_SUCCEEDED"
+  | "TASK_FAILED"
+  | (string & {});
+
+export interface BachBatchUploadResult {
+  /**
+   * Position in the batch, from 0: `files` first, then the assets in `items`.
+   * Bach does not sort the results by it, so match by `index`.
+   */
+  index: number;
+  /**
+   * The asset's `image_name`, or the file's entry in `image_names`. Absent
+   * when you gave none: a `File`'s own name does not come back.
+   */
+  image_name?: string;
+  /** Signed link, good for 30 days; only on `TASK_SUCCEEDED`. */
+  image_url?: string;
+  status: BachBatchUploadResultStatus;
+  /** Failure reason; only on `TASK_FAILED`. */
+  error_message?: string;
+  [key: string]: unknown;
+}
+
+export interface BachBatchUploadStatusData {
+  batch_id: string;
+  total_count: number;
+  processed_count: number;
+  success_count: number;
+  failed_count: number;
+  /** Not in the docs, but in every recorded answer. */
+  pending_count?: number;
+  /**
+   * `TASK_SUCCEEDED` means that the batch is finished, not that every asset
+   * was uploaded: each result has its own `status`.
+   */
+  status: BachBatchUploadStatus;
+  /** One result for each asset; absent until the batch is finished. */
+  results?: BachBatchUploadResult[];
+  [key: string]: unknown;
+}
+
+export interface BachBatchUploadStatusResponse {
+  /** 200 on success; any other code rejects with `BachError`. */
+  code: number;
+  /** Documented, but absent from every recorded success. */
+  message?: string;
+  data: BachBatchUploadStatusData;
+  /** Response time, Unix seconds. */
+  timestamp?: number;
+  [key: string]: unknown;
+}
+
 export interface BachApiVdrBatchUploadCommitNamespace {
   /**
    * Uploads images, videos or audio for free and answers at once with a
@@ -289,6 +346,16 @@ export interface BachApiVdrBatchUploadCommitNamespace {
 
 export interface BachApiVdrBatchUploadNamespace {
   commit: BachApiVdrBatchUploadCommitNamespace;
+  /**
+   * Reads one batch's progress and, once `data.status` is `TASK_SUCCEEDED`,
+   * the link or the failure reason of each asset. The query is free; Bach
+   * asks for 2 to 5 seconds between two of them. An unknown or expired batch
+   * rejects with code 1200.
+   */
+  status: (
+    batchId: string,
+    signal?: AbortSignal
+  ) => Promise<BachBatchUploadStatusResponse>;
 }
 
 export interface BachApiVdrVideoV2Namespace {

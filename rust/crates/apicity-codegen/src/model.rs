@@ -11,6 +11,7 @@ use indexmap::IndexMap;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
+use crate::answers::Answers;
 use crate::surface::Surface;
 
 /// One provider, loaded from `rust/spec/providers/<name>.json`.
@@ -23,6 +24,8 @@ pub struct Provider {
     pub tables: &'static Schemas,
     /// What the package offers beside its calls.
     pub surface: Surface,
+    /// What it declares its endpoints to answer with.
+    pub answers: Answers,
     /// The spec file's name, for the header of what is generated from it.
     pub source: String,
 }
@@ -107,7 +110,8 @@ pub fn key_of(endpoint: &EndpointSpec) -> String {
 }
 
 /// Every provider spec in `dir/providers`, in name order, with its schemas
-/// from `dir/schemas` and its surface from `dir/surface`.
+/// from `dir/schemas`, its surface from `dir/surface` and its answers from
+/// `dir/answers`.
 pub fn load_providers(dir: &Path) -> Result<Vec<Provider>, String> {
     let specs = dir.join("providers");
     let mut paths: Vec<_> = fs::read_dir(&specs)
@@ -147,6 +151,12 @@ fn load_provider(path: &Path, dir: &Path) -> Result<Provider, String> {
         .and_then(|name| name.to_str())
         .unwrap_or_default()
         .to_string();
+    let answers: Answers = read(&dir.join("answers").join(&source))?;
+    if let Some(key) = answers.lacks(spec.callables()) {
+        return Err(format!(
+            "answers of {source}: nothing on {key}\nask for it with: node rust/migrate/answers.mjs"
+        ));
+    }
     let schemas: Value = read(&dir.join("schemas").join(&source))?;
     // The generator runs once and needs them to its end.
     let schemas: &'static str = Box::leak(schemas.to_string().into_boxed_str());
@@ -156,6 +166,7 @@ fn load_provider(path: &Path, dir: &Path) -> Result<Provider, String> {
         schemas,
         tables: Box::leak(Box::new(tables)),
         surface: read(&dir.join("surface").join(&source))?,
+        answers,
         source,
     })
 }
@@ -372,15 +383,4 @@ pub fn may_stream(endpoint: &EndpointSpec) -> bool {
         .response
         .as_ref()
         .is_some_and(|response| response.stream.is_some() || response.ok == "sse")
-}
-
-/// True when the answer is always a stream of items.
-pub fn always_streams(endpoint: &EndpointSpec) -> bool {
-    endpoint.response.as_ref().is_some_and(|response| {
-        response.ok == "sse"
-            || response
-                .stream
-                .as_ref()
-                .is_some_and(|stream| stream.when.is_none() && stream.sniff != Some(true))
-    })
 }

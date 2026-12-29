@@ -15,6 +15,684 @@ import type {
   FalMaiTranscribe2StreamingRealtimeSessionOptions,
 } from "./realtime.js";
 import type * as zod from "./zod.js";
+import type {
+  FalAlibabaHappyHorseImageToVideoResponse,
+  FalAlibabaHappyHorseReferenceToVideoResponse,
+  FalAlibabaHappyHorseTextToVideoResponse,
+  FalAlibabaHappyHorseV1p1ImageToVideoResponse,
+  FalAlibabaHappyHorseV1p1ReferenceToVideoResponse,
+  FalAlibabaHappyHorseV1p1TextToVideoResponse,
+  FalAlibabaHappyHorseVideoEditResponse,
+  FalAlibabaHappyWanImageToVideoResponse,
+  FalAlibabaQwenAudio3TtsResponse,
+  FalAlibabaQwenAudio3p1TtsPlusResponse,
+  FalAlibabaQwenImage3EditResponse,
+  FalAlibabaQwenImage3TextToImageResponse,
+  FalAnalyticsResponse,
+  FalAppsQueueResponse,
+  FalBlackforestlabsFlux3EditVideoResponse,
+  FalBriaFibo2EditResponse,
+  FalBriaFibo2GenerateResponse,
+  FalBriaFiboEdit1p5EditResponse,
+  FalBriaFiboEdit1p5ExpandResponse,
+  FalBriaFiboEdit1p5ProductHoldingResponse,
+  FalBriaFiboEdit1p5VirtualTryOnResponse,
+  FalBriaFiboGen1p5TextToImageResponse,
+  FalBriaGuidedRemoveBackgroundResponse,
+  FalBytedanceSeedance2p0UsImageToVideoResponse,
+  FalBytedanceSeedance2p0UsReferenceToVideoResponse,
+  FalBytedanceSeedance2p0UsTextToVideoResponse,
+  FalBytedanceSeedance2p5DraftCompleteResponse,
+  FalBytedanceSeedance2p5FlashImageToVideoResponse,
+  FalBytedanceSeedance2p5FlashReferenceToVideoResponse,
+  FalBytedanceSeedance2p5FlashTextToVideoResponse,
+  FalBytedanceSeedance2p5UsDraftCompleteResponse,
+  FalBytedanceSeedance2p5UsImageToVideoResponse,
+  FalBytedanceSeedance2p5UsReferenceToVideoResponse,
+  FalBytedanceSeedance2p5UsTextToVideoResponse,
+  FalBytedanceSeedance2p6FlashImageToVideoResponse,
+  FalBytedanceSeedance2p6FlashReferenceToVideoResponse,
+  FalBytedanceSeedance2p6FlashTextToVideoResponse,
+  FalBytedanceSeedance2p6ImageToVideoResponse,
+  FalBytedanceSeedance2p6ReferenceToVideoResponse,
+  FalBytedanceSeedance2p6TextToVideoResponse,
+  FalBytedanceSeedreamV5FlashEditResponse,
+  FalBytedanceSeedreamV5FlashLayerizeResponse,
+  FalBytedanceSeedreamV5FlashTextToImageResponse,
+  FalDeletePayloadsResponse,
+  FalElevenlabsMusicResponse,
+  FalElevenlabsMusicV2Response,
+  FalElevenlabsMusicV2p5Response,
+  FalElevenlabsSpeechToTextScribeV2Response,
+  FalElevenlabsTtsElevenV4Response,
+  FalElevenlabsTtsElevenV4TurboResponse,
+  FalEstimateResponse,
+  FalFileItem,
+  FalFlux2FlexResponse,
+  FalFlux3DraftEnhanceResponse,
+  FalFlux3EditImageResponse,
+  FalFlux3ExtendVideoDraftResponse,
+  FalFlux3FirstLastFrameToVideoDraftResponse,
+  FalFlux3ImageToVideoDraftResponse,
+  FalFlux3KeyframesToVideoDraftResponse,
+  FalFlux3KleinImageResponse,
+  FalFlux3KleinTrainerResponse,
+  FalFlux3MaxVideoResponse,
+  FalFlux3TextToImageResponse,
+  FalFlux3TextToVideoDraftResponse,
+  FalFlux3VideoResponse,
+  FalFlux3p1EditImageResponse,
+  FalFlux3p1FastEditImageResponse,
+  FalFlux3p1FastImageToVideoResponse,
+  FalFlux3p1FastReferenceToVideoResponse,
+  FalFlux3p1FastTextToImageResponse,
+  FalFlux3p1FastTextToVideoResponse,
+  FalFlux3p1ImageToVideoResponse,
+  FalFlux3p1ReferenceToVideoResponse,
+  FalFlux3p1TextToImageResponse,
+  FalFlux3p1TextToVideoResponse,
+  FalFluxVideoUpscaleResponse,
+  FalGeminiOmniFlashEditResponse,
+  FalGeminiOmniFlashImageToVideoResponse,
+  FalGeminiOmniFlashReferenceToVideoResponse,
+  FalGeminiOmniFlashResponse,
+  FalGeminiOmniFlashV1p1EditResponse,
+  FalGeminiOmniFlashV1p1ImageToVideoResponse,
+  FalGeminiOmniFlashV1p1ReferenceToVideoResponse,
+  FalGeminiOmniFlashV1p1TextToVideoResponse,
+  FalGeminiOmniFlashV1p2EditResponse,
+  FalGeminiOmniFlashV1p2ExtendResponse,
+  FalGeminiOmniFlashV1p2ImageToVideoResponse,
+  FalGeminiOmniFlashV1p2ReferenceToVideoResponse,
+  FalGeminiOmniFlashV1p2TextToVideoResponse,
+  FalGeminiOmniFlashV1p2UpscaleResponse,
+  FalGoogleGemini3p8FlashLiteTtsResponse,
+  FalGoogleGemini3p8FlashTtsResponse,
+  FalGoogleLyria3p5Response,
+  FalHeygenAvatar3DigitalTwinResponse,
+  FalHeygenAvatar4DigitalTwinResponse,
+  FalHeygenAvatar4ImageToVideoResponse,
+  FalHeygenAvatar5DigitalTwinResponse,
+  FalHeygenHeygenVideoImageToVideoResponse,
+  FalHeygenHeygenVideoReferenceToVideoResponse,
+  FalHeygenHeygenVideoTextToVideoResponse,
+  FalHeygenHeygenVoiceResponse,
+  FalHeygenHeygenVoiceTurboResponse,
+  FalHeygenV2TranslatePrecisionResponse,
+  FalHeygenV2TranslateSpeedResponse,
+  FalHeygenV2VideoAgentResponse,
+  FalHeygenV3FillerWordRemovalResponse,
+  FalHeygenV3LipsyncPrecisionResponse,
+  FalHeygenV3LipsyncSpeedResponse,
+  FalHeygenV3VideoAgentResponse,
+  FalHunyuanImageV3InstructEditResponse,
+  FalIdeogramV4p5EditResponse,
+  FalIdeogramV4p5Response,
+  FalIdeogramVectorImageToVectorResponse,
+  FalIdeogramVectorTextToVectorResponse,
+  FalKandinsky6ProImageToVideoResponse,
+  FalKandinsky6ProTextToVideoResponse,
+  FalKlingV4FlashImageToVideoResponse,
+  FalKlingV4FlashReferenceToVideoResponse,
+  FalKlingV4FlashTextToVideoResponse,
+  FalKlingV4FlashVideoToVideoResponse,
+  FalKlingV4ImageToImageResponse,
+  FalKlingV4ImageToVideoResponse,
+  FalKlingV4LongImageResponse,
+  FalKlingV4ReferenceToVideoResponse,
+  FalKlingV4TextToImageResponse,
+  FalKlingV4TextToVideoResponse,
+  FalKlingV4VideoToVideoEditResponse,
+  FalKlingV4p5PreviewImageToVideoResponse,
+  FalKlingV4p5PreviewReferenceToVideoResponse,
+  FalKlingV4p5PreviewTextToVideoResponse,
+  FalKlingVideoO3ProImageToVideoResponse,
+  FalKlingVideoO3ProReferenceToVideoResponse,
+  FalKlingVideoO3ProTextToVideoResponse,
+  FalKlingVideoO3ProVideoToVideoEditResponse,
+  FalKlingVideoO3ProVideoToVideoReferenceResponse,
+  FalKlingVideoO3StandardImageToVideoResponse,
+  FalKlingVideoO3p4kImageToVideoResponse,
+  FalKlingVideoO3p4kReferenceToVideoResponse,
+  FalKlingVideoO3p4kTextToVideoResponse,
+  FalKlingVideoV3ProImageToVideoResponse,
+  FalKlingVideoV3ProTextToVideoResponse,
+  FalKlingVideoV3StandardImageToVideoResponse,
+  FalKlingVideoV3StandardTextToVideoResponse,
+  FalKlingVideoV3TurboProImageToVideoResponse,
+  FalKlingVideoV3TurboProTextToVideoResponse,
+  FalKlingVideoV3TurboStandardImageToVideoResponse,
+  FalKlingVideoV3TurboStandardTextToVideoResponse,
+  FalKreaV3EditResponse,
+  FalKreaV3TextToImageResponse,
+  FalLightricksLtx2p5AudioToVideoFastResponse,
+  FalLightricksLtx2p5AudioToVideoProResponse,
+  FalLightricksLtx2p5TextToVideoFastResponse,
+  FalLightricksLtx2p5TextToVideoProResponse,
+  FalLogEntry,
+  FalLtx2p5ImageToVideoFastResponse,
+  FalLtx2p5ImageToVideoProResponse,
+  FalLumaAgentRayV3p2ImageToVideoResponse,
+  FalLumaAgentRayV3p2ReframeResponse,
+  FalLumaAgentRayV3p2TextToVideoResponse,
+  FalLumaAgentRayV3p2VideoToVideoResponse,
+  FalLyria3ProResponse,
+  FalMarigoldV2Response,
+  FalMeshyV6LiteRetextureResponse,
+  FalMeshyV7ImageTo3dResponse,
+  FalMeshyV7p1ImageTo3dResponse,
+  FalMeshyV7p1MultiImageTo3dResponse,
+  FalMeshyV7p1TextTo3dResponse,
+  FalMetaMuseImageEditResponse,
+  FalMetaMuseImageTextToImageResponse,
+  FalMetaMuseVideo2ContinueVideoResponse,
+  FalMetaMuseVideo2ImageToVideoResponse,
+  FalMetaMuseVideo2ReferenceToVideoResponse,
+  FalMetaMuseVideo2TextToVideoResponse,
+  FalMetaMuseVideo2VideoToVideoResponse,
+  FalMicrosoftMaiImage2p7EditResponse,
+  FalMicrosoftMaiImage2p7FlashEditResponse,
+  FalMicrosoftMaiImage2p7FlashTextToImageResponse,
+  FalMicrosoftMaiImage2p7TextToImageResponse,
+  FalMicrosoftMaiTranscribe2SpeechToTextResponse,
+  FalMinimaxH3Flf2vTrainerResponse,
+  FalMinimaxH3I2vTrainerResponse,
+  FalMinimaxH3ImageToVideoResponse,
+  FalMinimaxH3MaxCameraControlsResponse,
+  FalMinimaxH3MaxExtendVideoResponse,
+  FalMinimaxH3MaxImageToVideoResponse,
+  FalMinimaxH3MaxInsertVideoResponse,
+  FalMinimaxH3MaxLipSyncImageToVideoResponse,
+  FalMinimaxH3MaxRecastResponse,
+  FalMinimaxH3MaxReferenceToVideoResponse,
+  FalMinimaxH3MaxReframeVideoResponse,
+  FalMinimaxH3MaxRelightResponse,
+  FalMinimaxH3MaxTextToVideoResponse,
+  FalMinimaxH3MaxThreeDToVideoResponse,
+  FalMinimaxH3MaxTurboExtendVideoResponse,
+  FalMinimaxH3MaxTurboImageToVideoResponse,
+  FalMinimaxH3MaxTurboReferenceToVideoResponse,
+  FalMinimaxH3MaxTurboTextToVideoResponse,
+  FalMinimaxH3Ref2vaTrainerResponse,
+  FalMinimaxH3ReferenceToVideoResponse,
+  FalMinimaxH3T2vTrainerResponse,
+  FalMinimaxH3TextToVideoResponse,
+  FalMinimaxMusic3Response,
+  FalMinimaxMusicV2p5Response,
+  FalMireloAiSfx2p0TextToAudioResponse,
+  FalMireloAiSfx2p0VideoToAudioResponse,
+  FalMireloAiSfx2p0VideoToVideoResponse,
+  FalModelSearchResponse,
+  FalMurekaApiGenerateInstrumentalResponse,
+  FalMurekaApiGenerateLyricsResponse,
+  FalMurekaApiGeneratePodcastResponse,
+  FalMurekaApiGenerateSongResponse,
+  FalMurekaV9p6GenerateInstrumentalResponse,
+  FalMurekaV9p6GenerateSongResponse,
+  FalNanoBanana2EditResponse,
+  FalNanoBanana2LiteEditResponse,
+  FalNanoBanana2LiteTextToImageResponse,
+  FalNanoBanana2TextToImageResponse,
+  FalNanoBanana2p1EditResponse,
+  FalNanoBanana2p1TextToImageResponse,
+  FalNanoBanana3DensePerceptionResponse,
+  FalNanoBanana3EditResponse,
+  FalNanoBanana3LayerDecompositionResponse,
+  FalNanoBanana3SegmentResponse,
+  FalNanoBanana3SvgLayeringResponse,
+  FalNanoBanana3TextToImageResponse,
+  FalNanoBanana3UpsampleResponse,
+  FalNanoBanana3VideoToImageResponse,
+  FalNanoBananaEditResponse,
+  FalNanoBananaProEditResponse,
+  FalNanoBananaProTextToImageResponse,
+  FalNanoBananaTextToImageResponse,
+  FalNvidiaCosmos3SuperImageToVideoResponse,
+  FalOpenaiGptImage2EditResponse,
+  FalOpenaiGptImage2Response,
+  FalOpenaiGptImage2p5FlareEditResponse,
+  FalOpenaiGptImage2p5FlareTextToImageResponse,
+  FalOpenaiGptImage2p5SunburstEditResponse,
+  FalOpenaiGptImage2p5SunburstTextToImageResponse,
+  FalOpenaiGptImage2p6FlareEditResponse,
+  FalOpenaiGptImage2p6FlareTextToImageResponse,
+  FalOpenaiGptImage2p6SunburstEditResponse,
+  FalOpenaiGptImage2p6SunburstTextToImageResponse,
+  FalOpenrouterRouterDecisionsResponse,
+  FalPixelcutLoopingVideoResponse,
+  FalPixverseMusicVideoVibemvResponse,
+  FalPixverseV7TextToVideoResponse,
+  FalPricingResponse,
+  FalQueueResultResponse,
+  FalQueueStatusResponse,
+  FalQueueSubmitResponse,
+  FalQwenImageEditResponse,
+  FalQwenImageResponse,
+  FalRecraftV4p1FlashTextToImageResponse,
+  FalRequestsResponse,
+  FalSandAiMagi2ImageToVideoResponse,
+  FalSandAiMagi2ReferenceToVideoResponse,
+  FalSandAiMagi2TextToVideoResponse,
+  FalSeedSpeechTtsV2Response,
+  FalSeedance2p0FastImageToVideoResponse,
+  FalSeedance2p0FastReferenceToVideoResponse,
+  FalSeedance2p0FastTextToVideoResponse,
+  FalSeedance2p0ImageToVideoResponse,
+  FalSeedance2p0MiniImageToVideoResponse,
+  FalSeedance2p0MiniReferenceToVideoResponse,
+  FalSeedance2p0MiniTextToVideoResponse,
+  FalSeedance2p0ReferenceToVideoResponse,
+  FalSeedance2p0TextToVideoResponse,
+  FalSeedance2p5ImageToVideoResponse,
+  FalSeedance2p5ReferenceToVideoResponse,
+  FalSeedance2p5TextToVideoResponse,
+  FalSeedreamV55EditResponse,
+  FalSeedreamV55LayerizeResponse,
+  FalSeedreamV55TextToImageResponse,
+  FalSeedreamV5LiteEditResponse,
+  FalSeedreamV5LiteTextToImageResponse,
+  FalSeedreamV5ProEditResponse,
+  FalSeedreamV5ProLayerizeResponse,
+  FalSeedreamV5ProTextToImageResponse,
+  FalStorageUploadInitiateResponse,
+  FalTopazUpscaleImagePrecisionResponse,
+  FalTopazUpscaleVideoPrecisionResponse,
+  FalTripo3dP2ImageTo3dResponse,
+  FalTripo3dP2TextTo3dResponse,
+  FalUsageResponse,
+  FalVeedCleanAudioResponse,
+  FalVeo3p1ImageToVideoResponse,
+  FalVeo3p1TextToVideoResponse,
+  FalViduQ4ImageToVideoResponse,
+  FalViduQ4ReferenceToVideoResponse,
+  FalVirtualTryOnResponse,
+  FalWan3p0ImageToVideoResponse,
+  FalWan3p0ReferenceToVideoResponse,
+  FalWan3p0TextToVideoResponse,
+  FalWanV2p7EditResponse,
+  FalWanV2p7EditVideoResponse,
+  FalWanV2p7ImageToVideoResponse,
+  FalWanV2p7ReferenceToVideoResponse,
+  FalWanV2p7TextToImageResponse,
+  FalWanV2p7TextToVideoResponse,
+  FalWorkflowGetResponse,
+  FalWorkflowListResponse,
+  FalXaiGrokImagineImageEditResponse,
+  FalXaiGrokImagineImageResponse,
+  FalXaiGrokImagineImageV2p0EditResponse,
+  FalXaiGrokImagineImageV2p0TextToImageResponse,
+  FalXaiGrokImagineVideoEditVideoResponse,
+  FalXaiGrokImagineVideoExtendVideoResponse,
+  FalXaiGrokImagineVideoImageToVideoResponse,
+  FalXaiGrokImagineVideoReferenceToVideoResponse,
+  FalXaiGrokImagineVideoV1p5ImageToVideoResponse,
+  FalXaiGrokImagineVideoV1p5LiteImageToVideoResponse,
+  FalXaiGrokImagineVideoV1p5LiteTextToVideoResponse,
+  FalXaiGrokImagineVideoV1p5ReferenceToVideoResponse,
+  FalXaiGrokImagineVideoV1p5TextToVideoResponse,
+  FalXaiGrokVoiceResponse,
+} from "./answers.js";
+export type {
+  FalAlibabaHappyHorseImageToVideoResponse,
+  FalAlibabaHappyHorseReferenceToVideoResponse,
+  FalAlibabaHappyHorseTextToVideoResponse,
+  FalAlibabaHappyHorseV1p1ImageToVideoResponse,
+  FalAlibabaHappyHorseV1p1ReferenceToVideoResponse,
+  FalAlibabaHappyHorseV1p1TextToVideoResponse,
+  FalAlibabaHappyHorseVideoEditResponse,
+  FalAlibabaHappyWanImageToVideoResponse,
+  FalAlibabaQwenAudio3TtsResponse,
+  FalAlibabaQwenAudio3p1TtsPlusResponse,
+  FalAlibabaQwenImage3EditResponse,
+  FalAlibabaQwenImage3TextToImageResponse,
+  FalAnalyticsBucket,
+  FalAnalyticsRecord,
+  FalAnalyticsResponse,
+  FalAppsQueueResponse,
+  FalBlackforestlabsFlux3EditVideoResponse,
+  FalBriaFibo2EditResponse,
+  FalBriaFibo2GenerateResponse,
+  FalBriaFiboEdit1p5EditResponse,
+  FalBriaFiboEdit1p5ExpandResponse,
+  FalBriaFiboEdit1p5ProductHoldingResponse,
+  FalBriaFiboEdit1p5VirtualTryOnResponse,
+  FalBriaFiboGen1p5TextToImageResponse,
+  FalBriaGuidedRemoveBackgroundResponse,
+  FalBytedanceSeedance2p0UsImageToVideoResponse,
+  FalBytedanceSeedance2p0UsReferenceToVideoResponse,
+  FalBytedanceSeedance2p0UsTextToVideoResponse,
+  FalBytedanceSeedance2p5DraftCompleteResponse,
+  FalBytedanceSeedance2p5FlashImageToVideoResponse,
+  FalBytedanceSeedance2p5FlashReferenceToVideoResponse,
+  FalBytedanceSeedance2p5FlashTextToVideoResponse,
+  FalBytedanceSeedance2p5UsDraftCompleteResponse,
+  FalBytedanceSeedance2p5UsImageToVideoResponse,
+  FalBytedanceSeedance2p5UsReferenceToVideoResponse,
+  FalBytedanceSeedance2p5UsTextToVideoResponse,
+  FalBytedanceSeedance2p6FlashImageToVideoResponse,
+  FalBytedanceSeedance2p6FlashReferenceToVideoResponse,
+  FalBytedanceSeedance2p6FlashTextToVideoResponse,
+  FalBytedanceSeedance2p6ImageToVideoResponse,
+  FalBytedanceSeedance2p6ReferenceToVideoResponse,
+  FalBytedanceSeedance2p6TextToVideoResponse,
+  FalBytedanceSeedreamV5FlashEditResponse,
+  FalBytedanceSeedreamV5FlashLayerizeResponse,
+  FalBytedanceSeedreamV5FlashTextToImageResponse,
+  FalCdnDeleteResult,
+  FalDeletePayloadsResponse,
+  FalElevenlabsMusicResponse,
+  FalElevenlabsMusicV2Response,
+  FalElevenlabsMusicV2p5Response,
+  FalElevenlabsSpeechToTextScribeV2Response,
+  FalElevenlabsTtsElevenV4Response,
+  FalElevenlabsTtsElevenV4TurboResponse,
+  FalEstimateResponse,
+  FalFile,
+  FalFileItem,
+  FalFlux2FlexResponse,
+  FalFlux3DraftEnhanceResponse,
+  FalFlux3EditImageResponse,
+  FalFlux3ExtendVideoDraftResponse,
+  FalFlux3FirstLastFrameToVideoDraftResponse,
+  FalFlux3ImageToVideoDraftResponse,
+  FalFlux3KeyframesToVideoDraftResponse,
+  FalFlux3KleinImageResponse,
+  FalFlux3KleinTrainerFile,
+  FalFlux3KleinTrainerResponse,
+  FalFlux3MaxVideoResponse,
+  FalFlux3TextToImageResponse,
+  FalFlux3TextToVideoDraftResponse,
+  FalFlux3VideoResponse,
+  FalFlux3p1EditImageResponse,
+  FalFlux3p1FastEditImageResponse,
+  FalFlux3p1FastImageToVideoResponse,
+  FalFlux3p1FastReferenceToVideoResponse,
+  FalFlux3p1FastTextToImageResponse,
+  FalFlux3p1FastTextToVideoResponse,
+  FalFlux3p1ImageFile,
+  FalFlux3p1ImageToVideoResponse,
+  FalFlux3p1ReferenceToVideoResponse,
+  FalFlux3p1TextToImageResponse,
+  FalFlux3p1TextToVideoResponse,
+  FalFlux3p1VideoResponse,
+  FalFluxVideoUpscaleResponse,
+  FalGeminiOmniFlashEditResponse,
+  FalGeminiOmniFlashImageToVideoResponse,
+  FalGeminiOmniFlashReferenceToVideoResponse,
+  FalGeminiOmniFlashResponse,
+  FalGeminiOmniFlashV1p1EditResponse,
+  FalGeminiOmniFlashV1p1ImageToVideoResponse,
+  FalGeminiOmniFlashV1p1ReferenceToVideoResponse,
+  FalGeminiOmniFlashV1p1TextToVideoResponse,
+  FalGeminiOmniFlashV1p2EditResponse,
+  FalGeminiOmniFlashV1p2ExtendResponse,
+  FalGeminiOmniFlashV1p2ImageToVideoResponse,
+  FalGeminiOmniFlashV1p2ReferenceToVideoResponse,
+  FalGeminiOmniFlashV1p2TextToVideoResponse,
+  FalGeminiOmniFlashV1p2UpscaleResponse,
+  FalGoogleGemini3p8FlashLiteTtsResponse,
+  FalGoogleGemini3p8FlashTtsResponse,
+  FalGoogleLyria3p5Response,
+  FalHeygenAvatar3DigitalTwinResponse,
+  FalHeygenAvatar4DigitalTwinResponse,
+  FalHeygenAvatar4ImageToVideoResponse,
+  FalHeygenAvatar5DigitalTwinResponse,
+  FalHeygenHeygenVideoImageToVideoResponse,
+  FalHeygenHeygenVideoReferenceToVideoResponse,
+  FalHeygenHeygenVideoTextToVideoResponse,
+  FalHeygenHeygenVoiceResponse,
+  FalHeygenHeygenVoiceTurboResponse,
+  FalHeygenV2TranslatePrecisionResponse,
+  FalHeygenV2TranslateSpeedResponse,
+  FalHeygenV2VideoAgentResponse,
+  FalHeygenV3FillerWordRemovalResponse,
+  FalHeygenV3LipsyncPrecisionResponse,
+  FalHeygenV3LipsyncSpeedResponse,
+  FalHeygenV3VideoAgentResponse,
+  FalHunyuanImageV3InstructEditResponse,
+  FalIdeogramV4p5EditResponse,
+  FalIdeogramV4p5Response,
+  FalIdeogramVectorImageToVectorResponse,
+  FalIdeogramVectorTextToVectorResponse,
+  FalKandinsky6ProImageToVideoResponse,
+  FalKandinsky6ProTextToVideoResponse,
+  FalKlingV4FlashImageToVideoResponse,
+  FalKlingV4FlashReferenceToVideoResponse,
+  FalKlingV4FlashTextToVideoResponse,
+  FalKlingV4FlashVideoToVideoResponse,
+  FalKlingV4ImageToImageResponse,
+  FalKlingV4ImageToVideoResponse,
+  FalKlingV4LongImageResponse,
+  FalKlingV4ReferenceToVideoResponse,
+  FalKlingV4TextToImageResponse,
+  FalKlingV4TextToVideoResponse,
+  FalKlingV4VideoToVideoEditResponse,
+  FalKlingV4p5PreviewImageToVideoResponse,
+  FalKlingV4p5PreviewReferenceToVideoResponse,
+  FalKlingV4p5PreviewTextToVideoResponse,
+  FalKlingVideoO3ProImageToVideoResponse,
+  FalKlingVideoO3ProReferenceToVideoResponse,
+  FalKlingVideoO3ProTextToVideoResponse,
+  FalKlingVideoO3ProVideoToVideoEditResponse,
+  FalKlingVideoO3ProVideoToVideoReferenceResponse,
+  FalKlingVideoO3StandardImageToVideoResponse,
+  FalKlingVideoO3p4kImageToVideoResponse,
+  FalKlingVideoO3p4kReferenceToVideoResponse,
+  FalKlingVideoO3p4kTextToVideoResponse,
+  FalKlingVideoV3ProImageToVideoResponse,
+  FalKlingVideoV3ProTextToVideoResponse,
+  FalKlingVideoV3StandardImageToVideoResponse,
+  FalKlingVideoV3StandardTextToVideoResponse,
+  FalKlingVideoV3TurboProImageToVideoResponse,
+  FalKlingVideoV3TurboProTextToVideoResponse,
+  FalKlingVideoV3TurboStandardImageToVideoResponse,
+  FalKlingVideoV3TurboStandardTextToVideoResponse,
+  FalKreaV3EditResponse,
+  FalKreaV3TextToImageResponse,
+  FalLightricksLtx2p5AudioToVideoFastResponse,
+  FalLightricksLtx2p5AudioToVideoProResponse,
+  FalLightricksLtx2p5TextToVideoFastResponse,
+  FalLightricksLtx2p5TextToVideoProResponse,
+  FalLogEntry,
+  FalLtx2p5ImageToVideoFastResponse,
+  FalLtx2p5ImageToVideoProResponse,
+  FalLumaAgentRayV3p2ImageToVideoResponse,
+  FalLumaAgentRayV3p2ReframeResponse,
+  FalLumaAgentRayV3p2TextToVideoResponse,
+  FalLumaAgentRayV3p2VideoToVideoResponse,
+  FalLyria3ProResponse,
+  FalMarigoldV2Response,
+  FalMeshyV6LiteRetextureResponse,
+  FalMeshyV7BasicAnimations,
+  FalMeshyV7ImageTo3dResponse,
+  FalMeshyV7ModelUrls,
+  FalMeshyV7TextureFiles,
+  FalMeshyV7p1ImageTo3dResponse,
+  FalMeshyV7p1MultiImageTo3dResponse,
+  FalMeshyV7p1TextTo3dResponse,
+  FalMetaMuseImageEditResponse,
+  FalMetaMuseImageTextToImageResponse,
+  FalMetaMuseVideo2ContinueVideoResponse,
+  FalMetaMuseVideo2ImageToVideoResponse,
+  FalMetaMuseVideo2ReferenceToVideoResponse,
+  FalMetaMuseVideo2TextToVideoResponse,
+  FalMetaMuseVideo2VideoResponse,
+  FalMetaMuseVideo2VideoToVideoResponse,
+  FalMicrosoftMaiImage2p7EditResponse,
+  FalMicrosoftMaiImage2p7FlashEditResponse,
+  FalMicrosoftMaiImage2p7FlashTextToImageResponse,
+  FalMicrosoftMaiImage2p7TextToImageResponse,
+  FalMicrosoftMaiTranscribe2Segment,
+  FalMicrosoftMaiTranscribe2SpeechToTextResponse,
+  FalMicrosoftMaiTranscribe2Word,
+  FalMinimaxH3Flf2vTrainerResponse,
+  FalMinimaxH3I2vTrainerResponse,
+  FalMinimaxH3ImageToVideoResponse,
+  FalMinimaxH3MaxCameraControlsResponse,
+  FalMinimaxH3MaxExtendVideoResponse,
+  FalMinimaxH3MaxImageToVideoResponse,
+  FalMinimaxH3MaxInsertVideoResponse,
+  FalMinimaxH3MaxLipSyncImageToVideoResponse,
+  FalMinimaxH3MaxRecastResponse,
+  FalMinimaxH3MaxReferenceToVideoResponse,
+  FalMinimaxH3MaxReframeVideoResponse,
+  FalMinimaxH3MaxRelightResponse,
+  FalMinimaxH3MaxTextToVideoResponse,
+  FalMinimaxH3MaxThreeDToVideoResponse,
+  FalMinimaxH3MaxTurboExtendVideoResponse,
+  FalMinimaxH3MaxTurboImageToVideoResponse,
+  FalMinimaxH3MaxTurboReferenceToVideoResponse,
+  FalMinimaxH3MaxTurboTextToVideoResponse,
+  FalMinimaxH3Ref2vaTrainerResponse,
+  FalMinimaxH3ReferenceToVideoResponse,
+  FalMinimaxH3T2vTrainerResponse,
+  FalMinimaxH3TextToVideoResponse,
+  FalMinimaxH3TrainerFile,
+  FalMinimaxMusic3Response,
+  FalMinimaxMusicV2p5Response,
+  FalMireloAiSfx2p0TextToAudioResponse,
+  FalMireloAiSfx2p0VideoToAudioResponse,
+  FalMireloAiSfx2p0VideoToVideoResponse,
+  FalModel,
+  FalModelGroup,
+  FalModelMetadata,
+  FalModelSearchResponse,
+  FalMurekaApiGenerateInstrumentalResponse,
+  FalMurekaApiGenerateLyricsResponse,
+  FalMurekaApiGeneratePodcastResponse,
+  FalMurekaApiGenerateSongResponse,
+  FalMurekaGeneratedSong,
+  FalMurekaV9p6GenerateInstrumentalResponse,
+  FalMurekaV9p6GenerateSongResponse,
+  FalNanoBanana2EditResponse,
+  FalNanoBanana2LiteEditResponse,
+  FalNanoBanana2LiteTextToImageResponse,
+  FalNanoBanana2TextToImageResponse,
+  FalNanoBanana2p1EditResponse,
+  FalNanoBanana2p1TextToImageResponse,
+  FalNanoBanana3DensePerceptionResponse,
+  FalNanoBanana3EditResponse,
+  FalNanoBanana3LayerDecompositionResponse,
+  FalNanoBanana3SegmentResponse,
+  FalNanoBanana3SvgLayeringResponse,
+  FalNanoBanana3TextToImageResponse,
+  FalNanoBanana3UpsampleResponse,
+  FalNanoBanana3VideoToImageResponse,
+  FalNanoBananaEditResponse,
+  FalNanoBananaProEditResponse,
+  FalNanoBananaProTextToImageResponse,
+  FalNanoBananaTextToImageResponse,
+  FalNvidiaCosmos3SuperImageToVideoResponse,
+  FalOpenApiError,
+  FalOpenApiSpec,
+  FalOpenaiGptImage2EditResponse,
+  FalOpenaiGptImage2Response,
+  FalOpenaiGptImage2p5FlareEditResponse,
+  FalOpenaiGptImage2p5FlareTextToImageResponse,
+  FalOpenaiGptImage2p5SunburstEditResponse,
+  FalOpenaiGptImage2p5SunburstTextToImageResponse,
+  FalOpenaiGptImage2p6FlareEditResponse,
+  FalOpenaiGptImage2p6FlareTextToImageResponse,
+  FalOpenaiGptImage2p6SunburstEditResponse,
+  FalOpenaiGptImage2p6SunburstTextToImageResponse,
+  FalOpenrouterRouterDecisionsResponse,
+  FalPixelcutLoopingVideoResponse,
+  FalPixverseMusicVideoVibemvResponse,
+  FalPixverseV7TextToVideoResponse,
+  FalPrice,
+  FalPricingResponse,
+  FalQueueCompletedStatus,
+  FalQueueInProgressStatus,
+  FalQueueInQueueStatus,
+  FalQueueLog,
+  FalQueueMetrics,
+  FalQueueResultResponse,
+  FalQueueStatusResponse,
+  FalQueueSubmitResponse,
+  FalQwenImageEditResponse,
+  FalQwenImageResponse,
+  FalRecraftV4p1FlashTextToImageResponse,
+  FalRequestItem,
+  FalRequestsResponse,
+  FalSandAiMagi2ImageToVideoResponse,
+  FalSandAiMagi2ReferenceToVideoResponse,
+  FalSandAiMagi2TextToVideoResponse,
+  FalSeedSpeechTtsV2Response,
+  FalSeedance2p0FastImageToVideoResponse,
+  FalSeedance2p0FastReferenceToVideoResponse,
+  FalSeedance2p0FastTextToVideoResponse,
+  FalSeedance2p0ImageToVideoResponse,
+  FalSeedance2p0MiniImageToVideoResponse,
+  FalSeedance2p0MiniReferenceToVideoResponse,
+  FalSeedance2p0MiniTextToVideoResponse,
+  FalSeedance2p0ReferenceToVideoResponse,
+  FalSeedance2p0TextToVideoResponse,
+  FalSeedance2p5ImageToVideoResponse,
+  FalSeedance2p5ReferenceToVideoResponse,
+  FalSeedance2p5TextToVideoResponse,
+  FalSeedreamV55EditImage,
+  FalSeedreamV55EditResponse,
+  FalSeedreamV55Layer,
+  FalSeedreamV55LayerBoundingBox,
+  FalSeedreamV55LayerizeResponse,
+  FalSeedreamV55TextRecognition,
+  FalSeedreamV55TextStyle,
+  FalSeedreamV55TextToImageResponse,
+  FalSeedreamV5LiteEditResponse,
+  FalSeedreamV5LiteTextToImageResponse,
+  FalSeedreamV5ProEditImage,
+  FalSeedreamV5ProEditResponse,
+  FalSeedreamV5ProLayer,
+  FalSeedreamV5ProLayerBoundingBox,
+  FalSeedreamV5ProLayerizeImage,
+  FalSeedreamV5ProLayerizeResponse,
+  FalSeedreamV5ProTextToImageImage,
+  FalSeedreamV5ProTextToImageResponse,
+  FalStorageUploadInitiateResponse,
+  FalTopazUpscaleImagePrecisionResponse,
+  FalTopazUpscaleVideoPrecisionResponse,
+  FalTranscriptionWord,
+  FalTripo3dP2ImageTo3dResponse,
+  FalTripo3dP2TextTo3dResponse,
+  FalUsageBucket,
+  FalUsageRecord,
+  FalUsageResponse,
+  FalVeedCleanAudioResponse,
+  FalVeo3p1ImageToVideoResponse,
+  FalVeo3p1TextToVideoResponse,
+  FalVideoFile,
+  FalViduQ4ImageToVideoResponse,
+  FalViduQ4ReferenceToVideoResponse,
+  FalVirtualTryOnImage,
+  FalVirtualTryOnResponse,
+  FalWan3p0ImageToVideoResponse,
+  FalWan3p0ReferenceToVideoResponse,
+  FalWan3p0TextToVideoResponse,
+  FalWanV2p7EditResponse,
+  FalWanV2p7EditVideoResponse,
+  FalWanV2p7ImageToVideoResponse,
+  FalWanV2p7ReferenceToVideoResponse,
+  FalWanV2p7TextToImageResponse,
+  FalWanV2p7TextToVideoResponse,
+  FalWorkflowDetail,
+  FalWorkflowGetResponse,
+  FalWorkflowListItem,
+  FalWorkflowListResponse,
+  FalXaiGrokImagineImageEditResponse,
+  FalXaiGrokImagineImageResponse,
+  FalXaiGrokImagineImageV2p0EditResponse,
+  FalXaiGrokImagineImageV2p0TextToImageResponse,
+  FalXaiGrokImagineVideoEditVideoResponse,
+  FalXaiGrokImagineVideoExtendVideoResponse,
+  FalXaiGrokImagineVideoImageToVideoResponse,
+  FalXaiGrokImagineVideoReferenceToVideoResponse,
+  FalXaiGrokImagineVideoV1p5ImageToVideoResponse,
+  FalXaiGrokImagineVideoV1p5LiteImageToVideoResponse,
+  FalXaiGrokImagineVideoV1p5LiteTextToVideoResponse,
+  FalXaiGrokImagineVideoV1p5ReferenceToVideoResponse,
+  FalXaiGrokImagineVideoV1p5TextToVideoResponse,
+  FalXaiGrokVoiceResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -1100,7 +1778,7 @@ export type FalProvider = {
      * @see https://docs.fal.ai
      */
     models: {
-      (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+      (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalModelSearchResponse>;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -1109,7 +1787,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       pricing: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalPricingResponse>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -1118,7 +1796,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         estimate: {
-          (request: PostV1ModelsPricingEstimateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ModelsPricingEstimateRequest, signal?: AbortSignal): Promise<FalEstimateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ModelsPricingEstimateRequest>;
           /** A recorded example. */
@@ -1130,7 +1808,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       usage: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalUsageResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1139,7 +1817,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       analytics: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalAnalyticsResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1149,7 +1827,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         byEndpoint: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalRequestsResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1158,7 +1836,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         payloads: {
-          (request: DeleteV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DeleteV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<FalDeletePayloadsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DeleteV1ModelsRequestsPayloadsRequest>;
         };
@@ -1170,7 +1848,7 @@ export type FalProvider = {
        * @see https://fal.ai/docs/inference-api/queue/submit
        */
       submit: {
-        (request: PostV1QueueSubmitRequest, signal?: AbortSignal): Promise<Json>;
+        <Id extends string>(request: PostV1QueueSubmitRequest, signal?: AbortSignal): Promise<FalQueueSubmitResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1QueueSubmitRequest>;
       };
@@ -1179,14 +1857,14 @@ export type FalProvider = {
        * @see https://fal.ai/docs/inference-api/queue/status
        */
       status: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalQueueStatusResponse>;
       };
       /**
        * `GET https://queue.fal.run/{endpoint_id}/requests/{request_id}`
        * @see https://fal.ai/docs/inference-api/queue/result
        */
       result: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalQueueResultResponse>;
       };
     };
     serverless: {
@@ -1196,7 +1874,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         stream: {
-          (request?: V1ServerlessLogsStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<Json>>;
+          (request?: V1ServerlessLogsStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<FalLogEntry>>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ServerlessLogsStreamRequest>;
         };
@@ -1207,14 +1885,14 @@ export type FalProvider = {
          * @see https://fal.ai/docs/platform-apis/v1/serverless/files/list
          */
         list: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalFileItem[]>;
         };
         /**
          * `POST https://api.fal.ai/v1/serverless/files/file/url/{param}`
          * @see https://docs.fal.ai
          */
         uploadUrl: {
-          (request: PostV1ServerlessFilesUploadUrlRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ServerlessFilesUploadUrlRequest, signal?: AbortSignal): Promise<boolean>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ServerlessFilesUploadUrlRequest>;
         };
@@ -1223,7 +1901,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         uploadLocal: {
-          (request: PostV1ServerlessFilesUploadLocalRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ServerlessFilesUploadLocalRequest, signal?: AbortSignal): Promise<boolean>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ServerlessFilesUploadLocalRequest>;
         };
@@ -1234,7 +1912,7 @@ export type FalProvider = {
          * @see https://fal.ai/docs/platform-apis/v1/serverless/apps/queue
          */
         queue: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalAppsQueueResponse>;
         };
       };
       /**
@@ -1250,7 +1928,7 @@ export type FalProvider = {
      * @see https://docs.fal.ai
      */
     workflows: {
-      (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+      (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalWorkflowListResponse>;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -1259,7 +1937,7 @@ export type FalProvider = {
        * @see https://fal.ai/docs/platform-apis/v1/workflows/get
        */
       get: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalWorkflowGetResponse>;
       };
     };
   };
@@ -1271,7 +1949,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/sand-ai/magi-2/image-to-video/api
          */
         imageToVideo: {
-          (request: RunSandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunSandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunSandAiMagi2ImageToVideoRequest>;
           /** A recorded example. */
@@ -1282,7 +1960,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/sand-ai/magi-2/reference-to-video/api
          */
         referenceToVideo: {
-          (request?: RunSandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunSandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunSandAiMagi2ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -1293,7 +1971,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/sand-ai/magi-2/text-to-video/api
          */
         textToVideo: {
-          (request: RunSandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunSandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunSandAiMagi2TextToVideoRequest>;
           /** A recorded example. */
@@ -1308,7 +1986,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4/text-to-video/api
          */
         textToVideo: {
-          (request?: RunKlingV4TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunKlingV4TextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4TextToVideoRequest>;
           /** A recorded example. */
@@ -1320,7 +1998,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/video-to-video/edit/api
            */
           edit: {
-            (request: RunKlingV4VideoToVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4VideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingV4VideoToVideoEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4VideoToVideoEditRequest>;
             /** A recorded example. */
@@ -1332,7 +2010,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4/reference-to-video/api
          */
         referenceToVideo: {
-          (request?: RunKlingV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunKlingV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -1343,7 +2021,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4/image-to-video/api
          */
         imageToVideo: {
-          (request: RunKlingV4ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKlingV4ImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4ImageToVideoRequest>;
           /** A recorded example. */
@@ -1355,7 +2033,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/flash/image-to-video/api
            */
           imageToVideo: {
-            (request: RunKlingV4FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4FlashImageToVideoRequest>;
             /** A recorded example. */
@@ -1366,7 +2044,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/flash/text-to-video/api
            */
           textToVideo: {
-            (request: RunKlingV4FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4FlashTextToVideoRequest>;
             /** A recorded example. */
@@ -1377,7 +2055,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/flash/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunKlingV4FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -1388,7 +2066,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/flash/video-to-video/api
            */
           videoToVideo: {
-            (request: RunKlingV4FlashVideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4FlashVideoToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashVideoToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4FlashVideoToVideoRequest>;
             /** A recorded example. */
@@ -1400,7 +2078,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4/image-to-image/api
          */
         imageToImage: {
-          (request: RunKlingV4ImageToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKlingV4ImageToImageRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4ImageToImageRequest>;
           /** A recorded example. */
@@ -1411,7 +2089,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4/long-image/api
          */
         longImage: {
-          (request: RunKlingV4LongImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKlingV4LongImageRequest, signal?: AbortSignal): Promise<FalKlingV4LongImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4LongImageRequest>;
           /** A recorded example. */
@@ -1422,7 +2100,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4/text-to-image/api
          */
         textToImage: {
-          (request: RunKlingV4TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKlingV4TextToImageRequest, signal?: AbortSignal): Promise<FalKlingV4TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4TextToImageRequest>;
           /** A recorded example. */
@@ -1435,7 +2113,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4.5-preview/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunKlingV4p5PreviewReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKlingV4p5PreviewReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4p5PreviewReferenceToVideoRequest>;
           /** A recorded example. */
@@ -1446,7 +2124,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4.5-preview/text-to-video/api
          */
         textToVideo: {
-          (request: RunKlingV4p5PreviewTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKlingV4p5PreviewTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4p5PreviewTextToVideoRequest>;
           /** A recorded example. */
@@ -1457,7 +2135,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/kling/v4.5-preview/image-to-video/api
          */
         imageToVideo: {
-          (request?: RunKlingV4p5PreviewImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunKlingV4p5PreviewImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingV4p5PreviewImageToVideoRequest>;
           /** A recorded example. */
@@ -1472,7 +2150,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/heygen/v2/video-agent/api
          */
         videoAgent: {
-          (request: RunHeygenV2VideoAgentRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenV2VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV2VideoAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenV2VideoAgentRequest>;
           /** A recorded example. */
@@ -1484,7 +2162,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/v2/translate/speed/api
            */
           speed: {
-            (request: RunHeygenV2TranslateSpeedRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenV2TranslateSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslateSpeedResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenV2TranslateSpeedRequest>;
             /** A recorded example. */
@@ -1495,7 +2173,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/v2/translate/precision/api
            */
           precision: {
-            (request: RunHeygenV2TranslatePrecisionRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenV2TranslatePrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslatePrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenV2TranslatePrecisionRequest>;
             /** A recorded example. */
@@ -1509,7 +2187,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/heygen/v3/filler-word-removal/api
          */
         fillerWordRemoval: {
-          (request: RunHeygenV3FillerWordRemovalRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenV3FillerWordRemovalRequest, signal?: AbortSignal): Promise<FalHeygenV3FillerWordRemovalResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenV3FillerWordRemovalRequest>;
           /** A recorded example. */
@@ -1520,7 +2198,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/heygen/v3/video-agent/api
          */
         videoAgent: {
-          (request: RunHeygenV3VideoAgentRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenV3VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV3VideoAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenV3VideoAgentRequest>;
           /** A recorded example. */
@@ -1532,7 +2210,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/v3/lipsync/speed/api
            */
           speed: {
-            (request: RunHeygenV3LipsyncSpeedRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenV3LipsyncSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncSpeedResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenV3LipsyncSpeedRequest>;
             /** A recorded example. */
@@ -1543,7 +2221,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/v3/lipsync/precision/api
            */
           precision: {
-            (request: RunHeygenV3LipsyncPrecisionRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenV3LipsyncPrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncPrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenV3LipsyncPrecisionRequest>;
             /** A recorded example. */
@@ -1557,7 +2235,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/heygen/avatar5/digital-twin/api
          */
         digitalTwin: {
-          (request?: RunHeygenAvatar5DigitalTwinRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunHeygenAvatar5DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar5DigitalTwinResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenAvatar5DigitalTwinRequest>;
           /** A recorded example. */
@@ -1570,7 +2248,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/heygen/avatar4/digital-twin/api
          */
         digitalTwin: {
-          (request: RunHeygenAvatar4DigitalTwinRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenAvatar4DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4DigitalTwinResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenAvatar4DigitalTwinRequest>;
           /** A recorded example. */
@@ -1581,7 +2259,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/heygen/avatar4/image-to-video/api
          */
         imageToVideo: {
-          (request: RunHeygenAvatar4ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenAvatar4ImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenAvatar4ImageToVideoRequest>;
           /** A recorded example. */
@@ -1594,7 +2272,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/heygen/avatar3/digital-twin/api
          */
         digitalTwin: {
-          (request: RunHeygenAvatar3DigitalTwinRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenAvatar3DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar3DigitalTwinResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenAvatar3DigitalTwinRequest>;
           /** A recorded example. */
@@ -1607,7 +2285,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/heygen/heygen-video/text-to-video/api
          */
         textToVideo: {
-          (request: RunHeygenHeygenVideoTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenHeygenVideoTextToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenHeygenVideoTextToVideoRequest>;
           /** A recorded example. */
@@ -1618,7 +2296,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/heygen/heygen-video/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunHeygenHeygenVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenHeygenVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenHeygenVideoReferenceToVideoRequest>;
           /** A recorded example. */
@@ -1629,7 +2307,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/heygen/heygen-video/image-to-video/api
          */
         imageToVideo: {
-          (request: RunHeygenHeygenVideoImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenHeygenVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenHeygenVideoImageToVideoRequest>;
           /** A recorded example. */
@@ -1641,7 +2319,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/heygen/heygen-voice/api
        */
       heygenVoice: {
-        (request: RunHeygenHeygenVoiceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunHeygenHeygenVoiceRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunHeygenHeygenVoiceRequest>;
         /** A recorded example. */
@@ -1652,7 +2330,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/heygen/heygen-voice/turbo/api
          */
         turbo: {
-          (request: RunHeygenHeygenVoiceTurboRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenHeygenVoiceTurboRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceTurboResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenHeygenVoiceTurboRequest>;
           /** A recorded example. */
@@ -1667,7 +2345,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/pixverse/music-video/vibemv/api
          */
         vibemv: {
-          (request: RunPixverseMusicVideoVibemvRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunPixverseMusicVideoVibemvRequest, signal?: AbortSignal): Promise<FalPixverseMusicVideoVibemvResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunPixverseMusicVideoVibemvRequest>;
           /** A recorded example. */
@@ -1680,7 +2358,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/pixverse/v7/text-to-video/api
          */
         textToVideo: {
-          (request: RunPixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunPixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunPixverseV7TextToVideoRequest>;
           /** A recorded example. */
@@ -1691,7 +2369,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/pixverse/v7/image-to-video/api
          */
         imageToVideo: {
-          (request: RunPixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunPixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunPixverseV7ImageToVideoRequest>;
           /** A recorded example. */
@@ -1702,7 +2380,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/pixverse/v7/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunPixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunPixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunPixverseV7ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -1716,7 +2394,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/pixelcut/looping-video/api
        */
       loopingVideo: {
-        (request: RunPixelcutLoopingVideoRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunPixelcutLoopingVideoRequest, signal?: AbortSignal): Promise<FalPixelcutLoopingVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunPixelcutLoopingVideoRequest>;
         /** A recorded example. */
@@ -1730,7 +2408,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/openrouter/router/decisions/api
          */
         decisions: {
-          (request: RunOpenrouterRouterDecisionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunOpenrouterRouterDecisionsRequest, signal?: AbortSignal): Promise<FalOpenrouterRouterDecisionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunOpenrouterRouterDecisionsRequest>;
           /** A recorded example. */
@@ -1744,7 +2422,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/veed/clean-audio/api
        */
       cleanAudio: {
-        (request: RunVeedCleanAudioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunVeedCleanAudioRequest, signal?: AbortSignal): Promise<FalVeedCleanAudioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunVeedCleanAudioRequest>;
         /** A recorded example. */
@@ -1756,7 +2434,7 @@ export type FalProvider = {
      * @see https://fal.ai/models/fal-ai/flux-2-flex/api
      */
     flux2Flex: {
-      (request: RunFlux2FlexRequest, signal?: AbortSignal): Promise<Json>;
+      (request: RunFlux2FlexRequest, signal?: AbortSignal): Promise<FalFlux2FlexResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RunFlux2FlexRequest>;
       /** A recorded example. */
@@ -1769,7 +2447,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/krea/v3/edit/api
          */
         edit: {
-          (request: RunKreaV3EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKreaV3EditRequest, signal?: AbortSignal): Promise<FalKreaV3EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKreaV3EditRequest>;
           /** A recorded example. */
@@ -1780,7 +2458,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/krea/v3/text-to-image/api
          */
         textToImage: {
-          (request: RunKreaV3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKreaV3TextToImageRequest, signal?: AbortSignal): Promise<FalKreaV3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKreaV3TextToImageRequest>;
           /** A recorded example. */
@@ -1794,7 +2472,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/fal-ai/kandinsky6-pro/image-to-video/api
        */
       imageToVideo: {
-        (request: RunKandinsky6ProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunKandinsky6ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProImageToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunKandinsky6ProImageToVideoRequest>;
         /** A recorded example. */
@@ -1805,7 +2483,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/fal-ai/kandinsky6-pro/text-to-video/api
        */
       textToVideo: {
-        (request: RunKandinsky6ProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunKandinsky6ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProTextToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunKandinsky6ProTextToVideoRequest>;
         /** A recorded example. */
@@ -1819,7 +2497,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/vidu/q4/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunViduQ4ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunViduQ4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunViduQ4ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -1830,7 +2508,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/vidu/q4/image-to-video/api
          */
         imageToVideo: {
-          (request: RunViduQ4ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunViduQ4ImageToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunViduQ4ImageToVideoRequest>;
           /** A recorded example. */
@@ -1844,7 +2522,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/api
        */
       textToImage: {
-        (request: RunNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3TextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3TextToImageRequest>;
         /** A recorded example. */
@@ -1855,7 +2533,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/edit/api
        */
       edit: {
-        (request: RunNanoBanana3EditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3EditRequest, signal?: AbortSignal): Promise<FalNanoBanana3EditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3EditRequest>;
         /** A recorded example. */
@@ -1866,7 +2544,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/upsample/api
        */
       upsample: {
-        (request: RunNanoBanana3UpsampleRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3UpsampleRequest, signal?: AbortSignal): Promise<FalNanoBanana3UpsampleResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3UpsampleRequest>;
         /** A recorded example. */
@@ -1877,7 +2555,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/segment/api
        */
       segment: {
-        (request: RunNanoBanana3SegmentRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3SegmentRequest, signal?: AbortSignal): Promise<FalNanoBanana3SegmentResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3SegmentRequest>;
         /** A recorded example. */
@@ -1888,7 +2566,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/layer-decomposition/api
        */
       layerDecomposition: {
-        (request: RunNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<FalNanoBanana3LayerDecompositionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3LayerDecompositionRequest>;
         /** A recorded example. */
@@ -1899,7 +2577,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/svg-layering/api
        */
       svgLayering: {
-        (request: RunNanoBanana3SvgLayeringRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3SvgLayeringRequest, signal?: AbortSignal): Promise<FalNanoBanana3SvgLayeringResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3SvgLayeringRequest>;
         /** A recorded example. */
@@ -1910,7 +2588,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/dense-perception/api
        */
       densePerception: {
-        (request: RunNanoBanana3DensePerceptionRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3DensePerceptionRequest, signal?: AbortSignal): Promise<FalNanoBanana3DensePerceptionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3DensePerceptionRequest>;
         /** A recorded example. */
@@ -1921,7 +2599,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-3/video-to-image/api
        */
       videoToImage: {
-        (request: RunNanoBanana3VideoToImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana3VideoToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3VideoToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana3VideoToImageRequest>;
         /** A recorded example. */
@@ -1934,7 +2612,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-2.1/edit/api
        */
       edit: {
-        (request: RunNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1EditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana2p1EditRequest>;
         /** A recorded example. */
@@ -1945,7 +2623,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-2.1/api
        */
       textToImage: {
-        (request: RunNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1TextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana2p1TextToImageRequest>;
         /** A recorded example. */
@@ -1960,7 +2638,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mureka/api/generate/lyrics/api
            */
           lyrics: {
-            (request: RunMurekaApiGenerateLyricsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMurekaApiGenerateLyricsRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateLyricsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMurekaApiGenerateLyricsRequest>;
             /** A recorded example. */
@@ -1971,7 +2649,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mureka/api/generate/instrumental/api
            */
           instrumental: {
-            (request?: RunMurekaApiGenerateInstrumentalRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunMurekaApiGenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateInstrumentalResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMurekaApiGenerateInstrumentalRequest>;
             /** A recorded example. */
@@ -1982,7 +2660,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mureka/api/generate/song/api
            */
           song: {
-            (request?: RunMurekaApiGenerateSongRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunMurekaApiGenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateSongResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMurekaApiGenerateSongRequest>;
             /** A recorded example. */
@@ -1993,7 +2671,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mureka/api/generate/podcast/api
            */
           podcast: {
-            (request: RunMurekaApiGeneratePodcastRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMurekaApiGeneratePodcastRequest, signal?: AbortSignal): Promise<FalMurekaApiGeneratePodcastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMurekaApiGeneratePodcastRequest>;
             /** A recorded example. */
@@ -2008,7 +2686,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mureka/v9.6/generate/song/api
            */
           song: {
-            (request?: RunMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateSongResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMurekaV9p6GenerateSongRequest>;
             /** A recorded example. */
@@ -2019,7 +2697,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mureka/v9.6/generate/instrumental/api
            */
           instrumental: {
-            (request?: RunMurekaV9p6GenerateInstrumentalRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunMurekaV9p6GenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateInstrumentalResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMurekaV9p6GenerateInstrumentalRequest>;
             /** A recorded example. */
@@ -2035,7 +2713,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/mirelo-ai/sfx2.0/text-to-audio/api
          */
         textToAudio: {
-          (request: RunMireloAiSfx2p0TextToAudioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMireloAiSfx2p0TextToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0TextToAudioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMireloAiSfx2p0TextToAudioRequest>;
           /** A recorded example. */
@@ -2046,7 +2724,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/api
          */
         videoToAudio: {
-          (request: RunMireloAiSfx2p0VideoToAudioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMireloAiSfx2p0VideoToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToAudioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToAudioRequest>;
           /** A recorded example. */
@@ -2057,7 +2735,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/mirelo-ai/sfx2.0/video-to-video/api
          */
         videoToVideo: {
-          (request: RunMireloAiSfx2p0VideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMireloAiSfx2p0VideoToVideoRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToVideoRequest>;
           /** A recorded example. */
@@ -2070,7 +2748,7 @@ export type FalProvider = {
      * @see https://fal.ai/models/fal-ai/marigold-v2/api
      */
     marigoldV2: {
-      (request: RunMarigoldV2Request, signal?: AbortSignal): Promise<Json>;
+      (request: RunMarigoldV2Request, signal?: AbortSignal): Promise<FalMarigoldV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RunMarigoldV2Request>;
       /** A recorded example. */
@@ -2085,7 +2763,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/luma/agent/ray/v3.2/text-to-video/api
              */
             textToVideo: {
-              (request: RunLumaAgentRayV3p2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLumaAgentRayV3p2TextToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLumaAgentRayV3p2TextToVideoRequest>;
               /** A recorded example. */
@@ -2096,7 +2774,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/luma/agent/ray/v3.2/image-to-video/api
              */
             imageToVideo: {
-              (request: RunLumaAgentRayV3p2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLumaAgentRayV3p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLumaAgentRayV3p2ImageToVideoRequest>;
               /** A recorded example. */
@@ -2107,7 +2785,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/luma/agent/ray/v3.2/video-to-video/api
              */
             videoToVideo: {
-              (request: RunLumaAgentRayV3p2VideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLumaAgentRayV3p2VideoToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2VideoToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLumaAgentRayV3p2VideoToVideoRequest>;
               /** A recorded example. */
@@ -2118,7 +2796,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/luma/agent/ray/v3.2/reframe/api
              */
             reframe: {
-              (request: RunLumaAgentRayV3p2ReframeRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLumaAgentRayV3p2ReframeRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ReframeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLumaAgentRayV3p2ReframeRequest>;
               /** A recorded example. */
@@ -2135,7 +2813,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/nvidia/cosmos-3-super/image-to-video/api
          */
         imageToVideo: {
-          (request: RunNvidiaCosmos3SuperImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNvidiaCosmos3SuperImageToVideoRequest, signal?: AbortSignal): Promise<FalNvidiaCosmos3SuperImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNvidiaCosmos3SuperImageToVideoRequest>;
           /** A recorded example. */
@@ -2150,7 +2828,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/microsoft/mai-image-2.7/edit/api
          */
         edit: {
-          (request: RunMicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMicrosoftMaiImage2p7EditRequest>;
           /** A recorded example. */
@@ -2161,7 +2839,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/microsoft/mai-image-2.7/text-to-image/api
          */
         textToImage: {
-          (request: RunMicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMicrosoftMaiImage2p7TextToImageRequest>;
           /** A recorded example. */
@@ -2173,7 +2851,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/microsoft/mai-image-2.7/flash/edit/api
            */
           edit: {
-            (request: RunMicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashEditRequest>;
             /** A recorded example. */
@@ -2184,7 +2862,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/microsoft/mai-image-2.7/flash/text-to-image/api
            */
           textToImage: {
-            (request: RunMicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashTextToImageRequest>;
             /** A recorded example. */
@@ -2198,7 +2876,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/microsoft/mai-transcribe-2/speech-to-text/api
          */
         speechToText: {
-          (request: RunMicrosoftMaiTranscribe2SpeechToTextRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMicrosoftMaiTranscribe2SpeechToTextRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiTranscribe2SpeechToTextResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMicrosoftMaiTranscribe2SpeechToTextRequest>;
           /** A recorded example. */
@@ -2212,7 +2890,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/openai/gpt-image-2/api
        */
       gptImage2: {
-        (request: RunOpenaiGptImage2Request, signal?: AbortSignal): Promise<Json>;
+        (request: RunOpenaiGptImage2Request, signal?: AbortSignal): Promise<FalOpenaiGptImage2Response>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunOpenaiGptImage2Request>;
         /** A recorded example. */
@@ -2223,7 +2901,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/openai/gpt-image-2/edit/api
          */
         edit: {
-          (request: RunOpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunOpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunOpenaiGptImage2EditRequest>;
           /** A recorded example. */
@@ -2237,7 +2915,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image/api
            */
           textToImage: {
-            (request: RunOpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareTextToImageRequest>;
             /** A recorded example. */
@@ -2248,7 +2926,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.5/flare/edit/api
            */
           edit: {
-            (request: RunOpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareEditRequest>;
             /** A recorded example. */
@@ -2261,7 +2939,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image/api
            */
           textToImage: {
-            (request: RunOpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstTextToImageRequest>;
             /** A recorded example. */
@@ -2272,7 +2950,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.5/sunburst/edit/api
            */
           edit: {
-            (request: RunOpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstEditRequest>;
             /** A recorded example. */
@@ -2287,7 +2965,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image/api
            */
           textToImage: {
-            (request: RunOpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstTextToImageRequest>;
             /** A recorded example. */
@@ -2298,7 +2976,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.6/sunburst/edit/api
            */
           edit: {
-            (request: RunOpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstEditRequest>;
             /** A recorded example. */
@@ -2311,7 +2989,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.6/flare/edit/api
            */
           edit: {
-            (request: RunOpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareEditRequest>;
             /** A recorded example. */
@@ -2322,7 +3000,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image/api
            */
           textToImage: {
-            (request: RunOpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareTextToImageRequest>;
             /** A recorded example. */
@@ -2338,7 +3016,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meta/muse-image/edit/api
          */
         edit: {
-          (request: RunMetaMuseImageEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMetaMuseImageEditRequest, signal?: AbortSignal): Promise<FalMetaMuseImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMetaMuseImageEditRequest>;
           /** A recorded example. */
@@ -2349,7 +3027,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meta/muse-image/text-to-image/api
          */
         textToImage: {
-          (request: RunMetaMuseImageTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMetaMuseImageTextToImageRequest, signal?: AbortSignal): Promise<FalMetaMuseImageTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMetaMuseImageTextToImageRequest>;
           /** A recorded example. */
@@ -2362,7 +3040,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meta/muse-video-2/text-to-video/api
          */
         textToVideo: {
-          (request: RunMetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMetaMuseVideo2TextToVideoRequest>;
           /** A recorded example. */
@@ -2373,7 +3051,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meta/muse-video-2/image-to-video/api
          */
         imageToVideo: {
-          (request: RunMetaMuseVideo2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMetaMuseVideo2ImageToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMetaMuseVideo2ImageToVideoRequest>;
           /** A recorded example. */
@@ -2384,7 +3062,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meta/muse-video-2/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunMetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMetaMuseVideo2ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -2395,7 +3073,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meta/muse-video-2/video-to-video/api
          */
         videoToVideo: {
-          (request: RunMetaMuseVideo2VideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMetaMuseVideo2VideoToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2VideoToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMetaMuseVideo2VideoToVideoRequest>;
           /** A recorded example. */
@@ -2406,7 +3084,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meta/muse-video-2/continue-video/api
          */
         continueVideo: {
-          (request: RunMetaMuseVideo2ContinueVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMetaMuseVideo2ContinueVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ContinueVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMetaMuseVideo2ContinueVideoRequest>;
           /** A recorded example. */
@@ -2421,7 +3099,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/fibo-2/edit/api
          */
         edit: {
-          (request: RunBriaFibo2EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBriaFibo2EditRequest, signal?: AbortSignal): Promise<FalBriaFibo2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaFibo2EditRequest>;
           /** A recorded example. */
@@ -2432,7 +3110,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/fibo-2/generate/api
          */
         generate: {
-          (request?: RunBriaFibo2GenerateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunBriaFibo2GenerateRequest, signal?: AbortSignal): Promise<FalBriaFibo2GenerateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaFibo2GenerateRequest>;
           /** A recorded example. */
@@ -2444,7 +3122,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/bria/guided-remove-background/api
        */
       guidedRemoveBackground: {
-        (request: RunBriaGuidedRemoveBackgroundRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunBriaGuidedRemoveBackgroundRequest, signal?: AbortSignal): Promise<FalBriaGuidedRemoveBackgroundResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunBriaGuidedRemoveBackgroundRequest>;
         /** A recorded example. */
@@ -2456,7 +3134,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/fibo-gen-1.5/text-to-image/api
          */
         textToImage: {
-          (request?: RunBriaFiboGen1p5TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunBriaFiboGen1p5TextToImageRequest, signal?: AbortSignal): Promise<FalBriaFiboGen1p5TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaFiboGen1p5TextToImageRequest>;
           /** A recorded example. */
@@ -2469,7 +3147,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/fibo-edit-1.5/expand/api
          */
         expand: {
-          (request: RunBriaFiboEdit1p5ExpandRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBriaFiboEdit1p5ExpandRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ExpandResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaFiboEdit1p5ExpandRequest>;
           /** A recorded example. */
@@ -2480,7 +3158,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/fibo-edit-1.5/edit/api
          */
         edit: {
-          (request?: RunBriaFiboEdit1p5EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunBriaFiboEdit1p5EditRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaFiboEdit1p5EditRequest>;
           /** A recorded example. */
@@ -2491,7 +3169,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/fibo-edit-1.5/product-holding/api
          */
         productHolding: {
-          (request: RunBriaFiboEdit1p5ProductHoldingRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBriaFiboEdit1p5ProductHoldingRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ProductHoldingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaFiboEdit1p5ProductHoldingRequest>;
           /** A recorded example. */
@@ -2502,7 +3180,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/fibo-edit-1.5/virtual-try-on/api
          */
         virtualTryOn: {
-          (request: RunBriaFiboEdit1p5VirtualTryOnRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBriaFiboEdit1p5VirtualTryOnRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5VirtualTryOnResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaFiboEdit1p5VirtualTryOnRequest>;
           /** A recorded example. */
@@ -2518,7 +3196,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/recraft/v4.1/flash/text-to-image/api
            */
           textToImage: {
-            (request: RunRecraftV4p1FlashTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunRecraftV4p1FlashTextToImageRequest, signal?: AbortSignal): Promise<FalRecraftV4p1FlashTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunRecraftV4p1FlashTextToImageRequest>;
             /** A recorded example. */
@@ -2534,7 +3212,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/tripo3d/p2/image-to-3d/api
          */
         imageTo3d: {
-          (request: RunTripo3dP2ImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunTripo3dP2ImageTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2ImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunTripo3dP2ImageTo3dRequest>;
           /** A recorded example. */
@@ -2545,7 +3223,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/tripo3d/p2/text-to-3d/api
          */
         textTo3d: {
-          (request: RunTripo3dP2TextTo3dRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunTripo3dP2TextTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2TextTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunTripo3dP2TextTo3dRequest>;
           /** A recorded example. */
@@ -2559,7 +3237,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/lyria-3.5/api
        */
       lyria3p5: {
-        (request: RunGoogleLyria3p5Request, signal?: AbortSignal): Promise<Json>;
+        (request: RunGoogleLyria3p5Request, signal?: AbortSignal): Promise<FalGoogleLyria3p5Response>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunGoogleLyria3p5Request>;
         /** A recorded example. */
@@ -2570,7 +3248,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/gemini-3.8-flash-lite-tts/api
        */
       gemini3p8FlashLiteTts: {
-        (request?: RunGoogleGemini3p8FlashLiteTtsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: RunGoogleGemini3p8FlashLiteTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashLiteTtsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunGoogleGemini3p8FlashLiteTtsRequest>;
         /** A recorded example. */
@@ -2581,7 +3259,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/gemini-3.8-flash-tts/api
        */
       gemini3p8FlashTts: {
-        (request?: RunGoogleGemini3p8FlashTtsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: RunGoogleGemini3p8FlashTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashTtsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunGoogleGemini3p8FlashTtsRequest>;
         /** A recorded example. */
@@ -2595,7 +3273,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/elevenlabs/music/v2/api
          */
         v2: {
-          (request?: RunElevenlabsMusicV2Request, signal?: AbortSignal): Promise<Json>;
+          (request?: RunElevenlabsMusicV2Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunElevenlabsMusicV2Request>;
           /** A recorded example. */
@@ -2606,7 +3284,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/elevenlabs/music/v2.5/api
          */
         v2p5: {
-          (request?: RunElevenlabsMusicV2p5Request, signal?: AbortSignal): Promise<Json>;
+          (request?: RunElevenlabsMusicV2p5Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunElevenlabsMusicV2p5Request>;
           /** A recorded example. */
@@ -2619,7 +3297,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/elevenlabs/tts/eleven-v4/api
          */
         elevenV4: {
-          (request: RunElevenlabsTtsElevenV4Request, signal?: AbortSignal): Promise<Json>;
+          (request: RunElevenlabsTtsElevenV4Request, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunElevenlabsTtsElevenV4Request>;
           /** A recorded example. */
@@ -2630,7 +3308,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/elevenlabs/tts/eleven-v4-turbo/api
          */
         elevenV4Turbo: {
-          (request: RunElevenlabsTtsElevenV4TurboRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunElevenlabsTtsElevenV4TurboRequest, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4TurboResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunElevenlabsTtsElevenV4TurboRequest>;
           /** A recorded example. */
@@ -2645,7 +3323,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/ideogram/vector/image-to-vector/api
          */
         imageToVector: {
-          (request: RunIdeogramVectorImageToVectorRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunIdeogramVectorImageToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorImageToVectorResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunIdeogramVectorImageToVectorRequest>;
           /** A recorded example. */
@@ -2656,7 +3334,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/ideogram/vector/text-to-vector/api
          */
         textToVector: {
-          (request: RunIdeogramVectorTextToVectorRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunIdeogramVectorTextToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorTextToVectorResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunIdeogramVectorTextToVectorRequest>;
           /** A recorded example. */
@@ -2668,7 +3346,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/ideogram/v4.5/api
        */
       v4p5: {
-        (request: RunIdeogramV4p5Request, signal?: AbortSignal): Promise<Json>;
+        (request: RunIdeogramV4p5Request, signal?: AbortSignal): Promise<FalIdeogramV4p5Response>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunIdeogramV4p5Request>;
         /** A recorded example. */
@@ -2679,7 +3357,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/ideogram/v4.5/edit/api
          */
         edit: {
-          (request: RunIdeogramV4p5EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunIdeogramV4p5EditRequest, signal?: AbortSignal): Promise<FalIdeogramV4p5EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunIdeogramV4p5EditRequest>;
           /** A recorded example. */
@@ -2694,7 +3372,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-wan/image-to-video/api
          */
         imageToVideo: {
-          (request: RunAlibabaHappyWanImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyWanImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyWanImageToVideoRequest>;
           /** A recorded example. */
@@ -2705,7 +3383,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-wan/edit-video/api
          */
         editVideo: {
-          (request: RunAlibabaHappyWanEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyWanEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyWanEditVideoRequest>;
           /** A recorded example. */
@@ -2716,7 +3394,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-wan/text-to-video/api
          */
         textToVideo: {
-          (request: RunAlibabaHappyWanTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyWanTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyWanTextToVideoRequest>;
           /** A recorded example. */
@@ -2727,7 +3405,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-wan/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunAlibabaHappyWanReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyWanReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyWanReferenceToVideoRequest>;
           /** A recorded example. */
@@ -2738,7 +3416,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-wan/extend-video/api
          */
         extendVideo: {
-          (request: RunAlibabaHappyWanExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyWanExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyWanExtendVideoRequest>;
           /** A recorded example. */
@@ -2750,7 +3428,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/prime/image-to-video/api
            */
           imageToVideo: {
-            (request: RunAlibabaHappyWanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanPrimeImageToVideoRequest>;
             /** A recorded example. */
@@ -2761,7 +3439,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/prime/edit-video/api
            */
           editVideo: {
-            (request: RunAlibabaHappyWanPrimeEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanPrimeEditVideoRequest>;
             /** A recorded example. */
@@ -2772,7 +3450,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/prime/text-to-video/api
            */
           textToVideo: {
-            (request: RunAlibabaHappyWanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanPrimeTextToVideoRequest>;
             /** A recorded example. */
@@ -2783,7 +3461,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunAlibabaHappyWanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanPrimeReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2794,7 +3472,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/prime/extend-video/api
            */
           extendVideo: {
-            (request: RunAlibabaHappyWanPrimeExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanPrimeExtendVideoRequest>;
             /** A recorded example. */
@@ -2808,7 +3486,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/us/prime/image-to-video/api
              */
             imageToVideo: {
-              (request: RunAlibabaHappyWanUsPrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanUsPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeImageToVideoRequest>;
               /** A recorded example. */
@@ -2819,7 +3497,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/us/prime/edit-video/api
              */
             editVideo: {
-              (request: RunAlibabaHappyWanUsPrimeEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanUsPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeEditVideoRequest>;
               /** A recorded example. */
@@ -2830,7 +3508,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/us/prime/text-to-video/api
              */
             textToVideo: {
-              (request: RunAlibabaHappyWanUsPrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanUsPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeTextToVideoRequest>;
               /** A recorded example. */
@@ -2841,7 +3519,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/us/prime/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunAlibabaHappyWanUsPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanUsPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeReferenceToVideoRequest>;
               /** A recorded example. */
@@ -2852,7 +3530,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/us/prime/extend-video/api
              */
             extendVideo: {
-              (request: RunAlibabaHappyWanUsPrimeExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanUsPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeExtendVideoRequest>;
               /** A recorded example. */
@@ -2868,7 +3546,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-horse/v1.1/text-to-video/api
            */
           textToVideo: {
-            (request: RunAlibabaHappyHorseV1p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyHorseV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1TextToVideoRequest>;
             /** A recorded example. */
@@ -2879,7 +3557,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-horse/v1.1/image-to-video/api
            */
           imageToVideo: {
-            (request: RunAlibabaHappyHorseV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyHorseV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ImageToVideoRequest>;
             /** A recorded example. */
@@ -2890,7 +3568,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-horse/v1.1/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunAlibabaHappyHorseV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyHorseV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -2902,7 +3580,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-horse/video-edit/api
          */
         videoEdit: {
-          (request: RunAlibabaHappyHorseVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyHorseVideoEditRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseVideoEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyHorseVideoEditRequest>;
           /** A recorded example. */
@@ -2913,7 +3591,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-horse/text-to-video/api
          */
         textToVideo: {
-          (request: RunAlibabaHappyHorseTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyHorseTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyHorseTextToVideoRequest>;
           /** A recorded example. */
@@ -2924,7 +3602,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-horse/image-to-video/api
          */
         imageToVideo: {
-          (request: RunAlibabaHappyHorseImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyHorseImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyHorseImageToVideoRequest>;
           /** A recorded example. */
@@ -2935,7 +3613,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/happy-horse/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunAlibabaHappyHorseReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaHappyHorseReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaHappyHorseReferenceToVideoRequest>;
           /** A recorded example. */
@@ -2947,7 +3625,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/alibaba/qwen-audio-3-tts/api
        */
       qwenAudio3Tts: {
-        (request: RunAlibabaQwenAudio3TtsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunAlibabaQwenAudio3TtsRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3TtsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunAlibabaQwenAudio3TtsRequest>;
         /** A recorded example. */
@@ -2959,7 +3637,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api
          */
         plus: {
-          (request: RunAlibabaQwenAudio3p1TtsPlusRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaQwenAudio3p1TtsPlusRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3p1TtsPlusResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaQwenAudio3p1TtsPlusRequest>;
           /** A recorded example. */
@@ -2972,7 +3650,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/wan-3.0/text-to-video/api
          */
         textToVideo: {
-          (request: RunAlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaWan3p0TextToVideoRequest>;
           /** A recorded example. */
@@ -2983,7 +3661,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/wan-3.0/image-to-video/api
          */
         imageToVideo: {
-          (request: RunAlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaWan3p0ImageToVideoRequest>;
           /** A recorded example. */
@@ -2994,7 +3672,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/wan-3.0/reference-to-video/api
          */
         referenceToVideo: {
-          (request?: RunAlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunAlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaWan3p0ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -3007,7 +3685,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/wan-3.0-prime/text-to-video/api
          */
         textToVideo: {
-          (request: RunAlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaWan3p0PrimeTextToVideoRequest>;
           /** A recorded example. */
@@ -3018,7 +3696,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/wan-3.0-prime/image-to-video/api
          */
         imageToVideo: {
-          (request: RunAlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaWan3p0PrimeImageToVideoRequest>;
           /** A recorded example. */
@@ -3029,7 +3707,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/wan-3.0-prime/reference-to-video/api
          */
         referenceToVideo: {
-          (request?: RunAlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunAlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaWan3p0PrimeReferenceToVideoRequest>;
           /** A recorded example. */
@@ -3042,7 +3720,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/qwen-image-3/text-to-image/api
          */
         textToImage: {
-          (request: RunAlibabaQwenImage3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaQwenImage3TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaQwenImage3TextToImageRequest>;
           /** A recorded example. */
@@ -3053,7 +3731,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/qwen-image-3/edit/api
          */
         edit: {
-          (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaQwenImage3EditRequest>;
           /** A recorded example. */
@@ -3069,7 +3747,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image/api
            */
           editImage: {
-            (request: RunBlackforestlabsFlux3KleinEditImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3KleinEditImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageRequest>;
             /** A recorded example. */
@@ -3080,7 +3758,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image/lora/api
              */
             lora: {
-              (request: RunBlackforestlabsFlux3KleinEditImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3KleinEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageLoraRequest>;
               /** A recorded example. */
@@ -3092,7 +3770,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/klein/text-to-image/api
            */
           textToImage: {
-            (request: RunBlackforestlabsFlux3KleinTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3KleinTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageRequest>;
             /** A recorded example. */
@@ -3103,7 +3781,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/klein/text-to-image/lora/api
              */
             lora: {
-              (request: RunBlackforestlabsFlux3KleinTextToImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3KleinTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageLoraRequest>;
               /** A recorded example. */
@@ -3117,7 +3795,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/edit-image/lora/api
                */
               lora: {
-                (request: RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest>;
                 /** A recorded example. */
@@ -3129,7 +3807,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/trainer/api
              */
             trainer: {
-              (request: RunBlackforestlabsFlux3KleinBaseTrainerRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3KleinBaseTrainerRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerRequest>;
               /** A recorded example. */
@@ -3140,7 +3818,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/trainer/edit/api
                */
               edit: {
-                (request: RunBlackforestlabsFlux3KleinBaseTrainerEditRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBlackforestlabsFlux3KleinBaseTrainerEditRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerEditRequest>;
                 /** A recorded example. */
@@ -3153,7 +3831,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/text-to-image/lora/api
                */
               lora: {
-                (request: RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest>;
                 /** A recorded example. */
@@ -3167,7 +3845,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/edit-video/api
          */
         editVideo: {
-          (request: RunBlackforestlabsFlux3EditVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3EditVideoRequest, signal?: AbortSignal): Promise<FalBlackforestlabsFlux3EditVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3EditVideoRequest>;
           /** A recorded example. */
@@ -3178,7 +3856,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/text-to-image/api
          */
         textToImage: {
-          (request: RunBlackforestlabsFlux3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToImageRequest>;
           /** A recorded example. */
@@ -3189,7 +3867,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/edit-image/api
          */
         editImage: {
-          (request: RunBlackforestlabsFlux3EditImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3EditImageRequest, signal?: AbortSignal): Promise<FalFlux3EditImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3EditImageRequest>;
           /** A recorded example. */
@@ -3200,7 +3878,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/draft-enhance/api
          */
         draftEnhance: {
-          (request: RunBlackforestlabsFlux3DraftEnhanceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3DraftEnhanceRequest, signal?: AbortSignal): Promise<FalFlux3DraftEnhanceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3DraftEnhanceRequest>;
           /** A recorded example. */
@@ -3211,7 +3889,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/extend-video/api
          */
         extendVideo: {
-          (request: RunBlackforestlabsFlux3ExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3ExtendVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoRequest>;
           /** A recorded example. */
@@ -3222,7 +3900,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/extend-video/draft/api
            */
           draft: {
-            (request: RunBlackforestlabsFlux3ExtendVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3ExtendVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ExtendVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoDraftRequest>;
             /** A recorded example. */
@@ -3234,7 +3912,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/first-last-frame-to-video/api
          */
         firstLastFrameToVideo: {
-          (request: RunBlackforestlabsFlux3FirstLastFrameToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3FirstLastFrameToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoRequest>;
           /** A recorded example. */
@@ -3245,7 +3923,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/first-last-frame-to-video/draft/api
            */
           draft: {
-            (request: RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3FirstLastFrameToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest>;
             /** A recorded example. */
@@ -3257,7 +3935,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/image-to-video/api
          */
         imageToVideo: {
-          (request: RunBlackforestlabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoRequest>;
           /** A recorded example. */
@@ -3268,7 +3946,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/image-to-video/draft/api
            */
           draft: {
-            (request: RunBlackforestlabsFlux3ImageToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3ImageToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ImageToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoDraftRequest>;
             /** A recorded example. */
@@ -3280,7 +3958,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/keyframes-to-video/api
          */
         keyframesToVideo: {
-          (request: RunBlackforestlabsFlux3KeyframesToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3KeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoRequest>;
           /** A recorded example. */
@@ -3291,7 +3969,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/keyframes-to-video/draft/api
            */
           draft: {
-            (request: RunBlackforestlabsFlux3KeyframesToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3KeyframesToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3KeyframesToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoDraftRequest>;
             /** A recorded example. */
@@ -3303,7 +3981,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3/text-to-video/api
          */
         textToVideo: {
-          (request: RunBlackforestlabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoRequest>;
           /** A recorded example. */
@@ -3314,7 +3992,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/text-to-video/draft/api
            */
           draft: {
-            (request: RunBlackforestlabsFlux3TextToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3TextToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3TextToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoDraftRequest>;
             /** A recorded example. */
@@ -3328,7 +4006,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3.1/edit-image/api
          */
         editImage: {
-          (request: RunBlackforestlabsFlux3p1EditImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3p1EditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1EditImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3p1EditImageRequest>;
           /** A recorded example. */
@@ -3340,7 +4018,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image/api
            */
           editImage: {
-            (request: RunBlackforestlabsFlux3p1FastEditImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1FastEditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastEditImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastEditImageRequest>;
             /** A recorded example. */
@@ -3351,7 +4029,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBlackforestlabsFlux3p1FastImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1FastImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastImageToVideoRequest>;
             /** A recorded example. */
@@ -3362,7 +4040,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunBlackforestlabsFlux3p1FastReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastReferenceToVideoRequest>;
             /** A recorded example. */
@@ -3373,7 +4051,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
            */
           textToImage: {
-            (request: RunBlackforestlabsFlux3p1FastTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1FastTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToImageRequest>;
             /** A recorded example. */
@@ -3384,7 +4062,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video/api
            */
           textToVideo: {
-            (request: RunBlackforestlabsFlux3p1FastTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1FastTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToVideoRequest>;
             /** A recorded example. */
@@ -3396,7 +4074,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video/api
          */
         imageToVideo: {
-          (request: RunBlackforestlabsFlux3p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ImageToVideoRequest>;
           /** A recorded example. */
@@ -3407,7 +4085,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunBlackforestlabsFlux3p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -3418,7 +4096,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image/api
          */
         textToImage: {
-          (request: RunBlackforestlabsFlux3p1TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3p1TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToImageRequest>;
           /** A recorded example. */
@@ -3429,7 +4107,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3.1/text-to-video/api
          */
         textToVideo: {
-          (request: RunBlackforestlabsFlux3p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToVideoRequest>;
           /** A recorded example. */
@@ -3442,7 +4120,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3-max/image-to-video/api
          */
         imageToVideo: {
-          (request: RunBlackforestlabsFlux3MaxImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxImageToVideoRequest>;
           /** A recorded example. */
@@ -3453,7 +4131,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3-max/keyframes-to-video/api
          */
         keyframesToVideo: {
-          (request: RunBlackforestlabsFlux3MaxKeyframesToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3MaxKeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxKeyframesToVideoRequest>;
           /** A recorded example. */
@@ -3464,7 +4142,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video/api
          */
         textToVideo: {
-          (request: RunBlackforestlabsFlux3MaxTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFlux3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxTextToVideoRequest>;
           /** A recorded example. */
@@ -3476,7 +4154,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/blackforestlabs/flux-video-upscale/api
        */
       fluxVideoUpscale: {
-        (request: RunBlackforestlabsFluxVideoUpscaleRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunBlackforestlabsFluxVideoUpscaleRequest, signal?: AbortSignal): Promise<FalFluxVideoUpscaleResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunBlackforestlabsFluxVideoUpscaleRequest>;
         /** A recorded example. */
@@ -3491,7 +4169,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.0/us/text-to-video/api
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p0UsTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0UsTextToVideoRequest>;
             /** A recorded example. */
@@ -3502,7 +4180,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.0/us/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p0UsImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0UsImageToVideoRequest>;
             /** A recorded example. */
@@ -3513,7 +4191,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.0/us/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunBytedanceSeedance2p0UsReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0UsReferenceToVideoRequest>;
             /** A recorded example. */
@@ -3525,7 +4203,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         imageToVideo: {
-          (request: RunBytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p0ImageToVideoRequest>;
           /** A recorded example. */
@@ -3536,7 +4214,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToVideo: {
-          (request: RunBytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p0TextToVideoRequest>;
           /** A recorded example. */
@@ -3546,7 +4224,7 @@ export type FalProvider = {
          * `POST https://fal.run/bytedance/seedance-2.0/reference-to-video`
          */
         referenceToVideo: {
-          (request: RunBytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p0ReferenceToVideoRequest>;
         };
@@ -3556,7 +4234,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p0FastImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0FastImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0FastImageToVideoRequest>;
             /** A recorded example. */
@@ -3567,7 +4245,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p0FastTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0FastTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0FastTextToVideoRequest>;
             /** A recorded example. */
@@ -3577,7 +4255,7 @@ export type FalProvider = {
            * `POST https://fal.run/bytedance/seedance-2.0/fast/reference-to-video`
            */
           referenceToVideo: {
-            (request: RunBytedanceSeedance2p0FastReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0FastReferenceToVideoRequest>;
           };
@@ -3588,7 +4266,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.0/mini/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p0MiniImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0MiniImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniImageToVideoRequest>;
             /** A recorded example. */
@@ -3599,7 +4277,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.0/mini/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunBytedanceSeedance2p0MiniReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0MiniReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniReferenceToVideoRequest>;
             /** A recorded example. */
@@ -3610,7 +4288,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video/api
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p0MiniTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0MiniTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniTextToVideoRequest>;
             /** A recorded example. */
@@ -3625,7 +4303,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video/api
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p5UsTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p5UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5UsTextToVideoRequest>;
             /** A recorded example. */
@@ -3636,7 +4314,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/us/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p5UsImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p5UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5UsImageToVideoRequest>;
             /** A recorded example. */
@@ -3647,7 +4325,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/us/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunBytedanceSeedance2p5UsReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBytedanceSeedance2p5UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5UsReferenceToVideoRequest>;
             /** A recorded example. */
@@ -3659,7 +4337,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/us/draft/complete/api
              */
             complete: {
-              (request: RunBytedanceSeedance2p5UsDraftCompleteRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p5UsDraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsDraftCompleteResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5UsDraftCompleteRequest>;
             };
@@ -3671,7 +4349,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/draft/complete/api
            */
           complete: {
-            (request: RunBytedanceSeedance2p5DraftCompleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p5DraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5DraftCompleteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5DraftCompleteRequest>;
             /** A recorded example. */
@@ -3684,7 +4362,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/flash/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashImageToVideoRequest>;
             /** A recorded example. */
@@ -3695,7 +4373,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/flash/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunBytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -3706,7 +4384,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/flash/text-to-video/api
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p5FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p5FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashTextToVideoRequest>;
             /** A recorded example. */
@@ -3718,7 +4396,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bytedance/seedance-2.5/image-to-video/api
          */
         imageToVideo: {
-          (request: RunBytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p5ImageToVideoRequest>;
           /** A recorded example. */
@@ -3729,7 +4407,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api
          */
         referenceToVideo: {
-          (request?: RunBytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunBytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p5ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -3740,7 +4418,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bytedance/seedance-2.5/text-to-video/api
          */
         textToVideo: {
-          (request: RunBytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p5TextToVideoRequest>;
           /** A recorded example. */
@@ -3753,7 +4431,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bytedance/seedance-2.6/image-to-video/api
          */
         imageToVideo: {
-          (request: RunBytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p6ImageToVideoRequest>;
           /** A recorded example. */
@@ -3764,7 +4442,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api
          */
         referenceToVideo: {
-          (request?: RunBytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunBytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p6ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -3775,7 +4453,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bytedance/seedance-2.6/text-to-video/api
          */
         textToVideo: {
-          (request: RunBytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBytedanceSeedance2p6TextToVideoRequest>;
           /** A recorded example. */
@@ -3787,7 +4465,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.6/flash/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashImageToVideoRequest>;
             /** A recorded example. */
@@ -3798,7 +4476,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunBytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashReferenceToVideoRequest>;
             /** A recorded example. */
@@ -3809,7 +4487,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.6/flash/text-to-video/api
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashTextToVideoRequest>;
             /** A recorded example. */
@@ -3824,7 +4502,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/bytedance/seed-speech/tts/v2/api
            */
           v2: {
-            (request: RunBytedanceSeedSpeechTtsV2Request, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedSpeechTtsV2Request, signal?: AbortSignal): Promise<FalSeedSpeechTtsV2Response>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedSpeechTtsV2Request>;
             /** A recorded example. */
@@ -3840,7 +4518,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5/flash/text-to-image/api
              */
             textToImage: {
-              (request: RunBytedanceSeedreamV5FlashTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5FlashTextToImageRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashTextToImageRequest>;
               /** A recorded example. */
@@ -3851,7 +4529,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5/flash/edit/api
              */
             edit: {
-              (request: RunBytedanceSeedreamV5FlashEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5FlashEditRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashEditRequest>;
               /** A recorded example. */
@@ -3862,7 +4540,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5/flash/layerize/api
              */
             layerize: {
-              (request: RunBytedanceSeedreamV5FlashLayerizeRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5FlashLayerizeRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashLayerizeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashLayerizeRequest>;
               /** A recorded example. */
@@ -3875,7 +4553,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             edit: {
-              (request: RunBytedanceSeedreamV5LiteEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5LiteEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteEditRequest>;
               /** A recorded example. */
@@ -3886,7 +4564,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             textToImage: {
-              (request: RunBytedanceSeedreamV5LiteTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5LiteTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteTextToImageRequest>;
               /** A recorded example. */
@@ -3899,7 +4577,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5/pro/layerize/api
              */
             layerize: {
-              (request: RunBytedanceSeedreamV5ProLayerizeRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5ProLayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProLayerizeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5ProLayerizeRequest>;
               /** A recorded example. */
@@ -3910,7 +4588,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image/api
              */
             textToImage: {
-              (request: RunBytedanceSeedreamV5ProTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5ProTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5ProTextToImageRequest>;
               /** A recorded example. */
@@ -3921,7 +4599,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5/pro/edit/api
              */
             edit: {
-              (request: RunBytedanceSeedreamV5ProEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5ProEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5ProEditRequest>;
               /** A recorded example. */
@@ -3935,7 +4613,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedream/v5.5/edit/api
            */
           edit: {
-            (request: RunBytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<FalSeedreamV55EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedreamV5p5EditRequest>;
             /** A recorded example. */
@@ -3946,7 +4624,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedream/v5.5/layerize/api
            */
           layerize: {
-            (request: RunBytedanceSeedreamV5p5LayerizeRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedreamV5p5LayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV55LayerizeResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedreamV5p5LayerizeRequest>;
             /** A recorded example. */
@@ -3957,7 +4635,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
            */
           textToImage: {
-            (request: RunBytedanceSeedreamV5p5TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedreamV5p5TextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV55TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedreamV5p5TextToImageRequest>;
             /** A recorded example. */
@@ -3974,7 +4652,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/lip-sync/image-to-video/api
            */
           imageToVideo: {
-            (request: RunMinimaxH3MaxLipSyncImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxLipSyncImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxLipSyncImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxLipSyncImageToVideoRequest>;
             /** A recorded example. */
@@ -3986,7 +4664,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/reframe-video/api
          */
         reframeVideo: {
-          (request: RunMinimaxH3MaxReframeVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxReframeVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReframeVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxReframeVideoRequest>;
           /** A recorded example. */
@@ -3997,7 +4675,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/relight/api
          */
         relight: {
-          (request: RunMinimaxH3MaxRelightRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxRelightRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRelightResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxRelightRequest>;
           /** A recorded example. */
@@ -4008,7 +4686,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/3d-to-video/api
          */
         threeDToVideo: {
-          (request: RunMinimaxH3MaxThreeDToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxThreeDToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxThreeDToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxThreeDToVideoRequest>;
           /** A recorded example. */
@@ -4019,7 +4697,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunMinimaxH3MaxReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxReferenceToVideoRequest>;
           /** A recorded example. */
@@ -4030,7 +4708,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/camera-controls/api
          */
         cameraControls: {
-          (request: RunMinimaxH3MaxCameraControlsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxCameraControlsRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxCameraControlsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxCameraControlsRequest>;
           /** A recorded example. */
@@ -4041,7 +4719,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/text-to-video/api
          */
         textToVideo: {
-          (request: RunMinimaxH3MaxTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxTextToVideoRequest>;
           /** A recorded example. */
@@ -4052,7 +4730,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/image-to-video/api
          */
         imageToVideo: {
-          (request: RunMinimaxH3MaxImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxImageToVideoRequest>;
           /** A recorded example. */
@@ -4063,7 +4741,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/extend-video/api
          */
         extendVideo: {
-          (request: RunMinimaxH3MaxExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxExtendVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxExtendVideoRequest>;
           /** A recorded example. */
@@ -4074,7 +4752,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/insert-video/api
          */
         insertVideo: {
-          (request: RunMinimaxH3MaxInsertVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxInsertVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxInsertVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxInsertVideoRequest>;
           /** A recorded example. */
@@ -4085,7 +4763,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max/recast/api
          */
         recast: {
-          (request: RunMinimaxH3MaxRecastRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxRecastRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRecastResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxRecastRequest>;
           /** A recorded example. */
@@ -4098,7 +4776,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max-turbo/text-to-video/api
          */
         textToVideo: {
-          (request: RunMinimaxH3MaxTurboTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxTurboTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxTurboTextToVideoRequest>;
           /** A recorded example. */
@@ -4109,7 +4787,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max-turbo/image-to-video/api
          */
         imageToVideo: {
-          (request: RunMinimaxH3MaxTurboImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxTurboImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxTurboImageToVideoRequest>;
           /** A recorded example. */
@@ -4120,7 +4798,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max-turbo/extend-video/api
          */
         extendVideo: {
-          (request: RunMinimaxH3MaxTurboExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxTurboExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboExtendVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxTurboExtendVideoRequest>;
           /** A recorded example. */
@@ -4131,7 +4809,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3-max-turbo/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunMinimaxH3MaxTurboReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3MaxTurboReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3MaxTurboReferenceToVideoRequest>;
           /** A recorded example. */
@@ -4144,7 +4822,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3/text-to-video/api
          */
         textToVideo: {
-          (request: RunMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3TextToVideoRequest>;
           /** A recorded example. */
@@ -4155,7 +4833,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/text-to-video/lora/api
            */
           lora: {
-            (request: RunMinimaxH3TextToVideoLoraRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3TextToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3TextToVideoLoraRequest>;
             /** A recorded example. */
@@ -4167,7 +4845,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3/image-to-video/api
          */
         imageToVideo: {
-          (request: RunMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3ImageToVideoRequest>;
           /** A recorded example. */
@@ -4178,7 +4856,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/image-to-video/lora/api
            */
           lora: {
-            (request: RunMinimaxH3ImageToVideoLoraRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3ImageToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3ImageToVideoLoraRequest>;
             /** A recorded example. */
@@ -4190,7 +4868,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/h3/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -4201,7 +4879,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/reference-to-video/lora/api
            */
           lora: {
-            (request: RunMinimaxH3ReferenceToVideoLoraRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3ReferenceToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoLoraRequest>;
             /** A recorded example. */
@@ -4214,7 +4892,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/t2v/trainer/api
            */
           trainer: {
-            (request: RunMinimaxH3T2vTrainerRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3T2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3T2vTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3T2vTrainerRequest>;
             /** A recorded example. */
@@ -4227,7 +4905,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/i2v/trainer/api
            */
           trainer: {
-            (request: RunMinimaxH3I2vTrainerRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3I2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3I2vTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3I2vTrainerRequest>;
             /** A recorded example. */
@@ -4240,7 +4918,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/flf2v/trainer/api
            */
           trainer: {
-            (request: RunMinimaxH3Flf2vTrainerRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3Flf2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Flf2vTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3Flf2vTrainerRequest>;
             /** A recorded example. */
@@ -4253,7 +4931,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/ref2va/trainer/api
            */
           trainer: {
-            (request: RunMinimaxH3Ref2vaTrainerRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3Ref2vaTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Ref2vaTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3Ref2vaTrainerRequest>;
             /** A recorded example. */
@@ -4266,7 +4944,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/minimax/music-3/api
        */
       music3: {
-        (request: RunMinimaxMusic3Request, signal?: AbortSignal): Promise<Json>;
+        (request: RunMinimaxMusic3Request, signal?: AbortSignal): Promise<FalMinimaxMusic3Response>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunMinimaxMusic3Request>;
         /** A recorded example. */
@@ -4279,7 +4957,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       textToImage: {
-        (request: RunNanoBananaProTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBananaProTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaProTextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBananaProTextToImageRequest>;
         /** A recorded example. */
@@ -4290,7 +4968,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       edit: {
-        (request: RunNanoBananaProEditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBananaProEditRequest, signal?: AbortSignal): Promise<FalNanoBananaProEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBananaProEditRequest>;
         /** A recorded example. */
@@ -4303,7 +4981,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       textToImage: {
-        (request: RunNanoBananaTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBananaTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaTextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBananaTextToImageRequest>;
         /** A recorded example. */
@@ -4314,7 +4992,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       edit: {
-        (request: RunNanoBananaEditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBananaEditRequest, signal?: AbortSignal): Promise<FalNanoBananaEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBananaEditRequest>;
         /** A recorded example. */
@@ -4327,7 +5005,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       textToImage: {
-        (request: RunNanoBanana2TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana2TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2TextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana2TextToImageRequest>;
         /** A recorded example. */
@@ -4338,7 +5016,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       edit: {
-        (request: RunNanoBanana2EditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana2EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2EditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana2EditRequest>;
         /** A recorded example. */
@@ -4351,7 +5029,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-2-lite/api
        */
       textToImage: {
-        (request: RunNanoBanana2LiteTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana2LiteTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteTextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana2LiteTextToImageRequest>;
         /** A recorded example. */
@@ -4362,7 +5040,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/nano-banana-lite/edit/api
        */
       edit: {
-        (request: RunNanoBanana2LiteEditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunNanoBanana2LiteEditRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunNanoBanana2LiteEditRequest>;
         /** A recorded example. */
@@ -4374,7 +5052,7 @@ export type FalProvider = {
      * @see https://fal.ai/models/google/virtual-try-on/api
      */
     virtualTryOn: {
-      (request: RunVirtualTryOnRequest, signal?: AbortSignal): Promise<Json>;
+      (request: RunVirtualTryOnRequest, signal?: AbortSignal): Promise<FalVirtualTryOnResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RunVirtualTryOnRequest>;
       /** A recorded example. */
@@ -4388,7 +5066,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/topaz/upscale/image/precision/api
            */
           precision: {
-            (request: RunTopazUpscaleImagePrecisionRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunTopazUpscaleImagePrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleImagePrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunTopazUpscaleImagePrecisionRequest>;
             /** A recorded example. */
@@ -4401,7 +5079,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/topaz/upscale/video/precision/api
            */
           precision: {
-            (request: RunTopazUpscaleVideoPrecisionRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunTopazUpscaleVideoPrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleVideoPrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunTopazUpscaleVideoPrecisionRequest>;
             /** A recorded example. */
@@ -4415,7 +5093,7 @@ export type FalProvider = {
      * @see https://fal.ai/models/google/gemini-omni-flash/api
      */
     geminiOmniFlash: {
-      (request: RunGeminiOmniFlashRequest, signal?: AbortSignal): Promise<Json>;
+      (request: RunGeminiOmniFlashRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RunGeminiOmniFlashRequest>;
       /** A recorded example. */
@@ -4427,7 +5105,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/text-to-video/api
          */
         textToVideo: {
-          (request: RunGeminiOmniFlashV1p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p1TextToVideoRequest>;
           /** A recorded example. */
@@ -4438,7 +5116,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/image-to-video/api
          */
         imageToVideo: {
-          (request: RunGeminiOmniFlashV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ImageToVideoRequest>;
           /** A recorded example. */
@@ -4449,7 +5127,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunGeminiOmniFlashV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -4460,7 +5138,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/edit/api
          */
         edit: {
-          (request: RunGeminiOmniFlashV1p1EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p1EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p1EditRequest>;
           /** A recorded example. */
@@ -4473,7 +5151,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/edit/api
          */
         edit: {
-          (request: RunGeminiOmniFlashV1p2EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p2EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p2EditRequest>;
           /** A recorded example. */
@@ -4484,7 +5162,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunGeminiOmniFlashV1p2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ReferenceToVideoRequest>;
           /** A recorded example. */
@@ -4495,7 +5173,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video/api
          */
         textToVideo: {
-          (request: RunGeminiOmniFlashV1p2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p2TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p2TextToVideoRequest>;
           /** A recorded example. */
@@ -4506,7 +5184,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video/api
          */
         imageToVideo: {
-          (request: RunGeminiOmniFlashV1p2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ImageToVideoRequest>;
           /** A recorded example. */
@@ -4517,7 +5195,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/extend/api
          */
         extend: {
-          (request: RunGeminiOmniFlashV1p2ExtendRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p2ExtendRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ExtendResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ExtendRequest>;
           /** A recorded example. */
@@ -4528,7 +5206,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/upscale/api
          */
         upscale: {
-          (request: RunGeminiOmniFlashV1p2UpscaleRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashV1p2UpscaleRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2UpscaleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashV1p2UpscaleRequest>;
           /** A recorded example. */
@@ -4540,7 +5218,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/gemini-omni-flash/edit/api
        */
       edit: {
-        (request: RunGeminiOmniFlashEditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunGeminiOmniFlashEditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunGeminiOmniFlashEditRequest>;
         /** A recorded example. */
@@ -4551,7 +5229,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/gemini-omni-flash/image-to-video/api
        */
       imageToVideo: {
-        (request: RunGeminiOmniFlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunGeminiOmniFlashImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashImageToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunGeminiOmniFlashImageToVideoRequest>;
         /** A recorded example. */
@@ -4562,7 +5240,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/gemini-omni-flash/reference-to-video/api
        */
       referenceToVideo: {
-        (request: RunGeminiOmniFlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunGeminiOmniFlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashReferenceToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunGeminiOmniFlashReferenceToVideoRequest>;
         /** A recorded example. */
@@ -4574,7 +5252,7 @@ export type FalProvider = {
      * @see https://fal.ai/models/fal-ai/qwen-image/api
      */
     qwenImage: {
-      (request: RunQwenImageRequest, signal?: AbortSignal): Promise<Json>;
+      (request: RunQwenImageRequest, signal?: AbortSignal): Promise<FalQwenImageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RunQwenImageRequest>;
       /** A recorded example. */
@@ -4585,7 +5263,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       edit: {
-        (request: RunQwenImageEditRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunQwenImageEditRequest, signal?: AbortSignal): Promise<FalQwenImageEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunQwenImageEditRequest>;
         /** A recorded example. */
@@ -4601,7 +5279,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/video-to-video/reference/api
              */
             reference: {
-              (request: RunKlingVideoO3ProVideoToVideoReferenceRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoO3ProVideoToVideoReferenceRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoReferenceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoReferenceRequest>;
               /** A recorded example. */
@@ -4612,7 +5290,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/video-to-video/edit/api
              */
             edit: {
-              (request: RunKlingVideoO3ProVideoToVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoO3ProVideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoEditRequest>;
               /** A recorded example. */
@@ -4624,7 +5302,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunKlingVideoO3ProReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingVideoO3ProReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoO3ProReferenceToVideoRequest>;
             /** A recorded example. */
@@ -4635,7 +5313,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/image-to-video/api
            */
           imageToVideo: {
-            (request: RunKlingVideoO3ProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingVideoO3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoO3ProImageToVideoRequest>;
             /** A recorded example. */
@@ -4646,7 +5324,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/text-to-video/api
            */
           textToVideo: {
-            (request?: RunKlingVideoO3ProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingVideoO3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoO3ProTextToVideoRequest>;
             /** A recorded example. */
@@ -4659,7 +5337,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/kling-video/o3/standard/image-to-video/api
            */
           imageToVideo: {
-            (request: RunKlingVideoO3StandardImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingVideoO3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3StandardImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoO3StandardImageToVideoRequest>;
             /** A recorded example. */
@@ -4675,7 +5353,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/pro/image-to-video/api
              */
             imageToVideo: {
-              (request: RunKlingVideoV3TurboProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoV3TurboProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3TurboProImageToVideoRequest>;
               /** A recorded example. */
@@ -4686,7 +5364,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/pro/text-to-video/api
              */
             textToVideo: {
-              (request?: RunKlingVideoV3TurboProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunKlingVideoV3TurboProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3TurboProTextToVideoRequest>;
               /** A recorded example. */
@@ -4699,7 +5377,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/standard/image-to-video/api
              */
             imageToVideo: {
-              (request: RunKlingVideoV3TurboStandardImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoV3TurboStandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3TurboStandardImageToVideoRequest>;
               /** A recorded example. */
@@ -4710,7 +5388,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/standard/text-to-video/api
              */
             textToVideo: {
-              (request?: RunKlingVideoV3TurboStandardTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunKlingVideoV3TurboStandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3TurboStandardTextToVideoRequest>;
               /** A recorded example. */
@@ -4724,7 +5402,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           imageToVideo: {
-            (request: RunKlingVideoV3ProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingVideoV3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoV3ProImageToVideoRequest>;
             /** A recorded example. */
@@ -4735,7 +5413,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToVideo: {
-            (request?: RunKlingVideoV3ProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingVideoV3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoV3ProTextToVideoRequest>;
             /** A recorded example. */
@@ -4748,7 +5426,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           imageToVideo: {
-            (request: RunKlingVideoV3StandardImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingVideoV3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoV3StandardImageToVideoRequest>;
             /** A recorded example. */
@@ -4759,7 +5437,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToVideo: {
-            (request?: RunKlingVideoV3StandardTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingVideoV3StandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoV3StandardTextToVideoRequest>;
             /** A recorded example. */
@@ -4773,7 +5451,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         imageToVideo: {
-          (request: RunKlingVideoO3p4kImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKlingVideoO3p4kImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingVideoO3p4kImageToVideoRequest>;
           /** A recorded example. */
@@ -4784,7 +5462,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         referenceToVideo: {
-          (request?: RunKlingVideoO3p4kReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunKlingVideoO3p4kReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingVideoO3p4kReferenceToVideoRequest>;
           /** A recorded example. */
@@ -4795,7 +5473,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToVideo: {
-          (request?: RunKlingVideoO3p4kTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunKlingVideoO3p4kTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKlingVideoO3p4kTextToVideoRequest>;
           /** A recorded example. */
@@ -4810,7 +5488,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meshy/v6-lite/retexture/api
          */
         retexture: {
-          (request: RunMeshyV6LiteRetextureRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMeshyV6LiteRetextureRequest, signal?: AbortSignal): Promise<FalMeshyV6LiteRetextureResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMeshyV6LiteRetextureRequest>;
           /** A recorded example. */
@@ -4823,7 +5501,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meshy/v7.1/multi-image-to-3d/api
          */
         multiImageTo3d: {
-          (request: RunMeshyV7p1MultiImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMeshyV7p1MultiImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1MultiImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMeshyV7p1MultiImageTo3dRequest>;
           /** A recorded example. */
@@ -4834,7 +5512,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meshy/v7.1/image-to-3d/api
          */
         imageTo3d: {
-          (request: RunMeshyV7p1ImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMeshyV7p1ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1ImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMeshyV7p1ImageTo3dRequest>;
           /** A recorded example. */
@@ -4845,7 +5523,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meshy/v7.1/text-to-3d/api
          */
         textTo3d: {
-          (request: RunMeshyV7p1TextTo3dRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMeshyV7p1TextTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1TextTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMeshyV7p1TextTo3dRequest>;
           /** A recorded example. */
@@ -4858,7 +5536,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/meshy/v7/image-to-3d/api
          */
         imageTo3d: {
-          (request: RunMeshyV7ImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunMeshyV7ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7ImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMeshyV7ImageTo3dRequest>;
           /** A recorded example. */
@@ -4874,7 +5552,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/lightricks/ltx-2.5/audio-to-video/fast/api
            */
           fast: {
-            (request: RunLightricksLtx2p5AudioToVideoFastRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunLightricksLtx2p5AudioToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoFastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoFastRequest>;
             /** A recorded example. */
@@ -4885,7 +5563,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/lightricks/ltx-2.5/audio-to-video/pro/api
            */
           pro: {
-            (request: RunLightricksLtx2p5AudioToVideoProRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunLightricksLtx2p5AudioToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoProRequest>;
             /** A recorded example. */
@@ -4898,7 +5576,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/lightricks/ltx-2.5/text-to-video/pro/api
            */
           pro: {
-            (request: RunLightricksLtx2p5TextToVideoProRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunLightricksLtx2p5TextToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoProRequest>;
             /** A recorded example. */
@@ -4909,7 +5587,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast/api
            */
           fast: {
-            (request: RunLightricksLtx2p5TextToVideoFastRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunLightricksLtx2p5TextToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoFastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoFastRequest>;
             /** A recorded example. */
@@ -4922,7 +5600,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/lightricks/ltx-2.5/image-to-video/pro/api
            */
           pro: {
-            (request: RunLightricksLtx2p5ImageToVideoProRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunLightricksLtx2p5ImageToVideoProRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoProRequest>;
             /** A recorded example. */
@@ -4933,7 +5611,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/lightricks/ltx-2.5/image-to-video/fast/api
            */
           fast: {
-            (request: RunLightricksLtx2p5ImageToVideoFastRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunLightricksLtx2p5ImageToVideoFastRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoFastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoFastRequest>;
             /** A recorded example. */
@@ -4949,7 +5627,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         instructEdit: {
-          (request: RunHunyuanV3InstructEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHunyuanV3InstructEditRequest, signal?: AbortSignal): Promise<FalHunyuanImageV3InstructEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHunyuanV3InstructEditRequest>;
           /** A recorded example. */
@@ -4963,7 +5641,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       textToVideo: {
-        (request: RunVeo3p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunVeo3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1TextToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunVeo3p1TextToVideoRequest>;
         /** A recorded example. */
@@ -4974,7 +5652,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       imageToVideo: {
-        (request: RunVeo3p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunVeo3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1ImageToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunVeo3p1ImageToVideoRequest>;
         /** A recorded example. */
@@ -4989,7 +5667,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           scribeV2: {
-            (request: RunFalAiElevenlabsSpeechToTextScribeV2Request, signal?: AbortSignal): Promise<Json>;
+            (request: RunFalAiElevenlabsSpeechToTextScribeV2Request, signal?: AbortSignal): Promise<FalElevenlabsSpeechToTextScribeV2Response>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunFalAiElevenlabsSpeechToTextScribeV2Request>;
             /** A recorded example. */
@@ -5001,7 +5679,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/elevenlabs/music/api
          */
         music: {
-          (request?: RunFalAiElevenlabsMusicRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunFalAiElevenlabsMusicRequest, signal?: AbortSignal): Promise<FalElevenlabsMusicResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunFalAiElevenlabsMusicRequest>;
           /** A recorded example. */
@@ -5014,7 +5692,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/lyria3/pro/api
          */
         pro: {
-          (request: RunFalAiLyria3ProRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunFalAiLyria3ProRequest, signal?: AbortSignal): Promise<FalLyria3ProResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunFalAiLyria3ProRequest>;
           /** A recorded example. */
@@ -5027,7 +5705,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/minimax-music/v2.5/api
          */
         v2p5: {
-          (request: RunFalAiMinimaxMusicV2p5Request, signal?: AbortSignal): Promise<Json>;
+          (request: RunFalAiMinimaxMusicV2p5Request, signal?: AbortSignal): Promise<FalMinimaxMusicV2p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunFalAiMinimaxMusicV2p5Request>;
           /** A recorded example. */
@@ -5042,7 +5720,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToImage: {
-          (request: RunWanV2p7TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunWanV2p7TextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunWanV2p7TextToImageRequest>;
           /** A recorded example. */
@@ -5053,7 +5731,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         edit: {
-          (request: RunWanV2p7EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunWanV2p7EditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunWanV2p7EditRequest>;
           /** A recorded example. */
@@ -5064,7 +5742,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToVideo: {
-          (request: RunWanV2p7TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunWanV2p7TextToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunWanV2p7TextToVideoRequest>;
           /** A recorded example. */
@@ -5075,7 +5753,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         imageToVideo: {
-          (request: RunWanV2p7ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunWanV2p7ImageToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunWanV2p7ImageToVideoRequest>;
           /** A recorded example. */
@@ -5085,7 +5763,7 @@ export type FalProvider = {
          * `POST https://fal.run/fal-ai/wan/v2.7/reference-to-video`
          */
         referenceToVideo: {
-          (request: RunWanV2p7ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunWanV2p7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunWanV2p7ReferenceToVideoRequest>;
         };
@@ -5093,7 +5771,7 @@ export type FalProvider = {
          * `POST https://fal.run/fal-ai/wan/v2.7/edit-video`
          */
         editVideo: {
-          (request: RunWanV2p7EditVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunWanV2p7EditVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7EditVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunWanV2p7EditVideoRequest>;
         };
@@ -5103,7 +5781,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToImage: {
-            (request: RunWanV2p7ProTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7ProTextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7ProTextToImageRequest>;
             /** A recorded example. */
@@ -5114,7 +5792,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           edit: {
-            (request: RunWanV2p7ProEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7ProEditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7ProEditRequest>;
             /** A recorded example. */
@@ -5129,7 +5807,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/xai/grok-voice/api
        */
       grokVoice: {
-        (request: RunXaiGrokVoiceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunXaiGrokVoiceRequest, signal?: AbortSignal): Promise<FalXaiGrokVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunXaiGrokVoiceRequest>;
         /** A recorded example. */
@@ -5140,7 +5818,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/xai/grok-imagine-image/api
        */
       grokImagineImage: {
-        (request: RunXaiGrokImagineImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunXaiGrokImagineImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunXaiGrokImagineImageRequest>;
         /** A recorded example. */
@@ -5151,7 +5829,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         edit: {
-          (request: RunXaiGrokImagineImageEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunXaiGrokImagineImageEditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunXaiGrokImagineImageEditRequest>;
           /** A recorded example. */
@@ -5163,7 +5841,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/xai/grok-imagine-image/v2.0/text-to-image/api
            */
           textToImage: {
-            (request: RunXaiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0TextToImageRequest>;
             /** A recorded example. */
@@ -5174,7 +5852,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/xai/grok-imagine-image/v2.0/edit/api
            */
           edit: {
-            (request: RunXaiGrokImagineImageV2p0EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineImageV2p0EditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0EditRequest>;
             /** A recorded example. */
@@ -5188,7 +5866,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         imageToVideo: {
-          (request: RunXaiGrokImagineVideoImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunXaiGrokImagineVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunXaiGrokImagineVideoImageToVideoRequest>;
           /** A recorded example. */
@@ -5199,7 +5877,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         referenceToVideo: {
-          (request: RunXaiGrokImagineVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunXaiGrokImagineVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunXaiGrokImagineVideoReferenceToVideoRequest>;
           /** A recorded example. */
@@ -5210,7 +5888,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         extendVideo: {
-          (request: RunXaiGrokImagineVideoExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunXaiGrokImagineVideoExtendVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoExtendVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunXaiGrokImagineVideoExtendVideoRequest>;
           /** A recorded example. */
@@ -5221,7 +5899,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         editVideo: {
-          (request: RunXaiGrokImagineVideoEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunXaiGrokImagineVideoEditVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoEditVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunXaiGrokImagineVideoEditVideoRequest>;
           /** A recorded example. */
@@ -5233,7 +5911,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/image-to-video/api
            */
           imageToVideo: {
-            (request: RunXaiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ImageToVideoRequest>;
             /** A recorded example. */
@@ -5244,7 +5922,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video/api
            */
           textToVideo: {
-            (request: RunXaiGrokImagineVideoV1p5TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineVideoV1p5TextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5TextToVideoRequest>;
             /** A recorded example. */
@@ -5256,7 +5934,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/lite/image-to-video/api
              */
             imageToVideo: {
-              (request: RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest>;
               /** A recorded example. */
@@ -5267,7 +5945,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/lite/text-to-video/api
              */
             textToVideo: {
-              (request: RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest>;
               /** A recorded example. */
@@ -5279,7 +5957,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -5311,7 +5989,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       initiate: {
-        (request: StorageUploadInitiateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: StorageUploadInitiateRequest, signal?: AbortSignal): Promise<FalStorageUploadInitiateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<StorageUploadInitiateRequest>;
         /** A recorded example. */
@@ -5322,7 +6000,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       initiateMultipart: {
-        (request: StorageUploadInitiateMultipartRequest, signal?: AbortSignal): Promise<Json>;
+        (request: StorageUploadInitiateMultipartRequest, signal?: AbortSignal): Promise<FalStorageUploadInitiateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<StorageUploadInitiateMultipartRequest>;
       };
@@ -5344,7 +6022,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       models: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalModelSearchResponse>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -5353,7 +6031,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         pricing: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalPricingResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5362,7 +6040,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         usage: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalUsageResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5371,7 +6049,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         analytics: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalAnalyticsResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5381,13 +6059,13 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           byEndpoint: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalRequestsResponse>;
             /** A recorded example. */
             readonly example: Json;
           };
           /** @deprecated fal has no GET here, so this only raises an error and sends nothing. To erase a request's stored input and output for good, call `v1.models.requests.payloads`, which sends DELETE. */
           payloads: {
-            (request: GetV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<never>;
+            (request: GetV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<FalDeletePayloadsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1ModelsRequestsPayloadsRequest>;
           };
@@ -5399,14 +6077,14 @@ export type FalProvider = {
          * @see https://fal.ai/docs/inference-api/queue/status
          */
         status: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalQueueStatusResponse>;
         };
         /**
          * `GET https://queue.fal.run/{endpoint_id}/requests/{request_id}`
          * @see https://fal.ai/docs/inference-api/queue/result
          */
         result: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalQueueResultResponse>;
         };
       };
       serverless: {
@@ -5416,7 +6094,7 @@ export type FalProvider = {
            * @see https://fal.ai/docs/platform-apis/v1/serverless/files/list
            */
           list: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalFileItem[]>;
           };
         };
         apps: {
@@ -5425,7 +6103,7 @@ export type FalProvider = {
            * @see https://fal.ai/docs/platform-apis/v1/serverless/apps/queue
            */
           queue: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalAppsQueueResponse>;
           };
         };
         /**
@@ -5441,7 +6119,7 @@ export type FalProvider = {
        * @see https://docs.fal.ai
        */
       workflows: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalWorkflowListResponse>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -5450,7 +6128,7 @@ export type FalProvider = {
          * @see https://fal.ai/docs/platform-apis/v1/workflows/get
          */
         get: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<FalWorkflowGetResponse>;
         };
       };
     };
@@ -5464,7 +6142,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           estimate: {
-            (request: PostV1ModelsPricingEstimateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: PostV1ModelsPricingEstimateRequest, signal?: AbortSignal): Promise<FalEstimateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostV1ModelsPricingEstimateRequest>;
             /** A recorded example. */
@@ -5478,7 +6156,7 @@ export type FalProvider = {
          * @see https://fal.ai/docs/inference-api/queue/submit
          */
         submit: {
-          (request: PostV1QueueSubmitRequest, signal?: AbortSignal): Promise<Json>;
+          <Id extends string>(request: PostV1QueueSubmitRequest, signal?: AbortSignal): Promise<FalQueueSubmitResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1QueueSubmitRequest>;
         };
@@ -5490,7 +6168,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           uploadUrl: {
-            (request: PostV1ServerlessFilesUploadUrlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: PostV1ServerlessFilesUploadUrlRequest, signal?: AbortSignal): Promise<boolean>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostV1ServerlessFilesUploadUrlRequest>;
           };
@@ -5499,7 +6177,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           uploadLocal: {
-            (request: PostV1ServerlessFilesUploadLocalRequest, signal?: AbortSignal): Promise<Json>;
+            (request: PostV1ServerlessFilesUploadLocalRequest, signal?: AbortSignal): Promise<boolean>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostV1ServerlessFilesUploadLocalRequest>;
           };
@@ -5514,7 +6192,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/sand-ai/magi-2/image-to-video/api
            */
           imageToVideo: {
-            (request: RunSandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunSandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunSandAiMagi2ImageToVideoRequest>;
             /** A recorded example. */
@@ -5525,7 +6203,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/sand-ai/magi-2/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunSandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunSandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunSandAiMagi2ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -5536,7 +6214,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/sand-ai/magi-2/text-to-video/api
            */
           textToVideo: {
-            (request: RunSandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunSandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunSandAiMagi2TextToVideoRequest>;
             /** A recorded example. */
@@ -5551,7 +6229,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/text-to-video/api
            */
           textToVideo: {
-            (request?: RunKlingV4TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingV4TextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4TextToVideoRequest>;
             /** A recorded example. */
@@ -5563,7 +6241,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/kling/v4/video-to-video/edit/api
              */
             edit: {
-              (request: RunKlingV4VideoToVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingV4VideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingV4VideoToVideoEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingV4VideoToVideoEditRequest>;
               /** A recorded example. */
@@ -5575,7 +6253,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunKlingV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -5586,7 +6264,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/image-to-video/api
            */
           imageToVideo: {
-            (request: RunKlingV4ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4ImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4ImageToVideoRequest>;
             /** A recorded example. */
@@ -5598,7 +6276,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/kling/v4/flash/image-to-video/api
              */
             imageToVideo: {
-              (request: RunKlingV4FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingV4FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingV4FlashImageToVideoRequest>;
               /** A recorded example. */
@@ -5609,7 +6287,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/kling/v4/flash/text-to-video/api
              */
             textToVideo: {
-              (request: RunKlingV4FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingV4FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingV4FlashTextToVideoRequest>;
               /** A recorded example. */
@@ -5620,7 +6298,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/kling/v4/flash/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunKlingV4FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingV4FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingV4FlashReferenceToVideoRequest>;
               /** A recorded example. */
@@ -5631,7 +6309,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/kling/v4/flash/video-to-video/api
              */
             videoToVideo: {
-              (request: RunKlingV4FlashVideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingV4FlashVideoToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashVideoToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingV4FlashVideoToVideoRequest>;
               /** A recorded example. */
@@ -5643,7 +6321,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/image-to-image/api
            */
           imageToImage: {
-            (request: RunKlingV4ImageToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4ImageToImageRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4ImageToImageRequest>;
             /** A recorded example. */
@@ -5654,7 +6332,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/long-image/api
            */
           longImage: {
-            (request: RunKlingV4LongImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4LongImageRequest, signal?: AbortSignal): Promise<FalKlingV4LongImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4LongImageRequest>;
             /** A recorded example. */
@@ -5665,7 +6343,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4/text-to-image/api
            */
           textToImage: {
-            (request: RunKlingV4TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4TextToImageRequest, signal?: AbortSignal): Promise<FalKlingV4TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4TextToImageRequest>;
             /** A recorded example. */
@@ -5678,7 +6356,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4.5-preview/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunKlingV4p5PreviewReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4p5PreviewReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4p5PreviewReferenceToVideoRequest>;
             /** A recorded example. */
@@ -5689,7 +6367,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4.5-preview/text-to-video/api
            */
           textToVideo: {
-            (request: RunKlingV4p5PreviewTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingV4p5PreviewTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4p5PreviewTextToVideoRequest>;
             /** A recorded example. */
@@ -5700,7 +6378,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/kling/v4.5-preview/image-to-video/api
            */
           imageToVideo: {
-            (request?: RunKlingV4p5PreviewImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingV4p5PreviewImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingV4p5PreviewImageToVideoRequest>;
             /** A recorded example. */
@@ -5715,7 +6393,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/v2/video-agent/api
            */
           videoAgent: {
-            (request: RunHeygenV2VideoAgentRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenV2VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV2VideoAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenV2VideoAgentRequest>;
             /** A recorded example. */
@@ -5727,7 +6405,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/heygen/v2/translate/speed/api
              */
             speed: {
-              (request: RunHeygenV2TranslateSpeedRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunHeygenV2TranslateSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslateSpeedResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunHeygenV2TranslateSpeedRequest>;
               /** A recorded example. */
@@ -5738,7 +6416,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/heygen/v2/translate/precision/api
              */
             precision: {
-              (request: RunHeygenV2TranslatePrecisionRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunHeygenV2TranslatePrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslatePrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunHeygenV2TranslatePrecisionRequest>;
               /** A recorded example. */
@@ -5752,7 +6430,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/v3/filler-word-removal/api
            */
           fillerWordRemoval: {
-            (request: RunHeygenV3FillerWordRemovalRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenV3FillerWordRemovalRequest, signal?: AbortSignal): Promise<FalHeygenV3FillerWordRemovalResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenV3FillerWordRemovalRequest>;
             /** A recorded example. */
@@ -5763,7 +6441,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/v3/video-agent/api
            */
           videoAgent: {
-            (request: RunHeygenV3VideoAgentRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenV3VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV3VideoAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenV3VideoAgentRequest>;
             /** A recorded example. */
@@ -5775,7 +6453,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/heygen/v3/lipsync/speed/api
              */
             speed: {
-              (request: RunHeygenV3LipsyncSpeedRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunHeygenV3LipsyncSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncSpeedResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunHeygenV3LipsyncSpeedRequest>;
               /** A recorded example. */
@@ -5786,7 +6464,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/heygen/v3/lipsync/precision/api
              */
             precision: {
-              (request: RunHeygenV3LipsyncPrecisionRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunHeygenV3LipsyncPrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncPrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunHeygenV3LipsyncPrecisionRequest>;
               /** A recorded example. */
@@ -5800,7 +6478,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/avatar5/digital-twin/api
            */
           digitalTwin: {
-            (request?: RunHeygenAvatar5DigitalTwinRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunHeygenAvatar5DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar5DigitalTwinResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenAvatar5DigitalTwinRequest>;
             /** A recorded example. */
@@ -5813,7 +6491,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/avatar4/digital-twin/api
            */
           digitalTwin: {
-            (request: RunHeygenAvatar4DigitalTwinRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenAvatar4DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4DigitalTwinResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenAvatar4DigitalTwinRequest>;
             /** A recorded example. */
@@ -5824,7 +6502,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/avatar4/image-to-video/api
            */
           imageToVideo: {
-            (request: RunHeygenAvatar4ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenAvatar4ImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenAvatar4ImageToVideoRequest>;
             /** A recorded example. */
@@ -5837,7 +6515,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/heygen/avatar3/digital-twin/api
            */
           digitalTwin: {
-            (request: RunHeygenAvatar3DigitalTwinRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenAvatar3DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar3DigitalTwinResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenAvatar3DigitalTwinRequest>;
             /** A recorded example. */
@@ -5850,7 +6528,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/heygen/heygen-video/text-to-video/api
            */
           textToVideo: {
-            (request: RunHeygenHeygenVideoTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenHeygenVideoTextToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenHeygenVideoTextToVideoRequest>;
             /** A recorded example. */
@@ -5861,7 +6539,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/heygen/heygen-video/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunHeygenHeygenVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenHeygenVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenHeygenVideoReferenceToVideoRequest>;
             /** A recorded example. */
@@ -5872,7 +6550,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/heygen/heygen-video/image-to-video/api
            */
           imageToVideo: {
-            (request: RunHeygenHeygenVideoImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenHeygenVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenHeygenVideoImageToVideoRequest>;
             /** A recorded example. */
@@ -5884,7 +6562,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/heygen/heygen-voice/api
          */
         heygenVoice: {
-          (request: RunHeygenHeygenVoiceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunHeygenHeygenVoiceRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunHeygenHeygenVoiceRequest>;
           /** A recorded example. */
@@ -5895,7 +6573,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/heygen/heygen-voice/turbo/api
            */
           turbo: {
-            (request: RunHeygenHeygenVoiceTurboRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHeygenHeygenVoiceTurboRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceTurboResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHeygenHeygenVoiceTurboRequest>;
             /** A recorded example. */
@@ -5910,7 +6588,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/pixverse/music-video/vibemv/api
            */
           vibemv: {
-            (request: RunPixverseMusicVideoVibemvRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunPixverseMusicVideoVibemvRequest, signal?: AbortSignal): Promise<FalPixverseMusicVideoVibemvResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunPixverseMusicVideoVibemvRequest>;
             /** A recorded example. */
@@ -5923,7 +6601,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/pixverse/v7/text-to-video/api
            */
           textToVideo: {
-            (request: RunPixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunPixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunPixverseV7TextToVideoRequest>;
             /** A recorded example. */
@@ -5934,7 +6612,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/pixverse/v7/image-to-video/api
            */
           imageToVideo: {
-            (request: RunPixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunPixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunPixverseV7ImageToVideoRequest>;
             /** A recorded example. */
@@ -5945,7 +6623,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/pixverse/v7/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunPixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunPixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunPixverseV7ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -5959,7 +6637,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/pixelcut/looping-video/api
          */
         loopingVideo: {
-          (request: RunPixelcutLoopingVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunPixelcutLoopingVideoRequest, signal?: AbortSignal): Promise<FalPixelcutLoopingVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunPixelcutLoopingVideoRequest>;
           /** A recorded example. */
@@ -5973,7 +6651,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openrouter/router/decisions/api
            */
           decisions: {
-            (request: RunOpenrouterRouterDecisionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenrouterRouterDecisionsRequest, signal?: AbortSignal): Promise<FalOpenrouterRouterDecisionsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenrouterRouterDecisionsRequest>;
             /** A recorded example. */
@@ -5987,7 +6665,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/veed/clean-audio/api
          */
         cleanAudio: {
-          (request: RunVeedCleanAudioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunVeedCleanAudioRequest, signal?: AbortSignal): Promise<FalVeedCleanAudioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunVeedCleanAudioRequest>;
           /** A recorded example. */
@@ -5999,7 +6677,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/fal-ai/flux-2-flex/api
        */
       flux2Flex: {
-        (request: RunFlux2FlexRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunFlux2FlexRequest, signal?: AbortSignal): Promise<FalFlux2FlexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunFlux2FlexRequest>;
         /** A recorded example. */
@@ -6012,7 +6690,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/krea/v3/edit/api
            */
           edit: {
-            (request: RunKreaV3EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKreaV3EditRequest, signal?: AbortSignal): Promise<FalKreaV3EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKreaV3EditRequest>;
             /** A recorded example. */
@@ -6023,7 +6701,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/krea/v3/text-to-image/api
            */
           textToImage: {
-            (request: RunKreaV3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKreaV3TextToImageRequest, signal?: AbortSignal): Promise<FalKreaV3TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKreaV3TextToImageRequest>;
             /** A recorded example. */
@@ -6037,7 +6715,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/kandinsky6-pro/image-to-video/api
          */
         imageToVideo: {
-          (request: RunKandinsky6ProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKandinsky6ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKandinsky6ProImageToVideoRequest>;
           /** A recorded example. */
@@ -6048,7 +6726,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/fal-ai/kandinsky6-pro/text-to-video/api
          */
         textToVideo: {
-          (request: RunKandinsky6ProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunKandinsky6ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunKandinsky6ProTextToVideoRequest>;
           /** A recorded example. */
@@ -6062,7 +6740,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/vidu/q4/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunViduQ4ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunViduQ4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunViduQ4ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -6073,7 +6751,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/vidu/q4/image-to-video/api
            */
           imageToVideo: {
-            (request: RunViduQ4ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunViduQ4ImageToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunViduQ4ImageToVideoRequest>;
             /** A recorded example. */
@@ -6087,7 +6765,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/api
          */
         textToImage: {
-          (request: RunNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3TextToImageRequest>;
           /** A recorded example. */
@@ -6098,7 +6776,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/edit/api
          */
         edit: {
-          (request: RunNanoBanana3EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3EditRequest, signal?: AbortSignal): Promise<FalNanoBanana3EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3EditRequest>;
           /** A recorded example. */
@@ -6109,7 +6787,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/upsample/api
          */
         upsample: {
-          (request: RunNanoBanana3UpsampleRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3UpsampleRequest, signal?: AbortSignal): Promise<FalNanoBanana3UpsampleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3UpsampleRequest>;
           /** A recorded example. */
@@ -6120,7 +6798,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/segment/api
          */
         segment: {
-          (request: RunNanoBanana3SegmentRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3SegmentRequest, signal?: AbortSignal): Promise<FalNanoBanana3SegmentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3SegmentRequest>;
           /** A recorded example. */
@@ -6131,7 +6809,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/layer-decomposition/api
          */
         layerDecomposition: {
-          (request: RunNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<FalNanoBanana3LayerDecompositionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3LayerDecompositionRequest>;
           /** A recorded example. */
@@ -6142,7 +6820,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/svg-layering/api
          */
         svgLayering: {
-          (request: RunNanoBanana3SvgLayeringRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3SvgLayeringRequest, signal?: AbortSignal): Promise<FalNanoBanana3SvgLayeringResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3SvgLayeringRequest>;
           /** A recorded example. */
@@ -6153,7 +6831,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/dense-perception/api
          */
         densePerception: {
-          (request: RunNanoBanana3DensePerceptionRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3DensePerceptionRequest, signal?: AbortSignal): Promise<FalNanoBanana3DensePerceptionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3DensePerceptionRequest>;
           /** A recorded example. */
@@ -6164,7 +6842,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-3/video-to-image/api
          */
         videoToImage: {
-          (request: RunNanoBanana3VideoToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana3VideoToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3VideoToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana3VideoToImageRequest>;
           /** A recorded example. */
@@ -6177,7 +6855,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-2.1/edit/api
          */
         edit: {
-          (request: RunNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana2p1EditRequest>;
           /** A recorded example. */
@@ -6188,7 +6866,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-2.1/api
          */
         textToImage: {
-          (request: RunNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana2p1TextToImageRequest>;
           /** A recorded example. */
@@ -6203,7 +6881,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/mureka/api/generate/lyrics/api
              */
             lyrics: {
-              (request: RunMurekaApiGenerateLyricsRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMurekaApiGenerateLyricsRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateLyricsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMurekaApiGenerateLyricsRequest>;
               /** A recorded example. */
@@ -6214,7 +6892,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/mureka/api/generate/instrumental/api
              */
             instrumental: {
-              (request?: RunMurekaApiGenerateInstrumentalRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunMurekaApiGenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateInstrumentalResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMurekaApiGenerateInstrumentalRequest>;
               /** A recorded example. */
@@ -6225,7 +6903,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/mureka/api/generate/song/api
              */
             song: {
-              (request?: RunMurekaApiGenerateSongRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunMurekaApiGenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateSongResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMurekaApiGenerateSongRequest>;
               /** A recorded example. */
@@ -6236,7 +6914,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/mureka/api/generate/podcast/api
              */
             podcast: {
-              (request: RunMurekaApiGeneratePodcastRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMurekaApiGeneratePodcastRequest, signal?: AbortSignal): Promise<FalMurekaApiGeneratePodcastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMurekaApiGeneratePodcastRequest>;
               /** A recorded example. */
@@ -6251,7 +6929,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/mureka/v9.6/generate/song/api
              */
             song: {
-              (request?: RunMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateSongResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMurekaV9p6GenerateSongRequest>;
               /** A recorded example. */
@@ -6262,7 +6940,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/mureka/v9.6/generate/instrumental/api
              */
             instrumental: {
-              (request?: RunMurekaV9p6GenerateInstrumentalRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunMurekaV9p6GenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateInstrumentalResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMurekaV9p6GenerateInstrumentalRequest>;
               /** A recorded example. */
@@ -6278,7 +6956,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mirelo-ai/sfx2.0/text-to-audio/api
            */
           textToAudio: {
-            (request: RunMireloAiSfx2p0TextToAudioRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMireloAiSfx2p0TextToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0TextToAudioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMireloAiSfx2p0TextToAudioRequest>;
             /** A recorded example. */
@@ -6289,7 +6967,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/api
            */
           videoToAudio: {
-            (request: RunMireloAiSfx2p0VideoToAudioRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMireloAiSfx2p0VideoToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToAudioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToAudioRequest>;
             /** A recorded example. */
@@ -6300,7 +6978,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/mirelo-ai/sfx2.0/video-to-video/api
            */
           videoToVideo: {
-            (request: RunMireloAiSfx2p0VideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMireloAiSfx2p0VideoToVideoRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToVideoRequest>;
             /** A recorded example. */
@@ -6313,7 +6991,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/fal-ai/marigold-v2/api
        */
       marigoldV2: {
-        (request: RunMarigoldV2Request, signal?: AbortSignal): Promise<Json>;
+        (request: RunMarigoldV2Request, signal?: AbortSignal): Promise<FalMarigoldV2Response>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunMarigoldV2Request>;
         /** A recorded example. */
@@ -6328,7 +7006,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/luma/agent/ray/v3.2/text-to-video/api
                */
               textToVideo: {
-                (request: RunLumaAgentRayV3p2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunLumaAgentRayV3p2TextToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2TextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunLumaAgentRayV3p2TextToVideoRequest>;
                 /** A recorded example. */
@@ -6339,7 +7017,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/luma/agent/ray/v3.2/image-to-video/api
                */
               imageToVideo: {
-                (request: RunLumaAgentRayV3p2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunLumaAgentRayV3p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunLumaAgentRayV3p2ImageToVideoRequest>;
                 /** A recorded example. */
@@ -6350,7 +7028,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/luma/agent/ray/v3.2/video-to-video/api
                */
               videoToVideo: {
-                (request: RunLumaAgentRayV3p2VideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunLumaAgentRayV3p2VideoToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2VideoToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunLumaAgentRayV3p2VideoToVideoRequest>;
                 /** A recorded example. */
@@ -6361,7 +7039,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/luma/agent/ray/v3.2/reframe/api
                */
               reframe: {
-                (request: RunLumaAgentRayV3p2ReframeRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunLumaAgentRayV3p2ReframeRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ReframeResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunLumaAgentRayV3p2ReframeRequest>;
                 /** A recorded example. */
@@ -6378,7 +7056,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/nvidia/cosmos-3-super/image-to-video/api
            */
           imageToVideo: {
-            (request: RunNvidiaCosmos3SuperImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunNvidiaCosmos3SuperImageToVideoRequest, signal?: AbortSignal): Promise<FalNvidiaCosmos3SuperImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunNvidiaCosmos3SuperImageToVideoRequest>;
             /** A recorded example. */
@@ -6393,7 +7071,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/microsoft/mai-image-2.7/edit/api
            */
           edit: {
-            (request: RunMicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMicrosoftMaiImage2p7EditRequest>;
             /** A recorded example. */
@@ -6404,7 +7082,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/microsoft/mai-image-2.7/text-to-image/api
            */
           textToImage: {
-            (request: RunMicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMicrosoftMaiImage2p7TextToImageRequest>;
             /** A recorded example. */
@@ -6416,7 +7094,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/microsoft/mai-image-2.7/flash/edit/api
              */
             edit: {
-              (request: RunMicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashEditRequest>;
               /** A recorded example. */
@@ -6427,7 +7105,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/microsoft/mai-image-2.7/flash/text-to-image/api
              */
             textToImage: {
-              (request: RunMicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashTextToImageRequest>;
               /** A recorded example. */
@@ -6441,7 +7119,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/microsoft/mai-transcribe-2/speech-to-text/api
            */
           speechToText: {
-            (request: RunMicrosoftMaiTranscribe2SpeechToTextRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMicrosoftMaiTranscribe2SpeechToTextRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiTranscribe2SpeechToTextResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMicrosoftMaiTranscribe2SpeechToTextRequest>;
             /** A recorded example. */
@@ -6455,7 +7133,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/openai/gpt-image-2/api
          */
         gptImage2: {
-          (request: RunOpenaiGptImage2Request, signal?: AbortSignal): Promise<Json>;
+          (request: RunOpenaiGptImage2Request, signal?: AbortSignal): Promise<FalOpenaiGptImage2Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunOpenaiGptImage2Request>;
           /** A recorded example. */
@@ -6466,7 +7144,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/openai/gpt-image-2/edit/api
            */
           edit: {
-            (request: RunOpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunOpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunOpenaiGptImage2EditRequest>;
             /** A recorded example. */
@@ -6480,7 +7158,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image/api
              */
             textToImage: {
-              (request: RunOpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareTextToImageRequest>;
               /** A recorded example. */
@@ -6491,7 +7169,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.5/flare/edit/api
              */
             edit: {
-              (request: RunOpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareEditRequest>;
               /** A recorded example. */
@@ -6504,7 +7182,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image/api
              */
             textToImage: {
-              (request: RunOpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstTextToImageRequest>;
               /** A recorded example. */
@@ -6515,7 +7193,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.5/sunburst/edit/api
              */
             edit: {
-              (request: RunOpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstEditRequest>;
               /** A recorded example. */
@@ -6530,7 +7208,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image/api
              */
             textToImage: {
-              (request: RunOpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstTextToImageRequest>;
               /** A recorded example. */
@@ -6541,7 +7219,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.6/sunburst/edit/api
              */
             edit: {
-              (request: RunOpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstEditRequest>;
               /** A recorded example. */
@@ -6554,7 +7232,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.6/flare/edit/api
              */
             edit: {
-              (request: RunOpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareEditRequest>;
               /** A recorded example. */
@@ -6565,7 +7243,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image/api
              */
             textToImage: {
-              (request: RunOpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunOpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareTextToImageRequest>;
               /** A recorded example. */
@@ -6581,7 +7259,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meta/muse-image/edit/api
            */
           edit: {
-            (request: RunMetaMuseImageEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMetaMuseImageEditRequest, signal?: AbortSignal): Promise<FalMetaMuseImageEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMetaMuseImageEditRequest>;
             /** A recorded example. */
@@ -6592,7 +7270,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meta/muse-image/text-to-image/api
            */
           textToImage: {
-            (request: RunMetaMuseImageTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMetaMuseImageTextToImageRequest, signal?: AbortSignal): Promise<FalMetaMuseImageTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMetaMuseImageTextToImageRequest>;
             /** A recorded example. */
@@ -6605,7 +7283,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meta/muse-video-2/text-to-video/api
            */
           textToVideo: {
-            (request: RunMetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMetaMuseVideo2TextToVideoRequest>;
             /** A recorded example. */
@@ -6616,7 +7294,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meta/muse-video-2/image-to-video/api
            */
           imageToVideo: {
-            (request: RunMetaMuseVideo2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMetaMuseVideo2ImageToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMetaMuseVideo2ImageToVideoRequest>;
             /** A recorded example. */
@@ -6627,7 +7305,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meta/muse-video-2/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunMetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMetaMuseVideo2ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -6638,7 +7316,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meta/muse-video-2/video-to-video/api
            */
           videoToVideo: {
-            (request: RunMetaMuseVideo2VideoToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMetaMuseVideo2VideoToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2VideoToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMetaMuseVideo2VideoToVideoRequest>;
             /** A recorded example. */
@@ -6649,7 +7327,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meta/muse-video-2/continue-video/api
            */
           continueVideo: {
-            (request: RunMetaMuseVideo2ContinueVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMetaMuseVideo2ContinueVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ContinueVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMetaMuseVideo2ContinueVideoRequest>;
             /** A recorded example. */
@@ -6664,7 +7342,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bria/fibo-2/edit/api
            */
           edit: {
-            (request: RunBriaFibo2EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBriaFibo2EditRequest, signal?: AbortSignal): Promise<FalBriaFibo2EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBriaFibo2EditRequest>;
             /** A recorded example. */
@@ -6675,7 +7353,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bria/fibo-2/generate/api
            */
           generate: {
-            (request?: RunBriaFibo2GenerateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBriaFibo2GenerateRequest, signal?: AbortSignal): Promise<FalBriaFibo2GenerateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBriaFibo2GenerateRequest>;
             /** A recorded example. */
@@ -6687,7 +7365,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/bria/guided-remove-background/api
          */
         guidedRemoveBackground: {
-          (request: RunBriaGuidedRemoveBackgroundRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBriaGuidedRemoveBackgroundRequest, signal?: AbortSignal): Promise<FalBriaGuidedRemoveBackgroundResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBriaGuidedRemoveBackgroundRequest>;
           /** A recorded example. */
@@ -6699,7 +7377,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bria/fibo-gen-1.5/text-to-image/api
            */
           textToImage: {
-            (request?: RunBriaFiboGen1p5TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBriaFiboGen1p5TextToImageRequest, signal?: AbortSignal): Promise<FalBriaFiboGen1p5TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBriaFiboGen1p5TextToImageRequest>;
             /** A recorded example. */
@@ -6712,7 +7390,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bria/fibo-edit-1.5/expand/api
            */
           expand: {
-            (request: RunBriaFiboEdit1p5ExpandRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBriaFiboEdit1p5ExpandRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ExpandResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBriaFiboEdit1p5ExpandRequest>;
             /** A recorded example. */
@@ -6723,7 +7401,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bria/fibo-edit-1.5/edit/api
            */
           edit: {
-            (request?: RunBriaFiboEdit1p5EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBriaFiboEdit1p5EditRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBriaFiboEdit1p5EditRequest>;
             /** A recorded example. */
@@ -6734,7 +7412,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bria/fibo-edit-1.5/product-holding/api
            */
           productHolding: {
-            (request: RunBriaFiboEdit1p5ProductHoldingRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBriaFiboEdit1p5ProductHoldingRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ProductHoldingResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBriaFiboEdit1p5ProductHoldingRequest>;
             /** A recorded example. */
@@ -6745,7 +7423,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bria/fibo-edit-1.5/virtual-try-on/api
            */
           virtualTryOn: {
-            (request: RunBriaFiboEdit1p5VirtualTryOnRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBriaFiboEdit1p5VirtualTryOnRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5VirtualTryOnResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBriaFiboEdit1p5VirtualTryOnRequest>;
             /** A recorded example. */
@@ -6761,7 +7439,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/recraft/v4.1/flash/text-to-image/api
              */
             textToImage: {
-              (request: RunRecraftV4p1FlashTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunRecraftV4p1FlashTextToImageRequest, signal?: AbortSignal): Promise<FalRecraftV4p1FlashTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunRecraftV4p1FlashTextToImageRequest>;
               /** A recorded example. */
@@ -6777,7 +7455,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/tripo3d/p2/image-to-3d/api
            */
           imageTo3d: {
-            (request: RunTripo3dP2ImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunTripo3dP2ImageTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2ImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunTripo3dP2ImageTo3dRequest>;
             /** A recorded example. */
@@ -6788,7 +7466,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/tripo3d/p2/text-to-3d/api
            */
           textTo3d: {
-            (request: RunTripo3dP2TextTo3dRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunTripo3dP2TextTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2TextTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunTripo3dP2TextTo3dRequest>;
             /** A recorded example. */
@@ -6802,7 +7480,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/lyria-3.5/api
          */
         lyria3p5: {
-          (request: RunGoogleLyria3p5Request, signal?: AbortSignal): Promise<Json>;
+          (request: RunGoogleLyria3p5Request, signal?: AbortSignal): Promise<FalGoogleLyria3p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGoogleLyria3p5Request>;
           /** A recorded example. */
@@ -6813,7 +7491,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-3.8-flash-lite-tts/api
          */
         gemini3p8FlashLiteTts: {
-          (request?: RunGoogleGemini3p8FlashLiteTtsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunGoogleGemini3p8FlashLiteTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashLiteTtsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGoogleGemini3p8FlashLiteTtsRequest>;
           /** A recorded example. */
@@ -6824,7 +7502,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-3.8-flash-tts/api
          */
         gemini3p8FlashTts: {
-          (request?: RunGoogleGemini3p8FlashTtsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: RunGoogleGemini3p8FlashTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashTtsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGoogleGemini3p8FlashTtsRequest>;
           /** A recorded example. */
@@ -6838,7 +7516,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/elevenlabs/music/v2/api
            */
           v2: {
-            (request?: RunElevenlabsMusicV2Request, signal?: AbortSignal): Promise<Json>;
+            (request?: RunElevenlabsMusicV2Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2Response>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunElevenlabsMusicV2Request>;
             /** A recorded example. */
@@ -6849,7 +7527,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/elevenlabs/music/v2.5/api
            */
           v2p5: {
-            (request?: RunElevenlabsMusicV2p5Request, signal?: AbortSignal): Promise<Json>;
+            (request?: RunElevenlabsMusicV2p5Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2p5Response>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunElevenlabsMusicV2p5Request>;
             /** A recorded example. */
@@ -6862,7 +7540,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/elevenlabs/tts/eleven-v4/api
            */
           elevenV4: {
-            (request: RunElevenlabsTtsElevenV4Request, signal?: AbortSignal): Promise<Json>;
+            (request: RunElevenlabsTtsElevenV4Request, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4Response>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunElevenlabsTtsElevenV4Request>;
             /** A recorded example. */
@@ -6873,7 +7551,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/elevenlabs/tts/eleven-v4-turbo/api
            */
           elevenV4Turbo: {
-            (request: RunElevenlabsTtsElevenV4TurboRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunElevenlabsTtsElevenV4TurboRequest, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4TurboResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunElevenlabsTtsElevenV4TurboRequest>;
             /** A recorded example. */
@@ -6888,7 +7566,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/ideogram/vector/image-to-vector/api
            */
           imageToVector: {
-            (request: RunIdeogramVectorImageToVectorRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunIdeogramVectorImageToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorImageToVectorResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunIdeogramVectorImageToVectorRequest>;
             /** A recorded example. */
@@ -6899,7 +7577,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/ideogram/vector/text-to-vector/api
            */
           textToVector: {
-            (request: RunIdeogramVectorTextToVectorRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunIdeogramVectorTextToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorTextToVectorResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunIdeogramVectorTextToVectorRequest>;
             /** A recorded example. */
@@ -6911,7 +7589,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/ideogram/v4.5/api
          */
         v4p5: {
-          (request: RunIdeogramV4p5Request, signal?: AbortSignal): Promise<Json>;
+          (request: RunIdeogramV4p5Request, signal?: AbortSignal): Promise<FalIdeogramV4p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunIdeogramV4p5Request>;
           /** A recorded example. */
@@ -6922,7 +7600,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/ideogram/v4.5/edit/api
            */
           edit: {
-            (request: RunIdeogramV4p5EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunIdeogramV4p5EditRequest, signal?: AbortSignal): Promise<FalIdeogramV4p5EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunIdeogramV4p5EditRequest>;
             /** A recorded example. */
@@ -6937,7 +7615,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/image-to-video/api
            */
           imageToVideo: {
-            (request: RunAlibabaHappyWanImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanImageToVideoRequest>;
             /** A recorded example. */
@@ -6948,7 +7626,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/edit-video/api
            */
           editVideo: {
-            (request: RunAlibabaHappyWanEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanEditVideoRequest>;
             /** A recorded example. */
@@ -6959,7 +7637,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/text-to-video/api
            */
           textToVideo: {
-            (request: RunAlibabaHappyWanTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanTextToVideoRequest>;
             /** A recorded example. */
@@ -6970,7 +7648,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunAlibabaHappyWanReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanReferenceToVideoRequest>;
             /** A recorded example. */
@@ -6981,7 +7659,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-wan/extend-video/api
            */
           extendVideo: {
-            (request: RunAlibabaHappyWanExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyWanExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyWanExtendVideoRequest>;
             /** A recorded example. */
@@ -6993,7 +7671,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/prime/image-to-video/api
              */
             imageToVideo: {
-              (request: RunAlibabaHappyWanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanPrimeImageToVideoRequest>;
               /** A recorded example. */
@@ -7004,7 +7682,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/prime/edit-video/api
              */
             editVideo: {
-              (request: RunAlibabaHappyWanPrimeEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanPrimeEditVideoRequest>;
               /** A recorded example. */
@@ -7015,7 +7693,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/prime/text-to-video/api
              */
             textToVideo: {
-              (request: RunAlibabaHappyWanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanPrimeTextToVideoRequest>;
               /** A recorded example. */
@@ -7026,7 +7704,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunAlibabaHappyWanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanPrimeReferenceToVideoRequest>;
               /** A recorded example. */
@@ -7037,7 +7715,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-wan/prime/extend-video/api
              */
             extendVideo: {
-              (request: RunAlibabaHappyWanPrimeExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyWanPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyWanPrimeExtendVideoRequest>;
               /** A recorded example. */
@@ -7051,7 +7729,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/alibaba/happy-wan/us/prime/image-to-video/api
                */
               imageToVideo: {
-                (request: RunAlibabaHappyWanUsPrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunAlibabaHappyWanUsPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeImageToVideoRequest>;
                 /** A recorded example. */
@@ -7062,7 +7740,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/alibaba/happy-wan/us/prime/edit-video/api
                */
               editVideo: {
-                (request: RunAlibabaHappyWanUsPrimeEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunAlibabaHappyWanUsPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeEditVideoRequest>;
                 /** A recorded example. */
@@ -7073,7 +7751,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/alibaba/happy-wan/us/prime/text-to-video/api
                */
               textToVideo: {
-                (request: RunAlibabaHappyWanUsPrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunAlibabaHappyWanUsPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeTextToVideoRequest>;
                 /** A recorded example. */
@@ -7084,7 +7762,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/alibaba/happy-wan/us/prime/reference-to-video/api
                */
               referenceToVideo: {
-                (request: RunAlibabaHappyWanUsPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunAlibabaHappyWanUsPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeReferenceToVideoRequest>;
                 /** A recorded example. */
@@ -7095,7 +7773,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/alibaba/happy-wan/us/prime/extend-video/api
                */
               extendVideo: {
-                (request: RunAlibabaHappyWanUsPrimeExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunAlibabaHappyWanUsPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeExtendVideoRequest>;
                 /** A recorded example. */
@@ -7111,7 +7789,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-horse/v1.1/text-to-video/api
              */
             textToVideo: {
-              (request: RunAlibabaHappyHorseV1p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyHorseV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1TextToVideoRequest>;
               /** A recorded example. */
@@ -7122,7 +7800,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-horse/v1.1/image-to-video/api
              */
             imageToVideo: {
-              (request: RunAlibabaHappyHorseV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyHorseV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ImageToVideoRequest>;
               /** A recorded example. */
@@ -7133,7 +7811,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/alibaba/happy-horse/v1.1/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunAlibabaHappyHorseV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunAlibabaHappyHorseV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ReferenceToVideoRequest>;
               /** A recorded example. */
@@ -7145,7 +7823,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-horse/video-edit/api
            */
           videoEdit: {
-            (request: RunAlibabaHappyHorseVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyHorseVideoEditRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseVideoEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyHorseVideoEditRequest>;
             /** A recorded example. */
@@ -7156,7 +7834,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-horse/text-to-video/api
            */
           textToVideo: {
-            (request: RunAlibabaHappyHorseTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyHorseTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyHorseTextToVideoRequest>;
             /** A recorded example. */
@@ -7167,7 +7845,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-horse/image-to-video/api
            */
           imageToVideo: {
-            (request: RunAlibabaHappyHorseImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyHorseImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyHorseImageToVideoRequest>;
             /** A recorded example. */
@@ -7178,7 +7856,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/happy-horse/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunAlibabaHappyHorseReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaHappyHorseReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaHappyHorseReferenceToVideoRequest>;
             /** A recorded example. */
@@ -7190,7 +7868,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/alibaba/qwen-audio-3-tts/api
          */
         qwenAudio3Tts: {
-          (request: RunAlibabaQwenAudio3TtsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunAlibabaQwenAudio3TtsRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3TtsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaQwenAudio3TtsRequest>;
           /** A recorded example. */
@@ -7202,7 +7880,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api
            */
           plus: {
-            (request: RunAlibabaQwenAudio3p1TtsPlusRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaQwenAudio3p1TtsPlusRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3p1TtsPlusResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaQwenAudio3p1TtsPlusRequest>;
             /** A recorded example. */
@@ -7215,7 +7893,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/wan-3.0/text-to-video/api
            */
           textToVideo: {
-            (request: RunAlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaWan3p0TextToVideoRequest>;
             /** A recorded example. */
@@ -7226,7 +7904,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/wan-3.0/image-to-video/api
            */
           imageToVideo: {
-            (request: RunAlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaWan3p0ImageToVideoRequest>;
             /** A recorded example. */
@@ -7237,7 +7915,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/wan-3.0/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunAlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunAlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaWan3p0ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -7250,7 +7928,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/wan-3.0-prime/text-to-video/api
            */
           textToVideo: {
-            (request: RunAlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaWan3p0PrimeTextToVideoRequest>;
             /** A recorded example. */
@@ -7261,7 +7939,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/wan-3.0-prime/image-to-video/api
            */
           imageToVideo: {
-            (request: RunAlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaWan3p0PrimeImageToVideoRequest>;
             /** A recorded example. */
@@ -7272,7 +7950,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/wan-3.0-prime/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunAlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunAlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaWan3p0PrimeReferenceToVideoRequest>;
             /** A recorded example. */
@@ -7285,7 +7963,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/qwen-image-3/text-to-image/api
            */
           textToImage: {
-            (request: RunAlibabaQwenImage3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaQwenImage3TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaQwenImage3TextToImageRequest>;
             /** A recorded example. */
@@ -7296,7 +7974,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/alibaba/qwen-image-3/edit/api
            */
           edit: {
-            (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaQwenImage3EditRequest>;
             /** A recorded example. */
@@ -7312,7 +7990,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image/api
              */
             editImage: {
-              (request: RunBlackforestlabsFlux3KleinEditImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3KleinEditImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageRequest>;
               /** A recorded example. */
@@ -7323,7 +8001,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image/lora/api
                */
               lora: {
-                (request: RunBlackforestlabsFlux3KleinEditImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBlackforestlabsFlux3KleinEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageLoraRequest>;
                 /** A recorded example. */
@@ -7335,7 +8013,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/klein/text-to-image/api
              */
             textToImage: {
-              (request: RunBlackforestlabsFlux3KleinTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3KleinTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageRequest>;
               /** A recorded example. */
@@ -7346,7 +8024,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/blackforestlabs/flux-3/klein/text-to-image/lora/api
                */
               lora: {
-                (request: RunBlackforestlabsFlux3KleinTextToImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBlackforestlabsFlux3KleinTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageLoraRequest>;
                 /** A recorded example. */
@@ -7360,7 +8038,7 @@ export type FalProvider = {
                  * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/edit-image/lora/api
                  */
                 lora: {
-                  (request: RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+                  (request: RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
                   readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest>;
                   /** A recorded example. */
@@ -7372,7 +8050,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/trainer/api
                */
               trainer: {
-                (request: RunBlackforestlabsFlux3KleinBaseTrainerRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBlackforestlabsFlux3KleinBaseTrainerRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerRequest>;
                 /** A recorded example. */
@@ -7383,7 +8061,7 @@ export type FalProvider = {
                  * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/trainer/edit/api
                  */
                 edit: {
-                  (request: RunBlackforestlabsFlux3KleinBaseTrainerEditRequest, signal?: AbortSignal): Promise<Json>;
+                  (request: RunBlackforestlabsFlux3KleinBaseTrainerEditRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
                   readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerEditRequest>;
                   /** A recorded example. */
@@ -7396,7 +8074,7 @@ export type FalProvider = {
                  * @see https://fal.ai/models/blackforestlabs/flux-3/klein/base/text-to-image/lora/api
                  */
                 lora: {
-                  (request: RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest, signal?: AbortSignal): Promise<Json>;
+                  (request: RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
                   readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest>;
                   /** A recorded example. */
@@ -7410,7 +8088,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/edit-video/api
            */
           editVideo: {
-            (request: RunBlackforestlabsFlux3EditVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3EditVideoRequest, signal?: AbortSignal): Promise<FalBlackforestlabsFlux3EditVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3EditVideoRequest>;
             /** A recorded example. */
@@ -7421,7 +8099,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/text-to-image/api
            */
           textToImage: {
-            (request: RunBlackforestlabsFlux3TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToImageRequest>;
             /** A recorded example. */
@@ -7432,7 +8110,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/edit-image/api
            */
           editImage: {
-            (request: RunBlackforestlabsFlux3EditImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3EditImageRequest, signal?: AbortSignal): Promise<FalFlux3EditImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3EditImageRequest>;
             /** A recorded example. */
@@ -7443,7 +8121,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/draft-enhance/api
            */
           draftEnhance: {
-            (request: RunBlackforestlabsFlux3DraftEnhanceRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3DraftEnhanceRequest, signal?: AbortSignal): Promise<FalFlux3DraftEnhanceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3DraftEnhanceRequest>;
             /** A recorded example. */
@@ -7454,7 +8132,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/extend-video/api
            */
           extendVideo: {
-            (request: RunBlackforestlabsFlux3ExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3ExtendVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoRequest>;
             /** A recorded example. */
@@ -7465,7 +8143,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/extend-video/draft/api
              */
             draft: {
-              (request: RunBlackforestlabsFlux3ExtendVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3ExtendVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ExtendVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoDraftRequest>;
               /** A recorded example. */
@@ -7477,7 +8155,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/first-last-frame-to-video/api
            */
           firstLastFrameToVideo: {
-            (request: RunBlackforestlabsFlux3FirstLastFrameToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3FirstLastFrameToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoRequest>;
             /** A recorded example. */
@@ -7488,7 +8166,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/first-last-frame-to-video/draft/api
              */
             draft: {
-              (request: RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3FirstLastFrameToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest>;
               /** A recorded example. */
@@ -7500,7 +8178,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBlackforestlabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoRequest>;
             /** A recorded example. */
@@ -7511,7 +8189,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/image-to-video/draft/api
              */
             draft: {
-              (request: RunBlackforestlabsFlux3ImageToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3ImageToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ImageToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoDraftRequest>;
               /** A recorded example. */
@@ -7523,7 +8201,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/keyframes-to-video/api
            */
           keyframesToVideo: {
-            (request: RunBlackforestlabsFlux3KeyframesToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3KeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoRequest>;
             /** A recorded example. */
@@ -7534,7 +8212,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/keyframes-to-video/draft/api
              */
             draft: {
-              (request: RunBlackforestlabsFlux3KeyframesToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3KeyframesToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3KeyframesToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoDraftRequest>;
               /** A recorded example. */
@@ -7546,7 +8224,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3/text-to-video/api
            */
           textToVideo: {
-            (request: RunBlackforestlabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoRequest>;
             /** A recorded example. */
@@ -7557,7 +8235,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3/text-to-video/draft/api
              */
             draft: {
-              (request: RunBlackforestlabsFlux3TextToVideoDraftRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3TextToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3TextToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoDraftRequest>;
               /** A recorded example. */
@@ -7571,7 +8249,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/edit-image/api
            */
           editImage: {
-            (request: RunBlackforestlabsFlux3p1EditImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1EditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1EditImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1EditImageRequest>;
             /** A recorded example. */
@@ -7583,7 +8261,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image/api
              */
             editImage: {
-              (request: RunBlackforestlabsFlux3p1FastEditImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3p1FastEditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastEditImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastEditImageRequest>;
               /** A recorded example. */
@@ -7594,7 +8272,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video/api
              */
             imageToVideo: {
-              (request: RunBlackforestlabsFlux3p1FastImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3p1FastImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastImageToVideoRequest>;
               /** A recorded example. */
@@ -7605,7 +8283,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunBlackforestlabsFlux3p1FastReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3p1FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastReferenceToVideoRequest>;
               /** A recorded example. */
@@ -7616,7 +8294,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
              */
             textToImage: {
-              (request: RunBlackforestlabsFlux3p1FastTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3p1FastTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToImageRequest>;
               /** A recorded example. */
@@ -7627,7 +8305,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video/api
              */
             textToVideo: {
-              (request: RunBlackforestlabsFlux3p1FastTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBlackforestlabsFlux3p1FastTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToVideoRequest>;
               /** A recorded example. */
@@ -7639,7 +8317,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBlackforestlabsFlux3p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ImageToVideoRequest>;
             /** A recorded example. */
@@ -7650,7 +8328,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunBlackforestlabsFlux3p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -7661,7 +8339,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image/api
            */
           textToImage: {
-            (request: RunBlackforestlabsFlux3p1TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToImageRequest>;
             /** A recorded example. */
@@ -7672,7 +8350,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3.1/text-to-video/api
            */
           textToVideo: {
-            (request: RunBlackforestlabsFlux3p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToVideoRequest>;
             /** A recorded example. */
@@ -7685,7 +8363,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3-max/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBlackforestlabsFlux3MaxImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxImageToVideoRequest>;
             /** A recorded example. */
@@ -7696,7 +8374,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3-max/keyframes-to-video/api
            */
           keyframesToVideo: {
-            (request: RunBlackforestlabsFlux3MaxKeyframesToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3MaxKeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxKeyframesToVideoRequest>;
             /** A recorded example. */
@@ -7707,7 +8385,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video/api
            */
           textToVideo: {
-            (request: RunBlackforestlabsFlux3MaxTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBlackforestlabsFlux3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxTextToVideoRequest>;
             /** A recorded example. */
@@ -7719,7 +8397,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/blackforestlabs/flux-video-upscale/api
          */
         fluxVideoUpscale: {
-          (request: RunBlackforestlabsFluxVideoUpscaleRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunBlackforestlabsFluxVideoUpscaleRequest, signal?: AbortSignal): Promise<FalFluxVideoUpscaleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunBlackforestlabsFluxVideoUpscaleRequest>;
           /** A recorded example. */
@@ -7734,7 +8412,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.0/us/text-to-video/api
              */
             textToVideo: {
-              (request: RunBytedanceSeedance2p0UsTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0UsTextToVideoRequest>;
               /** A recorded example. */
@@ -7745,7 +8423,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.0/us/image-to-video/api
              */
             imageToVideo: {
-              (request: RunBytedanceSeedance2p0UsImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0UsImageToVideoRequest>;
               /** A recorded example. */
@@ -7756,7 +8434,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.0/us/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunBytedanceSeedance2p0UsReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0UsReferenceToVideoRequest>;
               /** A recorded example. */
@@ -7768,7 +8446,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0ImageToVideoRequest>;
             /** A recorded example. */
@@ -7779,7 +8457,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0TextToVideoRequest>;
             /** A recorded example. */
@@ -7789,7 +8467,7 @@ export type FalProvider = {
            * `POST https://fal.run/bytedance/seedance-2.0/reference-to-video`
            */
           referenceToVideo: {
-            (request: RunBytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p0ReferenceToVideoRequest>;
           };
@@ -7799,7 +8477,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             imageToVideo: {
-              (request: RunBytedanceSeedance2p0FastImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0FastImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0FastImageToVideoRequest>;
               /** A recorded example. */
@@ -7810,7 +8488,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             textToVideo: {
-              (request: RunBytedanceSeedance2p0FastTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0FastTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0FastTextToVideoRequest>;
               /** A recorded example. */
@@ -7820,7 +8498,7 @@ export type FalProvider = {
              * `POST https://fal.run/bytedance/seedance-2.0/fast/reference-to-video`
              */
             referenceToVideo: {
-              (request: RunBytedanceSeedance2p0FastReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0FastReferenceToVideoRequest>;
             };
@@ -7831,7 +8509,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.0/mini/image-to-video/api
              */
             imageToVideo: {
-              (request: RunBytedanceSeedance2p0MiniImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0MiniImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniImageToVideoRequest>;
               /** A recorded example. */
@@ -7842,7 +8520,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.0/mini/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunBytedanceSeedance2p0MiniReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0MiniReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniReferenceToVideoRequest>;
               /** A recorded example. */
@@ -7853,7 +8531,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video/api
              */
             textToVideo: {
-              (request: RunBytedanceSeedance2p0MiniTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p0MiniTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniTextToVideoRequest>;
               /** A recorded example. */
@@ -7868,7 +8546,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video/api
              */
             textToVideo: {
-              (request: RunBytedanceSeedance2p5UsTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p5UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5UsTextToVideoRequest>;
               /** A recorded example. */
@@ -7879,7 +8557,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/us/image-to-video/api
              */
             imageToVideo: {
-              (request: RunBytedanceSeedance2p5UsImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p5UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5UsImageToVideoRequest>;
               /** A recorded example. */
@@ -7890,7 +8568,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/us/reference-to-video/api
              */
             referenceToVideo: {
-              (request?: RunBytedanceSeedance2p5UsReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunBytedanceSeedance2p5UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5UsReferenceToVideoRequest>;
               /** A recorded example. */
@@ -7902,7 +8580,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/bytedance/seedance-2.5/us/draft/complete/api
                */
               complete: {
-                (request: RunBytedanceSeedance2p5UsDraftCompleteRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedance2p5UsDraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsDraftCompleteResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedance2p5UsDraftCompleteRequest>;
               };
@@ -7914,7 +8592,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/draft/complete/api
              */
             complete: {
-              (request: RunBytedanceSeedance2p5DraftCompleteRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p5DraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5DraftCompleteResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5DraftCompleteRequest>;
               /** A recorded example. */
@@ -7927,7 +8605,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/flash/image-to-video/api
              */
             imageToVideo: {
-              (request: RunBytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashImageToVideoRequest>;
               /** A recorded example. */
@@ -7938,7 +8616,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/flash/reference-to-video/api
              */
             referenceToVideo: {
-              (request?: RunBytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunBytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashReferenceToVideoRequest>;
               /** A recorded example. */
@@ -7949,7 +8627,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.5/flash/text-to-video/api
              */
             textToVideo: {
-              (request: RunBytedanceSeedance2p5FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p5FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashTextToVideoRequest>;
               /** A recorded example. */
@@ -7961,7 +8639,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5ImageToVideoRequest>;
             /** A recorded example. */
@@ -7972,7 +8650,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunBytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -7983,7 +8661,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.5/text-to-video/api
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p5TextToVideoRequest>;
             /** A recorded example. */
@@ -7996,7 +8674,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.6/image-to-video/api
            */
           imageToVideo: {
-            (request: RunBytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p6ImageToVideoRequest>;
             /** A recorded example. */
@@ -8007,7 +8685,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api
            */
           referenceToVideo: {
-            (request?: RunBytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunBytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p6ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -8018,7 +8696,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/bytedance/seedance-2.6/text-to-video/api
            */
           textToVideo: {
-            (request: RunBytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunBytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunBytedanceSeedance2p6TextToVideoRequest>;
             /** A recorded example. */
@@ -8030,7 +8708,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.6/flash/image-to-video/api
              */
             imageToVideo: {
-              (request: RunBytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashImageToVideoRequest>;
               /** A recorded example. */
@@ -8041,7 +8719,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video/api
              */
             referenceToVideo: {
-              (request?: RunBytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunBytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashReferenceToVideoRequest>;
               /** A recorded example. */
@@ -8052,7 +8730,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedance-2.6/flash/text-to-video/api
              */
             textToVideo: {
-              (request: RunBytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashTextToVideoRequest>;
               /** A recorded example. */
@@ -8067,7 +8745,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/bytedance/seed-speech/tts/v2/api
              */
             v2: {
-              (request: RunBytedanceSeedSpeechTtsV2Request, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedSpeechTtsV2Request, signal?: AbortSignal): Promise<FalSeedSpeechTtsV2Response>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedSpeechTtsV2Request>;
               /** A recorded example. */
@@ -8083,7 +8761,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/bytedance/seedream/v5/flash/text-to-image/api
                */
               textToImage: {
-                (request: RunBytedanceSeedreamV5FlashTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5FlashTextToImageRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashTextToImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashTextToImageRequest>;
                 /** A recorded example. */
@@ -8094,7 +8772,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/bytedance/seedream/v5/flash/edit/api
                */
               edit: {
-                (request: RunBytedanceSeedreamV5FlashEditRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5FlashEditRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashEditRequest>;
                 /** A recorded example. */
@@ -8105,7 +8783,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/bytedance/seedream/v5/flash/layerize/api
                */
               layerize: {
-                (request: RunBytedanceSeedreamV5FlashLayerizeRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5FlashLayerizeRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashLayerizeResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashLayerizeRequest>;
                 /** A recorded example. */
@@ -8118,7 +8796,7 @@ export type FalProvider = {
                * @see https://docs.fal.ai
                */
               edit: {
-                (request: RunBytedanceSeedreamV5LiteEditRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5LiteEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteEditRequest>;
                 /** A recorded example. */
@@ -8129,7 +8807,7 @@ export type FalProvider = {
                * @see https://docs.fal.ai
                */
               textToImage: {
-                (request: RunBytedanceSeedreamV5LiteTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5LiteTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteTextToImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteTextToImageRequest>;
                 /** A recorded example. */
@@ -8142,7 +8820,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/bytedance/seedream/v5/pro/layerize/api
                */
               layerize: {
-                (request: RunBytedanceSeedreamV5ProLayerizeRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5ProLayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProLayerizeResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5ProLayerizeRequest>;
                 /** A recorded example. */
@@ -8153,7 +8831,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image/api
                */
               textToImage: {
-                (request: RunBytedanceSeedreamV5ProTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5ProTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProTextToImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5ProTextToImageRequest>;
                 /** A recorded example. */
@@ -8164,7 +8842,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/bytedance/seedream/v5/pro/edit/api
                */
               edit: {
-                (request: RunBytedanceSeedreamV5ProEditRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunBytedanceSeedreamV5ProEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunBytedanceSeedreamV5ProEditRequest>;
                 /** A recorded example. */
@@ -8178,7 +8856,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5.5/edit/api
              */
             edit: {
-              (request: RunBytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<FalSeedreamV55EditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5p5EditRequest>;
               /** A recorded example. */
@@ -8189,7 +8867,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5.5/layerize/api
              */
             layerize: {
-              (request: RunBytedanceSeedreamV5p5LayerizeRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5p5LayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV55LayerizeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5p5LayerizeRequest>;
               /** A recorded example. */
@@ -8200,7 +8878,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
              */
             textToImage: {
-              (request: RunBytedanceSeedreamV5p5TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunBytedanceSeedreamV5p5TextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV55TextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunBytedanceSeedreamV5p5TextToImageRequest>;
               /** A recorded example. */
@@ -8217,7 +8895,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3-max/lip-sync/image-to-video/api
              */
             imageToVideo: {
-              (request: RunMinimaxH3MaxLipSyncImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3MaxLipSyncImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxLipSyncImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3MaxLipSyncImageToVideoRequest>;
               /** A recorded example. */
@@ -8229,7 +8907,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/reframe-video/api
            */
           reframeVideo: {
-            (request: RunMinimaxH3MaxReframeVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxReframeVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReframeVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxReframeVideoRequest>;
             /** A recorded example. */
@@ -8240,7 +8918,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/relight/api
            */
           relight: {
-            (request: RunMinimaxH3MaxRelightRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxRelightRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRelightResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxRelightRequest>;
             /** A recorded example. */
@@ -8251,7 +8929,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/3d-to-video/api
            */
           threeDToVideo: {
-            (request: RunMinimaxH3MaxThreeDToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxThreeDToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxThreeDToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxThreeDToVideoRequest>;
             /** A recorded example. */
@@ -8262,7 +8940,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunMinimaxH3MaxReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxReferenceToVideoRequest>;
             /** A recorded example. */
@@ -8273,7 +8951,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/camera-controls/api
            */
           cameraControls: {
-            (request: RunMinimaxH3MaxCameraControlsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxCameraControlsRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxCameraControlsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxCameraControlsRequest>;
             /** A recorded example. */
@@ -8284,7 +8962,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/text-to-video/api
            */
           textToVideo: {
-            (request: RunMinimaxH3MaxTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxTextToVideoRequest>;
             /** A recorded example. */
@@ -8295,7 +8973,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/image-to-video/api
            */
           imageToVideo: {
-            (request: RunMinimaxH3MaxImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxImageToVideoRequest>;
             /** A recorded example. */
@@ -8306,7 +8984,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/extend-video/api
            */
           extendVideo: {
-            (request: RunMinimaxH3MaxExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxExtendVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxExtendVideoRequest>;
             /** A recorded example. */
@@ -8317,7 +8995,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/insert-video/api
            */
           insertVideo: {
-            (request: RunMinimaxH3MaxInsertVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxInsertVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxInsertVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxInsertVideoRequest>;
             /** A recorded example. */
@@ -8328,7 +9006,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max/recast/api
            */
           recast: {
-            (request: RunMinimaxH3MaxRecastRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxRecastRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRecastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxRecastRequest>;
             /** A recorded example. */
@@ -8341,7 +9019,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max-turbo/text-to-video/api
            */
           textToVideo: {
-            (request: RunMinimaxH3MaxTurboTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxTurboTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxTurboTextToVideoRequest>;
             /** A recorded example. */
@@ -8352,7 +9030,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max-turbo/image-to-video/api
            */
           imageToVideo: {
-            (request: RunMinimaxH3MaxTurboImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxTurboImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxTurboImageToVideoRequest>;
             /** A recorded example. */
@@ -8363,7 +9041,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max-turbo/extend-video/api
            */
           extendVideo: {
-            (request: RunMinimaxH3MaxTurboExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxTurboExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboExtendVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxTurboExtendVideoRequest>;
             /** A recorded example. */
@@ -8374,7 +9052,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3-max-turbo/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunMinimaxH3MaxTurboReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3MaxTurboReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3MaxTurboReferenceToVideoRequest>;
             /** A recorded example. */
@@ -8387,7 +9065,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/text-to-video/api
            */
           textToVideo: {
-            (request: RunMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3TextToVideoRequest>;
             /** A recorded example. */
@@ -8398,7 +9076,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3/text-to-video/lora/api
              */
             lora: {
-              (request: RunMinimaxH3TextToVideoLoraRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3TextToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3TextToVideoLoraRequest>;
               /** A recorded example. */
@@ -8410,7 +9088,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/image-to-video/api
            */
           imageToVideo: {
-            (request: RunMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3ImageToVideoRequest>;
             /** A recorded example. */
@@ -8421,7 +9099,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3/image-to-video/lora/api
              */
             lora: {
-              (request: RunMinimaxH3ImageToVideoLoraRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3ImageToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3ImageToVideoLoraRequest>;
               /** A recorded example. */
@@ -8433,7 +9111,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/minimax/h3/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -8444,7 +9122,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3/reference-to-video/lora/api
              */
             lora: {
-              (request: RunMinimaxH3ReferenceToVideoLoraRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3ReferenceToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoLoraRequest>;
               /** A recorded example. */
@@ -8457,7 +9135,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3/t2v/trainer/api
              */
             trainer: {
-              (request: RunMinimaxH3T2vTrainerRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3T2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3T2vTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3T2vTrainerRequest>;
               /** A recorded example. */
@@ -8470,7 +9148,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3/i2v/trainer/api
              */
             trainer: {
-              (request: RunMinimaxH3I2vTrainerRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3I2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3I2vTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3I2vTrainerRequest>;
               /** A recorded example. */
@@ -8483,7 +9161,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3/flf2v/trainer/api
              */
             trainer: {
-              (request: RunMinimaxH3Flf2vTrainerRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3Flf2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Flf2vTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3Flf2vTrainerRequest>;
               /** A recorded example. */
@@ -8496,7 +9174,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/minimax/h3/ref2va/trainer/api
              */
             trainer: {
-              (request: RunMinimaxH3Ref2vaTrainerRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunMinimaxH3Ref2vaTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Ref2vaTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunMinimaxH3Ref2vaTrainerRequest>;
               /** A recorded example. */
@@ -8509,7 +9187,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/minimax/music-3/api
          */
         music3: {
-          (request: RunMinimaxMusic3Request, signal?: AbortSignal): Promise<Json>;
+          (request: RunMinimaxMusic3Request, signal?: AbortSignal): Promise<FalMinimaxMusic3Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunMinimaxMusic3Request>;
           /** A recorded example. */
@@ -8522,7 +9200,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToImage: {
-          (request: RunNanoBananaProTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBananaProTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaProTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBananaProTextToImageRequest>;
           /** A recorded example. */
@@ -8533,7 +9211,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         edit: {
-          (request: RunNanoBananaProEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBananaProEditRequest, signal?: AbortSignal): Promise<FalNanoBananaProEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBananaProEditRequest>;
           /** A recorded example. */
@@ -8546,7 +9224,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToImage: {
-          (request: RunNanoBananaTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBananaTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBananaTextToImageRequest>;
           /** A recorded example. */
@@ -8557,7 +9235,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         edit: {
-          (request: RunNanoBananaEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBananaEditRequest, signal?: AbortSignal): Promise<FalNanoBananaEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBananaEditRequest>;
           /** A recorded example. */
@@ -8570,7 +9248,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToImage: {
-          (request: RunNanoBanana2TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana2TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana2TextToImageRequest>;
           /** A recorded example. */
@@ -8581,7 +9259,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         edit: {
-          (request: RunNanoBanana2EditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana2EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana2EditRequest>;
           /** A recorded example. */
@@ -8594,7 +9272,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-2-lite/api
          */
         textToImage: {
-          (request: RunNanoBanana2LiteTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana2LiteTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana2LiteTextToImageRequest>;
           /** A recorded example. */
@@ -8605,7 +9283,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/nano-banana-lite/edit/api
          */
         edit: {
-          (request: RunNanoBanana2LiteEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunNanoBanana2LiteEditRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunNanoBanana2LiteEditRequest>;
           /** A recorded example. */
@@ -8617,7 +9295,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/virtual-try-on/api
        */
       virtualTryOn: {
-        (request: RunVirtualTryOnRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunVirtualTryOnRequest, signal?: AbortSignal): Promise<FalVirtualTryOnResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunVirtualTryOnRequest>;
         /** A recorded example. */
@@ -8631,7 +9309,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/topaz/upscale/image/precision/api
              */
             precision: {
-              (request: RunTopazUpscaleImagePrecisionRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunTopazUpscaleImagePrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleImagePrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunTopazUpscaleImagePrecisionRequest>;
               /** A recorded example. */
@@ -8644,7 +9322,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/topaz/upscale/video/precision/api
              */
             precision: {
-              (request: RunTopazUpscaleVideoPrecisionRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunTopazUpscaleVideoPrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleVideoPrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunTopazUpscaleVideoPrecisionRequest>;
               /** A recorded example. */
@@ -8658,7 +9336,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/google/gemini-omni-flash/api
        */
       geminiOmniFlash: {
-        (request: RunGeminiOmniFlashRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunGeminiOmniFlashRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunGeminiOmniFlashRequest>;
         /** A recorded example. */
@@ -8670,7 +9348,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/text-to-video/api
            */
           textToVideo: {
-            (request: RunGeminiOmniFlashV1p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p1TextToVideoRequest>;
             /** A recorded example. */
@@ -8681,7 +9359,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/image-to-video/api
            */
           imageToVideo: {
-            (request: RunGeminiOmniFlashV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ImageToVideoRequest>;
             /** A recorded example. */
@@ -8692,7 +9370,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunGeminiOmniFlashV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -8703,7 +9381,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.1/edit/api
            */
           edit: {
-            (request: RunGeminiOmniFlashV1p1EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p1EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p1EditRequest>;
             /** A recorded example. */
@@ -8716,7 +9394,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/edit/api
            */
           edit: {
-            (request: RunGeminiOmniFlashV1p2EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p2EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p2EditRequest>;
             /** A recorded example. */
@@ -8727,7 +9405,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video/api
            */
           referenceToVideo: {
-            (request: RunGeminiOmniFlashV1p2ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ReferenceToVideoRequest>;
             /** A recorded example. */
@@ -8738,7 +9416,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/text-to-video/api
            */
           textToVideo: {
-            (request: RunGeminiOmniFlashV1p2TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p2TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p2TextToVideoRequest>;
             /** A recorded example. */
@@ -8749,7 +9427,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/image-to-video/api
            */
           imageToVideo: {
-            (request: RunGeminiOmniFlashV1p2ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ImageToVideoRequest>;
             /** A recorded example. */
@@ -8760,7 +9438,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/extend/api
            */
           extend: {
-            (request: RunGeminiOmniFlashV1p2ExtendRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p2ExtendRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ExtendResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ExtendRequest>;
             /** A recorded example. */
@@ -8771,7 +9449,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/google/gemini-omni-flash/v1.2/upscale/api
            */
           upscale: {
-            (request: RunGeminiOmniFlashV1p2UpscaleRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunGeminiOmniFlashV1p2UpscaleRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2UpscaleResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunGeminiOmniFlashV1p2UpscaleRequest>;
             /** A recorded example. */
@@ -8783,7 +9461,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/edit/api
          */
         edit: {
-          (request: RunGeminiOmniFlashEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashEditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashEditRequest>;
           /** A recorded example. */
@@ -8794,7 +9472,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/image-to-video/api
          */
         imageToVideo: {
-          (request: RunGeminiOmniFlashImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashImageToVideoRequest>;
           /** A recorded example. */
@@ -8805,7 +9483,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/google/gemini-omni-flash/reference-to-video/api
          */
         referenceToVideo: {
-          (request: RunGeminiOmniFlashReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunGeminiOmniFlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunGeminiOmniFlashReferenceToVideoRequest>;
           /** A recorded example. */
@@ -8817,7 +9495,7 @@ export type FalProvider = {
        * @see https://fal.ai/models/fal-ai/qwen-image/api
        */
       qwenImage: {
-        (request: RunQwenImageRequest, signal?: AbortSignal): Promise<Json>;
+        (request: RunQwenImageRequest, signal?: AbortSignal): Promise<FalQwenImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<RunQwenImageRequest>;
         /** A recorded example. */
@@ -8828,7 +9506,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         edit: {
-          (request: RunQwenImageEditRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunQwenImageEditRequest, signal?: AbortSignal): Promise<FalQwenImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunQwenImageEditRequest>;
           /** A recorded example. */
@@ -8844,7 +9522,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/video-to-video/reference/api
                */
               reference: {
-                (request: RunKlingVideoO3ProVideoToVideoReferenceRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunKlingVideoO3ProVideoToVideoReferenceRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoReferenceResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoReferenceRequest>;
                 /** A recorded example. */
@@ -8855,7 +9533,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/video-to-video/edit/api
                */
               edit: {
-                (request: RunKlingVideoO3ProVideoToVideoEditRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunKlingVideoO3ProVideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoEditRequest>;
                 /** A recorded example. */
@@ -8867,7 +9545,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/reference-to-video/api
              */
             referenceToVideo: {
-              (request?: RunKlingVideoO3ProReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunKlingVideoO3ProReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoO3ProReferenceToVideoRequest>;
               /** A recorded example. */
@@ -8878,7 +9556,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/image-to-video/api
              */
             imageToVideo: {
-              (request: RunKlingVideoO3ProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoO3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoO3ProImageToVideoRequest>;
               /** A recorded example. */
@@ -8889,7 +9567,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/o3/pro/text-to-video/api
              */
             textToVideo: {
-              (request?: RunKlingVideoO3ProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunKlingVideoO3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoO3ProTextToVideoRequest>;
               /** A recorded example. */
@@ -8902,7 +9580,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/fal-ai/kling-video/o3/standard/image-to-video/api
              */
             imageToVideo: {
-              (request: RunKlingVideoO3StandardImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoO3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3StandardImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoO3StandardImageToVideoRequest>;
               /** A recorded example. */
@@ -8918,7 +9596,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/pro/image-to-video/api
                */
               imageToVideo: {
-                (request: RunKlingVideoV3TurboProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunKlingVideoV3TurboProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunKlingVideoV3TurboProImageToVideoRequest>;
                 /** A recorded example. */
@@ -8929,7 +9607,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/pro/text-to-video/api
                */
               textToVideo: {
-                (request?: RunKlingVideoV3TurboProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request?: RunKlingVideoV3TurboProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProTextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunKlingVideoV3TurboProTextToVideoRequest>;
                 /** A recorded example. */
@@ -8942,7 +9620,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/standard/image-to-video/api
                */
               imageToVideo: {
-                (request: RunKlingVideoV3TurboStandardImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunKlingVideoV3TurboStandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunKlingVideoV3TurboStandardImageToVideoRequest>;
                 /** A recorded example. */
@@ -8953,7 +9631,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/fal-ai/kling-video/v3/turbo/standard/text-to-video/api
                */
               textToVideo: {
-                (request?: RunKlingVideoV3TurboStandardTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request?: RunKlingVideoV3TurboStandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardTextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunKlingVideoV3TurboStandardTextToVideoRequest>;
                 /** A recorded example. */
@@ -8967,7 +9645,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             imageToVideo: {
-              (request: RunKlingVideoV3ProImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoV3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3ProImageToVideoRequest>;
               /** A recorded example. */
@@ -8978,7 +9656,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             textToVideo: {
-              (request?: RunKlingVideoV3ProTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunKlingVideoV3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3ProTextToVideoRequest>;
               /** A recorded example. */
@@ -8991,7 +9669,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             imageToVideo: {
-              (request: RunKlingVideoV3StandardImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunKlingVideoV3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3StandardImageToVideoRequest>;
               /** A recorded example. */
@@ -9002,7 +9680,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             textToVideo: {
-              (request?: RunKlingVideoV3StandardTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: RunKlingVideoV3StandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunKlingVideoV3StandardTextToVideoRequest>;
               /** A recorded example. */
@@ -9016,7 +9694,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           imageToVideo: {
-            (request: RunKlingVideoO3p4kImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunKlingVideoO3p4kImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoO3p4kImageToVideoRequest>;
             /** A recorded example. */
@@ -9027,7 +9705,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           referenceToVideo: {
-            (request?: RunKlingVideoO3p4kReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingVideoO3p4kReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoO3p4kReferenceToVideoRequest>;
             /** A recorded example. */
@@ -9038,7 +9716,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToVideo: {
-            (request?: RunKlingVideoO3p4kTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunKlingVideoO3p4kTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunKlingVideoO3p4kTextToVideoRequest>;
             /** A recorded example. */
@@ -9053,7 +9731,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meshy/v6-lite/retexture/api
            */
           retexture: {
-            (request: RunMeshyV6LiteRetextureRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMeshyV6LiteRetextureRequest, signal?: AbortSignal): Promise<FalMeshyV6LiteRetextureResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMeshyV6LiteRetextureRequest>;
             /** A recorded example. */
@@ -9066,7 +9744,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meshy/v7.1/multi-image-to-3d/api
            */
           multiImageTo3d: {
-            (request: RunMeshyV7p1MultiImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMeshyV7p1MultiImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1MultiImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMeshyV7p1MultiImageTo3dRequest>;
             /** A recorded example. */
@@ -9077,7 +9755,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meshy/v7.1/image-to-3d/api
            */
           imageTo3d: {
-            (request: RunMeshyV7p1ImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMeshyV7p1ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1ImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMeshyV7p1ImageTo3dRequest>;
             /** A recorded example. */
@@ -9088,7 +9766,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meshy/v7.1/text-to-3d/api
            */
           textTo3d: {
-            (request: RunMeshyV7p1TextTo3dRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMeshyV7p1TextTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1TextTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMeshyV7p1TextTo3dRequest>;
             /** A recorded example. */
@@ -9101,7 +9779,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/meshy/v7/image-to-3d/api
            */
           imageTo3d: {
-            (request: RunMeshyV7ImageTo3dRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunMeshyV7ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7ImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunMeshyV7ImageTo3dRequest>;
             /** A recorded example. */
@@ -9117,7 +9795,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/lightricks/ltx-2.5/audio-to-video/fast/api
              */
             fast: {
-              (request: RunLightricksLtx2p5AudioToVideoFastRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLightricksLtx2p5AudioToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoFastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoFastRequest>;
               /** A recorded example. */
@@ -9128,7 +9806,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/lightricks/ltx-2.5/audio-to-video/pro/api
              */
             pro: {
-              (request: RunLightricksLtx2p5AudioToVideoProRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLightricksLtx2p5AudioToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoProResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoProRequest>;
               /** A recorded example. */
@@ -9141,7 +9819,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/lightricks/ltx-2.5/text-to-video/pro/api
              */
             pro: {
-              (request: RunLightricksLtx2p5TextToVideoProRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLightricksLtx2p5TextToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoProResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoProRequest>;
               /** A recorded example. */
@@ -9152,7 +9830,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast/api
              */
             fast: {
-              (request: RunLightricksLtx2p5TextToVideoFastRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLightricksLtx2p5TextToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoFastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoFastRequest>;
               /** A recorded example. */
@@ -9165,7 +9843,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/lightricks/ltx-2.5/image-to-video/pro/api
              */
             pro: {
-              (request: RunLightricksLtx2p5ImageToVideoProRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLightricksLtx2p5ImageToVideoProRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoProResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoProRequest>;
               /** A recorded example. */
@@ -9176,7 +9854,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/lightricks/ltx-2.5/image-to-video/fast/api
              */
             fast: {
-              (request: RunLightricksLtx2p5ImageToVideoFastRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunLightricksLtx2p5ImageToVideoFastRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoFastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoFastRequest>;
               /** A recorded example. */
@@ -9192,7 +9870,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           instructEdit: {
-            (request: RunHunyuanV3InstructEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunHunyuanV3InstructEditRequest, signal?: AbortSignal): Promise<FalHunyuanImageV3InstructEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunHunyuanV3InstructEditRequest>;
             /** A recorded example. */
@@ -9206,7 +9884,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         textToVideo: {
-          (request: RunVeo3p1TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunVeo3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunVeo3p1TextToVideoRequest>;
           /** A recorded example. */
@@ -9217,7 +9895,7 @@ export type FalProvider = {
          * @see https://docs.fal.ai
          */
         imageToVideo: {
-          (request: RunVeo3p1ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunVeo3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunVeo3p1ImageToVideoRequest>;
           /** A recorded example. */
@@ -9232,7 +9910,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             scribeV2: {
-              (request: RunFalAiElevenlabsSpeechToTextScribeV2Request, signal?: AbortSignal): Promise<Json>;
+              (request: RunFalAiElevenlabsSpeechToTextScribeV2Request, signal?: AbortSignal): Promise<FalElevenlabsSpeechToTextScribeV2Response>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunFalAiElevenlabsSpeechToTextScribeV2Request>;
               /** A recorded example. */
@@ -9244,7 +9922,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/elevenlabs/music/api
            */
           music: {
-            (request?: RunFalAiElevenlabsMusicRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: RunFalAiElevenlabsMusicRequest, signal?: AbortSignal): Promise<FalElevenlabsMusicResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunFalAiElevenlabsMusicRequest>;
             /** A recorded example. */
@@ -9257,7 +9935,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/lyria3/pro/api
            */
           pro: {
-            (request: RunFalAiLyria3ProRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunFalAiLyria3ProRequest, signal?: AbortSignal): Promise<FalLyria3ProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunFalAiLyria3ProRequest>;
             /** A recorded example. */
@@ -9270,7 +9948,7 @@ export type FalProvider = {
            * @see https://fal.ai/models/fal-ai/minimax-music/v2.5/api
            */
           v2p5: {
-            (request: RunFalAiMinimaxMusicV2p5Request, signal?: AbortSignal): Promise<Json>;
+            (request: RunFalAiMinimaxMusicV2p5Request, signal?: AbortSignal): Promise<FalMinimaxMusicV2p5Response>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunFalAiMinimaxMusicV2p5Request>;
             /** A recorded example. */
@@ -9285,7 +9963,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToImage: {
-            (request: RunWanV2p7TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7TextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7TextToImageRequest>;
             /** A recorded example. */
@@ -9296,7 +9974,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           edit: {
-            (request: RunWanV2p7EditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7EditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7EditRequest>;
             /** A recorded example. */
@@ -9307,7 +9985,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           textToVideo: {
-            (request: RunWanV2p7TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7TextToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7TextToVideoRequest>;
             /** A recorded example. */
@@ -9318,7 +9996,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           imageToVideo: {
-            (request: RunWanV2p7ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7ImageToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7ImageToVideoRequest>;
             /** A recorded example. */
@@ -9328,7 +10006,7 @@ export type FalProvider = {
            * `POST https://fal.run/fal-ai/wan/v2.7/reference-to-video`
            */
           referenceToVideo: {
-            (request: RunWanV2p7ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7ReferenceToVideoRequest>;
           };
@@ -9336,7 +10014,7 @@ export type FalProvider = {
            * `POST https://fal.run/fal-ai/wan/v2.7/edit-video`
            */
           editVideo: {
-            (request: RunWanV2p7EditVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunWanV2p7EditVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7EditVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunWanV2p7EditVideoRequest>;
           };
@@ -9346,7 +10024,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             textToImage: {
-              (request: RunWanV2p7ProTextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunWanV2p7ProTextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunWanV2p7ProTextToImageRequest>;
               /** A recorded example. */
@@ -9357,7 +10035,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             edit: {
-              (request: RunWanV2p7ProEditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunWanV2p7ProEditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunWanV2p7ProEditRequest>;
               /** A recorded example. */
@@ -9372,7 +10050,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/xai/grok-voice/api
          */
         grokVoice: {
-          (request: RunXaiGrokVoiceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunXaiGrokVoiceRequest, signal?: AbortSignal): Promise<FalXaiGrokVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunXaiGrokVoiceRequest>;
           /** A recorded example. */
@@ -9383,7 +10061,7 @@ export type FalProvider = {
          * @see https://fal.ai/models/xai/grok-imagine-image/api
          */
         grokImagineImage: {
-          (request: RunXaiGrokImagineImageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: RunXaiGrokImagineImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunXaiGrokImagineImageRequest>;
           /** A recorded example. */
@@ -9394,7 +10072,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           edit: {
-            (request: RunXaiGrokImagineImageEditRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineImageEditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineImageEditRequest>;
             /** A recorded example. */
@@ -9406,7 +10084,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/xai/grok-imagine-image/v2.0/text-to-image/api
              */
             textToImage: {
-              (request: RunXaiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunXaiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0TextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0TextToImageRequest>;
               /** A recorded example. */
@@ -9417,7 +10095,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/xai/grok-imagine-image/v2.0/edit/api
              */
             edit: {
-              (request: RunXaiGrokImagineImageV2p0EditRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunXaiGrokImagineImageV2p0EditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0EditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0EditRequest>;
               /** A recorded example. */
@@ -9431,7 +10109,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           imageToVideo: {
-            (request: RunXaiGrokImagineVideoImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineVideoImageToVideoRequest>;
             /** A recorded example. */
@@ -9442,7 +10120,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           referenceToVideo: {
-            (request: RunXaiGrokImagineVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineVideoReferenceToVideoRequest>;
             /** A recorded example. */
@@ -9453,7 +10131,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           extendVideo: {
-            (request: RunXaiGrokImagineVideoExtendVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineVideoExtendVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoExtendVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineVideoExtendVideoRequest>;
             /** A recorded example. */
@@ -9464,7 +10142,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           editVideo: {
-            (request: RunXaiGrokImagineVideoEditVideoRequest, signal?: AbortSignal): Promise<Json>;
+            (request: RunXaiGrokImagineVideoEditVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoEditVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunXaiGrokImagineVideoEditVideoRequest>;
             /** A recorded example. */
@@ -9476,7 +10154,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/image-to-video/api
              */
             imageToVideo: {
-              (request: RunXaiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunXaiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ImageToVideoRequest>;
               /** A recorded example. */
@@ -9487,7 +10165,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video/api
              */
             textToVideo: {
-              (request: RunXaiGrokImagineVideoV1p5TextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunXaiGrokImagineVideoV1p5TextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5TextToVideoRequest>;
               /** A recorded example. */
@@ -9499,7 +10177,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/lite/image-to-video/api
                */
               imageToVideo: {
-                (request: RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest>;
                 /** A recorded example. */
@@ -9510,7 +10188,7 @@ export type FalProvider = {
                * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/lite/text-to-video/api
                */
               textToVideo: {
-                (request: RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest, signal?: AbortSignal): Promise<Json>;
+                (request: RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteTextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest>;
                 /** A recorded example. */
@@ -9522,7 +10200,7 @@ export type FalProvider = {
              * @see https://fal.ai/models/xai/grok-imagine-video/v1.5/reference-to-video/api
              */
             referenceToVideo: {
-              (request: RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<Json>;
+              (request: RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest>;
               /** A recorded example. */
@@ -9541,7 +10219,7 @@ export type FalProvider = {
              * @see https://docs.fal.ai
              */
             stream: {
-              (request?: PostStreamV1ServerlessLogsStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<Json>>;
+              (request?: PostStreamV1ServerlessLogsStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<FalLogEntry>>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostStreamV1ServerlessLogsStreamRequest>;
             };
@@ -9559,7 +10237,7 @@ export type FalProvider = {
            * @see https://docs.fal.ai
            */
           payloads: {
-            (request: DeleteV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DeleteV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<FalDeletePayloadsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DeleteV1ModelsRequestsPayloadsRequest>;
           };

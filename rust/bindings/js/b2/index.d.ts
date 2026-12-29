@@ -11,6 +11,102 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  S3AbortMultipartUploadResponse,
+  S3CompleteMultipartUploadResponse,
+  S3CopyObjectResponse,
+  S3CreateBucketResponse,
+  S3CreateMultipartUploadResponse,
+  S3DeleteBucketConfigResponse,
+  S3DeleteBucketResponse,
+  S3DeleteObjectResponse,
+  S3DeleteObjectsResponse,
+  S3GetBucketAclResponse,
+  S3GetBucketConfigResponse,
+  S3GetBucketLocationResponse,
+  S3GetBucketVersioningResponse,
+  S3GetObjectAclResponse,
+  S3GetObjectLegalHoldResponse,
+  S3GetObjectLockConfigurationResponse,
+  S3GetObjectResponse,
+  S3GetObjectRetentionResponse,
+  S3GetObjectStreamResponse,
+  S3HeadBucketResponse,
+  S3HeadObjectResponse,
+  S3ListBucketsResponse,
+  S3ListMultipartUploadsResponse,
+  S3ListObjectVersionsResponse,
+  S3ListObjectsResponse,
+  S3ListObjectsV2Response,
+  S3ListPartsResponse,
+  S3PresignedUrl,
+  S3PutBucketAclResponse,
+  S3PutBucketConfigResponse,
+  S3PutObjectAclResponse,
+  S3PutObjectLegalHoldResponse,
+  S3PutObjectLockConfigurationResponse,
+  S3PutObjectResponse,
+  S3PutObjectRetentionResponse,
+  S3UploadPartCopyResponse,
+  S3UploadPartResponse,
+} from "./answers.js";
+export type {
+  S3AbortMultipartUploadResponse,
+  S3Bucket,
+  S3BucketConfigResponse,
+  S3ChecksumFields,
+  S3CommonPrefix,
+  S3CompleteMultipartUploadResponse,
+  S3CopyObjectResponse,
+  S3CreateBucketResponse,
+  S3CreateMultipartUploadResponse,
+  S3DeleteBucketConfigResponse,
+  S3DeleteBucketResponse,
+  S3DeleteObjectError,
+  S3DeleteObjectResponse,
+  S3DeleteObjectsResponse,
+  S3DeletedObject,
+  S3GetBucketAclResponse,
+  S3GetBucketConfigResponse,
+  S3GetBucketLocationResponse,
+  S3GetBucketVersioningResponse,
+  S3GetObjectAclResponse,
+  S3GetObjectLegalHoldResponse,
+  S3GetObjectLockConfigurationResponse,
+  S3GetObjectResponse,
+  S3GetObjectRetentionResponse,
+  S3GetObjectStreamResponse,
+  S3GetObjectXmlConfigResponse,
+  S3HeadBucketResponse,
+  S3HeadObjectResponse,
+  S3ListBucketsResponse,
+  S3ListMultipartUploadsResponse,
+  S3ListObjectVersionsResponse,
+  S3ListObjectsResponse,
+  S3ListObjectsV2Response,
+  S3ListPartsResponse,
+  S3MultipartUploadPart,
+  S3MultipartUploadSummary,
+  S3ObjectAclGrant,
+  S3ObjectAclGrantee,
+  S3ObjectConfigResponse,
+  S3ObjectDeleteMarker,
+  S3ObjectHeaders,
+  S3ObjectSummary,
+  S3ObjectVersion,
+  S3Owner,
+  S3PresignedUrl,
+  S3PutBucketAclResponse,
+  S3PutBucketConfigResponse,
+  S3PutObjectAclResponse,
+  S3PutObjectLegalHoldResponse,
+  S3PutObjectLockConfigurationResponse,
+  S3PutObjectResponse,
+  S3PutObjectRetentionResponse,
+  S3RestoreStatus,
+  S3UploadPartCopyResponse,
+  S3UploadPartResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -175,7 +271,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     create: {
-      (request: BucketsCreateRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsCreateRequest, signal?: AbortSignal): Promise<S3CreateBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsCreateRequest>;
     };
@@ -184,7 +280,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     del: {
-      (request: BucketsDelRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelRequest, signal?: AbortSignal): Promise<S3DeleteBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelRequest>;
     };
@@ -193,7 +289,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     delCors: {
-      (request: BucketsDelCorsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelCorsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelCorsRequest>;
     };
@@ -202,7 +298,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     delEncryption: {
-      (request: BucketsDelEncryptionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelEncryptionRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelEncryptionRequest>;
     };
@@ -211,7 +307,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getAcl: {
-      (request: BucketsGetAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetAclRequest, signal?: AbortSignal): Promise<S3GetBucketAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetAclRequest>;
     };
@@ -220,7 +316,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getCors: {
-      (request: BucketsGetCorsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetCorsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetCorsRequest>;
     };
@@ -229,7 +325,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getEncryption: {
-      (request: BucketsGetEncryptionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetEncryptionRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetEncryptionRequest>;
     };
@@ -238,7 +334,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getObjectLockConfiguration: {
-      (request: BucketsGetObjectLockConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetObjectLockConfigurationRequest, signal?: AbortSignal): Promise<S3GetObjectLockConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetObjectLockConfigurationRequest>;
     };
@@ -247,7 +343,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getVersioning: {
-      (request: BucketsGetVersioningRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetVersioningRequest, signal?: AbortSignal): Promise<S3GetBucketVersioningResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetVersioningRequest>;
     };
@@ -256,7 +352,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     head: {
-      (request: BucketsHeadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsHeadRequest, signal?: AbortSignal): Promise<S3HeadBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsHeadRequest>;
     };
@@ -265,7 +361,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     list: {
-      (request?: BucketsListRequest, signal?: AbortSignal): Promise<unknown>;
+      (request?: BucketsListRequest, signal?: AbortSignal): Promise<S3ListBucketsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsListRequest>;
     };
@@ -274,7 +370,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     location: {
-      (request: BucketsLocationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsLocationRequest, signal?: AbortSignal): Promise<S3GetBucketLocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsLocationRequest>;
     };
@@ -283,7 +379,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     putAcl: {
-      (request: BucketsPutAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutAclRequest, signal?: AbortSignal): Promise<S3PutBucketAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutAclRequest>;
     };
@@ -292,7 +388,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     putCors: {
-      (request: BucketsPutCorsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutCorsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutCorsRequest>;
     };
@@ -301,7 +397,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     putEncryption: {
-      (request: BucketsPutEncryptionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutEncryptionRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutEncryptionRequest>;
     };
@@ -310,7 +406,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     putObjectLockConfiguration: {
-      (request: BucketsPutObjectLockConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutObjectLockConfigurationRequest, signal?: AbortSignal): Promise<S3PutObjectLockConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutObjectLockConfigurationRequest>;
     };
@@ -321,7 +417,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     abortMultipartUpload: {
-      (request: ObjectsAbortMultipartUploadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsAbortMultipartUploadRequest, signal?: AbortSignal): Promise<S3AbortMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsAbortMultipartUploadRequest>;
     };
@@ -330,7 +426,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     completeMultipartUpload: {
-      (request: ObjectsCompleteMultipartUploadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsCompleteMultipartUploadRequest, signal?: AbortSignal): Promise<S3CompleteMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsCompleteMultipartUploadRequest>;
     };
@@ -339,7 +435,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     copy: {
-      (request: ObjectsCopyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsCopyRequest, signal?: AbortSignal): Promise<S3CopyObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsCopyRequest>;
     };
@@ -348,7 +444,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     createMultipartUpload: {
-      (request: ObjectsCreateMultipartUploadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsCreateMultipartUploadRequest, signal?: AbortSignal): Promise<S3CreateMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsCreateMultipartUploadRequest>;
     };
@@ -357,7 +453,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     del: {
-      (request: ObjectsDelRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsDelRequest, signal?: AbortSignal): Promise<S3DeleteObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsDelRequest>;
     };
@@ -366,7 +462,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     delMany: {
-      (request: ObjectsDelManyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsDelManyRequest, signal?: AbortSignal): Promise<S3DeleteObjectsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsDelManyRequest>;
     };
@@ -375,7 +471,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     get: {
-      (request: ObjectsGetRequest, signal?: AbortSignal): Promise<Download>;
+      (request: ObjectsGetRequest, signal?: AbortSignal): Promise<S3GetObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetRequest>;
     };
@@ -384,7 +480,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getAcl: {
-      (request: ObjectsGetAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetAclRequest, signal?: AbortSignal): Promise<S3GetObjectAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetAclRequest>;
     };
@@ -393,7 +489,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getLegalHold: {
-      (request: ObjectsGetLegalHoldRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetLegalHoldRequest, signal?: AbortSignal): Promise<S3GetObjectLegalHoldResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetLegalHoldRequest>;
     };
@@ -402,7 +498,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getRetention: {
-      (request: ObjectsGetRetentionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetRetentionRequest, signal?: AbortSignal): Promise<S3GetObjectRetentionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetRetentionRequest>;
     };
@@ -411,7 +507,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     getStream: {
-      (request: ObjectsGetStreamRequest, signal?: AbortSignal): Promise<Download>;
+      (request: ObjectsGetStreamRequest, signal?: AbortSignal): Promise<S3GetObjectStreamResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetStreamRequest>;
     };
@@ -420,7 +516,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     head: {
-      (request: ObjectsHeadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsHeadRequest, signal?: AbortSignal): Promise<S3HeadObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsHeadRequest>;
     };
@@ -429,7 +525,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     list: {
-      (request: ObjectsListRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListRequest, signal?: AbortSignal): Promise<S3ListObjectsV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListRequest>;
     };
@@ -438,7 +534,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     listLegacy: {
-      (request: ObjectsListLegacyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListLegacyRequest, signal?: AbortSignal): Promise<S3ListObjectsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListLegacyRequest>;
     };
@@ -447,7 +543,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     listMultipartUploads: {
-      (request: ObjectsListMultipartUploadsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListMultipartUploadsRequest, signal?: AbortSignal): Promise<S3ListMultipartUploadsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListMultipartUploadsRequest>;
     };
@@ -456,7 +552,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     listParts: {
-      (request: ObjectsListPartsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListPartsRequest, signal?: AbortSignal): Promise<S3ListPartsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListPartsRequest>;
     };
@@ -465,7 +561,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     listVersions: {
-      (request: ObjectsListVersionsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListVersionsRequest, signal?: AbortSignal): Promise<S3ListObjectVersionsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListVersionsRequest>;
     };
@@ -474,7 +570,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     put: {
-      (request: ObjectsPutRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutRequest, signal?: AbortSignal): Promise<S3PutObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutRequest>;
     };
@@ -483,7 +579,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     putAcl: {
-      (request: ObjectsPutAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutAclRequest, signal?: AbortSignal): Promise<S3PutObjectAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutAclRequest>;
     };
@@ -492,7 +588,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     putLegalHold: {
-      (request: ObjectsPutLegalHoldRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutLegalHoldRequest, signal?: AbortSignal): Promise<S3PutObjectLegalHoldResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutLegalHoldRequest>;
     };
@@ -501,7 +597,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     putRetention: {
-      (request: ObjectsPutRetentionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutRetentionRequest, signal?: AbortSignal): Promise<S3PutObjectRetentionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutRetentionRequest>;
     };
@@ -510,7 +606,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     uploadPart: {
-      (request: ObjectsUploadPartRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsUploadPartRequest, signal?: AbortSignal): Promise<S3UploadPartResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsUploadPartRequest>;
     };
@@ -519,7 +615,7 @@ export type B2Provider = {
      * @see https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api
      */
     uploadPartCopy: {
-      (request: ObjectsUploadPartCopyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsUploadPartCopyRequest, signal?: AbortSignal): Promise<S3UploadPartCopyResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsUploadPartCopyRequest>;
     };
@@ -530,7 +626,7 @@ export type B2Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     deleteObject: {
-      (request: PresignDeleteObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignDeleteObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignDeleteObjectRequest>;
     };
@@ -539,7 +635,7 @@ export type B2Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     getObject: {
-      (request: PresignGetObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignGetObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignGetObjectRequest>;
     };
@@ -548,7 +644,7 @@ export type B2Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     headObject: {
-      (request: PresignHeadObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignHeadObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignHeadObjectRequest>;
     };
@@ -557,7 +653,7 @@ export type B2Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     putObject: {
-      (request: PresignPutObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignPutObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignPutObjectRequest>;
     };

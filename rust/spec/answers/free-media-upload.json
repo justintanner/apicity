@@ -1,0 +1,23 @@
+{"answers":{
+"POST catbox.upload":[{"gives":"Promise<string>"}],
+"POST filebin.upload":[{"gives":"Promise<FilebinUploadResponse>"}],
+"POST gofile.upload":[{"gives":"Promise<GofileUploadResponse>"}],
+"POST litterbox.upload":[{"gives":"Promise<string>"}],
+"POST tempsh.upload":[{"gives":"Promise<string>"}],
+"POST tflink.upload":[{"gives":"Promise<TflinkUploadResponse>"}],
+"POST tmpfiles.api.v1.upload":[{"gives":"Promise<TmpfilesUploadResponse>"}],
+"POST uguu.upload":[{"gives":"Promise<UguuUploadResponse>"}]
+},
+"types":{
+"FilebinBin":"export interface FilebinBin {\n  id: string;\n  readonly: boolean;\n  bytes: number;\n  bytes_readable: string;\n  files: number;\n  updated_at: string;\n  created_at: string;\n  expired_at: string;\n}",
+"FilebinFile":"export interface FilebinFile {\n  filename: string;\n  \"content-type\": string;\n  bytes: number;\n  bytes_readable: string;\n  md5: string;\n  sha256: string;\n  updated_at: string;\n  created_at: string;\n}",
+"FilebinUploadResponse":"export interface FilebinUploadResponse {\n  bin: FilebinBin;\n  file: FilebinFile;\n}",
+"GofileUploadData":"export interface GofileUploadData {\n  id: string;\n  name: string;\n  parentFolder: string;\n  parentFolderCode: string;\n  downloadPage: string;\n  md5: string;\n  mimetype: string;\n  size: number;\n  type: string;\n  servers: string[];\n  createTime: number;\n  modTime: number;\n  guestToken: string;\n}",
+"GofileUploadResponse":"export interface GofileUploadResponse {\n  status: string;\n  data: GofileUploadData;\n}",
+"TflinkUploadResponse":"export interface TflinkUploadResponse {\n  fileName: string;\n  downloadLink: string;\n  downloadLinkEncoded: string;\n  size: number;\n  type: string;\n  uploadedTo: string;\n  storageBackend?: string;\n}",
+"TmpfilesUploadData":"export interface TmpfilesUploadData {\n  url: string;\n}",
+"TmpfilesUploadResponse":"export interface TmpfilesUploadResponse {\n  status: string;\n  data: TmpfilesUploadData;\n}",
+"UguuFileEntry":"export interface UguuFileEntry {\n  hash: string;\n  filename: string;\n  url: string;\n  size: number;\n  dupe: boolean;\n}",
+"UguuUploadResponse":"export interface UguuUploadResponse {\n  success: boolean;\n  files: UguuFileEntry[];\n}"
+},
+"inner":[]}

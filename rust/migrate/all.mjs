@@ -35,6 +35,7 @@ const STEPS = [
   { script: "beside-vectors" },
   { script: "schema-vectors" },
   { script: "surface" },
+  { script: "answers" },
   { script: "schema-documents" },
   { script: "session-vectors" },
   { script: "export-cost" },

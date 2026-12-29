@@ -11,6 +11,28 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  YouTubeChannelsListResponse,
+  YouTubeGetTranscriptResponse,
+  YouTubeGetVideoMetadataResponse,
+  YouTubeVideosInsertResponse,
+  YouTubeVideosListResponse,
+} from "./answers.js";
+export type {
+  YouTubeChannel,
+  YouTubeChannelSnippet,
+  YouTubeChannelsListResponse,
+  YouTubeGetTranscriptResponse,
+  YouTubeGetVideoMetadataResponse,
+  YouTubePageInfo,
+  YouTubeTranscriptSegment,
+  YouTubeVideo,
+  YouTubeVideoResource,
+  YouTubeVideoSnippet,
+  YouTubeVideoStatusResponse,
+  YouTubeVideosInsertResponse,
+  YouTubeVideosListResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -62,7 +84,7 @@ export type YouTubeProvider = {
      * @see https://developers.google.com/youtube/v3/docs/videos/list
      */
     list: {
-      (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+      (request?: Record<string, unknown>, signal?: AbortSignal): Promise<YouTubeVideosListResponse>;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -71,7 +93,7 @@ export type YouTubeProvider = {
      * @see https://developers.google.com/youtube/v3/docs/videos/insert
      */
     insert: {
-      (request: VideosInsertRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: VideosInsertRequest, signal?: AbortSignal): Promise<YouTubeVideosInsertResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<VideosInsertRequest>;
       /** A recorded example. */
@@ -84,7 +106,7 @@ export type YouTubeProvider = {
      * @see https://developers.google.com/youtube/v3/docs/channels/list
      */
     list: {
-      (request: ChannelsListRequest, signal?: AbortSignal): Promise<Json>;
+      (request: ChannelsListRequest, signal?: AbortSignal): Promise<YouTubeChannelsListResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ChannelsListRequest>;
       /** A recorded example. */
@@ -97,7 +119,7 @@ export type YouTubeProvider = {
      * @see https://github.com/jdepoix/youtube-transcript-api
      */
     get: {
-      (request: TranscriptsGetRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: TranscriptsGetRequest, signal?: AbortSignal): Promise<YouTubeGetTranscriptResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<TranscriptsGetRequest>;
     };
@@ -107,7 +129,7 @@ export type YouTubeProvider = {
    * @see https://developers.google.com/youtube/player_parameters
    */
   videoMetadata: {
-    (request: VideoMetadataRequest, signal?: AbortSignal): Promise<unknown>;
+    (request: VideoMetadataRequest, signal?: AbortSignal): Promise<YouTubeGetVideoMetadataResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<VideoMetadataRequest>;
     /** A recorded example. */

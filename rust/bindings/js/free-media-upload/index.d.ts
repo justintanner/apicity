@@ -11,6 +11,25 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  FilebinUploadResponse,
+  GofileUploadResponse,
+  TflinkUploadResponse,
+  TmpfilesUploadResponse,
+  UguuUploadResponse,
+} from "./answers.js";
+export type {
+  FilebinBin,
+  FilebinFile,
+  FilebinUploadResponse,
+  GofileUploadData,
+  GofileUploadResponse,
+  TflinkUploadResponse,
+  TmpfilesUploadData,
+  TmpfilesUploadResponse,
+  UguuFileEntry,
+  UguuUploadResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -84,7 +103,7 @@ export type FreeMediaUploadProvider = {
          * @see https://tmpfiles.org/
          */
         upload: {
-          (request: TmpfilesApiV1UploadRequest, signal?: AbortSignal): Promise<Json>;
+          (request: TmpfilesApiV1UploadRequest, signal?: AbortSignal): Promise<TmpfilesUploadResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<TmpfilesApiV1UploadRequest>;
         };
@@ -97,7 +116,7 @@ export type FreeMediaUploadProvider = {
      * @see https://uguu.se/
      */
     upload: {
-      (request: UguuUploadRequest, signal?: AbortSignal): Promise<Json>;
+      (request: UguuUploadRequest, signal?: AbortSignal): Promise<UguuUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UguuUploadRequest>;
     };
@@ -130,7 +149,7 @@ export type FreeMediaUploadProvider = {
      * @see https://gofile.io/api
      */
     upload: {
-      (request: GofileUploadRequest, signal?: AbortSignal): Promise<Json>;
+      (request: GofileUploadRequest, signal?: AbortSignal): Promise<GofileUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GofileUploadRequest>;
     };
@@ -141,7 +160,7 @@ export type FreeMediaUploadProvider = {
      * @see https://filebin.net/
      */
     upload: {
-      (request: FilebinUploadRequest, signal?: AbortSignal): Promise<Json>;
+      (request: FilebinUploadRequest, signal?: AbortSignal): Promise<FilebinUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilebinUploadRequest>;
     };
@@ -163,7 +182,7 @@ export type FreeMediaUploadProvider = {
      * @see https://tmpfile.link/
      */
     upload: {
-      (request: TflinkUploadRequest, signal?: AbortSignal): Promise<Json>;
+      (request: TflinkUploadRequest, signal?: AbortSignal): Promise<TflinkUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<TflinkUploadRequest>;
     };

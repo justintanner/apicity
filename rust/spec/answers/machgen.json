@@ -1,0 +1,24 @@
+{"answers":{
+"POST api.v0.generate":[{"gives":"Promise<MachGenGenerateResponse>"}],
+"GET api.v0.tasks":[{"gives":"Promise<MachGenTaskStatusResponse>"}],
+"GET api.v0.tasks.billing":[{"gives":"Promise<MachGenTaskBillingResponse>"}],
+"GET api.v0.assets":[{"gives":"Promise<ArrayBuffer>"}],
+"POST api.v0.upscale.quote":[{"gives":"Promise<MachGenUpscaleQuoteResponse>"}],
+"POST api.v0.adapters.create":[{"gives":"Promise<MachGenAdapterUpload>"}],
+"POST api.v0.adapters.commit":[{"gives":"Promise<MachGenAdapterUpload>"}],
+"GET api.v0.adapters.retrieve":[{"gives":"Promise<MachGenAdapterUpload>"}],
+"GET api.v0.adapters.list":[{"gives":"Promise<MachGenAdapterList>"}],
+"DELETE api.v0.adapters.del":[{"gives":"Promise<MachGenAdapterDeleteResponse>"}],
+"POST api.v0.upload":[{"gives":"Promise<MachGenUploadResponse>"}]
+},
+"types":{
+"MachGenAdapterDeleteResponse":"/** What deleting a custom LoRA answers; a repeat answers the same. */\n/** What deleting a custom LoRA answers; a repeat answers the same. */\nexport interface MachGenAdapterDeleteResponse {\n  adapter: string;\n  status: \"deleted\";\n  [key: string]: unknown;\n}",
+"MachGenAdapterList":"/** Every custom LoRA on the account, and the storage they use. */\n/** Every custom LoRA on the account, and the storage they use. */\nexport interface MachGenAdapterList {\n  /** Rows carry no `upload_url` or `chunk_size`. */\n  adapters: MachGenAdapterUpload[];\n  used_bytes: number;\n  /** 15000000000 (15 GB) when read 2026-11-11. */\n  max_bytes: number;\n  used_count: number;\n  /** 100 when read 2026-11-11. */\n  max_count: number;\n  [key: string]: unknown;\n}",
+"MachGenAdapterUpload":"/**\n * A custom-LoRA upload, as reserve, commit and retrieve answer it. Commit, and\n * retrieve of a ready LoRA, leave out `expires_at`, `chunk_size` and\n * `upload_url` (read 2026-11-11).\n */\n/**\n * A custom-LoRA upload, as reserve, commit and retrieve answer it. Commit, and\n * retrieve of a ready LoRA, leave out `expires_at`, `chunk_size` and\n * `upload_url` (read 2026-11-11).\n */\nexport interface MachGenAdapterUpload {\n  /** The LoRA's id: `up-` and hex, derived from the file and both configs. */\n  adapter: string;\n  model: string;\n  /** `pending` until committed; a pending upload expires after 7 days. */\n  status: \"pending\" | \"ready\";\n  size_bytes: number;\n  /** Unix seconds. */\n  created_at: number;\n  /** Unix seconds; when a pending upload expires. */\n  expires_at?: number | null;\n  /** Resumable uploads send pieces in multiples of this many bytes. */\n  chunk_size?: number;\n  /**\n   * One-time URL that takes the weights by PUT for 7 days. Anyone holding it\n   * can write the file. `null` once the file has arrived.\n   */\n  upload_url?: string | null;\n  [key: string]: unknown;\n}",
+"MachGenGenerateResponse":"export interface MachGenGenerateResponse {\n  task_id: string;\n  /**\n   * Present when `n > 1` submits independent image tasks; poll each ID\n   * separately through `api.v0.tasks` and `api.v0.tasks.billing`. `task_id`\n   * identifies the first task.\n   */\n  task_ids?: string[];\n  [key: string]: unknown;\n}",
+"MachGenTaskBillingResponse":"/** Micro-USD amounts; a failed or cancelled task is refunded and reports 0. */\n/** Micro-USD amounts; a failed or cancelled task is refunded and reports 0. */\nexport interface MachGenTaskBillingResponse {\n  task_id: string;\n  generation_cost_micros: number;\n  generation_credit_micros: number;\n  net_cost_micros: number;\n  [key: string]: unknown;\n}",
+"MachGenTaskStatusResponse":"export interface MachGenTaskStatusResponse {\n  task_id: string;\n  status: \"PENDING\" | \"RUNNING\" | \"COMPLETED\" | \"FAILED\";\n  metadata: Record<string, unknown>;\n  task_output?: {\n    image?: string;\n    video?: string;\n    /** T2S and T2D. */\n    audio?: string;\n    [key: string]: unknown;\n  } | null;\n  error_msg?: string | null;\n  moderation?: Record<string, unknown> | null;\n  generation_time_secs?: number | null;\n  active_generation_time_secs?: number | null;\n  upload_time_secs?: number | null;\n  queue_time_secs?: number | null;\n  execution_provider?: string | null;\n  overflow_converted?: boolean;\n  [key: string]: unknown;\n}",
+"MachGenUploadResponse":"export interface MachGenUploadResponse {\n  artifact_path: string;\n  duration_secs?: number | null;\n  fps?: number | null;\n  frame_count?: number | null;\n  [key: string]: unknown;\n}",
+"MachGenUpscaleQuoteResponse":"/** The price an upscale would bill, in micro-USD. */\n/** The price an upscale would bill, in micro-USD. */\nexport interface MachGenUpscaleQuoteResponse {\n  cost_micros: number;\n  [key: string]: unknown;\n}"
+},
+"inner":[]}

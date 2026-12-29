@@ -78,9 +78,11 @@ APICITY_TEST_ROUND=1 cargo test --release -p apicity-cli --test grammar \
 node bindings/js/test/vectors.test.mjs     # the same vectors in JavaScript
 ```
 
-`bindings/js/test` has four more: `cost`, `har`, `sessions` and `members`. The
-tests of the command lines run the TypeScript ones beside them, so build the
-packages first (`pnpm install && pnpm run build` at the root).
+`bindings/js/test` has five more: `cost`, `har`, `sessions`, `members` and
+`answers`. The last holds every answer type of the `.d.ts` files against the
+packages' own, and `npx tsc -p rust/bindings/js/tsconfig.json` compiles them.
+It and the tests of the command lines need the TypeScript packages, so build
+those first (`pnpm install && pnpm run build` at the root).
 
 The project's own vitest suite also runs on the generated JavaScript in place
 of the packages:
@@ -134,8 +136,8 @@ In the JavaScript clients:
 - `.schema` is not a zod object. It has `parse`, `safeParse`, `shape`,
   `options`, `element` and `unwrap()` and writes its JSON Schema, but it cannot
   be extended or handed to zod.
-- Answers are typed as `Json` or `unknown`, where the packages declare most of
-  them.
+- Answers have the types the packages declare, under the same names. The
+  events of WebSocket sessions do not: they are objects with unknown fields.
 - A missing key or a bad base URL is an error at the first call. Four packages
   (alibaba, kimicoding, telegram, zaicoding) refuse to make the client, and so
   does telegram for a timeout that is not above 0.

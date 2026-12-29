@@ -15,6 +15,200 @@ import type {
   OpenAiLiveSessionOptions,
 } from "./realtime.js";
 import type * as zod from "./zod.js";
+import type {
+  OpenAiBatch,
+  OpenAiBatchListResponse,
+  OpenAiChatResponse,
+  OpenAiCheckpointPermissionCreateResponse,
+  OpenAiCheckpointPermissionDeleteResponse,
+  OpenAiCheckpointPermissionListResponse,
+  OpenAiCodexUsageResponse,
+  OpenAiCompletionResponse,
+  OpenAiContainer,
+  OpenAiConversation,
+  OpenAiConversationRetrieveResponse,
+  OpenAiEmbeddingResponse,
+  OpenAiEval,
+  OpenAiFile,
+  OpenAiFileDeleteResponse,
+  OpenAiFileListResponse,
+  OpenAiFineTuningJob,
+  OpenAiFineTuningJobCheckpointListResponse,
+  OpenAiFineTuningJobEventListResponse,
+  OpenAiFineTuningJobListResponse,
+  OpenAiImageEditResponse,
+  OpenAiImageGenerationResponse,
+  OpenAiLiveSessionCreateResponse,
+  OpenAiModel,
+  OpenAiModelDeleteResponse,
+  OpenAiModelListResponse,
+  OpenAiModerationResponse,
+  OpenAiOrganizationCostsResponse,
+  OpenAiOrganizationProject,
+  OpenAiOrganizationProjectListResponse,
+  OpenAiOrganizationUsageResponse,
+  OpenAiProjectRateLimitListResponse,
+  OpenAiRealtimeCallResponse,
+  OpenAiRealtimeClientSecretResponse,
+  OpenAiResponseCompactResponse,
+  OpenAiResponseDeleteResponse,
+  OpenAiResponseInputItemsResponse,
+  OpenAiResponseInputTokensResponse,
+  OpenAiResponseResponse,
+  OpenAiStoredCompletionDeleteResponse,
+  OpenAiStoredCompletionListResponse,
+  OpenAiStoredCompletionMessageListResponse,
+  OpenAiTranscribeResponse,
+  OpenAiTranslateResponse,
+  OpenAiUpload,
+  OpenAiVectorStore,
+  OpenAiVectorStoreFile,
+  OpenAiVectorStoreFileListResponse,
+  OpenAiVectorStoreListResponse,
+  OpenAiVectorStoreSearchResponse,
+} from "./answers.js";
+export type {
+  OpenAiBatch,
+  OpenAiBatchError,
+  OpenAiBatchErrors,
+  OpenAiBatchListResponse,
+  OpenAiBatchRequestCounts,
+  OpenAiChatChoice,
+  OpenAiChatResponse,
+  OpenAiCheckpointPermission,
+  OpenAiCheckpointPermissionCreateResponse,
+  OpenAiCheckpointPermissionDeleteResponse,
+  OpenAiCheckpointPermissionListResponse,
+  OpenAiCodexAdditionalRateLimit,
+  OpenAiCodexCredits,
+  OpenAiCodexRateLimit,
+  OpenAiCodexRateLimitReachedType,
+  OpenAiCodexRateLimitResetCredits,
+  OpenAiCodexUsageResponse,
+  OpenAiCodexUsageWindow,
+  OpenAiCompletionChoice,
+  OpenAiCompletionLogprobs,
+  OpenAiCompletionPromptTokensDetails,
+  OpenAiCompletionResponse,
+  OpenAiCompletionTokensDetails,
+  OpenAiCompletionUsage,
+  OpenAiContainer,
+  OpenAiContainerExpiresAfter,
+  OpenAiContainerMemoryLimit,
+  OpenAiContainerResponseNetworkPolicy,
+  OpenAiConversation,
+  OpenAiConversationRetrieveResponse,
+  OpenAiEmbeddingData,
+  OpenAiEmbeddingResponse,
+  OpenAiEmbeddingUsage,
+  OpenAiEval,
+  OpenAiEvalGrader,
+  OpenAiEvalResolvedCustomDataSourceConfig,
+  OpenAiEvalResolvedDataSourceConfig,
+  OpenAiEvalResolvedLogsDataSourceConfig,
+  OpenAiEvalResolvedStoredCompletionsDataSourceConfig,
+  OpenAiEvalTestingCriterion,
+  OpenAiFile,
+  OpenAiFileDeleteResponse,
+  OpenAiFileListResponse,
+  OpenAiFineTuningCheckpointMetrics,
+  OpenAiFineTuningHyperparameters,
+  OpenAiFineTuningIntegration,
+  OpenAiFineTuningJob,
+  OpenAiFineTuningJobCheckpoint,
+  OpenAiFineTuningJobCheckpointListResponse,
+  OpenAiFineTuningJobError,
+  OpenAiFineTuningJobEvent,
+  OpenAiFineTuningJobEventListResponse,
+  OpenAiFineTuningJobListResponse,
+  OpenAiFineTuningMethod,
+  OpenAiGeneratedImage,
+  OpenAiImageData,
+  OpenAiImageEditResponse,
+  OpenAiImageEditUsage,
+  OpenAiImageGenerationResponse,
+  OpenAiImageGenerationUsage,
+  OpenAiLiveSessionCreateResponse,
+  OpenAiLiveSipTransportResponse,
+  OpenAiLiveWebrtcTransportResponse,
+  OpenAiModel,
+  OpenAiModelDeleteResponse,
+  OpenAiModelListResponse,
+  OpenAiModerationCategories,
+  OpenAiModerationCategoryAppliedInputTypes,
+  OpenAiModerationCategoryScores,
+  OpenAiModerationResponse,
+  OpenAiModerationResult,
+  OpenAiOrganizationCostAmount,
+  OpenAiOrganizationCostsBucket,
+  OpenAiOrganizationCostsResponse,
+  OpenAiOrganizationCostsResult,
+  OpenAiOrganizationProject,
+  OpenAiOrganizationProjectListResponse,
+  OpenAiOrganizationUsageBucket,
+  OpenAiOrganizationUsageResponse,
+  OpenAiOrganizationUsageResult,
+  OpenAiProjectRateLimit,
+  OpenAiProjectRateLimitListResponse,
+  OpenAiRealtimeCallResponse,
+  OpenAiRealtimeClientSecretResponse,
+  OpenAiRealtimeSessionResponse,
+  OpenAiRealtimeTranscriptionSessionResponse,
+  OpenAiResponseAccessPrograms,
+  OpenAiResponseAnnotation,
+  OpenAiResponseCompactResponse,
+  OpenAiResponseCompactionItem,
+  OpenAiResponseDeleteResponse,
+  OpenAiResponseFileSearchCallItem,
+  OpenAiResponseFileSearchResult,
+  OpenAiResponseFunctionCallItem,
+  OpenAiResponseImageGenToolUsage,
+  OpenAiResponseImageOptions,
+  OpenAiResponseInputItem,
+  OpenAiResponseInputItemsResponse,
+  OpenAiResponseInputTokensResponse,
+  OpenAiResponseInputTransformation,
+  OpenAiResponseModeration,
+  OpenAiResponseModerationError,
+  OpenAiResponseModerationOutcome,
+  OpenAiResponseModerationResult,
+  OpenAiResponseOutputContent,
+  OpenAiResponseOutputItem,
+  OpenAiResponseOutputMessage,
+  OpenAiResponseOutputText,
+  OpenAiResponseReasoning,
+  OpenAiResponseReasoningItem,
+  OpenAiResponseRefusal,
+  OpenAiResponseResponse,
+  OpenAiResponseResponseReasoning,
+  OpenAiResponseToolUsage,
+  OpenAiResponseUsage,
+  OpenAiResponseWebSearchCallItem,
+  OpenAiStoredCompletionDeleteResponse,
+  OpenAiStoredCompletionListResponse,
+  OpenAiStoredCompletionMessage,
+  OpenAiStoredCompletionMessageListResponse,
+  OpenAiToolCall,
+  OpenAiTranscribeResponse,
+  OpenAiTranscriptionDurationUsage,
+  OpenAiTranscriptionLanguage,
+  OpenAiTranscriptionTokenUsage,
+  OpenAiTranscriptionUsage,
+  OpenAiTranslateResponse,
+  OpenAiUpload,
+  OpenAiUsage,
+  OpenAiVectorStore,
+  OpenAiVectorStoreChunkingStrategy,
+  OpenAiVectorStoreExpirationPolicy,
+  OpenAiVectorStoreFile,
+  OpenAiVectorStoreFileCounts,
+  OpenAiVectorStoreFileLastError,
+  OpenAiVectorStoreFileListResponse,
+  OpenAiVectorStoreListResponse,
+  OpenAiVectorStoreSearchResponse,
+  OpenAiVectorStoreSearchResult,
+  OpenAiVectorStoreSearchResultContentBlock,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -179,7 +373,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference/completions/create
        */
       completions: {
-        (request: PostV1CompletionsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1CompletionsRequest, signal?: AbortSignal): Promise<OpenAiCompletionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1CompletionsRequest>;
         /** A recorded example. */
@@ -191,8 +385,8 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         completions: {
-          (request: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
-          (id: string, request?: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<OpenAiChatResponse>;
+          (id: string, request?: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<OpenAiChatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ChatCompletionsRequest>;
           /** A recorded example. */
@@ -216,7 +410,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         transcriptions: {
-          (request: PostV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<OpenAiTranscribeResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1AudioTranscriptionsRequest>;
         };
@@ -225,7 +419,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         translations: {
-          (request: PostV1AudioTranslationsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1AudioTranslationsRequest, signal?: AbortSignal): Promise<OpenAiTranslateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1AudioTranslationsRequest>;
         };
@@ -235,7 +429,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       embeddings: {
-        (request: PostV1EmbeddingsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1EmbeddingsRequest, signal?: AbortSignal): Promise<OpenAiEmbeddingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1EmbeddingsRequest>;
         /** A recorded example. */
@@ -247,7 +441,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         generations: {
-          (request: PostV1ImagesGenerationsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ImagesGenerationsRequest, signal?: AbortSignal): Promise<OpenAiImageGenerationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ImagesGenerationsRequest>;
           /** A recorded example. */
@@ -258,7 +452,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         edits: {
-          (request: PostV1ImagesEditsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ImagesEditsRequest, signal?: AbortSignal): Promise<OpenAiImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ImagesEditsRequest>;
         };
@@ -267,7 +461,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         variations: {
-          (request: PostV1ImagesVariationsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ImagesVariationsRequest, signal?: AbortSignal): Promise<OpenAiImageGenerationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ImagesVariationsRequest>;
         };
@@ -277,7 +471,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       files: {
-        (request: PostV1FilesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1FilesRequest, signal?: AbortSignal): Promise<OpenAiFile>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1FilesRequest>;
       };
@@ -286,7 +480,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference/containers/createContainers
        */
       containers: {
-        (request: PostV1ContainersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1ContainersRequest, signal?: AbortSignal): Promise<OpenAiContainer>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1ContainersRequest>;
         /** A recorded example. */
@@ -297,7 +491,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference/uploads/create
        */
       uploads: {
-        (request: PostV1UploadsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1UploadsRequest, signal?: AbortSignal): Promise<OpenAiUpload>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1UploadsRequest>;
         /** A recorded example. */
@@ -308,7 +502,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       moderations: {
-        (request: PostV1ModerationsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1ModerationsRequest, signal?: AbortSignal): Promise<OpenAiModerationResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1ModerationsRequest>;
         /** A recorded example. */
@@ -319,7 +513,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       responses: {
-        (request: PostV1ResponsesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1ResponsesRequest, signal?: AbortSignal): Promise<OpenAiResponseResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1ResponsesRequest>;
         /** A recorded example. */
@@ -330,7 +524,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         compact: {
-          (request: PostV1ResponsesCompactRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1ResponsesCompactRequest, signal?: AbortSignal): Promise<OpenAiResponseCompactResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ResponsesCompactRequest>;
           /** A recorded example. */
@@ -341,7 +535,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         inputTokens: {
-          (request?: PostV1ResponsesInputTokensRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: PostV1ResponsesInputTokensRequest, signal?: AbortSignal): Promise<OpenAiResponseInputTokensResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1ResponsesInputTokensRequest>;
           /** A recorded example. */
@@ -352,7 +546,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         cancel: {
-          (id: string, signal?: AbortSignal): Promise<Json>;
+          (id: string, signal?: AbortSignal): Promise<OpenAiResponseResponse>;
         };
       };
       /**
@@ -360,7 +554,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference/evals/create
        */
       evals: {
-        (request: PostV1EvalsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1EvalsRequest, signal?: AbortSignal): Promise<OpenAiEval>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1EvalsRequest>;
         /** A recorded example. */
@@ -371,7 +565,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       conversations: {
-        (request?: PostV1ConversationsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: PostV1ConversationsRequest, signal?: AbortSignal): Promise<OpenAiConversation>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1ConversationsRequest>;
         /** A recorded example. */
@@ -383,7 +577,7 @@ export type OpenAiProvider = {
          * @see https://developers.openai.com/api/docs/guides/voice-webrtc
          */
         calls: {
-          (request: PostV1RealtimeCallsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1RealtimeCallsRequest, signal?: AbortSignal): Promise<OpenAiRealtimeCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1RealtimeCallsRequest>;
         } & {
@@ -402,7 +596,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference/realtime-sessions/create-client-secret
          */
         clientSecrets: {
-          (request?: PostV1RealtimeClientSecretsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: PostV1RealtimeClientSecretsRequest, signal?: AbortSignal): Promise<OpenAiRealtimeClientSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1RealtimeClientSecretsRequest>;
           /** A recorded example. */
@@ -415,7 +609,7 @@ export type OpenAiProvider = {
          * @see https://developers.openai.com/api/reference/resources/live/methods/create
          */
         sessions: {
-          (request: PostV1LiveSessionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1LiveSessionsRequest, signal?: AbortSignal): Promise<OpenAiLiveSessionCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1LiveSessionsRequest>;
           /** A recorded example. */
@@ -427,7 +621,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference/vector-stores/create
        */
       vectorStores: {
-        (request?: PostV1VectorStoresRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: PostV1VectorStoresRequest, signal?: AbortSignal): Promise<OpenAiVectorStore>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1VectorStoresRequest>;
         /** A recorded example. */
@@ -438,7 +632,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference/vector-stores-files/createFile
          */
         files: {
-          (vectorStoreId: string, request: PostV1VectorStoresFilesRequest, signal?: AbortSignal): Promise<Json>;
+          (vectorStoreId: string, request: PostV1VectorStoresFilesRequest, signal?: AbortSignal): Promise<OpenAiVectorStoreFile>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1VectorStoresFilesRequest>;
           /** A recorded example. */
@@ -449,7 +643,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference/vector-stores/search
          */
         search: {
-          (vectorStoreId: string, request: PostV1VectorStoresSearchRequest, signal?: AbortSignal): Promise<Json>;
+          (vectorStoreId: string, request: PostV1VectorStoresSearchRequest, signal?: AbortSignal): Promise<OpenAiVectorStoreSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1VectorStoresSearchRequest>;
           /** A recorded example. */
@@ -461,7 +655,7 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       batches: {
-        (request: PostV1BatchesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1BatchesRequest, signal?: AbortSignal): Promise<OpenAiBatch>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1BatchesRequest>;
       } & {
@@ -470,7 +664,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         cancel: {
-          (id: string, signal?: AbortSignal): Promise<Json>;
+          (id: string, signal?: AbortSignal): Promise<OpenAiBatch>;
         };
       };
       fineTuning: {
@@ -479,7 +673,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         jobs: {
-          (request: PostV1FineTuningJobsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1FineTuningJobsRequest, signal?: AbortSignal): Promise<OpenAiFineTuningJob>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1FineTuningJobsRequest>;
         } & {
@@ -488,21 +682,21 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference
            */
           cancel: {
-            (id: string, signal?: AbortSignal): Promise<Json>;
+            (id: string, signal?: AbortSignal): Promise<OpenAiFineTuningJob>;
           };
           /**
            * `POST https://api.openai.com/v1/fine_tuning/jobs/{id}/pause`
            * @see https://platform.openai.com/docs/api-reference
            */
           pause: {
-            (id: string, signal?: AbortSignal): Promise<Json>;
+            (id: string, signal?: AbortSignal): Promise<OpenAiFineTuningJob>;
           };
           /**
            * `POST https://api.openai.com/v1/fine_tuning/jobs/{id}/resume`
            * @see https://platform.openai.com/docs/api-reference
            */
           resume: {
-            (id: string, signal?: AbortSignal): Promise<Json>;
+            (id: string, signal?: AbortSignal): Promise<OpenAiFineTuningJob>;
           };
         };
         checkpoints: {
@@ -511,7 +705,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference
            */
           permissions: {
-            (checkpoint: string, request: PostV1FineTuningCheckpointsPermissionsRequest, signal?: AbortSignal): Promise<Json>;
+            (checkpoint: string, request: PostV1FineTuningCheckpointsPermissionsRequest, signal?: AbortSignal): Promise<OpenAiCheckpointPermissionCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostV1FineTuningCheckpointsPermissionsRequest>;
           };
@@ -527,8 +721,8 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         completions: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiStoredCompletionListResponse>;
+          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiChatResponse>;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -537,7 +731,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference
            */
           messages: {
-            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiStoredCompletionMessageListResponse>;
           };
         };
       };
@@ -546,8 +740,8 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       files: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiFileListResponse>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiFile>;
       } & {
         /**
          * `GET https://api.openai.com/v1/files/{id}/content`
@@ -562,22 +756,22 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       models: {
-        (signal?: AbortSignal): Promise<Json>;
-        (id: string, signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<OpenAiModelListResponse>;
+        (id: string, signal?: AbortSignal): Promise<OpenAiModel>;
       };
       /**
        * `GET https://api.openai.com/v1/responses/{id}`
        * @see https://platform.openai.com/docs/api-reference
        */
       responses: {
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiResponseResponse>;
       } & {
         /**
          * `GET https://api.openai.com/v1/responses/{id}/input_items`
          * @see https://platform.openai.com/docs/api-reference
          */
         inputItems: {
-          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiResponseInputItemsResponse>;
         };
       };
       conversations: {
@@ -586,7 +780,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference/conversations/retrieve
          */
         retrieve: {
-          (conversationId: string, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, signal?: AbortSignal): Promise<OpenAiConversationRetrieveResponse>;
         };
       };
       /**
@@ -594,8 +788,8 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       batches: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiBatchListResponse>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiBatch>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -606,7 +800,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           completions: {
-            (request: GetV1OrganizationUsageCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageCompletionsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageCompletionsRequest>;
           };
@@ -615,7 +809,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           embeddings: {
-            (request: GetV1OrganizationUsageEmbeddingsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageEmbeddingsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageEmbeddingsRequest>;
           };
@@ -624,7 +818,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           moderations: {
-            (request: GetV1OrganizationUsageModerationsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageModerationsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageModerationsRequest>;
           };
@@ -633,7 +827,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           images: {
-            (request: GetV1OrganizationUsageImagesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageImagesRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageImagesRequest>;
           };
@@ -642,7 +836,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           audioSpeeches: {
-            (request: GetV1OrganizationUsageAudioSpeechesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageAudioSpeechesRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageAudioSpeechesRequest>;
           };
@@ -651,7 +845,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           audioTranscriptions: {
-            (request: GetV1OrganizationUsageAudioTranscriptionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageAudioTranscriptionsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageAudioTranscriptionsRequest>;
           };
@@ -660,7 +854,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           vectorStores: {
-            (request: GetV1OrganizationUsageVectorStoresRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageVectorStoresRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageVectorStoresRequest>;
           };
@@ -669,7 +863,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/usage
            */
           codeInterpreterSessions: {
-            (request: GetV1OrganizationUsageCodeInterpreterSessionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: GetV1OrganizationUsageCodeInterpreterSessionsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationUsageCodeInterpreterSessionsRequest>;
           };
@@ -679,7 +873,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference/usage
          */
         costs: {
-          (request: GetV1OrganizationCostsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: GetV1OrganizationCostsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationCostsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1OrganizationCostsRequest>;
         };
@@ -688,8 +882,8 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference/projects
          */
         projects: {
-          (request?: GetV1OrganizationProjectsRequest, signal?: AbortSignal): Promise<Json>;
-          (id: string, request?: GetV1OrganizationProjectsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: GetV1OrganizationProjectsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationProjectListResponse>;
+          (id: string, request?: GetV1OrganizationProjectsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationProject>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1OrganizationProjectsRequest>;
         } & {
@@ -698,7 +892,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference/project-rate-limits
            */
           rateLimits: {
-            (projectId: string, request?: GetV1OrganizationProjectsRateLimitsRequest, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, request?: GetV1OrganizationProjectsRateLimitsRequest, signal?: AbortSignal): Promise<OpenAiProjectRateLimitListResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetV1OrganizationProjectsRateLimitsRequest>;
           };
@@ -710,8 +904,8 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         jobs: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiFineTuningJobListResponse>;
+          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiFineTuningJob>;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -720,14 +914,14 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference
            */
           events: {
-            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiFineTuningJobEventListResponse>;
           };
           /**
            * `GET https://api.openai.com/v1/fine_tuning/jobs/{id}/checkpoints`
            * @see https://platform.openai.com/docs/api-reference
            */
           checkpoints: {
-            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiFineTuningJobCheckpointListResponse>;
           };
         };
         checkpoints: {
@@ -736,7 +930,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference
            */
           permissions: {
-            (checkpoint: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (checkpoint: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiCheckpointPermissionListResponse>;
           };
         };
       };
@@ -745,8 +939,8 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference/vector-stores/list
        */
       vectorStores: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiVectorStoreListResponse>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiVectorStore>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -755,7 +949,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference/vector-stores-files/listFiles
          */
         files: {
-          (vectorStoreId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (vectorStoreId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<OpenAiVectorStoreFileListResponse>;
         };
       };
     };
@@ -765,7 +959,7 @@ export type OpenAiProvider = {
        * @see https://developers.openai.com/codex/pricing
        */
       usage: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<OpenAiCodexUsageResponse>;
       };
     };
   };
@@ -777,7 +971,7 @@ export type OpenAiProvider = {
          * @see https://platform.openai.com/docs/api-reference
          */
         completions: {
-          (id: string, signal?: AbortSignal): Promise<Json>;
+          (id: string, signal?: AbortSignal): Promise<OpenAiStoredCompletionDeleteResponse>;
         };
       };
       /**
@@ -785,21 +979,21 @@ export type OpenAiProvider = {
        * @see https://platform.openai.com/docs/api-reference
        */
       files: {
-        (id: string, signal?: AbortSignal): Promise<Json>;
+        (id: string, signal?: AbortSignal): Promise<OpenAiFileDeleteResponse>;
       };
       /**
        * `DELETE https://api.openai.com/v1/models/{id}`
        * @see https://platform.openai.com/docs/api-reference
        */
       models: {
-        (id: string, signal?: AbortSignal): Promise<Json>;
+        (id: string, signal?: AbortSignal): Promise<OpenAiModelDeleteResponse>;
       };
       /**
        * `DELETE https://api.openai.com/v1/responses/{id}`
        * @see https://platform.openai.com/docs/api-reference
        */
       responses: {
-        (id: string, signal?: AbortSignal): Promise<Json>;
+        (id: string, signal?: AbortSignal): Promise<OpenAiResponseDeleteResponse>;
       };
       fineTuning: {
         checkpoints: {
@@ -808,7 +1002,7 @@ export type OpenAiProvider = {
            * @see https://platform.openai.com/docs/api-reference
            */
           permissions: {
-            (checkpoint: string, permissionId: string, signal?: AbortSignal): Promise<Json>;
+            (checkpoint: string, permissionId: string, signal?: AbortSignal): Promise<OpenAiCheckpointPermissionDeleteResponse>;
           };
         };
       };

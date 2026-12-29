@@ -47,10 +47,42 @@ function asFile(value) {
   return value;
 }
 
-/** The result with the answer's own parts in the places the core marked. */
-export function withParts(shape, value, response, buffer) {
+/**
+ * The body of an answer for the caller to read. Once it is read, cancelled or
+ * broken off, `release` is called.
+ */
+export function handedOn(body, release) {
+  if (!body) {
+    release();
+    return null;
+  }
+  const reader = body.getReader();
+  return new ReadableStream({
+    async pull(controller) {
+      try {
+        const { value, done } = await reader.read();
+        if (!done) return controller.enqueue(value);
+        release();
+        controller.close();
+      } catch (error) {
+        release();
+        controller.error(error);
+      }
+    },
+    cancel(reason) {
+      release();
+      return reader.cancel(reason);
+    },
+  });
+}
+
+/**
+ * The result with the answer's own parts in the places the core marked: its
+ * body is `open` when the caller is to read it, else in `buffer`.
+ */
+export function withParts(shape, value, response, { buffer, open }) {
   for (const [key, item] of Object.entries(value)) {
-    if (typeof item?.$stream === "object") value[key] = response.body;
+    if (typeof item?.$stream === "object") value[key] = open;
     if (typeof item?.$bytes === "object") value[key] = buffer;
     if (Array.isArray(item?.$headers)) value[key] = response.headers;
   }

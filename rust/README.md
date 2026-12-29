@@ -91,7 +91,7 @@ of the packages:
 npx vitest run --config rust/suite/vitest.config.mjs
 ```
 
-There 104 of its 17,648 tests fail; on the packages none does. 94 use `.schema`
+There 104 of its 17,872 tests fail; on the packages none does. 94 use `.schema`
 as a zod object, 3 change `PRICING` while they run, 5 hold a function from
 inside the KIE package against the error class of the bindings, one looks for a
 header name of S3 in the caller's capitals, and one knows the random number
@@ -169,10 +169,12 @@ In every client and the command line:
 - A timeout beyond 24.8 days counts. In most packages Node's timer then ends
   the call at once.
 - JSON nested deeper than 128 levels is refused (512 in a recording).
+- A few malformed host names in punycode (`xn--…`) are taken where Node refuses
+  them, or the other way round. No registry gives out such a name.
 - A value of a type the endpoint does not take, or a required field left out,
   can end differently. The TypeScript package then often fails before it sends
   anything, where Rust sends what it was given. With every field of every
-  endpoint left out or given one of 14 odd values, 485 of 233,730 calls ended
+  endpoint left out or given one of 14 odd values, 485 of 233,715 calls ended
   differently.
 
 In the command line:
@@ -234,9 +236,9 @@ Inside a running process Rust is not faster everywhere:
 - Estimates are slower in Rust. Many price rules are JavaScript functions in
   the package; Rust runs them in a small interpreter, and V8 compiles them.
 
-The tests: `apicity-test all` takes 5 s for 308,594 vectors, 3,192 WebSocket
-sessions and 7,489 recorded calls. The vitest suite takes 4 min 3 s for 17,255
-tests, 1 min 24 s of it for the 2,273 that replay recordings. They do not check
+The tests: `apicity-test all` takes 6 s for 326,688 vectors, 3,195 WebSocket
+sessions and 7,528 recorded calls. The vitest suite takes 4 min 42 s for 17,872
+tests, 1 min 32 s of it for the 2,285 that replay recordings. They do not check
 the same things, so this compares the wait, not the work.
 
 ```bash

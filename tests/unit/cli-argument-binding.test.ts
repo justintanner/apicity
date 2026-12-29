@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 import { CALL_SHAPES, callShapeKey } from "../../packages/cli/src/call-shapes";
-import { loadCatalog } from "../../packages/cli/src/catalog";
+import { findEntries, loadCatalog } from "../../packages/cli/src/catalog";
 import { describeEndpoint } from "../../packages/cli/src/discovery";
 import type { CliWriter } from "../../packages/cli/src/envelope";
 import {
@@ -16,7 +16,9 @@ import type { InstantiatedProvider } from "../../packages/cli/src/providers";
 import { createAnthropic } from "../../packages/provider/anthropic/src/index";
 import { createElevenLabs } from "../../packages/provider/elevenlabs/src/index";
 import { createFal } from "../../packages/provider/fal/src/index";
+import { createFireworks } from "../../packages/provider/fireworks/src/index";
 import { createOpenAi } from "../../packages/provider/openai/src/index";
+import { createSimpleFunctions } from "../../packages/provider/simplefunctions/src/index";
 import { createX } from "../../packages/provider/x/src/index";
 import { createXai } from "../../packages/provider/xai/src/index";
 
@@ -82,6 +84,14 @@ const FACTORIES: Record<
   anthropic: {
     env: { HOME, ANTHROPIC_API_KEY: "made-up" },
     build: (f) => createAnthropic({ apiKey: "made-up", fetch: f }),
+  },
+  fireworks: {
+    env: { HOME, FIREWORKS_API_KEY: "made-up" },
+    build: (f) => createFireworks({ apiKey: "made-up", fetch: f }),
+  },
+  simplefunctions: {
+    env: { HOME, SIMPLEFUNCTIONS_API_KEY: "made-up" },
+    build: (f) => createSimpleFunctions({ apiKey: "made-up", fetch: f }),
   },
 };
 
@@ -443,30 +453,114 @@ describe("a bare --data value on a row with an optional positional", () => {
   });
 });
 
-describe("fal DELETE v1.models.requests.payloads", () => {
-  const PAYLOADS = ["v1.models.requests.payloads", "--request_id", "req-1"];
+interface UnsaidDelete {
+  provider: string;
+  dotPath: string;
+  flags: string[];
+  sends: Sent;
+}
 
-  it("sends nothing until the call names DELETE", async () => {
-    const result = await run("fal", PAYLOADS);
+const UNSAID_DELETES: UnsaidDelete[] = [
+  {
+    provider: "fal",
+    dotPath: "v1.models.requests.payloads",
+    flags: ["--request_id", "req-1"],
+    sends: {
+      url: "https://api.fal.ai/v1/models/requests/req-1/payloads",
+      method: "DELETE",
+    },
+  },
+  {
+    provider: "fireworks",
+    dotPath: "inference.v1.accounts.apiKeys",
+    flags: ["--accountId", "a1", "--userId", "u1", "--data", '{"keyId":"k1"}'],
+    // Fireworks deletes a key with a POST.
+    sends: {
+      url: "https://api.fireworks.ai/v1/accounts/a1/users/u1/apiKeys:delete",
+      method: "POST",
+    },
+  },
+  {
+    provider: "simplefunctions",
+    dotPath: "api.dashboard2.marketWatch.panels",
+    flags: ["--id", "p1"],
+    sends: {
+      url: "https://simplefunctions.dev/api/dashboard2/market-watch/panels/p1",
+      method: "DELETE",
+    },
+  },
+  {
+    provider: "simplefunctions",
+    dotPath: "api.portfolio.secrets",
+    flags: [],
+    sends: {
+      url: "https://simplefunctions.dev/api/portfolio/secrets",
+      method: "DELETE",
+    },
+  },
+  {
+    provider: "simplefunctions",
+    dotPath: "api.thesis.positions",
+    flags: ["--id", "t1", "--posId", "pos1"],
+    sends: {
+      url: "https://simplefunctions.dev/api/thesis/t1/positions/pos1",
+      method: "DELETE",
+    },
+  },
+  {
+    provider: "simplefunctions",
+    dotPath: "api.thesis.strategies",
+    flags: ["--id", "t1", "--sid", "s1"],
+    sends: {
+      url: "https://simplefunctions.dev/api/thesis/t1/strategies/s1",
+      method: "DELETE",
+    },
+  },
+];
 
-    expect(result.code).toBe(8);
-    expect(envelope(result)).toMatchObject({
-      code: "ambiguous",
-      hint: expect.stringContaining("--method DELETE"),
-    });
-    expect(result.sent).toEqual([]);
-  });
+describe("a path that only deletes although its name does not say so", () => {
+  it.each(UNSAID_DELETES)(
+    "$provider $dotPath sends nothing until the call names DELETE",
+    async ({ provider, dotPath, flags }) => {
+      const result = await run(provider, [dotPath, ...flags]);
 
-  it("erases the payloads when it does", async () => {
-    const result = await run("fal", [...PAYLOADS, "--method", "DELETE"]);
+      expect(result.code).toBe(8);
+      expect(envelope(result)).toMatchObject({
+        code: "ambiguous",
+        hint: expect.stringContaining("--method DELETE"),
+      });
+      expect(result.sent).toEqual([]);
+    }
+  );
 
-    expect(result.code).toBe(0);
-    expect(result.sent).toEqual([
-      {
-        url: "https://api.fal.ai/v1/models/requests/req-1/payloads",
-        method: "DELETE",
-      },
-    ]);
+  it.each(UNSAID_DELETES)(
+    "$provider $dotPath deletes when it does",
+    async ({ provider, dotPath, flags, sends }) => {
+      const result = await run(provider, [
+        dotPath,
+        ...flags,
+        "--method",
+        "DELETE",
+      ]);
+
+      expect(result.code).toBe(0);
+      expect(result.sent).toEqual([sends]);
+    }
+  );
+
+  it("covers every such path in the catalog", async () => {
+    const saysSo = /^(del|remove|cancel|abort|unassign|unpublish)/;
+    const catalog = await loadCatalog({ env: { HOME } });
+    const unsaid = catalog.filter(
+      (entry) =>
+        entry.method === "DELETE" &&
+        findEntries(catalog, entry.provider, entry.dotPath).length === 1 &&
+        !saysSo.test(entry.dotPath.split(".").at(-1)!)
+    );
+
+    expect(unsaid.map((e) => `${e.provider} ${e.dotPath}`).sort()).toEqual(
+      UNSAID_DELETES.map((e) => `${e.provider} ${e.dotPath}`).sort()
+    );
   });
 });
 

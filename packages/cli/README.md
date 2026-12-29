@@ -47,10 +47,19 @@ apicity xai v1.tokenizeText --help    # the same description, from the call form
 ```
 
 A dotPath that carries more than one HTTP method exits `ambiguous` (8) until
-`--method` picks one. So does `fal v1.models.requests.payloads`, which only
-deletes: it erases the stored input and output of a request for good. A `WS`
-row does not make an HTTP dotPath ambiguous on its own, and invoking a `WS` row
-exits `usage` (1) because the CLI does not open WebSocket sessions (use
+`--method` picks one. So do six dotPaths that only delete, although their name
+does not say so; pass `--method DELETE` to run one:
+
+- `fal v1.models.requests.payloads`, which erases the stored input and output of
+  a request for good
+- `fireworks inference.v1.accounts.apiKeys`
+- `simplefunctions api.dashboard2.marketWatch.panels`
+- `simplefunctions api.portfolio.secrets`
+- `simplefunctions api.thesis.positions`
+- `simplefunctions api.thesis.strategies`
+
+A `WS` row does not make an HTTP dotPath ambiguous on its own, and invoking a
+`WS` row exits `usage` (1) because the CLI does not open WebSocket sessions (use
 `apicity describe <provider> <dotPath>` — with `--method WS` when the path also
 answers HTTP — for the message schema, then open the session from code).
 `apicity <provider>` on its own is shorthand for
@@ -288,7 +297,7 @@ ambiguous               8
 | `network`          | The request never landed: DNS failure, refused connection, abort or timeout.                                                                                                 |
 | `api`              | Any other upstream non-2xx status or provider exception, and local operational failures such as an unwritable output directory.                                              |
 | `setup_incomplete` | An agent that was asked for explicitly is not installed, or the packaged skill is missing.                                                                                   |
-| `ambiguous`        | The dotPath answers several methods and `--method` was not given.                                                                                                            |
+| `ambiguous`        | The dotPath answers several methods, or only deletes although its name does not say so, and `--method` was not given.                                                        |
 
 ## Credentials
 

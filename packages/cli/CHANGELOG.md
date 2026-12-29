@@ -100,6 +100,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A bare call no longer deletes on five paths whose name does not say that they delete: `fireworks inference.v1.accounts.apiKeys` and `simplefunctions` `api.dashboard2.marketWatch.panels`, `api.portfolio.secrets`, `api.thesis.positions` and `api.thesis.strategies`. It exits `ambiguous` (8) and sends nothing. A script that deletes with one of them has to add `--method DELETE` (ac-pnxdpd).
+
 - The request hash that an OTP approves now covers a member named `__proto__`. It was sent but left out of the hash, so two requests that differed only there shared one approval (ac-clozuw).
 
 - No longer lists fal `GET v1.models.requests.payloads`, which sent DELETE and so erased the stored input and output of a request for good. To erase them, pass `--method DELETE`. Without it, `apicity fal v1.models.requests.payloads` still exits `ambiguous` and sends nothing (ac-1fu8xu).

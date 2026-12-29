@@ -155,7 +155,7 @@ is for shells, and several codes share one.
 | 6    | `network`          | fetch failure, DNS failure, timeout                                                                                |
 | 7    | `api`              | any other upstream failure, or a local operational failure such as an unwritable output dir                        |
 | 7    | `setup_incomplete` | an agent was not detected or a setup step failed                                                                   |
-| 8    | `ambiguous`        | the dotPath carries more than one method and `--method` is absent                                                  |
+| 8    | `ambiguous`        | no `--method`, and the dotPath carries several methods or only deletes although its name does not say so           |
 
 Media never comes back as bytes on stdout. A binary result is written to the
 output directory and reported as `{"savedTo": "<path>", "bytes": 12345}`; a JSON
@@ -795,7 +795,7 @@ run `apicity-paygate` yourself.
 | ------------------ | ---- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `usage`            | 1    | Read the `hint` — it names the flag. Then `apicity describe <provider> <dotPath> --json` and pass exactly the listed parameters. |
 | `not_found`        | 2    | The provider or dotPath does not exist: `apicity commands --provider <provider> --json` and pick the real row.                   |
-| `ambiguous`        | 8    | The dotPath answers several methods; add `--method GET` (the `hint` and `meta.methods` list them).                               |
+| `ambiguous`        | 8    | Add a `--method` that `hint` and `meta.methods` list. Add `--method DELETE` only when the task is to delete.                     |
 | `auth`             | 3    | Blocked. Report which variable the operator must set; never look for the key yourself.                                           |
 | `forbidden`        | 4    | The credential is valid but not allowed this call. Report it; do not retry.                                                      |
 | `paygate`          | 4    | `otp-*` in `hint`: gate armed; await the operator's OTP. `paygate-not-configured`: unarmed host; stop, never retry without it.   |

@@ -147,6 +147,24 @@ describe("shipped scrubber legacy rules", () => {
     expect(JSON.parse(e.response!.content!.text!)[key]).toBe("***");
   });
   it.each([
+    ["https://api.telegram.org/bot123:token/getFile"],
+    ["https://api.telegram.org/file/bot123:token/photos/file_1.jpg"],
+    ["HTTPS://API.TELEGRAM.ORG/file/bot123:token/photos/file_1.jpg"],
+  ])("redacts the bot token in %s", (url) => {
+    const redacted = url.replace("123:token", "***");
+    const wrapped = `https://example.com/?image=${encodeURIComponent(url)}`;
+    const e = bodyEntry({ image_url: url, wrapped }, url);
+    scrubEntry(e);
+    expect(e.request!.url).toBe(redacted);
+    for (const text of [
+      e.request!.postData!.text!,
+      e.response!.content!.text!,
+    ]) {
+      expect(JSON.parse(text).image_url).toBe(redacted);
+      expect(decodeURIComponent(text)).not.toContain("123:token");
+    }
+  });
+  it.each([
     "apiKey",
     "secret",
     "passphrase",

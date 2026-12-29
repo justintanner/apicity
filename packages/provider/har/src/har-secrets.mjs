@@ -164,7 +164,7 @@ export function findLiveSignedUrlParams(value) {
  */
 export function redactUrlSecrets(url) {
   let result = url.replace(
-    /(https:\/\/api\.telegram\.org\/bot)[^/?#"\\\s]+/g,
+    /(https?:\/\/api\.telegram\.org\/(?:file\/)?bot)[^/?#"\\\s]+/gi,
     "$1***"
   );
   for (const pattern of Object.values(PROVIDER_PATH_SECRET_RULES)) {

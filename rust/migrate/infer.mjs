@@ -1888,7 +1888,8 @@ function vectorsFor(endpoint, raw, universal) {
     vector.responder =
       probe.response === "inline" ? probe.responder : probe.response;
     const { requests = [] } = probe;
-    if (probe.requestCount !== undefined) vector.requestCount = probe.requestCount;
+    if (probe.requestCount !== undefined)
+      vector.requestCount = probe.requestCount;
     else if (isShownBefore(shown, probe)) vector.requestCount = requests.length;
     else vector.requests = requests;
     let outcome = probe.outcome;

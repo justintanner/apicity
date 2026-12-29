@@ -6,7 +6,7 @@ from the same description of the endpoints, and all of them run the same core.
 
 |                    |                                                                                |
 | ------------------ | ------------------------------------------------------------------------------ |
-| Endpoints          | 2,160 of 38 providers: all that the TypeScript packages have                   |
+| Endpoints          | 2,159 of 38 providers: all that the TypeScript packages have                   |
 | Command lines      | `apicity` and `apicity-paygate`, one binary each, without Node                 |
 | JavaScript clients | `bindings/js`: ES modules over the core as WebAssembly, with `.d.ts`           |
 | Rust client        | `bindings/rust/apicity`: a blocking method for every endpoint                  |
@@ -167,7 +167,6 @@ In WebSocket sessions opened from Rust:
 
 - Compression is not offered, a proxy is not used, and there is no abort
   signal: use `timeout` and `close()`.
-- xAI's voice agent gets the key. The TypeScript package sends none on Node.
 
 ## Benchmarks
 

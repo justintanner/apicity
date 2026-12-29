@@ -10,7 +10,7 @@ import {
   renameSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { PAID_ENDPOINTS } from "./paid-endpoints.js";
@@ -176,6 +176,23 @@ function parseGrantRevokeArgs(argv: string[]): GrantRevokeArgs {
   return out as GrantRevokeArgs;
 }
 
+/** Write a file in one step, readable by its owner only. */
+function writePrivateFile(target: string, text: string): void {
+  const draft = join(
+    dirname(target),
+    `.${basename(target)}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`
+  );
+  try {
+    writeFileSync(draft, text, { encoding: "utf8", mode: 0o600 });
+    chmodSync(draft, 0o600);
+    renameSync(draft, target);
+  } catch (error) {
+    // The draft holds the grant, so it must not stay behind.
+    rmSync(draft, { force: true });
+    throw error;
+  }
+}
+
 function runGrantMint(argv: string[]): void {
   const args = parseGrantMintArgs(argv);
   if (!isGrantProviderName(args.provider)) {
@@ -202,13 +219,7 @@ function runGrantMint(argv: string[]): void {
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   chmodSync(dir, 0o700);
   const target = join(dir, grantFileName(args.provider));
-  const tmp = join(
-    dir,
-    `.${args.provider}.grant.${process.pid}.${randomBytes(6).toString("hex")}.tmp`
-  );
-  writeFileSync(tmp, `${token}\n`, { encoding: "utf8", mode: 0o600 });
-  chmodSync(tmp, 0o600);
-  renameSync(tmp, target);
+  writePrivateFile(target, `${token}\n`);
 
   const expiry = new Date(verified.payload.exp * 1000).toISOString();
   console.log(`id: ${verified.payload.jti}`);

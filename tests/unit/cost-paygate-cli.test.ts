@@ -3,6 +3,7 @@ import { randomBytes, createHash } from "node:crypto";
 import {
   writeFileSync,
   mkdirSync,
+  readdirSync,
   rmSync,
   existsSync,
   statSync,
@@ -485,6 +486,27 @@ describe("CLI subprocess", () => {
       if (!secretText) continue;
       expect(revoked.stdout + revoked.stderr).not.toContain(secretText);
     }
+  });
+
+  it("leaves no draft of a grant that it could not put in place", async () => {
+    const grantDir = join(testDir, "grants");
+    // A folder with the name of the grant file: the rename onto it fails.
+    mkdirSync(join(grantDir, grantFileName("kie")), { recursive: true });
+
+    await expect(
+      runCli([
+        "grant",
+        "mint",
+        "--secret-file",
+        secretFile,
+        "--provider",
+        "kie",
+        "--grant-dir",
+        grantDir,
+      ])
+    ).rejects.toThrow(/EISDIR|EEXIST|ENOTEMPTY|EPERM/);
+
+    expect(readdirSync(grantDir)).toEqual([grantFileName("kie")]);
   });
 
   it("refuses unknown provider, path traversal, >24h TTL, or empty secret on grant mint", async () => {

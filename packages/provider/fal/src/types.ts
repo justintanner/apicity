@@ -6665,6 +6665,11 @@ export interface FalOpenaiGptImage2p6SunburstEditResponse {
     width?: number | null;
     height?: number | null;
   }>;
+  /**
+   * Send this state unchanged with its image to continue editing.
+   * A null state means the image is valid but the edit cannot continue.
+   */
+  encrypted_edit_state?: string | null;
 }
 
 type FalOpenaiGptImage2p6SunburstEditFn = ((
@@ -6687,6 +6692,11 @@ export interface FalOpenaiGptImage2p6FlareEditResponse {
     width?: number | null;
     height?: number | null;
   }>;
+  /**
+   * Send this state unchanged with its image to continue editing.
+   * A null state means the image is valid but the edit cannot continue.
+   */
+  encrypted_edit_state?: string | null;
 }
 
 type FalOpenaiGptImage2p6FlareEditFn = ((

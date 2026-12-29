@@ -31,6 +31,8 @@ describe("GPT Image 2.6 Flare edit contract", () => {
       "output_compression",
       "frame_count",
       "frame_duration_ms",
+      "return_edit_state",
+      "encrypted_edit_state",
       "sync_mode",
       "enable_safety_checker",
     ]);

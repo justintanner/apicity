@@ -266,6 +266,49 @@ function toRequestBody(req: Record<string, unknown>): {
   return { body: form };
 }
 
+const DEFAULT_TIMEOUT_MS = 30_000;
+// About 25 days. For a longer delay, setTimeout fires at once.
+const MAX_DELAY_MS = 2 ** 31 - 1;
+
+interface RequestLimit {
+  signal: AbortSignal;
+  release: () => void;
+}
+
+// What ends a request early: the caller's signal, the client's `timeout`, or
+// whichever comes first. The default timeout is for a call without a signal.
+function limitRequest(
+  signal: AbortSignal | undefined,
+  timeout: number | undefined,
+  heldMs: number
+): RequestLimit {
+  if (signal && timeout === undefined) {
+    return { signal, release: () => undefined };
+  }
+  const controller = new AbortController();
+  const abort = (): void => controller.abort(signal?.reason);
+  const delay = (timeout ?? DEFAULT_TIMEOUT_MS) + heldMs;
+  const timeoutId = setTimeout(
+    () => controller.abort(),
+    Math.min(delay, MAX_DELAY_MS)
+  );
+  if (signal?.aborted) abort();
+  signal?.addEventListener("abort", abort, { once: true });
+  return {
+    signal: controller.signal,
+    release: () => {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener("abort", abort);
+    },
+  };
+}
+
+// Telegram holds a getUpdates call open for up to its own `timeout`, in seconds.
+function heldOpenMs(path: string, req: Record<string, unknown>): number {
+  const isLongPoll = path === "/getUpdates" && typeof req.timeout === "number";
+  return isLongPoll ? (req.timeout as number) * 1000 : 0;
+}
+
 function parseErrorBody(text: string): unknown {
   try {
     return JSON.parse(text) as unknown;
@@ -301,7 +344,6 @@ export function createTelegram(
     parsedOptions.baseURL ?? "https://api.telegram.org/bot{token}"
   ).replace("{token}", token);
   const fetchImpl = parsedOptions.fetch ?? fetch;
-  const timeout = parsedOptions.timeout ?? 30000;
 
   // The address holds the token, and an error may repeat the address.
   function withoutToken(text: string): string {
@@ -317,9 +359,11 @@ export function createTelegram(
     schema: z.ZodType<unknown>
   ): Promise<TResponse> {
     const req = schema.parse(rawReq ?? {}) as Record<string, unknown>;
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), timeout);
-    const requestSignal = signal ?? controller.signal;
+    const limit = limitRequest(
+      signal,
+      parsedOptions.timeout,
+      heldOpenMs(path, req)
+    );
 
     try {
       const { body, headers } = toRequestBody(req);
@@ -327,7 +371,7 @@ export function createTelegram(
         method: "POST",
         headers,
         body,
-        signal: requestSignal,
+        signal: limit.signal,
       });
 
       if (!res.ok) {
@@ -346,7 +390,7 @@ export function createTelegram(
       const reason = withoutToken(String(error));
       throw new TelegramError("Telegram request failed: " + reason, 500);
     } finally {
-      clearTimeout(timeoutId);
+      limit.release();
     }
   }
 

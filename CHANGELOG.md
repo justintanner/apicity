@@ -445,6 +445,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/telegram` and `@apicity/zaicoding`: a `timeout` that you set now also ends a call that has its own `signal`. It had no effect there. A call with a `signal` and no `timeout` still has no time limit of its own. In `@apicity/zaicoding` a `timeout` of `0` is no limit. Telegram `getUpdates` gets the seconds it asks Telegram to hold the call open on top, so a 50-second long poll is no longer cut off after 30 (ac-ds6sey).
+
 - `@apicity/telegram`: an error answer that is not JSON, such as an HTML `502` page, keeps its status and text. It was reported as status 500 with "Body is unusable", because the answer was read a second time. The bot token is taken out of an error answer that repeats the address (ac-np0pmi).
 
 - `@apicity/xai` `ws.v1.realtime({ model })` now signs in on the `WebSocket` built into Node and Bun. They read headers from the second argument and the call gave them as a third one, so the connection went out without an `Authorization` header. Where a socket cannot carry a header, in browsers and Workers, the token now goes in the `xai-client-secret.<token>` subprotocol that xAI documents: pass an ephemeral `token` there. The `ws` package and React Native work as before (ac-i3xeu9).

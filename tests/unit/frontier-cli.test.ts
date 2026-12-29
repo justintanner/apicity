@@ -1337,6 +1337,9 @@ describe("apicity frontier", () => {
       /^1\s+Mureka V9\.6\s+1167\s+fal\s+mureka\.v9p6\.generate\.song\s+-\s+0\.15-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^1\s+Mureka V9\.6\s+1167\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p6\.generateSong\s+-\s+0\.225 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^2\s+ACE Music v1\s+1155\s+wavespeed\s+api\.v3\.aceMusic\.aceMusicV1\s+-\s+0\.15 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1416,6 +1419,7 @@ describe("apicity frontier", () => {
     expect(envelope.ok).toBe(true);
     expect(envelope.data.map((row) => row.model)).toEqual([
       "Mureka V9.6",
+      "Mureka V9.6",
       "ACE Music v1",
       "Suno v6.1",
       "Suno v6",
@@ -1443,6 +1447,15 @@ describe("apicity frontier", () => {
       price: { unit: "generations", min: 0.15, max: 0.5 },
     });
     expect(envelope.data[1]).toMatchObject({
+      rank: 1,
+      model: "Mureka V9.6",
+      elo: 1167,
+      provider: "wavespeed",
+      dotPath: "api.v3.murekaAi.murekaV9p6.generateSong",
+      note: expect.stringContaining("set duration (120-300 seconds)"),
+      price: { unit: "generations", min: 0.225, max: 0.225 },
+    });
+    expect(envelope.data[2]).toMatchObject({
       rank: 2,
       model: "ACE Music v1",
       elo: 1155,
@@ -1451,7 +1464,7 @@ describe("apicity frontier", () => {
       note: expect.stringContaining("Omit lyrics for an instrumental"),
       price: { unit: "generations", min: 0.15, max: 0.15 },
     });
-    expect(envelope.data[2]).toMatchObject({
+    expect(envelope.data[3]).toMatchObject({
       rank: 3,
       model: "Suno v6.1",
       elo: 1150,
@@ -1465,7 +1478,7 @@ describe("apicity frontier", () => {
         max: 0.12,
       }),
     });
-    expect(envelope.data[3]).toMatchObject({
+    expect(envelope.data[4]).toMatchObject({
       rank: 4,
       model: "Suno v6",
       elo: 1149,
@@ -1479,7 +1492,7 @@ describe("apicity frontier", () => {
         max: 0.12,
       }),
     });
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[5]).toMatchObject({
       rank: 5,
       model: "Suno v6-mini",
       elo: 1137,
@@ -1488,7 +1501,7 @@ describe("apicity frontier", () => {
       modelId: "ai-music-api/generate",
       note: 'Set input.model to "V6_MINI" and input.instrumental to false.',
     });
-    expect(envelope.data[5]).toMatchObject({
+    expect(envelope.data[6]).toMatchObject({
       rank: 6,
       model: "Suno v6.1-wild",
       elo: 1102,
@@ -1498,7 +1511,7 @@ describe("apicity frontier", () => {
       note: 'Set input.model to "V6_1_WILD" and input.instrumental to false.',
       price: { unit: "generations", min: 0.06, max: 0.12 },
     });
-    expect(envelope.data[7]).toMatchObject({
+    expect(envelope.data[8]).toMatchObject({
       rank: 7,
       model: "Mureka V9.5",
       elo: 1101,
@@ -1506,7 +1519,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9p5.generateSong",
       price: { unit: "generations", min: 0.225, max: 0.225 },
     });
-    expect(envelope.data[8]).toMatchObject({
+    expect(envelope.data[9]).toMatchObject({
       rank: 7,
       model: "Mureka V9.5",
       elo: 1101,
@@ -1514,7 +1527,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9p5.promptToSong",
       price: { unit: "generations", min: 0.75, max: 0.75 },
     });
-    expect(envelope.data[9]).toMatchObject({
+    expect(envelope.data[10]).toMatchObject({
       rank: 9,
       model: "Mureka V9",
       elo: 1062,
@@ -1527,7 +1540,7 @@ describe("apicity frontier", () => {
         max: 0.5,
       }),
     });
-    expect(envelope.data[10]).toMatchObject({
+    expect(envelope.data[11]).toMatchObject({
       rank: 9,
       model: "Mureka V9",
       elo: 1062,
@@ -1535,7 +1548,7 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9.generateSong",
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
-    expect(envelope.data[12]).toMatchObject({
+    expect(envelope.data[13]).toMatchObject({
       rank: 10,
       model: "Lyria 3.5",
       elo: 1054,

@@ -3046,15 +3046,39 @@ describe("frontier music snapshots", () => {
     );
   });
 
-  it("maps Mureka V9.6 on the vocal board to fal's own V9.6 route", () => {
+  it("maps Mureka V9.6 on the vocal board to fal and WaveSpeed", () => {
     const song = {
       provider: "fal",
       dotPath: "mureka.v9p6.generate.song",
       pricingKey: "mureka/v9.6/generate/song",
     };
+    const wavespeedSong = {
+      provider: "wavespeed",
+      dotPath: "api.v3.murekaAi.murekaV9p6.generateSong",
+      pricingKey: "mureka-ai/mureka-v9.6/generate-song",
+    };
     expect(vocal.endpointMap["Mureka V9.6"]).toEqual([
       { ...song, note: expect.stringContaining("supply lyrics ($0.15/song)") },
+      {
+        ...wavespeedSong,
+        note: "Lyrics-based song generation; set duration (120-300 seconds) for a target length; one song per request at a flat price.",
+      },
     ]);
+    expect(frontierPrice(wavespeedSong)).toEqual({
+      unit: "generations",
+      min: 0.225,
+      max: 0.225,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song",
+      asOf: "2026-12-29",
+    });
+    // The WaveSpeed leaf requires lyrics, so it stays off music-instrumental.
+    expect(
+      wavespeedLeafComposesMusic(
+        wavespeed,
+        wavespeedSong.dotPath,
+        "music-instrumental"
+      )
+    ).toBe(false);
     expect(frontierPrice(song)).toEqual({
       unit: "generations",
       min: 0.15,
@@ -4866,6 +4890,9 @@ describe("frontier generated registry", () => {
       "wavespeed `api.v3.murekaAi.murekaV9.generateSong`"
     );
     expect(musicSection).toContain(
+      "wavespeed `api.v3.murekaAi.murekaV9p6.generateSong`"
+    );
+    expect(musicSection).toContain(
       "| 0.03-0.5 USD/generation, 0.07 USD/generation "
     );
     expect(musicSection).toContain('Mureka V9: Set model to "mureka-9"');
@@ -5424,6 +5451,12 @@ describe("frontier metrics, scores and transport", () => {
       ["music-instrumental", "fal", "falAi.lyria3.pro", true],
       ["music-instrumental", "fal", "falAi.minimaxMusic.v2p5", true],
       ["music-vocal", "wavespeed", "api.v3.aceMusic.aceMusicV1", true],
+      [
+        "music-vocal",
+        "wavespeed",
+        "api.v3.murekaAi.murekaV9p6.generateSong",
+        true,
+      ],
       ["music-vocal", "wavespeed", "api.v3.google.lyria3Pro.music", true],
       [
         "music-instrumental",

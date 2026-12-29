@@ -10,6 +10,8 @@
 
 ### Added
 
+- Add `api.v3.murekaAi.murekaV9p6.generateSong` (`WaveSpeedMurekaAiMurekaV9p6GenerateSongMethod`, `WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest`, `WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema`) for Mureka V9.6 songs, on the new `api.v3.murekaAi.murekaV9p6` namespace (`WaveSpeedMurekaAiMurekaV9p6Namespace`). Supply `lyrics` (1–5,000 characters), and optionally a style `prompt` (up to 1,024 characters), `gender`, `output_format` (`mp3`, `wav` or `flac`) and either a target `duration` (120–300 seconds) or Mureka file IDs (`reference_id`, `vocal_id`, `melody_id`); the schema refuses `duration` together with a file ID. Poll `api.v3.predictions.result` for the song URL (ac-rv7rrt).
+
 - Add `api.v3.aceMusic.aceMusicV1` for ACE Music v1. Describe the style in `prompt` and optionally supply `lyrics` for vocals. Choose a target length of 30–360 seconds and MP3, WAV or FLAC output. Poll `api.v3.predictions.result` for the song URL (ac-3btkh2).
 
 - Add `api.v3.meta.museImage2.textToImage` and export `WaveSpeedMetaMuseImage2TextToImageRequest` and `WaveSpeedMetaMuseImage2TextToImageRequestSchema`. Pass a nonempty `prompt` and optionally choose one of 11 aspect ratios, `1k` or `2k` resolution, and `jpeg`, `png` or `webp` output. WaveSpeed defaults to a square 2K JPEG (ac-jfgcno).

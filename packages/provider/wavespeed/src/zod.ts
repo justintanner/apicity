@@ -5507,6 +5507,81 @@ export const WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema = z.object({
     .describe("Optional Mureka uploaded melody file ID."),
 });
 
+// mureka-ai/mureka-v9.6/generate-song, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.6/generate-song,
+// read 2026-12-29). One request returns one vocal song. The schema sets no
+// maxLength on `lyrics` or `prompt`; their descriptions name Mureka's official
+// 5,000-character lyrics limit and 1,024-character style prompt limit. The rule
+// that `duration` excludes the three file IDs is also only in the field
+// description. The model's price takes no inputs, so the free
+// /api/v3/model/price quote validates none of these fields.
+export const WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema = z
+  .object({
+    lyrics: z
+      .string()
+      .min(1)
+      .max(5000)
+      .describe(
+        "Lyrics for the generated song. Mureka's official limit is 5,000 characters."
+      ),
+    prompt: z
+      .string()
+      .max(1024)
+      .optional()
+      .describe(
+        "Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(120)
+      .max(300)
+      .optional()
+      .describe(
+        "Target length of the song in seconds, 120-300. The song can run slightly shorter or longer. Leave unset to let the model choose the length. Cannot be combined with reference_id, vocal_id or melody_id. It does not change the price."
+      ),
+    gender: z
+      .enum(["female", "male"])
+      .optional()
+      .describe(
+        "Optional vocal gender preference. Leave unset to omit this parameter."
+      ),
+    output_format: z
+      .enum(["mp3", "wav", "flac"])
+      .optional()
+      .describe(
+        "Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+      ),
+    reference_id: z
+      .string()
+      .optional()
+      .describe(
+        "Optional Mureka uploaded reference file ID. Cannot be combined with duration."
+      ),
+    vocal_id: z
+      .string()
+      .optional()
+      .describe(
+        "Optional Mureka uploaded vocal file ID. Cannot be combined with duration."
+      ),
+    melody_id: z
+      .string()
+      .optional()
+      .describe(
+        "Optional Mureka uploaded melody file ID. Cannot be combined with duration."
+      ),
+  })
+  .refine(
+    ({ duration, reference_id, vocal_id, melody_id }) =>
+      duration === undefined ||
+      [reference_id, vocal_id, melody_id].every((id) => id === undefined),
+    {
+      message:
+        "duration cannot be combined with reference_id, vocal_id or melody_id.",
+      path: ["duration"],
+    }
+  );
+
 // google/lyria-3-pro/music, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/google/lyria-3-pro/music, read
 // 2026-12-12): required `prompt` and optional reference `image`, with no

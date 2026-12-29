@@ -12,9 +12,13 @@ function errorOf(outcome) {
   return outcome?.error;
 }
 
-/** An error without the mark that says not to call again: no rule words it. */
+/** What a description of an error has that is no part of its wording. */
+const MARKS = ["noRetry", "bodyIsError"];
+
 function unmarked(error) {
-  const others = Object.entries(error).filter(([name]) => name !== "noRetry");
+  const others = Object.entries(error).filter(
+    ([name]) => !MARKS.includes(name)
+  );
   return Object.fromEntries(others);
 }
 
@@ -58,11 +62,15 @@ function isMadeGood(outcome) {
 }
 
 /**
- * Whether the package lets an error of its own class through. The few that do
- * not quote more of it than the runtime does, so no vector holds that.
+ * What the package makes of an error of its own class: nothing when it lets
+ * it through, else another message for it, or the error for a lost connection.
  */
-function isLetThrough({ own, raised }) {
-  return own !== undefined && sameJson(unmarked(errorOf(own)), raised);
+function ownRule({ own, raised }) {
+  const { message, ...rest } = unmarked(errorOf(own));
+  const { message: said, ...others } = raised;
+  if (!sameJson(rest, others)) return { wrapsOwn: true };
+  if (message === said) return {};
+  return { ownMessage: message.replace(String(raised.status), "{status}") };
 }
 
 /**
@@ -96,11 +104,12 @@ function ruleOf(said) {
     timesBody: said.timesBody || undefined,
     zeroIsNone: zero.timers[0]?.delay > 0 || undefined,
   };
-  const { lost, late, failedCut, own } = said;
+  const { lost, late, failedCut } = said;
   if (!isMadeGood(lost)) rule.lost = wordingOf(lost, said.url);
   if (!isMadeGood(late)) rule.late = wordingOf(late, said.url);
   if (!isMadeGood(failedCut)) rule.failed = failedWording(said);
-  if (!isMadeGood(own)) rule.wrapsOwn = !isLetThrough(said) || undefined;
+  if (errorOf(lost)?.bodyIsError) rule.raisedIsBody = true;
+  if (!isMadeGood(said.own)) Object.assign(rule, ownRule(said));
   if (beside !== undefined) rule.yields = !isKnown(beside) || undefined;
   if (isKnown(said.stopped)) rule.stopped = wordingOf(said.stopped, said.url);
   // An answer nobody reads, or that is read later, says nothing here.
@@ -143,7 +152,9 @@ function oddities(said) {
 const HIDDEN = [
   "lost",
   "late",
+  "raisedIsBody",
   "failed",
+  "ownMessage",
   "wrapsOwn",
   "stopped",
   "cut",
@@ -241,16 +252,13 @@ const KINDS = [
 /** What one call says of a silence: its timer, and how it ended each time. */
 function silenceOf(said, step) {
   const { timers, timesBody, raised } = said;
-  const isOwnSame = isMadeGood(said.own) || isLetThrough(said);
-  const outcomes = KINDS.filter(
-    (kind) => said[kind] !== undefined && (kind !== "own" || isOwnSame)
-  );
+  const outcomes = KINDS.filter((kind) => said[kind] !== undefined);
   const isTold = (kind) => kind === "beside" || isKnown(said[kind]);
   return {
     step,
     timers,
     timesBody,
-    raised: isOwnSame ? raised : undefined,
+    raised,
     ...Object.fromEntries(
       outcomes.filter(isTold).map((kind) => [kind, said[kind]])
     ),

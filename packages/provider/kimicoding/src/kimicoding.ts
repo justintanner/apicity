@@ -120,24 +120,28 @@ export function createKimiCoding(opts: KimiCodingOptions): KimiCodingProvider {
     req: ChatRequest,
     signal?: AbortSignal
   ): AsyncIterable<AnthropicStreamEvent> {
-    const res = await transport.raw("v1/messages", {
+    const { response: res, release } = await transport.open("v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req),
       signal,
     });
 
-    for await (const { event, data } of sseToIterable(res)) {
-      if (event === "message_stop") {
-        break;
-      }
+    try {
+      for await (const { event, data } of sseToIterable(res)) {
+        if (event === "message_stop") {
+          break;
+        }
 
-      try {
-        const parsed: AnthropicStreamEvent = JSON.parse(data);
-        yield parsed;
-      } catch {
-        // ignore non-JSON lines
+        try {
+          const parsed: AnthropicStreamEvent = JSON.parse(data);
+          yield parsed;
+        } catch {
+          // ignore non-JSON lines
+        }
       }
+    } finally {
+      release();
     }
   }
 
@@ -196,24 +200,31 @@ export function createKimiCoding(opts: KimiCodingOptions): KimiCodingProvider {
     req: OpenAiChatCompletionRequest,
     signal?: AbortSignal
   ): AsyncIterable<OpenAiChatCompletionChunk> {
-    const res = await transport.raw("v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...req, stream: true }),
-      signal,
-    });
-
-    for await (const { data } of sseToIterable(res)) {
-      if (data === "[DONE]") {
-        break;
+    const { response: res, release } = await transport.open(
+      "v1/chat/completions",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...req, stream: true }),
+        signal,
       }
+    );
 
-      try {
-        const parsed: OpenAiChatCompletionChunk = JSON.parse(data);
-        yield parsed;
-      } catch {
-        // ignore non-JSON lines
+    try {
+      for await (const { data } of sseToIterable(res)) {
+        if (data === "[DONE]") {
+          break;
+        }
+
+        try {
+          const parsed: OpenAiChatCompletionChunk = JSON.parse(data);
+          yield parsed;
+        } catch {
+          // ignore non-JSON lines
+        }
       }
+    } finally {
+      release();
     }
   }
 

@@ -1,10 +1,45 @@
+import { getEventListeners } from "node:events";
 import { describe, expect, it } from "vitest";
-import { createTransport as createAlibabaTransport } from "../../packages/provider/alibaba/src/transport";
-import { createTransport as createAnthropicTransport } from "../../packages/provider/anthropic/src/transport";
-import { createTransport as createFireworksTransport } from "../../packages/provider/fireworks/src/transport";
-import { createTransport as createKimiCodingTransport } from "../../packages/provider/kimicoding/src/transport";
-import { createTransport as createOpenAiTransport } from "../../packages/provider/openai/src/transport";
-import { createTransport as createXaiTransport } from "../../packages/provider/xai/src/transport";
+import {
+  attachAbortHandler as attachAlibabaAbortHandler,
+  createTransport as createAlibabaTransport,
+} from "../../packages/provider/alibaba/src/transport";
+import {
+  attachAbortHandler as attachAnthropicAbortHandler,
+  createTransport as createAnthropicTransport,
+} from "../../packages/provider/anthropic/src/transport";
+import {
+  attachAbortHandler as attachFireworksAbortHandler,
+  createTransport as createFireworksTransport,
+} from "../../packages/provider/fireworks/src/transport";
+import {
+  attachAbortHandler as attachGoogleAbortHandler,
+  createTransport as createGoogleTransport,
+} from "../../packages/provider/google/src/transport";
+import {
+  attachAbortHandler as attachKieAbortHandler,
+  createTransport as createKieTransport,
+} from "../../packages/provider/kie/src/transport";
+import {
+  attachAbortHandler as attachKimiCodingAbortHandler,
+  createTransport as createKimiCodingTransport,
+} from "../../packages/provider/kimicoding/src/transport";
+import {
+  attachAbortHandler as attachMetaAbortHandler,
+  createTransport as createMetaTransport,
+} from "../../packages/provider/meta/src/transport";
+import {
+  attachAbortHandler as attachOpenAiAbortHandler,
+  createTransport as createOpenAiTransport,
+} from "../../packages/provider/openai/src/transport";
+import {
+  attachAbortHandler as attachXAbortHandler,
+  createTransport as createXTransport,
+} from "../../packages/provider/x/src/transport";
+import {
+  attachAbortHandler as attachXaiAbortHandler,
+  createTransport as createXaiTransport,
+} from "../../packages/provider/xai/src/transport";
 
 type CreateTransport = typeof createKimiCodingTransport;
 
@@ -101,17 +136,61 @@ function pendingAbortFetch(): typeof fetch {
 }
 
 const transportCopies = [
-  { name: "kimicoding", createTransport: createKimiCodingTransport },
-  { name: "alibaba", createTransport: createAlibabaTransport },
-  { name: "xai", createTransport: createXaiTransport },
-  { name: "openai", createTransport: createOpenAiTransport },
-  { name: "fireworks", createTransport: createFireworksTransport },
-  { name: "anthropic", createTransport: createAnthropicTransport },
+  {
+    name: "kimicoding",
+    createTransport: createKimiCodingTransport,
+    attachAbortHandler: attachKimiCodingAbortHandler,
+  },
+  {
+    name: "alibaba",
+    createTransport: createAlibabaTransport,
+    attachAbortHandler: attachAlibabaAbortHandler,
+  },
+  {
+    name: "xai",
+    createTransport: createXaiTransport,
+    attachAbortHandler: attachXaiAbortHandler,
+  },
+  {
+    name: "openai",
+    createTransport: createOpenAiTransport,
+    attachAbortHandler: attachOpenAiAbortHandler,
+  },
+  {
+    name: "fireworks",
+    createTransport: createFireworksTransport,
+    attachAbortHandler: attachFireworksAbortHandler,
+  },
+  {
+    name: "anthropic",
+    createTransport: createAnthropicTransport,
+    attachAbortHandler: attachAnthropicAbortHandler,
+  },
+  {
+    name: "google",
+    createTransport: createGoogleTransport,
+    attachAbortHandler: attachGoogleAbortHandler,
+  },
+  {
+    name: "kie",
+    createTransport: createKieTransport,
+    attachAbortHandler: attachKieAbortHandler,
+  },
+  {
+    name: "meta",
+    createTransport: createMetaTransport,
+    attachAbortHandler: attachMetaAbortHandler,
+  },
+  {
+    name: "x",
+    createTransport: createXTransport,
+    attachAbortHandler: attachXAbortHandler,
+  },
 ];
 
 describe.each(transportCopies)(
   "shared provider transport ($name)",
-  ({ createTransport }) => {
+  ({ createTransport, attachAbortHandler }) => {
     it("returns JSON for successful requests", async () => {
       const fetchImpl: typeof fetch = async (input, init) => {
         expect(String(input)).toBe("https://example.test/v1/messages");
@@ -320,6 +399,179 @@ describe.each(transportCopies)(
 
       expect(res).toBeInstanceOf(Response);
       await expect(res.text()).resolves.toBe("event: done\n\n");
+    });
+
+    it("removes abort listeners from the caller's signal after finished and failed calls", async () => {
+      let mode:
+        | "json"
+        | "text"
+        | "binary"
+        | "http-error"
+        | "network-error"
+        | "bad-json" = "json";
+      const fetchImpl: typeof fetch = async () => {
+        if (mode === "network-error") throw new Error("offline");
+        if (mode === "http-error")
+          return jsonResponse({ error: { message: "boom" } }, 500);
+        if (mode === "bad-json") {
+          return new Response("{broken", {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        if (mode === "text") return new Response("hello");
+        if (mode === "binary") return new Response(new Uint8Array([1, 2, 3]));
+        return jsonResponse({ ok: true });
+      };
+
+      const transport = createTestTransport(createTransport, fetchImpl);
+      const caller = new AbortController();
+
+      for (let i = 0; i < 5; i++) {
+        mode = "json";
+        await transport.getJson("ok", { signal: caller.signal });
+        await transport.postJson("ok", { i }, { signal: caller.signal });
+        await transport.del("ok", { signal: caller.signal });
+        await transport.emptyPost("ok", { signal: caller.signal });
+        await transport.postForm("ok", new FormData(), {
+          signal: caller.signal,
+        });
+        await transport.raw("ok", { signal: caller.signal }, async (res) => {
+          return await res.json();
+        });
+        const handle = await transport.open("ok", { signal: caller.signal });
+        try {
+          await handle.response.json();
+        } finally {
+          handle.release();
+        }
+        mode = "text";
+        await transport.getText("ok", { signal: caller.signal });
+        mode = "binary";
+        await transport.getBinary("ok", { signal: caller.signal });
+      }
+      expect(getEventListeners(caller.signal, "abort")).toEqual([]);
+
+      mode = "http-error";
+      await expect(
+        transport.getJson("err", { signal: caller.signal })
+      ).rejects.toThrow();
+      await expect(
+        transport.raw("err", { signal: caller.signal })
+      ).rejects.toThrow();
+      await expect(
+        transport.open("err", { signal: caller.signal })
+      ).rejects.toThrow();
+      mode = "network-error";
+      await expect(
+        transport.postJson("err", {}, { signal: caller.signal })
+      ).rejects.toThrow();
+      await expect(
+        transport.raw("err", { signal: caller.signal })
+      ).rejects.toThrow();
+      mode = "bad-json";
+      await expect(
+        transport.getJson("err", { signal: caller.signal })
+      ).rejects.toThrow();
+
+      expect(getEventListeners(caller.signal, "abort")).toEqual([]);
+    });
+
+    it("keeps caller signal connected on unread raw() responses and detaches raw(read)/open() after body", async () => {
+      const slowBodyFetch: typeof fetch = async (_input, init) => {
+        const signal = init?.signal;
+        const body = new ReadableStream({
+          start(controller) {
+            signal?.addEventListener("abort", () =>
+              controller.error(new DOMException("aborted", "AbortError"))
+            );
+          },
+        });
+        return new Response(body, { status: 200 });
+      };
+
+      const transport = createTestTransport(createTransport, slowBodyFetch);
+
+      // Unread raw() leaves signal connected so caller abort still ends the body.
+      const rawCaller = new AbortController();
+      const unread = await transport.raw("stream", {
+        signal: rawCaller.signal,
+      });
+      const reading = unread.text();
+      rawCaller.abort();
+      await expect(reading).rejects.toMatchObject({ name: "AbortError" });
+
+      // raw() with read callback aborts mid-body without re-wrapping read's error, then detaches.
+      const readCaller = new AbortController();
+      const customErr = new SyntaxError("custom read failure");
+      const readPending = transport.raw(
+        "stream",
+        { signal: readCaller.signal },
+        async (res) => {
+          try {
+            return await res.text();
+          } catch {
+            throw customErr;
+          }
+        }
+      );
+      await Promise.resolve();
+      readCaller.abort();
+      await expect(readPending).rejects.toBe(customErr);
+      expect(getEventListeners(readCaller.signal, "abort")).toEqual([]);
+
+      // open() keeps signal connected until release() is called.
+      const openCaller = new AbortController();
+      const { response, release } = await transport.open("stream", {
+        signal: openCaller.signal,
+      });
+      const openReading = response.text();
+      openCaller.abort();
+      await expect(openReading).rejects.toMatchObject({ name: "AbortError" });
+      release();
+      expect(getEventListeners(openCaller.signal, "abort")).toEqual([]);
+    });
+
+    it("aborts in-flight body reads and leaves no listener on the caller's signal", async () => {
+      const fetchImpl: typeof fetch = async (_input, init) => {
+        const signal = init?.signal;
+        const body = new ReadableStream({
+          start(controller) {
+            signal?.addEventListener("abort", () =>
+              controller.error(new DOMException("aborted", "AbortError"))
+            );
+          },
+        });
+        return new Response(body, {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      };
+
+      const transport = createTestTransport(createTransport, fetchImpl);
+      const caller = new AbortController();
+      const pending = transport.getJson("slow-body", { signal: caller.signal });
+
+      await Promise.resolve();
+      caller.abort();
+
+      await expect(pending).rejects.toMatchObject({
+        name: "TestTransportError",
+        status: 500,
+      });
+      expect(getEventListeners(caller.signal, "abort")).toEqual([]);
+    });
+
+    it("attachAbortHandler returns a cleanup callback that detaches the listener", () => {
+      const caller = new AbortController();
+      const internal = new AbortController();
+      const detach = attachAbortHandler(caller.signal, internal);
+      expect(getEventListeners(caller.signal, "abort")).toHaveLength(1);
+      detach();
+      expect(getEventListeners(caller.signal, "abort")).toEqual([]);
+
+      const noop = attachAbortHandler(undefined, new AbortController());
+      expect(() => noop()).not.toThrow();
     });
   }
 );

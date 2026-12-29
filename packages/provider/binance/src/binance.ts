@@ -219,12 +219,14 @@ export function createBinance(opts?: BinanceOptions): BinanceProvider {
   function attachAbortHandler(
     signal: AbortSignal,
     controller: AbortController
-  ): void {
+  ): () => void {
     if (signal.aborted) {
       controller.abort();
-      return;
+      return () => {};
     }
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => signal.removeEventListener("abort", onAbort);
   }
 
   function formatErrorMessage(status: number, body: unknown): string {
@@ -268,10 +270,9 @@ export function createBinance(opts?: BinanceOptions): BinanceProvider {
           (requestOptions.baseOverride === undefined ? undefined : "none"));
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {};
@@ -319,9 +320,11 @@ export function createBinance(opts?: BinanceOptions): BinanceProvider {
       }
       return JSON.parse(text) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof BinanceError) throw error;
       throw new BinanceError(`Binance request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 

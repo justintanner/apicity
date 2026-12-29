@@ -7,6 +7,7 @@
 // `fetch` and WebAssembly do.
 
 import {
+  handedOn,
   lazyStream,
   plainJson,
   sameResponse,
@@ -117,7 +118,9 @@ function isGood(request, { ok, status }) {
 
 /** The body, unless the package leaves it: then nobody waits for it. */
 async function bodyFor(client, shape, call, request, response, watch) {
-  if (shape.handsOver === "stream" && response.ok) return NO_BODY;
+  if (shape.handsOver === "stream" && response.ok) {
+    return { ...NO_BODY, open: handedOn(response.body, watch.release) };
+  }
   if (shape.unread && isGood(request, response)) {
     response.body?.cancel().catch(() => {});
     return NO_BODY;
@@ -126,16 +129,17 @@ async function bodyFor(client, shape, call, request, response, watch) {
 }
 
 /** What the core makes of a whole answer: the next request, or the value. */
-function advance(client, shape, call, head, response, buffer) {
+function advance(client, shape, call, head, response, body) {
   // Bytes that are only passed on need not go through the core.
   const isPassedOn = response.ok && PASSED_ON.has(shape.handsOver);
+  const { buffer } = body;
   const read = isPassedOn ? NOTHING : new Uint8Array(buffer);
   const answer = ask("advance", [call], head, read);
   if (!answer.ok) throw errorOf(client.provider, answer.error);
   if (!answer.done) return { request: answer.request };
   const { output } = answer;
   if (isPassedOn) {
-    const value = withParts(shape, output.value, response, buffer);
+    const value = withParts(shape, output.value, response, body);
     return { value, isOpen: shape.handsOver === "stream" };
   }
   if (shape.handsOver === "response") {
@@ -164,10 +168,9 @@ async function exchange(client, shape, call, request, files, watch) {
   }
   const body = await bodyFor(client, shape, call, request, response, watch);
   if (body.request !== undefined) return body;
-  const { buffer } = body;
   if (!timer?.shared) watch.disarm();
-  const plain = plainJson(shape, response, buffer);
-  return plain ?? advance(client, shape, call, head, response, buffer);
+  const plain = plainJson(shape, response, body.buffer);
+  return plain ?? advance(client, shape, call, head, response, body);
 }
 
 /** Carry one started call to its end. */

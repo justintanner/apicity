@@ -397,19 +397,24 @@ export interface KieResponsesProvider {
 }
 
 async function* parseResponsesStream(
-  res: Response
+  res: Response,
+  onDone?: () => void
 ): AsyncIterable<KieResponsesStreamEvent> {
-  for await (const payload of sseDataToIterable(res)) {
-    if (payload === "[DONE]") {
-      yield { type: "done" };
-      continue;
-    }
+  try {
+    for await (const payload of sseDataToIterable(res)) {
+      if (payload === "[DONE]") {
+        yield { type: "done" };
+        continue;
+      }
 
-    try {
-      yield JSON.parse(payload) as KieResponsesStreamEvent;
-    } catch {
-      yield { type: "raw", data: payload };
+      try {
+        yield JSON.parse(payload) as KieResponsesStreamEvent;
+      } catch {
+        yield { type: "raw", data: payload };
+      }
     }
+  } finally {
+    onDone?.();
   }
 }
 
@@ -516,20 +521,26 @@ export function createResponsesProvider(
   ): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>> {
     try {
       const headers = req.stream ? { Accept: "text/event-stream" } : undefined;
-      const res = await transport.raw(path, {
+      const { response: res, release } = await transport.open(path, {
         method: "POST",
         headers,
         body: JSON.stringify(req),
         signal,
       });
 
-      if (req.stream) {
-        return parseResponsesStream(res);
-      }
+      let handedOff = false;
+      try {
+        if (req.stream) {
+          handedOff = true;
+          return parseResponsesStream(res, release);
+        }
 
-      const json = (await res.json()) as KieResponsesResponse;
-      throwIfKieErrorEnvelope(json);
-      return json;
+        const json = (await res.json()) as KieResponsesResponse;
+        throwIfKieErrorEnvelope(json);
+        return json;
+      } finally {
+        if (!handedOff) release();
+      }
     } catch (error) {
       if (error instanceof KieError) throw error;
       if (error instanceof SyntaxError) {

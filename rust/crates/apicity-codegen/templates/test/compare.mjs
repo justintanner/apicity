@@ -42,6 +42,17 @@ function withoutKind(error) {
   );
 }
 
+/**
+ * As `withoutKind`, and the same for a body that is an error: its fields come
+ * in the order in which its class sets them.
+ */
+function comparable(error) {
+  if (!error.bodyIsError) return withoutKind(error);
+  const facts = Object.entries(withoutKind(error.body));
+  const body = Object.fromEntries(facts.sort());
+  return { ...withoutKind(error), body };
+}
+
 /** The items of a stream and the error it ended with, compared as one. */
 function streamed(value) {
   if (!isRecord(value) || !isRecord(value.$error)) return value;
@@ -63,13 +74,10 @@ function diffValue(expected, returned, universal) {
 }
 
 function diffError(expected, raised) {
-  const actual = withoutKind(raised);
-  for (const key of new Set([
-    ...Object.keys(expected),
-    ...Object.keys(actual),
-  ])) {
-    if (!sameJson(expected[key], actual[key])) {
-      return `${key} ${clip(actual[key])} != ${clip(expected[key])}`;
+  const [wanted, actual] = [expected, raised].map(comparable);
+  for (const key of new Set([...Object.keys(wanted), ...Object.keys(actual)])) {
+    if (!sameJson(wanted[key], actual[key])) {
+      return `${key} ${clip(actual[key])} != ${clip(wanted[key])}`;
     }
   }
   return undefined;

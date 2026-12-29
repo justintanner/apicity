@@ -16,12 +16,14 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   function attachAbortHandler(
     signal: AbortSignal,
     controller: AbortController
-  ): void {
+  ): () => void {
     if (signal.aborted) {
       controller.abort();
-      return;
+      return () => {};
     }
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => signal.removeEventListener("abort", onAbort);
   }
 
   // ElevenLabs returns either FastAPI 422 `{ detail: [{loc,msg,type}, ...] }` or
@@ -68,10 +70,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<ArrayBuffer> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     const qs = query ? `?${new URLSearchParams(query).toString()}` : "";
 
@@ -105,9 +106,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
 
       return await res.arrayBuffer();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -120,10 +123,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<ArrayBuffer> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(`${baseURL}${path}${queryString}`, {
@@ -153,9 +155,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
 
       return await res.arrayBuffer();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -167,10 +171,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<string> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(`${baseURL}${path}${queryString}`, {
@@ -200,9 +203,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
 
       return await res.text();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -214,10 +219,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<string> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {
@@ -254,9 +258,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
 
       return await res.text();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -269,10 +275,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {
@@ -310,9 +315,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
 
       return (await res.json()) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -328,10 +335,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const headers: Record<string, string> = {
@@ -370,9 +376,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
       const text = await res.text();
       return (text ? JSON.parse(text) : {}) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -400,10 +408,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     const qs = query ? `?${new URLSearchParams(query).toString()}` : "";
 
@@ -436,9 +443,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
 
       return (await res.json()) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -453,10 +462,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<ArrayBuffer> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     const qs = query ? `?${new URLSearchParams(query).toString()}` : "";
 
@@ -489,9 +497,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
 
       return await res.arrayBuffer();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -502,10 +512,9 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
   ): Promise<ElevenLabsDocsRedirectResponse> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(`${baseURL}${path}`, {
@@ -539,9 +548,11 @@ export function createElevenLabsContext(cfg: ElevenLabsContextConfig) {
         location: res.headers.get("location"),
       };
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof ElevenLabsError) throw error;
       throw new ElevenLabsError(`ElevenLabs request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 

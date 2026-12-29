@@ -1,4 +1,4 @@
-//! Apicity: 38 providers, 2160 endpoints, each a Rust method.
+//! Apicity: 38 providers, 2161 endpoints, each a Rust method.
 //!
 //! Every provider is a module. Make its client and call an endpoint at the
 //! path the upstream URL spells:
@@ -60,4 +60,4 @@ pub mod zaicoding;
 
 pub use apicity_core::{paygate, Error, ErrorKind, Output, Payload, Result};
 pub use apicity_transport::{Closed, Connection, Events, Quiet, Transcription, Transport};
-pub use client::{Client, File};
+pub use client::{Client, File, Flow};

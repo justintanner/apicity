@@ -279,17 +279,21 @@ function throwIfKieErrorEnvelope(body: unknown): void {
 async function* parseGeminiStream<
   TChunk extends Record<string, unknown> =
     KieGemini36FlashStreamGenerateContentChunk,
->(res: Response): AsyncIterable<TChunk> {
-  for await (const data of sseDataToIterable(res)) {
-    if (data === "[DONE]") {
-      break;
-    }
+>(res: Response, onDone?: () => void): AsyncIterable<TChunk> {
+  try {
+    for await (const data of sseDataToIterable(res)) {
+      if (data === "[DONE]") {
+        break;
+      }
 
-    try {
-      yield JSON.parse(data) as TChunk;
-    } catch {
-      // Ignore provider keep-alive or non-JSON stream lines.
+      try {
+        yield JSON.parse(data) as TChunk;
+      } catch {
+        // Ignore provider keep-alive or non-JSON stream lines.
+      }
     }
+  } finally {
+    onDone?.();
   }
 }
 
@@ -335,7 +339,7 @@ export function createGeminiProvider(
                   signal?: AbortSignal
                 ): Promise<KieGemini36FlashStreamGenerateContentResult> {
                   try {
-                    const res = await transport.raw(
+                    const { response: res, release } = await transport.open(
                       "/gemini/v1/models/gemini-3-6-flash:streamGenerateContent",
                       {
                         method: "POST",
@@ -344,15 +348,22 @@ export function createGeminiProvider(
                       }
                     );
 
-                    if (isEventStream(res)) {
-                      return parseGeminiStream<KieGemini36FlashStreamGenerateContentChunk>(
-                        res
-                      );
-                    }
+                    let handedOff = false;
+                    try {
+                      if (isEventStream(res)) {
+                        handedOff = true;
+                        return parseGeminiStream<KieGemini36FlashStreamGenerateContentChunk>(
+                          res,
+                          release
+                        );
+                      }
 
-                    const data = (await res.json()) as unknown;
-                    throwIfKieErrorEnvelope(data);
-                    return data as KieGemini36FlashGenerateContentResponse;
+                      const data = (await res.json()) as unknown;
+                      throwIfKieErrorEnvelope(data);
+                      return data as KieGemini36FlashGenerateContentResponse;
+                    } finally {
+                      if (!handedOff) release();
+                    }
                   } catch (error) {
                     if (error instanceof KieError) throw error;
                     if (error instanceof SyntaxError) {
@@ -378,7 +389,7 @@ export function createGeminiProvider(
                   signal?: AbortSignal
                 ): Promise<KieGemini37FlashStreamGenerateContentResult> {
                   try {
-                    const res = await transport.raw(
+                    const { response: res, release } = await transport.open(
                       "/gemini/v1/models/gemini-3-7-flash:streamGenerateContent",
                       {
                         method: "POST",
@@ -387,15 +398,22 @@ export function createGeminiProvider(
                       }
                     );
 
-                    if (isEventStream(res)) {
-                      return parseGeminiStream<KieGemini37FlashStreamGenerateContentChunk>(
-                        res
-                      );
-                    }
+                    let handedOff = false;
+                    try {
+                      if (isEventStream(res)) {
+                        handedOff = true;
+                        return parseGeminiStream<KieGemini37FlashStreamGenerateContentChunk>(
+                          res,
+                          release
+                        );
+                      }
 
-                    const data = (await res.json()) as unknown;
-                    throwIfKieErrorEnvelope(data);
-                    return data as KieGemini37FlashGenerateContentResponse;
+                      const data = (await res.json()) as unknown;
+                      throwIfKieErrorEnvelope(data);
+                      return data as KieGemini37FlashGenerateContentResponse;
+                    } finally {
+                      if (!handedOff) release();
+                    }
                   } catch (error) {
                     if (error instanceof KieError) throw error;
                     if (error instanceof SyntaxError) {
@@ -421,7 +439,7 @@ export function createGeminiProvider(
                   signal?: AbortSignal
                 ): Promise<KieGemini38FlashStreamGenerateContentResult> {
                   try {
-                    const res = await transport.raw(
+                    const { response: res, release } = await transport.open(
                       "/gemini/v1/models/gemini-3-8-flash:streamGenerateContent",
                       {
                         method: "POST",
@@ -430,15 +448,22 @@ export function createGeminiProvider(
                       }
                     );
 
-                    if (isEventStream(res)) {
-                      return parseGeminiStream<KieGemini38FlashStreamGenerateContentChunk>(
-                        res
-                      );
-                    }
+                    let handedOff = false;
+                    try {
+                      if (isEventStream(res)) {
+                        handedOff = true;
+                        return parseGeminiStream<KieGemini38FlashStreamGenerateContentChunk>(
+                          res,
+                          release
+                        );
+                      }
 
-                    const data = (await res.json()) as unknown;
-                    throwIfKieErrorEnvelope(data);
-                    return data as KieGemini38FlashGenerateContentResponse;
+                      const data = (await res.json()) as unknown;
+                      throwIfKieErrorEnvelope(data);
+                      return data as KieGemini38FlashGenerateContentResponse;
+                    } finally {
+                      if (!handedOff) release();
+                    }
                   } catch (error) {
                     if (error instanceof KieError) throw error;
                     if (error instanceof SyntaxError) {
@@ -464,7 +489,7 @@ export function createGeminiProvider(
                   signal?: AbortSignal
                 ): Promise<KieGemini4NeonStreamGenerateContentResult> {
                   try {
-                    const res = await transport.raw(
+                    const { response: res, release } = await transport.open(
                       "/gemini/v1/models/gemini-4-neon:streamGenerateContent",
                       {
                         method: "POST",
@@ -473,15 +498,22 @@ export function createGeminiProvider(
                       }
                     );
 
-                    if (isEventStream(res)) {
-                      return parseGeminiStream<KieGemini4NeonStreamGenerateContentChunk>(
-                        res
-                      );
-                    }
+                    let handedOff = false;
+                    try {
+                      if (isEventStream(res)) {
+                        handedOff = true;
+                        return parseGeminiStream<KieGemini4NeonStreamGenerateContentChunk>(
+                          res,
+                          release
+                        );
+                      }
 
-                    const data = (await res.json()) as unknown;
-                    throwIfKieErrorEnvelope(data);
-                    return data as KieGemini4NeonGenerateContentResponse;
+                      const data = (await res.json()) as unknown;
+                      throwIfKieErrorEnvelope(data);
+                      return data as KieGemini4NeonGenerateContentResponse;
+                    } finally {
+                      if (!handedOff) release();
+                    }
                   } catch (error) {
                     if (error instanceof KieError) throw error;
                     if (error instanceof SyntaxError) {

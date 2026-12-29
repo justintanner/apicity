@@ -10,7 +10,7 @@ export type BachBatchUploadAssetList = {
   images: Array<{
     /** The image, video or audio: a public HTTP/HTTPS URL whose path ends in a supported extension (a query string may follow), or a Base64 string, as `upload_type` says. */
     image_data: string;
-    /** Name for the asset, returned in the results. */
+    /** Name for the asset, returned in the results and used in its link. Give each asset its own name or none: a repeated name replaces the earlier asset. */
     image_name?: string;
     /** File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`. */
     format?: "jpg" | "jpeg" | "png" | "gif" | "bmp" | "webp" | "tiff" | "tif" | "mp4" | "mov" | "wav" | "mp3";
@@ -21,7 +21,7 @@ export declare const BachBatchUploadAssetListSchema: RequestSchema<BachBatchUplo
 export type BachBatchUploadAsset = {
   /** The image, video or audio: a public HTTP/HTTPS URL whose path ends in a supported extension (a query string may follow), or a Base64 string, as `upload_type` says. */
   image_data: string;
-  /** Name for the asset, returned in the results. */
+  /** Name for the asset, returned in the results and used in its link. Give each asset its own name or none: a repeated name replaces the earlier asset. */
   image_name?: string;
   /** File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`. */
   format?: "jpg" | "jpeg" | "png" | "gif" | "bmp" | "webp" | "tiff" | "tif" | "mp4" | "mov" | "wav" | "mp3";
@@ -37,7 +37,7 @@ export type BachBatchUploadCommitRequest = {
   images: Array<{
     /** The image, video or audio: a public HTTP/HTTPS URL whose path ends in a supported extension (a query string may follow), or a Base64 string, as `upload_type` says. */
     image_data: string;
-    /** Name for the asset, returned in the results. */
+    /** Name for the asset, returned in the results and used in its link. Give each asset its own name or none: a repeated name replaces the earlier asset. */
     image_name?: string;
     /** File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`. */
     format?: "jpg" | "jpeg" | "png" | "gif" | "bmp" | "webp" | "tiff" | "tif" | "mp4" | "mov" | "wav" | "mp3";
@@ -55,7 +55,7 @@ export type BachBatchUploadCommitRequest = {
     images: Array<{
       /** The image, video or audio: a public HTTP/HTTPS URL whose path ends in a supported extension (a query string may follow), or a Base64 string, as `upload_type` says. */
       image_data: string;
-      /** Name for the asset, returned in the results. */
+      /** Name for the asset, returned in the results and used in its link. Give each asset its own name or none: a repeated name replaces the earlier asset. */
       image_name?: string;
       /** File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`. */
       format?: "jpg" | "jpeg" | "png" | "gif" | "bmp" | "webp" | "tiff" | "tif" | "mp4" | "mov" | "wav" | "mp3";
@@ -81,7 +81,7 @@ export type BachBatchUploadFormRequest = {
     images: Array<{
       /** The image, video or audio: a public HTTP/HTTPS URL whose path ends in a supported extension (a query string may follow), or a Base64 string, as `upload_type` says. */
       image_data: string;
-      /** Name for the asset, returned in the results. */
+      /** Name for the asset, returned in the results and used in its link. Give each asset its own name or none: a repeated name replaces the earlier asset. */
       image_name?: string;
       /** File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`. */
       format?: "jpg" | "jpeg" | "png" | "gif" | "bmp" | "webp" | "tiff" | "tif" | "mp4" | "mov" | "wav" | "mp3";

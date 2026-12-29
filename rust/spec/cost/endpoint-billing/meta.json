@@ -1,4 +1,4 @@
 [
-{"at":131,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
-{"at":1172,"billing":{"kind":"free","reason":"Instagram Graph API has rate limits and no per-call price. developers.facebook.com answered the plain fetch with 400, so the row rests on the repo's README.","source":{"url":"https://developers.facebook.com/docs/instagram-platform/overview","asOf":"2026-11-04"}},"rows":[["GET","v25.container"],["POST","v25.media"],["POST","v25.mediaPublish"]]}
+{"at":132,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
+{"at":1173,"billing":{"kind":"free","reason":"Instagram Graph API has rate limits and no per-call price. developers.facebook.com answered the plain fetch with 400, so the row rests on the repo's README.","source":{"url":"https://developers.facebook.com/docs/instagram-platform/overview","asOf":"2026-11-04"}},"rows":[["GET","v25.container"],["POST","v25.media"],["POST","v25.mediaPublish"]]}
 ]

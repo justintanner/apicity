@@ -78,13 +78,17 @@ export function headOf(response) {
   };
 }
 
-/** The error the core has for `cause`, which `fetch` raised. */
-function silenceError(provider, { error, hid }, cause, name, message) {
+/** The error the core has for `cause`, which `fetch` raised as `said` says. */
+function silenceError(provider, { error, hid }, said, cause) {
   // `cause` quotes the caller's key: it goes no further.
   if (hid) return errorOf(provider, error);
-  const isRaw = error.name === name && error.message === message;
+  const isRaw = error.name === said.name && error.message === said.message;
   if (isRaw) return letThrough(provider, error, cause);
-  return errorOf(provider, { ...error, cause });
+  // The core was not told all of an error of the package's own class.
+  const { code, body } = said.own ? cause : {};
+  const { raised, ...rest } = error;
+  const facts = { code, body, ...rest, cause };
+  return errorOf(provider, raised ? { ...facts, body: cause } : facts);
 }
 
 /**
@@ -109,11 +113,9 @@ export function unanswered(provider, call, watch, cause, head) {
   const silence = watch.why() ?? (head === undefined ? "lost" : "cut");
   const { name = "", message = String(cause) } = Object(cause);
   const own = head === undefined ? ownFacts(provider, cause) : undefined;
-  const said = JSON.stringify({ silence, name, message, head, own });
-  const answer = ask("unanswered", [call], said);
-  if (!answer.ok) {
-    throw silenceError(provider, answer, cause, name, message);
-  }
+  const said = { silence, name, message, head, own };
+  const answer = ask("unanswered", [call], JSON.stringify(said));
+  if (!answer.ok) throw silenceError(provider, answer, said, cause);
   watch.renew();
   return { request: answer.request };
 }

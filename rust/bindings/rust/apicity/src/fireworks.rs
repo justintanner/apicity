@@ -2365,10 +2365,11 @@ impl<'a> PostStreamInferenceV1Chat<'a> {
     /// - `reasoning_effort`: enum, optional
     /// - `user`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(99, "POST", "stream.inference.v1.chat.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(99, "POST", "stream.inference.v1.chat.completions"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -2442,10 +2443,11 @@ impl<'a> PostStreamInferenceV1<'a> {
     /// - `seed`: number, optional
     /// - `user`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn completions_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(97, "POST", "stream.inference.v1.completions"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn completions_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(97, "POST", "stream.inference.v1.completions"), client::given(&[], request.into()), on_item)
     }
 
     /// `POST https://api.fireworks.ai/inference/v1/messages`
@@ -2495,10 +2497,11 @@ impl<'a> PostStreamInferenceV1<'a> {
     /// - `tool_choice`: any, optional
     /// - `raw_output`: boolean, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn messages_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(98, "POST", "stream.inference.v1.messages"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn messages_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(98, "POST", "stream.inference.v1.messages"), client::given(&[], request.into()), on_item)
     }
 }
 

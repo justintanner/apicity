@@ -14,7 +14,7 @@
 {"kind":{"array":6},"checks":[{"rule":{"min_length":1}}],"about":"Assets to upload. Images, videos and audio all go here (at most 300 images, 10 videos and 50 audio files a batch)."},
 {"kind":{"object":{"shape":[["image_data",7],["image_name",8],["format",10]],"rest":12}}},
 {"kind":"string","checks":[{"rule":{"min_length":1}}],"about":"The image, video or audio: a public HTTP/HTTPS URL whose path ends in a supported extension (a query string may follow), or a Base64 string, as `upload_type` says."},
-{"kind":{"optional":9},"absent":"allowed","optional":true,"about":"Name for the asset, returned in the results."},
+{"kind":{"optional":9},"absent":"allowed","optional":true,"about":"Name for the asset, returned in the results and used in its link. Give each asset its own name or none: a repeated name replaces the earlier asset."},
 {"kind":"string"},
 {"kind":{"optional":11},"absent":"allowed","optional":true,"about":"File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`."},
 {"kind":{"one_of":["jpg","jpeg","png","gif","bmp","webp","tiff","tif","mp4","mov","wav","mp3"]}},

@@ -28,19 +28,21 @@ export const isBachErrorBody = helper(PROVIDER, "isBachErrorBody");
 export function createBach(options = {}) {
   const e = createClient(PROVIDER, options);
   const f0 = e(0);
-  const f1 = e(1);
-  const f2 = e(2, ["taskId"], { bare: true });
-  Object.assign(f1, {
-    retrieve: f2,
+  const f1 = e(1, ["batchId"], { bare: true });
+  const f2 = e(2);
+  const f3 = e(3, ["taskId"], { bare: true });
+  Object.assign(f2, {
+    retrieve: f3,
   });
   return {
     api: {
       vdr: {
         batchUpload: {
           commit: f0,
+          status: f1,
         },
         video: {
-          v2: f1,
+          v2: f2,
         },
       },
     },

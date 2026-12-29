@@ -240,10 +240,11 @@ impl<'a> V1ServerlessLogs<'a> {
     /// - `job_id`: string, optional
     /// - `request_id`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn stream_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(113, "POST", "v1.serverless.logs.stream"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn stream_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(113, "POST", "v1.serverless.logs.stream"), client::given(&[], request.into()), on_item)
     }
 }
 
@@ -9060,10 +9061,11 @@ impl<'a> PostStreamV1ServerlessLogs<'a> {
     /// - `job_id`: string, optional
     /// - `request_id`: string, optional
     ///
-    /// Hands each item of a streamed answer to `on_item` as it arrives; an
-    /// answer that does not stream is returned whole.
-    pub fn stream_streaming(&self, request: impl Into<Option<Value>>, mut on_item: impl FnMut(&Value)) -> Result<Output> {
-        self.0.call_streaming(client::at(357, "POST", "stream.v1.serverless.logs.stream"), client::given(&[], request.into()), &mut on_item)
+    /// Hands each item of a streamed answer to `on_item` as it arrives, until that
+    /// returns `ControlFlow::Break(())`; an answer that does not stream is returned
+    /// whole.
+    pub fn stream_streaming<F: client::Flow>(&self, request: impl Into<Option<Value>>, on_item: impl FnMut(&Value) -> F) -> Result<Output> {
+        self.0.call_streaming(client::at(357, "POST", "stream.v1.serverless.logs.stream"), client::given(&[], request.into()), on_item)
     }
 }
 

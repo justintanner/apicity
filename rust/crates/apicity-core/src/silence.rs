@@ -140,7 +140,48 @@ pub(crate) fn worded(rule: &SilenceRule, silence: Silence, raised: Raised, url: 
         return raw(silence, raised);
     };
     let line = None;
-    error_of(wording, silence.kind(), &Quoted { raised, url, line })
+    let error = error_of(wording, silence.kind(), &Quoted { raised, url, line });
+    match rule.raised_is_body && silence != Silence::Cut {
+        true => error.with_raised(raised.name, raised.message),
+        false => error,
+    }
+}
+
+/// What `JSON.stringify` makes of an error of a package's own class.
+fn as_body(error: Error) -> Value {
+    let told = [
+        ("status", error.status.map(Value::from)),
+        ("code", error.code),
+        ("body", error.body),
+        ("name", error.name.map(Value::from)),
+    ];
+    let told = told
+        .into_iter()
+        .filter_map(|(name, value)| Some((name.to_string(), value?)));
+    Value::Object(told.chain(error.extra).collect())
+}
+
+/// What the package makes of an error of its own class that `fetch` raised
+/// for a request to `url`.
+pub(crate) fn reworded(rule: &SilenceRule, own: Error, url: &str) -> Error {
+    if rule.wraps_own {
+        let name = own.name.as_deref().unwrap_or_default();
+        let message = &own.message;
+        let lost = worded(rule, Silence::Lost, Raised { name, message }, url);
+        return match rule.raised_is_body {
+            true => lost.with_body(as_body(own)),
+            false => lost,
+        };
+    }
+    let Some(message) = &rule.own_message else {
+        return own;
+    };
+    let status = own.status.map(|status| status.to_string());
+    let message = fill(message, |place| match place {
+        "status" => Some(status.clone().unwrap_or("undefined".to_string())),
+        _ => None,
+    });
+    Error { message, ..own }
 }
 
 /// The package's error for an error answer that broke off, when it is not the
@@ -190,6 +231,57 @@ mod tests {
             "P: no answer from http://h/: This operation was aborted"
         );
         assert_eq!((late.kind, late.status), (ErrorKind::Timeout, None));
+    }
+
+    fn own() -> Error {
+        Error::js("PError", "busy")
+            .with_status(429)
+            .with_body(json!({ "a": 1 }))
+    }
+
+    #[test]
+    fn an_error_of_the_packages_own_is_let_through() {
+        let error = reworded(&rule(), own(), "u");
+        assert_eq!((error.message, error.status), (own().message, Some(429)));
+    }
+
+    #[test]
+    fn an_error_of_the_packages_own_may_get_another_message() {
+        let own_message = Some("Failed to look: {status}".to_string());
+        let rule = SilenceRule {
+            own_message,
+            ..rule()
+        };
+        let error = reworded(&rule, own(), "u");
+        assert_eq!(error.message, "Failed to look: 429");
+        assert_eq!((error.status, error.body), (Some(429), own().body));
+    }
+
+    #[test]
+    fn an_error_of_the_packages_own_may_become_the_body_of_another() {
+        let rule = SilenceRule {
+            wraps_own: true,
+            raised_is_body: true,
+            ..rule()
+        };
+        let error = reworded(&rule, own(), "u");
+        assert_eq!(error.message, "P failed: PError: busy");
+        let body = json!({ "status": 429, "body": { "a": 1 }, "name": "PError" });
+        assert_eq!((error.status, error.body), (Some(500), Some(body)));
+        let raised = ("PError".to_string(), "busy".to_string());
+        assert_eq!(error.raised, Some(raised));
+    }
+
+    #[test]
+    fn an_answer_that_breaks_off_does_not_become_a_body() {
+        let rule = SilenceRule {
+            raised_is_body: true,
+            cut: rule().lost,
+            ..rule()
+        };
+        let said = |silence| worded(&rule, silence, Raised::type_error("no"), "u").raised;
+        assert!(said(Silence::Lost).is_some() && said(Silence::Late).is_some());
+        assert_eq!(said(Silence::Cut), None);
     }
 
     #[test]

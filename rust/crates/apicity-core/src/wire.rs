@@ -175,8 +175,8 @@ pub fn kind_name(kind: ErrorKind) -> &'static str {
 }
 
 /// An error: `{kind, message}` plus whichever of `name`, `status`, `code`,
-/// `body`, `hint` and `extra` it has, and `noRetry` when nobody is to call
-/// again.
+/// `body`, `hint` and `extra` it has, `noRetry` when nobody is to call again,
+/// and `raised: {name, message}` when that error is its `body`.
 pub fn error_json(error: &Error) -> Value {
     let mut map = Map::new();
     map.insert("kind".to_string(), json!(kind_name(error.kind)));
@@ -191,6 +191,10 @@ pub fn error_json(error: &Error) -> Value {
     }
     if error.no_retry {
         map.insert("noRetry".to_string(), json!(true));
+    }
+    if let Some((name, message)) = &error.raised {
+        let raised = json!({ "name": name, "message": message });
+        map.insert("raised".to_string(), raised);
     }
     Value::Object(map)
 }

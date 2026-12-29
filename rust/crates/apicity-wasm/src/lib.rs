@@ -396,11 +396,9 @@ fn unanswered(call: u32, said: &Value) -> Value {
         return usage(format!("no call {call} is in flight"));
     };
     let hid = silence::quotes_key(&live.call, said);
-    let raised_is_body = said.get("head").is_none() && live.call.hands_on_raised();
     let step = silence::step(&mut live, said);
     let mut answer = stepped(call, live, step);
     answer["hid"] = json!(hid);
-    answer["raisedIsBody"] = json!(raised_is_body);
     answer
 }
 
@@ -409,8 +407,7 @@ fn unanswered(call: u32, said: &Value) -> Value {
 /// and `message` are what `fetch` raised and `head` is that of an answer
 /// whose body did not arrive. When that is an error of the package's own
 /// class, `own` describes it. Answers as [`apicity_advance`] does, with `hid`
-/// true when the caller's key had to be taken out of `message`, and
-/// `raisedIsBody` when the `body` of the error is to be what `fetch` raised.
+/// true when the caller's key had to be taken out of `message`.
 ///
 /// # Safety
 /// As [`bytes_at`].

@@ -230,12 +230,6 @@ impl<'a> Call<'a> {
         self.guarded(step)
     }
 
-    /// Whether the error for the request that is out, when it gets no answer,
-    /// has as its `body` what `fetch` raised.
-    pub fn hands_on_raised(&self) -> bool {
-        self.silence_rule().is_some_and(|rule| rule.raised_is_body)
-    }
-
     fn instead_of(&mut self, silence: Silence, raised: Raised) -> Result<Step> {
         let error = self.silent_error(silence, raised);
         self.instead(silence, error)

@@ -6,7 +6,7 @@ from the same description of the endpoints, and all of them run the same core.
 
 |                    |                                                                                |
 | ------------------ | ------------------------------------------------------------------------------ |
-| Endpoints          | 2,160 of 38 providers: all that the TypeScript packages have                   |
+| Endpoints          | 2,161 of 38 providers: all that the TypeScript packages have                   |
 | Command lines      | `apicity` and `apicity-paygate`, one binary each, without Node                 |
 | JavaScript clients | `bindings/js`: ES modules over the core as WebAssembly, with `.d.ts`           |
 | Rust client        | `bindings/rust/apicity`: a blocking method for every endpoint                  |
@@ -91,7 +91,7 @@ of the packages:
 npx vitest run --config rust/suite/vitest.config.mjs
 ```
 
-There 104 of its 17,622 tests fail; on the packages none does. 94 use `.schema`
+There 104 of its 17,648 tests fail; on the packages none does. 94 use `.schema`
 as a zod object, 3 change `PRICING` while they run, 5 hold a function from
 inside the KIE package against the error class of the bindings, one looks for a
 header name of S3 in the caller's capitals, and one knows the random number
@@ -178,40 +178,40 @@ In WebSocket sessions opened from Rust:
 
 ## Benchmarks
 
-Measured on 2026-12-29 against the packages of 0.34.4, on an Apple M1 Pro with
-Node 22.17.1 and Rust 1.100.1. Two other programs held one of the ten cores
-each. No figure holds a network: calls go to a server on the same machine or to
-a stand-in for `fetch`.
+Measured on 2026-12-29 against `main` at 6e0e65fe6 (0.34.5 and the fixes after
+it), on an Apple M1 Pro with Node 22.17.1 and Rust 1.100.1. Other programs were
+running: the load average was 4 to 5 on ten cores. No figure holds a network:
+calls go to a server on the same machine or to a stand-in for `fetch`.
 
 The command line, from the start of the process to its end, median of 40 runs:
 
 | Command                          | TypeScript |    Rust | Faster |
 | -------------------------------- | ---------: | ------: | -----: |
-| `version`                        |      65 ms |  3.3 ms |    20× |
-| `commands --provider openai`     |     115 ms |  4.0 ms |    28× |
-| `commands --json`                |     117 ms | 19.9 ms |     6× |
-| `describe anthropic v1.messages` |     155 ms |  4.3 ms |    36× |
-| `describe fal v1.queue.submit`   |     217 ms |  7.7 ms |    28× |
-| a GET                            |     181 ms |  4.6 ms |    40× |
-| a POST                           |     183 ms |  4.6 ms |    40× |
+| `version`                        |      64 ms |  3.3 ms |    20× |
+| `commands --provider openai`     |     113 ms |  4.0 ms |    28× |
+| `commands --json`                |     116 ms | 19.1 ms |     6× |
+| `describe anthropic v1.messages` |     151 ms |  4.3 ms |    35× |
+| `describe fal v1.queue.submit`   |     214 ms |  7.6 ms |    28× |
+| a GET                            |     179 ms |  4.4 ms |    40× |
+| a POST                           |     183 ms |  4.5 ms |    41× |
 
-Node alone takes 32 ms to start. `commands --json` holds 80 MB of memory at
+Node alone takes 32 ms to start. `commands --json` holds 79 MB of memory at
 most in TypeScript and 35 MB in Rust. The Rust program is one file of 12 MB.
 
 Inside a running process Rust is not faster everywhere:
 
 | Work                                          | TypeScript |   Rust | Generated JavaScript |
 | --------------------------------------------- | ---------: | -----: | -------------------: |
-| Build a request and read its answer           |    12.1 µs | 8.0 µs |              40.7 µs |
-| of which the stand-in for `fetch`             |     8.1 µs |   none |               8.0 µs |
-| Estimate what a call costs                    |     1.3 µs | 3.7 µs |              16.4 µs |
-| Read a recording and scrub it                 |     199 µs |  98 µs |               225 µs |
-| Load `quo` and make a first call, new process |      51 ms |      – |                42 ms |
-| Load `openai` and make a first call, the same |      65 ms |      – |                46 ms |
-| Load `fal` and make a first call, the same    |     123 ms |      – |                59 ms |
+| Build a request and read its answer           |    14.2 µs | 8.6 µs |              41.5 µs |
+| of which the stand-in for `fetch`             |     8.1 µs |   none |               7.9 µs |
+| Estimate what a call costs                    |     1.2 µs | 3.8 µs |              16.1 µs |
+| Read a recording and scrub it                 |     193 µs |  94 µs |               221 µs |
+| Load `quo` and make a first call, new process |      51 ms |      – |                41 ms |
+| Load `openai` and make a first call, the same |      64 ms |      – |                44 ms |
+| Load `fal` and make a first call, the same    |     121 ms |      – |                57 ms |
 
 - Per call Rust and TypeScript are about level: the stand-in also reads the
-  JSON of the answer, which is half of Rust's 8.0 µs.
+  JSON of the answer, which is half of Rust's 8.6 µs.
 - The generated JavaScript loads sooner and is slower per call, since every
   call crosses into WebAssembly as JSON. A provider's answer takes tens of
   milliseconds at least, beside which neither shows.

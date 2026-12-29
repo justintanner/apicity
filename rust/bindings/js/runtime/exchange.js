@@ -79,16 +79,16 @@ export function headOf(response) {
 }
 
 /** The error the core has for `cause`, which `fetch` raised as `said` says. */
-function silenceError(provider, answer, said, cause) {
-  const { error, hid, raisedIsBody } = answer;
+function silenceError(provider, { error, hid }, said, cause) {
   // `cause` quotes the caller's key: it goes no further.
   if (hid) return errorOf(provider, error);
   const isRaw = error.name === said.name && error.message === said.message;
   if (isRaw) return letThrough(provider, error, cause);
   // The core was not told all of an error of the package's own class.
   const { code, body } = said.own ? cause : {};
-  const facts = { code, body, ...error, cause };
-  return errorOf(provider, raisedIsBody ? { ...facts, body: cause } : facts);
+  const { raised, ...rest } = error;
+  const facts = { code, body, ...rest, cause };
+  return errorOf(provider, raised ? { ...facts, body: cause } : facts);
 }
 
 /**

@@ -140,7 +140,11 @@ pub(crate) fn worded(rule: &SilenceRule, silence: Silence, raised: Raised, url: 
         return raw(silence, raised);
     };
     let line = None;
-    error_of(wording, silence.kind(), &Quoted { raised, url, line })
+    let error = error_of(wording, silence.kind(), &Quoted { raised, url, line });
+    match rule.raised_is_body && silence != Silence::Cut {
+        true => error.with_raised(raised.name, raised.message),
+        false => error,
+    }
 }
 
 /// What `JSON.stringify` makes of an error of a package's own class.
@@ -264,6 +268,20 @@ mod tests {
         assert_eq!(error.message, "P failed: PError: busy");
         let body = json!({ "status": 429, "body": { "a": 1 }, "name": "PError" });
         assert_eq!((error.status, error.body), (Some(500), Some(body)));
+        let raised = ("PError".to_string(), "busy".to_string());
+        assert_eq!(error.raised, Some(raised));
+    }
+
+    #[test]
+    fn an_answer_that_breaks_off_does_not_become_a_body() {
+        let rule = SilenceRule {
+            raised_is_body: true,
+            cut: rule().lost,
+            ..rule()
+        };
+        let said = |silence| worded(&rule, silence, Raised::type_error("no"), "u").raised;
+        assert!(said(Silence::Lost).is_some() && said(Silence::Late).is_some());
+        assert_eq!(said(Silence::Cut), None);
     }
 
     #[test]

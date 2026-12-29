@@ -24,6 +24,20 @@ export function loadCatalog() {
   return catalogModule.loadCatalog({ env: NO_HOME });
 }
 
+/**
+ * Whether the CLI calls a row only when it is told `--method DELETE`: it
+ * deletes something, and its name does not say so.
+ */
+export function isUnsaidDelete(entry) {
+  try {
+    catalogModule.assertDeleteIsNamed(entry);
+    return false;
+  } catch (error) {
+    if (error.code === "ambiguous") return true;
+    throw error;
+  }
+}
+
 function providerDir(spec) {
   return path.join(
     REPO,

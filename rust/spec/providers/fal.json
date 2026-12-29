@@ -9980,6 +9980,7 @@
    "gated": false,
    "gate": "none",
    "billing": "free",
+   "unsaidDelete": true,
    "accessPath": "delete.v1.models.requests.payloads",
    "callShape": {
     "provider": "fal",

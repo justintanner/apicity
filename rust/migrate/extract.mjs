@@ -39,6 +39,7 @@ import {
   declarationsOf,
   functionOf,
   isCredentialOptional,
+  isUnsaidDelete,
   loadCatalog,
   loadFactory,
   nodeAt,
@@ -2094,6 +2095,7 @@ async function extractProvider(name, spec, catalog) {
       loadProvider,
     });
     delete description.configured;
+    if (isUnsaidDelete(entry)) description.unsaidDelete = true;
     const resolution = functionOf(instance, entry, catalog);
     const record = { ...description };
     if (resolution.fn === null) {

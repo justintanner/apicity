@@ -14,7 +14,7 @@ use common::sweep::assert_same_sweep;
 use common::vectors::{
     broken_answers, calls_from, calls_named, can_stream, command_line, command_with_key,
     explained_answers, one_of_each_reader, ordinary_answer, stream_answers, unwelcome_answers,
-    with_credentials, with_null_request, with_stream, without_request,
+    with_credentials, with_null_request, with_stream, without_method, without_request,
 };
 use common::{assert_same, both_forms, case, run, Case, Cli};
 use serde_json::Value;
@@ -22,6 +22,17 @@ use serde_json::Value;
 #[test]
 fn every_endpoint_with_every_parameter_does_the_same() {
     assert_same_sweep("every parameter", calls_named("full", &[ordinary_answer()]));
+}
+
+/// A path with several methods has to be told which, and so has one that only
+/// deletes when its name does not say so. The other sweeps name every method.
+#[test]
+fn every_endpoint_without_its_method_named_does_the_same() {
+    let unnamed = |vector: &Value| without_method(command_with_key(vector));
+    assert_same_sweep(
+        "no method",
+        calls_from("full", &[ordinary_answer()], unnamed),
+    );
 }
 
 #[test]

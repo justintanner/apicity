@@ -65,17 +65,13 @@ fn upper(text: &str) -> String {
     text.to_uppercase()
 }
 
-/// Paths whose only method erases something for good, although their name does
-/// not say so.
-const UNSAID_DELETES: [(&str, &str); 1] = [("fal", "v1.models.requests.payloads")];
-
-/// Refuse to call one of those paths without `--method DELETE`.
+/// Refuse to call an endpoint without `--method DELETE` that deletes something
+/// although its name does not say so.
 pub fn assert_delete_is_named(entry: &EndpointSpec, method: Option<&str>) -> CliResult<()> {
-    let path = (entry.provider.as_str(), entry.dot_path.as_str());
-    if method.is_some() || !UNSAID_DELETES.contains(&path) {
+    if method.is_some() || !entry.unsaid_delete {
         return Ok(());
     }
-    let message = format!("{} {} erases data for good", entry.provider, entry.dot_path);
+    let message = format!("{} {} only deletes", entry.provider, entry.dot_path);
     Err(CliError::new(CliErrorCode::Ambiguous, message)
         .with_hint("to do that, pass --method DELETE")
         .with_meta(methods_meta(&[entry])))
@@ -214,6 +210,20 @@ mod tests {
             missing.message,
             "no HEAD endpoint at openai v1.chat.completions"
         );
+    }
+
+    #[test]
+    fn a_delete_its_name_does_not_say_has_to_be_asked_for() {
+        let entry = find_entries("fal", "v1.models.requests.payloads")[0];
+        let error = assert_delete_is_named(entry, None).unwrap_err();
+        assert_eq!(error.code, CliErrorCode::Ambiguous);
+        assert_eq!(
+            error.message,
+            "fal v1.models.requests.payloads only deletes"
+        );
+        assert!(assert_delete_is_named(entry, Some("DELETE")).is_ok());
+        let other = find_entries("xai", "v1.tokenizeText")[0];
+        assert!(assert_delete_is_named(other, None).is_ok());
     }
 
     #[test]

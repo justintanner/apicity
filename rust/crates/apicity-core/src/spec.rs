@@ -162,6 +162,10 @@ pub struct EndpointSpec {
     pub gate_reason: Option<String>,
     #[serde(default)]
     pub billing: String,
+    /// It deletes something and its name does not say so: the CLI calls it
+    /// only when it is told `--method DELETE`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub unsaid_delete: bool,
     /// Why nobody should call the function any more, and what to call
     /// instead.
     #[serde(default, skip_serializing_if = "Option::is_none")]

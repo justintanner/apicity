@@ -2311,6 +2311,7 @@
    "gated": false,
    "gate": "none",
    "billing": "free",
+   "unsaidDelete": true,
    "accessPath": "inference.v1.accounts.apiKeys.delete",
    "callShape": {
     "provider": "fireworks",

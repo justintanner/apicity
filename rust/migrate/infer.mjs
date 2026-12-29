@@ -1860,6 +1860,7 @@ const CATALOG_KEYS = [
   "gate",
   "gateReason",
   "billing",
+  "unsaidDelete",
   "deprecated",
 ];
 

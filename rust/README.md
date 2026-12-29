@@ -119,7 +119,7 @@ of the packages:
 npx vitest run --config rust/suite/vitest.config.mjs
 ```
 
-There 104 of its 17,872 tests fail; on the packages none does. 94 use `.schema`
+There 104 of its 17,884 tests fail; on the packages none does. 94 use `.schema`
 as a zod object, 3 change `PRICING` while they run, 5 hold a function from
 inside the KIE package against the error class of the bindings, one looks for a
 header name of S3 in the caller's capitals, and one knows the random number
@@ -276,9 +276,11 @@ Inside a running process Rust is not faster everywhere:
   the package; Rust runs them in a small interpreter, and V8 compiles them.
 
 The tests: `apicity-test all` takes 6 s for 326,688 vectors, 3,195 WebSocket
-sessions and 7,528 recorded calls. The vitest suite takes 4 min 42 s for 17,872
-tests, 1 min 32 s of it for the 2,285 that replay recordings. They do not check
-the same things, so this compares the wait, not the work.
+sessions and 7,528 recorded calls. The 17,884 tests of the vitest suite take
+about 3 min on the TypeScript packages and 4 min on the generated JavaScript.
+The 2,285 of them that replay recordings take 1 min 23 s on the packages when
+run alone. The two do not check the same things, so this compares the wait, not
+the work.
 
 ```bash
 node bench/cli.mjs                         # the command lines

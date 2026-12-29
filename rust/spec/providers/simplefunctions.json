@@ -3789,6 +3789,7 @@
    "gated": false,
    "gate": "none",
    "billing": "free",
+   "unsaidDelete": true,
    "accessPath": "api.dashboard2.marketWatch.panels.delete",
    "callShape": {
     "provider": "simplefunctions",
@@ -5746,6 +5747,7 @@
    "gated": false,
    "gate": "none",
    "billing": "free",
+   "unsaidDelete": true,
    "accessPath": "api.portfolio.secrets.delete",
    "http": {
     "method": "DELETE",
@@ -11647,6 +11649,7 @@
    "gated": false,
    "gate": "none",
    "billing": "free",
+   "unsaidDelete": true,
    "accessPath": "api.thesis.positions.delete",
    "callShape": {
     "provider": "simplefunctions",
@@ -12339,6 +12342,7 @@
    "gated": false,
    "gate": "none",
    "billing": "free",
+   "unsaidDelete": true,
    "accessPath": "api.thesis.strategies.delete",
    "callShape": {
     "provider": "simplefunctions",

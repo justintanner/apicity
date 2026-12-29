@@ -140,6 +140,14 @@ pub fn command_with_key(vector: &Value) -> Case {
     with_credentials(command_line(vector), text_of(vector, "provider"))
 }
 
+/// The same call with no `--method` on its line.
+pub fn without_method(mut call: Case) -> Case {
+    if let Some(at) = call.args.iter().position(|arg| arg == "--method") {
+        call.args.drain(at..at + 2);
+    }
+    call
+}
+
 /// The vector's call with its path arguments and no request at all.
 pub fn without_request(vector: &Value) -> Value {
     let mut bare = vector.clone();

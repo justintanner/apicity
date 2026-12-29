@@ -11,6 +11,18 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  BachVideoTaskCreateResponse,
+  BachVideoTaskResponse,
+} from "./answers.js";
+export type {
+  BachVideoTask,
+  BachVideoTaskCreateData,
+  BachVideoTaskCreateResponse,
+  BachVideoTaskResponse,
+  BachVideoTaskStatus,
+  BachVideoTaskUsage,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -61,7 +73,7 @@ export type BachProvider = {
          * @see https://www.bach.art/api/docs/create_task
          */
         v2: {
-          (request: ApiVdrVideoV2Request, signal?: AbortSignal): Promise<Json>;
+          (request: ApiVdrVideoV2Request, signal?: AbortSignal): Promise<BachVideoTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiVdrVideoV2Request>;
           /** A recorded example. */
@@ -72,7 +84,7 @@ export type BachProvider = {
            * @see https://www.bach.art/api/docs/query_task
            */
           retrieve: {
-            (taskId: string, signal?: AbortSignal): Promise<Json>;
+            (taskId: string, signal?: AbortSignal): Promise<BachVideoTaskResponse>;
           };
         };
       };

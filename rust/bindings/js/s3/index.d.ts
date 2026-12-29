@@ -11,6 +11,140 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  S3AbortMultipartUploadResponse,
+  S3BucketConfigResponse,
+  S3CompleteMultipartUploadResponse,
+  S3CopyObjectResponse,
+  S3CreateBucketResponse,
+  S3CreateMultipartUploadResponse,
+  S3CreateSessionResponse,
+  S3DeleteBucketConfigResponse,
+  S3DeleteBucketResponse,
+  S3DeleteObjectResponse,
+  S3DeleteObjectTaggingResponse,
+  S3DeleteObjectsResponse,
+  S3GetBucketAbacResponse,
+  S3GetBucketAccelerateConfigurationResponse,
+  S3GetBucketAclResponse,
+  S3GetBucketConfigResponse,
+  S3GetBucketLocationResponse,
+  S3GetBucketPolicyResponse,
+  S3GetBucketPolicyStatusResponse,
+  S3GetBucketRequestPaymentResponse,
+  S3GetBucketTaggingResponse,
+  S3GetBucketVersioningResponse,
+  S3GetObjectAclResponse,
+  S3GetObjectLegalHoldResponse,
+  S3GetObjectLockConfigurationResponse,
+  S3GetObjectResponse,
+  S3GetObjectRetentionResponse,
+  S3GetObjectStreamResponse,
+  S3GetObjectTaggingResponse,
+  S3GetObjectTorrentResponse,
+  S3HeadBucketResponse,
+  S3HeadObjectResponse,
+  S3ListBucketConfigsResponse,
+  S3ListBucketsResponse,
+  S3ListDirectoryBucketsResponse,
+  S3ListMultipartUploadsResponse,
+  S3ListObjectVersionsResponse,
+  S3ListObjectsResponse,
+  S3ListObjectsV2Response,
+  S3ListPartsResponse,
+  S3ObjectAttributesResponse,
+  S3PresignedUrl,
+  S3PutBucketAclResponse,
+  S3PutBucketConfigResponse,
+  S3PutBucketVersioningResponse,
+  S3PutObjectAclResponse,
+  S3PutObjectLegalHoldResponse,
+  S3PutObjectLockConfigurationResponse,
+  S3PutObjectResponse,
+  S3PutObjectRetentionResponse,
+  S3PutObjectTaggingResponse,
+  S3RenameObjectResponse,
+  S3RestoreObjectResponse,
+  S3SelectObjectContentResponse,
+  S3UpdateObjectEncryptionResponse,
+  S3UploadPartCopyResponse,
+  S3UploadPartResponse,
+  S3WriteGetObjectResponseResult,
+} from "./answers.js";
+export type {
+  S3AbortMultipartUploadResponse,
+  S3Bucket,
+  S3BucketConfigResponse,
+  S3ChecksumFields,
+  S3CommonPrefix,
+  S3CompleteMultipartUploadResponse,
+  S3CopyObjectResponse,
+  S3CreateBucketResponse,
+  S3CreateMultipartUploadResponse,
+  S3CreateSessionCredentials,
+  S3CreateSessionResponse,
+  S3DeleteBucketConfigResponse,
+  S3DeleteBucketResponse,
+  S3DeleteObjectResponse,
+  S3DeleteObjectTaggingResponse,
+  S3DeleteObjectsResponse,
+  S3DirectoryBucket,
+  S3GetBucketAbacResponse,
+  S3GetBucketAccelerateConfigurationResponse,
+  S3GetBucketAclResponse,
+  S3GetBucketConfigResponse,
+  S3GetBucketLocationResponse,
+  S3GetBucketPolicyResponse,
+  S3GetBucketPolicyStatusResponse,
+  S3GetBucketRequestPaymentResponse,
+  S3GetBucketTaggingResponse,
+  S3GetBucketVersioningResponse,
+  S3GetObjectAclResponse,
+  S3GetObjectLegalHoldResponse,
+  S3GetObjectLockConfigurationResponse,
+  S3GetObjectResponse,
+  S3GetObjectRetentionResponse,
+  S3GetObjectStreamResponse,
+  S3GetObjectTaggingResponse,
+  S3GetObjectTorrentResponse,
+  S3HeadBucketResponse,
+  S3HeadObjectResponse,
+  S3ListBucketConfigsResponse,
+  S3ListBucketsResponse,
+  S3ListDirectoryBucketsResponse,
+  S3ListMultipartUploadsResponse,
+  S3ListObjectVersionsResponse,
+  S3ListObjectsResponse,
+  S3ListObjectsV2Response,
+  S3ListPartsResponse,
+  S3MultipartUploadPart,
+  S3MultipartUploadSummary,
+  S3ObjectAclGrant,
+  S3ObjectAclGrantee,
+  S3ObjectAttributesResponse,
+  S3ObjectConfigResponse,
+  S3ObjectHeaders,
+  S3ObjectSummary,
+  S3ObjectTag,
+  S3Owner,
+  S3PresignedUrl,
+  S3PutBucketAclResponse,
+  S3PutBucketConfigResponse,
+  S3PutBucketVersioningResponse,
+  S3PutObjectAclResponse,
+  S3PutObjectLegalHoldResponse,
+  S3PutObjectLockConfigurationResponse,
+  S3PutObjectResponse,
+  S3PutObjectRetentionResponse,
+  S3PutObjectTaggingResponse,
+  S3RenameObjectResponse,
+  S3RestoreObjectResponse,
+  S3SelectObjectContentResponse,
+  S3UpdateObjectEncryptionResponse,
+  S3UploadPartCopyResponse,
+  S3UploadPartResponse,
+  S3WriteGetObjectResponseResult,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -447,7 +581,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html
      */
     create: {
-      (request: BucketsCreateRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsCreateRequest, signal?: AbortSignal): Promise<S3CreateBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsCreateRequest>;
     };
@@ -456,7 +590,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html
      */
     createMetadataConfiguration: {
-      (request: BucketsCreateMetadataConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsCreateMetadataConfigurationRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsCreateMetadataConfigurationRequest>;
     };
@@ -465,7 +599,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataTableConfiguration.html
      */
     createMetadataTableConfiguration: {
-      (request: BucketsCreateMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsCreateMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsCreateMetadataTableConfigurationRequest>;
     };
@@ -474,7 +608,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html
      */
     createSession: {
-      (request: BucketsCreateSessionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsCreateSessionRequest, signal?: AbortSignal): Promise<S3CreateSessionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsCreateSessionRequest>;
     };
@@ -483,7 +617,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html
      */
     del: {
-      (request: BucketsDelRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelRequest, signal?: AbortSignal): Promise<S3DeleteBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelRequest>;
     };
@@ -492,7 +626,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html
      */
     delAnalytics: {
-      (request: BucketsDelAnalyticsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelAnalyticsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelAnalyticsRequest>;
     };
@@ -501,7 +635,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketCors.html
      */
     delCors: {
-      (request: BucketsDelCorsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelCorsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelCorsRequest>;
     };
@@ -510,7 +644,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html
      */
     delEncryption: {
-      (request: BucketsDelEncryptionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelEncryptionRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelEncryptionRequest>;
     };
@@ -519,7 +653,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html
      */
     delIntelligentTiering: {
-      (request: BucketsDelIntelligentTieringRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelIntelligentTieringRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelIntelligentTieringRequest>;
     };
@@ -528,7 +662,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html
      */
     delInventory: {
-      (request: BucketsDelInventoryRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelInventoryRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelInventoryRequest>;
     };
@@ -537,7 +671,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html
      */
     delLifecycle: {
-      (request: BucketsDelLifecycleRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelLifecycleRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelLifecycleRequest>;
     };
@@ -546,7 +680,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html
      */
     delMetadataConfiguration: {
-      (request: BucketsDelMetadataConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelMetadataConfigurationRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelMetadataConfigurationRequest>;
     };
@@ -555,7 +689,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataTableConfiguration.html
      */
     delMetadataTableConfiguration: {
-      (request: BucketsDelMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelMetadataTableConfigurationRequest>;
     };
@@ -564,7 +698,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html
      */
     delMetrics: {
-      (request: BucketsDelMetricsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelMetricsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelMetricsRequest>;
     };
@@ -573,7 +707,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketOwnershipControls.html
      */
     delOwnershipControls: {
-      (request: BucketsDelOwnershipControlsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelOwnershipControlsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelOwnershipControlsRequest>;
     };
@@ -582,7 +716,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html
      */
     delPolicy: {
-      (request: BucketsDelPolicyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelPolicyRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelPolicyRequest>;
     };
@@ -591,7 +725,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html
      */
     delPublicAccessBlock: {
-      (request: BucketsDelPublicAccessBlockRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelPublicAccessBlockRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelPublicAccessBlockRequest>;
     };
@@ -600,7 +734,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html
      */
     delReplication: {
-      (request: BucketsDelReplicationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelReplicationRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelReplicationRequest>;
     };
@@ -609,7 +743,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html
      */
     delTagging: {
-      (request: BucketsDelTaggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelTaggingRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelTaggingRequest>;
     };
@@ -618,7 +752,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketWebsite.html
      */
     delWebsite: {
-      (request: BucketsDelWebsiteRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsDelWebsiteRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsDelWebsiteRequest>;
     };
@@ -627,7 +761,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAbac.html
      */
     getAbac: {
-      (request: BucketsGetAbacRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetAbacRequest, signal?: AbortSignal): Promise<S3GetBucketAbacResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetAbacRequest>;
     };
@@ -636,7 +770,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAccelerateConfiguration.html
      */
     getAccelerateConfiguration: {
-      (request: BucketsGetAccelerateConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetAccelerateConfigurationRequest, signal?: AbortSignal): Promise<S3GetBucketAccelerateConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetAccelerateConfigurationRequest>;
     };
@@ -645,7 +779,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAcl.html
      */
     getAcl: {
-      (request: BucketsGetAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetAclRequest, signal?: AbortSignal): Promise<S3GetBucketAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetAclRequest>;
     };
@@ -654,7 +788,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html
      */
     getAnalytics: {
-      (request: BucketsGetAnalyticsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetAnalyticsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetAnalyticsRequest>;
     };
@@ -663,7 +797,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketCors.html
      */
     getCors: {
-      (request: BucketsGetCorsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetCorsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetCorsRequest>;
     };
@@ -672,7 +806,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html
      */
     getEncryption: {
-      (request: BucketsGetEncryptionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetEncryptionRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetEncryptionRequest>;
     };
@@ -681,7 +815,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html
      */
     getIntelligentTiering: {
-      (request: BucketsGetIntelligentTieringRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetIntelligentTieringRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetIntelligentTieringRequest>;
     };
@@ -690,7 +824,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html
      */
     getInventory: {
-      (request: BucketsGetInventoryRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetInventoryRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetInventoryRequest>;
     };
@@ -699,7 +833,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html
      */
     getLifecycle: {
-      (request: BucketsGetLifecycleRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetLifecycleRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetLifecycleRequest>;
     };
@@ -708,7 +842,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html
      */
     getLifecycleLegacy: {
-      (request: BucketsGetLifecycleLegacyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetLifecycleLegacyRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetLifecycleLegacyRequest>;
     };
@@ -717,7 +851,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLogging.html
      */
     getLogging: {
-      (request: BucketsGetLoggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetLoggingRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetLoggingRequest>;
     };
@@ -726,7 +860,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html
      */
     getMetadataConfiguration: {
-      (request: BucketsGetMetadataConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetMetadataConfigurationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetMetadataConfigurationRequest>;
     };
@@ -735,7 +869,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html
      */
     getMetadataTableConfiguration: {
-      (request: BucketsGetMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetMetadataTableConfigurationRequest>;
     };
@@ -744,7 +878,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html
      */
     getMetrics: {
-      (request: BucketsGetMetricsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetMetricsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetMetricsRequest>;
     };
@@ -753,7 +887,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotificationConfiguration.html
      */
     getNotification: {
-      (request: BucketsGetNotificationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetNotificationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetNotificationRequest>;
     };
@@ -762,7 +896,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotification.html
      */
     getNotificationLegacy: {
-      (request: BucketsGetNotificationLegacyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetNotificationLegacyRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetNotificationLegacyRequest>;
     };
@@ -771,7 +905,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLockConfiguration.html
      */
     getObjectLockConfiguration: {
-      (request: BucketsGetObjectLockConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetObjectLockConfigurationRequest, signal?: AbortSignal): Promise<S3GetObjectLockConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetObjectLockConfigurationRequest>;
     };
@@ -780,7 +914,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketOwnershipControls.html
      */
     getOwnershipControls: {
-      (request: BucketsGetOwnershipControlsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetOwnershipControlsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetOwnershipControlsRequest>;
     };
@@ -789,7 +923,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicy.html
      */
     getPolicy: {
-      (request: BucketsGetPolicyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetPolicyRequest, signal?: AbortSignal): Promise<S3GetBucketPolicyResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetPolicyRequest>;
     };
@@ -798,7 +932,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicyStatus.html
      */
     getPolicyStatus: {
-      (request: BucketsGetPolicyStatusRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetPolicyStatusRequest, signal?: AbortSignal): Promise<S3GetBucketPolicyStatusResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetPolicyStatusRequest>;
     };
@@ -807,7 +941,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html
      */
     getPublicAccessBlock: {
-      (request: BucketsGetPublicAccessBlockRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetPublicAccessBlockRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetPublicAccessBlockRequest>;
     };
@@ -816,7 +950,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html
      */
     getReplication: {
-      (request: BucketsGetReplicationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetReplicationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetReplicationRequest>;
     };
@@ -825,7 +959,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketRequestPayment.html
      */
     getRequestPayment: {
-      (request: BucketsGetRequestPaymentRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetRequestPaymentRequest, signal?: AbortSignal): Promise<S3GetBucketRequestPaymentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetRequestPaymentRequest>;
     };
@@ -834,7 +968,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html
      */
     getTagging: {
-      (request: BucketsGetTaggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetTaggingRequest, signal?: AbortSignal): Promise<S3GetBucketTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetTaggingRequest>;
     };
@@ -843,7 +977,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html
      */
     getVersioning: {
-      (request: BucketsGetVersioningRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetVersioningRequest, signal?: AbortSignal): Promise<S3GetBucketVersioningResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetVersioningRequest>;
     };
@@ -852,7 +986,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketWebsite.html
      */
     getWebsite: {
-      (request: BucketsGetWebsiteRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsGetWebsiteRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsGetWebsiteRequest>;
     };
@@ -861,7 +995,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html
      */
     head: {
-      (request: BucketsHeadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsHeadRequest, signal?: AbortSignal): Promise<S3HeadBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsHeadRequest>;
     };
@@ -870,7 +1004,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html
      */
     listAnalytics: {
-      (request: BucketsListAnalyticsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsListAnalyticsRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsListAnalyticsRequest>;
     };
@@ -879,7 +1013,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListDirectoryBuckets.html
      */
     listDirectory: {
-      (request?: BucketsListDirectoryRequest, signal?: AbortSignal): Promise<unknown>;
+      (request?: BucketsListDirectoryRequest, signal?: AbortSignal): Promise<S3ListDirectoryBucketsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsListDirectoryRequest>;
     };
@@ -888,7 +1022,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html
      */
     listIntelligentTiering: {
-      (request: BucketsListIntelligentTieringRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsListIntelligentTieringRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsListIntelligentTieringRequest>;
     };
@@ -897,7 +1031,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html
      */
     listInventory: {
-      (request: BucketsListInventoryRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsListInventoryRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsListInventoryRequest>;
     };
@@ -906,7 +1040,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html
      */
     list: {
-      (request?: BucketsListRequest, signal?: AbortSignal): Promise<unknown>;
+      (request?: BucketsListRequest, signal?: AbortSignal): Promise<S3ListBucketsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsListRequest>;
     };
@@ -915,7 +1049,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html
      */
     listMetrics: {
-      (request: BucketsListMetricsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsListMetricsRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsListMetricsRequest>;
     };
@@ -924,7 +1058,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html
      */
     location: {
-      (request: BucketsLocationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsLocationRequest, signal?: AbortSignal): Promise<S3GetBucketLocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsLocationRequest>;
     };
@@ -933,7 +1067,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAbac.html
      */
     putAbac: {
-      (request: BucketsPutAbacRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutAbacRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutAbacRequest>;
     };
@@ -942,7 +1076,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAccelerateConfiguration.html
      */
     putAccelerateConfiguration: {
-      (request: BucketsPutAccelerateConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutAccelerateConfigurationRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutAccelerateConfigurationRequest>;
     };
@@ -951,7 +1085,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAcl.html
      */
     putAcl: {
-      (request: BucketsPutAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutAclRequest, signal?: AbortSignal): Promise<S3PutBucketAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutAclRequest>;
     };
@@ -960,7 +1094,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html
      */
     putAnalytics: {
-      (request: BucketsPutAnalyticsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutAnalyticsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutAnalyticsRequest>;
     };
@@ -969,7 +1103,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html
      */
     putCors: {
-      (request: BucketsPutCorsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutCorsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutCorsRequest>;
     };
@@ -978,7 +1112,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html
      */
     putEncryption: {
-      (request: BucketsPutEncryptionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutEncryptionRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutEncryptionRequest>;
     };
@@ -987,7 +1121,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html
      */
     putIntelligentTiering: {
-      (request: BucketsPutIntelligentTieringRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutIntelligentTieringRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutIntelligentTieringRequest>;
     };
@@ -996,7 +1130,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html
      */
     putInventory: {
-      (request: BucketsPutInventoryRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutInventoryRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutInventoryRequest>;
     };
@@ -1005,7 +1139,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html
      */
     putLifecycle: {
-      (request: BucketsPutLifecycleRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutLifecycleRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutLifecycleRequest>;
     };
@@ -1014,7 +1148,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html
      */
     putLifecycleLegacy: {
-      (request: BucketsPutLifecycleLegacyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutLifecycleLegacyRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutLifecycleLegacyRequest>;
     };
@@ -1023,7 +1157,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLogging.html
      */
     putLogging: {
-      (request: BucketsPutLoggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutLoggingRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutLoggingRequest>;
     };
@@ -1032,7 +1166,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html
      */
     putMetrics: {
-      (request: BucketsPutMetricsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutMetricsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutMetricsRequest>;
     };
@@ -1041,7 +1175,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotificationConfiguration.html
      */
     putNotification: {
-      (request: BucketsPutNotificationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutNotificationRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutNotificationRequest>;
     };
@@ -1050,7 +1184,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotification.html
      */
     putNotificationLegacy: {
-      (request: BucketsPutNotificationLegacyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutNotificationLegacyRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutNotificationLegacyRequest>;
     };
@@ -1059,7 +1193,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLockConfiguration.html
      */
     putObjectLockConfiguration: {
-      (request: BucketsPutObjectLockConfigurationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutObjectLockConfigurationRequest, signal?: AbortSignal): Promise<S3PutObjectLockConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutObjectLockConfigurationRequest>;
     };
@@ -1068,7 +1202,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketOwnershipControls.html
      */
     putOwnershipControls: {
-      (request: BucketsPutOwnershipControlsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutOwnershipControlsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutOwnershipControlsRequest>;
     };
@@ -1077,7 +1211,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html
      */
     putPolicy: {
-      (request: BucketsPutPolicyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutPolicyRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutPolicyRequest>;
     };
@@ -1086,7 +1220,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html
      */
     putPublicAccessBlock: {
-      (request: BucketsPutPublicAccessBlockRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutPublicAccessBlockRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutPublicAccessBlockRequest>;
     };
@@ -1095,7 +1229,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html
      */
     putReplication: {
-      (request: BucketsPutReplicationRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutReplicationRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutReplicationRequest>;
     };
@@ -1104,7 +1238,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketRequestPayment.html
      */
     putRequestPayment: {
-      (request: BucketsPutRequestPaymentRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutRequestPaymentRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutRequestPaymentRequest>;
     };
@@ -1113,7 +1247,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html
      */
     putTagging: {
-      (request: BucketsPutTaggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutTaggingRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutTaggingRequest>;
     };
@@ -1122,7 +1256,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html
      */
     putVersioning: {
-      (request: BucketsPutVersioningRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutVersioningRequest, signal?: AbortSignal): Promise<S3PutBucketVersioningResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutVersioningRequest>;
     };
@@ -1131,7 +1265,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketWebsite.html
      */
     putWebsite: {
-      (request: BucketsPutWebsiteRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsPutWebsiteRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsPutWebsiteRequest>;
     };
@@ -1140,7 +1274,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html
      */
     updateMetadataInventoryTable: {
-      (request: BucketsUpdateMetadataInventoryTableRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsUpdateMetadataInventoryTableRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsUpdateMetadataInventoryTableRequest>;
     };
@@ -1149,7 +1283,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html
      */
     updateMetadataJournalTable: {
-      (request: BucketsUpdateMetadataJournalTableRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: BucketsUpdateMetadataJournalTableRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BucketsUpdateMetadataJournalTableRequest>;
     };
@@ -1160,7 +1294,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_WriteGetObjectResponse.html
      */
     writeGetObjectResponse: {
-      (request: ObjectLambdaWriteGetObjectResponseRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectLambdaWriteGetObjectResponseRequest, signal?: AbortSignal): Promise<S3WriteGetObjectResponseResult>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectLambdaWriteGetObjectResponseRequest>;
     };
@@ -1171,7 +1305,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html
      */
     abortMultipartUpload: {
-      (request: ObjectsAbortMultipartUploadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsAbortMultipartUploadRequest, signal?: AbortSignal): Promise<S3AbortMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsAbortMultipartUploadRequest>;
     };
@@ -1180,7 +1314,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html
      */
     completeMultipartUpload: {
-      (request: ObjectsCompleteMultipartUploadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsCompleteMultipartUploadRequest, signal?: AbortSignal): Promise<S3CompleteMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsCompleteMultipartUploadRequest>;
     };
@@ -1189,7 +1323,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
      */
     copy: {
-      (request: ObjectsCopyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsCopyRequest, signal?: AbortSignal): Promise<S3CopyObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsCopyRequest>;
     };
@@ -1198,7 +1332,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html
      */
     createMultipartUpload: {
-      (request: ObjectsCreateMultipartUploadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsCreateMultipartUploadRequest, signal?: AbortSignal): Promise<S3CreateMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsCreateMultipartUploadRequest>;
     };
@@ -1207,7 +1341,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html
      */
     del: {
-      (request: ObjectsDelRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsDelRequest, signal?: AbortSignal): Promise<S3DeleteObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsDelRequest>;
     };
@@ -1216,7 +1350,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html
      */
     delMany: {
-      (request: ObjectsDelManyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsDelManyRequest, signal?: AbortSignal): Promise<S3DeleteObjectsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsDelManyRequest>;
     };
@@ -1225,7 +1359,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html
      */
     delTagging: {
-      (request: ObjectsDelTaggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsDelTaggingRequest, signal?: AbortSignal): Promise<S3DeleteObjectTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsDelTaggingRequest>;
     };
@@ -1234,7 +1368,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
      */
     get: {
-      (request: ObjectsGetRequest, signal?: AbortSignal): Promise<Download>;
+      (request: ObjectsGetRequest, signal?: AbortSignal): Promise<S3GetObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetRequest>;
     };
@@ -1243,7 +1377,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html
      */
     getAcl: {
-      (request: ObjectsGetAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetAclRequest, signal?: AbortSignal): Promise<S3GetObjectAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetAclRequest>;
     };
@@ -1252,7 +1386,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html
      */
     getAttributes: {
-      (request: ObjectsGetAttributesRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetAttributesRequest, signal?: AbortSignal): Promise<S3ObjectAttributesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetAttributesRequest>;
     };
@@ -1261,7 +1395,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html
      */
     getLegalHold: {
-      (request: ObjectsGetLegalHoldRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetLegalHoldRequest, signal?: AbortSignal): Promise<S3GetObjectLegalHoldResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetLegalHoldRequest>;
     };
@@ -1270,7 +1404,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html
      */
     getRetention: {
-      (request: ObjectsGetRetentionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetRetentionRequest, signal?: AbortSignal): Promise<S3GetObjectRetentionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetRetentionRequest>;
     };
@@ -1279,7 +1413,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
      */
     getStream: {
-      (request: ObjectsGetStreamRequest, signal?: AbortSignal): Promise<Download>;
+      (request: ObjectsGetStreamRequest, signal?: AbortSignal): Promise<S3GetObjectStreamResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetStreamRequest>;
     };
@@ -1288,7 +1422,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html
      */
     getTagging: {
-      (request: ObjectsGetTaggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsGetTaggingRequest, signal?: AbortSignal): Promise<S3GetObjectTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetTaggingRequest>;
     };
@@ -1297,7 +1431,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTorrent.html
      */
     getTorrent: {
-      (request: ObjectsGetTorrentRequest, signal?: AbortSignal): Promise<Download>;
+      (request: ObjectsGetTorrentRequest, signal?: AbortSignal): Promise<S3GetObjectTorrentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsGetTorrentRequest>;
     };
@@ -1306,7 +1440,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html
      */
     head: {
-      (request: ObjectsHeadRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsHeadRequest, signal?: AbortSignal): Promise<S3HeadObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsHeadRequest>;
     };
@@ -1315,7 +1449,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html
      */
     listMultipartUploads: {
-      (request: ObjectsListMultipartUploadsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListMultipartUploadsRequest, signal?: AbortSignal): Promise<S3ListMultipartUploadsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListMultipartUploadsRequest>;
     };
@@ -1324,7 +1458,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html
      */
     listVersions: {
-      (request: ObjectsListVersionsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListVersionsRequest, signal?: AbortSignal): Promise<S3ListObjectVersionsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListVersionsRequest>;
     };
@@ -1333,7 +1467,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html
      */
     list: {
-      (request: ObjectsListRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListRequest, signal?: AbortSignal): Promise<S3ListObjectsV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListRequest>;
     };
@@ -1342,7 +1476,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html
      */
     listLegacy: {
-      (request: ObjectsListLegacyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListLegacyRequest, signal?: AbortSignal): Promise<S3ListObjectsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListLegacyRequest>;
     };
@@ -1351,7 +1485,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html
      */
     listParts: {
-      (request: ObjectsListPartsRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsListPartsRequest, signal?: AbortSignal): Promise<S3ListPartsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsListPartsRequest>;
     };
@@ -1360,7 +1494,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
      */
     put: {
-      (request: ObjectsPutRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutRequest, signal?: AbortSignal): Promise<S3PutObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutRequest>;
     };
@@ -1369,7 +1503,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html
      */
     putAcl: {
-      (request: ObjectsPutAclRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutAclRequest, signal?: AbortSignal): Promise<S3PutObjectAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutAclRequest>;
     };
@@ -1378,7 +1512,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLegalHold.html
      */
     putLegalHold: {
-      (request: ObjectsPutLegalHoldRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutLegalHoldRequest, signal?: AbortSignal): Promise<S3PutObjectLegalHoldResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutLegalHoldRequest>;
     };
@@ -1387,7 +1521,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectRetention.html
      */
     putRetention: {
-      (request: ObjectsPutRetentionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutRetentionRequest, signal?: AbortSignal): Promise<S3PutObjectRetentionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutRetentionRequest>;
     };
@@ -1396,7 +1530,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html
      */
     putTagging: {
-      (request: ObjectsPutTaggingRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsPutTaggingRequest, signal?: AbortSignal): Promise<S3PutObjectTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsPutTaggingRequest>;
     };
@@ -1405,7 +1539,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html
      */
     rename: {
-      (request: ObjectsRenameRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsRenameRequest, signal?: AbortSignal): Promise<S3RenameObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsRenameRequest>;
     };
@@ -1414,7 +1548,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
      */
     restore: {
-      (request: ObjectsRestoreRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsRestoreRequest, signal?: AbortSignal): Promise<S3RestoreObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsRestoreRequest>;
     };
@@ -1423,7 +1557,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html
      */
     selectContent: {
-      (request: ObjectsSelectContentRequest, signal?: AbortSignal): Promise<Download>;
+      (request: ObjectsSelectContentRequest, signal?: AbortSignal): Promise<S3SelectObjectContentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsSelectContentRequest>;
     };
@@ -1432,7 +1566,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateObjectEncryption.html
      */
     updateEncryption: {
-      (request: ObjectsUpdateEncryptionRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsUpdateEncryptionRequest, signal?: AbortSignal): Promise<S3UpdateObjectEncryptionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsUpdateEncryptionRequest>;
     };
@@ -1441,7 +1575,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html
      */
     uploadPart: {
-      (request: ObjectsUploadPartRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsUploadPartRequest, signal?: AbortSignal): Promise<S3UploadPartResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsUploadPartRequest>;
     };
@@ -1450,7 +1584,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html
      */
     uploadPartCopy: {
-      (request: ObjectsUploadPartCopyRequest, signal?: AbortSignal): Promise<unknown>;
+      (request: ObjectsUploadPartCopyRequest, signal?: AbortSignal): Promise<S3UploadPartCopyResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ObjectsUploadPartCopyRequest>;
     };
@@ -1461,7 +1595,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     deleteObject: {
-      (request: PresignDeleteObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignDeleteObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignDeleteObjectRequest>;
     };
@@ -1470,7 +1604,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     getObject: {
-      (request: PresignGetObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignGetObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignGetObjectRequest>;
     };
@@ -1479,7 +1613,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     headObject: {
-      (request: PresignHeadObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignHeadObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignHeadObjectRequest>;
     };
@@ -1488,7 +1622,7 @@ export type S3Provider = {
      * @see https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
      */
     putObject: {
-      (request: PresignPutObjectRequest): { url: string; headers: Record<string, string>; expiresAt: string };
+      (request: PresignPutObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PresignPutObjectRequest>;
     };

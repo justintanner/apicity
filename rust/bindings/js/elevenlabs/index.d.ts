@@ -15,6 +15,761 @@ import type {
   ElevenLabsSpeechToTextRealtimeSessionOptions,
 } from "./realtime.js";
 import type * as zod from "./zod.js";
+import type {
+  ElevenLabsAddPronunciationDictionaryResponse,
+  ElevenLabsAddPvcSamplesResponse,
+  ElevenLabsAddSharedVoiceResponse,
+  ElevenLabsAddVoiceResponse,
+  ElevenLabsAddWorkspaceGroupMemberResponse,
+  ElevenLabsAddWorkspaceInviteResponse,
+  ElevenLabsAgentBranchMutationResponse,
+  ElevenLabsAgentBranchPreviewResponse,
+  ElevenLabsAgentBranchResponse,
+  ElevenLabsAgentDeploymentResponse,
+  ElevenLabsAgentDraftResponse,
+  ElevenLabsAgentKnowledgeBaseSizeResponse,
+  ElevenLabsAgentTestFolderResponse,
+  ElevenLabsAgentTestResponse,
+  ElevenLabsAgentVersionMetadata,
+  ElevenLabsAssignConversationTagsResponse,
+  ElevenLabsAudioIsolationDeleteHistoryResponse,
+  ElevenLabsAudioIsolationHistoryListResponse,
+  ElevenLabsAudioNativeCreateProjectResponse,
+  ElevenLabsAudioNativeEditContentResponse,
+  ElevenLabsAudioNativeProjectSettingsResponse,
+  ElevenLabsAudioWithTimestampsResponse,
+  ElevenLabsBatchCallDetailedResponse,
+  ElevenLabsBatchCallResponse,
+  ElevenLabsBulkMoveAgentTestsResponse,
+  ElevenLabsBulkMoveKnowledgeBaseDocumentsResponse,
+  ElevenLabsCalculateAgentLlmUsageResponse,
+  ElevenLabsCalculateLlmUsageResponse,
+  ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse,
+  ElevenLabsComputeKnowledgeBaseRagIndexesResponse,
+  ElevenLabsConvaiDashboardSettingsResponse,
+  ElevenLabsConvaiSettingsResponse,
+  ElevenLabsConversationFeedbackResponse,
+  ElevenLabsCreateAgentBranchResponse,
+  ElevenLabsCreateAgentResponse,
+  ElevenLabsCreateAgentTestFolderResponse,
+  ElevenLabsCreateAgentTestResponse,
+  ElevenLabsCreateConversationTagResponse,
+  ElevenLabsCreateDubbingResponse,
+  ElevenLabsCreateEnvironmentVariableResponse,
+  ElevenLabsCreateKnowledgeBaseDocumentFromFileResponse,
+  ElevenLabsCreateKnowledgeBaseDocumentFromTextResponse,
+  ElevenLabsCreateKnowledgeBaseDocumentFromUrlResponse,
+  ElevenLabsCreateKnowledgeBaseFolderResponse,
+  ElevenLabsCreateOrderResponse,
+  ElevenLabsCreatePhoneNumberResponse,
+  ElevenLabsCreatePvcVoiceResponse,
+  ElevenLabsCreateRealtimeClientSecretResponse,
+  ElevenLabsCreateServiceAccountApiKeyResponse,
+  ElevenLabsCreateToolResponse,
+  ElevenLabsCreateWorkspaceAuthConnectionResponse,
+  ElevenLabsCreateWorkspaceSecretResponse,
+  ElevenLabsCreateWorkspaceWebhookResponse,
+  ElevenLabsDeleteAgentResponse,
+  ElevenLabsDeleteAgentTestFolderResponse,
+  ElevenLabsDeleteAgentTestResponse,
+  ElevenLabsDeleteBatchCallResponse,
+  ElevenLabsDeleteConversationFileResponse,
+  ElevenLabsDeleteConversationResponse,
+  ElevenLabsDeleteConversationTagResponse,
+  ElevenLabsDeleteDubbingResponse,
+  ElevenLabsDeleteKnowledgeBaseDocumentRagIndexResponse,
+  ElevenLabsDeleteKnowledgeBaseDocumentResponse,
+  ElevenLabsDeleteMcpServerResponse,
+  ElevenLabsDeletePhoneNumberResponse,
+  ElevenLabsDeleteServiceAccountApiKeyResponse,
+  ElevenLabsDeleteSpeechEngineResponse,
+  ElevenLabsDeleteToolResponse,
+  ElevenLabsDeleteTranscriptResponse,
+  ElevenLabsDeleteVoiceResponse,
+  ElevenLabsDeleteVoiceSampleResponse,
+  ElevenLabsDeleteWhatsAppAccountResponse,
+  ElevenLabsDeleteWorkspaceAuthConnectionResponse,
+  ElevenLabsDeleteWorkspaceInviteResponse,
+  ElevenLabsDeleteWorkspaceSecretResponse,
+  ElevenLabsDeleteWorkspaceWebhookResponse,
+  ElevenLabsDisableWorkspaceApiKeyResponse,
+  ElevenLabsDocsRedirectResponse,
+  ElevenLabsDubbingMetadata,
+  ElevenLabsDubbingResourceResponse,
+  ElevenLabsDubbingTranscriptsResponse,
+  ElevenLabsDuplicateAgentResponse,
+  ElevenLabsEditPvcVoiceResponse,
+  ElevenLabsEditVoiceResponse,
+  ElevenLabsEditVoiceSettingsResponse,
+  ElevenLabsExotelOutboundCallResponse,
+  ElevenLabsForcedAlignmentResponse,
+  ElevenLabsGetAgentLinkResponse,
+  ElevenLabsGetAgentResponse,
+  ElevenLabsGetAgentSummariesResponse,
+  ElevenLabsGetAgentTestSummariesResponse,
+  ElevenLabsGetAgentTopicsResponse,
+  ElevenLabsGetAgentWidgetResponse,
+  ElevenLabsGetConversationResponse,
+  ElevenLabsGetConversationSipMessagesResponse,
+  ElevenLabsGetConversationTagResponse,
+  ElevenLabsGetConversationTokenResponse,
+  ElevenLabsGetEnvironmentVariableResponse,
+  ElevenLabsGetKnowledgeBaseDependentAgentsResponse,
+  ElevenLabsGetKnowledgeBaseDocumentChunkResponse,
+  ElevenLabsGetKnowledgeBaseDocumentContentResponse,
+  ElevenLabsGetKnowledgeBaseDocumentRagIndexesResponse,
+  ElevenLabsGetKnowledgeBaseDocumentResponse,
+  ElevenLabsGetKnowledgeBaseRagIndexOverviewResponse,
+  ElevenLabsGetKnowledgeBaseSourceFileUrlResponse,
+  ElevenLabsGetKnowledgeBaseSummariesResponse,
+  ElevenLabsGetPhoneNumberResponse,
+  ElevenLabsGetPhoneNumberSipMessagesResponse,
+  ElevenLabsGetPronunciationDictionaryResponse,
+  ElevenLabsGetPvcVoiceCaptchaResponse,
+  ElevenLabsGetSecretDependenciesResponse,
+  ElevenLabsGetSignedUrlResponse,
+  ElevenLabsGetTestInvocationResponse,
+  ElevenLabsGetToolDependentAgentsResponse,
+  ElevenLabsGetToolExecutionsResponse,
+  ElevenLabsGetTranscriptResponse,
+  ElevenLabsGetWhatsAppAccountResponse,
+  ElevenLabsGetWorkspaceSecretResponse,
+  ElevenLabsHistoryDeleteResponse,
+  ElevenLabsHistoryItem,
+  ElevenLabsHistoryListResponse,
+  ElevenLabsLibraryVoicesResponse,
+  ElevenLabsListAgentBranchesResponse,
+  ElevenLabsListAgentTestsResponse,
+  ElevenLabsListAgentsResponse,
+  ElevenLabsListConversationTagsResponse,
+  ElevenLabsListConversationUsersResponse,
+  ElevenLabsListConversationsResponse,
+  ElevenLabsListDubbingResponse,
+  ElevenLabsListEnvironmentVariablesResponse,
+  ElevenLabsListKnowledgeBaseDocumentChunksResponse,
+  ElevenLabsListKnowledgeBaseDocumentsResponse,
+  ElevenLabsListLlmsResponse,
+  ElevenLabsListMcpServerToolsResponse,
+  ElevenLabsListMcpServersResponse,
+  ElevenLabsListModelsResponse,
+  ElevenLabsListOrdersResponse,
+  ElevenLabsListPhoneNumbersResponse,
+  ElevenLabsListPronunciationDictionariesResponse,
+  ElevenLabsListSpeechEnginesResponse,
+  ElevenLabsListTestInvocationsResponse,
+  ElevenLabsListToolsResponse,
+  ElevenLabsListV1VoicesResponse,
+  ElevenLabsListVoicesResponse,
+  ElevenLabsListWhatsAppAccountsResponse,
+  ElevenLabsListWorkspaceAuthConnectionsResponse,
+  ElevenLabsListWorkspaceSecretsResponse,
+  ElevenLabsListWorkspaceWebhooksResponse,
+  ElevenLabsLiveConversationCountResponse,
+  ElevenLabsMcpServerResponse,
+  ElevenLabsMcpToolConfigOverride,
+  ElevenLabsMoveKnowledgeBaseEntityResponse,
+  ElevenLabsMusicPlanResponse,
+  ElevenLabsMusicUploadResponse,
+  ElevenLabsOrderDeliverablesResponse,
+  ElevenLabsOrderLanguagesResponse,
+  ElevenLabsOrderMediaResponse,
+  ElevenLabsOrderResponse,
+  ElevenLabsPostAgentAvatarResponse,
+  ElevenLabsPronunciationDictionaryMetadata,
+  ElevenLabsPronunciationDictionaryRulesResponse,
+  ElevenLabsPvcManualVerificationResponse,
+  ElevenLabsPvcTrainResponse,
+  ElevenLabsPvcVoiceCaptchaResponse,
+  ElevenLabsPvcVoiceSampleWaveformResponse,
+  ElevenLabsRefreshKnowledgeBaseDocumentResponse,
+  ElevenLabsRegisterOrderMediaResponse,
+  ElevenLabsRegisterTwilioCallResponse,
+  ElevenLabsRemoveOrderItemResponse,
+  ElevenLabsRemoveWorkspaceGroupMemberResponse,
+  ElevenLabsResubmitTestsResponse,
+  ElevenLabsRunAgentTestsResponse,
+  ElevenLabsRunConversationAnalysisResponse,
+  ElevenLabsRunConversationEvaluationsResponse,
+  ElevenLabsSearchKnowledgeBaseContentResponse,
+  ElevenLabsSearchWorkspaceGroupsResponse,
+  ElevenLabsServiceAccountApiKeysResponse,
+  ElevenLabsServiceAccountsResponse,
+  ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingResponse,
+  ElevenLabsShareWorkspaceResourceResponse,
+  ElevenLabsSimulatedConversationResponse,
+  ElevenLabsSingleUseTokenResponse,
+  ElevenLabsSipTrunkOutboundCallResponse,
+  ElevenLabsSmartSearchConversationMessagesResponse,
+  ElevenLabsSpeakerAudioResponse,
+  ElevenLabsSpeakerSeparation,
+  ElevenLabsSpeechEngineResponse,
+  ElevenLabsSpeechToTextResponse,
+  ElevenLabsStartSpeakerSeparationResponse,
+  ElevenLabsStreamingAudioChunkWithTimestampsResponse,
+  ElevenLabsStudioAddChapterResponse,
+  ElevenLabsStudioAddProjectResponse,
+  ElevenLabsStudioChapterSnapshotExtended,
+  ElevenLabsStudioChapterWithContent,
+  ElevenLabsStudioConvertChapterResponse,
+  ElevenLabsStudioConvertProjectResponse,
+  ElevenLabsStudioCreatePodcastResponse,
+  ElevenLabsStudioCreatePronunciationDictionariesResponse,
+  ElevenLabsStudioDeleteChapterResponse,
+  ElevenLabsStudioDeleteProjectResponse,
+  ElevenLabsStudioEditChapterResponse,
+  ElevenLabsStudioEditProjectResponse,
+  ElevenLabsStudioListChapterSnapshotsResponse,
+  ElevenLabsStudioListChaptersResponse,
+  ElevenLabsStudioListProjectSnapshotsResponse,
+  ElevenLabsStudioListProjectsResponse,
+  ElevenLabsStudioMutedTracksResponse,
+  ElevenLabsStudioProjectExtended,
+  ElevenLabsStudioProjectSnapshotExtended,
+  ElevenLabsSubmitOrderResponse,
+  ElevenLabsTextSearchConversationMessagesResponse,
+  ElevenLabsToolResponse,
+  ElevenLabsTwilioOutboundCallResponse,
+  ElevenLabsUnassignConversationTagResponse,
+  ElevenLabsUnshareWorkspaceResourceResponse,
+  ElevenLabsUpdateAgentTestFolderResponse,
+  ElevenLabsUpdateAgentTestResponse,
+  ElevenLabsUpdateConversationTagResponse,
+  ElevenLabsUpdateEnvironmentVariableResponse,
+  ElevenLabsUpdateKnowledgeBaseDocumentResponse,
+  ElevenLabsUpdateKnowledgeBaseFileDocumentResponse,
+  ElevenLabsUpdateOrderResponse,
+  ElevenLabsUpdatePhoneNumberResponse,
+  ElevenLabsUpdatePvcVoiceSampleResponse,
+  ElevenLabsUpdateServiceAccountApiKeyResponse,
+  ElevenLabsUpdateWhatsAppAccountResponse,
+  ElevenLabsUpdateWorkspaceAuthConnectionResponse,
+  ElevenLabsUpdateWorkspaceMemberResponse,
+  ElevenLabsUpdateWorkspaceSecretResponse,
+  ElevenLabsUpdateWorkspaceWebhookResponse,
+  ElevenLabsUploadConversationFileResponse,
+  ElevenLabsUpsertOrderItemResponse,
+  ElevenLabsUsageCharacterStatsResponse,
+  ElevenLabsUserResponse,
+  ElevenLabsUserSubscriptionResponse,
+  ElevenLabsVoice,
+  ElevenLabsVoicePreviewsResponse,
+  ElevenLabsVoiceSamplePreviewResponse,
+  ElevenLabsVoiceSettings,
+  ElevenLabsWhatsAppOutboundCallResponse,
+  ElevenLabsWhatsAppOutboundMessageResponse,
+  ElevenLabsWorkspaceAnalyticsQueryResponse,
+  ElevenLabsWorkspaceAnalyticsRequestsResponse,
+  ElevenLabsWorkspaceAuditLogsPageResponse,
+  ElevenLabsWorkspaceBatchCallsResponse,
+  ElevenLabsWorkspaceGroupsResponse,
+  ElevenLabsWorkspaceResourceMetadataResponse,
+} from "./answers.js";
+export type {
+  ElevenLabsAddPronunciationDictionaryResponse,
+  ElevenLabsAddPvcSamplesResponse,
+  ElevenLabsAddSharedVoiceResponse,
+  ElevenLabsAddVoiceResponse,
+  ElevenLabsAddWorkspaceGroupMemberResponse,
+  ElevenLabsAddWorkspaceInviteResponse,
+  ElevenLabsAgentBranchBasicInfo,
+  ElevenLabsAgentBranchMutationResponse,
+  ElevenLabsAgentBranchPreviewResponse,
+  ElevenLabsAgentBranchProtectionStatus,
+  ElevenLabsAgentBranchResponse,
+  ElevenLabsAgentBranchSummary,
+  ElevenLabsAgentDeploymentResponse,
+  ElevenLabsAgentDraftResponse,
+  ElevenLabsAgentKnowledgeBaseSizeResponse,
+  ElevenLabsAgentLlmUsagePrice,
+  ElevenLabsAgentMetadata,
+  ElevenLabsAgentSummary,
+  ElevenLabsAgentSummaryBatchResult,
+  ElevenLabsAgentSummaryBatchSuccess,
+  ElevenLabsAgentTestFolderPathSegment,
+  ElevenLabsAgentTestFolderResponse,
+  ElevenLabsAgentTestResponse,
+  ElevenLabsAgentTestSummary,
+  ElevenLabsAgentTestType,
+  ElevenLabsAgentTopic,
+  ElevenLabsAgentVersionMetadata,
+  ElevenLabsAgentVersionParents,
+  ElevenLabsApiIntegrationOAuth2AuthCodeConnection,
+  ElevenLabsApiIntegrationOAuth2CustomAppConnection,
+  ElevenLabsAssignConversationTagsResponse,
+  ElevenLabsAssignedAgent,
+  ElevenLabsAudioIsolationDeleteHistoryResponse,
+  ElevenLabsAudioIsolationHistoryItem,
+  ElevenLabsAudioIsolationHistoryListResponse,
+  ElevenLabsAudioNativeCreateProjectResponse,
+  ElevenLabsAudioNativeEditContentResponse,
+  ElevenLabsAudioNativeProjectSettings,
+  ElevenLabsAudioNativeProjectSettingsResponse,
+  ElevenLabsAudioNativeProjectStatus,
+  ElevenLabsAudioWithTimestampsResponse,
+  ElevenLabsBasicAuthConnection,
+  ElevenLabsBatchCallDetailedResponse,
+  ElevenLabsBatchCallRecipient,
+  ElevenLabsBatchCallRecipientResponse,
+  ElevenLabsBatchCallRecipientStatus,
+  ElevenLabsBatchCallResponse,
+  ElevenLabsBatchCallStatus,
+  ElevenLabsBatchCallTelephonyConfig,
+  ElevenLabsBatchCallWhatsAppParams,
+  ElevenLabsBatchFailure,
+  ElevenLabsBearerAuthConnection,
+  ElevenLabsBulkMoveAgentTestsResponse,
+  ElevenLabsBulkMoveKnowledgeBaseDocumentsResponse,
+  ElevenLabsCalculateAgentLlmUsageResponse,
+  ElevenLabsCalculateLlmUsageResponse,
+  ElevenLabsCharacterAlignment,
+  ElevenLabsCompositionPlan,
+  ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse,
+  ElevenLabsComputeKnowledgeBaseRagIndexesResponse,
+  ElevenLabsConvaiClientDataWebhook,
+  ElevenLabsConvaiDashboardCallSuccessChart,
+  ElevenLabsConvaiDashboardChart,
+  ElevenLabsConvaiDashboardCriteriaChart,
+  ElevenLabsConvaiDashboardDataCollectionChart,
+  ElevenLabsConvaiDashboardSettingsResponse,
+  ElevenLabsConvaiLivekitStackType,
+  ElevenLabsConvaiSecretLocator,
+  ElevenLabsConvaiSettingsResponse,
+  ElevenLabsConvaiWebhookEventType,
+  ElevenLabsConvaiWebhookTranscriptFormat,
+  ElevenLabsConvaiWebhooks,
+  ElevenLabsConversationCallSuccessful,
+  ElevenLabsConversationFeedbackResponse,
+  ElevenLabsConversationFileResponse,
+  ElevenLabsConversationMessagesSearchResponse,
+  ElevenLabsConversationSentimentAnalysis,
+  ElevenLabsConversationStatus,
+  ElevenLabsConversationSummary,
+  ElevenLabsConversationTagResponse,
+  ElevenLabsConversationToken,
+  ElevenLabsConversationTokenPurpose,
+  ElevenLabsConversationUser,
+  ElevenLabsConversationUserSentiment,
+  ElevenLabsConversationUserSentimentLabel,
+  ElevenLabsCreateAgentBranchResponse,
+  ElevenLabsCreateAgentResponse,
+  ElevenLabsCreateAgentTestFolderResponse,
+  ElevenLabsCreateAgentTestResponse,
+  ElevenLabsCreateConversationTagResponse,
+  ElevenLabsCreateDubbingResponse,
+  ElevenLabsCreateEnvironmentVariableResponse,
+  ElevenLabsCreateKnowledgeBaseDocumentFromFileResponse,
+  ElevenLabsCreateKnowledgeBaseDocumentFromTextResponse,
+  ElevenLabsCreateKnowledgeBaseDocumentFromUrlResponse,
+  ElevenLabsCreateKnowledgeBaseDocumentResponse,
+  ElevenLabsCreateKnowledgeBaseFolderResponse,
+  ElevenLabsCreateOrderResponse,
+  ElevenLabsCreatePhoneNumberResponse,
+  ElevenLabsCreatePvcVoiceResponse,
+  ElevenLabsCreateRealtimeClientSecretResponse,
+  ElevenLabsCreateServiceAccountApiKeyResponse,
+  ElevenLabsCreateToolResponse,
+  ElevenLabsCreateWorkspaceAuthConnectionResponse,
+  ElevenLabsCreateWorkspaceSecretResponse,
+  ElevenLabsCreateWorkspaceWebhookResponse,
+  ElevenLabsCustomHeaderAuthConnection,
+  ElevenLabsDeleteAgentResponse,
+  ElevenLabsDeleteAgentTestFolderResponse,
+  ElevenLabsDeleteAgentTestResponse,
+  ElevenLabsDeleteBatchCallResponse,
+  ElevenLabsDeleteConversationFileResponse,
+  ElevenLabsDeleteConversationResponse,
+  ElevenLabsDeleteConversationTagResponse,
+  ElevenLabsDeleteDubbingResponse,
+  ElevenLabsDeleteKnowledgeBaseDocumentRagIndexResponse,
+  ElevenLabsDeleteKnowledgeBaseDocumentResponse,
+  ElevenLabsDeleteMcpServerResponse,
+  ElevenLabsDeletePhoneNumberResponse,
+  ElevenLabsDeleteServiceAccountApiKeyResponse,
+  ElevenLabsDeleteSpeechEngineResponse,
+  ElevenLabsDeleteToolResponse,
+  ElevenLabsDeleteTranscriptResponse,
+  ElevenLabsDeleteVoiceResponse,
+  ElevenLabsDeleteVoiceSampleResponse,
+  ElevenLabsDeleteWhatsAppAccountResponse,
+  ElevenLabsDeleteWorkspaceAuthConnectionResponse,
+  ElevenLabsDeleteWorkspaceInviteResponse,
+  ElevenLabsDeleteWorkspaceSecretResponse,
+  ElevenLabsDeleteWorkspaceWebhookResponse,
+  ElevenLabsDialogueInput,
+  ElevenLabsDisableWorkspaceApiKeyResponse,
+  ElevenLabsDocsRedirectResponse,
+  ElevenLabsDubOrderItem,
+  ElevenLabsDubbingMediaMetadata,
+  ElevenLabsDubbingMetadata,
+  ElevenLabsDubbingResourceMedia,
+  ElevenLabsDubbingResourceResponse,
+  ElevenLabsDubbingTranscript,
+  ElevenLabsDubbingTranscriptUtterance,
+  ElevenLabsDubbingTranscriptsResponse,
+  ElevenLabsDuplicateAgentResponse,
+  ElevenLabsEditPvcVoiceResponse,
+  ElevenLabsEditVoiceResponse,
+  ElevenLabsEditVoiceSettingsResponse,
+  ElevenLabsEditedTranscript,
+  ElevenLabsEnvironmentVariableAuthConnectionValue,
+  ElevenLabsEnvironmentVariableResponse,
+  ElevenLabsEnvironmentVariableSecretValue,
+  ElevenLabsEnvironmentVariableType,
+  ElevenLabsEnvironmentVariableValue,
+  ElevenLabsExotelOutboundCallResponse,
+  ElevenLabsFineTuning,
+  ElevenLabsFineTuningState,
+  ElevenLabsForcedAlignmentCharacter,
+  ElevenLabsForcedAlignmentResponse,
+  ElevenLabsForcedAlignmentWord,
+  ElevenLabsFrustratedConversationRef,
+  ElevenLabsGetAgentLinkResponse,
+  ElevenLabsGetAgentResponse,
+  ElevenLabsGetAgentSummariesResponse,
+  ElevenLabsGetAgentTestSummariesResponse,
+  ElevenLabsGetAgentTopicsResponse,
+  ElevenLabsGetAgentWidgetResponse,
+  ElevenLabsGetConversationResponse,
+  ElevenLabsGetConversationSipMessagesResponse,
+  ElevenLabsGetConversationTagResponse,
+  ElevenLabsGetConversationTokenResponse,
+  ElevenLabsGetEnvironmentVariableResponse,
+  ElevenLabsGetKnowledgeBaseDependentAgentsResponse,
+  ElevenLabsGetKnowledgeBaseDocumentChunkResponse,
+  ElevenLabsGetKnowledgeBaseDocumentContentResponse,
+  ElevenLabsGetKnowledgeBaseDocumentRagIndexesResponse,
+  ElevenLabsGetKnowledgeBaseDocumentResponse,
+  ElevenLabsGetKnowledgeBaseRagIndexOverviewResponse,
+  ElevenLabsGetKnowledgeBaseSourceFileUrlResponse,
+  ElevenLabsGetKnowledgeBaseSummariesResponse,
+  ElevenLabsGetPhoneNumberResponse,
+  ElevenLabsGetPhoneNumberSipMessagesResponse,
+  ElevenLabsGetPronunciationDictionaryResponse,
+  ElevenLabsGetPvcVoiceCaptchaResponse,
+  ElevenLabsGetSecretDependenciesResponse,
+  ElevenLabsGetSignedUrlResponse,
+  ElevenLabsGetTestInvocationResponse,
+  ElevenLabsGetToolDependentAgentsResponse,
+  ElevenLabsGetToolExecutionsResponse,
+  ElevenLabsGetTranscriptResponse,
+  ElevenLabsGetWhatsAppAccountResponse,
+  ElevenLabsGetWorkspaceSecretResponse,
+  ElevenLabsHistoryAlignment,
+  ElevenLabsHistoryAlignments,
+  ElevenLabsHistoryDeleteResponse,
+  ElevenLabsHistoryFeedback,
+  ElevenLabsHistoryItem,
+  ElevenLabsHistoryListResponse,
+  ElevenLabsInvoice,
+  ElevenLabsInvoiceDiscount,
+  ElevenLabsKnowledgeBaseBatchFailure,
+  ElevenLabsKnowledgeBaseContentSearchResult,
+  ElevenLabsKnowledgeBaseDependentAgent,
+  ElevenLabsKnowledgeBaseDependentBranch,
+  ElevenLabsKnowledgeBaseDocument,
+  ElevenLabsKnowledgeBaseDocumentChunk,
+  ElevenLabsKnowledgeBaseDocumentMetadata,
+  ElevenLabsKnowledgeBaseDocumentType,
+  ElevenLabsKnowledgeBaseEmbeddingModel,
+  ElevenLabsKnowledgeBaseFolderPathSegment,
+  ElevenLabsKnowledgeBaseRagIndex,
+  ElevenLabsKnowledgeBaseRagIndexBatchResult,
+  ElevenLabsKnowledgeBaseRagIndexBatchSuccess,
+  ElevenLabsKnowledgeBaseRagIndexOverviewModel,
+  ElevenLabsKnowledgeBaseRagIndexStatus,
+  ElevenLabsKnowledgeBaseRagIndexUsage,
+  ElevenLabsKnowledgeBaseSummaryBatchResult,
+  ElevenLabsKnowledgeBaseSummaryBatchSuccess,
+  ElevenLabsLabellingStatus,
+  ElevenLabsLibraryVoice,
+  ElevenLabsLibraryVoicesResponse,
+  ElevenLabsListAgentBranchesMeta,
+  ElevenLabsListAgentBranchesResponse,
+  ElevenLabsListAgentTestsResponse,
+  ElevenLabsListAgentsResponse,
+  ElevenLabsListConversationTagsResponse,
+  ElevenLabsListConversationUsersResponse,
+  ElevenLabsListConversationsResponse,
+  ElevenLabsListDubbingResponse,
+  ElevenLabsListEnvironmentVariablesResponse,
+  ElevenLabsListKnowledgeBaseDocumentChunksResponse,
+  ElevenLabsListKnowledgeBaseDocumentsResponse,
+  ElevenLabsListLlmsResponse,
+  ElevenLabsListMcpServerToolsResponse,
+  ElevenLabsListMcpServersResponse,
+  ElevenLabsListModelsResponse,
+  ElevenLabsListOrdersResponse,
+  ElevenLabsListPhoneNumbersResponse,
+  ElevenLabsListPronunciationDictionariesResponse,
+  ElevenLabsListSpeechEnginesResponse,
+  ElevenLabsListTestInvocationsMeta,
+  ElevenLabsListTestInvocationsResponse,
+  ElevenLabsListToolsResponse,
+  ElevenLabsListV1VoicesResponse,
+  ElevenLabsListVoicesResponse,
+  ElevenLabsListWhatsAppAccountsResponse,
+  ElevenLabsListWorkspaceAuthConnectionsResponse,
+  ElevenLabsListWorkspaceSecretsResponse,
+  ElevenLabsListWorkspaceWebhooksResponse,
+  ElevenLabsLiveConversationCountResponse,
+  ElevenLabsLlmDeprecationConfig,
+  ElevenLabsLlmDeprecationInfo,
+  ElevenLabsLlmInfo,
+  ElevenLabsLlmReasoningEffort,
+  ElevenLabsLlmUsagePrice,
+  ElevenLabsManualVerification,
+  ElevenLabsManualVerificationFile,
+  ElevenLabsMcpApprovalPolicy,
+  ElevenLabsMcpServerConfig,
+  ElevenLabsMcpServerMetadata,
+  ElevenLabsMcpServerResponse,
+  ElevenLabsMcpServerTransport,
+  ElevenLabsMcpToolApprovalHash,
+  ElevenLabsMcpToolApprovalPolicy,
+  ElevenLabsMcpToolConfigOverride,
+  ElevenLabsMcpToolDefinition,
+  ElevenLabsMessagesSearchHighlightSegment,
+  ElevenLabsMessagesSearchListMeta,
+  ElevenLabsMessagesSearchResult,
+  ElevenLabsModel,
+  ElevenLabsModelLanguage,
+  ElevenLabsModelRates,
+  ElevenLabsMoneyAmount,
+  ElevenLabsMoveKnowledgeBaseEntityResponse,
+  ElevenLabsMtlsAuthConnection,
+  ElevenLabsMultichannelTranscript,
+  ElevenLabsMusicAudioRefChunk,
+  ElevenLabsMusicCompositionPlan,
+  ElevenLabsMusicGenerationChunk,
+  ElevenLabsMusicPlanResponse,
+  ElevenLabsMusicPrompt,
+  ElevenLabsMusicSectionSource,
+  ElevenLabsMusicSongSection,
+  ElevenLabsMusicTimeRange,
+  ElevenLabsMusicUploadResponse,
+  ElevenLabsMusicWordTimestamp,
+  ElevenLabsOAuth2ClientCredsAuthConnection,
+  ElevenLabsOAuth2JwtAuthConnection,
+  ElevenLabsOrderDeliverable,
+  ElevenLabsOrderDeliverablesResponse,
+  ElevenLabsOrderItem,
+  ElevenLabsOrderItemInfo,
+  ElevenLabsOrderLanguageInfo,
+  ElevenLabsOrderLanguagePairInfo,
+  ElevenLabsOrderLanguagesResponse,
+  ElevenLabsOrderMediaResponse,
+  ElevenLabsOrderQuote,
+  ElevenLabsOrderResponse,
+  ElevenLabsOrderState,
+  ElevenLabsOrderSummary,
+  ElevenLabsPairedLanguagesResponse,
+  ElevenLabsPendingSubscriptionChange,
+  ElevenLabsPhoneNumber,
+  ElevenLabsPhoneNumberProviderType,
+  ElevenLabsPostAgentAvatarResponse,
+  ElevenLabsPreToolSpeechMode,
+  ElevenLabsPrivateKeyJwtAuthConnection,
+  ElevenLabsPronunciationDictionaryAliasRuleResponse,
+  ElevenLabsPronunciationDictionaryMetadata,
+  ElevenLabsPronunciationDictionaryPhonemeRuleResponse,
+  ElevenLabsPronunciationDictionaryRuleResponse,
+  ElevenLabsPronunciationDictionaryRulesResponse,
+  ElevenLabsPvcManualVerificationResponse,
+  ElevenLabsPvcTrainResponse,
+  ElevenLabsPvcVoiceCaptchaResponse,
+  ElevenLabsReaderResource,
+  ElevenLabsReaderResourceType,
+  ElevenLabsRealtimeAudioConfigOutput,
+  ElevenLabsRealtimeAudioInputFormatOutput,
+  ElevenLabsRealtimeAudioInputTranscriptionOutput,
+  ElevenLabsRealtimeAudioOutputFormatOutput,
+  ElevenLabsRealtimeSessionConfigOutput,
+  ElevenLabsRealtimeToolOutput,
+  ElevenLabsRealtimeTurnDetectionOutput,
+  ElevenLabsRecording,
+  ElevenLabsRecordingQuality,
+  ElevenLabsRefreshKnowledgeBaseDocumentResponse,
+  ElevenLabsRegionalProcessingSurchargeInfo,
+  ElevenLabsRegisterOrderMediaResponse,
+  ElevenLabsRegisterTwilioCallResponse,
+  ElevenLabsRemoveOrderItemResponse,
+  ElevenLabsRemoveWorkspaceGroupMemberResponse,
+  ElevenLabsResourceAccessInfo,
+  ElevenLabsResubmitTestsResponse,
+  ElevenLabsReviewStatus,
+  ElevenLabsRunAgentTestsResponse,
+  ElevenLabsRunConversationAnalysisResponse,
+  ElevenLabsRunConversationEvaluationsResponse,
+  ElevenLabsSearchKnowledgeBaseContentResponse,
+  ElevenLabsSearchWorkspaceGroupsResponse,
+  ElevenLabsSeatType,
+  ElevenLabsSecretDependency,
+  ElevenLabsSecretDependencyAccessLevel,
+  ElevenLabsSecretDependentAvailableAgent,
+  ElevenLabsSecretDependentAvailableMcpServer,
+  ElevenLabsSecretDependentAvailableTool,
+  ElevenLabsSecretDependentPhoneNumber,
+  ElevenLabsSecretDependentUnknownAgent,
+  ElevenLabsSecretDependentUnknownMcpServer,
+  ElevenLabsSecretDependentUnknownTool,
+  ElevenLabsSecretOtherDependencyType,
+  ElevenLabsServiceAccount,
+  ElevenLabsServiceAccountApiKey,
+  ElevenLabsServiceAccountApiKeyDisableReason,
+  ElevenLabsServiceAccountApiKeysResponse,
+  ElevenLabsServiceAccountDefaultSharingGroup,
+  ElevenLabsServiceAccountPermission,
+  ElevenLabsServiceAccountsResponse,
+  ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingResponse,
+  ElevenLabsShareWorkspaceResourceResponse,
+  ElevenLabsSimulatedConversationResponse,
+  ElevenLabsSingleLanguagesResponse,
+  ElevenLabsSingleUseTokenResponse,
+  ElevenLabsSipLogMessage,
+  ElevenLabsSipTrunkOutboundCallResponse,
+  ElevenLabsSlackBotAuthConnection,
+  ElevenLabsSmartSearchConversationMessagesResponse,
+  ElevenLabsSpeaker,
+  ElevenLabsSpeakerAudioResponse,
+  ElevenLabsSpeakerSeparation,
+  ElevenLabsSpeakerSeparationStatus,
+  ElevenLabsSpeechEngineConfig,
+  ElevenLabsSpeechEngineDynamicVariable,
+  ElevenLabsSpeechEngineHeaderValue,
+  ElevenLabsSpeechEngineObjectConfig,
+  ElevenLabsSpeechEngineResponse,
+  ElevenLabsSpeechEngineSecretLocator,
+  ElevenLabsSpeechEngineSummary,
+  ElevenLabsSpeechToTextResponse,
+  ElevenLabsStartSpeakerSeparationResponse,
+  ElevenLabsStoredSecretDependencies,
+  ElevenLabsStreamingAudioChunkWithTimestampsResponse,
+  ElevenLabsStudioAddChapterResponse,
+  ElevenLabsStudioAddProjectResponse,
+  ElevenLabsStudioChapter,
+  ElevenLabsStudioChapterSnapshot,
+  ElevenLabsStudioChapterSnapshotExtended,
+  ElevenLabsStudioChapterWithContent,
+  ElevenLabsStudioConvertChapterResponse,
+  ElevenLabsStudioConvertProjectResponse,
+  ElevenLabsStudioCreatePodcastResponse,
+  ElevenLabsStudioCreatePronunciationDictionariesResponse,
+  ElevenLabsStudioDeleteChapterResponse,
+  ElevenLabsStudioDeleteProjectResponse,
+  ElevenLabsStudioEditChapterResponse,
+  ElevenLabsStudioEditProjectResponse,
+  ElevenLabsStudioListChapterSnapshotsResponse,
+  ElevenLabsStudioListChaptersResponse,
+  ElevenLabsStudioListProjectSnapshotsResponse,
+  ElevenLabsStudioListProjectsResponse,
+  ElevenLabsStudioMutedTracksResponse,
+  ElevenLabsStudioProject,
+  ElevenLabsStudioProjectExtended,
+  ElevenLabsStudioProjectSnapshot,
+  ElevenLabsStudioProjectSnapshotExtended,
+  ElevenLabsSubmitOrderResponse,
+  ElevenLabsSubscription,
+  ElevenLabsSubscriptionDetails,
+  ElevenLabsSubtitleCueOptions,
+  ElevenLabsSubtitleOrderItem,
+  ElevenLabsTestInvocationSummary,
+  ElevenLabsTestRunResponse,
+  ElevenLabsTestRunResultSummary,
+  ElevenLabsTestSuiteInvocationResponse,
+  ElevenLabsTextSearchConversationMessagesResponse,
+  ElevenLabsToolCallSoundBehavior,
+  ElevenLabsToolCallSoundType,
+  ElevenLabsToolDependentAgent,
+  ElevenLabsToolDependentBranch,
+  ElevenLabsToolExecutionMode,
+  ElevenLabsToolExecutionResponse,
+  ElevenLabsToolResponse,
+  ElevenLabsToolUsageStats,
+  ElevenLabsTranscript,
+  ElevenLabsTranscriptAdditionalFormat,
+  ElevenLabsTranscriptCharacter,
+  ElevenLabsTranscriptEditError,
+  ElevenLabsTranscriptEditResult,
+  ElevenLabsTranscriptEntity,
+  ElevenLabsTranscriptEntry,
+  ElevenLabsTranscriptWord,
+  ElevenLabsTranscriptWordType,
+  ElevenLabsTwilioOutboundCallResponse,
+  ElevenLabsUnassignConversationTagResponse,
+  ElevenLabsUnshareWorkspaceResourceResponse,
+  ElevenLabsUpdateAgentTestFolderResponse,
+  ElevenLabsUpdateAgentTestResponse,
+  ElevenLabsUpdateConversationTagResponse,
+  ElevenLabsUpdateEnvironmentVariableResponse,
+  ElevenLabsUpdateKnowledgeBaseDocumentResponse,
+  ElevenLabsUpdateKnowledgeBaseFileDocumentResponse,
+  ElevenLabsUpdateOrderResponse,
+  ElevenLabsUpdatePhoneNumberResponse,
+  ElevenLabsUpdatePvcVoiceSampleResponse,
+  ElevenLabsUpdateServiceAccountApiKeyResponse,
+  ElevenLabsUpdateWhatsAppAccountResponse,
+  ElevenLabsUpdateWorkspaceAuthConnectionResponse,
+  ElevenLabsUpdateWorkspaceMemberResponse,
+  ElevenLabsUpdateWorkspaceSecretResponse,
+  ElevenLabsUpdateWorkspaceWebhookResponse,
+  ElevenLabsUploadConversationFileResponse,
+  ElevenLabsUpsertOrderItemResponse,
+  ElevenLabsUrlSecretAuthConnection,
+  ElevenLabsUserResponse,
+  ElevenLabsUserSubscriptionResponse,
+  ElevenLabsUtterance,
+  ElevenLabsVerificationAttempt,
+  ElevenLabsVerifiedVoiceLanguage,
+  ElevenLabsVoice,
+  ElevenLabsVoiceCategory,
+  ElevenLabsVoicePreview,
+  ElevenLabsVoicePreviewsResponse,
+  ElevenLabsVoiceSafetyControl,
+  ElevenLabsVoiceSample,
+  ElevenLabsVoiceSamplePreviewResponse,
+  ElevenLabsVoiceSettings,
+  ElevenLabsVoiceSharing,
+  ElevenLabsVoiceSharingModerationCheck,
+  ElevenLabsVoiceSharingState,
+  ElevenLabsVoiceVerification,
+  ElevenLabsWebhookAcknowledgement,
+  ElevenLabsWhatsAppAccount,
+  ElevenLabsWhatsAppAuthConnection,
+  ElevenLabsWhatsAppOutboundCallResponse,
+  ElevenLabsWhatsAppOutboundMessageResponse,
+  ElevenLabsWorkspaceAnalyticsCellValue,
+  ElevenLabsWorkspaceAnalyticsColumnType,
+  ElevenLabsWorkspaceAnalyticsColumnUnit,
+  ElevenLabsWorkspaceAnalyticsQueryResponse,
+  ElevenLabsWorkspaceAnalyticsRequestsResponse,
+  ElevenLabsWorkspaceAuditLogActor,
+  ElevenLabsWorkspaceAuditLogEntry,
+  ElevenLabsWorkspaceAuditLogUser,
+  ElevenLabsWorkspaceAuditLogsPageResponse,
+  ElevenLabsWorkspaceAuthAlgorithm,
+  ElevenLabsWorkspaceAuthConnection,
+  ElevenLabsWorkspaceAuthConnectionBase,
+  ElevenLabsWorkspaceAuthConnectionStatus,
+  ElevenLabsWorkspaceAuthConnectionType,
+  ElevenLabsWorkspaceBatchCallsResponse,
+  ElevenLabsWorkspaceGroup,
+  ElevenLabsWorkspaceGroupPermission,
+  ElevenLabsWorkspaceGroupSearchResult,
+  ElevenLabsWorkspaceGroupsResponse,
+  ElevenLabsWorkspaceOperationResponse,
+  ElevenLabsWorkspaceResourceMetadataResponse,
+  ElevenLabsWorkspaceResourceRole,
+  ElevenLabsWorkspaceResourceType,
+  ElevenLabsWorkspaceScimGroup,
+  ElevenLabsWorkspaceSecret,
+  ElevenLabsWorkspaceSecretMutationResponse,
+  ElevenLabsWorkspaceShareOption,
+  ElevenLabsWorkspaceStatusResponse,
+  ElevenLabsWorkspaceWebhook,
+  ElevenLabsWorkspaceWebhookAuthType,
+  ElevenLabsWorkspaceWebhookUsage,
+  ElevenLabsWorkspaceWebhookUsageType,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -651,7 +1406,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/list
        */
       list: {
-        (request?: V1PronunciationDictionariesListRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1PronunciationDictionariesListRequest, signal?: AbortSignal): Promise<ElevenLabsListPronunciationDictionariesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesListRequest>;
       };
@@ -660,7 +1415,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-file
        */
       addFromFile: {
-        (request: V1PronunciationDictionariesAddFromFileRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1PronunciationDictionariesAddFromFileRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesAddFromFileRequest>;
       };
@@ -669,7 +1424,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-rules
        */
       addFromRules: {
-        (request: V1PronunciationDictionariesAddFromRulesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1PronunciationDictionariesAddFromRulesRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesAddFromRulesRequest>;
       };
@@ -678,7 +1433,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/get
        */
       get: {
-        (id: string, request?: V1PronunciationDictionariesGetRequest, signal?: AbortSignal): Promise<Json>;
+        (id: string, request?: V1PronunciationDictionariesGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetPronunciationDictionaryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesGetRequest>;
       };
@@ -687,7 +1442,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/update
        */
       update: {
-        (id: string, request?: V1PronunciationDictionariesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+        (id: string, request?: V1PronunciationDictionariesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryMetadata>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesUpdateRequest>;
       };
@@ -696,7 +1451,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/rules/add
        */
       addRules: {
-        (id: string, request: V1PronunciationDictionariesAddRulesRequest, signal?: AbortSignal): Promise<Json>;
+        (id: string, request: V1PronunciationDictionariesAddRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesAddRulesRequest>;
       };
@@ -705,7 +1460,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/rules/remove
        */
       removeRules: {
-        (id: string, request: V1PronunciationDictionariesRemoveRulesRequest, signal?: AbortSignal): Promise<Json>;
+        (id: string, request: V1PronunciationDictionariesRemoveRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesRemoveRulesRequest>;
       };
@@ -714,7 +1469,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/rules/set
        */
       setRules: {
-        (id: string, request: V1PronunciationDictionariesSetRulesRequest, signal?: AbortSignal): Promise<Json>;
+        (id: string, request: V1PronunciationDictionariesSetRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PronunciationDictionariesSetRulesRequest>;
       };
@@ -733,7 +1488,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/models/list
      */
     models: {
-      (signal?: AbortSignal): Promise<Json>;
+      (signal?: AbortSignal): Promise<ElevenLabsListModelsResponse>;
     };
     usage: {
       /**
@@ -741,7 +1496,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/usage/get
        */
       characterStats: {
-        (request: V1UsageCharacterStatsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1UsageCharacterStatsRequest, signal?: AbortSignal): Promise<ElevenLabsUsageCharacterStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1UsageCharacterStatsRequest>;
         /** A recorded example. */
@@ -753,7 +1508,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/voices/get
      */
     voices: {
-      (voiceId: string, request?: V1VoicesRequest, signal?: AbortSignal): Promise<Json>;
+      (voiceId: string, request?: V1VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1VoicesRequest>;
     } & {
@@ -762,7 +1517,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/get-all
        */
       list: {
-        (request?: V1VoicesListRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1VoicesListRequest, signal?: AbortSignal): Promise<ElevenLabsListV1VoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VoicesListRequest>;
       };
@@ -771,14 +1526,14 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/delete
        */
       delete: {
-        (voiceId: string, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceResponse>;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/voices/add`
        * @see https://elevenlabs.io/docs/api-reference/voices/ivc/create
        */
       add: {
-        (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VoicesAddRequest>;
       } & {
@@ -787,7 +1542,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/share
          */
         share: {
-          (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<Json>;
+          (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<ElevenLabsAddSharedVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesAddShareRequest>;
         };
@@ -797,7 +1552,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/edit
        */
       edit: {
-        (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VoicesEditRequest>;
       };
@@ -806,21 +1561,21 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/get-settings
        */
       settings: {
-        (voiceId: string, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsVoiceSettings>;
       } & {
         /**
          * `GET https://api.elevenlabs.io/v1/voices/settings/default`
          * @see https://elevenlabs.io/docs/api-reference/voices/settings/get-default
          */
         default: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsVoiceSettings>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/voices/{voiceId}/settings/edit`
          * @see https://elevenlabs.io/docs/api-reference/voices/settings/update
          */
         edit: {
-          (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceSettingsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesSettingsEditRequest>;
           /** A recorded example. */
@@ -833,7 +1588,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/samples/delete
          */
         delete: {
-          (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceSampleResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/voices/{voiceId}/samples/{sampleId}/audio`
@@ -848,7 +1603,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/pvc/create
        */
       pvc: {
-        (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePvcVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VoicesPvcRequest>;
         /** A recorded example. */
@@ -859,7 +1614,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/pvc/edit
          */
         edit: {
-          (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditPvcVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesPvcEditRequest>;
         };
@@ -868,7 +1623,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/captcha/verify
          */
         captcha: {
-          (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceCaptchaResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesPvcCaptchaRequest>;
         } & {
@@ -877,7 +1632,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/captcha
            */
           get: {
-            (voiceId: string, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsGetPvcVoiceCaptchaResponse>;
           };
         };
         /**
@@ -885,7 +1640,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/update
          */
         samples: {
-          (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePvcVoiceSampleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesPvcSamplesRequest>;
         } & {
@@ -894,7 +1649,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/create
            */
           add: {
-            (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddPvcSamplesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcSamplesAddRequest>;
           };
@@ -903,7 +1658,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/audio
            */
           audio: {
-            (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<ElevenLabsVoiceSamplePreviewResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcSamplesAudioRequest>;
           };
@@ -912,28 +1667,28 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/delete
            */
           delete: {
-            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceSampleResponse>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/separate-speakers`
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/separate-speakers
            */
           separateSpeakers: {
-            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsStartSpeakerSeparationResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/speakers`
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/speakers
            */
           speakers: {
-            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsSpeakerSeparation>;
           } & {
             /**
              * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/speakers/{speakerId}/audio`
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/get-separated-speaker-audio
              */
             audio: {
-              (voiceId: string, sampleId: string, speakerId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, speakerId: string, signal?: AbortSignal): Promise<ElevenLabsSpeakerAudioResponse>;
             };
           };
           /**
@@ -941,7 +1696,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/get-waveform
            */
           waveform: {
-            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceSampleWaveformResponse>;
           };
         };
         /**
@@ -949,7 +1704,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/pvc/train
          */
         train: {
-          (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<ElevenLabsPvcTrainResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesPvcTrainRequest>;
         };
@@ -958,7 +1713,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/request
          */
         verification: {
-          (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<ElevenLabsPvcManualVerificationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesPvcVerificationRequest>;
         };
@@ -969,7 +1724,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/voices/get-shared
      */
     sharedVoices: {
-      (request?: V1SharedVoicesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: V1SharedVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SharedVoicesRequest>;
       /** A recorded example. */
@@ -980,7 +1735,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/voices/find-similar-voices
      */
     similarVoices: {
-      (request?: V1SimilarVoicesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: V1SimilarVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SimilarVoicesRequest>;
     };
@@ -1019,7 +1774,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/audio-isolation/list
          */
         list: {
-          (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationHistoryListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1AudioIsolationHistoryListRequest>;
           /** A recorded example. */
@@ -1030,7 +1785,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/audio-isolation/delete
          */
         delete: {
-          (historyItemId: string, signal?: AbortSignal): Promise<Json>;
+          (historyItemId: string, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationDeleteHistoryResponse>;
         };
       };
     };
@@ -1039,7 +1794,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/audio-native/create
      */
     audioNative: {
-      (request: V1AudioNativeRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1AudioNativeRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeCreateProjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1AudioNativeRequest>;
     } & {
@@ -1049,7 +1804,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/audio-native/update-content
          */
         fromUrl: {
-          (request: V1AudioNativeContentFromUrlRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1AudioNativeContentFromUrlRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1AudioNativeContentFromUrlRequest>;
         };
@@ -1058,7 +1813,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/audio-native/update-content
          */
         update: {
-          (projectId: string, request?: V1AudioNativeContentUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (projectId: string, request?: V1AudioNativeContentUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1AudioNativeContentUpdateRequest>;
         };
@@ -1068,7 +1823,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/audio-native/get-settings
        */
       settings: {
-        (projectId: string, signal?: AbortSignal): Promise<Json>;
+        (projectId: string, signal?: AbortSignal): Promise<ElevenLabsAudioNativeProjectSettingsResponse>;
       };
     };
     /**
@@ -1076,7 +1831,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/forced-alignment/create
      */
     forcedAlignment: {
-      (request: V1ForcedAlignmentRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1ForcedAlignmentRequest, signal?: AbortSignal): Promise<ElevenLabsForcedAlignmentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1ForcedAlignmentRequest>;
     };
@@ -1085,7 +1840,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/speech-to-text/convert
      */
     speechToText: {
-      (request: V1SpeechToTextRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1SpeechToTextRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechToTextResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SpeechToTextRequest>;
     } & {
@@ -1095,14 +1850,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/get
          */
         get: {
-          (transcriptionId: string, signal?: AbortSignal): Promise<Json>;
+          (transcriptionId: string, signal?: AbortSignal): Promise<ElevenLabsGetTranscriptResponse>;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/speech-to-text/transcripts/{transcriptionId}`
          * @see https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/delete
          */
         delete: {
-          (transcriptionId: string, signal?: AbortSignal): Promise<Json>;
+          (transcriptionId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteTranscriptResponse>;
         };
       };
     };
@@ -1133,7 +1888,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/music/compose-plan
        */
       plan: {
-        (request: V1MusicPlanRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1MusicPlanRequest, signal?: AbortSignal): Promise<ElevenLabsMusicPlanResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1MusicPlanRequest>;
         /** A recorded example. */
@@ -1164,7 +1919,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/music/upload
        */
       upload: {
-        (request: V1MusicUploadRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1MusicUploadRequest, signal?: AbortSignal): Promise<ElevenLabsMusicUploadResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1MusicUploadRequest>;
       };
@@ -1184,7 +1939,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/speech-engine/list
        */
       list: {
-        (request?: V1SpeechEngineListRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1SpeechEngineListRequest, signal?: AbortSignal): Promise<ElevenLabsListSpeechEnginesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SpeechEngineListRequest>;
       };
@@ -1193,7 +1948,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/speech-engine/create
        */
       create: {
-        (request: V1SpeechEngineCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1SpeechEngineCreateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SpeechEngineCreateRequest>;
       };
@@ -1202,14 +1957,14 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/speech-engine/get
        */
       get: {
-        (speechEngineId: string, signal?: AbortSignal): Promise<Json>;
+        (speechEngineId: string, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
       };
       /**
        * `PATCH https://api.elevenlabs.io/v1/speech-engine/{speechEngineId}`
        * @see https://elevenlabs.io/docs/api-reference/speech-engine/update
        */
       update: {
-        (speechEngineId: string, request?: V1SpeechEngineUpdateRequest, signal?: AbortSignal): Promise<Json>;
+        (speechEngineId: string, request?: V1SpeechEngineUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SpeechEngineUpdateRequest>;
       };
@@ -1218,7 +1973,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/speech-engine/delete
        */
       delete: {
-        (speechEngineId: string, signal?: AbortSignal): Promise<Json>;
+        (speechEngineId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteSpeechEngineResponse>;
       };
     };
     productions: {
@@ -1228,7 +1983,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/productions/orders/list
          */
         list: {
-          (request?: V1ProductionsOrdersListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ProductionsOrdersListRequest, signal?: AbortSignal): Promise<ElevenLabsListOrdersResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ProductionsOrdersListRequest>;
         };
@@ -1237,7 +1992,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/productions/orders/create
          */
         create: {
-          (request?: V1ProductionsOrdersCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ProductionsOrdersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateOrderResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ProductionsOrdersCreateRequest>;
         };
@@ -1246,14 +2001,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/productions/orders/get
          */
         get: {
-          (orderId: string, signal?: AbortSignal): Promise<Json>;
+          (orderId: string, signal?: AbortSignal): Promise<ElevenLabsOrderResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/productions/orders/{orderId}`
          * @see https://elevenlabs.io/docs/api-reference/productions/orders/update
          */
         update: {
-          (orderId: string, request: V1ProductionsOrdersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (orderId: string, request: V1ProductionsOrdersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateOrderResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ProductionsOrdersUpdateRequest>;
         };
@@ -1262,14 +2017,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/productions/orders/submit
          */
         submit: {
-          (orderId: string, signal?: AbortSignal): Promise<Json>;
+          (orderId: string, signal?: AbortSignal): Promise<ElevenLabsSubmitOrderResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/productions/orders/{orderId}/deliverables`
          * @see https://elevenlabs.io/docs/api-reference/productions/orders/deliverables
          */
         deliverables: {
-          (orderId: string, signal?: AbortSignal): Promise<Json>;
+          (orderId: string, signal?: AbortSignal): Promise<ElevenLabsOrderDeliverablesResponse>;
         };
         items: {
           /**
@@ -1277,7 +2032,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/items/upsert
            */
           upsert: {
-            (orderId: string, request: V1ProductionsOrdersItemsUpsertRequest, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, request: V1ProductionsOrdersItemsUpsertRequest, signal?: AbortSignal): Promise<ElevenLabsUpsertOrderItemResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ProductionsOrdersItemsUpsertRequest>;
           };
@@ -1286,7 +2041,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/items/remove
            */
           remove: {
-            (orderId: string, itemId: string, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, itemId: string, signal?: AbortSignal): Promise<ElevenLabsRemoveOrderItemResponse>;
           };
         };
         media: {
@@ -1295,7 +2050,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/media/register
            */
           register: {
-            (orderId: string, request: V1ProductionsOrdersMediaRegisterRequest, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, request: V1ProductionsOrdersMediaRegisterRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterOrderMediaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ProductionsOrdersMediaRegisterRequest>;
           };
@@ -1304,7 +2059,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/media/get
            */
           get: {
-            (orderId: string, mediaId: string, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, mediaId: string, signal?: AbortSignal): Promise<ElevenLabsOrderMediaResponse>;
           };
         };
         /**
@@ -1312,7 +2067,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/productions/orders/languages
          */
         languages: {
-          (orderItemKind: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (orderItemKind: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<ElevenLabsOrderLanguagesResponse>;
         };
       };
     };
@@ -1343,7 +2098,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/text-to-speech/stream-with-timestamps
          */
         withTimestamps: {
-          (voiceId: string, request: V1TextToSpeechStreamWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1TextToSpeechStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1TextToSpeechStreamWithTimestampsRequest>;
           /** A recorded example. */
@@ -1355,7 +2110,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
        */
       withTimestamps: {
-        (voiceId: string, request: V1TextToSpeechWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, request: V1TextToSpeechWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1TextToSpeechWithTimestampsRequest>;
         /** A recorded example. */
@@ -1385,7 +2140,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/text-to-dialogue/stream-with-timestamps
          */
         withTimestamps: {
-          (request: V1TextToDialogueStreamWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1TextToDialogueStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1TextToDialogueStreamWithTimestampsRequest>;
         };
@@ -1395,7 +2150,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert-with-timestamps
        */
       withTimestamps: {
-        (request: V1TextToDialogueWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1TextToDialogueWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1TextToDialogueWithTimestampsRequest>;
       };
@@ -1405,7 +2160,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/text-to-voice/create
      */
     textToVoice: {
-      (request: V1TextToVoiceRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1TextToVoiceRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1TextToVoiceRequest>;
       /** A recorded example. */
@@ -1416,7 +2171,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/text-to-voice/design
        */
       design: {
-        (request: V1TextToVoiceDesignRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1TextToVoiceDesignRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1TextToVoiceDesignRequest>;
         /** A recorded example. */
@@ -1427,7 +2182,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/text-to-voice/remix
        */
       remix: {
-        (voiceId: string, request: V1TextToVoiceRemixRequest, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, request: V1TextToVoiceRemixRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1TextToVoiceRemixRequest>;
         /** A recorded example. */
@@ -1447,7 +2202,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/dubbing/list
        */
       list: {
-        (request?: V1DubbingListRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1DubbingListRequest, signal?: AbortSignal): Promise<ElevenLabsListDubbingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1DubbingListRequest>;
         /** A recorded example. */
@@ -1458,7 +2213,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/dubbing/create
        */
       create: {
-        (request?: V1DubbingCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1DubbingCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateDubbingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1DubbingCreateRequest>;
       };
@@ -1467,14 +2222,14 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/dubbing/get
        */
       get: {
-        (dubbingId: string, signal?: AbortSignal): Promise<Json>;
+        (dubbingId: string, signal?: AbortSignal): Promise<ElevenLabsDubbingMetadata>;
       };
       /**
        * `DELETE https://api.elevenlabs.io/v1/dubbing/{dubbingId}`
        * @see https://elevenlabs.io/docs/api-reference/dubbing/delete
        */
       delete: {
-        (dubbingId: string, signal?: AbortSignal): Promise<Json>;
+        (dubbingId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteDubbingResponse>;
       };
       audio: {
         /**
@@ -1491,7 +2246,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/dubbing/resources/get-resource
          */
         get: {
-          (dubbingId: string, signal?: AbortSignal): Promise<Json>;
+          (dubbingId: string, signal?: AbortSignal): Promise<ElevenLabsDubbingResourceResponse>;
         };
       };
       transcripts: {
@@ -1500,7 +2255,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/dubbing/transcripts/get
          */
         get: {
-          (dubbingId: string, languageCode: string, formatType: string, signal?: AbortSignal): Promise<Json>;
+          (dubbingId: string, languageCode: string, formatType: string, signal?: AbortSignal): Promise<ElevenLabsDubbingTranscriptsResponse>;
         };
       };
     };
@@ -1511,7 +2266,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/studio/create-podcast
          */
         create: {
-          (request: V1StudioPodcastsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1StudioPodcastsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioCreatePodcastResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1StudioPodcastsCreateRequest>;
         };
@@ -1522,14 +2277,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/studio/get-projects
          */
         list: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsStudioListProjectsResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/studio/projects`
          * @see https://elevenlabs.io/docs/api-reference/studio/add-project
          */
         create: {
-          (request: V1StudioProjectsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1StudioProjectsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioAddProjectResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1StudioProjectsCreateRequest>;
         };
@@ -1538,7 +2293,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/studio/get-project
          */
         get: {
-          (projectId: string, request?: V1StudioProjectsGetRequest, signal?: AbortSignal): Promise<Json>;
+          (projectId: string, request?: V1StudioProjectsGetRequest, signal?: AbortSignal): Promise<ElevenLabsStudioProjectExtended>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1StudioProjectsGetRequest>;
         };
@@ -1547,7 +2302,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/studio/edit-project
          */
         update: {
-          (projectId: string, request: V1StudioProjectsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (projectId: string, request: V1StudioProjectsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioEditProjectResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1StudioProjectsUpdateRequest>;
         };
@@ -1556,14 +2311,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/studio/delete-project
          */
         delete: {
-          (projectId: string, signal?: AbortSignal): Promise<Json>;
+          (projectId: string, signal?: AbortSignal): Promise<ElevenLabsStudioDeleteProjectResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/convert`
          * @see https://elevenlabs.io/docs/api-reference/studio/convert-project
          */
         convert: {
-          (projectId: string, signal?: AbortSignal): Promise<Json>;
+          (projectId: string, signal?: AbortSignal): Promise<ElevenLabsStudioConvertProjectResponse>;
         };
         content: {
           /**
@@ -1571,7 +2326,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/studio/edit-project-content
            */
           update: {
-            (projectId: string, request?: V1StudioProjectsContentUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, request?: V1StudioProjectsContentUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioEditProjectResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1StudioProjectsContentUpdateRequest>;
           };
@@ -1582,7 +2337,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/studio/get-project-muted-tracks
            */
           get: {
-            (projectId: string, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, signal?: AbortSignal): Promise<ElevenLabsStudioMutedTracksResponse>;
           };
         };
         pronunciationDictionaries: {
@@ -1591,7 +2346,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/studio/create-pronunciation-dictionaries
            */
           create: {
-            (projectId: string, request: V1StudioProjectsPronunciationDictionariesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, request: V1StudioProjectsPronunciationDictionariesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioCreatePronunciationDictionariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1StudioProjectsPronunciationDictionariesCreateRequest>;
           };
@@ -1602,14 +2357,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/studio/get-project-snapshots
            */
           list: {
-            (projectId: string, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, signal?: AbortSignal): Promise<ElevenLabsStudioListProjectSnapshotsResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/studio/projects/{projectId}/snapshots/{snapshotId}`
            * @see https://elevenlabs.io/docs/api-reference/studio/get-project-snapshot
            */
           get: {
-            (projectId: string, snapshotId: string, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, snapshotId: string, signal?: AbortSignal): Promise<ElevenLabsStudioProjectSnapshotExtended>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/snapshots/{snapshotId}/stream`
@@ -1634,14 +2389,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/studio/get-chapters
            */
           list: {
-            (projectId: string, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, signal?: AbortSignal): Promise<ElevenLabsStudioListChaptersResponse>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters`
            * @see https://elevenlabs.io/docs/api-reference/studio/create-chapter
            */
           create: {
-            (projectId: string, request: V1StudioProjectsChaptersCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, request: V1StudioProjectsChaptersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioAddChapterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1StudioProjectsChaptersCreateRequest>;
           };
@@ -1650,14 +2405,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/studio/get-chapter
            */
           get: {
-            (projectId: string, chapterId: string, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, chapterId: string, signal?: AbortSignal): Promise<ElevenLabsStudioChapterWithContent>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}`
            * @see https://elevenlabs.io/docs/api-reference/studio/edit-chapter
            */
           update: {
-            (projectId: string, chapterId: string, request?: V1StudioProjectsChaptersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, chapterId: string, request?: V1StudioProjectsChaptersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioEditChapterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1StudioProjectsChaptersUpdateRequest>;
           };
@@ -1666,14 +2421,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/studio/delete-chapter
            */
           delete: {
-            (projectId: string, chapterId: string, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, chapterId: string, signal?: AbortSignal): Promise<ElevenLabsStudioDeleteChapterResponse>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}/convert`
            * @see https://elevenlabs.io/docs/api-reference/studio/convert-chapter
            */
           convert: {
-            (projectId: string, chapterId: string, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, chapterId: string, signal?: AbortSignal): Promise<ElevenLabsStudioConvertChapterResponse>;
           };
           snapshots: {
             /**
@@ -1681,14 +2436,14 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/studio/get-chapter-snapshots
              */
             list: {
-              (projectId: string, chapterId: string, signal?: AbortSignal): Promise<Json>;
+              (projectId: string, chapterId: string, signal?: AbortSignal): Promise<ElevenLabsStudioListChapterSnapshotsResponse>;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots/{chapterSnapshotId}`
              * @see https://elevenlabs.io/docs/api-reference/studio/get-chapter-snapshot
              */
             get: {
-              (projectId: string, chapterId: string, chapterSnapshotId: string, signal?: AbortSignal): Promise<Json>;
+              (projectId: string, chapterId: string, chapterSnapshotId: string, signal?: AbortSignal): Promise<ElevenLabsStudioChapterSnapshotExtended>;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots/{chapterSnapshotId}/stream`
@@ -1727,14 +2482,14 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/user/get
      */
     user: {
-      (signal?: AbortSignal): Promise<Json>;
+      (signal?: AbortSignal): Promise<ElevenLabsUserResponse>;
     } & {
       /**
        * `GET https://api.elevenlabs.io/v1/user/subscription`
        * @see https://elevenlabs.io/docs/api-reference/user/subscription/get
        */
       subscription: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<ElevenLabsUserSubscriptionResponse>;
       };
     };
     /**
@@ -1742,7 +2497,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/tokens/create
      */
     singleUseToken: {
-      (tokenType: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+      (tokenType: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<ElevenLabsSingleUseTokenResponse>;
     };
     workspace: {
       /**
@@ -1750,7 +2505,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/workspace/audit-logs/list
        */
       auditLogs: {
-        (request?: V1WorkspaceAuditLogsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1WorkspaceAuditLogsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAuditLogsPageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1WorkspaceAuditLogsRequest>;
       };
@@ -1760,14 +2515,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/groups/list
          */
         list: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsWorkspaceGroupsResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/workspace/groups/search`
          * @see https://elevenlabs.io/docs/api-reference/workspace/groups/search
          */
         search: {
-          (request: V1WorkspaceGroupsSearchRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspaceGroupsSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchWorkspaceGroupsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceGroupsSearchRequest>;
           /** A recorded example. */
@@ -1779,7 +2534,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/groups/members/add
            */
           add: {
-            (groupId: string, request: V1WorkspaceGroupsMembersAddRequest, signal?: AbortSignal): Promise<Json>;
+            (groupId: string, request: V1WorkspaceGroupsMembersAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceGroupMemberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceGroupsMembersAddRequest>;
           };
@@ -1788,7 +2543,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/groups/members/remove
            */
           remove: {
-            (groupId: string, request: V1WorkspaceGroupsMembersRemoveRequest, signal?: AbortSignal): Promise<Json>;
+            (groupId: string, request: V1WorkspaceGroupsMembersRemoveRequest, signal?: AbortSignal): Promise<ElevenLabsRemoveWorkspaceGroupMemberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceGroupsMembersRemoveRequest>;
           };
@@ -1800,7 +2555,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/members/update
          */
         update: {
-          (request: V1WorkspaceMembersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspaceMembersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceMemberResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceMembersUpdateRequest>;
         };
@@ -1811,7 +2566,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/invites/create
          */
         add: {
-          (request: V1WorkspaceInvitesAddRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspaceInvitesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceInvitesAddRequest>;
         };
@@ -1820,7 +2575,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/invites/create-batch
          */
         addBulk: {
-          (request: V1WorkspaceInvitesAddBulkRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspaceInvitesAddBulkRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceInvitesAddBulkRequest>;
         };
@@ -1829,7 +2584,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/invites/delete
          */
         delete: {
-          (request: V1WorkspaceInvitesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspaceInvitesDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceInviteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceInvitesDeleteRequest>;
         };
@@ -1840,7 +2595,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/resources/get
          */
         get: {
-          (resourceId: string, request: V1WorkspaceResourcesGetRequest, signal?: AbortSignal): Promise<Json>;
+          (resourceId: string, request: V1WorkspaceResourcesGetRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceResourceMetadataResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceResourcesGetRequest>;
         };
@@ -1849,7 +2604,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/resources/share
          */
         share: {
-          (resourceId: string, request: V1WorkspaceResourcesShareRequest, signal?: AbortSignal): Promise<Json>;
+          (resourceId: string, request: V1WorkspaceResourcesShareRequest, signal?: AbortSignal): Promise<ElevenLabsShareWorkspaceResourceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceResourcesShareRequest>;
         };
@@ -1858,7 +2613,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/resources/unshare
          */
         unshare: {
-          (resourceId: string, request: V1WorkspaceResourcesUnshareRequest, signal?: AbortSignal): Promise<Json>;
+          (resourceId: string, request: V1WorkspaceResourcesUnshareRequest, signal?: AbortSignal): Promise<ElevenLabsUnshareWorkspaceResourceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceResourcesUnshareRequest>;
         };
@@ -1869,7 +2624,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/webhooks/list
          */
         list: {
-          (request?: V1WorkspaceWebhooksListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1WorkspaceWebhooksListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceWebhooksResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceWebhooksListRequest>;
           /** A recorded example. */
@@ -1880,7 +2635,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/webhooks/create
          */
         create: {
-          (request: V1WorkspaceWebhooksCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspaceWebhooksCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceWebhookResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceWebhooksCreateRequest>;
         };
@@ -1889,7 +2644,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/webhooks/update
          */
         update: {
-          (webhookId: string, request: V1WorkspaceWebhooksUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (webhookId: string, request: V1WorkspaceWebhooksUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceWebhookResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceWebhooksUpdateRequest>;
         };
@@ -1898,7 +2653,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/webhooks/delete
          */
         delete: {
-          (webhookId: string, signal?: AbortSignal): Promise<Json>;
+          (webhookId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceWebhookResponse>;
         };
       };
       authConnections: {
@@ -1907,14 +2662,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/list
          */
         list: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsListWorkspaceAuthConnectionsResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/workspace/auth-connections`
          * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/create
          */
         create: {
-          (request: V1WorkspaceAuthConnectionsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspaceAuthConnectionsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceAuthConnectionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceAuthConnectionsCreateRequest>;
         };
@@ -1923,7 +2678,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/update
          */
         update: {
-          (authConnectionId: string, request: V1WorkspaceAuthConnectionsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (authConnectionId: string, request: V1WorkspaceAuthConnectionsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceAuthConnectionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceAuthConnectionsUpdateRequest>;
         };
@@ -1932,7 +2687,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/delete
          */
         delete: {
-          (authConnectionId: string, signal?: AbortSignal): Promise<Json>;
+          (authConnectionId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceAuthConnectionResponse>;
         };
       };
       analytics: {
@@ -1941,7 +2696,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/analytics/requests/get
          */
         requests: {
-          (request?: V1WorkspaceAnalyticsRequestsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1WorkspaceAnalyticsRequestsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsRequestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceAnalyticsRequestsRequest>;
           /** A recorded example. */
@@ -1953,7 +2708,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/usage/get-usage-by-product-over-time
            */
           usageByProductOverTime: {
-            (request: V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsQueryResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest>;
             /** A recorded example. */
@@ -1969,7 +2724,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspaces/api-keys/disable
          */
         disable: {
-          (request: V1WorkspacesApiKeysDisableRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1WorkspacesApiKeysDisableRequest, signal?: AbortSignal): Promise<ElevenLabsDisableWorkspaceApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspacesApiKeysDisableRequest>;
         };
@@ -1978,7 +2733,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspaces/api-keys/third-party-disabling
          */
         thirdPartyDisabling: {
-          (request?: V1WorkspacesApiKeysThirdPartyDisablingRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1WorkspacesApiKeysThirdPartyDisablingRequest, signal?: AbortSignal): Promise<ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspacesApiKeysThirdPartyDisablingRequest>;
         };
@@ -1990,7 +2745,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/service-accounts/list
        */
       list: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<ElevenLabsServiceAccountsResponse>;
       };
       apiKeys: {
         /**
@@ -1998,14 +2753,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/list
          */
         list: {
-          (serviceAccountUserId: string, signal?: AbortSignal): Promise<Json>;
+          (serviceAccountUserId: string, signal?: AbortSignal): Promise<ElevenLabsServiceAccountApiKeysResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/service-accounts/{serviceAccountUserId}/api-keys`
          * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/create
          */
         create: {
-          (serviceAccountUserId: string, request: V1ServiceAccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (serviceAccountUserId: string, request: V1ServiceAccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateServiceAccountApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ServiceAccountsApiKeysCreateRequest>;
         };
@@ -2014,7 +2769,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/update
          */
         update: {
-          (serviceAccountUserId: string, apiKeyId: string, request?: V1ServiceAccountsApiKeysUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (serviceAccountUserId: string, apiKeyId: string, request?: V1ServiceAccountsApiKeysUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateServiceAccountApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ServiceAccountsApiKeysUpdateRequest>;
         };
@@ -2023,7 +2778,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/delete
          */
         delete: {
-          (serviceAccountUserId: string, apiKeyId: string, signal?: AbortSignal): Promise<Json>;
+          (serviceAccountUserId: string, apiKeyId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteServiceAccountApiKeyResponse>;
         };
       };
     };
@@ -2034,7 +2789,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/create
          */
         create: {
-          (request: V1ConvaiAgentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiAgentsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsCreateRequest>;
           /** A recorded example. */
@@ -2045,7 +2800,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/list
          */
         list: {
-          (request?: V1ConvaiAgentsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiAgentsListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsListRequest>;
           /** A recorded example. */
@@ -2056,7 +2811,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/get
          */
         get: {
-          (agentId: string, request?: V1ConvaiAgentsGetRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request?: V1ConvaiAgentsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsGetRequest>;
         };
@@ -2065,7 +2820,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/update
          */
         update: {
-          (agentId: string, request?: V1ConvaiAgentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request?: V1ConvaiAgentsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsUpdateRequest>;
           /** A recorded example. */
@@ -2076,14 +2831,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/delete
          */
         delete: {
-          (agentId: string, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/widget`
          * @see https://elevenlabs.io/docs/api-reference/widget/get
          */
         widget: {
-          (agentId: string, request?: V1ConvaiAgentsWidgetRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request?: V1ConvaiAgentsWidgetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentWidgetResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsWidgetRequest>;
         };
@@ -2092,14 +2847,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/get-link
          */
         link: {
-          (agentId: string, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, signal?: AbortSignal): Promise<ElevenLabsGetAgentLinkResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches`
          * @see https://elevenlabs.io/docs/api-reference/agents/branches
          */
         branches: {
-          (agentId: string, request?: V1ConvaiAgentsBranchesRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request?: V1ConvaiAgentsBranchesRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentBranchesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsBranchesRequest>;
         } & {
@@ -2108,7 +2863,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/branches/create
            */
           create: {
-            (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentBranchResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsBranchesCreateRequest>;
           };
@@ -2117,14 +2872,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/branches/get
            */
           get: {
-            (agentId: string, branchId: string, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, branchId: string, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
           };
           /**
            * `PATCH https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}`
            * @see https://elevenlabs.io/docs/api-reference/agents/branches/update
            */
           update: {
-            (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsBranchesUpdateRequest>;
           };
@@ -2133,21 +2888,21 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/branches/rebase
            */
           rebase: {
-            (agentId: string, branchId: string, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, branchId: string, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}/rebase-preview`
            * @see https://elevenlabs.io/docs/api-reference/agents/branches/preview
            */
           rebasePreview: {
-            (agentId: string, branchId: string, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, branchId: string, signal?: AbortSignal): Promise<ElevenLabsAgentBranchPreviewResponse>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{sourceBranchId}/merge`
            * @see https://elevenlabs.io/docs/api-reference/agents/branches/merge
            */
           merge: {
-            (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergeRequest>;
           };
@@ -2156,7 +2911,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/branches/preview
            */
           mergePreview: {
-            (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergePreviewRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergePreviewRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchPreviewResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergePreviewRequest>;
           };
@@ -2166,7 +2921,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/get-summaries
          */
         summaries: {
-          (request: V1ConvaiAgentsSummariesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiAgentsSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentSummariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsSummariesRequest>;
         };
@@ -2175,7 +2930,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/duplicate
          */
         duplicate: {
-          (agentId: string, request?: V1ConvaiAgentsDuplicateRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request?: V1ConvaiAgentsDuplicateRequest, signal?: AbortSignal): Promise<ElevenLabsDuplicateAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsDuplicateRequest>;
         };
@@ -2184,7 +2939,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/widget/create
          */
         avatar: {
-          (agentId: string, request: V1ConvaiAgentsAvatarRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request: V1ConvaiAgentsAvatarRequest, signal?: AbortSignal): Promise<ElevenLabsPostAgentAvatarResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsAvatarRequest>;
         };
@@ -2194,7 +2949,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/versions/get
            */
           get: {
-            (agentId: string, versionId: string, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, versionId: string, signal?: AbortSignal): Promise<ElevenLabsAgentVersionMetadata>;
           };
         };
         /**
@@ -2202,7 +2957,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/simulate-conversation
          */
         simulateConversation: {
-          (agentId: string, request: V1ConvaiAgentsSimulateConversationRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request: V1ConvaiAgentsSimulateConversationRequest, signal?: AbortSignal): Promise<ElevenLabsSimulatedConversationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsSimulateConversationRequest>;
         } & {
@@ -2221,7 +2976,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/topics/get
          */
         topics: {
-          (agentId: string, request?: V1ConvaiAgentsTopicsRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request?: V1ConvaiAgentsTopicsRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTopicsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsTopicsRequest>;
         };
@@ -2231,7 +2986,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/drafts/create
            */
           create: {
-            (agentId: string, request: V1ConvaiAgentsDraftsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request: V1ConvaiAgentsDraftsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsDraftsCreateRequest>;
           };
@@ -2240,7 +2995,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/drafts/delete
            */
           delete: {
-            (agentId: string, request: V1ConvaiAgentsDraftsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request: V1ConvaiAgentsDraftsDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsDraftsDeleteRequest>;
           };
@@ -2250,7 +3005,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/agents/deployments/create
          */
         deployments: {
-          (agentId: string, request: V1ConvaiAgentsDeploymentsRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request: V1ConvaiAgentsDeploymentsRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDeploymentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsDeploymentsRequest>;
         };
@@ -2259,7 +3014,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/run-tests
          */
         runTests: {
-          (agentId: string, request: V1ConvaiAgentsRunTestsRequest, signal?: AbortSignal): Promise<Json>;
+          (agentId: string, request: V1ConvaiAgentsRunTestsRequest, signal?: AbortSignal): Promise<ElevenLabsRunAgentTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentsRunTestsRequest>;
           /** A recorded example. */
@@ -2273,7 +3028,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/size
            */
           size: {
-            (agentId: string, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, signal?: AbortSignal): Promise<ElevenLabsAgentKnowledgeBaseSizeResponse>;
           };
         };
         llmUsage: {
@@ -2282,7 +3037,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/calculate
            */
           calculate: {
-            (agentId: string, request?: V1ConvaiAgentLlmUsageCalculateRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request?: V1ConvaiAgentLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateAgentLlmUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentLlmUsageCalculateRequest>;
           };
@@ -2294,7 +3049,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/analytics/get
          */
         liveCount: {
-          (request?: V1ConvaiAnalyticsLiveCountRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiAnalyticsLiveCountRequest, signal?: AbortSignal): Promise<ElevenLabsLiveConversationCountResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAnalyticsLiveCountRequest>;
         };
@@ -2305,7 +3060,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/users/list
          */
         list: {
-          (request?: V1ConvaiUsersListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiUsersListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationUsersResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiUsersListRequest>;
           /** A recorded example. */
@@ -2318,7 +3073,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/llm/calculate
          */
         calculate: {
-          (request: V1ConvaiLlmUsageCalculateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateLlmUsageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiLlmUsageCalculateRequest>;
           /** A recorded example. */
@@ -2331,7 +3086,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/llm/list
          */
         list: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsListLlmsResponse>;
         };
       };
       agentTesting: {
@@ -2340,7 +3095,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/create
          */
         create: {
-          (request: V1ConvaiAgentTestingCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiAgentTestingCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentTestingCreateRequest>;
           /** A recorded example. */
@@ -2351,7 +3106,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/list
          */
         list: {
-          (request?: V1ConvaiAgentTestingListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiAgentTestingListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentTestingListRequest>;
           /** A recorded example. */
@@ -2362,14 +3117,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/get
          */
         get: {
-          (testId: string, signal?: AbortSignal): Promise<Json>;
+          (testId: string, signal?: AbortSignal): Promise<ElevenLabsAgentTestResponse>;
         };
         /**
          * `PUT https://api.elevenlabs.io/v1/convai/agent-testing/{testId}`
          * @see https://elevenlabs.io/docs/api-reference/tests/update
          */
         update: {
-          (testId: string, request: V1ConvaiAgentTestingUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (testId: string, request: V1ConvaiAgentTestingUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentTestingUpdateRequest>;
           /** A recorded example. */
@@ -2380,14 +3135,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/delete
          */
         delete: {
-          (testId: string, signal?: AbortSignal): Promise<Json>;
+          (testId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentTestResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/agent-testing/summaries`
          * @see https://elevenlabs.io/docs/api-reference/tests/summaries
          */
         summaries: {
-          (request: V1ConvaiAgentTestingSummariesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiAgentTestingSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTestSummariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentTestingSummariesRequest>;
           /** A recorded example. */
@@ -2398,7 +3153,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/move
          */
         bulkMove: {
-          (request: V1ConvaiAgentTestingBulkMoveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiAgentTestingBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveAgentTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiAgentTestingBulkMoveRequest>;
           /** A recorded example. */
@@ -2410,7 +3165,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/create
            */
           create: {
-            (request: V1ConvaiAgentTestingFoldersCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiAgentTestingFoldersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersCreateRequest>;
             /** A recorded example. */
@@ -2421,14 +3176,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/get
            */
           get: {
-            (folderId: string, signal?: AbortSignal): Promise<Json>;
+            (folderId: string, signal?: AbortSignal): Promise<ElevenLabsAgentTestFolderResponse>;
           };
           /**
            * `PATCH https://api.elevenlabs.io/v1/convai/agent-testing/folders/{folderId}`
            * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/update
            */
           update: {
-            (folderId: string, request: V1ConvaiAgentTestingFoldersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (folderId: string, request: V1ConvaiAgentTestingFoldersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersUpdateRequest>;
             /** A recorded example. */
@@ -2439,7 +3194,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/delete
            */
           delete: {
-            (folderId: string, request?: V1ConvaiAgentTestingFoldersDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (folderId: string, request?: V1ConvaiAgentTestingFoldersDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentTestFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersDeleteRequest>;
           };
@@ -2451,7 +3206,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/test-invocations/list
          */
         list: {
-          (request?: V1ConvaiTestInvocationsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiTestInvocationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListTestInvocationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiTestInvocationsListRequest>;
           /** A recorded example. */
@@ -2462,14 +3217,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tests/test-invocations/get
          */
         get: {
-          (testInvocationId: string, signal?: AbortSignal): Promise<Json>;
+          (testInvocationId: string, signal?: AbortSignal): Promise<ElevenLabsGetTestInvocationResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/test-invocations/{testInvocationId}/resubmit`
          * @see https://elevenlabs.io/docs/api-reference/tests/test-invocations/resubmit
          */
         resubmit: {
-          (testInvocationId: string, request: V1ConvaiTestInvocationsResubmitRequest, signal?: AbortSignal): Promise<Json>;
+          (testInvocationId: string, request: V1ConvaiTestInvocationsResubmitRequest, signal?: AbortSignal): Promise<ElevenLabsResubmitTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiTestInvocationsResubmitRequest>;
           /** A recorded example. */
@@ -2482,7 +3237,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/tags/create
          */
         create: {
-          (request: V1ConvaiTagsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiTagsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateConversationTagResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiTagsCreateRequest>;
           /** A recorded example. */
@@ -2493,7 +3248,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/tags/list
          */
         list: {
-          (request?: V1ConvaiTagsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiTagsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationTagsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiTagsListRequest>;
           /** A recorded example. */
@@ -2504,14 +3259,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/tags/get
          */
         get: {
-          (tagId: string, signal?: AbortSignal): Promise<Json>;
+          (tagId: string, signal?: AbortSignal): Promise<ElevenLabsGetConversationTagResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/tags/{tagId}`
          * @see https://elevenlabs.io/docs/api-reference/conversations/tags/update
          */
         update: {
-          (tagId: string, request?: V1ConvaiTagsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (tagId: string, request?: V1ConvaiTagsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateConversationTagResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiTagsUpdateRequest>;
           /** A recorded example. */
@@ -2522,7 +3277,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/tags/delete
          */
         delete: {
-          (tagId: string, signal?: AbortSignal): Promise<Json>;
+          (tagId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteConversationTagResponse>;
         };
       };
       /**
@@ -2530,14 +3285,14 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/workspace/get
        */
       settings: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
       } & {
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/settings`
          * @see https://elevenlabs.io/docs/api-reference/workspace/update
          */
         update: {
-          (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiSettingsUpdateRequest>;
         };
@@ -2546,14 +3301,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/dashboard/get
          */
         dashboard: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
         } & {
           /**
            * `PATCH https://api.elevenlabs.io/v1/convai/settings/dashboard`
            * @see https://elevenlabs.io/docs/api-reference/workspace/dashboard/update
            */
           update: {
-            (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSettingsDashboardUpdateRequest>;
           };
@@ -2565,7 +3320,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/create
          */
         create: {
-          (request: V1ConvaiSecretsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiSecretsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiSecretsCreateRequest>;
           /** A recorded example. */
@@ -2576,7 +3331,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/list
          */
         list: {
-          (request?: V1ConvaiSecretsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiSecretsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceSecretsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiSecretsListRequest>;
           /** A recorded example. */
@@ -2587,14 +3342,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/get
          */
         get: {
-          (secretId: string, signal?: AbortSignal): Promise<Json>;
+          (secretId: string, signal?: AbortSignal): Promise<ElevenLabsGetWorkspaceSecretResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/secrets/{secretId}`
          * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/update
          */
         update: {
-          (secretId: string, request: V1ConvaiSecretsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (secretId: string, request: V1ConvaiSecretsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiSecretsUpdateRequest>;
           /** A recorded example. */
@@ -2605,14 +3360,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/delete
          */
         delete: {
-          (secretId: string, signal?: AbortSignal): Promise<Json>;
+          (secretId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceSecretResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/secrets/{secretId}/dependencies/{resourceType}`
          * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/get-dependencies
          */
         dependencies: {
-          (secretId: string, resourceType: string, request?: V1ConvaiSecretsDependenciesRequest, signal?: AbortSignal): Promise<Json>;
+          (secretId: string, resourceType: string, request?: V1ConvaiSecretsDependenciesRequest, signal?: AbortSignal): Promise<ElevenLabsGetSecretDependenciesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiSecretsDependenciesRequest>;
         };
@@ -2623,7 +3378,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/environment-variables/create
          */
         create: {
-          (request: V1ConvaiEnvironmentVariablesCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiEnvironmentVariablesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateEnvironmentVariableResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesCreateRequest>;
           /** A recorded example. */
@@ -2634,7 +3389,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/environment-variables/list
          */
         list: {
-          (request?: V1ConvaiEnvironmentVariablesListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiEnvironmentVariablesListRequest, signal?: AbortSignal): Promise<ElevenLabsListEnvironmentVariablesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesListRequest>;
           /** A recorded example. */
@@ -2645,14 +3400,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/environment-variables/get
          */
         get: {
-          (envVarId: string, signal?: AbortSignal): Promise<Json>;
+          (envVarId: string, signal?: AbortSignal): Promise<ElevenLabsGetEnvironmentVariableResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/environment-variables/{envVarId}`
          * @see https://elevenlabs.io/docs/api-reference/environment-variables/update
          */
         update: {
-          (envVarId: string, request: V1ConvaiEnvironmentVariablesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (envVarId: string, request: V1ConvaiEnvironmentVariablesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateEnvironmentVariableResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesUpdateRequest>;
           /** A recorded example. */
@@ -2665,7 +3420,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tools/create
          */
         create: {
-          (request: V1ConvaiToolsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiToolsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateToolResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiToolsCreateRequest>;
           /** A recorded example. */
@@ -2676,7 +3431,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tools/list
          */
         list: {
-          (request?: V1ConvaiToolsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiToolsListRequest, signal?: AbortSignal): Promise<ElevenLabsListToolsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiToolsListRequest>;
           /** A recorded example. */
@@ -2687,14 +3442,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tools/get
          */
         get: {
-          (toolId: string, signal?: AbortSignal): Promise<Json>;
+          (toolId: string, signal?: AbortSignal): Promise<ElevenLabsToolResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/tools/{toolId}`
          * @see https://elevenlabs.io/docs/api-reference/tools/update
          */
         update: {
-          (toolId: string, request: V1ConvaiToolsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (toolId: string, request: V1ConvaiToolsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsToolResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiToolsUpdateRequest>;
           /** A recorded example. */
@@ -2705,14 +3460,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tools/delete
          */
         delete: {
-          (toolId: string, signal?: AbortSignal): Promise<Json>;
+          (toolId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteToolResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/tools/{toolId}/dependent-agents`
          * @see https://elevenlabs.io/docs/api-reference/tools/get-dependent-agents
          */
         dependentAgents: {
-          (toolId: string, request?: V1ConvaiToolsDependentAgentsRequest, signal?: AbortSignal): Promise<Json>;
+          (toolId: string, request?: V1ConvaiToolsDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolDependentAgentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiToolsDependentAgentsRequest>;
         };
@@ -2721,7 +3476,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/tools/get-executions
          */
         executions: {
-          (toolId: string, request?: V1ConvaiToolsExecutionsRequest, signal?: AbortSignal): Promise<Json>;
+          (toolId: string, request?: V1ConvaiToolsExecutionsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolExecutionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiToolsExecutionsRequest>;
         };
@@ -2732,7 +3487,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/mcp/create
          */
         create: {
-          (request: V1ConvaiMcpServersCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiMcpServersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiMcpServersCreateRequest>;
         };
@@ -2741,21 +3496,21 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/mcp/list
          */
         list: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsListMcpServersResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}`
          * @see https://elevenlabs.io/docs/api-reference/mcp/get
          */
         get: {
-          (mcpServerId: string, signal?: AbortSignal): Promise<Json>;
+          (mcpServerId: string, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}`
          * @see https://elevenlabs.io/docs/api-reference/mcp/update
          */
         update: {
-          (mcpServerId: string, request?: V1ConvaiMcpServersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (mcpServerId: string, request?: V1ConvaiMcpServersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiMcpServersUpdateRequest>;
         };
@@ -2764,14 +3519,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/mcp/delete
          */
         delete: {
-          (mcpServerId: string, signal?: AbortSignal): Promise<Json>;
+          (mcpServerId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteMcpServerResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}/tools`
          * @see https://elevenlabs.io/docs/api-reference/mcp/list-tools
          */
         tools: {
-          (mcpServerId: string, signal?: AbortSignal): Promise<Json>;
+          (mcpServerId: string, signal?: AbortSignal): Promise<ElevenLabsListMcpServerToolsResponse>;
         };
         toolApprovals: {
           /**
@@ -2779,7 +3534,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/approval-policies/create
            */
           create: {
-            (mcpServerId: string, request: V1ConvaiMcpServersToolApprovalsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, request: V1ConvaiMcpServersToolApprovalsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiMcpServersToolApprovalsCreateRequest>;
           };
@@ -2788,7 +3543,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/approval-policies/delete
            */
           delete: {
-            (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
           };
         };
         toolConfigs: {
@@ -2797,7 +3552,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/create
            */
           create: {
-            (mcpServerId: string, request: V1ConvaiMcpServersToolConfigsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, request: V1ConvaiMcpServersToolConfigsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsCreateRequest>;
           };
@@ -2806,14 +3561,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/get
            */
           get: {
-            (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<ElevenLabsMcpToolConfigOverride>;
           };
           /**
            * `PATCH https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}/tool-configs/{toolName}`
            * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/update
            */
           update: {
-            (mcpServerId: string, toolName: string, request?: V1ConvaiMcpServersToolConfigsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, toolName: string, request?: V1ConvaiMcpServersToolConfigsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsUpdateRequest>;
           };
@@ -2822,7 +3577,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/delete
            */
           delete: {
-            (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
           };
         };
       };
@@ -2832,7 +3587,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-from-url
          */
         url: {
-          (request: V1ConvaiKnowledgeBaseUrlRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiKnowledgeBaseUrlRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromUrlResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUrlRequest>;
           /** A recorded example. */
@@ -2843,7 +3598,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-from-text
          */
         text: {
-          (request: V1ConvaiKnowledgeBaseTextRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiKnowledgeBaseTextRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromTextResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseTextRequest>;
           /** A recorded example. */
@@ -2854,7 +3609,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-from-file
          */
         file: {
-          (request?: V1ConvaiKnowledgeBaseFileRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiKnowledgeBaseFileRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromFileResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFileRequest>;
         };
@@ -2863,7 +3618,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-folder
          */
         folder: {
-          (request: V1ConvaiKnowledgeBaseFolderRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiKnowledgeBaseFolderRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseFolderResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFolderRequest>;
         };
@@ -2872,7 +3627,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/list
          */
         list: {
-          (request?: V1ConvaiKnowledgeBaseListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiKnowledgeBaseListRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseListRequest>;
           /** A recorded example. */
@@ -2883,7 +3638,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-document
          */
         get: {
-          (documentationId: string, request?: V1ConvaiKnowledgeBaseGetRequest, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, request?: V1ConvaiKnowledgeBaseGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseGetRequest>;
         };
@@ -2892,7 +3647,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/update
          */
         update: {
-          (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateRequest>;
         };
@@ -2901,7 +3656,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/delete
          */
         delete: {
-          (documentationId: string, request?: V1ConvaiKnowledgeBaseDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, request?: V1ConvaiKnowledgeBaseDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteKnowledgeBaseDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDeleteRequest>;
         };
@@ -2910,7 +3665,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-summaries
          */
         summaries: {
-          (request: V1ConvaiKnowledgeBaseSummariesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiKnowledgeBaseSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseSummariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSummariesRequest>;
         };
@@ -2919,7 +3674,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/search
          */
         search: {
-          (request: V1ConvaiKnowledgeBaseSearchRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiKnowledgeBaseSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchKnowledgeBaseContentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSearchRequest>;
         };
@@ -2928,14 +3683,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-content
          */
         content: {
-          (documentationId: string, signal?: AbortSignal): Promise<string>;
+          (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentContentResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/chunks`
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-chunks
          */
         chunks: {
-          (documentationId: string, request: V1ConvaiKnowledgeBaseChunksRequest, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, request: V1ConvaiKnowledgeBaseChunksRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentChunksResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksRequest>;
         } & {
@@ -2944,7 +3699,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-chunk
            */
           get: {
-            (documentationId: string, chunkId: string, request?: V1ConvaiKnowledgeBaseChunksGetRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, chunkId: string, request?: V1ConvaiKnowledgeBaseChunksGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentChunkResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksGetRequest>;
           };
@@ -2954,7 +3709,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-agents
          */
         dependentAgents: {
-          (documentationId: string, request?: V1ConvaiKnowledgeBaseDependentAgentsRequest, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, request?: V1ConvaiKnowledgeBaseDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDependentAgentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDependentAgentsRequest>;
         };
@@ -2963,21 +3718,21 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-source-file-url
          */
         sourceFileUrl: {
-          (documentationId: string, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseSourceFileUrlResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/refresh`
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/refresh
          */
         refresh: {
-          (documentationId: string, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsRefreshKnowledgeBaseDocumentResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/update-file`
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/update-file
          */
         updateFile: {
-          (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateFileRequest, signal?: AbortSignal): Promise<Json>;
+          (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateFileRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseFileDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateFileRequest>;
         };
@@ -2986,14 +3741,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/rag-index-overview
          */
         ragIndex: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseRagIndexOverviewResponse>;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/rag-index`
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/compute-rag-index-batch
            */
           batch: {
-            (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseRagIndexesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexBatchRequest>;
           };
@@ -3002,14 +3757,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-rag-index
            */
           get: {
-            (documentationId: string, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentRagIndexesResponse>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/rag-index`
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/compute-rag-index
            */
           compute: {
-            (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexComputeRequest>;
           };
@@ -3018,7 +3773,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/delete-rag-index
            */
           delete: {
-            (documentationId: string, ragIndexId: string, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, ragIndexId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteKnowledgeBaseDocumentRagIndexResponse>;
           };
         };
         /**
@@ -3026,7 +3781,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/bulk-move
          */
         bulkMove: {
-          (request: V1ConvaiKnowledgeBaseBulkMoveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiKnowledgeBaseBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveKnowledgeBaseDocumentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseBulkMoveRequest>;
         };
@@ -3035,7 +3790,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/knowledge-base/move-document
          */
         move: {
-          (documentId: string, request?: V1ConvaiKnowledgeBaseMoveRequest, signal?: AbortSignal): Promise<Json>;
+          (documentId: string, request?: V1ConvaiKnowledgeBaseMoveRequest, signal?: AbortSignal): Promise<ElevenLabsMoveKnowledgeBaseEntityResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiKnowledgeBaseMoveRequest>;
         };
@@ -3046,7 +3801,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/list
          */
         list: {
-          (request?: V1ConvaiConversationsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiConversationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationsListRequest>;
           /** A recorded example. */
@@ -3057,7 +3812,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/get
          */
         get: {
-          (conversationId: string, request?: V1ConvaiConversationsGetRequest, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, request?: V1ConvaiConversationsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationsGetRequest>;
         };
@@ -3066,7 +3821,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/delete
          */
         delete: {
-          (conversationId: string, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteConversationResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/audio`
@@ -3081,7 +3836,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/messages/search
            */
           smartSearch: {
-            (request: V1ConvaiConversationsMessagesSmartSearchRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiConversationsMessagesSmartSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSmartSearchConversationMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsMessagesSmartSearchRequest>;
           };
@@ -3090,7 +3845,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/messages/text-search
            */
           textSearch: {
-            (request: V1ConvaiConversationsMessagesTextSearchRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiConversationsMessagesTextSearchRequest, signal?: AbortSignal): Promise<ElevenLabsTextSearchConversationMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsMessagesTextSearchRequest>;
           };
@@ -3100,7 +3855,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/create
          */
         feedback: {
-          (conversationId: string, request?: V1ConvaiConversationsFeedbackRequest, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, request?: V1ConvaiConversationsFeedbackRequest, signal?: AbortSignal): Promise<ElevenLabsConversationFeedbackResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationsFeedbackRequest>;
         };
@@ -3109,7 +3864,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/upload-file
          */
         files: {
-          (conversationId: string, request: V1ConvaiConversationsFilesRequest, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, request: V1ConvaiConversationsFilesRequest, signal?: AbortSignal): Promise<ElevenLabsUploadConversationFileResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationsFilesRequest>;
         } & {
@@ -3118,7 +3873,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/delete-file
            */
           delete: {
-            (conversationId: string, fileId: string, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, fileId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteConversationFileResponse>;
           };
         };
         /**
@@ -3126,7 +3881,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/get-sip-messages
          */
         sipMessages: {
-          (conversationId: string, request?: V1ConvaiConversationsSipMessagesRequest, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, request?: V1ConvaiConversationsSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationSipMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationsSipMessagesRequest>;
         };
@@ -3135,7 +3890,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/tags/assign
          */
         tags: {
-          (conversationId: string, request: V1ConvaiConversationsTagsRequest, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, request: V1ConvaiConversationsTagsRequest, signal?: AbortSignal): Promise<ElevenLabsAssignConversationTagsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationsTagsRequest>;
         } & {
@@ -3144,7 +3899,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/tags/unassign
            */
           unassign: {
-            (conversationId: string, tagId: string, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, tagId: string, signal?: AbortSignal): Promise<ElevenLabsUnassignConversationTagResponse>;
           };
         };
         /**
@@ -3152,14 +3907,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/analysis/run-analysis
          */
         analysis: {
-          (conversationId: string, signal?: AbortSignal): Promise<Json>;
+          (conversationId: string, signal?: AbortSignal): Promise<ElevenLabsRunConversationAnalysisResponse>;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/analysis/evaluations/run`
            * @see https://elevenlabs.io/docs/api-reference/conversations/analysis/run-evaluation
            */
           evaluations: {
-            (conversationId: string, request: V1ConvaiConversationsAnalysisEvaluationsRequest, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, request: V1ConvaiConversationsAnalysisEvaluationsRequest, signal?: AbortSignal): Promise<ElevenLabsRunConversationEvaluationsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsAnalysisEvaluationsRequest>;
           };
@@ -3171,7 +3926,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/get-signed-url
          */
         getSignedUrl: {
-          (request: V1ConvaiConversationGetSignedUrlRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiConversationGetSignedUrlRequest, signal?: AbortSignal): Promise<ElevenLabsGetSignedUrlResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationGetSignedUrlRequest>;
           /** A recorded example. */
@@ -3182,7 +3937,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/conversations/get-webrtc-token
          */
         token: {
-          (request: V1ConvaiConversationTokenRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiConversationTokenRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationTokenResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiConversationTokenRequest>;
         };
@@ -3193,7 +3948,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/eleven-agents/api-reference/conversations/create-client-secret
          */
         clientSecrets: {
-          (request?: V1ConvaiRealtimeClientSecretsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiRealtimeClientSecretsRequest, signal?: AbortSignal): Promise<ElevenLabsCreateRealtimeClientSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiRealtimeClientSecretsRequest>;
           /** A recorded example. */
@@ -3206,7 +3961,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/batch-calling/create
          */
         submit: {
-          (request: V1ConvaiBatchCallingSubmitRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiBatchCallingSubmitRequest, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiBatchCallingSubmitRequest>;
         };
@@ -3215,7 +3970,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/batch-calling/list
          */
         workspace: {
-          (request?: V1ConvaiBatchCallingWorkspaceRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiBatchCallingWorkspaceRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceBatchCallsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiBatchCallingWorkspaceRequest>;
           /** A recorded example. */
@@ -3226,28 +3981,28 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/batch-calling/get
          */
         get: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<ElevenLabsBatchCallDetailedResponse>;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/convai/batch-calling/{batchId}`
          * @see https://elevenlabs.io/docs/api-reference/batch-calling/delete
          */
         delete: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteBatchCallResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/batch-calling/{batchId}/cancel`
          * @see https://elevenlabs.io/docs/api-reference/batch-calling/cancel
          */
         cancel: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/batch-calling/{batchId}/retry`
          * @see https://elevenlabs.io/docs/api-reference/batch-calling/retry
          */
         retry: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
         };
       };
       phoneNumbers: {
@@ -3256,7 +4011,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/phone-numbers/create
          */
         create: {
-          (request: V1ConvaiPhoneNumbersCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiPhoneNumbersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePhoneNumberResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiPhoneNumbersCreateRequest>;
           /** A recorded example. */
@@ -3267,7 +4022,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/phone-numbers/list
          */
         list: {
-          (request?: V1ConvaiPhoneNumbersListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiPhoneNumbersListRequest, signal?: AbortSignal): Promise<ElevenLabsListPhoneNumbersResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiPhoneNumbersListRequest>;
         };
@@ -3276,14 +4031,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/phone-numbers/get
          */
         get: {
-          (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+          (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsGetPhoneNumberResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/phone-numbers/{phoneNumberId}`
          * @see https://elevenlabs.io/docs/api-reference/phone-numbers/update
          */
         update: {
-          (phoneNumberId: string, request?: V1ConvaiPhoneNumbersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (phoneNumberId: string, request?: V1ConvaiPhoneNumbersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePhoneNumberResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiPhoneNumbersUpdateRequest>;
           /** A recorded example. */
@@ -3294,14 +4049,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/phone-numbers/delete
          */
         delete: {
-          (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+          (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsDeletePhoneNumberResponse>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/phone-numbers/{phoneNumberId}/sip-messages`
          * @see https://elevenlabs.io/docs/api-reference/phone-numbers/get-sip-messages
          */
         sipMessages: {
-          (phoneNumberId: string, request?: V1ConvaiPhoneNumbersSipMessagesRequest, signal?: AbortSignal): Promise<Json>;
+          (phoneNumberId: string, request?: V1ConvaiPhoneNumbersSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetPhoneNumberSipMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiPhoneNumbersSipMessagesRequest>;
         };
@@ -3312,7 +4067,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/twilio/outbound-call
          */
         outboundCall: {
-          (request: V1ConvaiTwilioOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiTwilioOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsTwilioOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiTwilioOutboundCallRequest>;
         };
@@ -3321,7 +4076,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/twilio/register-call
          */
         registerCall: {
-          (request: V1ConvaiTwilioRegisterCallRequest, signal?: AbortSignal): Promise<string>;
+          (request: V1ConvaiTwilioRegisterCallRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterTwilioCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiTwilioRegisterCallRequest>;
         };
@@ -3332,7 +4087,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/sip-trunk/outbound-call
          */
         outboundCall: {
-          (request: V1ConvaiSipTrunkOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiSipTrunkOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsSipTrunkOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiSipTrunkOutboundCallRequest>;
         };
@@ -3343,7 +4098,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/exotel/outbound-call
          */
         outboundCall: {
-          (request: V1ConvaiExotelOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiExotelOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsExotelOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiExotelOutboundCallRequest>;
         };
@@ -3354,7 +4109,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/whats-app/outbound-call
          */
         outboundCall: {
-          (request: V1ConvaiWhatsappOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiWhatsappOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiWhatsappOutboundCallRequest>;
         };
@@ -3363,7 +4118,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/whats-app/outbound-message
          */
         outboundMessage: {
-          (request: V1ConvaiWhatsappOutboundMessageRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ConvaiWhatsappOutboundMessageRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundMessageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiWhatsappOutboundMessageRequest>;
         };
@@ -3374,7 +4129,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/list
          */
         list: {
-          (request?: V1ConvaiWhatsappAccountsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1ConvaiWhatsappAccountsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWhatsAppAccountsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiWhatsappAccountsListRequest>;
         };
@@ -3383,14 +4138,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/get
          */
         get: {
-          (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+          (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsGetWhatsAppAccountResponse>;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/whatsapp-accounts/{phoneNumberId}`
          * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/update
          */
         update: {
-          (phoneNumberId: string, request?: V1ConvaiWhatsappAccountsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (phoneNumberId: string, request?: V1ConvaiWhatsappAccountsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWhatsAppAccountResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ConvaiWhatsappAccountsUpdateRequest>;
         };
@@ -3399,7 +4154,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/delete
          */
         delete: {
-          (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+          (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWhatsAppAccountResponse>;
         };
       };
     };
@@ -3409,7 +4164,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/history/get-generated-items
        */
       list: {
-        (request?: V1HistoryListRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1HistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsHistoryListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1HistoryListRequest>;
       };
@@ -3418,14 +4173,14 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/history/get-history-item-by-id
        */
       get: {
-        (historyItemId: string, signal?: AbortSignal): Promise<Json>;
+        (historyItemId: string, signal?: AbortSignal): Promise<ElevenLabsHistoryItem>;
       };
       /**
        * `DELETE https://api.elevenlabs.io/v1/history/{historyItemId}`
        * @see https://elevenlabs.io/docs/api-reference/history/delete
        */
       delete: {
-        (historyItemId: string, signal?: AbortSignal): Promise<Json>;
+        (historyItemId: string, signal?: AbortSignal): Promise<ElevenLabsHistoryDeleteResponse>;
       };
       /**
        * `GET https://api.elevenlabs.io/v1/history/{historyItemId}/audio`
@@ -3453,7 +4208,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/list
          */
         list: {
-          (request?: V1PronunciationDictionariesListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1PronunciationDictionariesListRequest, signal?: AbortSignal): Promise<ElevenLabsListPronunciationDictionariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesListRequest>;
         };
@@ -3462,7 +4217,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/get
          */
         get: {
-          (id: string, request?: V1PronunciationDictionariesGetRequest, signal?: AbortSignal): Promise<Json>;
+          (id: string, request?: V1PronunciationDictionariesGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetPronunciationDictionaryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesGetRequest>;
         };
@@ -3481,7 +4236,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/models/list
        */
       models: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<ElevenLabsListModelsResponse>;
       };
       usage: {
         /**
@@ -3489,7 +4244,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/usage/get
          */
         characterStats: {
-          (request: V1UsageCharacterStatsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1UsageCharacterStatsRequest, signal?: AbortSignal): Promise<ElevenLabsUsageCharacterStatsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1UsageCharacterStatsRequest>;
           /** A recorded example. */
@@ -3501,7 +4256,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/get
        */
       voices: {
-        (voiceId: string, request?: V1VoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (voiceId: string, request?: V1VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VoicesRequest>;
       } & {
@@ -3510,7 +4265,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/get-all
          */
         list: {
-          (request?: V1VoicesListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1VoicesListRequest, signal?: AbortSignal): Promise<ElevenLabsListV1VoicesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesListRequest>;
         };
@@ -3519,14 +4274,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/delete
          */
         delete: {
-          (voiceId: string, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceResponse>;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/voices/add`
          * @see https://elevenlabs.io/docs/api-reference/voices/ivc/create
          */
         add: {
-          (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesAddRequest>;
         } & {
@@ -3535,7 +4290,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/share
            */
           share: {
-            (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<Json>;
+            (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<ElevenLabsAddSharedVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesAddShareRequest>;
           };
@@ -3545,7 +4300,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/edit
          */
         edit: {
-          (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesEditRequest>;
         };
@@ -3554,21 +4309,21 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/get-settings
          */
         settings: {
-          (voiceId: string, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsVoiceSettings>;
         } & {
           /**
            * `GET https://api.elevenlabs.io/v1/voices/settings/default`
            * @see https://elevenlabs.io/docs/api-reference/voices/settings/get-default
            */
           default: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ElevenLabsVoiceSettings>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/voices/{voiceId}/settings/edit`
            * @see https://elevenlabs.io/docs/api-reference/voices/settings/update
            */
           edit: {
-            (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesSettingsEditRequest>;
             /** A recorded example. */
@@ -3581,7 +4336,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/samples/delete
            */
           delete: {
-            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceSampleResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/voices/{voiceId}/samples/{sampleId}/audio`
@@ -3596,7 +4351,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/pvc/create
          */
         pvc: {
-          (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePvcVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesPvcRequest>;
           /** A recorded example. */
@@ -3607,7 +4362,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/edit
            */
           edit: {
-            (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditPvcVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcEditRequest>;
           };
@@ -3616,7 +4371,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/captcha/verify
            */
           captcha: {
-            (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceCaptchaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcCaptchaRequest>;
           } & {
@@ -3625,7 +4380,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/captcha
              */
             get: {
-              (voiceId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsGetPvcVoiceCaptchaResponse>;
             };
           };
           /**
@@ -3633,7 +4388,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/update
            */
           samples: {
-            (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePvcVoiceSampleResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcSamplesRequest>;
           } & {
@@ -3642,7 +4397,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/create
              */
             add: {
-              (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddPvcSamplesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1VoicesPvcSamplesAddRequest>;
             };
@@ -3651,7 +4406,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/audio
              */
             audio: {
-              (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<ElevenLabsVoiceSamplePreviewResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1VoicesPvcSamplesAudioRequest>;
             };
@@ -3660,28 +4415,28 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/delete
              */
             delete: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceSampleResponse>;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/separate-speakers`
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/separate-speakers
              */
             separateSpeakers: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsStartSpeakerSeparationResponse>;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/speakers`
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/speakers
              */
             speakers: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsSpeakerSeparation>;
             } & {
               /**
                * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/speakers/{speakerId}/audio`
                * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/get-separated-speaker-audio
                */
               audio: {
-                (voiceId: string, sampleId: string, speakerId: string, signal?: AbortSignal): Promise<Json>;
+                (voiceId: string, sampleId: string, speakerId: string, signal?: AbortSignal): Promise<ElevenLabsSpeakerAudioResponse>;
               };
             };
             /**
@@ -3689,7 +4444,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/get-waveform
              */
             waveform: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceSampleWaveformResponse>;
             };
           };
           /**
@@ -3697,7 +4452,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/train
            */
           train: {
-            (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<ElevenLabsPvcTrainResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcTrainRequest>;
           };
@@ -3706,7 +4461,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/request
            */
           verification: {
-            (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<ElevenLabsPvcManualVerificationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcVerificationRequest>;
           };
@@ -3717,7 +4472,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/get-shared
        */
       sharedVoices: {
-        (request?: V1SharedVoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1SharedVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SharedVoicesRequest>;
         /** A recorded example. */
@@ -3730,7 +4485,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/audio-isolation/list
            */
           list: {
-            (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationHistoryListResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1AudioIsolationHistoryListRequest>;
             /** A recorded example. */
@@ -3744,7 +4499,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/audio-native/get-settings
          */
         settings: {
-          (projectId: string, signal?: AbortSignal): Promise<Json>;
+          (projectId: string, signal?: AbortSignal): Promise<ElevenLabsAudioNativeProjectSettingsResponse>;
         };
       };
       speechEngine: {
@@ -3753,7 +4508,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/speech-engine/list
          */
         list: {
-          (request?: V1SpeechEngineListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1SpeechEngineListRequest, signal?: AbortSignal): Promise<ElevenLabsListSpeechEnginesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1SpeechEngineListRequest>;
         };
@@ -3762,7 +4517,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/speech-engine/get
          */
         get: {
-          (speechEngineId: string, signal?: AbortSignal): Promise<Json>;
+          (speechEngineId: string, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
         };
       };
       productions: {
@@ -3772,7 +4527,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/list
            */
           list: {
-            (request?: V1ProductionsOrdersListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ProductionsOrdersListRequest, signal?: AbortSignal): Promise<ElevenLabsListOrdersResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ProductionsOrdersListRequest>;
           };
@@ -3781,21 +4536,21 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/get
            */
           get: {
-            (orderId: string, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, signal?: AbortSignal): Promise<ElevenLabsOrderResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/productions/orders/{orderId}/deliverables`
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/deliverables
            */
           deliverables: {
-            (orderId: string, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, signal?: AbortSignal): Promise<ElevenLabsOrderDeliverablesResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/productions/orders/languages/{orderItemKind}`
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/languages
            */
           languages: {
-            (orderItemKind: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (orderItemKind: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<ElevenLabsOrderLanguagesResponse>;
           };
           media: {
             /**
@@ -3803,7 +4558,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/productions/orders/media/get
              */
             get: {
-              (orderId: string, mediaId: string, signal?: AbortSignal): Promise<Json>;
+              (orderId: string, mediaId: string, signal?: AbortSignal): Promise<ElevenLabsOrderMediaResponse>;
             };
           };
         };
@@ -3822,14 +4577,14 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/user/get
        */
       user: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<ElevenLabsUserResponse>;
       } & {
         /**
          * `GET https://api.elevenlabs.io/v1/user/subscription`
          * @see https://elevenlabs.io/docs/api-reference/user/subscription/get
          */
         subscription: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsUserSubscriptionResponse>;
         };
       };
       workspace: {
@@ -3838,7 +4593,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/audit-logs/list
          */
         auditLogs: {
-          (request?: V1WorkspaceAuditLogsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1WorkspaceAuditLogsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAuditLogsPageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1WorkspaceAuditLogsRequest>;
         };
@@ -3848,14 +4603,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/groups/list
            */
           list: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ElevenLabsWorkspaceGroupsResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/workspace/groups/search`
            * @see https://elevenlabs.io/docs/api-reference/workspace/groups/search
            */
           search: {
-            (request: V1WorkspaceGroupsSearchRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceGroupsSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchWorkspaceGroupsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceGroupsSearchRequest>;
             /** A recorded example. */
@@ -3868,7 +4623,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/resources/get
            */
           get: {
-            (resourceId: string, request: V1WorkspaceResourcesGetRequest, signal?: AbortSignal): Promise<Json>;
+            (resourceId: string, request: V1WorkspaceResourcesGetRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceResourceMetadataResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceResourcesGetRequest>;
           };
@@ -3879,7 +4634,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/webhooks/list
            */
           list: {
-            (request?: V1WorkspaceWebhooksListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1WorkspaceWebhooksListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceWebhooksResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceWebhooksListRequest>;
             /** A recorded example. */
@@ -3892,7 +4647,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/list
            */
           list: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ElevenLabsListWorkspaceAuthConnectionsResponse>;
           };
         };
       };
@@ -3902,7 +4657,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/service-accounts/list
          */
         list: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsServiceAccountsResponse>;
         };
         apiKeys: {
           /**
@@ -3910,7 +4665,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/list
            */
           list: {
-            (serviceAccountUserId: string, signal?: AbortSignal): Promise<Json>;
+            (serviceAccountUserId: string, signal?: AbortSignal): Promise<ElevenLabsServiceAccountApiKeysResponse>;
           };
         };
       };
@@ -3921,7 +4676,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/list
            */
           list: {
-            (request?: V1ConvaiAgentsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiAgentsListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsListRequest>;
             /** A recorded example. */
@@ -3932,7 +4687,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/get
            */
           get: {
-            (agentId: string, request?: V1ConvaiAgentsGetRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request?: V1ConvaiAgentsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsGetRequest>;
           };
@@ -3941,7 +4696,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/widget/get
            */
           widget: {
-            (agentId: string, request?: V1ConvaiAgentsWidgetRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request?: V1ConvaiAgentsWidgetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentWidgetResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsWidgetRequest>;
           };
@@ -3950,14 +4705,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/get-link
            */
           link: {
-            (agentId: string, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, signal?: AbortSignal): Promise<ElevenLabsGetAgentLinkResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/agents/summaries`
            * @see https://elevenlabs.io/docs/api-reference/agents/get-summaries
            */
           summaries: {
-            (request: V1ConvaiAgentsSummariesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiAgentsSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentSummariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsSummariesRequest>;
           };
@@ -3967,7 +4722,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/versions/get
              */
             get: {
-              (agentId: string, versionId: string, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, versionId: string, signal?: AbortSignal): Promise<ElevenLabsAgentVersionMetadata>;
             };
           };
           /**
@@ -3975,7 +4730,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/topics/get
            */
           topics: {
-            (agentId: string, request?: V1ConvaiAgentsTopicsRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request?: V1ConvaiAgentsTopicsRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTopicsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsTopicsRequest>;
           };
@@ -3984,7 +4739,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/branches
            */
           branches: {
-            (agentId: string, request?: V1ConvaiAgentsBranchesRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request?: V1ConvaiAgentsBranchesRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentBranchesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsBranchesRequest>;
           } & {
@@ -3993,7 +4748,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/create
              */
             create: {
-              (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsBranchesCreateRequest>;
             };
@@ -4002,14 +4757,14 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/get
              */
             get: {
-              (agentId: string, branchId: string, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, branchId: string, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
             };
             /**
              * `PATCH https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}`
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/update
              */
             update: {
-              (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsBranchesUpdateRequest>;
             };
@@ -4018,21 +4773,21 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/rebase
              */
             rebase: {
-              (agentId: string, branchId: string, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, branchId: string, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}/rebase-preview`
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/preview
              */
             rebasePreview: {
-              (agentId: string, branchId: string, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, branchId: string, signal?: AbortSignal): Promise<ElevenLabsAgentBranchPreviewResponse>;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{sourceBranchId}/merge`
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/merge
              */
             merge: {
-              (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergeRequest>;
             };
@@ -4041,7 +4796,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/preview
              */
             mergePreview: {
-              (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergePreviewRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergePreviewRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchPreviewResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergePreviewRequest>;
             };
@@ -4054,7 +4809,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/knowledge-base/size
              */
             size: {
-              (agentId: string, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, signal?: AbortSignal): Promise<ElevenLabsAgentKnowledgeBaseSizeResponse>;
             };
           };
         };
@@ -4064,7 +4819,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/analytics/get
            */
           liveCount: {
-            (request?: V1ConvaiAnalyticsLiveCountRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiAnalyticsLiveCountRequest, signal?: AbortSignal): Promise<ElevenLabsLiveConversationCountResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAnalyticsLiveCountRequest>;
           };
@@ -4075,7 +4830,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/users/list
            */
           list: {
-            (request?: V1ConvaiUsersListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiUsersListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationUsersResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiUsersListRequest>;
             /** A recorded example. */
@@ -4088,7 +4843,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/llm/list
            */
           list: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ElevenLabsListLlmsResponse>;
           };
         };
         agentTesting: {
@@ -4097,7 +4852,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/list
            */
           list: {
-            (request?: V1ConvaiAgentTestingListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiAgentTestingListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingListRequest>;
             /** A recorded example. */
@@ -4108,7 +4863,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/get
            */
           get: {
-            (testId: string, signal?: AbortSignal): Promise<Json>;
+            (testId: string, signal?: AbortSignal): Promise<ElevenLabsAgentTestResponse>;
           };
           folders: {
             /**
@@ -4116,7 +4871,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/get
              */
             get: {
-              (folderId: string, signal?: AbortSignal): Promise<Json>;
+              (folderId: string, signal?: AbortSignal): Promise<ElevenLabsAgentTestFolderResponse>;
             };
           };
         };
@@ -4126,7 +4881,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/test-invocations/list
            */
           list: {
-            (request?: V1ConvaiTestInvocationsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiTestInvocationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListTestInvocationsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiTestInvocationsListRequest>;
             /** A recorded example. */
@@ -4137,7 +4892,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/test-invocations/get
            */
           get: {
-            (testInvocationId: string, signal?: AbortSignal): Promise<Json>;
+            (testInvocationId: string, signal?: AbortSignal): Promise<ElevenLabsGetTestInvocationResponse>;
           };
         };
         tags: {
@@ -4146,7 +4901,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/tags/list
            */
           list: {
-            (request?: V1ConvaiTagsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiTagsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationTagsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiTagsListRequest>;
             /** A recorded example. */
@@ -4157,7 +4912,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/tags/get
            */
           get: {
-            (tagId: string, signal?: AbortSignal): Promise<Json>;
+            (tagId: string, signal?: AbortSignal): Promise<ElevenLabsGetConversationTagResponse>;
           };
         };
         /**
@@ -4165,14 +4920,14 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/workspace/get
          */
         settings: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
         } & {
           /**
            * `PATCH https://api.elevenlabs.io/v1/convai/settings`
            * @see https://elevenlabs.io/docs/api-reference/workspace/update
            */
           update: {
-            (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSettingsUpdateRequest>;
           };
@@ -4181,14 +4936,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/dashboard/get
            */
           dashboard: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
           } & {
             /**
              * `PATCH https://api.elevenlabs.io/v1/convai/settings/dashboard`
              * @see https://elevenlabs.io/docs/api-reference/workspace/dashboard/update
              */
             update: {
-              (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiSettingsDashboardUpdateRequest>;
             };
@@ -4200,7 +4955,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/list
            */
           list: {
-            (request?: V1ConvaiSecretsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiSecretsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceSecretsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSecretsListRequest>;
             /** A recorded example. */
@@ -4211,14 +4966,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/get
            */
           get: {
-            (secretId: string, signal?: AbortSignal): Promise<Json>;
+            (secretId: string, signal?: AbortSignal): Promise<ElevenLabsGetWorkspaceSecretResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/secrets/{secretId}/dependencies/{resourceType}`
            * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/get-dependencies
            */
           dependencies: {
-            (secretId: string, resourceType: string, request?: V1ConvaiSecretsDependenciesRequest, signal?: AbortSignal): Promise<Json>;
+            (secretId: string, resourceType: string, request?: V1ConvaiSecretsDependenciesRequest, signal?: AbortSignal): Promise<ElevenLabsGetSecretDependenciesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSecretsDependenciesRequest>;
           };
@@ -4229,7 +4984,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/environment-variables/list
            */
           list: {
-            (request?: V1ConvaiEnvironmentVariablesListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiEnvironmentVariablesListRequest, signal?: AbortSignal): Promise<ElevenLabsListEnvironmentVariablesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesListRequest>;
             /** A recorded example. */
@@ -4240,7 +4995,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/environment-variables/get
            */
           get: {
-            (envVarId: string, signal?: AbortSignal): Promise<Json>;
+            (envVarId: string, signal?: AbortSignal): Promise<ElevenLabsGetEnvironmentVariableResponse>;
           };
         };
         tools: {
@@ -4249,7 +5004,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tools/list
            */
           list: {
-            (request?: V1ConvaiToolsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiToolsListRequest, signal?: AbortSignal): Promise<ElevenLabsListToolsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiToolsListRequest>;
             /** A recorded example. */
@@ -4260,14 +5015,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tools/get
            */
           get: {
-            (toolId: string, signal?: AbortSignal): Promise<Json>;
+            (toolId: string, signal?: AbortSignal): Promise<ElevenLabsToolResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/tools/{toolId}/dependent-agents`
            * @see https://elevenlabs.io/docs/api-reference/tools/get-dependent-agents
            */
           dependentAgents: {
-            (toolId: string, request?: V1ConvaiToolsDependentAgentsRequest, signal?: AbortSignal): Promise<Json>;
+            (toolId: string, request?: V1ConvaiToolsDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolDependentAgentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiToolsDependentAgentsRequest>;
           };
@@ -4276,7 +5031,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tools/get-executions
            */
           executions: {
-            (toolId: string, request?: V1ConvaiToolsExecutionsRequest, signal?: AbortSignal): Promise<Json>;
+            (toolId: string, request?: V1ConvaiToolsExecutionsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolExecutionsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiToolsExecutionsRequest>;
           };
@@ -4287,21 +5042,21 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/list
            */
           list: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ElevenLabsListMcpServersResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}`
            * @see https://elevenlabs.io/docs/api-reference/mcp/get
            */
           get: {
-            (mcpServerId: string, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}/tools`
            * @see https://elevenlabs.io/docs/api-reference/mcp/list-tools
            */
           tools: {
-            (mcpServerId: string, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, signal?: AbortSignal): Promise<ElevenLabsListMcpServerToolsResponse>;
           };
           toolConfigs: {
             /**
@@ -4309,7 +5064,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/get
              */
             get: {
-              (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<Json>;
+              (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<ElevenLabsMcpToolConfigOverride>;
             };
           };
         };
@@ -4319,7 +5074,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/batch-calling/list
            */
           workspace: {
-            (request?: V1ConvaiBatchCallingWorkspaceRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiBatchCallingWorkspaceRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceBatchCallsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiBatchCallingWorkspaceRequest>;
             /** A recorded example. */
@@ -4330,7 +5085,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/batch-calling/get
            */
           get: {
-            (batchId: string, signal?: AbortSignal): Promise<Json>;
+            (batchId: string, signal?: AbortSignal): Promise<ElevenLabsBatchCallDetailedResponse>;
           };
         };
         knowledgeBase: {
@@ -4339,7 +5094,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/list
            */
           list: {
-            (request?: V1ConvaiKnowledgeBaseListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiKnowledgeBaseListRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseListRequest>;
             /** A recorded example. */
@@ -4350,7 +5105,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-document
            */
           get: {
-            (documentationId: string, request?: V1ConvaiKnowledgeBaseGetRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, request?: V1ConvaiKnowledgeBaseGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseGetRequest>;
           };
@@ -4359,7 +5114,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-summaries
            */
           summaries: {
-            (request: V1ConvaiKnowledgeBaseSummariesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiKnowledgeBaseSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseSummariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSummariesRequest>;
           };
@@ -4368,7 +5123,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/search
            */
           search: {
-            (request: V1ConvaiKnowledgeBaseSearchRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiKnowledgeBaseSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchKnowledgeBaseContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSearchRequest>;
           };
@@ -4377,14 +5132,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-content
            */
           content: {
-            (documentationId: string, signal?: AbortSignal): Promise<string>;
+            (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentContentResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/chunks`
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-chunks
            */
           chunks: {
-            (documentationId: string, request: V1ConvaiKnowledgeBaseChunksRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, request: V1ConvaiKnowledgeBaseChunksRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentChunksResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksRequest>;
           } & {
@@ -4393,7 +5148,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-chunk
              */
             get: {
-              (documentationId: string, chunkId: string, request?: V1ConvaiKnowledgeBaseChunksGetRequest, signal?: AbortSignal): Promise<Json>;
+              (documentationId: string, chunkId: string, request?: V1ConvaiKnowledgeBaseChunksGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentChunkResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksGetRequest>;
             };
@@ -4403,7 +5158,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-agents
            */
           dependentAgents: {
-            (documentationId: string, request?: V1ConvaiKnowledgeBaseDependentAgentsRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, request?: V1ConvaiKnowledgeBaseDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDependentAgentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDependentAgentsRequest>;
           };
@@ -4412,7 +5167,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-source-file-url
            */
           sourceFileUrl: {
-            (documentationId: string, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseSourceFileUrlResponse>;
           };
           ragIndex: {
             /**
@@ -4420,14 +5175,14 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/knowledge-base/rag-index-overview
              */
             overview: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseRagIndexOverviewResponse>;
             } & {
               /**
                * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/rag-index`
                * @see https://elevenlabs.io/docs/api-reference/knowledge-base/compute-rag-index-batch
                */
               batch: {
-                (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<Json>;
+                (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseRagIndexesResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexBatchRequest>;
               };
@@ -4436,14 +5191,14 @@ export type ElevenLabsProvider = {
                * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-rag-index
                */
               get: {
-                (documentationId: string, signal?: AbortSignal): Promise<Json>;
+                (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentRagIndexesResponse>;
               };
               /**
                * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/rag-index`
                * @see https://elevenlabs.io/docs/api-reference/knowledge-base/compute-rag-index
                */
               compute: {
-                (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<Json>;
+                (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexComputeRequest>;
               };
@@ -4452,7 +5207,7 @@ export type ElevenLabsProvider = {
                * @see https://elevenlabs.io/docs/api-reference/knowledge-base/delete-rag-index
                */
               delete: {
-                (documentationId: string, ragIndexId: string, signal?: AbortSignal): Promise<Json>;
+                (documentationId: string, ragIndexId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteKnowledgeBaseDocumentRagIndexResponse>;
               };
             };
             /**
@@ -4460,7 +5215,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/knowledge-base/get-rag-index
              */
             get: {
-              (documentationId: string, signal?: AbortSignal): Promise<Json>;
+              (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentRagIndexesResponse>;
             };
           };
         };
@@ -4470,7 +5225,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/list
            */
           list: {
-            (request?: V1ConvaiConversationsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiConversationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsListRequest>;
             /** A recorded example. */
@@ -4481,7 +5236,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/get
            */
           get: {
-            (conversationId: string, request?: V1ConvaiConversationsGetRequest, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, request?: V1ConvaiConversationsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsGetRequest>;
           };
@@ -4498,7 +5253,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/conversations/messages/search
              */
             smartSearch: {
-              (request: V1ConvaiConversationsMessagesSmartSearchRequest, signal?: AbortSignal): Promise<Json>;
+              (request: V1ConvaiConversationsMessagesSmartSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSmartSearchConversationMessagesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiConversationsMessagesSmartSearchRequest>;
             };
@@ -4507,7 +5262,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/conversations/messages/text-search
              */
             textSearch: {
-              (request: V1ConvaiConversationsMessagesTextSearchRequest, signal?: AbortSignal): Promise<Json>;
+              (request: V1ConvaiConversationsMessagesTextSearchRequest, signal?: AbortSignal): Promise<ElevenLabsTextSearchConversationMessagesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiConversationsMessagesTextSearchRequest>;
             };
@@ -4517,7 +5272,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/get-sip-messages
            */
           sipMessages: {
-            (conversationId: string, request?: V1ConvaiConversationsSipMessagesRequest, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, request?: V1ConvaiConversationsSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationSipMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsSipMessagesRequest>;
           };
@@ -4528,7 +5283,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/get-signed-url
            */
           getSignedUrl: {
-            (request: V1ConvaiConversationGetSignedUrlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiConversationGetSignedUrlRequest, signal?: AbortSignal): Promise<ElevenLabsGetSignedUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationGetSignedUrlRequest>;
             /** A recorded example. */
@@ -4539,7 +5294,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/get-webrtc-token
            */
           token: {
-            (request: V1ConvaiConversationTokenRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiConversationTokenRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationTokenResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationTokenRequest>;
           };
@@ -4550,7 +5305,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/phone-numbers/list
            */
           list: {
-            (request?: V1ConvaiPhoneNumbersListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiPhoneNumbersListRequest, signal?: AbortSignal): Promise<ElevenLabsListPhoneNumbersResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiPhoneNumbersListRequest>;
           };
@@ -4559,14 +5314,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/phone-numbers/get
            */
           get: {
-            (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+            (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsGetPhoneNumberResponse>;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/phone-numbers/{phoneNumberId}/sip-messages`
            * @see https://elevenlabs.io/docs/api-reference/phone-numbers/get-sip-messages
            */
           sipMessages: {
-            (phoneNumberId: string, request?: V1ConvaiPhoneNumbersSipMessagesRequest, signal?: AbortSignal): Promise<Json>;
+            (phoneNumberId: string, request?: V1ConvaiPhoneNumbersSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetPhoneNumberSipMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiPhoneNumbersSipMessagesRequest>;
           };
@@ -4577,7 +5332,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/list
            */
           list: {
-            (request?: V1ConvaiWhatsappAccountsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiWhatsappAccountsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWhatsAppAccountsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiWhatsappAccountsListRequest>;
           };
@@ -4586,7 +5341,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/get
            */
           get: {
-            (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+            (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsGetWhatsAppAccountResponse>;
           };
         };
       };
@@ -4596,7 +5351,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/history/get-generated-items
          */
         list: {
-          (request?: V1HistoryListRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1HistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsHistoryListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1HistoryListRequest>;
         };
@@ -4605,7 +5360,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/history/get-history-item-by-id
          */
         get: {
-          (historyItemId: string, signal?: AbortSignal): Promise<Json>;
+          (historyItemId: string, signal?: AbortSignal): Promise<ElevenLabsHistoryItem>;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/history/{historyItemId}/audio`
@@ -4621,7 +5376,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/text-to-speech
      */
     docs: {
-      (signal?: AbortSignal): Promise<Json>;
+      (signal?: AbortSignal): Promise<ElevenLabsDocsRedirectResponse>;
     };
     v2: {
       /**
@@ -4629,7 +5384,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/search
        */
       voices: {
-        (request?: V2VoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V2VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsListVoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2VoicesRequest>;
         /** A recorded example. */
@@ -4645,7 +5400,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-file
          */
         addFromFile: {
-          (request: V1PronunciationDictionariesAddFromFileRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1PronunciationDictionariesAddFromFileRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesAddFromFileRequest>;
         };
@@ -4654,7 +5409,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-rules
          */
         addFromRules: {
-          (request: V1PronunciationDictionariesAddFromRulesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1PronunciationDictionariesAddFromRulesRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesAddFromRulesRequest>;
         };
@@ -4663,7 +5418,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/rules/add
          */
         addRules: {
-          (id: string, request: V1PronunciationDictionariesAddRulesRequest, signal?: AbortSignal): Promise<Json>;
+          (id: string, request: V1PronunciationDictionariesAddRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesAddRulesRequest>;
         };
@@ -4672,7 +5427,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/rules/remove
          */
         removeRules: {
-          (id: string, request: V1PronunciationDictionariesRemoveRulesRequest, signal?: AbortSignal): Promise<Json>;
+          (id: string, request: V1PronunciationDictionariesRemoveRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesRemoveRulesRequest>;
         };
@@ -4681,7 +5436,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/rules/set
          */
         setRules: {
-          (id: string, request: V1PronunciationDictionariesSetRulesRequest, signal?: AbortSignal): Promise<Json>;
+          (id: string, request: V1PronunciationDictionariesSetRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesSetRulesRequest>;
         };
@@ -4691,7 +5446,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/voices/find-similar-voices
        */
       similarVoices: {
-        (request?: V1SimilarVoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1SimilarVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SimilarVoicesRequest>;
       };
@@ -4701,7 +5456,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/ivc/create
          */
         add: {
-          (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesAddRequest>;
         } & {
@@ -4710,7 +5465,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/share
            */
           share: {
-            (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<Json>;
+            (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<ElevenLabsAddSharedVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesAddShareRequest>;
           };
@@ -4720,7 +5475,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/edit
          */
         edit: {
-          (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesEditRequest>;
         };
@@ -4730,7 +5485,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/settings/update
            */
           edit: {
-            (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesSettingsEditRequest>;
             /** A recorded example. */
@@ -4742,7 +5497,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/pvc/create
          */
         pvc: {
-          (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePvcVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VoicesPvcRequest>;
           /** A recorded example. */
@@ -4753,7 +5508,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/edit
            */
           edit: {
-            (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditPvcVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcEditRequest>;
           };
@@ -4762,7 +5517,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/captcha/verify
            */
           captcha: {
-            (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceCaptchaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcCaptchaRequest>;
           } & {
@@ -4771,7 +5526,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/captcha
              */
             get: {
-              (voiceId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsGetPvcVoiceCaptchaResponse>;
             };
           };
           /**
@@ -4779,7 +5534,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/update
            */
           samples: {
-            (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePvcVoiceSampleResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcSamplesRequest>;
           } & {
@@ -4788,7 +5543,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/create
              */
             add: {
-              (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddPvcSamplesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1VoicesPvcSamplesAddRequest>;
             };
@@ -4797,7 +5552,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/audio
              */
             audio: {
-              (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<ElevenLabsVoiceSamplePreviewResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1VoicesPvcSamplesAudioRequest>;
             };
@@ -4806,28 +5561,28 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/delete
              */
             delete: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceSampleResponse>;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/separate-speakers`
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/separate-speakers
              */
             separateSpeakers: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsStartSpeakerSeparationResponse>;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/speakers`
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/speakers
              */
             speakers: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsSpeakerSeparation>;
             } & {
               /**
                * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/speakers/{speakerId}/audio`
                * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/get-separated-speaker-audio
                */
               audio: {
-                (voiceId: string, sampleId: string, speakerId: string, signal?: AbortSignal): Promise<Json>;
+                (voiceId: string, sampleId: string, speakerId: string, signal?: AbortSignal): Promise<ElevenLabsSpeakerAudioResponse>;
               };
             };
             /**
@@ -4835,7 +5590,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/get-waveform
              */
             waveform: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceSampleWaveformResponse>;
             };
           };
           /**
@@ -4843,7 +5598,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/train
            */
           train: {
-            (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<ElevenLabsPvcTrainResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcTrainRequest>;
           };
@@ -4852,7 +5607,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/voices/pvc/verification/request
            */
           verification: {
-            (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<ElevenLabsPvcManualVerificationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1VoicesPvcVerificationRequest>;
           };
@@ -4893,7 +5648,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/audio-isolation/list
            */
           list: {
-            (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationHistoryListResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1AudioIsolationHistoryListRequest>;
             /** A recorded example. */
@@ -4904,7 +5659,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/audio-isolation/delete
            */
           delete: {
-            (historyItemId: string, signal?: AbortSignal): Promise<Json>;
+            (historyItemId: string, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationDeleteHistoryResponse>;
           };
         };
       };
@@ -4913,7 +5668,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/audio-native/create
        */
       audioNative: {
-        (request: V1AudioNativeRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1AudioNativeRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeCreateProjectResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1AudioNativeRequest>;
       } & {
@@ -4923,7 +5678,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/audio-native/update-content
            */
           fromUrl: {
-            (request: V1AudioNativeContentFromUrlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1AudioNativeContentFromUrlRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1AudioNativeContentFromUrlRequest>;
           };
@@ -4932,7 +5687,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/audio-native/update-content
            */
           update: {
-            (projectId: string, request?: V1AudioNativeContentUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (projectId: string, request?: V1AudioNativeContentUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1AudioNativeContentUpdateRequest>;
           };
@@ -4942,7 +5697,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/audio-native/get-settings
          */
         settings: {
-          (projectId: string, signal?: AbortSignal): Promise<Json>;
+          (projectId: string, signal?: AbortSignal): Promise<ElevenLabsAudioNativeProjectSettingsResponse>;
         };
       };
       /**
@@ -4950,7 +5705,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/forced-alignment/create
        */
       forcedAlignment: {
-        (request: V1ForcedAlignmentRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1ForcedAlignmentRequest, signal?: AbortSignal): Promise<ElevenLabsForcedAlignmentResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1ForcedAlignmentRequest>;
       };
@@ -4959,7 +5714,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/speech-to-text/convert
        */
       speechToText: {
-        (request: V1SpeechToTextRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1SpeechToTextRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechToTextResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SpeechToTextRequest>;
       } & {
@@ -4969,14 +5724,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/get
            */
           get: {
-            (transcriptionId: string, signal?: AbortSignal): Promise<Json>;
+            (transcriptionId: string, signal?: AbortSignal): Promise<ElevenLabsGetTranscriptResponse>;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/speech-to-text/transcripts/{transcriptionId}`
            * @see https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/delete
            */
           delete: {
-            (transcriptionId: string, signal?: AbortSignal): Promise<Json>;
+            (transcriptionId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteTranscriptResponse>;
           };
         };
       };
@@ -5007,7 +5762,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/music/compose-plan
          */
         plan: {
-          (request: V1MusicPlanRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1MusicPlanRequest, signal?: AbortSignal): Promise<ElevenLabsMusicPlanResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1MusicPlanRequest>;
           /** A recorded example. */
@@ -5038,7 +5793,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/music/upload
          */
         upload: {
-          (request: V1MusicUploadRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1MusicUploadRequest, signal?: AbortSignal): Promise<ElevenLabsMusicUploadResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1MusicUploadRequest>;
         };
@@ -5058,7 +5813,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/speech-engine/create
          */
         create: {
-          (request: V1SpeechEngineCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1SpeechEngineCreateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1SpeechEngineCreateRequest>;
         };
@@ -5070,7 +5825,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/create
            */
           create: {
-            (request?: V1ProductionsOrdersCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ProductionsOrdersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateOrderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ProductionsOrdersCreateRequest>;
           };
@@ -5079,7 +5834,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/submit
            */
           submit: {
-            (orderId: string, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, signal?: AbortSignal): Promise<ElevenLabsSubmitOrderResponse>;
           };
           items: {
             /**
@@ -5087,7 +5842,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/productions/orders/items/upsert
              */
             upsert: {
-              (orderId: string, request: V1ProductionsOrdersItemsUpsertRequest, signal?: AbortSignal): Promise<Json>;
+              (orderId: string, request: V1ProductionsOrdersItemsUpsertRequest, signal?: AbortSignal): Promise<ElevenLabsUpsertOrderItemResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ProductionsOrdersItemsUpsertRequest>;
             };
@@ -5098,7 +5853,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/productions/orders/media/register
              */
             register: {
-              (orderId: string, request: V1ProductionsOrdersMediaRegisterRequest, signal?: AbortSignal): Promise<Json>;
+              (orderId: string, request: V1ProductionsOrdersMediaRegisterRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterOrderMediaResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ProductionsOrdersMediaRegisterRequest>;
             };
@@ -5132,7 +5887,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/text-to-speech/stream-with-timestamps
            */
           withTimestamps: {
-            (voiceId: string, request: V1TextToSpeechStreamWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, request: V1TextToSpeechStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1TextToSpeechStreamWithTimestampsRequest>;
             /** A recorded example. */
@@ -5144,7 +5899,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
          */
         withTimestamps: {
-          (voiceId: string, request: V1TextToSpeechWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1TextToSpeechWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1TextToSpeechWithTimestampsRequest>;
           /** A recorded example. */
@@ -5174,7 +5929,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/text-to-dialogue/stream-with-timestamps
            */
           withTimestamps: {
-            (request: V1TextToDialogueStreamWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1TextToDialogueStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1TextToDialogueStreamWithTimestampsRequest>;
           };
@@ -5184,7 +5939,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert-with-timestamps
          */
         withTimestamps: {
-          (request: V1TextToDialogueWithTimestampsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1TextToDialogueWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1TextToDialogueWithTimestampsRequest>;
         };
@@ -5194,7 +5949,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/text-to-voice/create
        */
       textToVoice: {
-        (request: V1TextToVoiceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1TextToVoiceRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1TextToVoiceRequest>;
         /** A recorded example. */
@@ -5205,7 +5960,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/text-to-voice/design
          */
         design: {
-          (request: V1TextToVoiceDesignRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1TextToVoiceDesignRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1TextToVoiceDesignRequest>;
           /** A recorded example. */
@@ -5216,7 +5971,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/text-to-voice/remix
          */
         remix: {
-          (voiceId: string, request: V1TextToVoiceRemixRequest, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, request: V1TextToVoiceRemixRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1TextToVoiceRemixRequest>;
           /** A recorded example. */
@@ -5254,7 +6009,7 @@ export type ElevenLabsProvider = {
        * @see https://elevenlabs.io/docs/api-reference/tokens/create
        */
       singleUseToken: {
-        (tokenType: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (tokenType: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<ElevenLabsSingleUseTokenResponse>;
       };
       workspace: {
         groups: {
@@ -5264,7 +6019,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/workspace/groups/members/add
              */
             add: {
-              (groupId: string, request: V1WorkspaceGroupsMembersAddRequest, signal?: AbortSignal): Promise<Json>;
+              (groupId: string, request: V1WorkspaceGroupsMembersAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceGroupMemberResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1WorkspaceGroupsMembersAddRequest>;
             };
@@ -5273,7 +6028,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/workspace/groups/members/remove
              */
             remove: {
-              (groupId: string, request: V1WorkspaceGroupsMembersRemoveRequest, signal?: AbortSignal): Promise<Json>;
+              (groupId: string, request: V1WorkspaceGroupsMembersRemoveRequest, signal?: AbortSignal): Promise<ElevenLabsRemoveWorkspaceGroupMemberResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1WorkspaceGroupsMembersRemoveRequest>;
             };
@@ -5285,7 +6040,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/members/update
            */
           update: {
-            (request: V1WorkspaceMembersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceMembersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceMemberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceMembersUpdateRequest>;
           };
@@ -5296,7 +6051,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/invites/create
            */
           add: {
-            (request: V1WorkspaceInvitesAddRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceInvitesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceInvitesAddRequest>;
           };
@@ -5305,7 +6060,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/invites/create-batch
            */
           addBulk: {
-            (request: V1WorkspaceInvitesAddBulkRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceInvitesAddBulkRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceInvitesAddBulkRequest>;
           };
@@ -5316,7 +6071,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/resources/share
            */
           share: {
-            (resourceId: string, request: V1WorkspaceResourcesShareRequest, signal?: AbortSignal): Promise<Json>;
+            (resourceId: string, request: V1WorkspaceResourcesShareRequest, signal?: AbortSignal): Promise<ElevenLabsShareWorkspaceResourceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceResourcesShareRequest>;
           };
@@ -5325,7 +6080,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/resources/unshare
            */
           unshare: {
-            (resourceId: string, request: V1WorkspaceResourcesUnshareRequest, signal?: AbortSignal): Promise<Json>;
+            (resourceId: string, request: V1WorkspaceResourcesUnshareRequest, signal?: AbortSignal): Promise<ElevenLabsUnshareWorkspaceResourceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceResourcesUnshareRequest>;
           };
@@ -5336,7 +6091,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/webhooks/create
            */
           create: {
-            (request: V1WorkspaceWebhooksCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceWebhooksCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceWebhookResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceWebhooksCreateRequest>;
           };
@@ -5347,7 +6102,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/create
            */
           create: {
-            (request: V1WorkspaceAuthConnectionsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceAuthConnectionsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceAuthConnectionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceAuthConnectionsCreateRequest>;
           };
@@ -5358,7 +6113,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/analytics/requests/get
            */
           requests: {
-            (request?: V1WorkspaceAnalyticsRequestsRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1WorkspaceAnalyticsRequestsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsRequestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceAnalyticsRequestsRequest>;
             /** A recorded example. */
@@ -5370,7 +6125,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/workspace/usage/get-usage-by-product-over-time
              */
             usageByProductOverTime: {
-              (request: V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest, signal?: AbortSignal): Promise<Json>;
+              (request: V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsQueryResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest>;
               /** A recorded example. */
@@ -5386,7 +6141,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspaces/api-keys/disable
            */
           disable: {
-            (request: V1WorkspacesApiKeysDisableRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspacesApiKeysDisableRequest, signal?: AbortSignal): Promise<ElevenLabsDisableWorkspaceApiKeyResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspacesApiKeysDisableRequest>;
           };
@@ -5395,7 +6150,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspaces/api-keys/third-party-disabling
            */
           thirdPartyDisabling: {
-            (request?: V1WorkspacesApiKeysThirdPartyDisablingRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1WorkspacesApiKeysThirdPartyDisablingRequest, signal?: AbortSignal): Promise<ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspacesApiKeysThirdPartyDisablingRequest>;
           };
@@ -5408,7 +6163,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/create
            */
           create: {
-            (serviceAccountUserId: string, request: V1ServiceAccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (serviceAccountUserId: string, request: V1ServiceAccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateServiceAccountApiKeyResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ServiceAccountsApiKeysCreateRequest>;
           };
@@ -5421,7 +6176,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/create
            */
           create: {
-            (request: V1ConvaiAgentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiAgentsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsCreateRequest>;
             /** A recorded example. */
@@ -5432,7 +6187,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/duplicate
            */
           duplicate: {
-            (agentId: string, request?: V1ConvaiAgentsDuplicateRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request?: V1ConvaiAgentsDuplicateRequest, signal?: AbortSignal): Promise<ElevenLabsDuplicateAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsDuplicateRequest>;
           };
@@ -5441,7 +6196,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/widget/create
            */
           avatar: {
-            (agentId: string, request: V1ConvaiAgentsAvatarRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request: V1ConvaiAgentsAvatarRequest, signal?: AbortSignal): Promise<ElevenLabsPostAgentAvatarResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsAvatarRequest>;
           };
@@ -5450,7 +6205,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/simulate-conversation
            */
           simulateConversation: {
-            (agentId: string, request: V1ConvaiAgentsSimulateConversationRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request: V1ConvaiAgentsSimulateConversationRequest, signal?: AbortSignal): Promise<ElevenLabsSimulatedConversationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsSimulateConversationRequest>;
           } & {
@@ -5470,7 +6225,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/drafts/create
              */
             create: {
-              (agentId: string, request: V1ConvaiAgentsDraftsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, request: V1ConvaiAgentsDraftsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsDraftsCreateRequest>;
             };
@@ -5480,7 +6235,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/deployments/create
            */
           deployments: {
-            (agentId: string, request: V1ConvaiAgentsDeploymentsRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request: V1ConvaiAgentsDeploymentsRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDeploymentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsDeploymentsRequest>;
           };
@@ -5489,7 +6244,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/run-tests
            */
           runTests: {
-            (agentId: string, request: V1ConvaiAgentsRunTestsRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request: V1ConvaiAgentsRunTestsRequest, signal?: AbortSignal): Promise<ElevenLabsRunAgentTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsRunTestsRequest>;
             /** A recorded example. */
@@ -5501,7 +6256,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/create
              */
             create: {
-              (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsBranchesCreateRequest>;
             };
@@ -5510,14 +6265,14 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/rebase
              */
             rebase: {
-              (agentId: string, branchId: string, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, branchId: string, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{sourceBranchId}/merge`
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/merge
              */
             merge: {
-              (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergeRequest>;
             };
@@ -5530,7 +6285,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/calculate
              */
             calculate: {
-              (agentId: string, request?: V1ConvaiAgentLlmUsageCalculateRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, request?: V1ConvaiAgentLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateAgentLlmUsageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentLlmUsageCalculateRequest>;
             };
@@ -5542,7 +6297,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/llm/calculate
            */
           calculate: {
-            (request: V1ConvaiLlmUsageCalculateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateLlmUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiLlmUsageCalculateRequest>;
             /** A recorded example. */
@@ -5555,7 +6310,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/create
            */
           create: {
-            (request: V1ConvaiAgentTestingCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiAgentTestingCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingCreateRequest>;
             /** A recorded example. */
@@ -5566,7 +6321,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/summaries
            */
           summaries: {
-            (request: V1ConvaiAgentTestingSummariesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiAgentTestingSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTestSummariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingSummariesRequest>;
             /** A recorded example. */
@@ -5577,7 +6332,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/move
            */
           bulkMove: {
-            (request: V1ConvaiAgentTestingBulkMoveRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiAgentTestingBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveAgentTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingBulkMoveRequest>;
             /** A recorded example. */
@@ -5589,7 +6344,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/create
              */
             create: {
-              (request: V1ConvaiAgentTestingFoldersCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (request: V1ConvaiAgentTestingFoldersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestFolderResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersCreateRequest>;
               /** A recorded example. */
@@ -5603,7 +6358,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/test-invocations/resubmit
            */
           resubmit: {
-            (testInvocationId: string, request: V1ConvaiTestInvocationsResubmitRequest, signal?: AbortSignal): Promise<Json>;
+            (testInvocationId: string, request: V1ConvaiTestInvocationsResubmitRequest, signal?: AbortSignal): Promise<ElevenLabsResubmitTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiTestInvocationsResubmitRequest>;
             /** A recorded example. */
@@ -5616,7 +6371,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/tags/create
            */
           create: {
-            (request: V1ConvaiTagsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiTagsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateConversationTagResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiTagsCreateRequest>;
             /** A recorded example. */
@@ -5629,7 +6384,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/create
            */
           create: {
-            (request: V1ConvaiSecretsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiSecretsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceSecretResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSecretsCreateRequest>;
             /** A recorded example. */
@@ -5642,7 +6397,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/environment-variables/create
            */
           create: {
-            (request: V1ConvaiEnvironmentVariablesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiEnvironmentVariablesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateEnvironmentVariableResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesCreateRequest>;
             /** A recorded example. */
@@ -5655,7 +6410,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tools/create
            */
           create: {
-            (request: V1ConvaiToolsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiToolsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateToolResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiToolsCreateRequest>;
             /** A recorded example. */
@@ -5668,7 +6423,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/create
            */
           create: {
-            (request: V1ConvaiMcpServersCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiMcpServersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiMcpServersCreateRequest>;
           };
@@ -5678,7 +6433,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/mcp/approval-policies/create
              */
             create: {
-              (mcpServerId: string, request: V1ConvaiMcpServersToolApprovalsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (mcpServerId: string, request: V1ConvaiMcpServersToolApprovalsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiMcpServersToolApprovalsCreateRequest>;
             };
@@ -5689,7 +6444,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/create
              */
             create: {
-              (mcpServerId: string, request: V1ConvaiMcpServersToolConfigsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (mcpServerId: string, request: V1ConvaiMcpServersToolConfigsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsCreateRequest>;
             };
@@ -5701,7 +6456,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/batch-calling/create
            */
           submit: {
-            (request: V1ConvaiBatchCallingSubmitRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiBatchCallingSubmitRequest, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiBatchCallingSubmitRequest>;
           };
@@ -5710,14 +6465,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/batch-calling/cancel
            */
           cancel: {
-            (batchId: string, signal?: AbortSignal): Promise<Json>;
+            (batchId: string, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/batch-calling/{batchId}/retry`
            * @see https://elevenlabs.io/docs/api-reference/batch-calling/retry
            */
           retry: {
-            (batchId: string, signal?: AbortSignal): Promise<Json>;
+            (batchId: string, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
           };
         };
         knowledgeBase: {
@@ -5726,7 +6481,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-from-url
            */
           url: {
-            (request: V1ConvaiKnowledgeBaseUrlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiKnowledgeBaseUrlRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUrlRequest>;
             /** A recorded example. */
@@ -5737,7 +6492,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-from-text
            */
           text: {
-            (request: V1ConvaiKnowledgeBaseTextRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiKnowledgeBaseTextRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromTextResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseTextRequest>;
             /** A recorded example. */
@@ -5748,7 +6503,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-from-file
            */
           file: {
-            (request?: V1ConvaiKnowledgeBaseFileRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiKnowledgeBaseFileRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromFileResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFileRequest>;
           };
@@ -5757,7 +6512,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/create-folder
            */
           folder: {
-            (request: V1ConvaiKnowledgeBaseFolderRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiKnowledgeBaseFolderRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFolderRequest>;
           };
@@ -5766,7 +6521,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/refresh
            */
           refresh: {
-            (documentationId: string, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, signal?: AbortSignal): Promise<ElevenLabsRefreshKnowledgeBaseDocumentResponse>;
           };
           ragIndex: {
             /**
@@ -5774,7 +6529,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/knowledge-base/compute-rag-index-batch
              */
             batch: {
-              (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<Json>;
+              (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseRagIndexesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexBatchRequest>;
             };
@@ -5783,7 +6538,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/knowledge-base/compute-rag-index
              */
             compute: {
-              (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<Json>;
+              (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexComputeRequest>;
             };
@@ -5793,7 +6548,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/bulk-move
            */
           bulkMove: {
-            (request: V1ConvaiKnowledgeBaseBulkMoveRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiKnowledgeBaseBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveKnowledgeBaseDocumentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseBulkMoveRequest>;
           };
@@ -5802,7 +6557,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/move-document
            */
           move: {
-            (documentId: string, request?: V1ConvaiKnowledgeBaseMoveRequest, signal?: AbortSignal): Promise<Json>;
+            (documentId: string, request?: V1ConvaiKnowledgeBaseMoveRequest, signal?: AbortSignal): Promise<ElevenLabsMoveKnowledgeBaseEntityResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseMoveRequest>;
           };
@@ -5813,7 +6568,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/create
            */
           feedback: {
-            (conversationId: string, request?: V1ConvaiConversationsFeedbackRequest, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, request?: V1ConvaiConversationsFeedbackRequest, signal?: AbortSignal): Promise<ElevenLabsConversationFeedbackResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsFeedbackRequest>;
           };
@@ -5822,7 +6577,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/upload-file
            */
           files: {
-            (conversationId: string, request: V1ConvaiConversationsFilesRequest, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, request: V1ConvaiConversationsFilesRequest, signal?: AbortSignal): Promise<ElevenLabsUploadConversationFileResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsFilesRequest>;
           } & {
@@ -5831,7 +6586,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/conversations/delete-file
              */
             delete: {
-              (conversationId: string, fileId: string, signal?: AbortSignal): Promise<Json>;
+              (conversationId: string, fileId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteConversationFileResponse>;
             };
           };
           /**
@@ -5839,7 +6594,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/tags/assign
            */
           tags: {
-            (conversationId: string, request: V1ConvaiConversationsTagsRequest, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, request: V1ConvaiConversationsTagsRequest, signal?: AbortSignal): Promise<ElevenLabsAssignConversationTagsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiConversationsTagsRequest>;
           } & {
@@ -5848,7 +6603,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/conversations/tags/unassign
              */
             unassign: {
-              (conversationId: string, tagId: string, signal?: AbortSignal): Promise<Json>;
+              (conversationId: string, tagId: string, signal?: AbortSignal): Promise<ElevenLabsUnassignConversationTagResponse>;
             };
           };
           /**
@@ -5856,14 +6611,14 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/analysis/run-analysis
            */
           analysis: {
-            (conversationId: string, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, signal?: AbortSignal): Promise<ElevenLabsRunConversationAnalysisResponse>;
           } & {
             /**
              * `POST https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/analysis/evaluations/run`
              * @see https://elevenlabs.io/docs/api-reference/conversations/analysis/run-evaluation
              */
             evaluations: {
-              (conversationId: string, request: V1ConvaiConversationsAnalysisEvaluationsRequest, signal?: AbortSignal): Promise<Json>;
+              (conversationId: string, request: V1ConvaiConversationsAnalysisEvaluationsRequest, signal?: AbortSignal): Promise<ElevenLabsRunConversationEvaluationsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiConversationsAnalysisEvaluationsRequest>;
             };
@@ -5875,7 +6630,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/eleven-agents/api-reference/conversations/create-client-secret
            */
           clientSecrets: {
-            (request?: V1ConvaiRealtimeClientSecretsRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiRealtimeClientSecretsRequest, signal?: AbortSignal): Promise<ElevenLabsCreateRealtimeClientSecretResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiRealtimeClientSecretsRequest>;
             /** A recorded example. */
@@ -5888,7 +6643,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/phone-numbers/create
            */
           create: {
-            (request: V1ConvaiPhoneNumbersCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiPhoneNumbersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePhoneNumberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiPhoneNumbersCreateRequest>;
             /** A recorded example. */
@@ -5901,7 +6656,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/twilio/outbound-call
            */
           outboundCall: {
-            (request: V1ConvaiTwilioOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiTwilioOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsTwilioOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiTwilioOutboundCallRequest>;
           };
@@ -5910,7 +6665,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/twilio/register-call
            */
           registerCall: {
-            (request: V1ConvaiTwilioRegisterCallRequest, signal?: AbortSignal): Promise<string>;
+            (request: V1ConvaiTwilioRegisterCallRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterTwilioCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiTwilioRegisterCallRequest>;
           };
@@ -5921,7 +6676,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/sip-trunk/outbound-call
            */
           outboundCall: {
-            (request: V1ConvaiSipTrunkOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiSipTrunkOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsSipTrunkOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSipTrunkOutboundCallRequest>;
           };
@@ -5932,7 +6687,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/exotel/outbound-call
            */
           outboundCall: {
-            (request: V1ConvaiExotelOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiExotelOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsExotelOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiExotelOutboundCallRequest>;
           };
@@ -5943,7 +6698,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/whats-app/outbound-call
            */
           outboundCall: {
-            (request: V1ConvaiWhatsappOutboundCallRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiWhatsappOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiWhatsappOutboundCallRequest>;
           };
@@ -5952,7 +6707,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/whats-app/outbound-message
            */
           outboundMessage: {
-            (request: V1ConvaiWhatsappOutboundMessageRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1ConvaiWhatsappOutboundMessageRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundMessageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiWhatsappOutboundMessageRequest>;
           };
@@ -5979,7 +6734,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/update
          */
         update: {
-          (id: string, request?: V1PronunciationDictionariesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (id: string, request?: V1PronunciationDictionariesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryMetadata>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1PronunciationDictionariesUpdateRequest>;
         };
@@ -5990,7 +6745,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/speech-engine/update
          */
         update: {
-          (speechEngineId: string, request?: V1SpeechEngineUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (speechEngineId: string, request?: V1SpeechEngineUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1SpeechEngineUpdateRequest>;
         };
@@ -6002,7 +6757,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/productions/orders/update
            */
           update: {
-            (orderId: string, request: V1ProductionsOrdersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (orderId: string, request: V1ProductionsOrdersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateOrderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ProductionsOrdersUpdateRequest>;
           };
@@ -6015,7 +6770,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/webhooks/update
            */
           update: {
-            (webhookId: string, request: V1WorkspaceWebhooksUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (webhookId: string, request: V1WorkspaceWebhooksUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceWebhookResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceWebhooksUpdateRequest>;
           };
@@ -6026,7 +6781,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/update
            */
           update: {
-            (authConnectionId: string, request: V1WorkspaceAuthConnectionsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (authConnectionId: string, request: V1WorkspaceAuthConnectionsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceAuthConnectionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceAuthConnectionsUpdateRequest>;
           };
@@ -6039,7 +6794,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/update
            */
           update: {
-            (serviceAccountUserId: string, apiKeyId: string, request?: V1ServiceAccountsApiKeysUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (serviceAccountUserId: string, apiKeyId: string, request?: V1ServiceAccountsApiKeysUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateServiceAccountApiKeyResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ServiceAccountsApiKeysUpdateRequest>;
           };
@@ -6052,7 +6807,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/update
            */
           update: {
-            (agentId: string, request?: V1ConvaiAgentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, request?: V1ConvaiAgentsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentsUpdateRequest>;
             /** A recorded example. */
@@ -6064,7 +6819,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/branches/update
              */
             update: {
-              (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsBranchesUpdateRequest>;
             };
@@ -6077,7 +6832,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/update
              */
             update: {
-              (folderId: string, request: V1ConvaiAgentTestingFoldersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (folderId: string, request: V1ConvaiAgentTestingFoldersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestFolderResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersUpdateRequest>;
               /** A recorded example. */
@@ -6091,7 +6846,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/tags/update
            */
           update: {
-            (tagId: string, request?: V1ConvaiTagsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (tagId: string, request?: V1ConvaiTagsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateConversationTagResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiTagsUpdateRequest>;
             /** A recorded example. */
@@ -6104,7 +6859,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/update
            */
           update: {
-            (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSettingsUpdateRequest>;
           };
@@ -6114,7 +6869,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/workspace/dashboard/update
              */
             update: {
-              (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiSettingsDashboardUpdateRequest>;
             };
@@ -6126,7 +6881,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/update
            */
           update: {
-            (secretId: string, request: V1ConvaiSecretsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (secretId: string, request: V1ConvaiSecretsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceSecretResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiSecretsUpdateRequest>;
             /** A recorded example. */
@@ -6139,7 +6894,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/environment-variables/update
            */
           update: {
-            (envVarId: string, request: V1ConvaiEnvironmentVariablesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (envVarId: string, request: V1ConvaiEnvironmentVariablesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateEnvironmentVariableResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesUpdateRequest>;
             /** A recorded example. */
@@ -6152,7 +6907,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tools/update
            */
           update: {
-            (toolId: string, request: V1ConvaiToolsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (toolId: string, request: V1ConvaiToolsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsToolResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiToolsUpdateRequest>;
             /** A recorded example. */
@@ -6165,7 +6920,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/update
            */
           update: {
-            (mcpServerId: string, request?: V1ConvaiMcpServersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, request?: V1ConvaiMcpServersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiMcpServersUpdateRequest>;
           };
@@ -6175,7 +6930,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/update
              */
             update: {
-              (mcpServerId: string, toolName: string, request?: V1ConvaiMcpServersToolConfigsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (mcpServerId: string, toolName: string, request?: V1ConvaiMcpServersToolConfigsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsUpdateRequest>;
             };
@@ -6187,7 +6942,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/update
            */
           update: {
-            (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateRequest>;
           };
@@ -6196,7 +6951,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/update-file
            */
           updateFile: {
-            (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateFileRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateFileRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseFileDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateFileRequest>;
           };
@@ -6207,7 +6962,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/phone-numbers/update
            */
           update: {
-            (phoneNumberId: string, request?: V1ConvaiPhoneNumbersUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (phoneNumberId: string, request?: V1ConvaiPhoneNumbersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePhoneNumberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiPhoneNumbersUpdateRequest>;
             /** A recorded example. */
@@ -6220,7 +6975,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/update
            */
           update: {
-            (phoneNumberId: string, request?: V1ConvaiWhatsappAccountsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (phoneNumberId: string, request?: V1ConvaiWhatsappAccountsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWhatsAppAccountResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiWhatsappAccountsUpdateRequest>;
           };
@@ -6233,7 +6988,7 @@ export type ElevenLabsProvider = {
    * @see https://elevenlabs.io/docs/api-reference/text-to-speech
    */
   docs: {
-    (signal?: AbortSignal): Promise<Json>;
+    (signal?: AbortSignal): Promise<ElevenLabsDocsRedirectResponse>;
   };
   v2: {
     /**
@@ -6241,7 +6996,7 @@ export type ElevenLabsProvider = {
      * @see https://elevenlabs.io/docs/api-reference/voices/search
      */
     voices: {
-      (request?: V2VoicesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: V2VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsListVoicesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V2VoicesRequest>;
       /** A recorded example. */
@@ -6256,7 +7011,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/voices/delete
          */
         delete: {
-          (voiceId: string, signal?: AbortSignal): Promise<Json>;
+          (voiceId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceResponse>;
         };
         samples: {
           /**
@@ -6264,7 +7019,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/samples/delete
            */
           delete: {
-            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+            (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceSampleResponse>;
           };
         };
         pvc: {
@@ -6274,7 +7029,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/voices/pvc/samples/delete
              */
             delete: {
-              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<Json>;
+              (voiceId: string, sampleId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteVoiceSampleResponse>;
             };
           };
         };
@@ -6286,7 +7041,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/audio-isolation/delete
            */
           delete: {
-            (historyItemId: string, signal?: AbortSignal): Promise<Json>;
+            (historyItemId: string, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationDeleteHistoryResponse>;
           };
         };
       };
@@ -6296,7 +7051,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/speech-engine/delete
          */
         delete: {
-          (speechEngineId: string, signal?: AbortSignal): Promise<Json>;
+          (speechEngineId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteSpeechEngineResponse>;
         };
       };
       productions: {
@@ -6307,7 +7062,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/productions/orders/items/remove
              */
             remove: {
-              (orderId: string, itemId: string, signal?: AbortSignal): Promise<Json>;
+              (orderId: string, itemId: string, signal?: AbortSignal): Promise<ElevenLabsRemoveOrderItemResponse>;
             };
           };
         };
@@ -6319,7 +7074,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/invites/delete
            */
           delete: {
-            (request: V1WorkspaceInvitesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1WorkspaceInvitesDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceInviteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1WorkspaceInvitesDeleteRequest>;
           };
@@ -6330,7 +7085,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/webhooks/delete
            */
           delete: {
-            (webhookId: string, signal?: AbortSignal): Promise<Json>;
+            (webhookId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceWebhookResponse>;
           };
         };
         authConnections: {
@@ -6339,7 +7094,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/auth-connections/delete
            */
           delete: {
-            (authConnectionId: string, signal?: AbortSignal): Promise<Json>;
+            (authConnectionId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceAuthConnectionResponse>;
           };
         };
       };
@@ -6350,7 +7105,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/delete
            */
           delete: {
-            (serviceAccountUserId: string, apiKeyId: string, signal?: AbortSignal): Promise<Json>;
+            (serviceAccountUserId: string, apiKeyId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteServiceAccountApiKeyResponse>;
           };
         };
       };
@@ -6361,7 +7116,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/agents/delete
            */
           delete: {
-            (agentId: string, signal?: AbortSignal): Promise<Json>;
+            (agentId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentResponse>;
           };
           drafts: {
             /**
@@ -6369,7 +7124,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/agents/drafts/delete
              */
             delete: {
-              (agentId: string, request: V1ConvaiAgentsDraftsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+              (agentId: string, request: V1ConvaiAgentsDraftsDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentsDraftsDeleteRequest>;
             };
@@ -6381,7 +7136,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/delete
            */
           delete: {
-            (testId: string, signal?: AbortSignal): Promise<Json>;
+            (testId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentTestResponse>;
           };
           folders: {
             /**
@@ -6389,7 +7144,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/tests/test-folders/delete
              */
             delete: {
-              (folderId: string, request?: V1ConvaiAgentTestingFoldersDeleteRequest, signal?: AbortSignal): Promise<Json>;
+              (folderId: string, request?: V1ConvaiAgentTestingFoldersDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentTestFolderResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersDeleteRequest>;
             };
@@ -6401,7 +7156,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/tags/delete
            */
           delete: {
-            (tagId: string, signal?: AbortSignal): Promise<Json>;
+            (tagId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteConversationTagResponse>;
           };
         };
         secrets: {
@@ -6410,7 +7165,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/workspace/secrets/delete
            */
           delete: {
-            (secretId: string, signal?: AbortSignal): Promise<Json>;
+            (secretId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceSecretResponse>;
           };
         };
         tools: {
@@ -6419,7 +7174,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tools/delete
            */
           delete: {
-            (toolId: string, signal?: AbortSignal): Promise<Json>;
+            (toolId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteToolResponse>;
           };
         };
         mcpServers: {
@@ -6428,7 +7183,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/mcp/delete
            */
           delete: {
-            (mcpServerId: string, signal?: AbortSignal): Promise<Json>;
+            (mcpServerId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteMcpServerResponse>;
           };
           toolApprovals: {
             /**
@@ -6436,7 +7191,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/mcp/approval-policies/delete
              */
             delete: {
-              (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<Json>;
+              (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             };
           };
           toolConfigs: {
@@ -6445,7 +7200,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/delete
              */
             delete: {
-              (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<Json>;
+              (mcpServerId: string, toolName: string, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             };
           };
         };
@@ -6455,7 +7210,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/batch-calling/delete
            */
           delete: {
-            (batchId: string, signal?: AbortSignal): Promise<Json>;
+            (batchId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteBatchCallResponse>;
           };
         };
         knowledgeBase: {
@@ -6464,7 +7219,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/knowledge-base/delete
            */
           delete: {
-            (documentationId: string, request?: V1ConvaiKnowledgeBaseDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (documentationId: string, request?: V1ConvaiKnowledgeBaseDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteKnowledgeBaseDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDeleteRequest>;
           };
@@ -6474,7 +7229,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/knowledge-base/delete-rag-index
              */
             delete: {
-              (documentationId: string, ragIndexId: string, signal?: AbortSignal): Promise<Json>;
+              (documentationId: string, ragIndexId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteKnowledgeBaseDocumentRagIndexResponse>;
             };
           };
         };
@@ -6484,7 +7239,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/conversations/delete
            */
           delete: {
-            (conversationId: string, signal?: AbortSignal): Promise<Json>;
+            (conversationId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteConversationResponse>;
           };
           files: {
             /**
@@ -6492,7 +7247,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/conversations/delete-file
              */
             delete: {
-              (conversationId: string, fileId: string, signal?: AbortSignal): Promise<Json>;
+              (conversationId: string, fileId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteConversationFileResponse>;
             };
           };
           tags: {
@@ -6501,7 +7256,7 @@ export type ElevenLabsProvider = {
              * @see https://elevenlabs.io/docs/api-reference/conversations/tags/unassign
              */
             unassign: {
-              (conversationId: string, tagId: string, signal?: AbortSignal): Promise<Json>;
+              (conversationId: string, tagId: string, signal?: AbortSignal): Promise<ElevenLabsUnassignConversationTagResponse>;
             };
           };
         };
@@ -6511,7 +7266,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/phone-numbers/delete
            */
           delete: {
-            (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+            (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsDeletePhoneNumberResponse>;
           };
         };
         whatsappAccounts: {
@@ -6520,7 +7275,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/whats-app/accounts/delete
            */
           delete: {
-            (phoneNumberId: string, signal?: AbortSignal): Promise<Json>;
+            (phoneNumberId: string, signal?: AbortSignal): Promise<ElevenLabsDeleteWhatsAppAccountResponse>;
           };
         };
       };
@@ -6530,7 +7285,7 @@ export type ElevenLabsProvider = {
          * @see https://elevenlabs.io/docs/api-reference/history/delete
          */
         delete: {
-          (historyItemId: string, signal?: AbortSignal): Promise<Json>;
+          (historyItemId: string, signal?: AbortSignal): Promise<ElevenLabsHistoryDeleteResponse>;
         };
       };
     };
@@ -6559,7 +7314,7 @@ export type ElevenLabsProvider = {
            * @see https://elevenlabs.io/docs/api-reference/tests/update
            */
           update: {
-            (testId: string, request: V1ConvaiAgentTestingUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (testId: string, request: V1ConvaiAgentTestingUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ConvaiAgentTestingUpdateRequest>;
             /** A recorded example. */

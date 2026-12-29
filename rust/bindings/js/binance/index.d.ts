@@ -11,6 +11,246 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  BinanceAggTradesResponse,
+  BinanceAvgPriceResponse,
+  BinanceCoinMAggTradesResponse,
+  BinanceCoinMBasisResponse,
+  BinanceCoinMConstituentsResponse,
+  BinanceCoinMContinuousKlinesResponse,
+  BinanceCoinMDeliveryPriceResponse,
+  BinanceCoinMDepthResponse,
+  BinanceCoinMExchangeInfoResponse,
+  BinanceCoinMFundingInfoResponse,
+  BinanceCoinMFundingRateResponse,
+  BinanceCoinMGlobalLongShortAccountRatioResponse,
+  BinanceCoinMIndexPriceKlinesResponse,
+  BinanceCoinMKlinesResponse,
+  BinanceCoinMMarkPriceKlinesResponse,
+  BinanceCoinMOpenInterestHistResponse,
+  BinanceCoinMOpenInterestResponse,
+  BinanceCoinMPremiumIndexKlinesResponse,
+  BinanceCoinMPremiumIndexResponse,
+  BinanceCoinMTakerBuySellVolResponse,
+  BinanceCoinMTicker24hrResponse,
+  BinanceCoinMTickerBookTickerResponse,
+  BinanceCoinMTickerPriceResponse,
+  BinanceCoinMTopLongShortAccountRatioResponse,
+  BinanceCoinMTopLongShortPositionRatioResponse,
+  BinanceCoinMTradesResponse,
+  BinanceDepthResponse,
+  BinanceExchangeInfoResponse,
+  BinanceExecutionRulesResponse,
+  BinanceFapiAggTradesResponse,
+  BinanceFapiAssetIndexResponse,
+  BinanceFapiConstituentsResponse,
+  BinanceFapiContinuousKlinesResponse,
+  BinanceFapiDepthResponse,
+  BinanceFapiExchangeInfoResponse,
+  BinanceFapiFundingInfoResponse,
+  BinanceFapiFundingRateResponse,
+  BinanceFapiIndexInfoResponse,
+  BinanceFapiIndexPriceKlinesResponse,
+  BinanceFapiInsuranceBalanceResponse,
+  BinanceFapiKlinesResponse,
+  BinanceFapiMarkPriceKlinesResponse,
+  BinanceFapiOpenInterestResponse,
+  BinanceFapiPingResponse,
+  BinanceFapiPremiumIndexKlinesResponse,
+  BinanceFapiPremiumIndexResponse,
+  BinanceFapiRpiDepthResponse,
+  BinanceFapiSymbolAdlRiskResponse,
+  BinanceFapiTicker24hrResponse,
+  BinanceFapiTickerBookTickerResponse,
+  BinanceFapiTimeResponse,
+  BinanceFapiTradesResponse,
+  BinanceFapiTradingScheduleResponse,
+  BinanceFapiV2TickerPriceResponse,
+  BinanceFuturesDataBasisResponse,
+  BinanceFuturesDataDeliveryPriceResponse,
+  BinanceFuturesDataLongShortRatioResponse,
+  BinanceFuturesDataOpenInterestHistResponse,
+  BinanceFuturesDataTakerlongshortRatioResponse,
+  BinanceHistoricalBlockTradesResponse,
+  BinanceHistoricalTradesResponse,
+  BinanceKlinesResponse,
+  BinanceOptionBlockTradesResponse,
+  BinanceOptionDepthResponse,
+  BinanceOptionExchangeInfoResponse,
+  BinanceOptionExerciseHistoryResponse,
+  BinanceOptionIndexResponse,
+  BinanceOptionKlinesResponse,
+  BinanceOptionMarkPriceResponse,
+  BinanceOptionOpenInterestResponse,
+  BinanceOptionPingResponse,
+  BinanceOptionTickerResponse,
+  BinanceOptionTimeResponse,
+  BinanceOptionTradesResponse,
+  BinancePingResponse,
+  BinanceReferencePriceCalculationResponse,
+  BinanceReferencePriceResponse,
+  BinanceTicker24hrResponse,
+  BinanceTickerBookTickerResponse,
+  BinanceTickerPriceResponse,
+  BinanceTickerResponse,
+  BinanceTickerTradingDayResponse,
+  BinanceTimeResponse,
+  BinanceTradesResponse,
+  BinanceUiKlinesResponse,
+} from "./answers.js";
+export type {
+  BinanceAggTradesResponse,
+  BinanceAggregateTrade,
+  BinanceAvgPriceResponse,
+  BinanceBlockTrade,
+  BinanceCoinMAggTradesResponse,
+  BinanceCoinMAggregateTrade,
+  BinanceCoinMBasis,
+  BinanceCoinMBasisResponse,
+  BinanceCoinMConstituentsResponse,
+  BinanceCoinMContinuousKlinesResponse,
+  BinanceCoinMContractType,
+  BinanceCoinMDeliveryPrice,
+  BinanceCoinMDeliveryPriceResponse,
+  BinanceCoinMDepthResponse,
+  BinanceCoinMExchangeInfoResponse,
+  BinanceCoinMExchangeInfoSymbol,
+  BinanceCoinMFundingInfo,
+  BinanceCoinMFundingInfoResponse,
+  BinanceCoinMFundingRate,
+  BinanceCoinMFundingRateResponse,
+  BinanceCoinMGlobalLongShortAccountRatioResponse,
+  BinanceCoinMIndexConstituent,
+  BinanceCoinMIndexPriceKlinesResponse,
+  BinanceCoinMKline,
+  BinanceCoinMKlinesResponse,
+  BinanceCoinMLongShortAccountRatio,
+  BinanceCoinMMarkPriceKlinesResponse,
+  BinanceCoinMOpenInterestHist,
+  BinanceCoinMOpenInterestHistResponse,
+  BinanceCoinMOpenInterestResponse,
+  BinanceCoinMPremiumIndex,
+  BinanceCoinMPremiumIndexKlinesResponse,
+  BinanceCoinMPremiumIndexResponse,
+  BinanceCoinMStatsContractType,
+  BinanceCoinMTakerBuySellVol,
+  BinanceCoinMTakerBuySellVolResponse,
+  BinanceCoinMTicker24hr,
+  BinanceCoinMTicker24hrResponse,
+  BinanceCoinMTickerBookTicker,
+  BinanceCoinMTickerBookTickerResponse,
+  BinanceCoinMTickerPrice,
+  BinanceCoinMTickerPriceResponse,
+  BinanceCoinMTopLongShortAccountRatioResponse,
+  BinanceCoinMTopLongShortPositionRatio,
+  BinanceCoinMTopLongShortPositionRatioResponse,
+  BinanceCoinMTrade,
+  BinanceCoinMTradesResponse,
+  BinanceDepthResponse,
+  BinanceExchangeFilter,
+  BinanceExchangeInfoResponse,
+  BinanceFapiAggTradesResponse,
+  BinanceFapiAggregateTrade,
+  BinanceFapiAssetIndex,
+  BinanceFapiAssetIndexResponse,
+  BinanceFapiConstituentsResponse,
+  BinanceFapiContinuousKlinesResponse,
+  BinanceFapiDepthResponse,
+  BinanceFapiExchangeInfoAsset,
+  BinanceFapiExchangeInfoResponse,
+  BinanceFapiFundingInfo,
+  BinanceFapiFundingInfoResponse,
+  BinanceFapiFundingRate,
+  BinanceFapiFundingRateResponse,
+  BinanceFapiIndexConstituent,
+  BinanceFapiIndexInfo,
+  BinanceFapiIndexInfoBaseAsset,
+  BinanceFapiIndexInfoResponse,
+  BinanceFapiIndexPriceKlinesResponse,
+  BinanceFapiInsuranceBalance,
+  BinanceFapiInsuranceBalanceAsset,
+  BinanceFapiInsuranceBalanceResponse,
+  BinanceFapiKline,
+  BinanceFapiKlinesResponse,
+  BinanceFapiMarkPriceKlinesResponse,
+  BinanceFapiOpenInterestResponse,
+  BinanceFapiPingResponse,
+  BinanceFapiPremiumIndex,
+  BinanceFapiPremiumIndexKlinesResponse,
+  BinanceFapiPremiumIndexResponse,
+  BinanceFapiRpiDepthResponse,
+  BinanceFapiSymbolAdlRisk,
+  BinanceFapiSymbolAdlRiskResponse,
+  BinanceFapiSymbolInfo,
+  BinanceFapiTicker24hr,
+  BinanceFapiTicker24hrResponse,
+  BinanceFapiTickerBookTicker,
+  BinanceFapiTickerBookTickerResponse,
+  BinanceFapiTickerPrice,
+  BinanceFapiTimeResponse,
+  BinanceFapiTrade,
+  BinanceFapiTradesResponse,
+  BinanceFapiTradingScheduleMarket,
+  BinanceFapiTradingScheduleResponse,
+  BinanceFapiTradingScheduleSession,
+  BinanceFapiV2TickerPriceResponse,
+  BinanceFuturesDataBasis,
+  BinanceFuturesDataBasisResponse,
+  BinanceFuturesDataDeliveryPrice,
+  BinanceFuturesDataDeliveryPriceResponse,
+  BinanceFuturesDataLongShortRatio,
+  BinanceFuturesDataLongShortRatioResponse,
+  BinanceFuturesDataOpenInterestHist,
+  BinanceFuturesDataOpenInterestHistResponse,
+  BinanceFuturesDataTakerlongshortRatio,
+  BinanceFuturesDataTakerlongshortRatioResponse,
+  BinanceHistoricalBlockTradesResponse,
+  BinanceHistoricalTradesResponse,
+  BinanceKline,
+  BinanceKlinesResponse,
+  BinanceOptionAsset,
+  BinanceOptionBlockTradesResponse,
+  BinanceOptionContract,
+  BinanceOptionDepthResponse,
+  BinanceOptionExchangeInfoResponse,
+  BinanceOptionExerciseHistoryResponse,
+  BinanceOptionExerciseRecord,
+  BinanceOptionIndexResponse,
+  BinanceOptionKline,
+  BinanceOptionKlinesResponse,
+  BinanceOptionMarkPrice,
+  BinanceOptionMarkPriceResponse,
+  BinanceOptionOpenInterest,
+  BinanceOptionOpenInterestResponse,
+  BinanceOptionPingResponse,
+  BinanceOptionSymbolInfo,
+  BinanceOptionTicker,
+  BinanceOptionTickerResponse,
+  BinanceOptionTimeResponse,
+  BinanceOptionTrade,
+  BinanceOptionTradesResponse,
+  BinanceOrderBookLevel,
+  BinancePingResponse,
+  BinanceRateLimit,
+  BinanceReferencePriceCalculationResponse,
+  BinanceReferencePriceResponse,
+  BinanceSorInfo,
+  BinanceSymbolInfo,
+  BinanceTicker,
+  BinanceTicker24hr,
+  BinanceTicker24hrResponse,
+  BinanceTickerBookTicker,
+  BinanceTickerBookTickerResponse,
+  BinanceTickerPrice,
+  BinanceTickerPriceResponse,
+  BinanceTickerResponse,
+  BinanceTickerTradingDay,
+  BinanceTickerTradingDayResponse,
+  BinanceTimeResponse,
+  BinanceTrade,
+  BinanceTradesResponse,
+  BinanceUiKlinesResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -351,7 +591,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#compressedaggregate-trades-list
        */
       aggTrades: {
-        (request: ApiV3AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3AggTradesRequest, signal?: AbortSignal): Promise<BinanceAggTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3AggTradesRequest>;
       };
@@ -360,7 +600,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#current-average-price
        */
       avgPrice: {
-        (request: ApiV3AvgPriceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3AvgPriceRequest, signal?: AbortSignal): Promise<BinanceAvgPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3AvgPriceRequest>;
       };
@@ -369,7 +609,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#order-book
        */
       depth: {
-        (request: ApiV3DepthRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3DepthRequest, signal?: AbortSignal): Promise<BinanceDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3DepthRequest>;
       };
@@ -378,7 +618,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#exchange-information
        */
       exchangeInfo: {
-        (request?: ApiV3ExchangeInfoRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiV3ExchangeInfoRequest, signal?: AbortSignal): Promise<BinanceExchangeInfoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3ExchangeInfoRequest>;
       };
@@ -387,7 +627,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#query-execution-rules
        */
       executionRules: {
-        (request?: ApiV3ExecutionRulesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiV3ExecutionRulesRequest, signal?: AbortSignal): Promise<BinanceExecutionRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3ExecutionRulesRequest>;
       };
@@ -396,7 +636,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#historical-block-trades
        */
       historicalBlockTrades: {
-        (request: ApiV3HistoricalBlockTradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3HistoricalBlockTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalBlockTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3HistoricalBlockTradesRequest>;
       };
@@ -405,7 +645,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#old-trade-lookup
        */
       historicalTrades: {
-        (request: ApiV3HistoricalTradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3HistoricalTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3HistoricalTradesRequest>;
       };
@@ -414,7 +654,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#klinecandlestick-data
        */
       klines: {
-        (request: ApiV3KlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3KlinesRequest, signal?: AbortSignal): Promise<BinanceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3KlinesRequest>;
       };
@@ -423,14 +663,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#test-connectivity
        */
       ping: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinancePingResponse>;
       };
       /**
        * `GET https://api.binance.com/api/v3/referencePrice{query}`
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#query-reference-price
        */
       referencePrice: {
-        (request: ApiV3ReferencePriceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3ReferencePriceRequest, signal?: AbortSignal): Promise<BinanceReferencePriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3ReferencePriceRequest>;
       } & {
@@ -439,7 +679,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#query-reference-price-calculation
          */
         calculation: {
-          (request: ApiV3ReferencePriceCalculationRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3ReferencePriceCalculationRequest, signal?: AbortSignal): Promise<BinanceReferencePriceCalculationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ReferencePriceCalculationRequest>;
         };
@@ -449,14 +689,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#check-server-time
        */
       time: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceTimeResponse>;
       };
       /**
        * `GET https://api.binance.com/api/v3/ticker{query}`
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#rolling-window-price-change-statistics
        */
       ticker: {
-        (request?: ApiV3TickerRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiV3TickerRequest, signal?: AbortSignal): Promise<BinanceTickerResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3TickerRequest>;
       } & {
@@ -465,7 +705,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-order-book-ticker
          */
         bookTicker: {
-          (request?: ApiV3TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiV3TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceTickerBookTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3TickerBookTickerRequest>;
         };
@@ -474,7 +714,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-price-ticker
          */
         price: {
-          (request?: ApiV3TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiV3TickerPriceRequest, signal?: AbortSignal): Promise<BinanceTickerPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3TickerPriceRequest>;
         };
@@ -483,7 +723,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#trading-day-ticker
          */
         tradingDay: {
-          (request?: ApiV3TickerTradingDayRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiV3TickerTradingDayRequest, signal?: AbortSignal): Promise<BinanceTickerTradingDayResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3TickerTradingDayRequest>;
         };
@@ -492,7 +732,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#24hr-ticker-price-change-statistics
          */
         twentyFourHr: {
-          (request?: ApiV3TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiV3TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceTicker24hrResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3TickerTwentyFourHrRequest>;
         };
@@ -502,7 +742,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#recent-trades-list
        */
       trades: {
-        (request: ApiV3TradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3TradesRequest, signal?: AbortSignal): Promise<BinanceTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3TradesRequest>;
       };
@@ -511,7 +751,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#uiklines
        */
       uiKlines: {
-        (request: ApiV3UiKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV3UiKlinesRequest, signal?: AbortSignal): Promise<BinanceUiKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV3UiKlinesRequest>;
       };
@@ -524,7 +764,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Recent-Block-Trade-List
        */
       blockTrades: {
-        (request?: EapiV1BlockTradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: EapiV1BlockTradesRequest, signal?: AbortSignal): Promise<BinanceOptionBlockTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1BlockTradesRequest>;
       };
@@ -533,7 +773,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Order-Book
        */
       depth: {
-        (request: EapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+        (request: EapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceOptionDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1DepthRequest>;
       };
@@ -542,14 +782,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Exchange-Information
        */
       exchangeInfo: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceOptionExchangeInfoResponse>;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/exerciseHistory{query}`
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Historical-Exercise-Records
        */
       exerciseHistory: {
-        (request?: EapiV1ExerciseHistoryRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: EapiV1ExerciseHistoryRequest, signal?: AbortSignal): Promise<BinanceOptionExerciseHistoryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1ExerciseHistoryRequest>;
       };
@@ -558,7 +798,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Symbol-Price-Ticker
        */
       index: {
-        (request: EapiV1IndexRequest, signal?: AbortSignal): Promise<Json>;
+        (request: EapiV1IndexRequest, signal?: AbortSignal): Promise<BinanceOptionIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1IndexRequest>;
       };
@@ -567,7 +807,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Kline-Candlestick-Data
        */
       klines: {
-        (request: EapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: EapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceOptionKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1KlinesRequest>;
       };
@@ -576,7 +816,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Option-Mark-Price
        */
       mark: {
-        (request?: EapiV1MarkRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: EapiV1MarkRequest, signal?: AbortSignal): Promise<BinanceOptionMarkPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1MarkRequest>;
       };
@@ -585,7 +825,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Open-Interest
        */
       openInterest: {
-        (request: EapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+        (request: EapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceOptionOpenInterestResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1OpenInterestRequest>;
       };
@@ -594,14 +834,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Test-Connectivity
        */
       ping: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceOptionPingResponse>;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/ticker{query}`
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/24hr-Ticker-Price-Change-Statistics
        */
       ticker: {
-        (request?: EapiV1TickerRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: EapiV1TickerRequest, signal?: AbortSignal): Promise<BinanceOptionTickerResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1TickerRequest>;
       };
@@ -610,14 +850,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Check-Server-Time
        */
       time: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceOptionTimeResponse>;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/trades{query}`
        * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Recent-Trades-List
        */
       trades: {
-        (request: EapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: EapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceOptionTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<EapiV1TradesRequest>;
       };
@@ -630,7 +870,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List
        */
       aggTrades: {
-        (request: FapiV1AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceFapiAggTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1AggTradesRequest>;
       };
@@ -639,7 +879,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Multi-Assets-Mode-Asset-Index
        */
       assetIndex: {
-        (request?: FapiV1AssetIndexRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: FapiV1AssetIndexRequest, signal?: AbortSignal): Promise<BinanceFapiAssetIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1AssetIndexRequest>;
       };
@@ -648,7 +888,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Constituents
        */
       constituents: {
-        (request: FapiV1ConstituentsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceFapiConstituentsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1ConstituentsRequest>;
       };
@@ -657,7 +897,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data
        */
       continuousKlines: {
-        (request: FapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiContinuousKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1ContinuousKlinesRequest>;
       };
@@ -666,7 +906,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book
        */
       depth: {
-        (request: FapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceFapiDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1DepthRequest>;
       };
@@ -675,21 +915,21 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Exchange-Information
        */
       exchangeInfo: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceFapiExchangeInfoResponse>;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/fundingInfo`
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-Info
        */
       fundingInfo: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceFapiFundingInfoResponse>;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/fundingRate{query}`
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History
        */
       fundingRate: {
-        (request?: FapiV1FundingRateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: FapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceFapiFundingRateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1FundingRateRequest>;
       };
@@ -698,7 +938,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Composite-Index-Symbol-Information
        */
       indexInfo: {
-        (request?: FapiV1IndexInfoRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: FapiV1IndexInfoRequest, signal?: AbortSignal): Promise<BinanceFapiIndexInfoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1IndexInfoRequest>;
       };
@@ -707,7 +947,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data
        */
       indexPriceKlines: {
-        (request: FapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiIndexPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1IndexPriceKlinesRequest>;
       };
@@ -716,7 +956,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Insurance-Fund-Balance
        */
       insuranceBalance: {
-        (request?: FapiV1InsuranceBalanceRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: FapiV1InsuranceBalanceRequest, signal?: AbortSignal): Promise<BinanceFapiInsuranceBalanceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1InsuranceBalanceRequest>;
       };
@@ -725,7 +965,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data
        */
       klines: {
-        (request: FapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceFapiKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1KlinesRequest>;
       };
@@ -734,7 +974,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data
        */
       markPriceKlines: {
-        (request: FapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiMarkPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1MarkPriceKlinesRequest>;
       };
@@ -743,7 +983,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest
        */
       openInterest: {
-        (request: FapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceFapiOpenInterestResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1OpenInterestRequest>;
       };
@@ -752,14 +992,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Test-Connectivity
        */
       ping: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceFapiPingResponse>;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/premiumIndex{query}`
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price
        */
       premiumIndex: {
-        (request?: FapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: FapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1PremiumIndexRequest>;
       };
@@ -768,7 +1008,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Premium-Index-Kline-Data
        */
       premiumIndexKlines: {
-        (request: FapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1PremiumIndexKlinesRequest>;
       };
@@ -777,7 +1017,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book-RPI
        */
       rpiDepth: {
-        (request: FapiV1RpiDepthRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1RpiDepthRequest, signal?: AbortSignal): Promise<BinanceFapiRpiDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1RpiDepthRequest>;
       };
@@ -786,7 +1026,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/ADL-Risk
        */
       symbolAdlRisk: {
-        (request?: FapiV1SymbolAdlRiskRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: FapiV1SymbolAdlRiskRequest, signal?: AbortSignal): Promise<BinanceFapiSymbolAdlRiskResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1SymbolAdlRiskRequest>;
       };
@@ -796,7 +1036,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker
          */
         bookTicker: {
-          (request?: FapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceFapiTickerBookTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1TickerBookTickerRequest>;
         };
@@ -805,7 +1045,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics
          */
         twentyFourHr: {
-          (request?: FapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceFapiTicker24hrResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1TickerTwentyFourHrRequest>;
         };
@@ -815,14 +1055,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Check-Server-Time
        */
       time: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceFapiTimeResponse>;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/trades{query}`
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Recent-Trades-List
        */
       trades: {
-        (request: FapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceFapiTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FapiV1TradesRequest>;
       };
@@ -831,7 +1071,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Trading-Schedule
        */
       tradingSchedule: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceFapiTradingScheduleResponse>;
       };
     };
     v2: {
@@ -841,7 +1081,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker-v2
          */
         price: {
-          (request?: FapiV2TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV2TickerPriceRequest, signal?: AbortSignal): Promise<BinanceFapiV2TickerPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV2TickerPriceRequest>;
         };
@@ -855,7 +1095,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List
        */
       aggTrades: {
-        (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1AggTradesRequest>;
       };
@@ -864,7 +1104,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Constituents
        */
       constituents: {
-        (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
       };
@@ -873,7 +1113,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data
        */
       continuousKlines: {
-        (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
       };
@@ -882,7 +1122,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Order-Book
        */
       depth: {
-        (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1DepthRequest>;
       };
@@ -891,21 +1131,21 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Exchange-Information
        */
       exchangeInfo: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceCoinMExchangeInfoResponse>;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/fundingInfo`
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Info
        */
       fundingInfo: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceCoinMFundingInfoResponse>;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/fundingRate{query}`
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Rate-History-of-Perpetual-Futures
        */
       fundingRate: {
-        (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1FundingRateRequest>;
       };
@@ -914,7 +1154,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data
        */
       indexPriceKlines: {
-        (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
       };
@@ -923,7 +1163,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Kline-Candlestick-Data
        */
       klines: {
-        (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1KlinesRequest>;
       };
@@ -932,7 +1172,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data
        */
       markPriceKlines: {
-        (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
       };
@@ -941,7 +1181,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest
        */
       openInterest: {
-        (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
       };
@@ -950,14 +1190,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Test-Connectivity
        */
       ping: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinancePingResponse>;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/premiumIndex{query}`
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-and-Mark-Price
        */
       premiumIndex: {
-        (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
       };
@@ -966,7 +1206,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Premium-Index-Kline-Data
        */
       premiumIndexKlines: {
-        (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
       };
@@ -976,7 +1216,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker
          */
         bookTicker: {
-          (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
         };
@@ -985,7 +1225,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Price-Ticker
          */
         price: {
-          (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
         };
@@ -994,7 +1234,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics
          */
         twentyFourHr: {
-          (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
         };
@@ -1004,14 +1244,14 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Check-Server-time
        */
       time: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<BinanceTimeResponse>;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/trades{query}`
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Recent-Trades-List
        */
       trades: {
-        (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DapiV1TradesRequest>;
       };
@@ -1024,7 +1264,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Basis
        */
       basis: {
-        (request: FuturesDataBasisRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceFuturesDataBasisResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FuturesDataBasisRequest>;
       };
@@ -1033,7 +1273,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price
        */
       deliveryPrice: {
-        (request: FuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceFuturesDataDeliveryPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FuturesDataDeliveryPriceRequest>;
       };
@@ -1042,7 +1282,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Long-Short-Ratio
        */
       globalLongShortAccountRatio: {
-        (request: FuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FuturesDataGlobalLongShortAccountRatioRequest>;
       };
@@ -1051,7 +1291,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest-Statistics
        */
       openInterestHist: {
-        (request: FuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceFuturesDataOpenInterestHistResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FuturesDataOpenInterestHistRequest>;
       };
@@ -1060,7 +1300,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Taker-BuySell-Volume
        */
       takerlongshortRatio: {
-        (request: FuturesDataTakerlongshortRatioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FuturesDataTakerlongshortRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataTakerlongshortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FuturesDataTakerlongshortRatioRequest>;
       };
@@ -1069,7 +1309,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio
        */
       topLongShortAccountRatio: {
-        (request: FuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FuturesDataTopLongShortAccountRatioRequest>;
       };
@@ -1078,7 +1318,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
        */
       topLongShortPositionRatio: {
-        (request: FuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: FuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FuturesDataTopLongShortPositionRatioRequest>;
       };
@@ -1091,7 +1331,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Basis
        */
       basis: {
-        (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<Json>;
+        (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
       };
@@ -1100,7 +1340,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price
        */
       deliveryPrice: {
-        (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
       };
@@ -1109,7 +1349,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Long-Short-Ratio
        */
       globalLongShortAccountRatio: {
-        (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
       };
@@ -1118,7 +1358,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest-Statistics
        */
       openInterestHist: {
-        (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<Json>;
+        (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
       };
@@ -1127,7 +1367,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Taker-Buy-Sell-Volume
        */
       takerBuySellVol: {
-        (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<Json>;
+        (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
       };
@@ -1136,7 +1376,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio
        */
       topLongShortAccountRatio: {
-        (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
       };
@@ -1145,7 +1385,7 @@ export type BinanceProvider = {
        * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
        */
       topLongShortPositionRatio: {
-        (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<Json>;
+        (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
       };
@@ -1160,7 +1400,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#test-connectivity
            */
           ping: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinancePingResponse>;
           };
         };
       };
@@ -1173,7 +1413,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/binance-spot-api-docs/faqs/market_data_only
            */
           ping: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinancePingResponse>;
           };
         };
       };
@@ -1186,7 +1426,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Test-Connectivity
            */
           ping: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinancePingResponse>;
           };
         };
       };
@@ -1199,7 +1439,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List
            */
           aggTrades: {
-            (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1AggTradesRequest>;
           };
@@ -1208,7 +1448,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Constituents
            */
           constituents: {
-            (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
           };
@@ -1217,7 +1457,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data
            */
           continuousKlines: {
-            (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
           };
@@ -1226,7 +1466,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Order-Book
            */
           depth: {
-            (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1DepthRequest>;
           };
@@ -1235,21 +1475,21 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Exchange-Information
            */
           exchangeInfo: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinanceCoinMExchangeInfoResponse>;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/fundingInfo`
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Info
            */
           fundingInfo: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinanceCoinMFundingInfoResponse>;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/fundingRate{query}`
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Rate-History-of-Perpetual-Futures
            */
           fundingRate: {
-            (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1FundingRateRequest>;
           };
@@ -1258,7 +1498,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data
            */
           indexPriceKlines: {
-            (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
           };
@@ -1267,7 +1507,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Kline-Candlestick-Data
            */
           klines: {
-            (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1KlinesRequest>;
           };
@@ -1276,7 +1516,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data
            */
           markPriceKlines: {
-            (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
           };
@@ -1285,7 +1525,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest
            */
           openInterest: {
-            (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
           };
@@ -1294,14 +1534,14 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Test-Connectivity
            */
           ping: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinancePingResponse>;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/premiumIndex{query}`
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-and-Mark-Price
            */
           premiumIndex: {
-            (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
           };
@@ -1310,7 +1550,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Premium-Index-Kline-Data
            */
           premiumIndexKlines: {
-            (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
           };
@@ -1320,7 +1560,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker
              */
             bookTicker: {
-              (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
             };
@@ -1329,7 +1569,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Price-Ticker
              */
             price: {
-              (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
             };
@@ -1338,7 +1578,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics
              */
             twentyFourHr: {
-              (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
             };
@@ -1348,14 +1588,14 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Check-Server-time
            */
           time: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinanceTimeResponse>;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/trades{query}`
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Recent-Trades-List
            */
           trades: {
-            (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1TradesRequest>;
           };
@@ -1368,7 +1608,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Basis
            */
           basis: {
-            (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<Json>;
+            (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
           };
@@ -1377,7 +1617,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price
            */
           deliveryPrice: {
-            (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<Json>;
+            (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
           };
@@ -1386,7 +1626,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Long-Short-Ratio
            */
           globalLongShortAccountRatio: {
-            (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+            (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
           };
@@ -1395,7 +1635,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest-Statistics
            */
           openInterestHist: {
-            (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<Json>;
+            (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
           };
@@ -1404,7 +1644,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Taker-Buy-Sell-Volume
            */
           takerBuySellVol: {
-            (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<Json>;
+            (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
           };
@@ -1413,7 +1653,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio
            */
           topLongShortAccountRatio: {
-            (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+            (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
           };
@@ -1422,7 +1662,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
            */
           topLongShortPositionRatio: {
-            (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<Json>;
+            (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
           };
@@ -1437,7 +1677,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Test-Connectivity
            */
           ping: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<BinancePingResponse>;
           };
         };
       };
@@ -1451,7 +1691,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#compressedaggregate-trades-list
          */
         aggTrades: {
-          (request: ApiV3AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3AggTradesRequest, signal?: AbortSignal): Promise<BinanceAggTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3AggTradesRequest>;
         };
@@ -1460,7 +1700,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#current-average-price
          */
         avgPrice: {
-          (request: ApiV3AvgPriceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3AvgPriceRequest, signal?: AbortSignal): Promise<BinanceAvgPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3AvgPriceRequest>;
         };
@@ -1469,7 +1709,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#order-book
          */
         depth: {
-          (request: ApiV3DepthRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3DepthRequest, signal?: AbortSignal): Promise<BinanceDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3DepthRequest>;
         };
@@ -1478,7 +1718,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#exchange-information
          */
         exchangeInfo: {
-          (request?: ApiV3ExchangeInfoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiV3ExchangeInfoRequest, signal?: AbortSignal): Promise<BinanceExchangeInfoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ExchangeInfoRequest>;
         };
@@ -1487,7 +1727,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#query-execution-rules
          */
         executionRules: {
-          (request?: ApiV3ExecutionRulesRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiV3ExecutionRulesRequest, signal?: AbortSignal): Promise<BinanceExecutionRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ExecutionRulesRequest>;
         };
@@ -1496,7 +1736,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#historical-block-trades
          */
         historicalBlockTrades: {
-          (request: ApiV3HistoricalBlockTradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3HistoricalBlockTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalBlockTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3HistoricalBlockTradesRequest>;
         };
@@ -1505,7 +1745,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#old-trade-lookup
          */
         historicalTrades: {
-          (request: ApiV3HistoricalTradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3HistoricalTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3HistoricalTradesRequest>;
         };
@@ -1514,7 +1754,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#klinecandlestick-data
          */
         klines: {
-          (request: ApiV3KlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3KlinesRequest, signal?: AbortSignal): Promise<BinanceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3KlinesRequest>;
         };
@@ -1523,14 +1763,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#test-connectivity
          */
         ping: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinancePingResponse>;
         };
         /**
          * `GET https://api.binance.com/api/v3/referencePrice{query}`
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#query-reference-price
          */
         referencePrice: {
-          (request: ApiV3ReferencePriceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3ReferencePriceRequest, signal?: AbortSignal): Promise<BinanceReferencePriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3ReferencePriceRequest>;
         } & {
@@ -1539,7 +1779,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#query-reference-price-calculation
            */
           calculation: {
-            (request: ApiV3ReferencePriceCalculationRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV3ReferencePriceCalculationRequest, signal?: AbortSignal): Promise<BinanceReferencePriceCalculationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3ReferencePriceCalculationRequest>;
           };
@@ -1549,14 +1789,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#check-server-time
          */
         time: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceTimeResponse>;
         };
         /**
          * `GET https://api.binance.com/api/v3/ticker{query}`
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#rolling-window-price-change-statistics
          */
         ticker: {
-          (request?: ApiV3TickerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiV3TickerRequest, signal?: AbortSignal): Promise<BinanceTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3TickerRequest>;
         } & {
@@ -1565,7 +1805,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-order-book-ticker
            */
           bookTicker: {
-            (request?: ApiV3TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiV3TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceTickerBookTickerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3TickerBookTickerRequest>;
           };
@@ -1574,7 +1814,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-price-ticker
            */
           price: {
-            (request?: ApiV3TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiV3TickerPriceRequest, signal?: AbortSignal): Promise<BinanceTickerPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3TickerPriceRequest>;
           };
@@ -1583,7 +1823,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#trading-day-ticker
            */
           tradingDay: {
-            (request?: ApiV3TickerTradingDayRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiV3TickerTradingDayRequest, signal?: AbortSignal): Promise<BinanceTickerTradingDayResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3TickerTradingDayRequest>;
           };
@@ -1592,7 +1832,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#24hr-ticker-price-change-statistics
            */
           twentyFourHr: {
-            (request?: ApiV3TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiV3TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceTicker24hrResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3TickerTwentyFourHrRequest>;
           };
@@ -1602,7 +1842,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#recent-trades-list
          */
         trades: {
-          (request: ApiV3TradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3TradesRequest, signal?: AbortSignal): Promise<BinanceTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3TradesRequest>;
         };
@@ -1611,7 +1851,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#uiklines
          */
         uiKlines: {
-          (request: ApiV3UiKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV3UiKlinesRequest, signal?: AbortSignal): Promise<BinanceUiKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV3UiKlinesRequest>;
         };
@@ -1624,7 +1864,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Recent-Block-Trade-List
          */
         blockTrades: {
-          (request?: EapiV1BlockTradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: EapiV1BlockTradesRequest, signal?: AbortSignal): Promise<BinanceOptionBlockTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1BlockTradesRequest>;
         };
@@ -1633,7 +1873,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Order-Book
          */
         depth: {
-          (request: EapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+          (request: EapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceOptionDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1DepthRequest>;
         };
@@ -1642,14 +1882,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Exchange-Information
          */
         exchangeInfo: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceOptionExchangeInfoResponse>;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/exerciseHistory{query}`
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Historical-Exercise-Records
          */
         exerciseHistory: {
-          (request?: EapiV1ExerciseHistoryRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: EapiV1ExerciseHistoryRequest, signal?: AbortSignal): Promise<BinanceOptionExerciseHistoryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1ExerciseHistoryRequest>;
         };
@@ -1658,7 +1898,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Symbol-Price-Ticker
          */
         index: {
-          (request: EapiV1IndexRequest, signal?: AbortSignal): Promise<Json>;
+          (request: EapiV1IndexRequest, signal?: AbortSignal): Promise<BinanceOptionIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1IndexRequest>;
         };
@@ -1667,7 +1907,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Kline-Candlestick-Data
          */
         klines: {
-          (request: EapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: EapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceOptionKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1KlinesRequest>;
         };
@@ -1676,7 +1916,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Option-Mark-Price
          */
         mark: {
-          (request?: EapiV1MarkRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: EapiV1MarkRequest, signal?: AbortSignal): Promise<BinanceOptionMarkPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1MarkRequest>;
         };
@@ -1685,7 +1925,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Open-Interest
          */
         openInterest: {
-          (request: EapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+          (request: EapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceOptionOpenInterestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1OpenInterestRequest>;
         };
@@ -1694,14 +1934,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Test-Connectivity
          */
         ping: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceOptionPingResponse>;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/ticker{query}`
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/24hr-Ticker-Price-Change-Statistics
          */
         ticker: {
-          (request?: EapiV1TickerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: EapiV1TickerRequest, signal?: AbortSignal): Promise<BinanceOptionTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1TickerRequest>;
         };
@@ -1710,14 +1950,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Check-Server-Time
          */
         time: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceOptionTimeResponse>;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/trades{query}`
          * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Recent-Trades-List
          */
         trades: {
-          (request: EapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: EapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceOptionTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<EapiV1TradesRequest>;
         };
@@ -1730,7 +1970,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List
          */
         aggTrades: {
-          (request: FapiV1AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceFapiAggTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1AggTradesRequest>;
         };
@@ -1739,7 +1979,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Multi-Assets-Mode-Asset-Index
          */
         assetIndex: {
-          (request?: FapiV1AssetIndexRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1AssetIndexRequest, signal?: AbortSignal): Promise<BinanceFapiAssetIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1AssetIndexRequest>;
         };
@@ -1748,7 +1988,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Constituents
          */
         constituents: {
-          (request: FapiV1ConstituentsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceFapiConstituentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1ConstituentsRequest>;
         };
@@ -1757,7 +1997,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data
          */
         continuousKlines: {
-          (request: FapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiContinuousKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1ContinuousKlinesRequest>;
         };
@@ -1766,7 +2006,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book
          */
         depth: {
-          (request: FapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceFapiDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1DepthRequest>;
         };
@@ -1775,21 +2015,21 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Exchange-Information
          */
         exchangeInfo: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceFapiExchangeInfoResponse>;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/fundingInfo`
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-Info
          */
         fundingInfo: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceFapiFundingInfoResponse>;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/fundingRate{query}`
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History
          */
         fundingRate: {
-          (request?: FapiV1FundingRateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceFapiFundingRateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1FundingRateRequest>;
         };
@@ -1798,7 +2038,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Composite-Index-Symbol-Information
          */
         indexInfo: {
-          (request?: FapiV1IndexInfoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1IndexInfoRequest, signal?: AbortSignal): Promise<BinanceFapiIndexInfoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1IndexInfoRequest>;
         };
@@ -1807,7 +2047,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data
          */
         indexPriceKlines: {
-          (request: FapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiIndexPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1IndexPriceKlinesRequest>;
         };
@@ -1816,7 +2056,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Insurance-Fund-Balance
          */
         insuranceBalance: {
-          (request?: FapiV1InsuranceBalanceRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1InsuranceBalanceRequest, signal?: AbortSignal): Promise<BinanceFapiInsuranceBalanceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1InsuranceBalanceRequest>;
         };
@@ -1825,7 +2065,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data
          */
         klines: {
-          (request: FapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceFapiKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1KlinesRequest>;
         };
@@ -1834,7 +2074,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data
          */
         markPriceKlines: {
-          (request: FapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiMarkPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1MarkPriceKlinesRequest>;
         };
@@ -1843,7 +2083,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest
          */
         openInterest: {
-          (request: FapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceFapiOpenInterestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1OpenInterestRequest>;
         };
@@ -1852,14 +2092,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Test-Connectivity
          */
         ping: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceFapiPingResponse>;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/premiumIndex{query}`
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Mark-Price
          */
         premiumIndex: {
-          (request?: FapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1PremiumIndexRequest>;
         };
@@ -1868,7 +2108,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Premium-Index-Kline-Data
          */
         premiumIndexKlines: {
-          (request: FapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1PremiumIndexKlinesRequest>;
         };
@@ -1877,7 +2117,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Order-Book-RPI
          */
         rpiDepth: {
-          (request: FapiV1RpiDepthRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1RpiDepthRequest, signal?: AbortSignal): Promise<BinanceFapiRpiDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1RpiDepthRequest>;
         };
@@ -1886,7 +2126,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/ADL-Risk
          */
         symbolAdlRisk: {
-          (request?: FapiV1SymbolAdlRiskRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: FapiV1SymbolAdlRiskRequest, signal?: AbortSignal): Promise<BinanceFapiSymbolAdlRiskResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1SymbolAdlRiskRequest>;
         };
@@ -1896,7 +2136,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker
            */
           bookTicker: {
-            (request?: FapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: FapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceFapiTickerBookTickerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<FapiV1TickerBookTickerRequest>;
           };
@@ -1905,7 +2145,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics
            */
           twentyFourHr: {
-            (request?: FapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: FapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceFapiTicker24hrResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<FapiV1TickerTwentyFourHrRequest>;
           };
@@ -1915,14 +2155,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Check-Server-Time
          */
         time: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceFapiTimeResponse>;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/trades{query}`
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Recent-Trades-List
          */
         trades: {
-          (request: FapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceFapiTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FapiV1TradesRequest>;
         };
@@ -1931,7 +2171,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Trading-Schedule
          */
         tradingSchedule: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceFapiTradingScheduleResponse>;
         };
       };
       v2: {
@@ -1941,7 +2181,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Symbol-Price-Ticker-v2
            */
           price: {
-            (request?: FapiV2TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: FapiV2TickerPriceRequest, signal?: AbortSignal): Promise<BinanceFapiV2TickerPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<FapiV2TickerPriceRequest>;
           };
@@ -1955,7 +2195,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List
          */
         aggTrades: {
-          (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1AggTradesRequest>;
         };
@@ -1964,7 +2204,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Constituents
          */
         constituents: {
-          (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
         };
@@ -1973,7 +2213,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data
          */
         continuousKlines: {
-          (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
         };
@@ -1982,7 +2222,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Order-Book
          */
         depth: {
-          (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1DepthRequest>;
         };
@@ -1991,21 +2231,21 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Exchange-Information
          */
         exchangeInfo: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceCoinMExchangeInfoResponse>;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/fundingInfo`
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Info
          */
         fundingInfo: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceCoinMFundingInfoResponse>;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/fundingRate{query}`
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Rate-History-of-Perpetual-Futures
          */
         fundingRate: {
-          (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1FundingRateRequest>;
         };
@@ -2014,7 +2254,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data
          */
         indexPriceKlines: {
-          (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
         };
@@ -2023,7 +2263,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Kline-Candlestick-Data
          */
         klines: {
-          (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1KlinesRequest>;
         };
@@ -2032,7 +2272,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data
          */
         markPriceKlines: {
-          (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
         };
@@ -2041,7 +2281,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest
          */
         openInterest: {
-          (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
         };
@@ -2050,14 +2290,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Test-Connectivity
          */
         ping: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinancePingResponse>;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/premiumIndex{query}`
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-and-Mark-Price
          */
         premiumIndex: {
-          (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
         };
@@ -2066,7 +2306,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Premium-Index-Kline-Data
          */
         premiumIndexKlines: {
-          (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
         };
@@ -2076,7 +2316,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker
            */
           bookTicker: {
-            (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
           };
@@ -2085,7 +2325,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Price-Ticker
            */
           price: {
-            (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
           };
@@ -2094,7 +2334,7 @@ export type BinanceProvider = {
            * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics
            */
           twentyFourHr: {
-            (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
           };
@@ -2104,14 +2344,14 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Check-Server-time
          */
         time: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<BinanceTimeResponse>;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/trades{query}`
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Recent-Trades-List
          */
         trades: {
-          (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DapiV1TradesRequest>;
         };
@@ -2124,7 +2364,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Basis
          */
         basis: {
-          (request: FuturesDataBasisRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceFuturesDataBasisResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FuturesDataBasisRequest>;
         };
@@ -2133,7 +2373,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price
          */
         deliveryPrice: {
-          (request: FuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceFuturesDataDeliveryPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FuturesDataDeliveryPriceRequest>;
         };
@@ -2142,7 +2382,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Long-Short-Ratio
          */
         globalLongShortAccountRatio: {
-          (request: FuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FuturesDataGlobalLongShortAccountRatioRequest>;
         };
@@ -2151,7 +2391,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Open-Interest-Statistics
          */
         openInterestHist: {
-          (request: FuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceFuturesDataOpenInterestHistResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FuturesDataOpenInterestHistRequest>;
         };
@@ -2160,7 +2400,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Taker-BuySell-Volume
          */
         takerlongshortRatio: {
-          (request: FuturesDataTakerlongshortRatioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FuturesDataTakerlongshortRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataTakerlongshortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FuturesDataTakerlongshortRatioRequest>;
         };
@@ -2169,7 +2409,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio
          */
         topLongShortAccountRatio: {
-          (request: FuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FuturesDataTopLongShortAccountRatioRequest>;
         };
@@ -2178,7 +2418,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
          */
         topLongShortPositionRatio: {
-          (request: FuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: FuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<FuturesDataTopLongShortPositionRatioRequest>;
         };
@@ -2191,7 +2431,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Basis
          */
         basis: {
-          (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
         };
@@ -2200,7 +2440,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price
          */
         deliveryPrice: {
-          (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
         };
@@ -2209,7 +2449,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Long-Short-Ratio
          */
         globalLongShortAccountRatio: {
-          (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
         };
@@ -2218,7 +2458,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest-Statistics
          */
         openInterestHist: {
-          (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
         };
@@ -2227,7 +2467,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Taker-Buy-Sell-Volume
          */
         takerBuySellVol: {
-          (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
         };
@@ -2236,7 +2476,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio
          */
         topLongShortAccountRatio: {
-          (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
         };
@@ -2245,7 +2485,7 @@ export type BinanceProvider = {
          * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
          */
         topLongShortPositionRatio: {
-          (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<Json>;
+          (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
         };
@@ -2260,7 +2500,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-endpoints#test-connectivity
              */
             ping: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinancePingResponse>;
             };
           };
         };
@@ -2273,7 +2513,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/binance-spot-api-docs/faqs/market_data_only
              */
             ping: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinancePingResponse>;
             };
           };
         };
@@ -2286,7 +2526,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Test-Connectivity
              */
             ping: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinancePingResponse>;
             };
           };
         };
@@ -2299,7 +2539,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Compressed-Aggregate-Trades-List
              */
             aggTrades: {
-              (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1AggTradesRequest>;
             };
@@ -2308,7 +2548,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Constituents
              */
             constituents: {
-              (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
             };
@@ -2317,7 +2557,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Continuous-Contract-Kline-Candlestick-Data
              */
             continuousKlines: {
-              (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
             };
@@ -2326,7 +2566,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Order-Book
              */
             depth: {
-              (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1DepthRequest>;
             };
@@ -2335,21 +2575,21 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Exchange-Information
              */
             exchangeInfo: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinanceCoinMExchangeInfoResponse>;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/fundingInfo`
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Info
              */
             fundingInfo: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinanceCoinMFundingInfoResponse>;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/fundingRate{query}`
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Get-Funding-Rate-History-of-Perpetual-Futures
              */
             fundingRate: {
-              (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1FundingRateRequest>;
             };
@@ -2358,7 +2598,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-Kline-Candlestick-Data
              */
             indexPriceKlines: {
-              (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
             };
@@ -2367,7 +2607,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Kline-Candlestick-Data
              */
             klines: {
-              (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1KlinesRequest>;
             };
@@ -2376,7 +2616,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Mark-Price-Kline-Candlestick-Data
              */
             markPriceKlines: {
-              (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
             };
@@ -2385,7 +2625,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest
              */
             openInterest: {
-              (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
             };
@@ -2394,14 +2634,14 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Test-Connectivity
              */
             ping: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinancePingResponse>;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/premiumIndex{query}`
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Index-Price-and-Mark-Price
              */
             premiumIndex: {
-              (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
             };
@@ -2410,7 +2650,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Premium-Index-Kline-Data
              */
             premiumIndexKlines: {
-              (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
             };
@@ -2420,7 +2660,7 @@ export type BinanceProvider = {
                * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Order-Book-Ticker
                */
               bookTicker: {
-                (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<Json>;
+                (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
               };
@@ -2429,7 +2669,7 @@ export type BinanceProvider = {
                * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Symbol-Price-Ticker
                */
               price: {
-                (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<Json>;
+                (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
               };
@@ -2438,7 +2678,7 @@ export type BinanceProvider = {
                * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/24hr-Ticker-Price-Change-Statistics
                */
               twentyFourHr: {
-                (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<Json>;
+                (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
               };
@@ -2448,14 +2688,14 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Check-Server-time
              */
             time: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinanceTimeResponse>;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/trades{query}`
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Recent-Trades-List
              */
             trades: {
-              (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+              (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<DapiV1TradesRequest>;
             };
@@ -2468,7 +2708,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Basis
              */
             basis: {
-              (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<Json>;
+              (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
             };
@@ -2477,7 +2717,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Delivery-Price
              */
             deliveryPrice: {
-              (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<Json>;
+              (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
             };
@@ -2486,7 +2726,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Long-Short-Ratio
              */
             globalLongShortAccountRatio: {
-              (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+              (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
             };
@@ -2495,7 +2735,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Open-Interest-Statistics
              */
             openInterestHist: {
-              (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<Json>;
+              (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
             };
@@ -2504,7 +2744,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Taker-Buy-Sell-Volume
              */
             takerBuySellVol: {
-              (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<Json>;
+              (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
             };
@@ -2513,7 +2753,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Long-Short-Account-Ratio
              */
             topLongShortAccountRatio: {
-              (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<Json>;
+              (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
             };
@@ -2522,7 +2762,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/coin-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
              */
             topLongShortPositionRatio: {
-              (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<Json>;
+              (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
             };
@@ -2537,7 +2777,7 @@ export type BinanceProvider = {
              * @see https://developers.binance.com/docs/derivatives/options-trading/market-data/Test-Connectivity
              */
             ping: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<BinancePingResponse>;
             };
           };
         };

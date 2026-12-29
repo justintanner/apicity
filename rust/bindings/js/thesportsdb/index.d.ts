@@ -11,6 +11,181 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  TheSportsDBCountriesResponse,
+  TheSportsDBCountryLookupResponse,
+  TheSportsDBEquipmentLookupResponse,
+  TheSportsDBEventFilterResponse,
+  TheSportsDBEventResponse,
+  TheSportsDBEventResultsResponse,
+  TheSportsDBEventScheduleList,
+  TheSportsDBEventSearchResponse,
+  TheSportsDBEventStatsResponse,
+  TheSportsDBEventsResponse,
+  TheSportsDBFilenameSearchResponse,
+  TheSportsDBLeagueListResponse,
+  TheSportsDBLeagueLookupResponse,
+  TheSportsDBLeagueSearchResponse,
+  TheSportsDBLeaguesResponse,
+  TheSportsDBLineupResponse,
+  TheSportsDBLiveScoreList,
+  TheSportsDBLookupContractsResponse,
+  TheSportsDBLookupFormerTeamsResponse,
+  TheSportsDBLookupHonoursResponse,
+  TheSportsDBLookupMilestonesResponse,
+  TheSportsDBLookupPlayerResponse,
+  TheSportsDBLookupPlayerStatsResponse,
+  TheSportsDBPlayerListResponse,
+  TheSportsDBPlayerResultsResponse,
+  TheSportsDBPlayerSearchResponse,
+  TheSportsDBPlayersResponse,
+  TheSportsDBResultsResponse,
+  TheSportsDBSearchAllLeaguesResponse,
+  TheSportsDBSeasonListResponse,
+  TheSportsDBSeasonPosterListResponse,
+  TheSportsDBSeasonsResponse,
+  TheSportsDBSportListResponse,
+  TheSportsDBSportsResponse,
+  TheSportsDBTVEventsResponse,
+  TheSportsDBTVHighlightsResponse,
+  TheSportsDBTableLookupResponse,
+  TheSportsDBTeamListResponse,
+  TheSportsDBTeamLookupResponse,
+  TheSportsDBTeamSearchResponse,
+  TheSportsDBTeamsResponse,
+  TheSportsDBTimelineResponse,
+  TheSportsDBTvEventResponse,
+  TheSportsDBV2EventBroadcastResponse,
+  TheSportsDBV2EventLineupResponse,
+  TheSportsDBV2EventLookupResponse,
+  TheSportsDBV2EventResultsResponse,
+  TheSportsDBV2EventStatisticsResponse,
+  TheSportsDBV2EventTimelineResponse,
+  TheSportsDBV2FormerTeamsResponse,
+  TheSportsDBV2LeagueLookupResponse,
+  TheSportsDBV2PlayerCareerHistoryResponse,
+  TheSportsDBV2PlayerHonourLookupResponse,
+  TheSportsDBV2PlayerLookupResponse,
+  TheSportsDBV2PlayerMilestonesResponse,
+  TheSportsDBV2PlayerResultsResponse,
+  TheSportsDBV2PlayerStatsResponse,
+  TheSportsDBV2TeamEquipmentsResponse,
+  TheSportsDBV2TeamInfoResponse,
+  TheSportsDBV2VenueResponse,
+  TheSportsDBVenueLookupResponse,
+  TheSportsDBVenueSearchResponse,
+  TheSportsDBVenuesResponse,
+} from "./answers.js";
+export type {
+  TheSportsDBContract,
+  TheSportsDBCountriesResponse,
+  TheSportsDBCountry,
+  TheSportsDBCountryLookupResponse,
+  TheSportsDBEquipment,
+  TheSportsDBEquipmentLookupResponse,
+  TheSportsDBEvent,
+  TheSportsDBEventFilterResponse,
+  TheSportsDBEventResponse,
+  TheSportsDBEventResult,
+  TheSportsDBEventResultsResponse,
+  TheSportsDBEventSchedule,
+  TheSportsDBEventScheduleList,
+  TheSportsDBEventSearchResponse,
+  TheSportsDBEventStat,
+  TheSportsDBEventStatsResponse,
+  TheSportsDBEventsResponse,
+  TheSportsDBField,
+  TheSportsDBFilenameSearchResponse,
+  TheSportsDBFormerTeam,
+  TheSportsDBHonour,
+  TheSportsDBLeague,
+  TheSportsDBLeagueListResponse,
+  TheSportsDBLeagueLookupResponse,
+  TheSportsDBLeagueSearchResponse,
+  TheSportsDBLeaguesResponse,
+  TheSportsDBLineup,
+  TheSportsDBLineupResponse,
+  TheSportsDBLiveScore,
+  TheSportsDBLiveScoreList,
+  TheSportsDBLookupContractsResponse,
+  TheSportsDBLookupFormerTeamsResponse,
+  TheSportsDBLookupHonoursResponse,
+  TheSportsDBLookupMilestonesResponse,
+  TheSportsDBLookupPlayerResponse,
+  TheSportsDBLookupPlayerStatsResponse,
+  TheSportsDBMilestone,
+  TheSportsDBPlayer,
+  TheSportsDBPlayerListResponse,
+  TheSportsDBPlayerResult,
+  TheSportsDBPlayerResultsResponse,
+  TheSportsDBPlayerSearchResponse,
+  TheSportsDBPlayerStat,
+  TheSportsDBPlayersResponse,
+  TheSportsDBRecord,
+  TheSportsDBResultsResponse,
+  TheSportsDBSearchAllLeaguesResponse,
+  TheSportsDBSeason,
+  TheSportsDBSeasonListResponse,
+  TheSportsDBSeasonPoster,
+  TheSportsDBSeasonPosterListResponse,
+  TheSportsDBSeasonsResponse,
+  TheSportsDBSport,
+  TheSportsDBSportListResponse,
+  TheSportsDBSportsResponse,
+  TheSportsDBTVEvent,
+  TheSportsDBTVEventsResponse,
+  TheSportsDBTVHighlight,
+  TheSportsDBTVHighlightsResponse,
+  TheSportsDBTableLookupResponse,
+  TheSportsDBTableRow,
+  TheSportsDBTeam,
+  TheSportsDBTeamListResponse,
+  TheSportsDBTeamLookupResponse,
+  TheSportsDBTeamSearchResponse,
+  TheSportsDBTeamsResponse,
+  TheSportsDBTimeline,
+  TheSportsDBTimelineResponse,
+  TheSportsDBTvEvent,
+  TheSportsDBTvEventResponse,
+  TheSportsDBV2EventBroadcast,
+  TheSportsDBV2EventBroadcastResponse,
+  TheSportsDBV2EventLineup,
+  TheSportsDBV2EventLineupResponse,
+  TheSportsDBV2EventLookup,
+  TheSportsDBV2EventLookupResponse,
+  TheSportsDBV2EventResult,
+  TheSportsDBV2EventResultsResponse,
+  TheSportsDBV2EventStatistic,
+  TheSportsDBV2EventStatisticsResponse,
+  TheSportsDBV2EventTimeline,
+  TheSportsDBV2EventTimelineResponse,
+  TheSportsDBV2FormerTeam,
+  TheSportsDBV2FormerTeamsResponse,
+  TheSportsDBV2League,
+  TheSportsDBV2LeagueLookupResponse,
+  TheSportsDBV2PlayerCareerHistory,
+  TheSportsDBV2PlayerCareerHistoryResponse,
+  TheSportsDBV2PlayerHonour,
+  TheSportsDBV2PlayerHonourLookupResponse,
+  TheSportsDBV2PlayerLookup,
+  TheSportsDBV2PlayerLookupResponse,
+  TheSportsDBV2PlayerMilestone,
+  TheSportsDBV2PlayerMilestonesResponse,
+  TheSportsDBV2PlayerResult,
+  TheSportsDBV2PlayerResultsResponse,
+  TheSportsDBV2PlayerStatistic,
+  TheSportsDBV2PlayerStatsResponse,
+  TheSportsDBV2TeamEquipment,
+  TheSportsDBV2TeamEquipmentsResponse,
+  TheSportsDBV2TeamInfo,
+  TheSportsDBV2TeamInfoResponse,
+  TheSportsDBV2Venue,
+  TheSportsDBV2VenueResponse,
+  TheSportsDBVenue,
+  TheSportsDBVenueLookupResponse,
+  TheSportsDBVenueSearchResponse,
+  TheSportsDBVenuesResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -348,7 +523,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getallsports
      */
     allSports: {
-      (signal?: AbortSignal): Promise<Json | string>;
+      (signal?: AbortSignal): Promise<TheSportsDBSportsResponse>;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -357,14 +532,14 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getallcountries
      */
     allCountries: {
-      (signal?: AbortSignal): Promise<Json | string>;
+      (signal?: AbortSignal): Promise<TheSportsDBCountriesResponse>;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/all_leagues.php`
      * @see https://www.thesportsdb.com/docs_api_guide#v1-list
      */
     allLeagues: {
-      (signal?: AbortSignal): Promise<Json | string>;
+      (signal?: AbortSignal): Promise<TheSportsDBLeaguesResponse>;
     };
     lookup: {
       /**
@@ -372,7 +547,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide
        */
       league: {
-        (request: V1LookupLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupLeagueRequest>;
       };
@@ -381,7 +556,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide
        */
       table: {
-        (request: V1LookupTableRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupTableRequest, signal?: AbortSignal): Promise<TheSportsDBTableLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupTableRequest>;
       };
@@ -390,7 +565,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide
        */
       team: {
-        (request: V1LookupTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupTeamRequest>;
       };
@@ -399,7 +574,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide
        */
       equipment: {
-        (request: V1LookupEquipmentRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBEquipmentLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupEquipmentRequest>;
       };
@@ -408,7 +583,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide
        */
       venue: {
-        (request: V1LookupVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupVenueRequest>;
       };
@@ -418,7 +593,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-list
      */
     searchAllLeagues: {
-      (request: V1SearchAllLeaguesRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SearchAllLeaguesRequest, signal?: AbortSignal): Promise<TheSportsDBSearchAllLeaguesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchAllLeaguesRequest>;
     };
@@ -427,7 +602,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-list
      */
     searchAllSeasons: {
-      (request: V1SearchAllSeasonsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SearchAllSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchAllSeasonsRequest>;
     };
@@ -436,7 +611,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-list
      */
     searchAllTeams: {
-      (request?: V1SearchAllTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request?: V1SearchAllTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchAllTeamsRequest>;
     };
@@ -445,7 +620,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-list
      */
     lookupAllPlayers: {
-      (request: V1LookupAllPlayersRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupAllPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupAllPlayersRequest>;
     };
@@ -454,7 +629,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getteambyname
      */
     searchTeams: {
-      (request: V1SearchTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SearchTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchTeamsRequest>;
       /** A recorded example. */
@@ -465,7 +640,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-search
      */
     searchEvents: {
-      (request: V1SearchEventsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SearchEventsRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchEventsRequest>;
     };
@@ -474,7 +649,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-search
      */
     searchFilename: {
-      (request: V1SearchFilenameRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SearchFilenameRequest, signal?: AbortSignal): Promise<TheSportsDBFilenameSearchResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchFilenameRequest>;
     };
@@ -483,7 +658,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getplayerbyname
      */
     searchPlayers: {
-      (request: V1SearchPlayersRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SearchPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchPlayersRequest>;
     };
@@ -492,7 +667,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getvenuebyname
      */
     searchVenues: {
-      (request: V1SearchVenuesRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1SearchVenuesRequest, signal?: AbortSignal): Promise<TheSportsDBVenuesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1SearchVenuesRequest>;
     };
@@ -501,7 +676,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
      */
     eventsnext: {
-      (request: V1EventsnextRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventsnextRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventsnextRequest>;
     };
@@ -510,7 +685,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
      */
     eventslast: {
-      (request: V1EventslastRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventslastRequest, signal?: AbortSignal): Promise<TheSportsDBResultsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventslastRequest>;
     };
@@ -519,7 +694,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
      */
     eventsnextleague: {
-      (request: V1EventsnextleagueRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventsnextleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventsnextleagueRequest>;
     };
@@ -528,7 +703,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
      */
     eventspastleague: {
-      (request: V1EventspastleagueRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventspastleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventspastleagueRequest>;
     };
@@ -537,7 +712,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
      */
     eventsday: {
-      (request: V1EventsdayRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventsdayRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventsdayRequest>;
     };
@@ -546,7 +721,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
      */
     eventsseason: {
-      (request: V1EventsseasonRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventsseasonRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventsseasonRequest>;
     };
@@ -555,7 +730,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
      */
     eventstv: {
-      (request?: V1EventstvRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request?: V1EventstvRequest, signal?: AbortSignal): Promise<TheSportsDBTVEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventstvRequest>;
       /** A recorded example. */
@@ -566,7 +741,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-video
      */
     eventshighlights: {
-      (request: V1EventshighlightsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventshighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBTVHighlightsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventshighlightsRequest>;
     };
@@ -575,7 +750,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getplayerbyid
      */
     lookupplayer: {
-      (request: V1LookupplayerRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupplayerRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupplayerRequest>;
     };
@@ -584,7 +759,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/gethonourbyid
      */
     lookuphonours: {
-      (request: V1LookuphonoursRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookuphonoursRequest, signal?: AbortSignal): Promise<TheSportsDBLookupHonoursResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookuphonoursRequest>;
     };
@@ -593,7 +768,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getformerteamsbyplayerid
      */
     lookupformerteams: {
-      (request: V1LookupformerteamsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupformerteamsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupFormerTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupformerteamsRequest>;
     };
@@ -602,7 +777,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getmilestonesbyplayerid
      */
     lookupmilestones: {
-      (request: V1LookupmilestonesRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupmilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBLookupMilestonesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupmilestonesRequest>;
     };
@@ -611,7 +786,7 @@ export type TheSportsDBProvider = {
      * @see https://thedatadb.readme.io/reference/getcontractsbyplayerid
      */
     lookupcontracts: {
-      (request: V1LookupcontractsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupcontractsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupContractsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupcontractsRequest>;
     };
@@ -620,7 +795,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide
      */
     playerresults: {
-      (request: V1PlayerresultsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1PlayerresultsRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerResultsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1PlayerresultsRequest>;
     };
@@ -629,7 +804,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide
      */
     lookupplayerstats: {
-      (request: V1LookupplayerstatsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupplayerstatsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerStatsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupplayerstatsRequest>;
     };
@@ -638,7 +813,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
      */
     lookupEvent: {
-      (request: V1LookupEventRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupEventRequest>;
     };
@@ -647,7 +822,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
      */
     eventResults: {
-      (request: V1EventResultsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1EventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBEventResultsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1EventResultsRequest>;
     };
@@ -656,7 +831,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
      */
     lookupLineup: {
-      (request: V1LookupLineupRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupLineupRequest, signal?: AbortSignal): Promise<TheSportsDBLineupResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupLineupRequest>;
     };
@@ -665,7 +840,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
      */
     lookupTimeline: {
-      (request: V1LookupTimelineRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBTimelineResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupTimelineRequest>;
     };
@@ -674,7 +849,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
      */
     lookupEventStats: {
-      (request: V1LookupEventStatsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBEventStatsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupEventStatsRequest>;
     };
@@ -683,7 +858,7 @@ export type TheSportsDBProvider = {
      * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
      */
     lookupTv: {
-      (request: V1LookupTvRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: V1LookupTvRequest, signal?: AbortSignal): Promise<TheSportsDBTvEventResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1LookupTvRequest>;
     };
@@ -695,7 +870,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       league: {
-        (request: V2LookupLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBV2LeagueLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupLeagueRequest>;
       };
@@ -704,7 +879,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       team: {
-        (request: V2LookupTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamInfoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupTeamRequest>;
       };
@@ -713,7 +888,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       teamEquipment: {
-        (request: V2LookupTeamEquipmentRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupTeamEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamEquipmentsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupTeamEquipmentRequest>;
       };
@@ -722,7 +897,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       player: {
-        (request: V2LookupPlayerRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupPlayerRequest>;
       };
@@ -731,7 +906,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       playerContracts: {
-        (request: V2LookupPlayerContractsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupPlayerContractsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerCareerHistoryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupPlayerContractsRequest>;
       };
@@ -740,7 +915,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       playerResults: {
-        (request: V2LookupPlayerResultsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupPlayerResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupPlayerResultsRequest>;
       };
@@ -749,7 +924,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       playerHonours: {
-        (request: V2LookupPlayerHonoursRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupPlayerHonoursRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerHonourLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupPlayerHonoursRequest>;
       };
@@ -758,7 +933,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       playerMilestones: {
-        (request: V2LookupPlayerMilestonesRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupPlayerMilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerMilestonesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupPlayerMilestonesRequest>;
       };
@@ -767,7 +942,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       playerTeams: {
-        (request: V2LookupPlayerTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupPlayerTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBV2FormerTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupPlayerTeamsRequest>;
       };
@@ -776,7 +951,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       playerStats: {
-        (request: V2LookupPlayerStatsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupPlayerStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupPlayerStatsRequest>;
       };
@@ -785,7 +960,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       event: {
-        (request: V2LookupEventRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupEventRequest>;
       };
@@ -794,7 +969,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       eventLineup: {
-        (request: V2LookupEventLineupRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupEventLineupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLineupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupEventLineupRequest>;
       };
@@ -803,7 +978,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       eventResults: {
-        (request: V2LookupEventResultsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupEventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupEventResultsRequest>;
       };
@@ -812,7 +987,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       eventStats: {
-        (request: V2LookupEventStatsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventStatisticsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupEventStatsRequest>;
       };
@@ -821,7 +996,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       eventTimeline: {
-        (request: V2LookupEventTimelineRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupEventTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventTimelineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupEventTimelineRequest>;
       };
@@ -830,7 +1005,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       eventTv: {
-        (request: V2LookupEventTvRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupEventTvRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventBroadcastResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupEventTvRequest>;
       };
@@ -839,7 +1014,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       eventHighlights: {
-        (request: V2LookupEventHighlightsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupEventHighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupEventHighlightsRequest>;
       };
@@ -848,7 +1023,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
        */
       venue: {
-        (request: V2LookupVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBV2VenueResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LookupVenueRequest>;
       };
@@ -860,7 +1035,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         league: {
-          (request: V2ScheduleNextLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ScheduleNextLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ScheduleNextLeagueRequest>;
           /** A recorded example. */
@@ -871,7 +1046,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         team: {
-          (request: V2ScheduleNextTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ScheduleNextTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ScheduleNextTeamRequest>;
         };
@@ -880,7 +1055,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         venue: {
-          (request: V2ScheduleNextVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ScheduleNextVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ScheduleNextVenueRequest>;
         };
@@ -891,7 +1066,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         league: {
-          (request: V2SchedulePreviousLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SchedulePreviousLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SchedulePreviousLeagueRequest>;
         };
@@ -900,7 +1075,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         team: {
-          (request: V2SchedulePreviousTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SchedulePreviousTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SchedulePreviousTeamRequest>;
         };
@@ -909,7 +1084,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         venue: {
-          (request: V2SchedulePreviousVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SchedulePreviousVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SchedulePreviousVenueRequest>;
         };
@@ -920,7 +1095,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         team: {
-          (request: V2ScheduleFullTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ScheduleFullTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ScheduleFullTeamRequest>;
         };
@@ -930,7 +1105,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
        */
       league: {
-        (request: V2ScheduleLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2ScheduleLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2ScheduleLeagueRequest>;
       };
@@ -941,7 +1116,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-livescores
        */
       bySport: {
-        (request: V2LivescoreBySportRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LivescoreBySportRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LivescoreBySportRequest>;
         /** A recorded example. */
@@ -952,7 +1127,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-livescores
        */
       byLeague: {
-        (request: V2LivescoreByLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2LivescoreByLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2LivescoreByLeagueRequest>;
       };
@@ -961,7 +1136,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-livescores
        */
       all: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
       };
     };
     search: {
@@ -970,7 +1145,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-search
        */
       league: {
-        (request: V2SearchLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2SearchLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2SearchLeagueRequest>;
       };
@@ -979,7 +1154,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-search
        */
       team: {
-        (request: V2SearchTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2SearchTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2SearchTeamRequest>;
         /** A recorded example. */
@@ -990,7 +1165,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-search
        */
       player: {
-        (request: V2SearchPlayerRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2SearchPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2SearchPlayerRequest>;
       };
@@ -999,7 +1174,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-search
        */
       event: {
-        (request: V2SearchEventRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2SearchEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2SearchEventRequest>;
       };
@@ -1008,7 +1183,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-search
        */
       venue: {
-        (request: V2SearchVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2SearchVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2SearchVenueRequest>;
       };
@@ -1019,21 +1194,21 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-all
        */
       countries: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<TheSportsDBCountryLookupResponse>;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/all/sports`
        * @see https://www.thesportsdb.com/docs_api_guide#v2-all
        */
       sports: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<TheSportsDBSportListResponse>;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/all/leagues`
        * @see https://www.thesportsdb.com/docs_api_guide#v2-all
        */
       leagues: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<TheSportsDBLeagueListResponse>;
       };
     };
     list: {
@@ -1042,7 +1217,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-list
        */
       teams: {
-        (request: V2ListTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2ListTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2ListTeamsRequest>;
       };
@@ -1051,7 +1226,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-list
        */
       seasons: {
-        (request: V2ListSeasonsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2ListSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2ListSeasonsRequest>;
       };
@@ -1060,7 +1235,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-list
        */
       seasonposters: {
-        (request: V2ListSeasonpostersRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2ListSeasonpostersRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonPosterListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2ListSeasonpostersRequest>;
       };
@@ -1069,7 +1244,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v2-list
        */
       players: {
-        (request: V2ListPlayersRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V2ListPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V2ListPlayersRequest>;
       };
@@ -1081,7 +1256,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
          */
         day: {
-          (request: V2FilterTvDayRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2FilterTvDayRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2FilterTvDayRequest>;
         };
@@ -1090,7 +1265,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
          */
         country: {
-          (request: V2FilterTvCountryRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2FilterTvCountryRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2FilterTvCountryRequest>;
         };
@@ -1099,7 +1274,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
          */
         sport: {
-          (request: V2FilterTvSportRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2FilterTvSportRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2FilterTvSportRequest>;
         };
@@ -1108,7 +1283,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
          */
         channel: {
-          (request: V2FilterTvChannelRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2FilterTvChannelRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2FilterTvChannelRequest>;
         };
@@ -1117,7 +1292,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
          */
         channelid: {
-          (request: V2FilterTvChannelidRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2FilterTvChannelidRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2FilterTvChannelidRequest>;
         };
@@ -1131,7 +1306,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getallsports
        */
       allSports: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<TheSportsDBSportsResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1140,14 +1315,14 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getallcountries
        */
       allCountries: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<TheSportsDBCountriesResponse>;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/all_leagues.php`
        * @see https://www.thesportsdb.com/docs_api_guide#v1-list
        */
       allLeagues: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<TheSportsDBLeaguesResponse>;
       };
       lookup: {
         /**
@@ -1155,7 +1330,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide
          */
         league: {
-          (request: V1LookupLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V1LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1LookupLeagueRequest>;
         };
@@ -1164,7 +1339,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide
          */
         table: {
-          (request: V1LookupTableRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V1LookupTableRequest, signal?: AbortSignal): Promise<TheSportsDBTableLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1LookupTableRequest>;
         };
@@ -1173,7 +1348,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide
          */
         team: {
-          (request: V1LookupTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V1LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1LookupTeamRequest>;
         };
@@ -1182,7 +1357,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide
          */
         equipment: {
-          (request: V1LookupEquipmentRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V1LookupEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBEquipmentLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1LookupEquipmentRequest>;
         };
@@ -1191,7 +1366,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide
          */
         venue: {
-          (request: V1LookupVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V1LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1LookupVenueRequest>;
         };
@@ -1201,7 +1376,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-list
        */
       searchAllLeagues: {
-        (request: V1SearchAllLeaguesRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1SearchAllLeaguesRequest, signal?: AbortSignal): Promise<TheSportsDBSearchAllLeaguesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchAllLeaguesRequest>;
       };
@@ -1210,7 +1385,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-list
        */
       searchAllSeasons: {
-        (request: V1SearchAllSeasonsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1SearchAllSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchAllSeasonsRequest>;
       };
@@ -1219,7 +1394,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-list
        */
       searchAllTeams: {
-        (request?: V1SearchAllTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request?: V1SearchAllTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchAllTeamsRequest>;
       };
@@ -1228,7 +1403,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-list
        */
       lookupAllPlayers: {
-        (request: V1LookupAllPlayersRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupAllPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupAllPlayersRequest>;
       };
@@ -1237,7 +1412,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getteambyname
        */
       searchTeams: {
-        (request: V1SearchTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1SearchTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchTeamsRequest>;
         /** A recorded example. */
@@ -1248,7 +1423,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-search
        */
       searchEvents: {
-        (request: V1SearchEventsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1SearchEventsRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchEventsRequest>;
       };
@@ -1257,7 +1432,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-search
        */
       searchFilename: {
-        (request: V1SearchFilenameRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1SearchFilenameRequest, signal?: AbortSignal): Promise<TheSportsDBFilenameSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchFilenameRequest>;
       };
@@ -1266,7 +1441,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getplayerbyname
        */
       searchPlayers: {
-        (request: V1SearchPlayersRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1SearchPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchPlayersRequest>;
       };
@@ -1275,7 +1450,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getvenuebyname
        */
       searchVenues: {
-        (request: V1SearchVenuesRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1SearchVenuesRequest, signal?: AbortSignal): Promise<TheSportsDBVenuesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SearchVenuesRequest>;
       };
@@ -1284,7 +1459,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
        */
       eventsnext: {
-        (request: V1EventsnextRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventsnextRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventsnextRequest>;
       };
@@ -1293,7 +1468,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
        */
       eventslast: {
-        (request: V1EventslastRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventslastRequest, signal?: AbortSignal): Promise<TheSportsDBResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventslastRequest>;
       };
@@ -1302,7 +1477,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
        */
       eventsnextleague: {
-        (request: V1EventsnextleagueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventsnextleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventsnextleagueRequest>;
       };
@@ -1311,7 +1486,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
        */
       eventspastleague: {
-        (request: V1EventspastleagueRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventspastleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventspastleagueRequest>;
       };
@@ -1320,7 +1495,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
        */
       eventsday: {
-        (request: V1EventsdayRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventsdayRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventsdayRequest>;
       };
@@ -1329,7 +1504,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
        */
       eventsseason: {
-        (request: V1EventsseasonRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventsseasonRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventsseasonRequest>;
       };
@@ -1338,7 +1513,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-schedule
        */
       eventstv: {
-        (request?: V1EventstvRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request?: V1EventstvRequest, signal?: AbortSignal): Promise<TheSportsDBTVEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventstvRequest>;
         /** A recorded example. */
@@ -1349,7 +1524,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-video
        */
       eventshighlights: {
-        (request: V1EventshighlightsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventshighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBTVHighlightsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventshighlightsRequest>;
       };
@@ -1358,7 +1533,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getplayerbyid
        */
       lookupplayer: {
-        (request: V1LookupplayerRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupplayerRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupplayerRequest>;
       };
@@ -1367,7 +1542,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/gethonourbyid
        */
       lookuphonours: {
-        (request: V1LookuphonoursRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookuphonoursRequest, signal?: AbortSignal): Promise<TheSportsDBLookupHonoursResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookuphonoursRequest>;
       };
@@ -1376,7 +1551,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getformerteamsbyplayerid
        */
       lookupformerteams: {
-        (request: V1LookupformerteamsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupformerteamsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupFormerTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupformerteamsRequest>;
       };
@@ -1385,7 +1560,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getmilestonesbyplayerid
        */
       lookupmilestones: {
-        (request: V1LookupmilestonesRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupmilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBLookupMilestonesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupmilestonesRequest>;
       };
@@ -1394,7 +1569,7 @@ export type TheSportsDBProvider = {
        * @see https://thedatadb.readme.io/reference/getcontractsbyplayerid
        */
       lookupcontracts: {
-        (request: V1LookupcontractsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupcontractsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupContractsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupcontractsRequest>;
       };
@@ -1403,7 +1578,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide
        */
       playerresults: {
-        (request: V1PlayerresultsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1PlayerresultsRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1PlayerresultsRequest>;
       };
@@ -1412,7 +1587,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide
        */
       lookupplayerstats: {
-        (request: V1LookupplayerstatsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupplayerstatsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupplayerstatsRequest>;
       };
@@ -1421,7 +1596,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
        */
       lookupEvent: {
-        (request: V1LookupEventRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupEventRequest>;
       };
@@ -1430,7 +1605,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
        */
       eventResults: {
-        (request: V1EventResultsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1EventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBEventResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1EventResultsRequest>;
       };
@@ -1439,7 +1614,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
        */
       lookupLineup: {
-        (request: V1LookupLineupRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupLineupRequest, signal?: AbortSignal): Promise<TheSportsDBLineupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupLineupRequest>;
       };
@@ -1448,7 +1623,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
        */
       lookupTimeline: {
-        (request: V1LookupTimelineRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBTimelineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupTimelineRequest>;
       };
@@ -1457,7 +1632,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
        */
       lookupEventStats: {
-        (request: V1LookupEventStatsRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBEventStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupEventStatsRequest>;
       };
@@ -1466,7 +1641,7 @@ export type TheSportsDBProvider = {
        * @see https://www.thesportsdb.com/docs_api_guide#v1-lookup
        */
       lookupTv: {
-        (request: V1LookupTvRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: V1LookupTvRequest, signal?: AbortSignal): Promise<TheSportsDBTvEventResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1LookupTvRequest>;
       };
@@ -1478,7 +1653,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         league: {
-          (request: V2LookupLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBV2LeagueLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupLeagueRequest>;
         };
@@ -1487,7 +1662,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         team: {
-          (request: V2LookupTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamInfoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupTeamRequest>;
         };
@@ -1496,7 +1671,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         teamEquipment: {
-          (request: V2LookupTeamEquipmentRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupTeamEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamEquipmentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupTeamEquipmentRequest>;
         };
@@ -1505,7 +1680,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         player: {
-          (request: V2LookupPlayerRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupPlayerRequest>;
         };
@@ -1514,7 +1689,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         playerContracts: {
-          (request: V2LookupPlayerContractsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupPlayerContractsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerCareerHistoryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupPlayerContractsRequest>;
         };
@@ -1523,7 +1698,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         playerResults: {
-          (request: V2LookupPlayerResultsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupPlayerResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerResultsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupPlayerResultsRequest>;
         };
@@ -1532,7 +1707,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         playerHonours: {
-          (request: V2LookupPlayerHonoursRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupPlayerHonoursRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerHonourLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupPlayerHonoursRequest>;
         };
@@ -1541,7 +1716,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         playerMilestones: {
-          (request: V2LookupPlayerMilestonesRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupPlayerMilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerMilestonesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupPlayerMilestonesRequest>;
         };
@@ -1550,7 +1725,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         playerTeams: {
-          (request: V2LookupPlayerTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupPlayerTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBV2FormerTeamsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupPlayerTeamsRequest>;
         };
@@ -1559,7 +1734,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         playerStats: {
-          (request: V2LookupPlayerStatsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupPlayerStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerStatsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupPlayerStatsRequest>;
         };
@@ -1568,7 +1743,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         event: {
-          (request: V2LookupEventRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupEventRequest>;
         };
@@ -1577,7 +1752,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         eventLineup: {
-          (request: V2LookupEventLineupRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupEventLineupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLineupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupEventLineupRequest>;
         };
@@ -1586,7 +1761,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         eventResults: {
-          (request: V2LookupEventResultsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupEventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventResultsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupEventResultsRequest>;
         };
@@ -1595,7 +1770,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         eventStats: {
-          (request: V2LookupEventStatsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventStatisticsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupEventStatsRequest>;
         };
@@ -1604,7 +1779,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         eventTimeline: {
-          (request: V2LookupEventTimelineRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupEventTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventTimelineResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupEventTimelineRequest>;
         };
@@ -1613,7 +1788,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         eventTv: {
-          (request: V2LookupEventTvRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupEventTvRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventBroadcastResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupEventTvRequest>;
         };
@@ -1622,7 +1797,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         eventHighlights: {
-          (request: V2LookupEventHighlightsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupEventHighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupEventHighlightsRequest>;
         };
@@ -1631,7 +1806,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-lookup
          */
         venue: {
-          (request: V2LookupVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBV2VenueResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LookupVenueRequest>;
         };
@@ -1643,7 +1818,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
            */
           league: {
-            (request: V2ScheduleNextLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2ScheduleNextLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2ScheduleNextLeagueRequest>;
             /** A recorded example. */
@@ -1654,7 +1829,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
            */
           team: {
-            (request: V2ScheduleNextTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2ScheduleNextTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2ScheduleNextTeamRequest>;
           };
@@ -1663,7 +1838,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
            */
           venue: {
-            (request: V2ScheduleNextVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2ScheduleNextVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2ScheduleNextVenueRequest>;
           };
@@ -1674,7 +1849,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
            */
           league: {
-            (request: V2SchedulePreviousLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2SchedulePreviousLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2SchedulePreviousLeagueRequest>;
           };
@@ -1683,7 +1858,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
            */
           team: {
-            (request: V2SchedulePreviousTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2SchedulePreviousTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2SchedulePreviousTeamRequest>;
           };
@@ -1692,7 +1867,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
            */
           venue: {
-            (request: V2SchedulePreviousVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2SchedulePreviousVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2SchedulePreviousVenueRequest>;
           };
@@ -1703,7 +1878,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
            */
           team: {
-            (request: V2ScheduleFullTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2ScheduleFullTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2ScheduleFullTeamRequest>;
           };
@@ -1713,7 +1888,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-schedule
          */
         league: {
-          (request: V2ScheduleLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ScheduleLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ScheduleLeagueRequest>;
         };
@@ -1724,7 +1899,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-livescores
          */
         bySport: {
-          (request: V2LivescoreBySportRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LivescoreBySportRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LivescoreBySportRequest>;
           /** A recorded example. */
@@ -1735,7 +1910,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-livescores
          */
         byLeague: {
-          (request: V2LivescoreByLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2LivescoreByLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2LivescoreByLeagueRequest>;
         };
@@ -1744,7 +1919,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-livescores
          */
         all: {
-          (signal?: AbortSignal): Promise<Json | string>;
+          (signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
         };
       };
       search: {
@@ -1753,7 +1928,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-search
          */
         league: {
-          (request: V2SearchLeagueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SearchLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SearchLeagueRequest>;
         };
@@ -1762,7 +1937,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-search
          */
         team: {
-          (request: V2SearchTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SearchTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SearchTeamRequest>;
           /** A recorded example. */
@@ -1773,7 +1948,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-search
          */
         player: {
-          (request: V2SearchPlayerRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SearchPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SearchPlayerRequest>;
         };
@@ -1782,7 +1957,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-search
          */
         event: {
-          (request: V2SearchEventRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SearchEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SearchEventRequest>;
         };
@@ -1791,7 +1966,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-search
          */
         venue: {
-          (request: V2SearchVenueRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2SearchVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2SearchVenueRequest>;
         };
@@ -1802,21 +1977,21 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-all
          */
         countries: {
-          (signal?: AbortSignal): Promise<Json | string>;
+          (signal?: AbortSignal): Promise<TheSportsDBCountryLookupResponse>;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/all/sports`
          * @see https://www.thesportsdb.com/docs_api_guide#v2-all
          */
         sports: {
-          (signal?: AbortSignal): Promise<Json | string>;
+          (signal?: AbortSignal): Promise<TheSportsDBSportListResponse>;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/all/leagues`
          * @see https://www.thesportsdb.com/docs_api_guide#v2-all
          */
         leagues: {
-          (signal?: AbortSignal): Promise<Json | string>;
+          (signal?: AbortSignal): Promise<TheSportsDBLeagueListResponse>;
         };
       };
       list: {
@@ -1825,7 +2000,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-list
          */
         teams: {
-          (request: V2ListTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ListTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ListTeamsRequest>;
         };
@@ -1834,7 +2009,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-list
          */
         seasons: {
-          (request: V2ListSeasonsRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ListSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ListSeasonsRequest>;
         };
@@ -1843,7 +2018,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-list
          */
         seasonposters: {
-          (request: V2ListSeasonpostersRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ListSeasonpostersRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonPosterListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ListSeasonpostersRequest>;
         };
@@ -1852,7 +2027,7 @@ export type TheSportsDBProvider = {
          * @see https://www.thesportsdb.com/docs_api_guide#v2-list
          */
         players: {
-          (request: V2ListPlayersRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: V2ListPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2ListPlayersRequest>;
         };
@@ -1864,7 +2039,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
            */
           day: {
-            (request: V2FilterTvDayRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2FilterTvDayRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2FilterTvDayRequest>;
           };
@@ -1873,7 +2048,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
            */
           country: {
-            (request: V2FilterTvCountryRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2FilterTvCountryRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2FilterTvCountryRequest>;
           };
@@ -1882,7 +2057,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
            */
           sport: {
-            (request: V2FilterTvSportRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2FilterTvSportRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2FilterTvSportRequest>;
           };
@@ -1891,7 +2066,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
            */
           channel: {
-            (request: V2FilterTvChannelRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2FilterTvChannelRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2FilterTvChannelRequest>;
           };
@@ -1900,7 +2075,7 @@ export type TheSportsDBProvider = {
            * @see https://www.thesportsdb.com/docs_api_guide#v2-filter
            */
           channelid: {
-            (request: V2FilterTvChannelidRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: V2FilterTvChannelidRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2FilterTvChannelidRequest>;
           };

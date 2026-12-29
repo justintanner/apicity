@@ -11,6 +11,32 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  OmkarFeedExploreCategoriesResponse,
+  OmkarFeedExploreResponse,
+  OmkarFeedTrendingResponse,
+} from "./answers.js";
+export type {
+  OmkarAnchor,
+  OmkarAuthor,
+  OmkarAuthorStats,
+  OmkarEffect,
+  OmkarExploreCategoryItem,
+  OmkarFeedExploreCategoriesResponse,
+  OmkarFeedExploreResponse,
+  OmkarFeedTrendingResponse,
+  OmkarHashtag,
+  OmkarImage,
+  OmkarLocation,
+  OmkarMention,
+  OmkarMusic,
+  OmkarMusicStreamingLink,
+  OmkarSubtitle,
+  OmkarVideo,
+  OmkarVideoMedia,
+  OmkarVideoQuality,
+  OmkarVideoStats,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -55,7 +81,7 @@ export type OmkarProvider = {
      * @see https://www.omkar.cloud/tools/tiktok-scraper/trending-feed
      */
     trending: {
-      (request?: FeedTrendingRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: FeedTrendingRequest, signal?: AbortSignal): Promise<OmkarFeedTrendingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FeedTrendingRequest>;
       /** A recorded example. */
@@ -66,7 +92,7 @@ export type OmkarProvider = {
      * @see https://www.omkar.cloud/tools/tiktok-scraper/explore-feed
      */
     explore: {
-      (request?: FeedExploreRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: FeedExploreRequest, signal?: AbortSignal): Promise<OmkarFeedExploreResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FeedExploreRequest>;
       /** A recorded example. */
@@ -77,7 +103,7 @@ export type OmkarProvider = {
        * @see https://www.omkar.cloud/tools/tiktok-scraper/explore-categories
        */
       categories: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<OmkarFeedExploreCategoriesResponse>;
         /** A recorded example. */
         readonly example: Json;
       };

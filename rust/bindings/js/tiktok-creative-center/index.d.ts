@@ -11,6 +11,22 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  TiktokCreativeCenterGetTopContentsListResponse,
+  TiktokCreativeCenterGetTopContentsOverviewResponse,
+} from "./answers.js";
+export type {
+  TiktokCreativeCenterAuthorInfo,
+  TiktokCreativeCenterAuthorMetrics,
+  TiktokCreativeCenterBaseResp,
+  TiktokCreativeCenterCover,
+  TiktokCreativeCenterEntity,
+  TiktokCreativeCenterGetTopContentsListResponse,
+  TiktokCreativeCenterGetTopContentsOverviewResponse,
+  TiktokCreativeCenterItemInfo,
+  TiktokCreativeCenterItemMetrics,
+  TiktokCreativeCenterPagination,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -53,7 +69,7 @@ export type TiktokCreativeCenterProvider = {
          * @see https://ads.tiktok.com/creative/creativeCenter/trends/video
          */
         creativeCenterGetTopContentsList: {
-          (request: AdsCreativeOneReportCreativeCenterGetTopContentsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request: AdsCreativeOneReportCreativeCenterGetTopContentsListRequest, signal?: AbortSignal): Promise<TiktokCreativeCenterGetTopContentsListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<AdsCreativeOneReportCreativeCenterGetTopContentsListRequest>;
           /** A recorded example. */
@@ -64,7 +80,7 @@ export type TiktokCreativeCenterProvider = {
          * @see https://ads.tiktok.com/creative/creativeCenter/trends/video
          */
         getTopContentsOverview: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<TiktokCreativeCenterGetTopContentsOverviewResponse>;
           /** A recorded example. */
           readonly example: Json;
         };

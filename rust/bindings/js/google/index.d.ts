@@ -15,6 +15,35 @@ import type {
   GoogleBidiGenerateContentSessionOptions,
 } from "./realtime.js";
 import type * as zod from "./zod.js";
+import type {
+  GoogleCountTokensResponse,
+  GoogleGenerateContentResponse,
+  GoogleInteractionResponse,
+  GoogleLongRunningOperation,
+  GoogleRetrieveUserQuotaResponse,
+  GoogleRetrieveUserQuotaSummaryResponse,
+} from "./answers.js";
+export type {
+  GoogleCandidate,
+  GoogleContent,
+  GoogleCountTokensResponse,
+  GoogleGenerateContentResponse,
+  GoogleInteractionModalityTokens,
+  GoogleInteractionResponse,
+  GoogleInteractionUsage,
+  GoogleLongRunningOperation,
+  GoogleModalityTokenCount,
+  GoogleOperationError,
+  GooglePromptFeedback,
+  GoogleQuotaBucket,
+  GoogleQuotaGroup,
+  GoogleQuotaSummaryBucket,
+  GoogleRetrieveUserQuotaResponse,
+  GoogleRetrieveUserQuotaSummaryResponse,
+  GoogleUsageMetadata,
+  GoogleVeoGeneratedVideo,
+  GoogleVeoOperationResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -179,7 +208,7 @@ export type GoogleProvider = {
            * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/express-mode/rest/v1/publishers.models/countTokens
            */
           countTokens: {
-            (model: string, request?: V1PublishersGoogleModelsCountTokensRequest, signal?: AbortSignal): Promise<Json>;
+            (model: string, request?: V1PublishersGoogleModelsCountTokensRequest, signal?: AbortSignal): Promise<GoogleCountTokensResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1PublishersGoogleModelsCountTokensRequest>;
             /** A recorded example. */
@@ -190,7 +219,7 @@ export type GoogleProvider = {
            * @see https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/express-mode/rest/v1/publishers.models/generateContent
            */
           generateContent: {
-            (model: string, request: V1PublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<Json>;
+            (model: string, request: V1PublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1PublishersGoogleModelsGenerateContentRequest>;
             /** A recorded example. */
@@ -210,7 +239,7 @@ export type GoogleProvider = {
                  * @see https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent
                  */
                 generateContent: {
-                  (project: string, model: string, request: V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<Json>;
+                  (project: string, model: string, request: V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
                   readonly schema: RequestSchema<V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest>;
                   /** A recorded example. */
@@ -224,7 +253,7 @@ export type GoogleProvider = {
            * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api
            */
           interactions: {
-            (project: string, request: V1ProjectsLocationsGlobalInteractionsRequest, signal?: AbortSignal): Promise<Json>;
+            (project: string, request: V1ProjectsLocationsGlobalInteractionsRequest, signal?: AbortSignal): Promise<GoogleInteractionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1ProjectsLocationsGlobalInteractionsRequest>;
             /** A recorded example. */
@@ -239,7 +268,7 @@ export type GoogleProvider = {
                * @see https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent
                */
               generateContent: {
-                (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<Json>;
+                (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest>;
                 /** A recorded example. */
@@ -250,7 +279,7 @@ export type GoogleProvider = {
                * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text
                */
               predictLongRunning: {
-                (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest, signal?: AbortSignal): Promise<Json>;
+                (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest>;
                 /** A recorded example. */
@@ -261,7 +290,7 @@ export type GoogleProvider = {
                * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text
                */
               fetchPredictOperation: {
-                (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest, signal?: AbortSignal): Promise<Json>;
+                (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest>;
                 /** A recorded example. */
@@ -279,7 +308,7 @@ export type GoogleProvider = {
      * @see https://cloud.google.com/gemini/docs/quotas
      */
     retrieveUserQuota: {
-      (request?: V1internalRetrieveUserQuotaRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: V1internalRetrieveUserQuotaRequest, signal?: AbortSignal): Promise<GoogleRetrieveUserQuotaResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1internalRetrieveUserQuotaRequest>;
       /** A recorded example. */
@@ -290,7 +319,7 @@ export type GoogleProvider = {
      * @see https://cloud.google.com/gemini/docs/quotas
      */
     retrieveUserQuotaSummary: {
-      (request?: V1internalRetrieveUserQuotaSummaryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: V1internalRetrieveUserQuotaSummaryRequest, signal?: AbortSignal): Promise<GoogleRetrieveUserQuotaSummaryResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1internalRetrieveUserQuotaSummaryRequest>;
     };
@@ -305,7 +334,7 @@ export type GoogleProvider = {
              * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/express-mode/rest/v1/publishers.models/countTokens
              */
             countTokens: {
-              (model: string, request?: V1PublishersGoogleModelsCountTokensRequest, signal?: AbortSignal): Promise<Json>;
+              (model: string, request?: V1PublishersGoogleModelsCountTokensRequest, signal?: AbortSignal): Promise<GoogleCountTokensResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1PublishersGoogleModelsCountTokensRequest>;
               /** A recorded example. */
@@ -316,7 +345,7 @@ export type GoogleProvider = {
              * @see https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/express-mode/rest/v1/publishers.models/generateContent
              */
             generateContent: {
-              (model: string, request: V1PublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<Json>;
+              (model: string, request: V1PublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1PublishersGoogleModelsGenerateContentRequest>;
               /** A recorded example. */
@@ -336,7 +365,7 @@ export type GoogleProvider = {
                    * @see https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent
                    */
                   generateContent: {
-                    (project: string, model: string, request: V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<Json>;
+                    (project: string, model: string, request: V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                     /** The request schema: what a call takes, and `safeParse`. */
                     readonly schema: RequestSchema<V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest>;
                     /** A recorded example. */
@@ -350,7 +379,7 @@ export type GoogleProvider = {
              * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api
              */
             interactions: {
-              (project: string, request: V1ProjectsLocationsGlobalInteractionsRequest, signal?: AbortSignal): Promise<Json>;
+              (project: string, request: V1ProjectsLocationsGlobalInteractionsRequest, signal?: AbortSignal): Promise<GoogleInteractionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1ProjectsLocationsGlobalInteractionsRequest>;
               /** A recorded example. */
@@ -365,7 +394,7 @@ export type GoogleProvider = {
                  * @see https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent
                  */
                 generateContent: {
-                  (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<Json>;
+                  (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
                   readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest>;
                   /** A recorded example. */
@@ -376,7 +405,7 @@ export type GoogleProvider = {
                  * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text
                  */
                 predictLongRunning: {
-                  (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest, signal?: AbortSignal): Promise<Json>;
+                  (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                   /** The request schema: what a call takes, and `safeParse`. */
                   readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest>;
                   /** A recorded example. */
@@ -387,7 +416,7 @@ export type GoogleProvider = {
                  * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text
                  */
                 fetchPredictOperation: {
-                  (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest, signal?: AbortSignal): Promise<Json>;
+                  (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                   /** The request schema: what a call takes, and `safeParse`. */
                   readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest>;
                   /** A recorded example. */
@@ -410,7 +439,7 @@ export type GoogleProvider = {
              * @see https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api
              */
             interactions: {
-              (project: string, id: string, signal?: AbortSignal): Promise<Json>;
+              (project: string, id: string, signal?: AbortSignal): Promise<GoogleInteractionResponse>;
             };
           };
         };

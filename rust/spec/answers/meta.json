@@ -1,0 +1,12 @@
+{"answers":{
+"GET v25.container":[{"gives":"Promise<MetaContainerStatusResponse>"}],
+"POST v25.media":[{"gives":"Promise<MetaMediaCreateResponse>"}],
+"POST v25.mediaPublish":[{"gives":"Promise<MetaMediaPublishResponse>"}]
+},
+"types":{
+"MetaContainerStatusCode":"export type MetaContainerStatusCode = \"EXPIRED\" | \"ERROR\" | \"FINISHED\" | \"IN_PROGRESS\" | \"PUBLISHED\";",
+"MetaContainerStatusResponse":"export interface MetaContainerStatusResponse {\n  id: string;\n  status_code?: MetaContainerStatusCode;\n  status?: string;\n}",
+"MetaMediaCreateResponse":"export interface MetaMediaCreateResponse {\n  id: string;\n}",
+"MetaMediaPublishResponse":"export interface MetaMediaPublishResponse {\n  id: string;\n}"
+},
+"inner":[]}

@@ -11,6 +11,80 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  AnthropicBatch,
+  AnthropicBatchDeleteResponse,
+  AnthropicBatchListResponse,
+  AnthropicCountTokensResponse,
+  AnthropicFile,
+  AnthropicFileDeleteResponse,
+  AnthropicFileListResponse,
+  AnthropicMessageResponse,
+  AnthropicModel,
+  AnthropicModelListResponse,
+  AnthropicOauthUsageResponse,
+  AnthropicSkill,
+  AnthropicSkillDeleteResponse,
+  AnthropicSkillVersion,
+  AnthropicSkillVersionDeleteResponse,
+  AnthropicSkillVersionsListResponse,
+  AnthropicSkillsListResponse,
+  AnthropicStreamEvent,
+} from "./answers.js";
+export type {
+  AnthropicBatch,
+  AnthropicBatchDeleteResponse,
+  AnthropicBatchListResponse,
+  AnthropicBatchRequestCounts,
+  AnthropicContentBlock,
+  AnthropicCountTokensResponse,
+  AnthropicDocumentBlock,
+  AnthropicFile,
+  AnthropicFileBlock,
+  AnthropicFileDeleteResponse,
+  AnthropicFileListResponse,
+  AnthropicImageBlock,
+  AnthropicListResponse,
+  AnthropicMessageResponse,
+  AnthropicModel,
+  AnthropicModelCapabilities,
+  AnthropicModelListResponse,
+  AnthropicOauthUsageResponse,
+  AnthropicRedactedThinkingBlock,
+  AnthropicServerToolResultBlock,
+  AnthropicServerToolUseBlock,
+  AnthropicSkill,
+  AnthropicSkillDeleteResponse,
+  AnthropicSkillVersion,
+  AnthropicSkillVersionDeleteResponse,
+  AnthropicSkillVersionsListResponse,
+  AnthropicSkillsListResponse,
+  AnthropicStreamContentBlockDelta,
+  AnthropicStreamContentBlockStart,
+  AnthropicStreamContentBlockStop,
+  AnthropicStreamDelta,
+  AnthropicStreamError,
+  AnthropicStreamEvent,
+  AnthropicStreamInputJsonDelta,
+  AnthropicStreamMessageDelta,
+  AnthropicStreamMessageStart,
+  AnthropicStreamMessageStop,
+  AnthropicStreamPing,
+  AnthropicStreamSignatureDelta,
+  AnthropicStreamTextDelta,
+  AnthropicStreamThinkingDelta,
+  AnthropicTextBlock,
+  AnthropicThinkingBlock,
+  AnthropicToolResultBlock,
+  AnthropicToolUseBlock,
+  AnthropicUsage,
+  AnthropicUsageExtra,
+  AnthropicUsageLimit,
+  AnthropicUsageLimitScope,
+  AnthropicUsageSpend,
+  AnthropicUsageSpendUsed,
+  AnthropicUsageWindow,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -77,7 +151,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       messages: {
-        (request: PostV1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1MessagesRequest>;
         /** A recorded example. */
@@ -88,7 +162,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         countTokens: {
-          (request: PostV1MessagesCountTokensRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1MessagesCountTokensRequest, signal?: AbortSignal): Promise<AnthropicCountTokensResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1MessagesCountTokensRequest>;
           /** A recorded example. */
@@ -99,7 +173,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         batches: {
-          (request: PostV1MessagesBatchesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostV1MessagesBatchesRequest, signal?: AbortSignal): Promise<AnthropicBatch>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostV1MessagesBatchesRequest>;
         } & {
@@ -108,7 +182,7 @@ export type AnthropicProvider = {
            * @see https://docs.anthropic.com/en/api
            */
           cancel: {
-            (batchId: string, signal?: AbortSignal): Promise<Json>;
+            (batchId: string, signal?: AbortSignal): Promise<AnthropicBatch>;
           };
         };
       };
@@ -117,7 +191,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       files: {
-        (file: FileInput, signal?: AbortSignal): Promise<Json>;
+        (file: FileInput, signal?: AbortSignal): Promise<AnthropicFile>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1FilesRequest>;
       };
@@ -127,7 +201,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         create: {
-          (displayTitle: string, files: unknown, signal?: AbortSignal): Promise<Json>;
+          (displayTitle: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkill>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1SkillsCreateRequest>;
         };
@@ -137,7 +211,7 @@ export type AnthropicProvider = {
            * @see https://docs.anthropic.com/en/api
            */
           create: {
-            (skillId: string, files: unknown, signal?: AbortSignal): Promise<Json>;
+            (skillId: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkillVersion>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1SkillsVersionsCreateRequest>;
           };
@@ -151,7 +225,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         messages: {
-          (request: V1MessagesStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<Json>>;
+          (request: V1MessagesStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<AnthropicStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1MessagesStreamRequest>;
           /** A recorded example. */
@@ -169,14 +243,14 @@ export type AnthropicProvider = {
            * @see https://docs.anthropic.com/en/api
            */
           list: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicBatchListResponse>;
           };
           /**
            * `GET https://api.anthropic.com/v1/messages/batches/{batchId}`
            * @see https://docs.anthropic.com/en/api
            */
           retrieve: {
-            (batchId: string, signal?: AbortSignal): Promise<Json>;
+            (batchId: string, signal?: AbortSignal): Promise<AnthropicBatch>;
           };
           /**
            * `GET https://api.anthropic.com/v1/messages/batches/{batchId}/results`
@@ -193,14 +267,14 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         list: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicModelListResponse>;
         };
         /**
          * `GET https://api.anthropic.com/v1/models/{modelId}`
          * @see https://docs.anthropic.com/en/api
          */
         retrieve: {
-          (modelId: string, signal?: AbortSignal): Promise<Json>;
+          (modelId: string, signal?: AbortSignal): Promise<AnthropicModel>;
         };
       };
       files: {
@@ -209,14 +283,14 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         list: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicFileListResponse>;
         };
         /**
          * `GET https://api.anthropic.com/v1/files/{fileId}`
          * @see https://docs.anthropic.com/en/api
          */
         retrieve: {
-          (fileId: string, signal?: AbortSignal): Promise<Json>;
+          (fileId: string, signal?: AbortSignal): Promise<AnthropicFile>;
         };
         /**
          * `GET https://api.anthropic.com/v1/files/{fileId}/content`
@@ -232,14 +306,14 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         list: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicSkillsListResponse>;
         };
         /**
          * `GET https://api.anthropic.com/v1/skills/{skillId}`
          * @see https://docs.anthropic.com/en/api
          */
         retrieve: {
-          (skillId: string, signal?: AbortSignal): Promise<Json>;
+          (skillId: string, signal?: AbortSignal): Promise<AnthropicSkill>;
         };
         versions: {
           /**
@@ -247,7 +321,7 @@ export type AnthropicProvider = {
            * @see https://docs.anthropic.com/en/api
            */
           list: {
-            (skillId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (skillId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicSkillVersionsListResponse>;
           };
         };
       };
@@ -262,7 +336,7 @@ export type AnthropicProvider = {
            * @see https://docs.anthropic.com/en/api
            */
           del: {
-            (batchId: string, signal?: AbortSignal): Promise<Json>;
+            (batchId: string, signal?: AbortSignal): Promise<AnthropicBatchDeleteResponse>;
           };
         };
       };
@@ -272,7 +346,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         del: {
-          (fileId: string, signal?: AbortSignal): Promise<Json>;
+          (fileId: string, signal?: AbortSignal): Promise<AnthropicFileDeleteResponse>;
         };
       };
       skills: {
@@ -281,7 +355,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         del: {
-          (skillId: string, signal?: AbortSignal): Promise<Json>;
+          (skillId: string, signal?: AbortSignal): Promise<AnthropicSkillDeleteResponse>;
         };
         versions: {
           /**
@@ -289,7 +363,7 @@ export type AnthropicProvider = {
            * @see https://docs.anthropic.com/en/api
            */
           del: {
-            (skillId: string, version: string, signal?: AbortSignal): Promise<Json>;
+            (skillId: string, version: string, signal?: AbortSignal): Promise<AnthropicSkillVersionDeleteResponse>;
           };
         };
       };
@@ -301,7 +375,7 @@ export type AnthropicProvider = {
      * @see https://docs.anthropic.com/en/api
      */
     messages: {
-      (request: PostV1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request: PostV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PostV1MessagesRequest>;
       /** A recorded example. */
@@ -312,7 +386,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       stream: {
-        (request: V1MessagesStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<Json>>;
+        (request: V1MessagesStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<AnthropicStreamEvent>>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1MessagesStreamRequest>;
         /** A recorded example. */
@@ -323,7 +397,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       countTokens: {
-        (request: PostV1MessagesCountTokensRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1MessagesCountTokensRequest, signal?: AbortSignal): Promise<AnthropicCountTokensResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1MessagesCountTokensRequest>;
         /** A recorded example. */
@@ -334,7 +408,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       batches: {
-        (request: PostV1MessagesBatchesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostV1MessagesBatchesRequest, signal?: AbortSignal): Promise<AnthropicBatch>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1MessagesBatchesRequest>;
       } & {
@@ -343,21 +417,21 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         list: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicBatchListResponse>;
         };
         /**
          * `GET https://api.anthropic.com/v1/messages/batches/{batchId}`
          * @see https://docs.anthropic.com/en/api
          */
         retrieve: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<AnthropicBatch>;
         };
         /**
          * `POST https://api.anthropic.com/v1/messages/batches/{batchId}/cancel`
          * @see https://docs.anthropic.com/en/api
          */
         cancel: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<AnthropicBatch>;
         };
         /**
          * `GET https://api.anthropic.com/v1/messages/batches/{batchId}/results`
@@ -371,7 +445,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         del: {
-          (batchId: string, signal?: AbortSignal): Promise<Json>;
+          (batchId: string, signal?: AbortSignal): Promise<AnthropicBatchDeleteResponse>;
         };
       };
     };
@@ -381,14 +455,14 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       list: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicModelListResponse>;
       };
       /**
        * `GET https://api.anthropic.com/v1/models/{modelId}`
        * @see https://docs.anthropic.com/en/api
        */
       retrieve: {
-        (modelId: string, signal?: AbortSignal): Promise<Json>;
+        (modelId: string, signal?: AbortSignal): Promise<AnthropicModel>;
       };
     };
     files: {
@@ -397,7 +471,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       upload: {
-        (file: FileInput, signal?: AbortSignal): Promise<Json>;
+        (file: FileInput, signal?: AbortSignal): Promise<AnthropicFile>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV1FilesRequest>;
       };
@@ -406,14 +480,14 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       list: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicFileListResponse>;
       };
       /**
        * `GET https://api.anthropic.com/v1/files/{fileId}`
        * @see https://docs.anthropic.com/en/api
        */
       retrieve: {
-        (fileId: string, signal?: AbortSignal): Promise<Json>;
+        (fileId: string, signal?: AbortSignal): Promise<AnthropicFile>;
       };
       /**
        * `GET https://api.anthropic.com/v1/files/{fileId}/content`
@@ -427,7 +501,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       del: {
-        (fileId: string, signal?: AbortSignal): Promise<Json>;
+        (fileId: string, signal?: AbortSignal): Promise<AnthropicFileDeleteResponse>;
       };
     };
     skills: {
@@ -436,7 +510,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       create: {
-        (displayTitle: string, files: unknown, signal?: AbortSignal): Promise<Json>;
+        (displayTitle: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkill>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1SkillsCreateRequest>;
       };
@@ -445,21 +519,21 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       list: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicSkillsListResponse>;
       };
       /**
        * `GET https://api.anthropic.com/v1/skills/{skillId}`
        * @see https://docs.anthropic.com/en/api
        */
       retrieve: {
-        (skillId: string, signal?: AbortSignal): Promise<Json>;
+        (skillId: string, signal?: AbortSignal): Promise<AnthropicSkill>;
       };
       /**
        * `DELETE https://api.anthropic.com/v1/skills/{skillId}`
        * @see https://docs.anthropic.com/en/api
        */
       del: {
-        (skillId: string, signal?: AbortSignal): Promise<Json>;
+        (skillId: string, signal?: AbortSignal): Promise<AnthropicSkillDeleteResponse>;
       };
       versions: {
         /**
@@ -467,7 +541,7 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         create: {
-          (skillId: string, files: unknown, signal?: AbortSignal): Promise<Json>;
+          (skillId: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkillVersion>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1SkillsVersionsCreateRequest>;
         };
@@ -476,14 +550,14 @@ export type AnthropicProvider = {
          * @see https://docs.anthropic.com/en/api
          */
         list: {
-          (skillId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (skillId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<AnthropicSkillVersionsListResponse>;
         };
         /**
          * `DELETE https://api.anthropic.com/v1/skills/{skillId}/versions/{version}`
          * @see https://docs.anthropic.com/en/api
          */
         del: {
-          (skillId: string, version: string, signal?: AbortSignal): Promise<Json>;
+          (skillId: string, version: string, signal?: AbortSignal): Promise<AnthropicSkillVersionDeleteResponse>;
         };
       };
     };
@@ -495,7 +569,7 @@ export type AnthropicProvider = {
        * @see https://docs.anthropic.com/en/api
        */
       usage: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<AnthropicOauthUsageResponse>;
       };
     };
   };

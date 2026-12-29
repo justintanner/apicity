@@ -1,0 +1,23 @@
+{"answers":{
+"GET channels.list":[{"gives":"Promise<YouTubeChannelsListResponse>"}],
+"GET transcripts":[{"gives":"Promise<YouTubeGetTranscriptResponse>"}],
+"GET videoMetadata":[{"gives":"Promise<YouTubeGetVideoMetadataResponse>"}],
+"POST videos.insert":[{"gives":"Promise<YouTubeVideosInsertResponse>"}],
+"GET videos.list":[{"gives":"Promise<YouTubeVideosListResponse>"}]
+},
+"types":{
+"YouTubeChannel":"export interface YouTubeChannel {\n  kind: string;\n  etag: string;\n  id: string;\n  snippet?: YouTubeChannelSnippet;\n}",
+"YouTubeChannelSnippet":"export interface YouTubeChannelSnippet {\n  title: string;\n  description: string;\n  publishedAt: string;\n  customUrl?: string;\n  thumbnails?: Record<string, {\n    url: string;\n    width?: number;\n    height?: number;\n  }>;\n}",
+"YouTubeChannelsListResponse":"export interface YouTubeChannelsListResponse {\n  kind: string;\n  etag: string;\n  nextPageToken?: string;\n  pageInfo: YouTubePageInfo;\n  items: YouTubeChannel[];\n}",
+"YouTubeGetTranscriptResponse":"export interface YouTubeGetTranscriptResponse {\n  segments: YouTubeTranscriptSegment[];\n  plainText: string;\n}",
+"YouTubeGetVideoMetadataResponse":"export interface YouTubeGetVideoMetadataResponse {\n  title: string;\n  authorName: string;\n  authorUrl: string;\n  type: string;\n  html: string;\n  width: number;\n  height: number;\n  thumbnailUrl: string;\n  thumbnailWidth: number;\n  thumbnailHeight: number;\n  providerName: string;\n  providerUrl: string;\n}",
+"YouTubePageInfo":"export interface YouTubePageInfo {\n  totalResults: number;\n  resultsPerPage: number;\n}",
+"YouTubeTranscriptSegment":"export interface YouTubeTranscriptSegment {\n  text: string;\n  start: number;\n  duration: number;\n}",
+"YouTubeVideo":"export interface YouTubeVideo {\n  kind: string;\n  etag: string;\n  id: string;\n  snippet?: YouTubeVideoSnippet;\n}",
+"YouTubeVideoResource":"export interface YouTubeVideoResource extends YouTubeVideo {\n  status?: YouTubeVideoStatusResponse;\n  contentDetails?: unknown;\n  recordingDetails?: {\n    recordingDate?: string;\n  };\n  localizations?: Record<string, {\n    title: string;\n    description?: string;\n  }>;\n}",
+"YouTubeVideoSnippet":"export interface YouTubeVideoSnippet {\n  publishedAt: string;\n  channelId: string;\n  title: string;\n  description: string;\n  channelTitle: string;\n}",
+"YouTubeVideoStatusResponse":"export interface YouTubeVideoStatusResponse {\n  uploadStatus?: string;\n  failureReason?: string;\n  rejectionReason?: string;\n  privacyStatus?: string;\n  publishAt?: string;\n  license?: string;\n  embeddable?: boolean;\n  publicStatsViewable?: boolean;\n  madeForKids?: boolean;\n  selfDeclaredMadeForKids?: boolean;\n  containsSyntheticMedia?: boolean;\n}",
+"YouTubeVideosInsertResponse":"export type YouTubeVideosInsertResponse = YouTubeVideoResource;",
+"YouTubeVideosListResponse":"export interface YouTubeVideosListResponse {\n  kind: string;\n  etag: string;\n  items: YouTubeVideo[];\n  pageInfo?: {\n    totalResults: number;\n    resultsPerPage: number;\n  };\n}"
+},
+"inner":[]}

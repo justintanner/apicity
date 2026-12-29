@@ -339,7 +339,7 @@ pub fn zod_dts(provider: &Provider) -> Result<String, String> {
 }
 
 /// Whether the type `name` stands somewhere in the text, as a word.
-fn names_type(text: &str, name: &str) -> bool {
+pub fn names_type(text: &str, name: &str) -> bool {
     let is_part = |letter: Option<char>| {
         letter.is_some_and(|letter| letter.is_alphanumeric() || letter == '_')
     };

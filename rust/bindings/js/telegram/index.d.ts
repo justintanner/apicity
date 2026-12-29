@@ -11,6 +11,13 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  TelegramRecordResponse,
+} from "./answers.js";
+export type {
+  TelegramApiResponse,
+  TelegramRecordResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -582,7 +589,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#approvesuggestedpost
    */
   approveSuggestedPost: {
-    (request?: ApproveSuggestedPostRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ApproveSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ApproveSuggestedPostRequest>;
   };
@@ -591,7 +598,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#declinesuggestedpost
    */
   declineSuggestedPost: {
-    (request?: DeclineSuggestedPostRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeclineSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeclineSuggestedPostRequest>;
   };
@@ -600,7 +607,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getuserprofileaudios
    */
   getUserProfileAudios: {
-    (request?: GetUserProfileAudiosRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetUserProfileAudiosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetUserProfileAudiosRequest>;
   };
@@ -609,7 +616,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getuserprofilephotos
    */
   getUserProfilePhotos: {
-    (request?: GetUserProfilePhotosRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetUserProfilePhotosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetUserProfilePhotosRequest>;
   };
@@ -618,7 +625,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#removemyprofilephoto
    */
   removeMyProfilePhoto: {
-    (request?: RemoveMyProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RemoveMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RemoveMyProfilePhotoRequest>;
   };
@@ -627,7 +634,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmyprofilephoto
    */
   setMyProfilePhoto: {
-    (request?: SetMyProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetMyProfilePhotoRequest>;
   };
@@ -636,7 +643,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#addstickertoset
    */
   addStickerToSet: {
-    (request?: AddStickerToSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: AddStickerToSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AddStickerToSetRequest>;
   };
@@ -645,7 +652,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#answercallbackquery
    */
   answerCallbackQuery: {
-    (request?: AnswerCallbackQueryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: AnswerCallbackQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AnswerCallbackQueryRequest>;
   };
@@ -654,7 +661,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#answerchatjoinrequestquery
    */
   answerChatJoinRequestQuery: {
-    (request: AnswerChatJoinRequestQueryRequest, signal?: AbortSignal): Promise<Json>;
+    (request: AnswerChatJoinRequestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AnswerChatJoinRequestQueryRequest>;
   };
@@ -663,7 +670,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#answerguestquery
    */
   answerGuestQuery: {
-    (request?: AnswerGuestQueryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: AnswerGuestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AnswerGuestQueryRequest>;
   };
@@ -672,7 +679,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#answerinlinequery
    */
   answerInlineQuery: {
-    (request: AnswerInlineQueryRequest, signal?: AbortSignal): Promise<Json>;
+    (request: AnswerInlineQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AnswerInlineQueryRequest>;
   };
@@ -681,7 +688,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#answerprecheckoutquery
    */
   answerPreCheckoutQuery: {
-    (request?: AnswerPreCheckoutQueryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: AnswerPreCheckoutQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AnswerPreCheckoutQueryRequest>;
   };
@@ -690,7 +697,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#answershippingquery
    */
   answerShippingQuery: {
-    (request?: AnswerShippingQueryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: AnswerShippingQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AnswerShippingQueryRequest>;
   };
@@ -699,7 +706,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#answerwebappquery
    */
   answerWebAppQuery: {
-    (request?: AnswerWebAppQueryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: AnswerWebAppQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AnswerWebAppQueryRequest>;
   };
@@ -708,7 +715,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#approvechatjoinrequest
    */
   approveChatJoinRequest: {
-    (request?: ApproveChatJoinRequestRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ApproveChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ApproveChatJoinRequestRequest>;
   };
@@ -717,7 +724,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#banchatmember
    */
   banChatMember: {
-    (request?: BanChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: BanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<BanChatMemberRequest>;
   };
@@ -726,7 +733,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#banchatsenderchat
    */
   banChatSenderChat: {
-    (request?: BanChatSenderChatRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: BanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<BanChatSenderChatRequest>;
   };
@@ -735,7 +742,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#close
    */
   close: {
-    (request?: CloseRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CloseRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CloseRequest>;
   };
@@ -744,7 +751,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#closeforumtopic
    */
   closeForumTopic: {
-    (request?: CloseForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CloseForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CloseForumTopicRequest>;
   };
@@ -753,7 +760,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#closegeneralforumtopic
    */
   closeGeneralForumTopic: {
-    (request?: CloseGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CloseGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CloseGeneralForumTopicRequest>;
   };
@@ -762,7 +769,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#convertgifttostars
    */
   convertGiftToStars: {
-    (request?: ConvertGiftToStarsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ConvertGiftToStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ConvertGiftToStarsRequest>;
   };
@@ -771,7 +778,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#copymessage
    */
   copyMessage: {
-    (request: CopyMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request: CopyMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CopyMessageRequest>;
   };
@@ -780,7 +787,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#copymessages
    */
   copyMessages: {
-    (request?: CopyMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CopyMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CopyMessagesRequest>;
   };
@@ -789,7 +796,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#createchatinvitelink
    */
   createChatInviteLink: {
-    (request?: CreateChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CreateChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CreateChatInviteLinkRequest>;
   };
@@ -798,7 +805,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#createchatsubscriptioninvitelink
    */
   createChatSubscriptionInviteLink: {
-    (request?: CreateChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CreateChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CreateChatSubscriptionInviteLinkRequest>;
   };
@@ -807,7 +814,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#createforumtopic
    */
   createForumTopic: {
-    (request?: CreateForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CreateForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CreateForumTopicRequest>;
   };
@@ -816,7 +823,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#createinvoicelink
    */
   createInvoiceLink: {
-    (request?: CreateInvoiceLinkRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: CreateInvoiceLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CreateInvoiceLinkRequest>;
   };
@@ -825,7 +832,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#createnewstickerset
    */
   createNewStickerSet: {
-    (request: CreateNewStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request: CreateNewStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<CreateNewStickerSetRequest>;
   };
@@ -834,7 +841,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#declinechatjoinrequest
    */
   declineChatJoinRequest: {
-    (request?: DeclineChatJoinRequestRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeclineChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeclineChatJoinRequestRequest>;
   };
@@ -843,7 +850,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deleteallmessagereactions
    */
   deleteAllMessageReactions: {
-    (request: DeleteAllMessageReactionsRequest, signal?: AbortSignal): Promise<Json>;
+    (request: DeleteAllMessageReactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteAllMessageReactionsRequest>;
   };
@@ -852,7 +859,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletebusinessmessages
    */
   deleteBusinessMessages: {
-    (request?: DeleteBusinessMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteBusinessMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteBusinessMessagesRequest>;
   };
@@ -861,7 +868,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletechatphoto
    */
   deleteChatPhoto: {
-    (request?: DeleteChatPhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteChatPhotoRequest>;
   };
@@ -870,7 +877,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletechatstickerset
    */
   deleteChatStickerSet: {
-    (request?: DeleteChatStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteChatStickerSetRequest>;
   };
@@ -879,7 +886,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deleteforumtopic
    */
   deleteForumTopic: {
-    (request?: DeleteForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteForumTopicRequest>;
   };
@@ -888,7 +895,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletemessage
    */
   deleteMessage: {
-    (request?: DeleteMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteMessageRequest>;
   };
@@ -897,7 +904,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletemessagereaction
    */
   deleteMessageReaction: {
-    (request: DeleteMessageReactionRequest, signal?: AbortSignal): Promise<Json>;
+    (request: DeleteMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteMessageReactionRequest>;
   };
@@ -906,7 +913,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletemessages
    */
   deleteMessages: {
-    (request?: DeleteMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteMessagesRequest>;
   };
@@ -915,7 +922,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletemycommands
    */
   deleteMyCommands: {
-    (request?: DeleteMyCommandsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteMyCommandsRequest>;
   };
@@ -924,7 +931,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletestickerfromset
    */
   deleteStickerFromSet: {
-    (request?: DeleteStickerFromSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteStickerFromSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteStickerFromSetRequest>;
   };
@@ -933,7 +940,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletestickerset
    */
   deleteStickerSet: {
-    (request?: DeleteStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteStickerSetRequest>;
   };
@@ -942,7 +949,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletestory
    */
   deleteStory: {
-    (request?: DeleteStoryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteStoryRequest>;
   };
@@ -951,7 +958,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#deletewebhook
    */
   deleteWebhook: {
-    (request?: DeleteWebhookRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: DeleteWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<DeleteWebhookRequest>;
   };
@@ -960,7 +967,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editchatinvitelink
    */
   editChatInviteLink: {
-    (request?: EditChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditChatInviteLinkRequest>;
   };
@@ -969,7 +976,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editchatsubscriptioninvitelink
    */
   editChatSubscriptionInviteLink: {
-    (request?: EditChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditChatSubscriptionInviteLinkRequest>;
   };
@@ -978,7 +985,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editforumtopic
    */
   editForumTopic: {
-    (request?: EditForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditForumTopicRequest>;
   };
@@ -987,7 +994,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editgeneralforumtopic
    */
   editGeneralForumTopic: {
-    (request?: EditGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditGeneralForumTopicRequest>;
   };
@@ -996,7 +1003,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editmessagecaption
    */
   editMessageCaption: {
-    (request?: EditMessageCaptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditMessageCaptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditMessageCaptionRequest>;
   };
@@ -1005,7 +1012,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editmessagechecklist
    */
   editMessageChecklist: {
-    (request: EditMessageChecklistRequest, signal?: AbortSignal): Promise<Json>;
+    (request: EditMessageChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditMessageChecklistRequest>;
   };
@@ -1014,7 +1021,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editmessagelivelocation
    */
   editMessageLiveLocation: {
-    (request?: EditMessageLiveLocationRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditMessageLiveLocationRequest>;
   };
@@ -1023,7 +1030,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editmessagemedia
    */
   editMessageMedia: {
-    (request?: EditMessageMediaRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditMessageMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditMessageMediaRequest>;
   };
@@ -1032,7 +1039,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editmessagereplymarkup
    */
   editMessageReplyMarkup: {
-    (request?: EditMessageReplyMarkupRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditMessageReplyMarkupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditMessageReplyMarkupRequest>;
   };
@@ -1041,7 +1048,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editmessagetext
    */
   editMessageText: {
-    (request: EditMessageTextRequest, signal?: AbortSignal): Promise<Json>;
+    (request: EditMessageTextRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditMessageTextRequest>;
   };
@@ -1050,7 +1057,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#editstory
    */
   editStory: {
-    (request?: EditStoryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditStoryRequest>;
   };
@@ -1059,7 +1066,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#edituserstarsubscription
    */
   editUserStarSubscription: {
-    (request?: EditUserStarSubscriptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: EditUserStarSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<EditUserStarSubscriptionRequest>;
   };
@@ -1068,7 +1075,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#exportchatinvitelink
    */
   exportChatInviteLink: {
-    (request?: ExportChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ExportChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ExportChatInviteLinkRequest>;
   };
@@ -1077,7 +1084,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#forwardmessage
    */
   forwardMessage: {
-    (request?: ForwardMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ForwardMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ForwardMessageRequest>;
   };
@@ -1086,7 +1093,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#forwardmessages
    */
   forwardMessages: {
-    (request: ForwardMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request: ForwardMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ForwardMessagesRequest>;
   };
@@ -1095,7 +1102,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getavailablegifts
    */
   getAvailableGifts: {
-    (request?: GetAvailableGiftsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetAvailableGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetAvailableGiftsRequest>;
   };
@@ -1104,7 +1111,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getbusinessaccountgifts
    */
   getBusinessAccountGifts: {
-    (request?: GetBusinessAccountGiftsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetBusinessAccountGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetBusinessAccountGiftsRequest>;
   };
@@ -1113,7 +1120,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getbusinessaccountstarbalance
    */
   getBusinessAccountStarBalance: {
-    (request?: GetBusinessAccountStarBalanceRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetBusinessAccountStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetBusinessAccountStarBalanceRequest>;
   };
@@ -1122,7 +1129,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getbusinessconnection
    */
   getBusinessConnection: {
-    (request: GetBusinessConnectionRequest, signal?: AbortSignal): Promise<Json>;
+    (request: GetBusinessConnectionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetBusinessConnectionRequest>;
   };
@@ -1131,7 +1138,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getchat
    */
   getChat: {
-    (request?: GetChatRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetChatRequest>;
   };
@@ -1140,7 +1147,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getchatadministrators
    */
   getChatAdministrators: {
-    (request?: GetChatAdministratorsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetChatAdministratorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetChatAdministratorsRequest>;
   };
@@ -1149,7 +1156,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getchatgifts
    */
   getChatGifts: {
-    (request?: GetChatGiftsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetChatGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetChatGiftsRequest>;
   };
@@ -1158,7 +1165,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getchatmember
    */
   getChatMember: {
-    (request?: GetChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetChatMemberRequest>;
   };
@@ -1167,7 +1174,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getchatmembercount
    */
   getChatMemberCount: {
-    (request?: GetChatMemberCountRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetChatMemberCountRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetChatMemberCountRequest>;
   };
@@ -1176,7 +1183,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getchatmenubutton
    */
   getChatMenuButton: {
-    (request?: GetChatMenuButtonRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetChatMenuButtonRequest>;
   };
@@ -1185,7 +1192,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getcustomemojistickers
    */
   getCustomEmojiStickers: {
-    (request?: GetCustomEmojiStickersRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetCustomEmojiStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetCustomEmojiStickersRequest>;
   };
@@ -1194,7 +1201,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getfile
    */
   getFile: {
-    (request: GetFileRequest, signal?: AbortSignal): Promise<Json>;
+    (request: GetFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetFileRequest>;
   };
@@ -1203,7 +1210,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getforumtopiciconstickers
    */
   getForumTopicIconStickers: {
-    (request?: GetForumTopicIconStickersRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetForumTopicIconStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetForumTopicIconStickersRequest>;
   };
@@ -1212,7 +1219,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getgamehighscores
    */
   getGameHighScores: {
-    (request?: GetGameHighScoresRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetGameHighScoresRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetGameHighScoresRequest>;
   };
@@ -1221,7 +1228,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmanagedbotaccesssettings
    */
   getManagedBotAccessSettings: {
-    (request?: GetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetManagedBotAccessSettingsRequest>;
   };
@@ -1230,7 +1237,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmanagedbottoken
    */
   getManagedBotToken: {
-    (request?: GetManagedBotTokenRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetManagedBotTokenRequest>;
   };
@@ -1239,7 +1246,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getme
    */
   getMe: {
-    (request?: GetMeRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetMeRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetMeRequest>;
   };
@@ -1248,7 +1255,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmycommands
    */
   getMyCommands: {
-    (request?: GetMyCommandsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetMyCommandsRequest>;
   };
@@ -1257,7 +1264,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmydefaultadministratorrights
    */
   getMyDefaultAdministratorRights: {
-    (request?: GetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetMyDefaultAdministratorRightsRequest>;
   };
@@ -1266,7 +1273,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmydescription
    */
   getMyDescription: {
-    (request?: GetMyDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetMyDescriptionRequest>;
   };
@@ -1275,7 +1282,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmyname
    */
   getMyName: {
-    (request?: GetMyNameRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetMyNameRequest>;
   };
@@ -1284,7 +1291,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmyshortdescription
    */
   getMyShortDescription: {
-    (request?: GetMyShortDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetMyShortDescriptionRequest>;
   };
@@ -1293,7 +1300,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getmystarbalance
    */
   getMyStarBalance: {
-    (request?: GetMyStarBalanceRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetMyStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetMyStarBalanceRequest>;
   };
@@ -1302,7 +1309,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getstartransactions
    */
   getStarTransactions: {
-    (request?: GetStarTransactionsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetStarTransactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetStarTransactionsRequest>;
   };
@@ -1311,7 +1318,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getstickerset
    */
   getStickerSet: {
-    (request?: GetStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetStickerSetRequest>;
   };
@@ -1320,7 +1327,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getupdates
    */
   getUpdates: {
-    (request?: GetUpdatesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetUpdatesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetUpdatesRequest>;
   };
@@ -1329,7 +1336,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getuserchatboosts
    */
   getUserChatBoosts: {
-    (request?: GetUserChatBoostsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetUserChatBoostsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetUserChatBoostsRequest>;
   };
@@ -1338,7 +1345,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getusergifts
    */
   getUserGifts: {
-    (request?: GetUserGiftsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetUserGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetUserGiftsRequest>;
   };
@@ -1347,7 +1354,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getuserpersonalchatmessages
    */
   getUserPersonalChatMessages: {
-    (request?: GetUserPersonalChatMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetUserPersonalChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetUserPersonalChatMessagesRequest>;
   };
@@ -1356,7 +1363,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#getwebhookinfo
    */
   getWebhookInfo: {
-    (request?: GetWebhookInfoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: GetWebhookInfoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetWebhookInfoRequest>;
   };
@@ -1365,7 +1372,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#giftpremiumsubscription
    */
   giftPremiumSubscription: {
-    (request: GiftPremiumSubscriptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request: GiftPremiumSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GiftPremiumSubscriptionRequest>;
   };
@@ -1374,7 +1381,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#hidegeneralforumtopic
    */
   hideGeneralForumTopic: {
-    (request?: HideGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: HideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<HideGeneralForumTopicRequest>;
   };
@@ -1383,7 +1390,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#leavechat
    */
   leaveChat: {
-    (request?: LeaveChatRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: LeaveChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<LeaveChatRequest>;
   };
@@ -1392,7 +1399,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#logout
    */
   logOut: {
-    (request?: LogOutRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: LogOutRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<LogOutRequest>;
   };
@@ -1401,7 +1408,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#pinchatmessage
    */
   pinChatMessage: {
-    (request?: PinChatMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: PinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<PinChatMessageRequest>;
   };
@@ -1410,7 +1417,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#poststory
    */
   postStory: {
-    (request: PostStoryRequest, signal?: AbortSignal): Promise<Json>;
+    (request: PostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<PostStoryRequest>;
   };
@@ -1419,7 +1426,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#promotechatmember
    */
   promoteChatMember: {
-    (request?: PromoteChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: PromoteChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<PromoteChatMemberRequest>;
   };
@@ -1428,7 +1435,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#readbusinessmessage
    */
   readBusinessMessage: {
-    (request?: ReadBusinessMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ReadBusinessMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ReadBusinessMessageRequest>;
   };
@@ -1437,7 +1444,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#refundstarpayment
    */
   refundStarPayment: {
-    (request?: RefundStarPaymentRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RefundStarPaymentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RefundStarPaymentRequest>;
   };
@@ -1446,7 +1453,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#removebusinessaccountprofilephoto
    */
   removeBusinessAccountProfilePhoto: {
-    (request?: RemoveBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RemoveBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RemoveBusinessAccountProfilePhotoRequest>;
   };
@@ -1455,7 +1462,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#removechatverification
    */
   removeChatVerification: {
-    (request?: RemoveChatVerificationRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RemoveChatVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RemoveChatVerificationRequest>;
   };
@@ -1464,7 +1471,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#removeuserverification
    */
   removeUserVerification: {
-    (request?: RemoveUserVerificationRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RemoveUserVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RemoveUserVerificationRequest>;
   };
@@ -1473,7 +1480,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#reopenforumtopic
    */
   reopenForumTopic: {
-    (request?: ReopenForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ReopenForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ReopenForumTopicRequest>;
   };
@@ -1482,7 +1489,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#reopengeneralforumtopic
    */
   reopenGeneralForumTopic: {
-    (request?: ReopenGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ReopenGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ReopenGeneralForumTopicRequest>;
   };
@@ -1491,7 +1498,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#replacemanagedbottoken
    */
   replaceManagedBotToken: {
-    (request?: ReplaceManagedBotTokenRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ReplaceManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ReplaceManagedBotTokenRequest>;
   };
@@ -1500,7 +1507,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#replacestickerinset
    */
   replaceStickerInSet: {
-    (request?: ReplaceStickerInSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: ReplaceStickerInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<ReplaceStickerInSetRequest>;
   };
@@ -1509,7 +1516,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#repoststory
    */
   repostStory: {
-    (request?: RepostStoryRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RepostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RepostStoryRequest>;
   };
@@ -1518,7 +1525,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#restrictchatmember
    */
   restrictChatMember: {
-    (request?: RestrictChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RestrictChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RestrictChatMemberRequest>;
   };
@@ -1527,7 +1534,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#revokechatinvitelink
    */
   revokeChatInviteLink: {
-    (request?: RevokeChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: RevokeChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<RevokeChatInviteLinkRequest>;
   };
@@ -1536,7 +1543,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#savepreparedinlinemessage
    */
   savePreparedInlineMessage: {
-    (request?: SavePreparedInlineMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SavePreparedInlineMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SavePreparedInlineMessageRequest>;
   };
@@ -1545,7 +1552,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#savepreparedkeyboardbutton
    */
   savePreparedKeyboardButton: {
-    (request?: SavePreparedKeyboardButtonRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SavePreparedKeyboardButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SavePreparedKeyboardButtonRequest>;
   };
@@ -1554,7 +1561,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendanimation
    */
   sendAnimation: {
-    (request?: SendAnimationRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendAnimationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendAnimationRequest>;
   };
@@ -1563,7 +1570,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendaudio
    */
   sendAudio: {
-    (request: SendAudioRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendAudioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendAudioRequest>;
   };
@@ -1572,7 +1579,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendchataction
    */
   sendChatAction: {
-    (request?: SendChatActionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendChatActionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendChatActionRequest>;
   };
@@ -1581,7 +1588,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendchatjoinrequestwebapp
    */
   sendChatJoinRequestWebApp: {
-    (request: SendChatJoinRequestWebAppRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendChatJoinRequestWebAppRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendChatJoinRequestWebAppRequest>;
   };
@@ -1590,7 +1597,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendchecklist
    */
   sendChecklist: {
-    (request?: SendChecklistRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendChecklistRequest>;
   };
@@ -1599,7 +1606,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendcontact
    */
   sendContact: {
-    (request?: SendContactRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendContactRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendContactRequest>;
   };
@@ -1608,7 +1615,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#senddice
    */
   sendDice: {
-    (request?: SendDiceRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendDiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendDiceRequest>;
   };
@@ -1617,7 +1624,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#senddocument
    */
   sendDocument: {
-    (request: SendDocumentRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendDocumentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendDocumentRequest>;
   };
@@ -1626,7 +1633,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendgame
    */
   sendGame: {
-    (request: SendGameRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendGameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendGameRequest>;
   };
@@ -1635,7 +1642,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendgift
    */
   sendGift: {
-    (request?: SendGiftRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendGiftRequest>;
   };
@@ -1644,7 +1651,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendinvoice
    */
   sendInvoice: {
-    (request: SendInvoiceRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendInvoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendInvoiceRequest>;
   };
@@ -1653,7 +1660,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendlivephoto
    */
   sendLivePhoto: {
-    (request?: SendLivePhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendLivePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendLivePhotoRequest>;
   };
@@ -1662,7 +1669,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendlocation
    */
   sendLocation: {
-    (request?: SendLocationRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendLocationRequest>;
   };
@@ -1671,7 +1678,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendmediagroup
    */
   sendMediaGroup: {
-    (request: SendMediaGroupRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendMediaGroupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendMediaGroupRequest>;
   };
@@ -1680,7 +1687,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendmessage
    */
   sendMessage: {
-    (request: SendMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendMessageRequest>;
     /** A recorded example. */
@@ -1691,7 +1698,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendmessagedraft
    */
   sendMessageDraft: {
-    (request?: SendMessageDraftRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendMessageDraftRequest>;
   };
@@ -1700,7 +1707,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendpaidmedia
    */
   sendPaidMedia: {
-    (request: SendPaidMediaRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendPaidMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendPaidMediaRequest>;
   };
@@ -1709,7 +1716,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendphoto
    */
   sendPhoto: {
-    (request: SendPhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendPhotoRequest>;
   };
@@ -1718,7 +1725,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendpoll
    */
   sendPoll: {
-    (request: SendPollRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendPollRequest>;
   };
@@ -1727,7 +1734,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendrichmessage
    */
   sendRichMessage: {
-    (request?: SendRichMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendRichMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendRichMessageRequest>;
   };
@@ -1736,7 +1743,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendrichmessagedraft
    */
   sendRichMessageDraft: {
-    (request?: SendRichMessageDraftRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendRichMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendRichMessageDraftRequest>;
   };
@@ -1745,7 +1752,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendsticker
    */
   sendSticker: {
-    (request?: SendStickerRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendStickerRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendStickerRequest>;
   };
@@ -1754,7 +1761,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendvenue
    */
   sendVenue: {
-    (request?: SendVenueRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendVenueRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendVenueRequest>;
   };
@@ -1763,7 +1770,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendvideo
    */
   sendVideo: {
-    (request: SendVideoRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendVideoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendVideoRequest>;
   };
@@ -1772,7 +1779,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendvideonote
    */
   sendVideoNote: {
-    (request?: SendVideoNoteRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SendVideoNoteRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendVideoNoteRequest>;
   };
@@ -1781,7 +1788,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#sendvoice
    */
   sendVoice: {
-    (request: SendVoiceRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SendVoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SendVoiceRequest>;
   };
@@ -1790,7 +1797,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setbusinessaccountbio
    */
   setBusinessAccountBio: {
-    (request?: SetBusinessAccountBioRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetBusinessAccountBioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetBusinessAccountBioRequest>;
   };
@@ -1799,7 +1806,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setbusinessaccountgiftsettings
    */
   setBusinessAccountGiftSettings: {
-    (request?: SetBusinessAccountGiftSettingsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetBusinessAccountGiftSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetBusinessAccountGiftSettingsRequest>;
   };
@@ -1808,7 +1815,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setbusinessaccountname
    */
   setBusinessAccountName: {
-    (request?: SetBusinessAccountNameRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetBusinessAccountNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetBusinessAccountNameRequest>;
   };
@@ -1817,7 +1824,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setbusinessaccountprofilephoto
    */
   setBusinessAccountProfilePhoto: {
-    (request?: SetBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetBusinessAccountProfilePhotoRequest>;
   };
@@ -1826,7 +1833,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setbusinessaccountusername
    */
   setBusinessAccountUsername: {
-    (request?: SetBusinessAccountUsernameRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetBusinessAccountUsernameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetBusinessAccountUsernameRequest>;
   };
@@ -1835,7 +1842,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchatadministratorcustomtitle
    */
   setChatAdministratorCustomTitle: {
-    (request?: SetChatAdministratorCustomTitleRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatAdministratorCustomTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatAdministratorCustomTitleRequest>;
   };
@@ -1844,7 +1851,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchatdescription
    */
   setChatDescription: {
-    (request?: SetChatDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatDescriptionRequest>;
   };
@@ -1853,7 +1860,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchatmembertag
    */
   setChatMemberTag: {
-    (request?: SetChatMemberTagRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatMemberTagRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatMemberTagRequest>;
   };
@@ -1862,7 +1869,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchatmenubutton
    */
   setChatMenuButton: {
-    (request?: SetChatMenuButtonRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatMenuButtonRequest>;
   };
@@ -1871,7 +1878,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchatpermissions
    */
   setChatPermissions: {
-    (request?: SetChatPermissionsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatPermissionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatPermissionsRequest>;
   };
@@ -1880,7 +1887,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchatphoto
    */
   setChatPhoto: {
-    (request?: SetChatPhotoRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatPhotoRequest>;
   };
@@ -1889,7 +1896,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchatstickerset
    */
   setChatStickerSet: {
-    (request?: SetChatStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatStickerSetRequest>;
   };
@@ -1898,7 +1905,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setchattitle
    */
   setChatTitle: {
-    (request?: SetChatTitleRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetChatTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetChatTitleRequest>;
   };
@@ -1907,7 +1914,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail
    */
   setCustomEmojiStickerSetThumbnail: {
-    (request?: SetCustomEmojiStickerSetThumbnailRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetCustomEmojiStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetCustomEmojiStickerSetThumbnailRequest>;
   };
@@ -1916,7 +1923,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setgamescore
    */
   setGameScore: {
-    (request?: SetGameScoreRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetGameScoreRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetGameScoreRequest>;
   };
@@ -1925,7 +1932,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmanagedbotaccesssettings
    */
   setManagedBotAccessSettings: {
-    (request: SetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetManagedBotAccessSettingsRequest>;
   };
@@ -1934,7 +1941,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmessagereaction
    */
   setMessageReaction: {
-    (request: SetMessageReactionRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SetMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetMessageReactionRequest>;
   };
@@ -1943,7 +1950,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmycommands
    */
   setMyCommands: {
-    (request: SetMyCommandsRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetMyCommandsRequest>;
   };
@@ -1952,7 +1959,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmydefaultadministratorrights
    */
   setMyDefaultAdministratorRights: {
-    (request?: SetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetMyDefaultAdministratorRightsRequest>;
   };
@@ -1961,7 +1968,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmydescription
    */
   setMyDescription: {
-    (request?: SetMyDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetMyDescriptionRequest>;
   };
@@ -1970,7 +1977,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmyname
    */
   setMyName: {
-    (request?: SetMyNameRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetMyNameRequest>;
   };
@@ -1979,7 +1986,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setmyshortdescription
    */
   setMyShortDescription: {
-    (request?: SetMyShortDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetMyShortDescriptionRequest>;
   };
@@ -1988,7 +1995,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setpassportdataerrors
    */
   setPassportDataErrors: {
-    (request: SetPassportDataErrorsRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SetPassportDataErrorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetPassportDataErrorsRequest>;
   };
@@ -1997,7 +2004,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setstickeremojilist
    */
   setStickerEmojiList: {
-    (request?: SetStickerEmojiListRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetStickerEmojiListRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetStickerEmojiListRequest>;
   };
@@ -2006,7 +2013,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setstickerkeywords
    */
   setStickerKeywords: {
-    (request?: SetStickerKeywordsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetStickerKeywordsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetStickerKeywordsRequest>;
   };
@@ -2015,7 +2022,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setstickermaskposition
    */
   setStickerMaskPosition: {
-    (request?: SetStickerMaskPositionRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetStickerMaskPositionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetStickerMaskPositionRequest>;
   };
@@ -2024,7 +2031,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setstickerpositioninset
    */
   setStickerPositionInSet: {
-    (request?: SetStickerPositionInSetRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetStickerPositionInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetStickerPositionInSetRequest>;
   };
@@ -2033,7 +2040,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setstickersetthumbnail
    */
   setStickerSetThumbnail: {
-    (request?: SetStickerSetThumbnailRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetStickerSetThumbnailRequest>;
   };
@@ -2042,7 +2049,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setstickersettitle
    */
   setStickerSetTitle: {
-    (request?: SetStickerSetTitleRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: SetStickerSetTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetStickerSetTitleRequest>;
   };
@@ -2051,7 +2058,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setuseremojistatus
    */
   setUserEmojiStatus: {
-    (request: SetUserEmojiStatusRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SetUserEmojiStatusRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetUserEmojiStatusRequest>;
   };
@@ -2060,7 +2067,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#setwebhook
    */
   setWebhook: {
-    (request: SetWebhookRequest, signal?: AbortSignal): Promise<Json>;
+    (request: SetWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<SetWebhookRequest>;
   };
@@ -2069,7 +2076,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#stopmessagelivelocation
    */
   stopMessageLiveLocation: {
-    (request?: StopMessageLiveLocationRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: StopMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<StopMessageLiveLocationRequest>;
   };
@@ -2078,7 +2085,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#stoppoll
    */
   stopPoll: {
-    (request?: StopPollRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: StopPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<StopPollRequest>;
   };
@@ -2087,7 +2094,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#transferbusinessaccountstars
    */
   transferBusinessAccountStars: {
-    (request?: TransferBusinessAccountStarsRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: TransferBusinessAccountStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<TransferBusinessAccountStarsRequest>;
   };
@@ -2096,7 +2103,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#transfergift
    */
   transferGift: {
-    (request?: TransferGiftRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: TransferGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<TransferGiftRequest>;
   };
@@ -2105,7 +2112,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#unbanchatmember
    */
   unbanChatMember: {
-    (request?: UnbanChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UnbanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UnbanChatMemberRequest>;
   };
@@ -2114,7 +2121,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#unbanchatsenderchat
    */
   unbanChatSenderChat: {
-    (request?: UnbanChatSenderChatRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UnbanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UnbanChatSenderChatRequest>;
   };
@@ -2123,7 +2130,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#unhidegeneralforumtopic
    */
   unhideGeneralForumTopic: {
-    (request?: UnhideGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UnhideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UnhideGeneralForumTopicRequest>;
   };
@@ -2132,7 +2139,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#unpinallchatmessages
    */
   unpinAllChatMessages: {
-    (request?: UnpinAllChatMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UnpinAllChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UnpinAllChatMessagesRequest>;
   };
@@ -2141,7 +2148,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#unpinallforumtopicmessages
    */
   unpinAllForumTopicMessages: {
-    (request?: UnpinAllForumTopicMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UnpinAllForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UnpinAllForumTopicMessagesRequest>;
   };
@@ -2150,7 +2157,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages
    */
   unpinAllGeneralForumTopicMessages: {
-    (request?: UnpinAllGeneralForumTopicMessagesRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UnpinAllGeneralForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UnpinAllGeneralForumTopicMessagesRequest>;
   };
@@ -2159,7 +2166,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#unpinchatmessage
    */
   unpinChatMessage: {
-    (request?: UnpinChatMessageRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UnpinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UnpinChatMessageRequest>;
   };
@@ -2168,7 +2175,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#upgradegift
    */
   upgradeGift: {
-    (request?: UpgradeGiftRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UpgradeGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UpgradeGiftRequest>;
   };
@@ -2177,7 +2184,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#uploadstickerfile
    */
   uploadStickerFile: {
-    (request?: UploadStickerFileRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: UploadStickerFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<UploadStickerFileRequest>;
   };
@@ -2186,7 +2193,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#verifychat
    */
   verifyChat: {
-    (request?: VerifyChatRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: VerifyChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<VerifyChatRequest>;
   };
@@ -2195,7 +2202,7 @@ export type TelegramProvider = {
    * @see https://core.telegram.org/bots/api#verifyuser
    */
   verifyUser: {
-    (request?: VerifyUserRequest, signal?: AbortSignal): Promise<Json>;
+    (request?: VerifyUserRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<VerifyUserRequest>;
   };
@@ -2205,7 +2212,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#approvesuggestedpost
      */
     approveSuggestedPost: {
-      (request?: ApproveSuggestedPostRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApproveSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApproveSuggestedPostRequest>;
     };
@@ -2214,7 +2221,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#declinesuggestedpost
      */
     declineSuggestedPost: {
-      (request?: DeclineSuggestedPostRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeclineSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeclineSuggestedPostRequest>;
     };
@@ -2223,7 +2230,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getuserprofileaudios
      */
     getUserProfileAudios: {
-      (request?: GetUserProfileAudiosRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetUserProfileAudiosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetUserProfileAudiosRequest>;
     };
@@ -2232,7 +2239,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getuserprofilephotos
      */
     getUserProfilePhotos: {
-      (request?: GetUserProfilePhotosRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetUserProfilePhotosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetUserProfilePhotosRequest>;
     };
@@ -2241,7 +2248,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#removemyprofilephoto
      */
     removeMyProfilePhoto: {
-      (request?: RemoveMyProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RemoveMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RemoveMyProfilePhotoRequest>;
     };
@@ -2250,7 +2257,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmyprofilephoto
      */
     setMyProfilePhoto: {
-      (request?: SetMyProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetMyProfilePhotoRequest>;
     };
@@ -2259,7 +2266,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#addstickertoset
      */
     addStickerToSet: {
-      (request?: AddStickerToSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: AddStickerToSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AddStickerToSetRequest>;
     };
@@ -2268,7 +2275,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#answercallbackquery
      */
     answerCallbackQuery: {
-      (request?: AnswerCallbackQueryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: AnswerCallbackQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AnswerCallbackQueryRequest>;
     };
@@ -2277,7 +2284,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#answerchatjoinrequestquery
      */
     answerChatJoinRequestQuery: {
-      (request: AnswerChatJoinRequestQueryRequest, signal?: AbortSignal): Promise<Json>;
+      (request: AnswerChatJoinRequestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AnswerChatJoinRequestQueryRequest>;
     };
@@ -2286,7 +2293,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#answerguestquery
      */
     answerGuestQuery: {
-      (request?: AnswerGuestQueryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: AnswerGuestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AnswerGuestQueryRequest>;
     };
@@ -2295,7 +2302,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#answerinlinequery
      */
     answerInlineQuery: {
-      (request: AnswerInlineQueryRequest, signal?: AbortSignal): Promise<Json>;
+      (request: AnswerInlineQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AnswerInlineQueryRequest>;
     };
@@ -2304,7 +2311,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#answerprecheckoutquery
      */
     answerPreCheckoutQuery: {
-      (request?: AnswerPreCheckoutQueryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: AnswerPreCheckoutQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AnswerPreCheckoutQueryRequest>;
     };
@@ -2313,7 +2320,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#answershippingquery
      */
     answerShippingQuery: {
-      (request?: AnswerShippingQueryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: AnswerShippingQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AnswerShippingQueryRequest>;
     };
@@ -2322,7 +2329,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#answerwebappquery
      */
     answerWebAppQuery: {
-      (request?: AnswerWebAppQueryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: AnswerWebAppQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<AnswerWebAppQueryRequest>;
     };
@@ -2331,7 +2338,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#approvechatjoinrequest
      */
     approveChatJoinRequest: {
-      (request?: ApproveChatJoinRequestRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApproveChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApproveChatJoinRequestRequest>;
     };
@@ -2340,7 +2347,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#banchatmember
      */
     banChatMember: {
-      (request?: BanChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: BanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BanChatMemberRequest>;
     };
@@ -2349,7 +2356,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#banchatsenderchat
      */
     banChatSenderChat: {
-      (request?: BanChatSenderChatRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: BanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<BanChatSenderChatRequest>;
     };
@@ -2358,7 +2365,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#close
      */
     close: {
-      (request?: CloseRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CloseRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CloseRequest>;
     };
@@ -2367,7 +2374,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#closeforumtopic
      */
     closeForumTopic: {
-      (request?: CloseForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CloseForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CloseForumTopicRequest>;
     };
@@ -2376,7 +2383,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#closegeneralforumtopic
      */
     closeGeneralForumTopic: {
-      (request?: CloseGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CloseGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CloseGeneralForumTopicRequest>;
     };
@@ -2385,7 +2392,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#convertgifttostars
      */
     convertGiftToStars: {
-      (request?: ConvertGiftToStarsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ConvertGiftToStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ConvertGiftToStarsRequest>;
     };
@@ -2394,7 +2401,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#copymessage
      */
     copyMessage: {
-      (request: CopyMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request: CopyMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CopyMessageRequest>;
     };
@@ -2403,7 +2410,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#copymessages
      */
     copyMessages: {
-      (request?: CopyMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CopyMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CopyMessagesRequest>;
     };
@@ -2412,7 +2419,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#createchatinvitelink
      */
     createChatInviteLink: {
-      (request?: CreateChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CreateChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CreateChatInviteLinkRequest>;
     };
@@ -2421,7 +2428,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#createchatsubscriptioninvitelink
      */
     createChatSubscriptionInviteLink: {
-      (request?: CreateChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CreateChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CreateChatSubscriptionInviteLinkRequest>;
     };
@@ -2430,7 +2437,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#createforumtopic
      */
     createForumTopic: {
-      (request?: CreateForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CreateForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CreateForumTopicRequest>;
     };
@@ -2439,7 +2446,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#createinvoicelink
      */
     createInvoiceLink: {
-      (request?: CreateInvoiceLinkRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: CreateInvoiceLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CreateInvoiceLinkRequest>;
     };
@@ -2448,7 +2455,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#createnewstickerset
      */
     createNewStickerSet: {
-      (request: CreateNewStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request: CreateNewStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CreateNewStickerSetRequest>;
     };
@@ -2457,7 +2464,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#declinechatjoinrequest
      */
     declineChatJoinRequest: {
-      (request?: DeclineChatJoinRequestRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeclineChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeclineChatJoinRequestRequest>;
     };
@@ -2466,7 +2473,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deleteallmessagereactions
      */
     deleteAllMessageReactions: {
-      (request: DeleteAllMessageReactionsRequest, signal?: AbortSignal): Promise<Json>;
+      (request: DeleteAllMessageReactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteAllMessageReactionsRequest>;
     };
@@ -2475,7 +2482,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletebusinessmessages
      */
     deleteBusinessMessages: {
-      (request?: DeleteBusinessMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteBusinessMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteBusinessMessagesRequest>;
     };
@@ -2484,7 +2491,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletechatphoto
      */
     deleteChatPhoto: {
-      (request?: DeleteChatPhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteChatPhotoRequest>;
     };
@@ -2493,7 +2500,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletechatstickerset
      */
     deleteChatStickerSet: {
-      (request?: DeleteChatStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteChatStickerSetRequest>;
     };
@@ -2502,7 +2509,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deleteforumtopic
      */
     deleteForumTopic: {
-      (request?: DeleteForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteForumTopicRequest>;
     };
@@ -2511,7 +2518,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletemessage
      */
     deleteMessage: {
-      (request?: DeleteMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteMessageRequest>;
     };
@@ -2520,7 +2527,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletemessagereaction
      */
     deleteMessageReaction: {
-      (request: DeleteMessageReactionRequest, signal?: AbortSignal): Promise<Json>;
+      (request: DeleteMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteMessageReactionRequest>;
     };
@@ -2529,7 +2536,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletemessages
      */
     deleteMessages: {
-      (request?: DeleteMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteMessagesRequest>;
     };
@@ -2538,7 +2545,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletemycommands
      */
     deleteMyCommands: {
-      (request?: DeleteMyCommandsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteMyCommandsRequest>;
     };
@@ -2547,7 +2554,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletestickerfromset
      */
     deleteStickerFromSet: {
-      (request?: DeleteStickerFromSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteStickerFromSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteStickerFromSetRequest>;
     };
@@ -2556,7 +2563,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletestickerset
      */
     deleteStickerSet: {
-      (request?: DeleteStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteStickerSetRequest>;
     };
@@ -2565,7 +2572,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletestory
      */
     deleteStory: {
-      (request?: DeleteStoryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteStoryRequest>;
     };
@@ -2574,7 +2581,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#deletewebhook
      */
     deleteWebhook: {
-      (request?: DeleteWebhookRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: DeleteWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<DeleteWebhookRequest>;
     };
@@ -2583,7 +2590,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editchatinvitelink
      */
     editChatInviteLink: {
-      (request?: EditChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditChatInviteLinkRequest>;
     };
@@ -2592,7 +2599,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editchatsubscriptioninvitelink
      */
     editChatSubscriptionInviteLink: {
-      (request?: EditChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditChatSubscriptionInviteLinkRequest>;
     };
@@ -2601,7 +2608,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editforumtopic
      */
     editForumTopic: {
-      (request?: EditForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditForumTopicRequest>;
     };
@@ -2610,7 +2617,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editgeneralforumtopic
      */
     editGeneralForumTopic: {
-      (request?: EditGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditGeneralForumTopicRequest>;
     };
@@ -2619,7 +2626,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editmessagecaption
      */
     editMessageCaption: {
-      (request?: EditMessageCaptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditMessageCaptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditMessageCaptionRequest>;
     };
@@ -2628,7 +2635,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editmessagechecklist
      */
     editMessageChecklist: {
-      (request: EditMessageChecklistRequest, signal?: AbortSignal): Promise<Json>;
+      (request: EditMessageChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditMessageChecklistRequest>;
     };
@@ -2637,7 +2644,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editmessagelivelocation
      */
     editMessageLiveLocation: {
-      (request?: EditMessageLiveLocationRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditMessageLiveLocationRequest>;
     };
@@ -2646,7 +2653,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editmessagemedia
      */
     editMessageMedia: {
-      (request?: EditMessageMediaRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditMessageMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditMessageMediaRequest>;
     };
@@ -2655,7 +2662,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editmessagereplymarkup
      */
     editMessageReplyMarkup: {
-      (request?: EditMessageReplyMarkupRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditMessageReplyMarkupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditMessageReplyMarkupRequest>;
     };
@@ -2664,7 +2671,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editmessagetext
      */
     editMessageText: {
-      (request: EditMessageTextRequest, signal?: AbortSignal): Promise<Json>;
+      (request: EditMessageTextRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditMessageTextRequest>;
     };
@@ -2673,7 +2680,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#editstory
      */
     editStory: {
-      (request?: EditStoryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditStoryRequest>;
     };
@@ -2682,7 +2689,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#edituserstarsubscription
      */
     editUserStarSubscription: {
-      (request?: EditUserStarSubscriptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: EditUserStarSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<EditUserStarSubscriptionRequest>;
     };
@@ -2691,7 +2698,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#exportchatinvitelink
      */
     exportChatInviteLink: {
-      (request?: ExportChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ExportChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ExportChatInviteLinkRequest>;
     };
@@ -2700,7 +2707,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#forwardmessage
      */
     forwardMessage: {
-      (request?: ForwardMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ForwardMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ForwardMessageRequest>;
     };
@@ -2709,7 +2716,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#forwardmessages
      */
     forwardMessages: {
-      (request: ForwardMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request: ForwardMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ForwardMessagesRequest>;
     };
@@ -2718,7 +2725,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getavailablegifts
      */
     getAvailableGifts: {
-      (request?: GetAvailableGiftsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetAvailableGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetAvailableGiftsRequest>;
     };
@@ -2727,7 +2734,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getbusinessaccountgifts
      */
     getBusinessAccountGifts: {
-      (request?: GetBusinessAccountGiftsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetBusinessAccountGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetBusinessAccountGiftsRequest>;
     };
@@ -2736,7 +2743,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getbusinessaccountstarbalance
      */
     getBusinessAccountStarBalance: {
-      (request?: GetBusinessAccountStarBalanceRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetBusinessAccountStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetBusinessAccountStarBalanceRequest>;
     };
@@ -2745,7 +2752,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getbusinessconnection
      */
     getBusinessConnection: {
-      (request: GetBusinessConnectionRequest, signal?: AbortSignal): Promise<Json>;
+      (request: GetBusinessConnectionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetBusinessConnectionRequest>;
     };
@@ -2754,7 +2761,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getchat
      */
     getChat: {
-      (request?: GetChatRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetChatRequest>;
     };
@@ -2763,7 +2770,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getchatadministrators
      */
     getChatAdministrators: {
-      (request?: GetChatAdministratorsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetChatAdministratorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetChatAdministratorsRequest>;
     };
@@ -2772,7 +2779,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getchatgifts
      */
     getChatGifts: {
-      (request?: GetChatGiftsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetChatGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetChatGiftsRequest>;
     };
@@ -2781,7 +2788,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getchatmember
      */
     getChatMember: {
-      (request?: GetChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetChatMemberRequest>;
     };
@@ -2790,7 +2797,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getchatmembercount
      */
     getChatMemberCount: {
-      (request?: GetChatMemberCountRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetChatMemberCountRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetChatMemberCountRequest>;
     };
@@ -2799,7 +2806,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getchatmenubutton
      */
     getChatMenuButton: {
-      (request?: GetChatMenuButtonRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetChatMenuButtonRequest>;
     };
@@ -2808,7 +2815,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getcustomemojistickers
      */
     getCustomEmojiStickers: {
-      (request?: GetCustomEmojiStickersRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetCustomEmojiStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetCustomEmojiStickersRequest>;
     };
@@ -2817,7 +2824,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getfile
      */
     getFile: {
-      (request: GetFileRequest, signal?: AbortSignal): Promise<Json>;
+      (request: GetFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetFileRequest>;
     };
@@ -2826,7 +2833,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getforumtopiciconstickers
      */
     getForumTopicIconStickers: {
-      (request?: GetForumTopicIconStickersRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetForumTopicIconStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetForumTopicIconStickersRequest>;
     };
@@ -2835,7 +2842,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getgamehighscores
      */
     getGameHighScores: {
-      (request?: GetGameHighScoresRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetGameHighScoresRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetGameHighScoresRequest>;
     };
@@ -2844,7 +2851,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmanagedbotaccesssettings
      */
     getManagedBotAccessSettings: {
-      (request?: GetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetManagedBotAccessSettingsRequest>;
     };
@@ -2853,7 +2860,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmanagedbottoken
      */
     getManagedBotToken: {
-      (request?: GetManagedBotTokenRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetManagedBotTokenRequest>;
     };
@@ -2862,7 +2869,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getme
      */
     getMe: {
-      (request?: GetMeRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetMeRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetMeRequest>;
     };
@@ -2871,7 +2878,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmycommands
      */
     getMyCommands: {
-      (request?: GetMyCommandsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetMyCommandsRequest>;
     };
@@ -2880,7 +2887,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmydefaultadministratorrights
      */
     getMyDefaultAdministratorRights: {
-      (request?: GetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetMyDefaultAdministratorRightsRequest>;
     };
@@ -2889,7 +2896,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmydescription
      */
     getMyDescription: {
-      (request?: GetMyDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetMyDescriptionRequest>;
     };
@@ -2898,7 +2905,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmyname
      */
     getMyName: {
-      (request?: GetMyNameRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetMyNameRequest>;
     };
@@ -2907,7 +2914,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmyshortdescription
      */
     getMyShortDescription: {
-      (request?: GetMyShortDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetMyShortDescriptionRequest>;
     };
@@ -2916,7 +2923,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getmystarbalance
      */
     getMyStarBalance: {
-      (request?: GetMyStarBalanceRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetMyStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetMyStarBalanceRequest>;
     };
@@ -2925,7 +2932,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getstartransactions
      */
     getStarTransactions: {
-      (request?: GetStarTransactionsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetStarTransactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetStarTransactionsRequest>;
     };
@@ -2934,7 +2941,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getstickerset
      */
     getStickerSet: {
-      (request?: GetStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetStickerSetRequest>;
     };
@@ -2943,7 +2950,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getupdates
      */
     getUpdates: {
-      (request?: GetUpdatesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetUpdatesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetUpdatesRequest>;
     };
@@ -2952,7 +2959,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getuserchatboosts
      */
     getUserChatBoosts: {
-      (request?: GetUserChatBoostsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetUserChatBoostsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetUserChatBoostsRequest>;
     };
@@ -2961,7 +2968,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getusergifts
      */
     getUserGifts: {
-      (request?: GetUserGiftsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetUserGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetUserGiftsRequest>;
     };
@@ -2970,7 +2977,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getuserpersonalchatmessages
      */
     getUserPersonalChatMessages: {
-      (request?: GetUserPersonalChatMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetUserPersonalChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetUserPersonalChatMessagesRequest>;
     };
@@ -2979,7 +2986,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#getwebhookinfo
      */
     getWebhookInfo: {
-      (request?: GetWebhookInfoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: GetWebhookInfoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetWebhookInfoRequest>;
     };
@@ -2988,7 +2995,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#giftpremiumsubscription
      */
     giftPremiumSubscription: {
-      (request: GiftPremiumSubscriptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request: GiftPremiumSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GiftPremiumSubscriptionRequest>;
     };
@@ -2997,7 +3004,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#hidegeneralforumtopic
      */
     hideGeneralForumTopic: {
-      (request?: HideGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: HideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<HideGeneralForumTopicRequest>;
     };
@@ -3006,7 +3013,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#leavechat
      */
     leaveChat: {
-      (request?: LeaveChatRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: LeaveChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<LeaveChatRequest>;
     };
@@ -3015,7 +3022,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#logout
      */
     logOut: {
-      (request?: LogOutRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: LogOutRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<LogOutRequest>;
     };
@@ -3024,7 +3031,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#pinchatmessage
      */
     pinChatMessage: {
-      (request?: PinChatMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: PinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PinChatMessageRequest>;
     };
@@ -3033,7 +3040,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#poststory
      */
     postStory: {
-      (request: PostStoryRequest, signal?: AbortSignal): Promise<Json>;
+      (request: PostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PostStoryRequest>;
     };
@@ -3042,7 +3049,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#promotechatmember
      */
     promoteChatMember: {
-      (request?: PromoteChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: PromoteChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<PromoteChatMemberRequest>;
     };
@@ -3051,7 +3058,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#readbusinessmessage
      */
     readBusinessMessage: {
-      (request?: ReadBusinessMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ReadBusinessMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ReadBusinessMessageRequest>;
     };
@@ -3060,7 +3067,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#refundstarpayment
      */
     refundStarPayment: {
-      (request?: RefundStarPaymentRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RefundStarPaymentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RefundStarPaymentRequest>;
     };
@@ -3069,7 +3076,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#removebusinessaccountprofilephoto
      */
     removeBusinessAccountProfilePhoto: {
-      (request?: RemoveBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RemoveBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RemoveBusinessAccountProfilePhotoRequest>;
     };
@@ -3078,7 +3085,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#removechatverification
      */
     removeChatVerification: {
-      (request?: RemoveChatVerificationRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RemoveChatVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RemoveChatVerificationRequest>;
     };
@@ -3087,7 +3094,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#removeuserverification
      */
     removeUserVerification: {
-      (request?: RemoveUserVerificationRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RemoveUserVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RemoveUserVerificationRequest>;
     };
@@ -3096,7 +3103,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#reopenforumtopic
      */
     reopenForumTopic: {
-      (request?: ReopenForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ReopenForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ReopenForumTopicRequest>;
     };
@@ -3105,7 +3112,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#reopengeneralforumtopic
      */
     reopenGeneralForumTopic: {
-      (request?: ReopenGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ReopenGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ReopenGeneralForumTopicRequest>;
     };
@@ -3114,7 +3121,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#replacemanagedbottoken
      */
     replaceManagedBotToken: {
-      (request?: ReplaceManagedBotTokenRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ReplaceManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ReplaceManagedBotTokenRequest>;
     };
@@ -3123,7 +3130,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#replacestickerinset
      */
     replaceStickerInSet: {
-      (request?: ReplaceStickerInSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ReplaceStickerInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ReplaceStickerInSetRequest>;
     };
@@ -3132,7 +3139,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#repoststory
      */
     repostStory: {
-      (request?: RepostStoryRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RepostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RepostStoryRequest>;
     };
@@ -3141,7 +3148,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#restrictchatmember
      */
     restrictChatMember: {
-      (request?: RestrictChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RestrictChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RestrictChatMemberRequest>;
     };
@@ -3150,7 +3157,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#revokechatinvitelink
      */
     revokeChatInviteLink: {
-      (request?: RevokeChatInviteLinkRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: RevokeChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<RevokeChatInviteLinkRequest>;
     };
@@ -3159,7 +3166,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#savepreparedinlinemessage
      */
     savePreparedInlineMessage: {
-      (request?: SavePreparedInlineMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SavePreparedInlineMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SavePreparedInlineMessageRequest>;
     };
@@ -3168,7 +3175,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#savepreparedkeyboardbutton
      */
     savePreparedKeyboardButton: {
-      (request?: SavePreparedKeyboardButtonRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SavePreparedKeyboardButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SavePreparedKeyboardButtonRequest>;
     };
@@ -3177,7 +3184,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendanimation
      */
     sendAnimation: {
-      (request?: SendAnimationRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendAnimationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendAnimationRequest>;
     };
@@ -3186,7 +3193,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendaudio
      */
     sendAudio: {
-      (request: SendAudioRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendAudioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendAudioRequest>;
     };
@@ -3195,7 +3202,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendchataction
      */
     sendChatAction: {
-      (request?: SendChatActionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendChatActionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendChatActionRequest>;
     };
@@ -3204,7 +3211,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendchatjoinrequestwebapp
      */
     sendChatJoinRequestWebApp: {
-      (request: SendChatJoinRequestWebAppRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendChatJoinRequestWebAppRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendChatJoinRequestWebAppRequest>;
     };
@@ -3213,7 +3220,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendchecklist
      */
     sendChecklist: {
-      (request?: SendChecklistRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendChecklistRequest>;
     };
@@ -3222,7 +3229,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendcontact
      */
     sendContact: {
-      (request?: SendContactRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendContactRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendContactRequest>;
     };
@@ -3231,7 +3238,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#senddice
      */
     sendDice: {
-      (request?: SendDiceRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendDiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendDiceRequest>;
     };
@@ -3240,7 +3247,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#senddocument
      */
     sendDocument: {
-      (request: SendDocumentRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendDocumentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendDocumentRequest>;
     };
@@ -3249,7 +3256,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendgame
      */
     sendGame: {
-      (request: SendGameRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendGameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendGameRequest>;
     };
@@ -3258,7 +3265,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendgift
      */
     sendGift: {
-      (request?: SendGiftRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendGiftRequest>;
     };
@@ -3267,7 +3274,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendinvoice
      */
     sendInvoice: {
-      (request: SendInvoiceRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendInvoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendInvoiceRequest>;
     };
@@ -3276,7 +3283,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendlivephoto
      */
     sendLivePhoto: {
-      (request?: SendLivePhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendLivePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendLivePhotoRequest>;
     };
@@ -3285,7 +3292,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendlocation
      */
     sendLocation: {
-      (request?: SendLocationRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendLocationRequest>;
     };
@@ -3294,7 +3301,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendmediagroup
      */
     sendMediaGroup: {
-      (request: SendMediaGroupRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendMediaGroupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendMediaGroupRequest>;
     };
@@ -3303,7 +3310,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendmessage
      */
     sendMessage: {
-      (request: SendMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendMessageRequest>;
       /** A recorded example. */
@@ -3314,7 +3321,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendmessagedraft
      */
     sendMessageDraft: {
-      (request?: SendMessageDraftRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendMessageDraftRequest>;
     };
@@ -3323,7 +3330,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendpaidmedia
      */
     sendPaidMedia: {
-      (request: SendPaidMediaRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendPaidMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendPaidMediaRequest>;
     };
@@ -3332,7 +3339,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendphoto
      */
     sendPhoto: {
-      (request: SendPhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendPhotoRequest>;
     };
@@ -3341,7 +3348,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendpoll
      */
     sendPoll: {
-      (request: SendPollRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendPollRequest>;
     };
@@ -3350,7 +3357,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendrichmessage
      */
     sendRichMessage: {
-      (request?: SendRichMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendRichMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendRichMessageRequest>;
     };
@@ -3359,7 +3366,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendrichmessagedraft
      */
     sendRichMessageDraft: {
-      (request?: SendRichMessageDraftRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendRichMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendRichMessageDraftRequest>;
     };
@@ -3368,7 +3375,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendsticker
      */
     sendSticker: {
-      (request?: SendStickerRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendStickerRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendStickerRequest>;
     };
@@ -3377,7 +3384,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendvenue
      */
     sendVenue: {
-      (request?: SendVenueRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendVenueRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendVenueRequest>;
     };
@@ -3386,7 +3393,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendvideo
      */
     sendVideo: {
-      (request: SendVideoRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendVideoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendVideoRequest>;
     };
@@ -3395,7 +3402,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendvideonote
      */
     sendVideoNote: {
-      (request?: SendVideoNoteRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SendVideoNoteRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendVideoNoteRequest>;
     };
@@ -3404,7 +3411,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#sendvoice
      */
     sendVoice: {
-      (request: SendVoiceRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SendVoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SendVoiceRequest>;
     };
@@ -3413,7 +3420,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setbusinessaccountbio
      */
     setBusinessAccountBio: {
-      (request?: SetBusinessAccountBioRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetBusinessAccountBioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetBusinessAccountBioRequest>;
     };
@@ -3422,7 +3429,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setbusinessaccountgiftsettings
      */
     setBusinessAccountGiftSettings: {
-      (request?: SetBusinessAccountGiftSettingsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetBusinessAccountGiftSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetBusinessAccountGiftSettingsRequest>;
     };
@@ -3431,7 +3438,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setbusinessaccountname
      */
     setBusinessAccountName: {
-      (request?: SetBusinessAccountNameRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetBusinessAccountNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetBusinessAccountNameRequest>;
     };
@@ -3440,7 +3447,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setbusinessaccountprofilephoto
      */
     setBusinessAccountProfilePhoto: {
-      (request?: SetBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetBusinessAccountProfilePhotoRequest>;
     };
@@ -3449,7 +3456,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setbusinessaccountusername
      */
     setBusinessAccountUsername: {
-      (request?: SetBusinessAccountUsernameRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetBusinessAccountUsernameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetBusinessAccountUsernameRequest>;
     };
@@ -3458,7 +3465,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchatadministratorcustomtitle
      */
     setChatAdministratorCustomTitle: {
-      (request?: SetChatAdministratorCustomTitleRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatAdministratorCustomTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatAdministratorCustomTitleRequest>;
     };
@@ -3467,7 +3474,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchatdescription
      */
     setChatDescription: {
-      (request?: SetChatDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatDescriptionRequest>;
     };
@@ -3476,7 +3483,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchatmembertag
      */
     setChatMemberTag: {
-      (request?: SetChatMemberTagRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatMemberTagRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatMemberTagRequest>;
     };
@@ -3485,7 +3492,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchatmenubutton
      */
     setChatMenuButton: {
-      (request?: SetChatMenuButtonRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatMenuButtonRequest>;
     };
@@ -3494,7 +3501,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchatpermissions
      */
     setChatPermissions: {
-      (request?: SetChatPermissionsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatPermissionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatPermissionsRequest>;
     };
@@ -3503,7 +3510,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchatphoto
      */
     setChatPhoto: {
-      (request?: SetChatPhotoRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatPhotoRequest>;
     };
@@ -3512,7 +3519,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchatstickerset
      */
     setChatStickerSet: {
-      (request?: SetChatStickerSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatStickerSetRequest>;
     };
@@ -3521,7 +3528,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setchattitle
      */
     setChatTitle: {
-      (request?: SetChatTitleRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetChatTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetChatTitleRequest>;
     };
@@ -3530,7 +3537,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail
      */
     setCustomEmojiStickerSetThumbnail: {
-      (request?: SetCustomEmojiStickerSetThumbnailRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetCustomEmojiStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetCustomEmojiStickerSetThumbnailRequest>;
     };
@@ -3539,7 +3546,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setgamescore
      */
     setGameScore: {
-      (request?: SetGameScoreRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetGameScoreRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetGameScoreRequest>;
     };
@@ -3548,7 +3555,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmanagedbotaccesssettings
      */
     setManagedBotAccessSettings: {
-      (request: SetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetManagedBotAccessSettingsRequest>;
     };
@@ -3557,7 +3564,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmessagereaction
      */
     setMessageReaction: {
-      (request: SetMessageReactionRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SetMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetMessageReactionRequest>;
     };
@@ -3566,7 +3573,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmycommands
      */
     setMyCommands: {
-      (request: SetMyCommandsRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetMyCommandsRequest>;
     };
@@ -3575,7 +3582,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmydefaultadministratorrights
      */
     setMyDefaultAdministratorRights: {
-      (request?: SetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetMyDefaultAdministratorRightsRequest>;
     };
@@ -3584,7 +3591,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmydescription
      */
     setMyDescription: {
-      (request?: SetMyDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetMyDescriptionRequest>;
     };
@@ -3593,7 +3600,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmyname
      */
     setMyName: {
-      (request?: SetMyNameRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetMyNameRequest>;
     };
@@ -3602,7 +3609,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setmyshortdescription
      */
     setMyShortDescription: {
-      (request?: SetMyShortDescriptionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetMyShortDescriptionRequest>;
     };
@@ -3611,7 +3618,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setpassportdataerrors
      */
     setPassportDataErrors: {
-      (request: SetPassportDataErrorsRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SetPassportDataErrorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetPassportDataErrorsRequest>;
     };
@@ -3620,7 +3627,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setstickeremojilist
      */
     setStickerEmojiList: {
-      (request?: SetStickerEmojiListRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetStickerEmojiListRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetStickerEmojiListRequest>;
     };
@@ -3629,7 +3636,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setstickerkeywords
      */
     setStickerKeywords: {
-      (request?: SetStickerKeywordsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetStickerKeywordsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetStickerKeywordsRequest>;
     };
@@ -3638,7 +3645,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setstickermaskposition
      */
     setStickerMaskPosition: {
-      (request?: SetStickerMaskPositionRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetStickerMaskPositionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetStickerMaskPositionRequest>;
     };
@@ -3647,7 +3654,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setstickerpositioninset
      */
     setStickerPositionInSet: {
-      (request?: SetStickerPositionInSetRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetStickerPositionInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetStickerPositionInSetRequest>;
     };
@@ -3656,7 +3663,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setstickersetthumbnail
      */
     setStickerSetThumbnail: {
-      (request?: SetStickerSetThumbnailRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetStickerSetThumbnailRequest>;
     };
@@ -3665,7 +3672,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setstickersettitle
      */
     setStickerSetTitle: {
-      (request?: SetStickerSetTitleRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: SetStickerSetTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetStickerSetTitleRequest>;
     };
@@ -3674,7 +3681,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setuseremojistatus
      */
     setUserEmojiStatus: {
-      (request: SetUserEmojiStatusRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SetUserEmojiStatusRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetUserEmojiStatusRequest>;
     };
@@ -3683,7 +3690,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#setwebhook
      */
     setWebhook: {
-      (request: SetWebhookRequest, signal?: AbortSignal): Promise<Json>;
+      (request: SetWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SetWebhookRequest>;
     };
@@ -3692,7 +3699,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#stopmessagelivelocation
      */
     stopMessageLiveLocation: {
-      (request?: StopMessageLiveLocationRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: StopMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<StopMessageLiveLocationRequest>;
     };
@@ -3701,7 +3708,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#stoppoll
      */
     stopPoll: {
-      (request?: StopPollRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: StopPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<StopPollRequest>;
     };
@@ -3710,7 +3717,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#transferbusinessaccountstars
      */
     transferBusinessAccountStars: {
-      (request?: TransferBusinessAccountStarsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: TransferBusinessAccountStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<TransferBusinessAccountStarsRequest>;
     };
@@ -3719,7 +3726,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#transfergift
      */
     transferGift: {
-      (request?: TransferGiftRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: TransferGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<TransferGiftRequest>;
     };
@@ -3728,7 +3735,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#unbanchatmember
      */
     unbanChatMember: {
-      (request?: UnbanChatMemberRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UnbanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UnbanChatMemberRequest>;
     };
@@ -3737,7 +3744,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#unbanchatsenderchat
      */
     unbanChatSenderChat: {
-      (request?: UnbanChatSenderChatRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UnbanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UnbanChatSenderChatRequest>;
     };
@@ -3746,7 +3753,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#unhidegeneralforumtopic
      */
     unhideGeneralForumTopic: {
-      (request?: UnhideGeneralForumTopicRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UnhideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UnhideGeneralForumTopicRequest>;
     };
@@ -3755,7 +3762,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#unpinallchatmessages
      */
     unpinAllChatMessages: {
-      (request?: UnpinAllChatMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UnpinAllChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UnpinAllChatMessagesRequest>;
     };
@@ -3764,7 +3771,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#unpinallforumtopicmessages
      */
     unpinAllForumTopicMessages: {
-      (request?: UnpinAllForumTopicMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UnpinAllForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UnpinAllForumTopicMessagesRequest>;
     };
@@ -3773,7 +3780,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages
      */
     unpinAllGeneralForumTopicMessages: {
-      (request?: UnpinAllGeneralForumTopicMessagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UnpinAllGeneralForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UnpinAllGeneralForumTopicMessagesRequest>;
     };
@@ -3782,7 +3789,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#unpinchatmessage
      */
     unpinChatMessage: {
-      (request?: UnpinChatMessageRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UnpinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UnpinChatMessageRequest>;
     };
@@ -3791,7 +3798,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#upgradegift
      */
     upgradeGift: {
-      (request?: UpgradeGiftRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UpgradeGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UpgradeGiftRequest>;
     };
@@ -3800,7 +3807,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#uploadstickerfile
      */
     uploadStickerFile: {
-      (request?: UploadStickerFileRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: UploadStickerFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<UploadStickerFileRequest>;
     };
@@ -3809,7 +3816,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#verifychat
      */
     verifyChat: {
-      (request?: VerifyChatRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: VerifyChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<VerifyChatRequest>;
     };
@@ -3818,7 +3825,7 @@ export type TelegramProvider = {
      * @see https://core.telegram.org/bots/api#verifyuser
      */
     verifyUser: {
-      (request?: VerifyUserRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: VerifyUserRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<VerifyUserRequest>;
     };

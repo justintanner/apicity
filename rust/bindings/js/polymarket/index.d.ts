@@ -11,6 +11,225 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  PolymarketClobApiKeyResponse,
+  PolymarketClobApiKeysResponse,
+  PolymarketClobBalanceAllowanceResponse,
+  PolymarketClobBatchPricesHistoryResponse,
+  PolymarketClobBook,
+  PolymarketClobBooksBatchResponse,
+  PolymarketClobBooksResponse,
+  PolymarketClobBuilderApiKeyResponse,
+  PolymarketClobBuilderApiKeysResponse,
+  PolymarketClobBuilderTradesResponse,
+  PolymarketClobCancelOrdersResponse,
+  PolymarketClobClosedOnlyResponse,
+  PolymarketClobFeeRateResponse,
+  PolymarketClobHeartbeatResponse,
+  PolymarketClobHeartbeatV1Response,
+  PolymarketClobLastTradePriceResponse,
+  PolymarketClobLastTradesPricesBatchResponse,
+  PolymarketClobLastTradesPricesResponse,
+  PolymarketClobLiveActivityResponse,
+  PolymarketClobMarket,
+  PolymarketClobMarketCompact,
+  PolymarketClobMarketListResponse,
+  PolymarketClobMarketsByTokenResponse,
+  PolymarketClobMidpointResponse,
+  PolymarketClobMidpointsBatchResponse,
+  PolymarketClobMidpointsResponse,
+  PolymarketClobNegRiskResponse,
+  PolymarketClobNotificationsResponse,
+  PolymarketClobOpenOrderResponse,
+  PolymarketClobOpenOrdersResponse,
+  PolymarketClobOrderScoringResponse,
+  PolymarketClobOrdersScoringResponse,
+  PolymarketClobPostOrderResponse,
+  PolymarketClobPostOrdersResponse,
+  PolymarketClobPriceHistoryResponse,
+  PolymarketClobPriceResponse,
+  PolymarketClobPricesBatchResponse,
+  PolymarketClobPricesResponse,
+  PolymarketClobRebatesCurrentResponse,
+  PolymarketClobRewardPercentagesResponse,
+  PolymarketClobRewardsCurrentResponse,
+  PolymarketClobRewardsMarketResponse,
+  PolymarketClobRewardsMultiMarketsResponse,
+  PolymarketClobRewardsUserMarketsResponse,
+  PolymarketClobRewardsUserResponse,
+  PolymarketClobRewardsUserTotalResponse,
+  PolymarketClobSimplifiedMarketListResponse,
+  PolymarketClobSpreadResponse,
+  PolymarketClobSpreadsBatchResponse,
+  PolymarketClobTickSizeResponse,
+  PolymarketClobTradesResponse,
+  PolymarketDataActivityEntry,
+  PolymarketDataBuilderLeaderboardEntry,
+  PolymarketDataBuilderVolumeEntry,
+  PolymarketDataClosedPosition,
+  PolymarketDataComboActivityResponse,
+  PolymarketDataComboPositionsResponse,
+  PolymarketDataHealthResponse,
+  PolymarketDataHoldersGroup,
+  PolymarketDataLiveVolumeResponse,
+  PolymarketDataMarketPositionsGroup,
+  PolymarketDataOpenInterestResponse,
+  PolymarketDataPosition,
+  PolymarketDataTradeEntry,
+  PolymarketDataTradedResponse,
+  PolymarketDataTraderLeaderboardEntry,
+  PolymarketDataValueResponse,
+  PolymarketGammaComment,
+  PolymarketGammaEvent,
+  PolymarketGammaEventKeysetResponse,
+  PolymarketGammaEventListResponse,
+  PolymarketGammaMarket,
+  PolymarketGammaMarketKeysetResponse,
+  PolymarketGammaMarketListResponse,
+  PolymarketGammaPublicProfileResponse,
+  PolymarketGammaRelatedTag,
+  PolymarketGammaSearchResponse,
+  PolymarketGammaSeries,
+  PolymarketGammaSport,
+  PolymarketGammaSportsMarketTypesResponse,
+  PolymarketGammaStatusResponse,
+  PolymarketGammaTag,
+  PolymarketGammaTeam,
+  PolymarketServerTime,
+} from "./answers.js";
+export type {
+  PolymarketClobApiKeyResponse,
+  PolymarketClobApiKeysResponse,
+  PolymarketClobBalanceAllowanceResponse,
+  PolymarketClobBatchPricesHistoryResponse,
+  PolymarketClobBook,
+  PolymarketClobBookLevel,
+  PolymarketClobBooksBatchResponse,
+  PolymarketClobBooksResponse,
+  PolymarketClobBuilderApiKeyResponse,
+  PolymarketClobBuilderApiKeysResponse,
+  PolymarketClobBuilderTrade,
+  PolymarketClobBuilderTradesResponse,
+  PolymarketClobCancelOrdersResponse,
+  PolymarketClobClosedOnlyResponse,
+  PolymarketClobCurrentRewardsMarket,
+  PolymarketClobFeeRateResponse,
+  PolymarketClobHeartbeatResponse,
+  PolymarketClobHeartbeatV1Response,
+  PolymarketClobLastTradePriceResponse,
+  PolymarketClobLastTradesPricesBatchResponse,
+  PolymarketClobLastTradesPricesEntry,
+  PolymarketClobLastTradesPricesResponse,
+  PolymarketClobLiveActivityMarket,
+  PolymarketClobLiveActivityResponse,
+  PolymarketClobMarket,
+  PolymarketClobMarketCompact,
+  PolymarketClobMarketCompactFundingDetails,
+  PolymarketClobMarketCompactRewards,
+  PolymarketClobMarketCompactToken,
+  PolymarketClobMarketListResponse,
+  PolymarketClobMarketRewardRate,
+  PolymarketClobMarketRewards,
+  PolymarketClobMarketToken,
+  PolymarketClobMarketsByTokenResponse,
+  PolymarketClobMidpointResponse,
+  PolymarketClobMidpointsBatchResponse,
+  PolymarketClobMidpointsResponse,
+  PolymarketClobMultiRewardsMarket,
+  PolymarketClobNegRiskResponse,
+  PolymarketClobNotification,
+  PolymarketClobNotificationsResponse,
+  PolymarketClobOpenOrder,
+  PolymarketClobOpenOrderResponse,
+  PolymarketClobOpenOrdersResponse,
+  PolymarketClobOrderScoringResponse,
+  PolymarketClobOrderType,
+  PolymarketClobOrdersScoringResponse,
+  PolymarketClobPaginatedResponse,
+  PolymarketClobPostOrderResponse,
+  PolymarketClobPostOrdersResponse,
+  PolymarketClobPriceHistoryPoint,
+  PolymarketClobPriceHistoryResponse,
+  PolymarketClobPriceResponse,
+  PolymarketClobPricesBatchResponse,
+  PolymarketClobPricesResponse,
+  PolymarketClobRebatedFee,
+  PolymarketClobRebatesCurrentResponse,
+  PolymarketClobRewardConfig,
+  PolymarketClobRewardPercentagesResponse,
+  PolymarketClobRewardToken,
+  PolymarketClobRewardsCurrentResponse,
+  PolymarketClobRewardsMarketResponse,
+  PolymarketClobRewardsMultiMarketsResponse,
+  PolymarketClobRewardsUserMarket,
+  PolymarketClobRewardsUserMarketsResponse,
+  PolymarketClobRewardsUserResponse,
+  PolymarketClobRewardsUserTotalResponse,
+  PolymarketClobSide,
+  PolymarketClobSimplifiedMarket,
+  PolymarketClobSimplifiedMarketListResponse,
+  PolymarketClobSpreadResponse,
+  PolymarketClobSpreadsBatchResponse,
+  PolymarketClobTickSizeResponse,
+  PolymarketClobTrade,
+  PolymarketClobTradeMakerOrder,
+  PolymarketClobTradeStatus,
+  PolymarketClobTraderSide,
+  PolymarketClobTradesResponse,
+  PolymarketClobUserReward,
+  PolymarketClobUserRewardTotal,
+  PolymarketDataActivityEntry,
+  PolymarketDataActivityType,
+  PolymarketDataBuilderLeaderboardEntry,
+  PolymarketDataBuilderVolumeEntry,
+  PolymarketDataClosedPosition,
+  PolymarketDataComboActivity,
+  PolymarketDataComboActivityResponse,
+  PolymarketDataComboEvent,
+  PolymarketDataComboLeg,
+  PolymarketDataComboMarket,
+  PolymarketDataComboPosition,
+  PolymarketDataComboPositionsResponse,
+  PolymarketDataComboStatus,
+  PolymarketDataHealthResponse,
+  PolymarketDataHolderEntry,
+  PolymarketDataHoldersGroup,
+  PolymarketDataLiveVolumeEntry,
+  PolymarketDataLiveVolumeMarket,
+  PolymarketDataLiveVolumeResponse,
+  PolymarketDataMarketPosition,
+  PolymarketDataMarketPositionsGroup,
+  PolymarketDataOpenInterestEntry,
+  PolymarketDataOpenInterestResponse,
+  PolymarketDataPagination,
+  PolymarketDataPosition,
+  PolymarketDataTradeEntry,
+  PolymarketDataTradedResponse,
+  PolymarketDataTraderLeaderboardEntry,
+  PolymarketDataValueEntry,
+  PolymarketDataValueResponse,
+  PolymarketGammaComment,
+  PolymarketGammaCommentProfile,
+  PolymarketGammaEvent,
+  PolymarketGammaEventKeysetResponse,
+  PolymarketGammaEventListResponse,
+  PolymarketGammaMarket,
+  PolymarketGammaMarketKeysetResponse,
+  PolymarketGammaMarketListResponse,
+  PolymarketGammaPublicProfileResponse,
+  PolymarketGammaPublicProfileUser,
+  PolymarketGammaRelatedTag,
+  PolymarketGammaSearchPagination,
+  PolymarketGammaSearchProfile,
+  PolymarketGammaSearchResponse,
+  PolymarketGammaSeries,
+  PolymarketGammaSport,
+  PolymarketGammaSportsMarketTypesResponse,
+  PolymarketGammaStatusResponse,
+  PolymarketGammaTag,
+  PolymarketGammaTeam,
+  PolymarketServerTime,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -96,21 +315,21 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/authentication.md
          */
         apiKeys: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobApiKeysResponse>;
         };
         /**
          * `GET https://clob.polymarket.com/auth/derive-api-key`
          * @see https://docs.polymarket.com/api-reference/authentication.md
          */
         deriveApiKey: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobApiKeyResponse>;
         };
         /**
          * `GET https://clob.polymarket.com/auth/builder-api-key`
          * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
          */
         builderApiKey: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<PolymarketClobBuilderApiKeysResponse>;
         };
         banStatus: {
           /**
@@ -118,7 +337,7 @@ export type PolymarketProvider = {
            * @see https://docs.polymarket.com/api-reference/authentication.md
            */
           closedOnly: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<PolymarketClobClosedOnlyResponse>;
           };
         };
       };
@@ -127,14 +346,14 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/data/get-server-time.md
        */
       time: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<PolymarketServerTime>;
       };
       /**
        * `GET https://clob.polymarket.com/book{query}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-order-book.md
        */
       book: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobBook>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -143,7 +362,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-market-price.md
        */
       price: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobPriceResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -152,7 +371,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/data/get-midpoint-price.md
        */
       midpoint: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobMidpointResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -161,7 +380,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-spread.md
        */
       spread: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobSpreadResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -170,7 +389,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-last-trade-price.md
        */
       lastTradePrice: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobLastTradePriceResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -179,77 +398,77 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
        */
       books: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobBooksResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/prices{query}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-market-prices-query-parameters.md
        */
       prices: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobPricesResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/midpoints{query}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-midpoint-prices-query-parameters.md
        */
       midpoints: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobMidpointsResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/last-trades-prices{query}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-last-trade-prices-query-parameters.md
        */
       lastTradesPrices: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobLastTradesPricesResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/tick-size/{tokenId}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-tick-size-by-path-parameter.md
        */
       tickSize: {
-        (tokenId: string, signal?: AbortSignal): Promise<Json>;
+        (tokenId: string, signal?: AbortSignal): Promise<PolymarketClobTickSizeResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/tick-size{query}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-tick-size.md
        */
       tickSizeByQuery: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobTickSizeResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/fee-rate/{tokenId}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-fee-rate-by-path-parameter.md
        */
       feeRate: {
-        (tokenId: string, signal?: AbortSignal): Promise<Json>;
+        (tokenId: string, signal?: AbortSignal): Promise<PolymarketClobFeeRateResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/fee-rate{query}`
        * @see https://docs.polymarket.com/api-reference/market-data/get-fee-rate.md
        */
       feeRateByQuery: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobFeeRateResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/neg-risk/{tokenId}`
        * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
        */
       negRisk: {
-        (tokenId: string, signal?: AbortSignal): Promise<Json>;
+        (tokenId: string, signal?: AbortSignal): Promise<PolymarketClobNegRiskResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/neg-risk{query}`
        * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
        */
       negRiskByQuery: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobNegRiskResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/prices-history{query}`
        * @see https://docs.polymarket.com/api-reference/markets/get-prices-history.md
        */
       pricesHistory: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobPriceHistoryResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -258,50 +477,50 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
        */
       markets: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (conditionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobMarketListResponse>;
+        (conditionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobMarket>;
       };
       /**
        * `GET https://clob.polymarket.com/sampling-markets{query}`
        * @see https://docs.polymarket.com/api-reference/markets/get-sampling-markets.md
        */
       samplingMarkets: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobMarketListResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/simplified-markets{query}`
        * @see https://docs.polymarket.com/api-reference/markets/get-simplified-markets.md
        */
       simplifiedMarkets: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobSimplifiedMarketListResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/sampling-simplified-markets{query}`
        * @see https://docs.polymarket.com/api-reference/markets/get-sampling-simplified-markets.md
        */
       samplingSimplifiedMarkets: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobSimplifiedMarketListResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/markets-by-token/{tokenId}`
        * @see https://docs.polymarket.com/api-reference/markets/get-market-by-token.md
        */
       marketsByToken: {
-        (tokenId: string, signal?: AbortSignal): Promise<Json>;
+        (tokenId: string, signal?: AbortSignal): Promise<PolymarketClobMarketsByTokenResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/clob-markets/{conditionId}`
        * @see https://docs.polymarket.com/api-reference/markets/get-clob-market-info.md
        */
       clobMarkets: {
-        (conditionId: string, signal?: AbortSignal): Promise<Json>;
+        (conditionId: string, signal?: AbortSignal): Promise<PolymarketClobMarketCompact>;
       };
       /**
        * `GET https://clob.polymarket.com/markets/live-activity/{conditionId}`
        * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
        */
       marketLiveActivity: {
-        (conditionId: string, signal?: AbortSignal): Promise<Json>;
+        (conditionId: string, signal?: AbortSignal): Promise<PolymarketClobLiveActivityResponse>;
       };
       rewards: {
         /**
@@ -309,28 +528,28 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/rewards/get-earnings-for-user-by-date.md
          */
         user: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRewardsUserResponse>;
         };
         /**
          * `GET https://clob.polymarket.com/rewards/user/total{query}`
          * @see https://docs.polymarket.com/api-reference/rewards/get-total-earnings-for-user-by-date.md
          */
         userTotal: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRewardsUserTotalResponse>;
         };
         /**
          * `GET https://clob.polymarket.com/rewards/user/percentages{query}`
          * @see https://docs.polymarket.com/api-reference/rewards/get-reward-percentages-for-user.md
          */
         userPercentages: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRewardPercentagesResponse>;
         };
         /**
          * `GET https://clob.polymarket.com/rewards/user/markets{query}`
          * @see https://docs.polymarket.com/api-reference/rewards/get-user-earnings-and-markets-configuration.md
          */
         userMarkets: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRewardsUserMarketsResponse>;
         };
         markets: {
           /**
@@ -338,21 +557,21 @@ export type PolymarketProvider = {
            * @see https://docs.polymarket.com/api-reference/rewards/get-current-active-rewards-configurations.md
            */
           current: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRewardsCurrentResponse>;
           };
           /**
            * `GET https://clob.polymarket.com/rewards/markets/{conditionId}{query}`
            * @see https://docs.polymarket.com/api-reference/rewards/get-raw-rewards-for-a-specific-market.md
            */
           byCondition: {
-            (conditionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (conditionId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRewardsMarketResponse>;
           };
           /**
            * `GET https://clob.polymarket.com/rewards/markets/multi{query}`
            * @see https://docs.polymarket.com/api-reference/rewards/get-multiple-markets-with-rewards.md
            */
           multi: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRewardsMultiMarketsResponse>;
           };
         };
       };
@@ -362,7 +581,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/rebates/get-current-rebated-fees-for-a-maker.md
          */
         current: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobRebatesCurrentResponse>;
         };
       };
       /**
@@ -370,7 +589,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/get-builder-trades.md
        */
       builderTrades: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobBuilderTradesResponse>;
       };
       data: {
         /**
@@ -378,21 +597,21 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/trade/get-user-orders.md
          */
         orders: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobOpenOrdersResponse>;
         };
         /**
          * `GET https://clob.polymarket.com/data/order/{orderID}`
          * @see https://docs.polymarket.com/api-reference/trade/get-single-order-by-id.md
          */
         order: {
-          (orderID: string, signal?: AbortSignal): Promise<Json>;
+          (orderID: string, signal?: AbortSignal): Promise<PolymarketClobOpenOrderResponse>;
         };
         /**
          * `GET https://clob.polymarket.com/data/trades{query}`
          * @see https://docs.polymarket.com/api-reference/trade/get-trades.md
          */
         trades: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobTradesResponse>;
         };
       };
       /**
@@ -400,14 +619,14 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/authentication.md
        */
       balanceAllowance: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobBalanceAllowanceResponse>;
       } & {
         /**
          * `GET https://clob.polymarket.com/balance-allowance/update{query}`
          * @see https://docs.polymarket.com/api-reference/authentication.md
          */
         update: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobBalanceAllowanceResponse>;
         };
       };
       /**
@@ -415,21 +634,21 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/authentication.md
        */
       notifications: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobNotificationsResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/order-scoring{query}`
        * @see https://docs.polymarket.com/api-reference/trade/get-order-scoring-status.md
        */
       orderScoring: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobOrderScoringResponse>;
       };
       /**
        * `GET https://clob.polymarket.com/orders-scoring{query}`
        * @see https://docs.polymarket.com/api-reference/trade/get-order-scoring-status.md
        */
       ordersScoring: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketClobOrdersScoringResponse>;
       };
     };
     gamma: {
@@ -438,15 +657,15 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-spec/gamma-openapi.yaml
        */
       status: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<PolymarketGammaStatusResponse>;
       };
       /**
        * `GET https://gamma-api.polymarket.com/events{query}`
        * @see https://docs.polymarket.com/api-reference/events/list-events.md
        */
       events: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaEventListResponse>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaEvent>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -455,21 +674,21 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/events/list-events-keyset-pagination.md
          */
         keyset: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaEventKeysetResponse>;
         };
         /**
          * `GET https://gamma-api.polymarket.com/events/slug/{slug}`
          * @see https://docs.polymarket.com/api-reference/events/get-event-by-slug.md
          */
         slug: {
-          (slug: string, signal?: AbortSignal): Promise<Json>;
+          (slug: string, signal?: AbortSignal): Promise<PolymarketGammaEvent>;
         };
         /**
          * `GET https://gamma-api.polymarket.com/events/{id}/tags`
          * @see https://docs.polymarket.com/api-reference/events/get-event-tags.md
          */
         tags: {
-          (id: string, signal?: AbortSignal): Promise<Json>;
+          (id: string, signal?: AbortSignal): Promise<PolymarketGammaTag[]>;
         };
       };
       /**
@@ -477,8 +696,8 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/markets/list-markets.md
        */
       markets: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaMarketListResponse>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaMarket>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -487,21 +706,21 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/markets/list-markets-keyset-pagination.md
          */
         keyset: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaMarketKeysetResponse>;
         };
         /**
          * `GET https://gamma-api.polymarket.com/markets/slug/{slug}`
          * @see https://docs.polymarket.com/api-reference/markets/get-market-by-slug.md
          */
         slug: {
-          (slug: string, signal?: AbortSignal): Promise<Json>;
+          (slug: string, signal?: AbortSignal): Promise<PolymarketGammaMarket>;
         };
         /**
          * `GET https://gamma-api.polymarket.com/markets/{id}/tags`
          * @see https://docs.polymarket.com/api-reference/markets/get-market-tags-by-id.md
          */
         tags: {
-          (id: string, signal?: AbortSignal): Promise<Json>;
+          (id: string, signal?: AbortSignal): Promise<PolymarketGammaTag[]>;
         };
       };
       /**
@@ -509,8 +728,8 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/series/list-series.md
        */
       series: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaSeries[]>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaSeries>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -519,8 +738,8 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/tags/list-tags.md
        */
       tags: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaTag[]>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaTag>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -529,35 +748,35 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/tags/get-tag-by-slug.md
          */
         slug: {
-          (slug: string, signal?: AbortSignal): Promise<Json>;
+          (slug: string, signal?: AbortSignal): Promise<PolymarketGammaTag>;
         };
         /**
          * `GET https://gamma-api.polymarket.com/tags/{id}/related-tags{query}`
          * @see https://docs.polymarket.com/api-reference/tags/get-related-tags-relationships-by-tag-id.md
          */
         relatedTags: {
-          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaRelatedTag[]>;
         } & {
           /**
            * `GET https://gamma-api.polymarket.com/tags/slug/{slug}/related-tags{query}`
            * @see https://docs.polymarket.com/api-reference/tags/get-related-tags-relationships-by-tag-slug.md
            */
           slug: {
-            (slug: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (slug: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaRelatedTag[]>;
           };
           /**
            * `GET https://gamma-api.polymarket.com/tags/{id}/related-tags/tags{query}`
            * @see https://docs.polymarket.com/api-reference/tags/get-tags-related-to-a-tag-id.md
            */
           tags: {
-            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaTag[]>;
           } & {
             /**
              * `GET https://gamma-api.polymarket.com/tags/slug/{slug}/related-tags/tags{query}`
              * @see https://docs.polymarket.com/api-reference/tags/get-tags-related-to-a-tag-slug.md
              */
             slug: {
-              (slug: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+              (slug: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaTag[]>;
             };
           };
         };
@@ -567,8 +786,8 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/comments/list-comments.md
        */
       comments: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
-        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaComment[]>;
+        (id: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaComment[]>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -577,7 +796,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/comments/get-comments-by-user-address.md
          */
         byUser: {
-          (address: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (address: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaComment[]>;
         };
       };
       /**
@@ -585,7 +804,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/search/search-markets-events-and-profiles.md
        */
       search: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaSearchResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -594,14 +813,14 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/sports/get-sports-metadata-information.md
        */
       sports: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<PolymarketGammaSport[]>;
       } & {
         /**
          * `GET https://gamma-api.polymarket.com/sports/market-types`
          * @see https://docs.polymarket.com/api-reference/sports/get-valid-sports-market-types.md
          */
         marketTypes: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<PolymarketGammaSportsMarketTypesResponse>;
         };
       };
       /**
@@ -609,14 +828,14 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/sports/list-teams.md
        */
       teams: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaTeam[]>;
       };
       /**
        * `GET https://gamma-api.polymarket.com/public-profile{query}`
        * @see https://docs.polymarket.com/api-reference/profiles/get-public-profile-by-wallet-address.md
        */
       publicProfile: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketGammaPublicProfileResponse>;
       };
     };
     data: {
@@ -625,7 +844,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-spec/data-openapi.yaml
        */
       health: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<PolymarketDataHealthResponse>;
       };
       accounting: {
         /**
@@ -641,7 +860,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-current-positions-for-a-user.md
        */
       positions: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataPosition[]>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -650,7 +869,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/core/get-user-combo-positions.md
          */
         combos: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataComboPositionsResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -660,7 +879,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-total-value-of-a-users-positions.md
        */
       value: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataValueResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -669,7 +888,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-top-holders-for-markets.md
        */
       holders: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataHoldersGroup[]>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -678,7 +897,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-user-activity.md
        */
       activity: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataActivityEntry[]>;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -687,7 +906,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/core/get-user-combo-activity.md
          */
         combos: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataComboActivityResponse>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -697,7 +916,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-trades-for-a-user-or-markets.md
        */
       trades: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataTradeEntry[]>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -706,7 +925,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/misc/get-total-markets-a-user-has-traded.md
        */
       traded: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataTradedResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -715,14 +934,14 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/misc/get-open-interest.md
        */
       oi: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataOpenInterestResponse>;
       };
       /**
        * `GET https://data-api.polymarket.com/live-volume{query}`
        * @see https://docs.polymarket.com/api-reference/misc/get-live-volume-for-an-event.md
        */
       liveVolume: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataLiveVolumeResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -731,7 +950,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-closed-positions-for-a-user.md
        */
       closedPositions: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataClosedPosition[]>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -740,7 +959,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-positions-for-a-market.md
        */
       marketPositions: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataMarketPositionsGroup[]>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -750,7 +969,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/builders/get-aggregated-builder-leaderboard.md
          */
         leaderboard: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataBuilderLeaderboardEntry[]>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -759,7 +978,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/builders/get-daily-builder-volume-time-series.md
          */
         volume: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataBuilderVolumeEntry[]>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -769,7 +988,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/core/get-trader-leaderboard-rankings.md
        */
       leaderboard: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<PolymarketDataTraderLeaderboardEntry[]>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -783,7 +1002,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/authentication.md
          */
         apiKey: {
-          (request: PostClobAuthApiKeyRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostClobAuthApiKeyRequest, signal?: AbortSignal): Promise<PolymarketClobApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostClobAuthApiKeyRequest>;
         };
@@ -792,7 +1011,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
          */
         builderApiKey: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<PolymarketClobBuilderApiKeyResponse>;
         };
       };
       /**
@@ -800,7 +1019,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/post-a-new-order.md
        */
       order: {
-        (request: PostClobOrderRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobOrderRequest, signal?: AbortSignal): Promise<PolymarketClobPostOrderResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobOrderRequest>;
       };
@@ -818,7 +1037,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/post-multiple-orders.md
        */
       orders: {
-        (request: PostClobOrdersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobOrdersRequest, signal?: AbortSignal): Promise<PolymarketClobPostOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobOrdersRequest>;
       };
@@ -827,7 +1046,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-order-books-request-body.md
        */
       books: {
-        (request: PostClobBooksRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobBooksRequest, signal?: AbortSignal): Promise<PolymarketClobBooksBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobBooksRequest>;
         /** A recorded example. */
@@ -838,7 +1057,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-market-prices-request-body.md
        */
       prices: {
-        (request: PostClobPricesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobPricesRequest, signal?: AbortSignal): Promise<PolymarketClobPricesBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobPricesRequest>;
         /** A recorded example. */
@@ -849,7 +1068,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-midpoint-prices-request-body.md
        */
       midpoints: {
-        (request: PostClobMidpointsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobMidpointsRequest, signal?: AbortSignal): Promise<PolymarketClobMidpointsBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobMidpointsRequest>;
         /** A recorded example. */
@@ -860,7 +1079,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-spreads.md
        */
       spreads: {
-        (request: PostClobSpreadsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobSpreadsRequest, signal?: AbortSignal): Promise<PolymarketClobSpreadsBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobSpreadsRequest>;
         /** A recorded example. */
@@ -871,7 +1090,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/market-data/get-last-trade-prices-request-body.md
        */
       lastTradesPrices: {
-        (request: PostClobLastTradesPricesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobLastTradesPricesRequest, signal?: AbortSignal): Promise<PolymarketClobLastTradesPricesBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobLastTradesPricesRequest>;
         /** A recorded example. */
@@ -882,7 +1101,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/markets/get-batch-prices-history.md
        */
       batchPricesHistory: {
-        (request: PostClobBatchPricesHistoryRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobBatchPricesHistoryRequest, signal?: AbortSignal): Promise<PolymarketClobBatchPricesHistoryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobBatchPricesHistoryRequest>;
         /** A recorded example. */
@@ -893,7 +1112,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
        */
       marketsLiveActivity: {
-        (request: PostClobMarketsLiveActivityRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobMarketsLiveActivityRequest, signal?: AbortSignal): Promise<PolymarketClobLiveActivityResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobMarketsLiveActivityRequest>;
       };
@@ -902,7 +1121,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/send-heartbeat.md
        */
       heartbeats: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<PolymarketClobHeartbeatResponse>;
       };
       v1: {
         /**
@@ -910,7 +1129,7 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/trade/send-heartbeat.md
          */
         heartbeats: {
-          (request: PostClobV1HeartbeatsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostClobV1HeartbeatsRequest, signal?: AbortSignal): Promise<PolymarketClobHeartbeatV1Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostClobV1HeartbeatsRequest>;
         };
@@ -920,7 +1139,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/get-order-scoring-status.md
        */
       ordersScoring: {
-        (request: PostClobOrdersScoringRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostClobOrdersScoringRequest, signal?: AbortSignal): Promise<PolymarketClobOrdersScoringResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostClobOrdersScoringRequest>;
       };
@@ -933,7 +1152,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/authentication.md
        */
       balanceAllowance: {
-        (request: PutClobBalanceAllowanceRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PutClobBalanceAllowanceRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PutClobBalanceAllowanceRequest>;
       };
@@ -947,14 +1166,14 @@ export type PolymarketProvider = {
          * @see https://docs.polymarket.com/api-reference/authentication.md
          */
         apiKey: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<string>;
         };
         /**
          * `DELETE https://clob.polymarket.com/auth/builder-api-key`
          * @see https://docs.polymarket.com/api-spec/clob-openapi.yaml
          */
         builderApiKey: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<string>;
         };
       };
       /**
@@ -962,7 +1181,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/cancel-single-order.md
        */
       order: {
-        (request: DeleteClobOrderRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DeleteClobOrderRequest, signal?: AbortSignal): Promise<PolymarketClobCancelOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DeleteClobOrderRequest>;
       };
@@ -971,7 +1190,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/cancel-multiple-orders.md
        */
       orders: {
-        (request: DeleteClobOrdersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DeleteClobOrdersRequest, signal?: AbortSignal): Promise<PolymarketClobCancelOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DeleteClobOrdersRequest>;
       };
@@ -980,14 +1199,14 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/trade/cancel-all-orders.md
        */
       cancelAll: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<PolymarketClobCancelOrdersResponse>;
       };
       /**
        * `DELETE https://clob.polymarket.com/cancel-market-orders`
        * @see https://docs.polymarket.com/api-reference/trade/cancel-orders-for-a-market.md
        */
       cancelMarketOrders: {
-        (request: DeleteClobCancelMarketOrdersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DeleteClobCancelMarketOrdersRequest, signal?: AbortSignal): Promise<PolymarketClobCancelOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DeleteClobCancelMarketOrdersRequest>;
       };
@@ -996,7 +1215,7 @@ export type PolymarketProvider = {
        * @see https://docs.polymarket.com/api-reference/authentication.md
        */
       notifications: {
-        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (request?: Record<string, unknown>, signal?: AbortSignal): Promise<string>;
       };
     };
   };

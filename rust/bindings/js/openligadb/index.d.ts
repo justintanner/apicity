@@ -11,6 +11,52 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  OpenLigaDBAvailableGroupsResponse,
+  OpenLigaDBAvailableLeaguesResponse,
+  OpenLigaDBAvailableSportsResponse,
+  OpenLigaDBAvailableTeamsResponse,
+  OpenLigaDBBlTableResponse,
+  OpenLigaDBGoalGettersResponse,
+  OpenLigaDBGroup,
+  OpenLigaDBMatch,
+  OpenLigaDBMatchesByLeagueSeasonGroupResponse,
+  OpenLigaDBMatchesByLeagueSeasonResponse,
+  OpenLigaDBMatchesByLeagueSeasonTeamResponse,
+  OpenLigaDBMatchesByTeamIdResponse,
+  OpenLigaDBMatchesByTeamResponse,
+  OpenLigaDBMatchesByTeamsResponse,
+  OpenLigaDBResultInfo,
+  OpenLigaDBSwaggerDocument,
+} from "./answers.js";
+export type {
+  OpenLigaDBAvailableGroupsResponse,
+  OpenLigaDBAvailableLeaguesResponse,
+  OpenLigaDBAvailableSportsResponse,
+  OpenLigaDBAvailableTeamsResponse,
+  OpenLigaDBBlTableResponse,
+  OpenLigaDBBlTableTeam,
+  OpenLigaDBGlobalResultInfo,
+  OpenLigaDBGoal,
+  OpenLigaDBGoalGetter,
+  OpenLigaDBGoalGettersResponse,
+  OpenLigaDBGroup,
+  OpenLigaDBJsonObject,
+  OpenLigaDBLeague,
+  OpenLigaDBLocation,
+  OpenLigaDBMatch,
+  OpenLigaDBMatchResult,
+  OpenLigaDBMatchesByLeagueSeasonGroupResponse,
+  OpenLigaDBMatchesByLeagueSeasonResponse,
+  OpenLigaDBMatchesByLeagueSeasonTeamResponse,
+  OpenLigaDBMatchesByTeamIdResponse,
+  OpenLigaDBMatchesByTeamResponse,
+  OpenLigaDBMatchesByTeamsResponse,
+  OpenLigaDBResultInfo,
+  OpenLigaDBSport,
+  OpenLigaDBSwaggerDocument,
+  OpenLigaDBTeam,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -143,7 +189,7 @@ export type OpenLigaDBProvider = {
        * @see https://api.openligadb.de/swagger/v1/swagger.json
        */
       swaggerJson: {
-        (signal?: AbortSignal): Promise<Json | string>;
+        (signal?: AbortSignal): Promise<OpenLigaDBSwaggerDocument>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -154,7 +200,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getavailablesports: {
-    (signal?: AbortSignal): Promise<Json | string>;
+    (signal?: AbortSignal): Promise<OpenLigaDBAvailableSportsResponse>;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -163,7 +209,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getavailableleagues: {
-    (signal?: AbortSignal): Promise<Json | string>;
+    (signal?: AbortSignal): Promise<OpenLigaDBAvailableLeaguesResponse>;
     /** A recorded example. */
     readonly example: Json;
   } & {
@@ -172,7 +218,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/v1/swagger.json
      */
     bySeason: {
-      (request: GetavailableleaguesBySeasonRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetavailableleaguesBySeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableLeaguesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetavailableleaguesBySeasonRequest>;
       /** A recorded example. */
@@ -184,7 +230,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getavailablegroups: {
-    (request: GetavailablegroupsRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetavailablegroupsRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableGroupsResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetavailablegroupsRequest>;
     /** A recorded example. */
@@ -195,7 +241,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getcurrentgroup: {
-    (request: GetcurrentgroupRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetcurrentgroupRequest, signal?: AbortSignal): Promise<OpenLigaDBGroup>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetcurrentgroupRequest>;
     /** A recorded example. */
@@ -206,7 +252,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getlastchangedate: {
-    (request: GetlastchangedateRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetlastchangedateRequest, signal?: AbortSignal): Promise<string>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetlastchangedateRequest>;
     /** A recorded example. */
@@ -217,7 +263,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getresultinfos: {
-    (request: GetresultinfosRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetresultinfosRequest, signal?: AbortSignal): Promise<OpenLigaDBResultInfo>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetresultinfosRequest>;
     /** A recorded example. */
@@ -228,7 +274,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getavailableteams: {
-    (request: GetavailableteamsRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetavailableteamsRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableTeamsResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetavailableteamsRequest>;
     /** A recorded example. */
@@ -239,7 +285,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getbltable: {
-    (request: GetbltableRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetbltableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetbltableRequest>;
     /** A recorded example. */
@@ -250,7 +296,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getgrouptable: {
-    (request: GetgrouptableRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetgrouptableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetgrouptableRequest>;
     /** A recorded example. */
@@ -261,7 +307,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getgoalgetters: {
-    (request: GetgoalgettersRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetgoalgettersRequest, signal?: AbortSignal): Promise<OpenLigaDBGoalGettersResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetgoalgettersRequest>;
     /** A recorded example. */
@@ -272,7 +318,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getnextmatchbyleagueteam: {
-    (request: GetnextmatchbyleagueteamRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetnextmatchbyleagueteamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetnextmatchbyleagueteamRequest>;
   };
@@ -281,7 +327,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getnextmatchbyleagueshortcut: {
-    (request: GetnextmatchbyleagueshortcutRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetnextmatchbyleagueshortcutRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetnextmatchbyleagueshortcutRequest>;
   };
@@ -290,7 +336,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getlastmatchbyleagueshortcut: {
-    (request: GetlastmatchbyleagueshortcutRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetlastmatchbyleagueshortcutRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetlastmatchbyleagueshortcutRequest>;
   };
@@ -299,7 +345,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getlastmatchbyleagueteam: {
-    (request: GetlastmatchbyleagueteamRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetlastmatchbyleagueteamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetlastmatchbyleagueteamRequest>;
   };
@@ -308,7 +354,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getmatchesbyteam: {
-    (request: GetmatchesbyteamRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetmatchesbyteamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetmatchesbyteamRequest>;
   };
@@ -317,7 +363,7 @@ export type OpenLigaDBProvider = {
    * @see https://api.openligadb.de/swagger/v1/swagger.json
    */
   getmatchesbyteamid: {
-    (request: GetmatchesbyteamidRequest, signal?: AbortSignal): Promise<Json | string>;
+    (request: GetmatchesbyteamidRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamIdResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<GetmatchesbyteamidRequest>;
   };
@@ -327,7 +373,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/v1/swagger.json
      */
     getbltable: {
-      (request: GetbltableRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetbltableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetbltableRequest>;
       /** A recorded example. */
@@ -338,7 +384,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/v1/swagger.json
      */
     getgrouptable: {
-      (request: GetgrouptableRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetgrouptableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetgrouptableRequest>;
       /** A recorded example. */
@@ -349,7 +395,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/v1/swagger.json
      */
     getgoalgetters: {
-      (request: GetgoalgettersRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetgoalgettersRequest, signal?: AbortSignal): Promise<OpenLigaDBGoalGettersResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetgoalgettersRequest>;
       /** A recorded example. */
@@ -362,7 +408,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/index.html
      */
     byId: {
-      (request: GetmatchdataByIdRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetmatchdataByIdRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetmatchdataByIdRequest>;
       /** A recorded example. */
@@ -373,7 +419,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/index.html
      */
     byLeagueSeason: {
-      (request: GetmatchdataByLeagueSeasonRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetmatchdataByLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetmatchdataByLeagueSeasonRequest>;
       /** A recorded example. */
@@ -384,7 +430,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/index.html
      */
     byLeagueSeasonGroup: {
-      (request: GetmatchdataByLeagueSeasonGroupRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetmatchdataByLeagueSeasonGroupRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonGroupResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetmatchdataByLeagueSeasonGroupRequest>;
       /** A recorded example. */
@@ -395,7 +441,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/index.html
      */
     byLeagueSeasonTeam: {
-      (request: GetmatchdataByLeagueSeasonTeamRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetmatchdataByLeagueSeasonTeamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonTeamResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetmatchdataByLeagueSeasonTeamRequest>;
       /** A recorded example. */
@@ -406,7 +452,7 @@ export type OpenLigaDBProvider = {
      * @see https://api.openligadb.de/swagger/index.html
      */
     byTeams: {
-      (request: GetmatchdataByTeamsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: GetmatchdataByTeamsRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<GetmatchdataByTeamsRequest>;
       /** A recorded example. */
@@ -419,7 +465,7 @@ export declare function createOpenLigaDB(options?: OpenLigaDBOptions): OpenLigaD
 
 /** What `createOpenLigaDBRequest` returns. */
 export type OpenLigaDBRequestFunction = {
-  (request: { [field: string]: unknown; signal?: AbortSignal }): Promise<unknown>;
+  <T = unknown>(request: { [field: string]: unknown; signal?: AbortSignal }): Promise<T>;
 };
 
 export declare function createOpenLigaDBRequest(options?: OpenLigaDBOptions): OpenLigaDBRequestFunction;

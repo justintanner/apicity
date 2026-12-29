@@ -11,6 +11,44 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  AnthropicMessage,
+  AnthropicStreamEvent,
+  CountTokensResponse,
+  EmbeddingResponse,
+  KimiCodingModelListResponse,
+  OpenAiChatCompletion,
+  OpenAiChatCompletionChunk,
+} from "./answers.js";
+export type {
+  AnthropicContentBlock,
+  AnthropicMessage,
+  AnthropicRedactedThinkingContentBlock,
+  AnthropicStreamDeltaType,
+  AnthropicStreamError,
+  AnthropicStreamEvent,
+  AnthropicStreamEventType,
+  AnthropicTextContentBlock,
+  AnthropicToolResultContentBlock,
+  AnthropicToolUseContentBlock,
+  CountTokensResponse,
+  EmbeddingData,
+  EmbeddingResponse,
+  ImageContentBlock,
+  KimiCodingModel,
+  KimiCodingModelListResponse,
+  OpenAiChatCompletion,
+  OpenAiChatCompletionChoice,
+  OpenAiChatCompletionChunk,
+  OpenAiChatCompletionChunkChoice,
+  OpenAiChatCompletionDelta,
+  OpenAiChatCompletionMessage,
+  OpenAiChatToolCall,
+  OpenAiChatToolCallDelta,
+  OpenAiChatUsage,
+  TextContentBlock,
+  ThinkingContentBlock,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -83,7 +121,7 @@ export type KimiCodingProvider = {
          * @see https://platform.moonshot.ai/docs
          */
         messages: {
-          (request: PostCodingV1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostCodingV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessage>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostCodingV1MessagesRequest>;
           /** A recorded example. */
@@ -94,7 +132,7 @@ export type KimiCodingProvider = {
          * @see https://platform.moonshot.ai/docs
          */
         embeddings: {
-          (request: PostCodingV1EmbeddingsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostCodingV1EmbeddingsRequest, signal?: AbortSignal): Promise<EmbeddingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostCodingV1EmbeddingsRequest>;
           /** A recorded example. */
@@ -105,7 +143,7 @@ export type KimiCodingProvider = {
          * @see https://platform.moonshot.ai/docs
          */
         countTokens: {
-          (request: PostCodingV1CountTokensRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostCodingV1CountTokensRequest, signal?: AbortSignal): Promise<CountTokensResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostCodingV1CountTokensRequest>;
         };
@@ -115,7 +153,7 @@ export type KimiCodingProvider = {
            * @see https://www.kimi.com/code/docs/en/
            */
           completions: {
-            (request: PostCodingV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: PostCodingV1ChatCompletionsRequest, signal?: AbortSignal): Promise<OpenAiChatCompletion>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostCodingV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -132,7 +170,7 @@ export type KimiCodingProvider = {
            * @see https://platform.moonshot.ai/docs
            */
           messages: {
-            (request: PostStreamCodingV1MessagesRequest, signal?: AbortSignal): AsyncIterable<Json>;
+            (request: PostStreamCodingV1MessagesRequest, signal?: AbortSignal): AsyncIterable<AnthropicStreamEvent>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostStreamCodingV1MessagesRequest>;
             /** A recorded example. */
@@ -144,7 +182,7 @@ export type KimiCodingProvider = {
              * @see https://www.kimi.com/code/docs/en/
              */
             completions: {
-              (request: PostStreamCodingV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<Json>;
+              (request: PostStreamCodingV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<OpenAiChatCompletionChunk>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostStreamCodingV1ChatCompletionsRequest>;
               /** A recorded example. */
@@ -163,7 +201,7 @@ export type KimiCodingProvider = {
          * @see https://platform.moonshot.ai/docs
          */
         models: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<KimiCodingModelListResponse>;
         };
       };
     };

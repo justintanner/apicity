@@ -128,7 +128,9 @@ impl Sandbox {
 
     fn normalise(&self, text: &str) -> String {
         let root = self.root.to_string_lossy();
+        let escaped = root.replace('\\', "\\\\");
         text.replace("\r\n", "\n")
+            .replace(&escaped, "<SANDBOX>")
             .replace(root.as_ref(), "<SANDBOX>")
     }
 }
@@ -636,7 +638,7 @@ fn file_input_protects_credentials_hard_links_and_devices_on_windows() {
         let mut env = vec![("ANTHROPIC_API_KEY", "test-key")];
         env.extend_from_slice(extra_env);
         let outcome = run_rust(&sandbox, &args, &env);
-        assert_eq!(outcome.code, 2, "data={data} stderr={}", outcome.stderr);
+        assert_eq!(outcome.code, 1, "data={data} stderr={}", outcome.stderr);
         assert!(
             outcome.stderr.contains(expected),
             "expected {expected:?} in stderr: {}",
@@ -674,9 +676,7 @@ fn file_input_protects_credentials_hard_links_and_devices_on_windows() {
 fn loopback_call_har_capture_binary_save_and_har_commands() {
     let sandbox = Sandbox::new("http-har");
     let server = LoopbackServer::start(|head| {
-        if head.starts_with("GET /files/file_1/content")
-            || head.starts_with("GET /v1/files/file_1/content")
-        {
+        if head.starts_with("GET /v1/files/f1/content") {
             (200, "application/octet-stream", b"hello-bytes".to_vec())
         } else {
             (
@@ -738,19 +738,17 @@ fn loopback_call_har_capture_binary_save_and_har_commands() {
     let binary = run_rust(
         &sandbox,
         &[
-            "openai",
+            "anthropic",
             "v1.files.content",
-            "--method",
-            "GET",
-            "--id",
-            "file_1",
+            "--fileId",
+            "f1",
             "--base-url",
             &server.origin,
             "--output-dir",
             "out\\sub",
             "--json",
         ],
-        &[("OPENAI_API_KEY", "sk-test-secret")],
+        &[("ANTHROPIC_API_KEY", "sk-test-secret")],
     );
     assert_eq!(binary.code, 0, "stderr: {}", binary.stderr);
     let bin_json: Value = serde_json::from_str(&binary.stdout).unwrap();

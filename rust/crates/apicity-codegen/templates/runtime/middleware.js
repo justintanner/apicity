@@ -3,6 +3,8 @@
 // Functions around the caller's own functions: try again, try another, wait
 // for a turn. They send nothing themselves.
 
+import { NO_RETRY } from "./errors.js";
+
 const MINUTE_MS = 60_000;
 /** What an error tells its status with. */
 const STATUS_FIELDS = ["status", "statusCode", "code"];
@@ -16,8 +18,9 @@ function statusOf(error) {
   return field && error[field];
 }
 
-/** Whether another try may end otherwise. */
+/** Whether another try may end otherwise, and costs nothing by itself. */
 function isTransient(error) {
+  if (error?.[NO_RETRY] === true) return false;
   const status = statusOf(error);
   if (status === undefined) return true;
   return [408, 418, 429].includes(status) || status >= 500;

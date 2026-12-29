@@ -437,9 +437,13 @@ function jsonCopy(value) {
   }
 }
 
+/** How a package marks an error after which nobody is to call again. */
+const NO_RETRY = Symbol.for("apicity.noRetry");
+
 /**
  * Everything an error carries: the properties the `<Provider>Error` classes
- * share, then the ones only some have (`request_id`, `error_summary`).
+ * share, then the ones only some have (`request_id`, `error_summary`), and
+ * `noRetry` when it is marked so.
  */
 export function describeError(error) {
   if (error === null || typeof error !== "object") {
@@ -456,5 +460,6 @@ export function describeError(error) {
     out[key] = jsonCopy(value);
   }
   if (error.body !== undefined) out.body = jsonCopy(error.body);
+  if (error[NO_RETRY] === true) out.noRetry = true;
   return out;
 }

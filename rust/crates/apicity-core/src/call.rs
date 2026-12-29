@@ -217,6 +217,18 @@ impl<'a> Call<'a> {
         self.guarded(step)
     }
 
+    /// The `fetch` that the package was given raised an error of the
+    /// package's own class: see [`Call::unanswered`].
+    pub fn raised(&mut self, own: Error) -> Result<Step> {
+        if self.silence_rule().is_some_and(|rule| rule.wraps_own) {
+            let name = own.name.as_deref().unwrap_or_default();
+            let message = own.message.as_str();
+            return self.unanswered(Silence::Lost, Raised { name, message });
+        }
+        let step = self.instead(Silence::Lost, own)?;
+        self.guarded(step)
+    }
+
     fn instead_of(&mut self, silence: Silence, raised: Raised) -> Result<Step> {
         let error = self.silent_error(silence, raised);
         self.instead(silence, error)

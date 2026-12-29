@@ -17,6 +17,11 @@ export const BROKEN = "zz terminated";
 export const REASON = "zz the caller is done";
 /** The status line of the error answer that breaks off. */
 export const FAILED = { status: 503, statusText: "zz Not Now" };
+/** What an error of a package's own class is made with. */
+const OWN = ["zz own", 418, { zz: "zz_own" }, "zz_code"];
+
+/** An error of a package's own class, as its caller's `fetch` may raise one. */
+export const ownError = (Class) => new Class(...OWN);
 
 const failure = () => ({
   ...FAILED,
@@ -32,6 +37,7 @@ const bare = (answer) => ({ ...answer, headers: {} });
  */
 export const SILENCES = {
   lost: { kind: "lost" },
+  own: { kind: "own" },
   late: { kind: "late" },
   beside: { kind: "late", hasSignal: true },
   told: { kind: "stopped", reason: REASON },
@@ -171,7 +177,8 @@ async function brokenOff(response, onRead) {
  * any other silence as well, and does not.
  * Returns what the call ended with, the timers that ran while the request was
  * out, whether one ran while its body was read, and whether the request went
- * out alongside an earlier one.
+ * out alongside an earlier one. Of kind `own` is a lost request too: `fetch`
+ * raises the error `own` for it.
  */
 export async function silenced({
   run,
@@ -180,6 +187,7 @@ export async function silenced({
   responder,
   timers,
   reason,
+  own,
   hasSignal = isStopping(kind),
 }) {
   const seen = {
@@ -209,8 +217,9 @@ export async function silenced({
     seen.url = String(url);
     seen.timers = timers.running();
     seen.isAlongside = answered < index;
-    const own = seen.timers.at(-1)?.id;
+    const timer = seen.timers.at(-1)?.id;
     if (kind === "lost") throw new TypeError(LOST);
+    if (kind === "own") throw own;
     if (kind === "late" || kind === "stopped") {
       isWaiting = true;
       return untilAborted(init?.signal);
@@ -220,7 +229,7 @@ export async function silenced({
       return withheld(answer, init?.signal, () => (isWaiting = true));
     }
     return brokenOff(answer, () => {
-      seen.timesBody = timers.running().some(({ id }) => id === own);
+      seen.timesBody = timers.running().some(({ id }) => id === timer);
     });
   }
 

@@ -4,6 +4,7 @@
 //! One vector holds all the ways one request of a call can go unanswered,
 //! with what the oracle's call ended with each time and the timer that ran.
 
+use apicity_core::wire::error_from_json;
 use apicity_core::{Call, Error, HttpResponse, Output, Raised, Silence, Step, Timer};
 use serde_json::{json, Map, Value};
 
@@ -144,8 +145,9 @@ fn is_broken_later(outcome: &Value, actual: &Outcome) -> bool {
 }
 
 /// The ways a request goes unanswered, as the vectors name them.
-const KINDS: [&str; 10] = [
+const KINDS: [&str; 11] = [
     "lost",
+    "own",
     "late",
     "withheld",
     "stopped",
@@ -178,7 +180,10 @@ pub(crate) fn run(suite: &Suite, found: Found, vector: &Value, label: &str, tall
         let (Some(outcome), Ok(mut call)) = (silence.get(kind), at_step()) else {
             continue;
         };
-        let first = silenced(&mut call, kind, answer.clone());
+        let first = match kind {
+            "own" => call.raised(error_from_json(&silence["raised"])),
+            _ => silenced(&mut call, kind, answer.clone()),
+        };
         let actual = ending(call, first, &next);
         if is_broken_later(outcome, &actual) {
             tally.pass();

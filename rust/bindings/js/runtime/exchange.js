@@ -5,7 +5,7 @@
 // answer comes.
 
 import { refuseBroken, signedPairs } from "./callbacks.js";
-import { errorOf } from "./errors.js";
+import { errorOf, isOwnError, letThrough } from "./errors.js";
 import { fetchBody, joinedBody } from "./values.js";
 import { ask } from "./wasm.js";
 
@@ -83,7 +83,20 @@ function silenceError(provider, { error, hid }, cause, name, message) {
   // `cause` quotes the caller's key: it goes no further.
   if (hid) return errorOf(provider, error);
   const isRaw = error.name === name && error.message === message;
-  return isRaw ? cause : errorOf(provider, { ...error, cause });
+  if (isRaw) return letThrough(provider, error, cause);
+  return errorOf(provider, { ...error, cause });
+}
+
+/**
+ * What the core is told of an error of the package's own class: whether to
+ * try again hangs on the numbers in it.
+ */
+function ownFacts(provider, cause) {
+  if (!isOwnError(provider, cause)) return undefined;
+  const { name, message, status, code } = cause;
+  const isNumber = ([, value]) => Number.isFinite(value);
+  const numbers = Object.entries({ status, code }).filter(isNumber);
+  return { name, message, ...Object.fromEntries(numbers) };
 }
 
 /**
@@ -95,7 +108,8 @@ function silenceError(provider, { error, hid }, cause, name, message) {
 export function unanswered(provider, call, watch, cause, head) {
   const silence = watch.why() ?? (head === undefined ? "lost" : "cut");
   const { name = "", message = String(cause) } = Object(cause);
-  const said = JSON.stringify({ silence, name, message, head });
+  const own = head === undefined ? ownFacts(provider, cause) : undefined;
+  const said = JSON.stringify({ silence, name, message, head, own });
   const answer = ask("unanswered", [call], said);
   if (!answer.ok) {
     throw silenceError(provider, answer, cause, name, message);

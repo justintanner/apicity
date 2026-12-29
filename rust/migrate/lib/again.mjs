@@ -1,5 +1,11 @@
 // Make the calls of `raw/<provider>.json` again, with another `fetch`.
-import { loadCatalog, loadFactory, nodeAt, PROVIDERS } from "./providers.mjs";
+import {
+  loadCatalog,
+  loadFactory,
+  loadModule,
+  nodeAt,
+  PROVIDERS,
+} from "./providers.mjs";
 
 import fs from "node:fs";
 import path from "node:path";
@@ -69,7 +75,16 @@ function entryOf(entries, endpoint, provider) {
   return row ?? { ...endpoint, provider };
 }
 
-/** A provider's factory, and its endpoints that were probed. */
+/** The error classes a package exports, but for the pay gate's. */
+async function errorClassesOf(spec) {
+  const exported = Object.values(await loadModule(spec, "index"));
+  return exported.filter(
+    (value) =>
+      value?.prototype instanceof Error && value.name !== "PayGateError"
+  );
+}
+
+/** A provider's factory, its error classes and its probed endpoints. */
 export async function loadProbed(name, catalog) {
   const raw = readJson(path.join(RAW, `${name}.json`));
   const entries = new Map(
@@ -84,7 +99,9 @@ export async function loadProbed(name, catalog) {
       entry: entryOf(entries, endpoint, name),
     }));
   const factory = await loadFactory(PROVIDERS[name]);
-  return { name, factory, options: raw.probeOptions, endpoints };
+  const errorClasses = await errorClassesOf(PROVIDERS[name]);
+  const options = raw.probeOptions;
+  return { name, factory, errorClasses, options, endpoints };
 }
 
 /**

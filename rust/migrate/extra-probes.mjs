@@ -253,6 +253,7 @@ const OWN_INPUTS = {
       },
     },
     "no-polls": { body: { ...IMAGE_TO_VIDEO, maxPolls: 0 } },
+    patient: { body: { ...IMAGE_TO_VIDEO, maxPolls: 5 } },
   },
   "youtube GET transcripts": {
     id: { body: { videoId: VIDEO_ID } },
@@ -977,6 +978,38 @@ const EXTRA_ANSWERS = {
       json({ request_id: "zz_vid" }),
       json({ error: "zz refused" }, 404)
     ),
+    // Three failures, but no three in a row.
+    "busy-at-times": {
+      input: "patient",
+      answer: script(
+        json({ request_id: "zz_vid" }),
+        json({ error: "zz busy" }, 503),
+        json({ error: "zz too many" }, 429),
+        json({ status: "pending" }),
+        json({ error: "zz slow" }, 408),
+        json({ status: "done", video: { url: "https://x.test/v.mp4" } })
+      ),
+    },
+    "busy-for-long": {
+      input: "patient",
+      answer: script(
+        json({ request_id: "zz_vid" }),
+        json({ error: "zz first" }, 503),
+        reply(200, { "content-type": "text/html" }, "<p>zz</p>"),
+        json({ error: "zz third" }, 500)
+      ),
+    },
+    "busy-at-last": script(
+      json({ request_id: "zz_vid" }),
+      json({ status: "pending" }),
+      json({ error: "zz busy" }, 503)
+    ),
+    "null-poll": script(json({ request_id: "zz_vid" }), json(null)),
+    // The address of the poll has a step in it: it is refused each time.
+    "stepped-id": {
+      input: "patient",
+      answer: script(json({ request_id: ".." })),
+    },
     "never-asked": {
       input: "no-polls",
       answer: script(json({ request_id: "zz_vid" })),

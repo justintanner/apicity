@@ -389,6 +389,11 @@ pub struct SilenceRule {
     /// `cut`. Its status, at `{status}`, is the answer's unless this names one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub failed: Option<Refusal>,
+    /// An error of the package's own class, raised by the `fetch` of its
+    /// caller, is worded like a lost connection. Without this the package
+    /// lets it through.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub wraps_own: bool,
 }
 
 /// A call the package refuses before it sends anything.

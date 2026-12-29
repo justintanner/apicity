@@ -166,6 +166,7 @@ async function loadProvider(name, meta) {
   return {
     elsewhere: placesOf(spec),
     factory: withOthers(name, module, module[spec.factory]),
+    module,
     options: meta[name]?.options ?? {},
     optionKey: spec.optionKey,
     endpoints: new Map(

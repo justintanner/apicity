@@ -7,6 +7,7 @@ import { outcomeOf, resetDeterminism } from "../../../migrate/lib/capture.mjs";
 import {
   answeringAt,
   installStillTimers,
+  ownError,
   silenced,
   SILENCES,
   withSignal,
@@ -54,6 +55,7 @@ export async function runSilences(suite, provider, endpoint, vector, report) {
   const { silence } = vector;
   const { step, signal: place } = silence;
   const responder = responderOf(suite, vector);
+  const OwnError = provider.module[silence.raised?.name];
   const run = (fetch, signal) => {
     resetDeterminism();
     const fn = functionFor(provider, endpoint, vector, { fetch });
@@ -66,6 +68,7 @@ export async function runSilences(suite, provider, endpoint, vector, report) {
       const answers = answeringAt(responder, step, answer);
       const said = await silenced({
         ...how,
+        own: OwnError && ownError(OwnError),
         run,
         step,
         responder: answers,

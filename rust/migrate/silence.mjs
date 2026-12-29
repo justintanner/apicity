@@ -10,11 +10,12 @@
 // First: it empties the environment some packages look into.
 import { callerOf, forEachProvider, loadResponders } from "./lib/again.mjs";
 
-import { installDeterminism } from "./lib/capture.mjs";
+import { describeError, installDeterminism } from "./lib/capture.mjs";
 import {
   answeringAt,
   installStillTimers,
   needsSignal,
+  ownError,
   SIGNAL_PLACES,
   silenced,
   SILENCES,
@@ -33,11 +34,21 @@ function sentCount(probe) {
 
 const BODILESS = new Set([204, 205, 304]);
 
+function answersOf(probe, responders) {
+  const responder = probe.responder ?? responders[probe.response];
+  return responder.script ?? [responder];
+}
+
 /** Whether an answer of the probe has no body to break off. */
 function isBodiless(probe, responders) {
-  const responder = probe.responder ?? responders[probe.response];
-  const answers = responder.script ?? [responder];
-  return answers.some(({ status }) => BODILESS.has(status));
+  return answersOf(probe, responders).some(({ status }) =>
+    BODILESS.has(status)
+  );
+}
+
+/** Whether every answer of the probe is a good one. */
+function isSound(probe, responders) {
+  return answersOf(probe, responders).every(({ status }) => status < 400);
 }
 
 /** Probes whose call went the usual way: every request sent and answered. */
@@ -59,12 +70,18 @@ function shortest(probes) {
   return probes.toSorted((a, b) => sizeOf(a) - sizeOf(b))[0];
 }
 
-/** The calls worth silencing: the one with most requests, and a stream. */
+/**
+ * The calls worth silencing: the one with most requests, and a stream. A bad
+ * answer among them would show in what the call ends with, so it is only
+ * taken when the package asks more than once for no other reason.
+ */
 function callsOf(endpoint, responders) {
   const usual = usualProbes(endpoint, responders);
   const plain = usual.filter((probe) => !isStream(probe));
-  const most = Math.max(0, ...plain.map(sentCount));
-  const longest = plain.filter((probe) => sentCount(probe) === most);
+  const sound = plain.filter((probe) => isSound(probe, responders));
+  const asked = sound.some((probe) => sentCount(probe) > 1) ? sound : plain;
+  const most = Math.max(0, ...asked.map(sentCount));
+  const longest = asked.filter((probe) => sentCount(probe) === most);
   return {
     plain: shortest(longest),
     fullest: longest.toSorted((a, b) => sizeOf(b) - sizeOf(a))[0],
@@ -92,6 +109,12 @@ async function signalPlaceOf(context, endpoint, probe) {
   return undefined;
 }
 
+/** The class of the error a call ended with, or its package's first. */
+function classOf({ errorClasses }, { error }) {
+  const isNamed = ({ name }) => name === error?.name;
+  return errorClasses.find(isNamed) ?? errorClasses[0];
+}
+
 /** The timer of a request sent alongside this one is not this one's. */
 const ownTimers = ({ timers, isAlongside }) =>
   isAlongside ? timers.slice(-1) : timers;
@@ -105,6 +128,7 @@ async function silenceAt(context, endpoint, probe, names, { step, place }) {
   const usual = probe.responder ?? responders[probe.response];
   const run = callerOf(context, endpoint, probe, probe.own ?? {})(place);
   const said = {};
+  let raised;
   for (const name of names) {
     const { answer, ...way } = SILENCES[name];
     // `lost` and `cut` come first: they say what else there is to ask.
@@ -112,10 +136,17 @@ async function silenceAt(context, endpoint, probe, names, { step, place }) {
     if (name === "beside" && said.lost.timers.length === 0) continue;
     if (needsSignal(way) && place === undefined) continue;
     const responder = answeringAt(usual, step, answer);
-    said[name] = await silenced({ run, step, responder, timers, ...way });
+    const own =
+      name === "own"
+        ? ownError(classOf(context, said.lost.outcome))
+        : undefined;
+    // As it came: the package may mark it.
+    if (own !== undefined) raised = describeError(own);
+    said[name] = await silenced({ run, step, responder, timers, own, ...way });
   }
   return {
     url: said.lost.url,
+    raised,
     timers: ownTimers(said.lost),
     timesBody: said.cut?.timesBody,
     ...Object.fromEntries(

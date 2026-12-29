@@ -10,7 +10,8 @@ use std::time::{Duration, Instant};
 
 use apicity::middleware::{fallback, fallback_with, Limits, RateLimiter, Retry};
 use apicity::openai::OpenAi;
-use apicity::{ErrorKind, Result};
+use apicity::xai::Xai;
+use apicity::{ErrorKind, Output, Result};
 use serde_json::{json, Value};
 
 use server::{json_answer, serve, serve_in_turn, serve_script, Canned};
@@ -26,6 +27,18 @@ fn models(base: &str) -> Result<Value> {
     let mut openai = OpenAi::new("test-key");
     openai.client().set_base_url(base);
     openai.get().v1().models(None)
+}
+
+/// A picture into a clip: one request starts it, the others ask after it.
+fn clip(base: &str, wait_ms: u64) -> Result<Output> {
+    let mut xai = Xai::new("test-key");
+    xai.client().set_base_url(base);
+    let videos = xai.post().v1().videos();
+    videos.generations().image_to_video(json!({
+        "image": "https://x.test/i.png",
+        "pollIntervalMs": wait_ms,
+        "maxPolls": 5,
+    }))
 }
 
 fn good() -> Canned {
@@ -56,6 +69,29 @@ fn a_failure_that_stays_ends_it() {
     let server = serve(bad(400));
     let error = QUICK.run(|| models(&server.base)).expect_err("refusal");
     assert_eq!((error.status, server.seen().len()), (Some(400), 1));
+}
+
+#[test]
+fn a_clip_that_was_started_is_not_started_again() {
+    let started = json_answer(200, json!({"request_id": "job"}));
+    let failed = json_answer(200, json!({"status": "failed"}));
+    let server = serve_in_turn(vec![started, failed]);
+    let error = QUICK.run(|| clip(&server.base, 0)).expect_err("refusal");
+    assert_eq!((error.status, error.no_retry), (Some(500), true));
+    let methods: Vec<String> = server.seen().into_iter().map(|one| one.method).collect();
+    assert_eq!(methods, ["POST", "GET"]);
+}
+
+#[test]
+fn asking_after_a_clip_goes_on_when_it_fails_and_waits_in_between() {
+    let started = json_answer(200, json!({"request_id": "job"}));
+    let done = json!({"status": "done", "video": {"url": "https://x.test/v.mp4"}});
+    let answers = vec![started, bad(503), bad(429), json_answer(200, done)];
+    let server = serve_in_turn(answers);
+    let start = Instant::now();
+    clip(&server.base, 40).expect("clip");
+    assert!(start.elapsed() >= Duration::from_millis(2 * 40));
+    assert_eq!(server.seen().len(), 4);
 }
 
 #[test]

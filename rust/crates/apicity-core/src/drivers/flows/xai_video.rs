@@ -14,11 +14,15 @@ use crate::silence::LONGEST_MS;
 const MODEL: &str = "grok-imagine-video-1.5-preview";
 const POLL_INTERVAL_MS: u64 = 5000;
 const MAX_POLLS: u64 = 60;
+/// How many polls in a row may fail before the call does.
+const MOST_FAILURES: u64 = 3;
 
 /// What `scratch` holds between polls: the id the first answer gave, how
-/// many times it was asked after, and the last answer.
+/// many times it was asked after, how many of the last polls failed, and the
+/// last answer.
 const ID: &str = "id";
 const POLLS: &str = "polls";
+const FAILURES: &str = "failures";
 const LAST: &str = "last";
 
 /// xai.ts `imageToVideo`
@@ -91,18 +95,27 @@ fn id_of(start: &Value) -> Result<&Value> {
     })
 }
 
+fn counted(state: &CallState, name: &str) -> u64 {
+    state.scratch[name].as_u64().unwrap_or(0)
+}
+
+/// Whether the clip may be asked after once more: `poll < maxPolls`, false
+/// for a limit that is no number.
+fn has_polls_left(state: &CallState) -> Result<bool> {
+    let limit = js_number(Some(&max_polls(state)?));
+    Ok((counted(state, POLLS) as f64) < limit)
+}
+
 /// Ask after the clip, or give up when it was asked after often enough.
 fn ask(state: &CallState, wait_ms: u64) -> Result<PreparedRequest> {
-    let polls = state.scratch[POLLS].as_u64().unwrap_or(0);
-    let limit = max_polls(state)?;
     let id = id_text(state);
-    // `poll < maxPolls`, false for a limit that is no number.
-    if (polls as f64) < js_number(Some(&limit)) {
+    if has_polls_left(state)? {
         let input = Input::new([("requestId".to_string(), id)].into(), None);
         let mut request = request_like(state, "GET", "v1.videos", &input)?;
         request.wait_ms = wait_ms;
         return Ok(request);
     }
+    let limit = max_polls(state)?;
     let last = state.scratch.get(LAST).cloned();
     let known = || json!({ "request_id": state.scratch[ID] });
     let message = format!(
@@ -151,11 +164,45 @@ fn poll_result(state: &mut CallState, status: Value) -> Result<Step> {
         }
         _ => {
             state.scratch[LAST] = last;
-            let polls = state.scratch[POLLS].as_u64().unwrap_or(0) + 1;
-            state.scratch[POLLS] = json!(polls);
             Ok(Step::Send(ask(state, poll_interval(state)?)?))
         }
     }
+}
+
+/// What a poll leads to that failed with `error`: another one, if that may
+/// end otherwise.
+fn poll_failed(state: &mut CallState, error: Error) -> Result<Step> {
+    let failures = counted(state, FAILURES) + 1;
+    state.scratch[FAILURES] = json!(failures);
+    if !error.may_pass() || failures >= MOST_FAILURES || !has_polls_left(state)? {
+        return Err(error);
+    }
+    Ok(Step::Send(ask(state, poll_interval(state)?)?))
+}
+
+/// What the end of a poll leads to: the answer about the clip, or why there
+/// is none.
+fn polled(state: &mut CallState, answer: Result<Value>) -> Result<Step> {
+    state.scratch[POLLS] = json!(counted(state, POLLS) + 1);
+    let step = match answer {
+        Ok(Value::Null) => Err(Error::cannot_read(Some(&Value::Null), "request_id")),
+        Ok(status) => {
+            state.scratch[FAILURES] = json!(0);
+            poll_result(state, status)
+        }
+        Err(error) => poll_failed(state, error),
+    };
+    step.map_err(Error::without_retry)
+}
+
+/// What the answer to the generation request leads to. From here on the clip
+/// is paid for: whatever goes wrong, nobody is to start another one.
+fn started(state: &mut CallState, start: Value) -> Result<Step> {
+    if start.is_null() {
+        return Err(Error::cannot_read(Some(&start), "request_id"));
+    }
+    state.scratch = json!({ POLLS: 0, FAILURES: 0, ID: id_of(&start)? });
+    ask(state, 0).map(Step::Send).map_err(Error::without_retry)
 }
 
 /// The wait between two polls; anything a timer cannot wait for is none.
@@ -179,19 +226,17 @@ impl Driver for ImageToVideo {
     }
 
     fn advance(&self, state: &mut CallState, response: HttpResponse) -> Result<Step> {
-        let status = read_like(state, "GET", "v1.videos", response)?;
-        if status.is_null() {
-            let property = if state.step == 0 {
-                "request_id"
-            } else {
-                "status"
-            };
-            return Err(Error::cannot_read(Some(&Value::Null), property));
-        }
+        let answer = read_like(state, "GET", "v1.videos", response);
         if state.step > 0 {
-            return poll_result(state, status);
+            return polled(state, answer);
         }
-        state.scratch = json!({ POLLS: 0, ID: id_of(&status)? });
-        Ok(Step::Send(ask(state, 0)?))
+        started(state, answer?)
+    }
+
+    fn unanswered(&self, state: &mut CallState, error: Error) -> Result<Step> {
+        if state.step > 0 {
+            return polled(state, Err(error));
+        }
+        Err(error)
     }
 }

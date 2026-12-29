@@ -175,7 +175,8 @@ pub fn kind_name(kind: ErrorKind) -> &'static str {
 }
 
 /// An error: `{kind, message}` plus whichever of `name`, `status`, `code`,
-/// `body`, `hint` and `extra` it has.
+/// `body`, `hint` and `extra` it has, and `noRetry` when nobody is to call
+/// again.
 pub fn error_json(error: &Error) -> Value {
     let mut map = Map::new();
     map.insert("kind".to_string(), json!(kind_name(error.kind)));
@@ -188,7 +189,33 @@ pub fn error_json(error: &Error) -> Value {
     if !error.extra.is_empty() {
         map.insert("extra".to_string(), Value::Object(error.extra.clone()));
     }
+    if error.no_retry {
+        map.insert("noRetry".to_string(), json!(true));
+    }
     Value::Object(map)
+}
+
+/// An error of a package's own class: `{name, message, status?, code?,
+/// body?}` and its other properties. A status that is none of HTTP's is one
+/// of these.
+pub fn error_from_json(value: &Value) -> Error {
+    let mut extra = value.as_object().cloned().unwrap_or_default();
+    let mut take = |key: &str| extra.shift_remove(key);
+    let text = |value: Option<Value>| value.as_ref().map(js_string).unwrap_or_default();
+    let (name, message) = (text(take("name")), text(take("message")));
+    let (code, body, told) = (take("code"), take("body"), take("status"));
+    let status = told.as_ref().and_then(Value::as_u64);
+    let status = status.and_then(|status| u16::try_from(status).ok());
+    if let Some(odd) = told.filter(|_| status.is_none()) {
+        extra.insert("status".to_string(), odd);
+    }
+    Error {
+        status,
+        code,
+        body,
+        extra,
+        ..Error::js(&name, message)
+    }
 }
 
 /// A positional value as the URL takes it: text, however it was passed.

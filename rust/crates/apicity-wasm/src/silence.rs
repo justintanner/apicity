@@ -1,5 +1,6 @@
 //! What a host says of a request that got no answer.
 
+use apicity_core::wire::error_from_json;
 use apicity_core::{Call, Raised, Result, Silence, Step};
 use serde_json::Value;
 
@@ -19,15 +20,19 @@ fn silence_of(said: &Value) -> Silence {
     }
 }
 
-/// Whether the message of `fetch` has the caller's key in it.
+/// Whether the message of `fetch` has the caller's key in it. What the
+/// package lets through it does not look at.
 pub fn quotes_key(call: &Call, said: &Value) -> bool {
     let message = text(said, "message");
-    call.without_key(message) != message
+    said.get("own").is_none() && call.without_key(message) != message
 }
 
 /// What the package makes of it: before the head, in the body, or in a
 /// stream.
 pub fn step(live: &mut Live, said: &Value) -> Result<Step> {
+    if let Some(own) = said.get("own") {
+        return live.call.raised(error_from_json(own));
+    }
     let (name, message) = (text(said, "name"), text(said, "message"));
     let raised = Raised { name, message };
     let silence = silence_of(said);

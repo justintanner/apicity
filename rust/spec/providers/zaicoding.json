@@ -384,6 +384,7 @@
     "name": "ZaiCodingError",
     "message": "HTTP {status}: {statusText}"
    },
+   "wrapsOwn": true,
    "yields": true,
    "stopped": {
     "name": "ZaiCodingError",

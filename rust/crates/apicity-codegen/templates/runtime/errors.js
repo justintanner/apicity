@@ -22,6 +22,16 @@ export class ApicityError extends Error {
   }
 }
 
+/**
+ * Marks an error after which nobody is to call again: the provider has taken
+ * the job, and another call would start, and pay for, a second one. The retry
+ * wrappers of every package heed it.
+ */
+export const NO_RETRY = Symbol.for("apicity.noRetry");
+
+const marked = (error) =>
+  Object.defineProperty(error, NO_RETRY, { value: true });
+
 /** What the core or the runtime says of an error, and no message. */
 const isTold = (said) => typeof said === "object" && said !== null;
 
@@ -100,8 +110,7 @@ export function defineErrors(constructors) {
   );
 }
 
-/** An error the core describes, as an instance of the class it names. */
-export function errorOf(provider, error) {
+function instanceOf(provider, error) {
   if (error.name === "ZodError") return new ZodError(JSON.parse(error.message));
   if (error.name === "PayGateError") return new PayGateError(error);
   const Native = NATIVE_ERRORS[error.name];
@@ -110,4 +119,25 @@ export function errorOf(provider, error) {
   }
   const Class = provider.errors[error.name] ?? ApicityError;
   return new Class(error);
+}
+
+/** An error the core describes, as an instance of the class it names. */
+export function errorOf(provider, said) {
+  const error = instanceOf(provider, said);
+  return said.noRetry ? marked(error) : error;
+}
+
+/** Whether an error is of a class of the provider's own. */
+export function isOwnError(provider, error) {
+  return Object.values(provider.errors).some((Class) => error instanceof Class);
+}
+
+/** An error that `fetch` raised and the package lets through as it came. */
+export function letThrough(provider, { noRetry }, error) {
+  if (!noRetry) return error;
+  if (Object.isExtensible(error)) return marked(error);
+  // A frozen one takes no mark: its copy does.
+  const { name, message, kind, status, body, code } = error;
+  const facts = { name, message, kind, status, body, code };
+  return errorOf(provider, { ...facts, noRetry });
 }

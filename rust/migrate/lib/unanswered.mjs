@@ -12,6 +12,12 @@ function errorOf(outcome) {
   return outcome?.error;
 }
 
+/** An error without the mark that says not to call again: no rule words it. */
+function unmarked(error) {
+  const others = Object.entries(error).filter(([name]) => name !== "noRetry");
+  return Object.fromEntries(others);
+}
+
 function isRaw({ name, message }) {
   return REASONS.includes(message) && /^(Type|Abort)Error$/.test(name);
 }
@@ -24,7 +30,7 @@ function isRaw({ name, message }) {
 function wordingOf(outcome, url) {
   const error = errorOf(outcome);
   if (error === undefined || isRaw(error)) return undefined;
-  const { name, message, status, body, ...extra } = error;
+  const { name, message, status, body, ...extra } = unmarked(error);
   const text = REASONS.reduce(
     (said, reason) =>
       said
@@ -46,6 +52,19 @@ function isKnown(outcome) {
   return outcome !== undefined && outcome.stuck === undefined;
 }
 
+/** Whether nothing came of it: the package made up for it. */
+function isMadeGood(outcome) {
+  return outcome?.ok === true && errorOf(outcome) === undefined;
+}
+
+/**
+ * Whether the package lets an error of its own class through. The few that do
+ * not quote more of it than the runtime does, so no vector holds that.
+ */
+function isLetThrough({ own, raised }) {
+  return own !== undefined && sameJson(unmarked(errorOf(own)), raised);
+}
+
 /**
  * The wording for an error answer that breaks off, when it is not the one for
  * a good answer. Its status is the answer's own unless the rule names one.
@@ -65,7 +84,10 @@ function failedWording({ cut, lost, failedCut, url }) {
   };
 }
 
-/** The rule for one request of a call, as far as the call shows it. */
+/**
+ * The rule for one request of a call, as far as the call shows it: how it is
+ * worded does not show when the package sends another one in its place.
+ */
 function ruleOf(said) {
   const { beside, timed } = said;
   const zero = timed.find(({ options }) => options.timeout === 0);
@@ -73,10 +95,12 @@ function ruleOf(said) {
     timeoutMs: said.timers[0]?.delay,
     timesBody: said.timesBody || undefined,
     zeroIsNone: zero.timers[0]?.delay > 0 || undefined,
-    lost: wordingOf(said.lost, said.url),
-    late: wordingOf(said.late, said.url),
-    failed: failedWording(said),
   };
+  const { lost, late, failedCut, own } = said;
+  if (!isMadeGood(lost)) rule.lost = wordingOf(lost, said.url);
+  if (!isMadeGood(late)) rule.late = wordingOf(late, said.url);
+  if (!isMadeGood(failedCut)) rule.failed = failedWording(said);
+  if (!isMadeGood(own)) rule.wrapsOwn = !isLetThrough(said) || undefined;
   if (beside !== undefined) rule.yields = !isKnown(beside) || undefined;
   if (isKnown(said.stopped)) rule.stopped = wordingOf(said.stopped, said.url);
   // An answer nobody reads, or that is read later, says nothing here.
@@ -116,7 +140,15 @@ function oddities(said) {
 }
 
 /** What a call need not show of its rule. */
-const HIDDEN = ["stopped", "cut", "yields"];
+const HIDDEN = [
+  "lost",
+  "late",
+  "failed",
+  "wrapsOwn",
+  "stopped",
+  "cut",
+  "yields",
+];
 
 /** Whether two rules agree wherever both say something. */
 function agrees(one, other) {
@@ -192,6 +224,7 @@ export function learnSilence(rules, said) {
 
 const KINDS = [
   "lost",
+  "own",
   "late",
   "beside",
   "told",
@@ -207,13 +240,17 @@ const KINDS = [
 
 /** What one call says of a silence: its timer, and how it ended each time. */
 function silenceOf(said, step) {
-  const { timers, timesBody } = said;
-  const outcomes = KINDS.filter((kind) => said[kind] !== undefined);
+  const { timers, timesBody, raised } = said;
+  const isOwnSame = isMadeGood(said.own) || isLetThrough(said);
+  const outcomes = KINDS.filter(
+    (kind) => said[kind] !== undefined && (kind !== "own" || isOwnSame)
+  );
   const isTold = (kind) => kind === "beside" || isKnown(said[kind]);
   return {
     step,
     timers,
     timesBody,
+    raised: isOwnSame ? raised : undefined,
     ...Object.fromEntries(
       outcomes.filter(isTold).map((kind) => [kind, said[kind]])
     ),

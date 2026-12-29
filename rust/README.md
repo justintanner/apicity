@@ -182,6 +182,10 @@ In the command line:
   and `NODE_USE_ENV_PROXY` have no effect.
 - A recording says `"runtime": "rust"`, and requests carry other client-added
   headers than Node's.
+- An answer that says it is gzip and is not always ends in an error. On Node
+  22.17.1 the TypeScript command line can end with status 0 and no output
+  instead, when the body arrives after the headers. Node 22.24.0 no longer does
+  this.
 
 In WebSocket sessions opened from Rust:
 

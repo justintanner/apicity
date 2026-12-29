@@ -58,6 +58,14 @@ function multipart(fields: Record<string, unknown>): Record<string, unknown> {
 
 const summarizedMultipartFixtures: HarFixture[] = [
   {
+    path: "../recordings/bach_1521754127/batch-upload-commit-file_3368653668/recording.har",
+    entryIndex: 0,
+    expected: multipart({
+      files: fileSummary("flood-alley.jpg", "image/jpeg", 239676),
+      image_names: "flood-alley.jpg",
+    }),
+  },
+  {
     path: "../recordings/kie_2079838932/vidu-q4-reference-to-video_3141637789/recording.har",
     entryIndex: 0,
     expected: multipart({

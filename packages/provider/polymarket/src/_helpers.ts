@@ -7,6 +7,7 @@
 // each sub-factory's baseURL via its own factory body.
 // ---------------------------------------------------------------------------
 
+import { checkAddress } from "./guard-headers";
 import { PolymarketError } from "./types";
 import type {
   PolymarketClobApiCredentials,
@@ -118,6 +119,7 @@ export function createRequestHelpers(
   }
 
   function requestPath(url: string): string {
+    checkAddress(url);
     const u = new URL(url);
     return u.pathname;
   }

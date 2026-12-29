@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Requests whose raw address path contains a `.` or `..` segment (including percent-encoded `%2e` / `%2E` forms) are now refused before `fetch` resolves them, so an id of `.` or `..` cannot move a call onto another resource (ac-pa5rn5).
+
 - `filebin.upload` escapes the bin and the file name. A name with a `#` or a `?` in it was cut there. If you escaped one yourself, pass it as it is now (ac-hs6fqf).
 
 ### Added

@@ -1436,6 +1436,8 @@ Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://docs.x.ai/developers/model-capabilities/video/image-to-video)
 
+Once xAI returns a `request_id`, `withRetry` will never start another video for this call. The helper retries transient status reads after `pollIntervalMs`. Each read counts toward `maxPolls`. The helper throws the last error after three consecutive failures or a failed final read.
+
 ```typescript
 const res = await xai.post.v1.videos.generations.imageToVideo({ /* ... */ });
 ```

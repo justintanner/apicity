@@ -15,7 +15,8 @@ ships `withStreamRetry` / `withStreamFallback` for streamed async iterables.)
 
 ## `withRetry` — exponential backoff
 
-Retries transient errors (HTTP 429 and 5xx) with configurable backoff:
+Retries transient errors (HTTP 408, 418, 429, 5xx and errors without a status)
+with configurable backoff.
 
 ```ts
 import { createOpenAi, withRetry } from "@apicity/openai";
@@ -23,16 +24,22 @@ import { createOpenAi, withRetry } from "@apicity/openai";
 const openai = createOpenAi({ apiKey: process.env.OPENAI_API_KEY! });
 
 const respond = withRetry(openai.post.v1.responses, {
-  retries: 3, // max attempts (default: 2)
+  retries: 3, // retries after the first attempt (default: 2)
   baseMs: 500, // initial delay in ms (default: 300)
   factor: 2, // exponential multiplier (default: 2)
   jitter: true, // randomize delay ±20% (default: true)
 });
 ```
 
+Once xAI returns a `request_id`, `imageToVideo` retries transient status reads
+itself and `withRetry` will not start another paid video.
+
 ## `withFallback` — multi-provider failover
 
-Tries each function in order; wrappers keep the same signature, so they nest:
+`withFallback` and `withStreamFallback` try the next function after any error,
+which can start a second paid job.
+
+The wrappers keep the same signature, so they nest.
 
 ```ts
 import { createXai, withFallback, withRetry } from "@apicity/xai";

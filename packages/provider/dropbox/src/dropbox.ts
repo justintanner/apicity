@@ -82,12 +82,14 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
   function attachAbortHandler(
     signal: AbortSignal,
     controller: AbortController
-  ): void {
+  ): () => void {
     if (signal.aborted) {
       controller.abort();
-      return;
+      return () => {};
     }
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => signal.removeEventListener("abort", onAbort);
   }
 
   function oauthToken(): string {
@@ -158,7 +160,9 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(`${baseURL}${path}`, {
@@ -178,6 +182,7 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
       throw new DropboxError(`Dropbox request failed: ${error}`, 500);
     } finally {
       clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -194,7 +199,9 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
     const { contents, ...arg } = req;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(`${options.baseOverride}${path}`, {
@@ -215,6 +222,7 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
       throw new DropboxError(`Dropbox request failed: ${error}`, 500);
     } finally {
       clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -244,7 +252,9 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
   ): Promise<DropboxFilesDownloadResponse> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    if (signal) attachAbortHandler(signal, controller);
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(`${options.baseOverride}${path}`, {
@@ -277,6 +287,7 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
       throw new DropboxError(`Dropbox request failed: ${error}`, 500);
     } finally {
       clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -569,7 +580,9 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
       if (opts.clientSecret) form.set("client_secret", opts.clientSecret);
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
-      if (signal) attachAbortHandler(signal, controller);
+      const detachAbort = signal
+        ? attachAbortHandler(signal, controller)
+        : undefined;
       try {
         const res = await doFetch(`${apiBaseURL}/oauth2/token`, {
           method: "POST",
@@ -584,6 +597,7 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
         throw new DropboxError(`Dropbox OAuth request failed: ${error}`, 500);
       } finally {
         clearTimeout(timeoutId);
+        detachAbort?.();
       }
     },
     { schema: DropboxOAuthTokenRequestSchema }

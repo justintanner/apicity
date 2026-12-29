@@ -38,14 +38,14 @@ export function createFreeMediaUpload(
   function attachAbortHandler(
     signal: AbortSignal,
     controller: AbortController
-  ): void {
+  ): () => void {
     if (signal.aborted) {
       controller.abort();
-    } else {
-      signal.addEventListener("abort", () => controller.abort(), {
-        once: true,
-      });
+      return () => {};
     }
+    const onAbort = (): void => controller.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => signal.removeEventListener("abort", onAbort);
   }
 
   async function makeFormRequest<T>(
@@ -55,10 +55,9 @@ export function createFreeMediaUpload(
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -83,9 +82,11 @@ export function createFreeMediaUpload(
 
       return (await res.json()) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof FreeMediaUploadError) throw error;
       throw new FreeMediaUploadError(`Free request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -96,10 +97,9 @@ export function createFreeMediaUpload(
   ): Promise<string> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -124,9 +124,11 @@ export function createFreeMediaUpload(
 
       return (await res.text()).trim();
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof FreeMediaUploadError) throw error;
       throw new FreeMediaUploadError(`Free request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 
@@ -138,10 +140,9 @@ export function createFreeMediaUpload(
   ): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-    if (signal) {
-      attachAbortHandler(signal, controller);
-    }
+    const detachAbort = signal
+      ? attachAbortHandler(signal, controller)
+      : undefined;
 
     try {
       const res = await doFetch(url, {
@@ -166,9 +167,11 @@ export function createFreeMediaUpload(
 
       return (await res.json()) as T;
     } catch (error) {
-      clearTimeout(timeoutId);
       if (error instanceof FreeMediaUploadError) throw error;
       throw new FreeMediaUploadError(`Free request failed: ${error}`, 500);
+    } finally {
+      clearTimeout(timeoutId);
+      detachAbort?.();
     }
   }
 

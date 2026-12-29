@@ -238,13 +238,16 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
     init: { headers: Record<string, string>; body: BodyInit },
     signal?: AbortSignal
   ): Promise<T> {
-    const res = await transport.raw(path, {
-      method: "POST",
-      headers: init.headers,
-      body: init.body,
-      signal,
-    });
-    return await readJsonResponse<T>(res);
+    return await transport.raw(
+      path,
+      {
+        method: "POST",
+        headers: init.headers,
+        body: init.body,
+        signal,
+      },
+      (res) => readJsonResponse<T>(res)
+    );
   }
 
   function jsonRequest(
@@ -265,13 +268,16 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
     init: { headers: Record<string, string>; body: BodyInit },
     signal?: AbortSignal
   ): Promise<ArrayBuffer> {
-    const res = await transport.raw(path, {
-      method: "POST",
-      headers: init.headers,
-      body: init.body,
-      signal,
-    });
-    return await readArrayBufferResponse(res);
+    return await transport.raw(
+      path,
+      {
+        method: "POST",
+        headers: init.headers,
+        body: init.body,
+        signal,
+      },
+      (res) => readArrayBufferResponse(res)
+    );
   }
 
   async function makeGetRequest<T>(
@@ -311,8 +317,9 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
     path: string,
     signal?: AbortSignal
   ): Promise<T> {
-    const res = await transport.raw(path, { method: "POST", signal });
-    return await readJsonResponse<T>(res);
+    return await transport.raw(path, { method: "POST", signal }, (res) =>
+      readJsonResponse<T>(res)
+    );
   }
 
   async function makeDeleteRequest<T>(
@@ -742,20 +749,25 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
           const form = new FormData();
           form.set("sdp", req.sdp);
           if (req.session) form.set("session", JSON.stringify(req.session));
-          const response = await transport.raw("/realtime/calls", {
-            method: "POST",
-            body: form,
-            signal,
-          });
-          const location = response.headers.get("location");
-          const callId = location?.split("/").pop();
-          if (!callId || !/^rtc_[a-zA-Z0-9_-]+$/.test(callId)) {
-            throw new OpenAiError(
-              "Realtime call response omitted its call ID",
-              502
-            );
-          }
-          return { sdp: await response.text(), callId };
+          return await transport.raw(
+            "/realtime/calls",
+            {
+              method: "POST",
+              body: form,
+              signal,
+            },
+            async (response) => {
+              const location = response.headers.get("location");
+              const callId = location?.split("/").pop();
+              if (!callId || !/^rtc_[a-zA-Z0-9_-]+$/.test(callId)) {
+                throw new OpenAiError(
+                  "Realtime call response omitted its call ID",
+                  502
+                );
+              }
+              return { sdp: await response.text(), callId };
+            }
+          );
         },
         {
           schema: OpenAiRealtimeCallRequestSchema,

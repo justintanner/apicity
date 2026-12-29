@@ -214,7 +214,9 @@ async function getJson<T>(
 ): Promise<T> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeout);
-  if (signal) attachAbortHandler(signal, controller);
+  const detachAbort = signal
+    ? attachAbortHandler(signal, controller)
+    : undefined;
 
   try {
     const res = await doFetch(url, {
@@ -232,9 +234,11 @@ async function getJson<T>(
     }
     return (await res.json()) as T;
   } catch (error) {
-    clearTimeout(timeoutId);
     if (error instanceof PolymarketError) throw error;
     throw new PolymarketError(`Polymarket request failed: ${error}`, 500);
+  } finally {
+    clearTimeout(timeoutId);
+    detachAbort?.();
   }
 }
 

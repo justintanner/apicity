@@ -351,8 +351,10 @@ function isAfterRequest(endpoint, probe, error) {
 }
 
 /**
- * The rule of a package that parses its base URL, for one that is no URL:
- * most let `fetch` find out. `{value}` is that URL.
+ * The rules of a package that parses its base URL, for one that is no URL:
+ * most let `fetch` find out. `{value}` is that URL. One that also looks for a
+ * step in its path by itself says so without its usual words for a request
+ * that failed.
  */
 function baseRules(endpoint) {
   const probe = endpoint.probes?.find(({ name }) => /^lost@\w+$/.test(name));
@@ -365,10 +367,16 @@ function baseRules(endpoint) {
       value === given ? "{value}" : value,
     ])
   );
-  const rule = { cause: "badBase", error: { ...error, extra } };
+  const stepped = refusalAt(endpoint, "base@up");
+  const rules = [
+    ...(stepped?.name === "TypeError"
+      ? [{ cause: "steppedBase", error: stepped }]
+      : []),
+    { cause: "badBase", error: { ...error, extra } },
+  ];
   return isAfterRequest(endpoint, probe.name, error)
-    ? [[], [rule]]
-    : [[rule], []];
+    ? [[], rules]
+    : [rules, []];
 }
 
 /** The rules for missing options: `[before, after]` those for the request. */

@@ -6,7 +6,7 @@ from the same description of the endpoints, and all of them run the same core.
 
 |                    |                                                                                |
 | ------------------ | ------------------------------------------------------------------------------ |
-| Endpoints          | 2,159 of 38 providers: all that the TypeScript packages have                   |
+| Endpoints          | 2,160 of 38 providers: all that the TypeScript packages have                   |
 | Command lines      | `apicity` and `apicity-paygate`, one binary each, without Node                 |
 | JavaScript clients | `bindings/js`: ES modules over the core as WebAssembly, with `.d.ts`           |
 | Rust client        | `bindings/rust/apicity`: a blocking method for every endpoint                  |
@@ -91,7 +91,7 @@ of the packages:
 npx vitest run --config rust/suite/vitest.config.mjs
 ```
 
-There 104 of its 17,569 tests fail; on the packages none does. 94 use `.schema`
+There 104 of its 17,622 tests fail; on the packages none does. 94 use `.schema`
 as a zod object, 3 change `PRICING` while they run, 5 hold a function from
 inside the KIE package against the error class of the bindings, one looks for a
 header name of S3 in the caller's capitals, and one knows the random number
@@ -125,9 +125,9 @@ packages.
 
 Written by hand in Rust, and so to be changed by hand when the TypeScript
 changes: S3 and B2, Polymarket, five endpoints that send several requests
-(three of YouTube's, one each of fal's and xAI's), the WebSocket sessions, the
-pay gate, the rules of `cost` and `har` that are no tables, and the two
-programs.
+(three of YouTube's, one each of fal's and xAI's), the look at a request's
+headers and address before it is sent, the WebSocket sessions, the pay gate,
+the rules of `cost` and `har` that are no tables, and the two programs.
 
 ## What differs from the TypeScript packages
 
@@ -160,7 +160,7 @@ In every client and the command line:
 - A value of a type the endpoint does not take, or a required field left out,
   can end differently. The TypeScript package then often fails before it sends
   anything, where Rust sends what it was given. With every field of every
-  endpoint left out or given one of 14 odd values, 485 of 233,580 calls ended
+  endpoint left out or given one of 14 odd values, 485 of 233,730 calls ended
   differently.
 
 In the command line:

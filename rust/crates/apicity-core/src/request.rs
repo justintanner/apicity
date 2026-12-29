@@ -250,6 +250,11 @@ pub(crate) fn holds(when: Option<&When>, body: Option<&Value>) -> bool {
     let Some(when) = when else {
         return true;
     };
+    is_met(when, body) || (when.or.is_some() && holds(when.or.as_deref(), body))
+}
+
+/// Whether a condition holds by itself, without the one it has beside it.
+fn is_met(when: &When, body: Option<&Value>) -> bool {
     let value = get_path(body, &when.path);
     if when.not.is_some() && value == when.not.as_ref() {
         return false;

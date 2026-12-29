@@ -354,6 +354,10 @@
   },
   {
    "name": "TypeError",
+   "message": "The request was not sent: its address has a \".\" or \"..\" path segment"
+  },
+  {
+   "name": "TypeError",
    "message": "Invalid URL",
    "extra": {
     "code": "ERR_INVALID_URL",
@@ -461,8 +465,12 @@
      "error": 3
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {
@@ -516,8 +524,12 @@
      "error": 0
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {
@@ -572,8 +584,12 @@
      "error": 0
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {
@@ -628,8 +644,12 @@
      "error": 0
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {

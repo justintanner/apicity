@@ -1,8 +1,12 @@
 {"answers":{
+"POST api.vdr.batchUpload.commit":[{"gives":"Promise<BachBatchUploadCommitResponse>"}],
 "POST api.vdr.video.v2":[{"gives":"Promise<BachVideoTaskCreateResponse>"}],
 "GET api.vdr.video.v2.retrieve":[{"gives":"Promise<BachVideoTaskResponse>"}]
 },
 "types":{
+"BachBatchUploadCommitData":"export interface BachBatchUploadCommitData {\n  batch_id: string;\n  /** Number of assets submitted: `files` plus the assets in `items`. */\n  total_count: number;\n  /** Submission note. */\n  message: string;\n  status: BachBatchUploadStatus;\n  [key: string]: unknown;\n}",
+"BachBatchUploadCommitResponse":"export interface BachBatchUploadCommitResponse {\n  /** 200 on success; any other code rejects with `BachError`. */\n  code: number;\n  /** Documented, but absent from every recorded success. */\n  message?: string;\n  data: BachBatchUploadCommitData;\n  /** Response time, Unix seconds. */\n  timestamp?: number;\n  [key: string]: unknown;\n}",
+"BachBatchUploadStatus":"/** `TASK_SUCCEEDED` means that the batch is processed, not that every asset passed. */\n/** `TASK_SUCCEEDED` means that the batch is processed, not that every asset passed. */\nexport type BachBatchUploadStatus = \"TASK_PENDING\" | \"TASK_PROCESSING\" | \"TASK_SUCCEEDED\" | (string & {});",
 "BachVideoTask":"export interface BachVideoTask {\n  task_id: string;\n  /** Keep querying until `TASK_SUCCEEDED` or `TASK_FAILED`. */\n  status: BachVideoTaskStatus;\n  /** Unix seconds. */\n  created_at: number;\n  /** Unix seconds; absent until generation starts. */\n  started_at?: number;\n  /** Estimated generation time in seconds; only while processing. */\n  estimated_seconds?: number;\n  /** Unix seconds; only in a terminal state. */\n  completed_at?: number;\n  /** Video download URL; only on `TASK_SUCCEEDED`. */\n  video_url?: string;\n  /** Only in a terminal state. */\n  usage?: BachVideoTaskUsage;\n  /** Failure reason; only on `TASK_FAILED`. */\n  message?: string;\n  [key: string]: unknown;\n}",
 "BachVideoTaskCreateData":"export interface BachVideoTaskCreateData {\n  task_id: string;\n  status: BachVideoTaskStatus;\n  /** Unix seconds. */\n  created_at: number;\n  [key: string]: unknown;\n}",
 "BachVideoTaskCreateResponse":"export interface BachVideoTaskCreateResponse {\n  /** 200 on success; any other code rejects with `BachError`. */\n  code: number;\n  message: string;\n  data: BachVideoTaskCreateData;\n  /** Response time, Unix seconds. */\n  timestamp?: number;\n  [key: string]: unknown;\n}",

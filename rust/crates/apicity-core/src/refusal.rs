@@ -8,6 +8,7 @@ use serde_json::{Map, Value};
 
 use crate::body::told_media_type;
 use crate::error::{Error, ErrorKind, Result};
+use crate::guard_headers::has_step;
 use crate::json::{js_string, stringify_indented};
 use crate::request::{get_path, holds, is_truthy, Context, Input};
 use crate::spec::{Cause, EndpointSpec, Kind, MediaTypeRule, ProviderSpec, Refusal, RefusalRule};
@@ -282,6 +283,7 @@ fn finding(
         Cause::Invalid => validate::judged(rule, provider, endpoint, input)?,
         Cause::Rejected => validate::looked_over(rule, provider, input)?,
         Cause::BadBase => bad_base(context.base_url.as_deref()),
+        Cause::SteppedBase => Finding::wrong_if(context.base_url.as_deref().is_some_and(has_step)),
         Cause::BadOptions => validate::options_judged(rule, provider, context)?,
     })
 }

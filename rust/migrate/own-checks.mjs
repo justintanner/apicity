@@ -106,6 +106,21 @@ const OWN_CHECKS = {
       },
     ],
   },
+  // bach.ts `uploadForm`: `for (const file of req.files ?? [])`
+  "bach POST api.vdr.batchUpload.commit": {
+    then: [
+      {
+        cause: "oddField",
+        fields: [["files"]],
+        kinds: ["scalar"],
+        error: {
+          name: "TypeError",
+          message:
+            "{value} is not iterable (cannot read property Symbol(Symbol.iterator))",
+        },
+      },
+    ],
+  },
   // dolthub.ts reads `from_branch.database.owner`, and the same of `to_branch`.
   "dolthub POST api.v2.databases.pulls.create": {
     then: ["from_branch", "to_branch"].map((branch) => ({

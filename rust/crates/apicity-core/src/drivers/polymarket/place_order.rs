@@ -293,10 +293,7 @@ mod tests {
         let rows = [
             ("http://localhost:8080/proxy", "http://localhost:8080/proxy"),
             ("http://localhost:8080/", "http://localhost:8080/"),
-            (
-                "HTTP://LocalHost:80/a/../b/./c d",
-                "http://localhost/b/c%20d",
-            ),
+            ("HTTP://LocalHost:80/b/c d", "http://localhost/b/c%20d"),
         ];
         for (base, normal) in rows {
             let run = place_with(probe_options_with(json!({"clobBaseURL": base})));
@@ -307,6 +304,18 @@ mod tests {
             ];
             assert_eq!(urls(&run), expected);
         }
+    }
+
+    /// `URL` takes a step in the base's path for the questions. The order
+    /// goes to the base as it was written, and is refused with one in it.
+    #[test]
+    fn an_order_is_not_sent_past_a_step_in_the_base() {
+        let base = "http://localhost/a/../b";
+        let run = place_with(probe_options_with(json!({"clobBaseURL": base})));
+        let asked = ["tick-size", "neg-risk"]
+            .map(|what| format!("http://localhost/b/{what}?token_id=1234567890"));
+        assert_eq!(urls(&run), asked);
+        assert!(run.error().contains("path segment"), "{}", run.error());
     }
 
     /// The order names no exchange; its signature shows which one it is for.

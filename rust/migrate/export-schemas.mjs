@@ -20,7 +20,8 @@
 //               does not throw gives back a list of issues
 //   nodes       the schemas, each once; a node names others by their place
 //   code        the hand-written checks, as lib/library.mjs writes them:
-//               `functions`, and the `values` several of them share
+//               `functions`, and the `values` several of them share; a
+//               function that asks a schema names its node, as in `$12`
 //
 // A node:
 //
@@ -182,6 +183,12 @@ class Tables extends Library {
   /** Of zod a check sees only what it uses. */
   standIn(value) {
     return value === z ? ZOD_IN_CHECKS : value;
+  }
+
+  /** A schema that a function asks goes by its place among the nodes. */
+  value(given, where) {
+    if (given?._zod === undefined) return super.value(given, where);
+    return ["i", "$" + this.schema(given, where)];
   }
 
   /** One of a package's own checks. */

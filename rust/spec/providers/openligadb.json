@@ -8,6 +8,9 @@
  "settingsEnvVars": [],
  "credentialOptional": true,
  "driver": "http",
+ "guardedHeaders": [
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "swagger",

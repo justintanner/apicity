@@ -46,6 +46,7 @@ pub enum Method {
     TextStartsWith,
     TextEndsWith,
     TextIncludes,
+    TextLastIndexOf,
     TextMatch,
     TextReplace,
     TextSplit,
@@ -110,6 +111,7 @@ fn text_method(name: &str) -> Option<Method> {
         "startsWith" => Method::TextStartsWith,
         "endsWith" => Method::TextEndsWith,
         "includes" => Method::TextIncludes,
+        "lastIndexOf" => Method::TextLastIndexOf,
         "match" => Method::TextMatch,
         "replace" => Method::TextReplace,
         "split" => Method::TextSplit,
@@ -544,6 +546,16 @@ fn match_all(text: &str, args: &[Value]) -> Res<Value> {
     ))
 }
 
+/// `text.lastIndexOf(part)`, counted in UTF-16 units; -1 without one.
+fn last_index_of(text: &str, args: &[Value]) -> Res<Value> {
+    let part = argument_text(args, 0)?;
+    if args.len() > 1 {
+        return Err("unsupported: looking for the last index before a place".to_string());
+    }
+    let units_before = |at: usize| js::utf16_len(&text[..at]) as f64;
+    Ok(Value::Number(text.rfind(&*part).map_or(-1.0, units_before)))
+}
+
 /// The place an argument names in a text of UTF-16 units.
 fn unit_place(args: &[Value]) -> Res<usize> {
     let place = argument(args, 0).to_number()?;
@@ -588,6 +600,7 @@ fn call_text_method(method: Method, target: &Value, args: &[Value]) -> Res<Value
         Method::TextStartsWith => Ok(Value::Bool(text.starts_with(&argument_text(args, 0)?))),
         Method::TextEndsWith => Ok(Value::Bool(text.ends_with(&argument_text(args, 0)?))),
         Method::TextIncludes => Ok(Value::Bool(text.contains(&argument_text(args, 0)?))),
+        Method::TextLastIndexOf => last_index_of(text, args),
         Method::TextMatch => text_match(text, args),
         Method::TextReplace => replace(text, args),
         Method::TextSplit => split(text, args),

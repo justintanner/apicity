@@ -293,9 +293,15 @@ impl Survey {
 
     /// Go through every function of a library, and the trees around them.
     pub fn library(&mut self, library: &Library) {
+        self.library_beside(library, 0);
+    }
+
+    /// The same for a library whose functions may ask this many schemas.
+    pub fn library_beside(&mut self, library: &Library, schemas: usize) {
         let functions = (0..library.functions.len()).map(|place| format!("#{place}"));
         let values = (0..library.values.len()).map(|place| format!("@{place}"));
-        let places: Names = functions.chain(values).collect();
+        let schemas = (0..schemas).map(|place| format!("${place}"));
+        let places: Names = functions.chain(values).chain(schemas).collect();
         let around = library.functions.iter().flat_map(|one| one.names.values());
         for tree in library.values.iter().chain(around) {
             self.expr(&parse_expr(tree.get()).expect("an expression"), &places);

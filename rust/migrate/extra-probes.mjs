@@ -102,6 +102,32 @@ const ORDERS = {
   "odd-tick": [order("BUY", 0.5, 10), 0.05, false],
 };
 
+/** What goes to Bach at once: a list of addresses, or files as a form. */
+const BATCH = {
+  upload_type: "url",
+  images: [{ image_data: "https://x.test/a.png" }],
+};
+const BATCH_FILES = [
+  sampleFile("a.png", "image/png"),
+  new Blob(["zz"], { type: "video/mp4" }),
+  sampleFile("b.wav", ""),
+];
+const BATCHES = {
+  files: { files: BATCH_FILES },
+  named: {
+    batch_id: "zz_batch",
+    image_names: ["zz a", "zz_b", ""],
+    items: BATCH,
+    files: BATCH_FILES,
+  },
+  items: { items: BATCH, zz_extra: "zz" },
+  "no-files": { files: [], batch_id: 5 },
+  "no-names": { files: BATCH_FILES, image_names: null, batch_id: null },
+  "odd-names-in-list": { ...BATCH, image_names: 7, files: "", items: 0 },
+  "odd-names-in-form": { items: BATCH, image_names: true },
+  "odd-files": { items: BATCH, files: 0, image_names: 7 },
+};
+
 /**
  * The first inputs of an endpoint that refuses every generated one: a video
  * id of the right shape, a region that exists, a list of files. The first
@@ -385,6 +411,15 @@ const EXTRA_PROBES = {
       )
     )
   ),
+  // bach.ts: `req.files || req.items ? uploadForm(req) : req`.
+  "bach POST api.vdr.batchUpload.commit": asInputs(BATCHES),
+  // fal.ts looks for a step in the address before it parses it.
+  "fal POST storage.upload.completeMultipart": {
+    stepped: {
+      body: { upload_url: "https://x.test/files/%2e./up?sig=a", parts: [] },
+    },
+    "no-text": { body: { upload_url: ["https://x.test/a/../b"], parts: [] } },
+  },
   // dolthub.ts reads all of `from_branch` before it looks at `to_branch`.
   "dolthub POST api.v2.databases.pulls.create": {
     "text-from": pullRequest({ from_branch: "zz_branch" }),

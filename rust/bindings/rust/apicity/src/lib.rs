@@ -1,4 +1,4 @@
-//! Apicity: 38 providers, 2159 endpoints, each a Rust method.
+//! Apicity: 38 providers, 2160 endpoints, each a Rust method.
 //!
 //! Every provider is a module. Make its client and call an endpoint at the
 //! path the upstream URL spells:

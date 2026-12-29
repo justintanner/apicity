@@ -2,10 +2,10 @@
 //! `rust/migrate/lib/library.mjs` writes them.
 //!
 //! A function's variables are found by name in its own row of the table. The
-//! tree of a variable names other functions `#place` and shared objects
-//! `@place`; everything else in it is a plain value. Nothing is read before
-//! it is used, and what was read is kept: a table lives as long as the
-//! program.
+//! tree of a variable names other functions `#place`, shared objects `@place`
+//! and schemas, which the program around the evaluator has, `$place`;
+//! everything else in it is a plain value. Nothing is read before it is used,
+//! and what was read is kept: a table lives as long as the program.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -85,11 +85,15 @@ impl Serialize for LibrarySource {
     }
 }
 
+/// Gives what a function sees of the schema at a place.
+type SeenSchema = dyn Fn(usize) -> Value;
+
 /// What has been evaluated of one library.
 pub struct Code {
     library: &'static Library,
     functions: RefCell<HashMap<usize, Value>>,
     values: RefCell<HashMap<usize, Value>>,
+    schema: Option<Box<SeenSchema>>,
 }
 
 thread_local! {
@@ -109,6 +113,9 @@ impl Names for Places {
         }
         if let Some(digits) = name.strip_prefix('@') {
             return self.0.shared(place(digits)?);
+        }
+        if let (Some(digits), Some(schema)) = (name.strip_prefix('$'), &self.0.schema) {
+            return Ok(schema(place(digits)?));
         }
         global(name).ok_or_else(unknown)
     }
@@ -137,6 +144,19 @@ impl Names for Around {
 
 impl Code {
     pub fn of(library: &'static Library) -> Rc<Self> {
+        Self::loaded(library, None)
+    }
+
+    /// The code of a library whose functions may ask schemas: `schema` gives
+    /// what they see of the one at a place.
+    pub fn with_schemas(
+        library: &'static Library,
+        schema: impl Fn(usize) -> Value + 'static,
+    ) -> Rc<Self> {
+        Self::loaded(library, Some(Box::new(schema)))
+    }
+
+    fn loaded(library: &'static Library, schema: Option<Box<SeenSchema>>) -> Rc<Self> {
         let key: *const Library = library;
         LOADED.with_borrow_mut(|loaded| {
             let new = || {
@@ -144,6 +164,7 @@ impl Code {
                     library,
                     functions: RefCell::default(),
                     values: RefCell::default(),
+                    schema,
                 })
             };
             loaded.entry(key).or_insert_with(new).clone()

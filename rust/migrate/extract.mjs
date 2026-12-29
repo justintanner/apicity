@@ -1113,11 +1113,15 @@ function urlUnder(plain, baseURL) {
 /** What the probe of an option with a line break in its text begins with. */
 const BROKEN = "broken@";
 
+/** The probe of a base URL that has a step up in its path. */
+const STEPPED_BASE = "base@up";
+
 /**
  * The same request from clients built with another option. An option that
  * changes nothing here is not kept, nor is a base URL that does what every
  * base URL does: replace the default, less its trailing slashes. Of a text
- * with a line break only the refusal is: no header can hold it.
+ * with a line break only the refusal is: no header can hold it. That of a
+ * base URL with a step in its path is kept too.
  */
 async function clientProbes(context, description, input) {
   const probes = [];
@@ -1134,7 +1138,9 @@ async function clientProbes(context, description, input) {
       "json"
     );
     const isBroken = client.name.startsWith(BROKEN);
-    const isKept = isBroken ? isRefused(probe) : landed(probe);
+    const mayRefuse = isBroken || client.name === STEPPED_BASE;
+    const isKept =
+      (landed(probe) && !isBroken) || (mayRefuse && isRefused(probe));
     return isKept ? { ...probe, options: client.options } : undefined;
   };
   const plain = firstRequest(
@@ -1298,11 +1304,17 @@ async function paddedProbes(context, description, input) {
   return probes;
 }
 
+/** A step up in a path, which `fetch` would take before it asks. */
+const STEP_UP = "..";
+
 /** Path parameters a package may refuse, and what no URL has as it is. */
 const ODD_PARAMETERS = {
   empty: () => "",
   blank: () => " ",
   odd: (value) => `${value}${ENCODING_TAIL}`,
+  up: () => STEP_UP,
+  still: (value) => `${value}/./x`,
+  coded: () => "%2E",
 };
 
 /** The same call with an odd value for each path parameter in turn. */
@@ -1320,6 +1332,30 @@ async function parameterProbes(context, description, input) {
       );
       if (!probe.bindError) probes.push(probe);
     }
+  }
+  return probes;
+}
+
+/** The path of the first request a probe sent, as it was written. */
+function pathOf(probe) {
+  const url = probe.requests?.[0]?.url ?? "";
+  return url.replace(/^\w+:\/\/[^/]*/, "").replace(/[?#].*$/s, "");
+}
+
+/** The same request with a step up for each text of its body in the path. */
+async function steppedProbes(context, description, input) {
+  if (!isRecord(input.body)) return [];
+  const run = (name, given) =>
+    runProbe(context, description, name, given, "json");
+  const path = pathOf(await run("plain", input));
+  const isInPath = ([, value]) =>
+    typeof value === "string" &&
+    value !== "" &&
+    [value, encodeURIComponent(value)].some((text) => path.includes(text));
+  const probes = [];
+  for (const [key] of Object.entries(input.body).filter(isInPath)) {
+    const body = { ...input.body, [key]: STEP_UP };
+    probes.push(await run(`up@${key}`, { ...input, body }));
   }
   return probes;
 }
@@ -1496,6 +1532,7 @@ async function probeEndpoint(provider, description) {
   probes.push(...(await clientProbes(context, description, bestInput)));
   probes.push(...(await bareProbes(context, description, bestInput)));
   probes.push(...(await parameterProbes(context, description, bestInput)));
+  probes.push(...(await steppedProbes(context, description, encodingBase)));
   probes.push(...(await paddedProbes(context, description, encodingBase)));
   probes.push(...(await checkedProbes(context, description, bestInput)));
   const richer = lackingInputs(entry.provider, entry.method, entry.dotPath);
@@ -1845,6 +1882,7 @@ function baseURLs(templates) {
     ["base", BASE_OVERRIDE],
     ["base@slash", `${BASE_OVERRIDE}/`],
     ["base@v1", `${BASE_OVERRIDE}/v1`],
+    [STEPPED_BASE, `${BASE_OVERRIDE}/a/${STEP_UP}/b`],
   ];
   // telegram.ts: a base URL may have a place for the token as well.
   const name = /\{(token|apiKey)\}/.exec(templates[0])?.[0];

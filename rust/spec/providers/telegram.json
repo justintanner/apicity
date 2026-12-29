@@ -9,6 +9,9 @@
  "credentialOptional": false,
  "driver": "http",
  "hidesKey": "failures",
+ "guardedHeaders": [
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "approveSuggestedPost",

@@ -11,6 +11,7 @@ use serde_json::{json, Map, Value};
 use sha2::Sha256;
 
 use crate::error::{Error, Result};
+use crate::guard_headers::address_refusal;
 use crate::request::Unsigned;
 
 use super::errors::{cannot_read, js_error, missing_clock, not_a_function, polymarket_error};
@@ -193,6 +194,15 @@ fn for_signer(timestamp: i64, request: &Signed, path: &str) -> Unsigned {
     }
 }
 
+/// `requestPath(url)`: the path of a request, which is what gets signed. It
+/// must be the one that is asked, so a step in it is refused.
+fn path_of(address: &str) -> Result<String> {
+    if let Some(refusal) = address_refusal(address) {
+        return Err(Error::type_error(refusal));
+    }
+    Ok(url::special(address)?.pathname())
+}
+
 /// `l2HeadersFor(method, url, body)`: the five headers of a signed request.
 ///
 /// The checks run in the provider's order: the clock, the URL (its path is
@@ -204,7 +214,7 @@ pub fn headers(
     request: &Signed,
 ) -> Result<Headers> {
     let timestamp = now_ms.ok_or_else(missing_clock)?.div_euclid(1000);
-    let path = url::special(request.url)?.pathname();
+    let path = path_of(request.url)?;
     let signer = options.get("clobL2HeaderSigner");
     if signer.is_some_and(|signer| signer == FUNCTION) {
         return Ok(Headers::Unsigned(for_signer(timestamp, request, &path)));
@@ -364,20 +374,12 @@ mod tests {
                 "dbOEjNIXQPNcgbXwquywOai0qY1YEFxXSg2bYVdUWaE=",
             ),
             (
-                "HTTP://LocalHost:80/a/../b/./c d/auth/ban-status/closed-only",
+                "HTTP://LocalHost:80/b/c d/auth/ban-status/closed-only",
                 "qyiHQlmxggFY4bvfbjn8VlTqNrUfBofRY8zP-1dO46s=",
             ),
             (
                 "http://h/p?x=1/auth/ban-status/closed-only",
                 "m8nLkZZPBWD376KML0ucIiBQS33ymv1SJuT2083Sex4=",
-            ),
-            (
-                "https://clob.polymarket.com/data/order/.",
-                "zzAKpkMs1Rm-YZO0TUBoY2v4KmsV4PKIU1vC3N4nYXw=",
-            ),
-            (
-                "https://clob.polymarket.com/data/order/..",
-                "IusanLqkEJnKRY3cCxhzvn6g1cLFmwM7AsB5Eaa0874=",
             ),
             (
                 "https://clob.polymarket.com/data/order/undefined",
@@ -402,6 +404,16 @@ mod tests {
         let error = headers(&options, Some(NOW_MS), &get("not a url/auth/api-key")).unwrap_err();
         assert_eq!(error.message, "Invalid URL");
         assert_eq!(error.code, Some(json!("ERR_INVALID_URL")));
+        // The path that is asked would be another one than was given.
+        for stepped in [
+            "https://clob.polymarket.com/data/order/.",
+            "https://clob.polymarket.com/data/order/..",
+            "not a url/../auth/api-key",
+        ] {
+            let error = headers(&options, Some(NOW_MS), &get(stepped)).unwrap_err();
+            assert_eq!(error.name.as_deref(), Some("TypeError"), "{stepped}");
+            assert!(error.message.contains("path segment"), "{}", error.message);
+        }
     }
 
     /// The secret is cleaned and decoded as `atob` decodes it; each

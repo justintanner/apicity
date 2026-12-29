@@ -37,6 +37,12 @@ impl Failure {
             false => Self::Thrown(message),
         }
     }
+
+    fn into_script(self) -> String {
+        match self {
+            Self::Thrown(message) | Self::Unsupported(message) => message,
+        }
+    }
 }
 
 /// What a schema makes of a value: the value it gives back, with defaults

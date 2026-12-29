@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use crate::drivers;
 use crate::error::{Error, Result};
-use crate::guard_headers::{as_written, refusal};
+use crate::guard_headers::{address_refusal, as_written, refusal};
 use crate::redact::{discreet, hidden_key, key_of, redacted};
 use crate::refusal::admitted;
 use crate::request::{build_request, Context, Input, PreparedRequest};
@@ -112,24 +112,23 @@ impl<'a> Call<'a> {
     }
 
     /// `step`, or what comes of it when the package refuses to send its
-    /// request: a header that HTTP does not allow ends the call as a lost
-    /// connection does.
+    /// request: that ends the call as a lost connection does.
     fn guarded(&mut self, mut step: Step) -> Result<Step> {
-        while let Some(refusal) = self.header_refusal(&step) {
+        while let Some(refusal) = self.own_refusal(&step) {
             step = self.instead_of(Silence::Lost, Raised::type_error(&refusal))?;
         }
         Ok(step)
     }
 
-    /// What the package says of a header of the request in `step`.
-    fn header_refusal(&self, step: &Step) -> Option<String> {
-        let names = &self.state.provider.guarded_headers;
-        match step {
-            Step::Send(request) if !names.is_empty() => {
-                refusal(as_written(&request.headers, names))
-            }
-            _ => None,
-        }
+    /// What the package has against the request in `step`: a header that
+    /// HTTP does not allow, or a step in the path of its address.
+    fn own_refusal(&self, step: &Step) -> Option<String> {
+        let names = self.state.provider.guarded_headers.as_ref()?;
+        let Step::Send(request) = step else {
+            return None;
+        };
+        let in_address = || address_refusal(&request.url).map(str::to_string);
+        refusal(as_written(&request.headers, names)).or_else(in_address)
     }
 
     /// Remember where the call stands after `step`.

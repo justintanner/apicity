@@ -7,8 +7,8 @@
 use std::rc::Rc;
 
 use apicity_script::{
-    from_json, get_property, has_property, js, looped_keys, own_keys, same_value_zero,
-    set_property, Code, Value,
+    from_json, from_json_object, get_property, has_property, js, looped_keys, own_keys,
+    same_value_zero, set_property, Code, ObjectMap, Value,
 };
 use serde_json::Value as Json;
 
@@ -76,6 +76,35 @@ pub fn parse(
         .into_iter()
         .map(Raised::finish)
         .collect()))
+}
+
+fn object_of<const N: usize>(properties: [(&str, Value); N]) -> Value {
+    let named = properties.map(|(name, value)| (name.into(), value));
+    Value::object(ObjectMap::from_iter(named))
+}
+
+/// What `safeParse` gives a hand-written function that asks a schema.
+fn told(verdict: Result<Value, Vec<Issue>>) -> Value {
+    match verdict {
+        Ok(data) => object_of([("success", Value::Bool(true)), ("data", data)]),
+        Err(issues) => {
+            let issues = issues
+                .iter()
+                .map(|issue| from_json_object(issue.as_object()));
+            let error = object_of([("issues", Value::array(issues.collect()))]);
+            object_of([("success", Value::Bool(false)), ("error", error)])
+        }
+    }
+}
+
+/// A schema as a hand-written function sees it: all it asks is `safeParse`.
+pub fn seen(schemas: &'static Schemas, schema: SchemaId) -> Value {
+    let safe_parse = move |args: &[Value]| {
+        let value = args.first().cloned().unwrap_or(Value::Undefined);
+        let verdict = parse(schemas, schema, value).map_err(Failure::into_script)?;
+        Ok(told(verdict))
+    };
+    object_of([("safeParse", Value::Native(Rc::new(safe_parse)))])
 }
 
 struct Parser {

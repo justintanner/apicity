@@ -13,6 +13,7 @@ use serde::Deserialize;
 use serde_json::value::RawValue;
 use serde_json::{Number, Value as Json};
 
+use crate::parse::seen;
 use crate::Failure;
 
 type Raw = &'static RawValue;
@@ -317,7 +318,7 @@ impl Schemas {
     }
 
     pub(crate) fn code(&'static self) -> Rc<Code> {
-        Code::of(&self.tables.code)
+        Code::with_schemas(&self.tables.code, move |place| seen(self, SchemaId(place)))
     }
 
     /// Call one of the hand-written functions.

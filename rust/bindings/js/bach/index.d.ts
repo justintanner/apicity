@@ -12,10 +12,14 @@ import type {
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
 import type {
+  BachBatchUploadCommitResponse,
   BachVideoTaskCreateResponse,
   BachVideoTaskResponse,
 } from "./answers.js";
 export type {
+  BachBatchUploadCommitData,
+  BachBatchUploadCommitResponse,
+  BachBatchUploadStatus,
   BachVideoTask,
   BachVideoTaskCreateData,
   BachVideoTaskCreateResponse,
@@ -37,6 +41,12 @@ export type {
 };
 
 export {
+  BachBatchUploadAssetListSchema,
+  BachBatchUploadAssetSchema,
+  BachBatchUploadCommitRequestSchema,
+  BachBatchUploadFormRequestSchema,
+  BachBatchUploadFormatSchema,
+  BachBatchUploadTypeSchema,
   BachVideoAspectRatioSchema,
   BachVideoModelSchema,
   BachVideoReferenceInputSchema,
@@ -60,6 +70,9 @@ export interface BachOptions extends ClientOptions {
   apiKey?: string;
 }
 
+/** The request of `POST api.vdr.batchUpload.commit`. */
+export type ApiVdrBatchUploadCommitRequest = zod.BachBatchUploadCommitRequest;
+
 /** The request of `POST api.vdr.video.v2`. */
 export type ApiVdrVideoV2Request = zod.BachVideoV2Request;
 
@@ -67,6 +80,19 @@ export type ApiVdrVideoV2Request = zod.BachVideoV2Request;
 export type BachProvider = {
   api: {
     vdr: {
+      batchUpload: {
+        /**
+         * `POST https://api-gen-na.bach.art/api/vdr/batch-upload/commit`
+         * @see https://www.bach.art/api/docs/upload_references
+         */
+        commit: {
+          (request: ApiVdrBatchUploadCommitRequest, signal?: AbortSignal): Promise<BachBatchUploadCommitResponse>;
+          /** The request schema: what a call takes, and `safeParse`. */
+          readonly schema: RequestSchema<ApiVdrBatchUploadCommitRequest>;
+          /** A recorded example. */
+          readonly example: Json;
+        };
+      };
       video: {
         /**
          * `POST https://api-gen-na.bach.art/api/vdr/video/v2`

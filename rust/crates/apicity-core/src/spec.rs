@@ -34,9 +34,10 @@ pub struct ProviderSpec {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hides_key: Option<HidesKey>,
     /// The headers its package looks through before `fetch` does, as it
-    /// spells and orders them. Without any it leaves them to `fetch`.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub guarded_headers: Vec<String>,
+    /// spells and orders them; it looks at the address after them. `None`
+    /// for one whose driver has these checks.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub guarded_headers: Option<Vec<String>>,
     /// Its package takes the key from `env_var` when it is given none.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub reads_env: bool,
@@ -492,6 +493,9 @@ pub enum Cause {
     Rejected,
     /// The client's base URL is no URL, and the package parses it.
     BadBase,
+    /// The client's base URL has a step in its path, and the package looks
+    /// for one by itself.
+    SteppedBase,
     /// The client's options do not meet their schema.
     BadOptions,
     /// Nothing: the function refuses every call.
@@ -736,6 +740,9 @@ pub struct When {
     /// Asks this of the value, not whether it is truthy.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub is: Option<Presence>,
+    /// It holds as well when this one does.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub or: Option<Box<When>>,
 }
 
 /// What a condition may ask of a value besides its truth.
@@ -884,6 +891,9 @@ pub struct BodySpec {
     /// Sent only when this holds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub when: Option<When>,
+    /// What is sent when `when` does not hold; nothing without it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub otherwise: Option<Box<BodySpec>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub from: Option<Vec<String>>,
     /// What an absent request sends: `none`, or `own`, the fields of `pre`

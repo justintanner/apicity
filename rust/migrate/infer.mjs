@@ -2067,6 +2067,17 @@ function refusalsOf(endpoint, context) {
 }
 
 /**
+ * A rule on what is in a field, for the requests that read it: a form that is
+ * sent only under a condition reads its fields under that one.
+ */
+function whereRead(rule, { body }) {
+  const isRead = ({ path }) => sameJson(path, rule.fields?.[0]);
+  const isFormField = rule.cause === "oddField" && body?.parts?.some(isRead);
+  if (!isFormField || body.when === undefined) return rule;
+  return { when: body.when, ...rule };
+}
+
+/**
  * Add the rules to `record`, their errors filed with the provider. A driver
  * makes its own checks, but for a request that is `null`.
  */
@@ -2074,7 +2085,7 @@ function describeRefusals(record, refuses, endpoint, context) {
   const { place } = context.refusals;
   const itself = ["nullRequest", "always"];
   const kept = record.http
-    ? refuses
+    ? refuses.map((rule) => whereRead(rule, record.http))
     : refuses.filter(({ cause }) => itself.includes(cause));
   if (kept.length > 0) {
     record.refuses = kept.map(({ error, blank, ...rule }) => ({
@@ -2171,11 +2182,15 @@ function hidesKey(endpoints) {
 /** What a package that looks through the headers itself says of one. */
 const NOT_SENT = /The (\S+) header was not sent: its value has a line break/;
 
+/** The probes with a step in their address, which `fetch` would take. */
+const STEPPED = /^(base@up|up@.+|path@.+=up)$/;
+
 /**
  * The headers the package looks through, as it spells and orders them: all
  * its requests had, and those it names when an option has a line break in it.
- * `undefined` for a package that leaves them to `fetch`, and for one whose
- * driver has the check.
+ * It looks at the address too, which a package shows that has no key a header
+ * could have, or that never says why a request failed. `undefined` for one
+ * whose driver has these checks.
  */
 function guardedHeaders(raw, endpoints, driver) {
   const probes = endpoints.flatMap((endpoint) => endpoint.probes ?? []);
@@ -2183,12 +2198,14 @@ function guardedHeaders(raw, endpoints, driver) {
     if (!name.startsWith("broken@")) return [];
     return NOT_SENT.exec(outcome.error?.message)?.[1] ?? [];
   });
+  const isStopped = ({ name, requests, outcome }) =>
+    STEPPED.test(name) && requests?.length === 0 && outcome?.ok === false;
+  const isLooking = named.length > 0 || probes.some(isStopped);
   const file = `${raw.provider}/src/guard-headers.ts`;
-  const isGuarding = fs.existsSync(path.join(PACKAGES, file));
-  if (isGuarding !== named.length > 0) {
-    throw new Error(`${raw.provider}: does it look through its headers?`);
+  if (!isLooking || !fs.existsSync(path.join(PACKAGES, file))) {
+    throw new Error(`${raw.provider}: does it look its requests over?`);
   }
-  if (!isGuarding || driver !== "http") return undefined;
+  if (driver !== "http") return undefined;
   return [...new Set([...raw.headerNames, ...named])];
 }
 

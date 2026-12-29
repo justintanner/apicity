@@ -3,6 +3,12 @@ import { createClient } from "../runtime/core.js";
 import { helper } from "../runtime/helpers.js";
 import { ERRORS, PROVIDER } from "./provider.js";
 export {
+  BachBatchUploadAssetListSchema,
+  BachBatchUploadAssetSchema,
+  BachBatchUploadCommitRequestSchema,
+  BachBatchUploadFormRequestSchema,
+  BachBatchUploadFormatSchema,
+  BachBatchUploadTypeSchema,
   BachVideoAspectRatioSchema,
   BachVideoModelSchema,
   BachVideoReferenceInputSchema,
@@ -22,15 +28,19 @@ export const isBachErrorBody = helper(PROVIDER, "isBachErrorBody");
 export function createBach(options = {}) {
   const e = createClient(PROVIDER, options);
   const f0 = e(0);
-  const f1 = e(1, ["taskId"], { bare: true });
-  Object.assign(f0, {
-    retrieve: f1,
+  const f1 = e(1);
+  const f2 = e(2, ["taskId"], { bare: true });
+  Object.assign(f1, {
+    retrieve: f2,
   });
   return {
     api: {
       vdr: {
+        batchUpload: {
+          commit: f0,
+        },
         video: {
-          v2: f0,
+          v2: f1,
         },
       },
     },

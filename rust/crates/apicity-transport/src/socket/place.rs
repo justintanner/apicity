@@ -188,6 +188,7 @@ mod tests {
             url: url.to_string(),
             headers: headers.iter().map(own).collect(),
             protocols: Vec::new(),
+            without_headers: Vec::new(),
             timeout: Value::Null,
             max_payload: 0,
             reads_refusals: false,

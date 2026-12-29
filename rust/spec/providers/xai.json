@@ -8,6 +8,10 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "post",
@@ -5073,7 +5077,7 @@
     "append": [
      {
       "name": "id",
-      "encode": "raw"
+      "encode": "component"
      }
     ],
     "queryRest": {
@@ -5191,7 +5195,7 @@
      "batchId": {
       "from": "positional",
       "name": "batchId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5254,7 +5258,7 @@
      "batchId": {
       "from": "positional",
       "name": "batchId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5338,7 +5342,7 @@
      "batchId": {
       "from": "positional",
       "name": "batchId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5404,7 +5408,7 @@
      "batchId": {
       "from": "positional",
       "name": "batchId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5866,7 +5870,7 @@
      "collectionId": {
       "from": "positional",
       "name": "collectionId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5936,7 +5940,7 @@
     "append": [
      {
       "name": "id",
-      "encode": "raw"
+      "encode": "component"
      }
     ],
     "queryRest": {
@@ -6083,7 +6087,7 @@
      "collectionId": {
       "from": "positional",
       "name": "collectionId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6169,12 +6173,12 @@
      "collectionId": {
       "from": "positional",
       "name": "collectionId",
-      "encode": "raw"
+      "encode": "component"
      },
      "fileId": {
       "from": "positional",
       "name": "fileId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6250,14 +6254,14 @@
     "append": [
      {
       "name": "fileId",
-      "encode": "raw"
+      "encode": "component"
      }
     ],
     "path": {
      "collectionId": {
       "from": "positional",
       "name": "collectionId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -6340,12 +6344,12 @@
      "collectionId": {
       "from": "positional",
       "name": "collectionId",
-      "encode": "raw"
+      "encode": "component"
      },
      "fileId": {
       "from": "positional",
       "name": "fileId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6427,12 +6431,12 @@
      "collectionId": {
       "from": "positional",
       "name": "collectionId",
-      "encode": "raw"
+      "encode": "component"
      },
      "fileId": {
       "from": "positional",
       "name": "fileId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6525,7 +6529,7 @@
      "collectionId": {
       "from": "positional",
       "name": "collectionId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "query": [
@@ -7037,7 +7041,7 @@
      "fileId": {
       "from": "positional",
       "name": "fileId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7451,7 +7455,7 @@
     "append": [
      {
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     ],
     "headers": [
@@ -7759,7 +7763,7 @@
     "append": [
      {
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     ],
     "headers": [
@@ -7815,7 +7819,7 @@
     "append": [
      {
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     ],
     "headers": [
@@ -8480,7 +8484,7 @@
     "append": [
      {
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     ],
     "headers": [
@@ -8536,7 +8540,7 @@
      "requestId": {
       "from": "positional",
       "name": "requestId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [

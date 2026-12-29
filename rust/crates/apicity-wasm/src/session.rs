@@ -38,6 +38,7 @@ fn handshake_json(handshake: &Handshake) -> Value {
         "url": handshake.url,
         "headers": handshake.headers,
         "protocols": handshake.protocols,
+        "withoutHeaders": handshake.without_headers,
         "timeout": handshake.timeout,
         "maxPayload": handshake.max_payload,
         "readsRefusals": handshake.reads_refusals,
@@ -285,7 +286,8 @@ fn open_feed(arguments: &Value) -> Result<Value, Value> {
             &context_from_json(provider, context),
         ))
     })?;
-    Ok(json!({ "ok": true, "handshake": handshake_json(&feed::open(feed, &options)) }))
+    let handshake = feed::open(feed, &options).map_err(|error| failure(&error))?;
+    Ok(json!({ "ok": true, "handshake": handshake_json(&handshake) }))
 }
 
 /// What to open the socket of a feed with: `{session, provider, endpoint,

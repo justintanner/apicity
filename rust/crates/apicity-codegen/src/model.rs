@@ -51,14 +51,25 @@ impl Provider {
         self.surface.forms.contains(&key_of(endpoint))
     }
 
-    /// Whether the endpoint's function takes the signal that ends its call
-    /// inside its request.
-    pub fn has_own_signal(&self, endpoint: &EndpointSpec) -> bool {
+    /// Where the endpoint's function takes the signal that ends its call.
+    pub fn signal_place(&self, endpoint: &EndpointSpec) -> SignalPlace {
         let made = endpoint
             .access_path
             .as_deref()
             .and_then(|path| self.surface.others.get(path));
-        made.is_some_and(|other| other.own_signal)
+        if made.is_some_and(|other| other.own_signal) {
+            return SignalPlace::Request;
+        }
+        if self.surface.signals.in_options.contains(&key_of(endpoint)) {
+            return SignalPlace::Options;
+        }
+        SignalPlace::Last
+    }
+
+    /// Whether the endpoint's function ends with the reason its caller gives
+    /// for ending it.
+    pub fn passes_reason(&self, endpoint: &EndpointSpec) -> bool {
+        self.surface.signals.with_reason.contains(&key_of(endpoint))
     }
 
     /// The client's tree, and that of what each other factory makes.
@@ -70,6 +81,17 @@ impl Provider {
             .collect();
         Trees { client, others }
     }
+}
+
+/// Where a function takes its caller's signal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SignalPlace {
+    /// It is the last argument.
+    Last,
+    /// It is a field of the request.
+    Request,
+    /// It is in an object behind the request.
+    Options,
 }
 
 /// What a package makes: its client, and by their names what the other
@@ -211,8 +233,8 @@ pub fn build_tree(provider: &ProviderSpec) -> (Node, Vec<usize>) {
         let segments: Vec<&str> = path.split('.').collect();
         root.child_at(&segments).endpoint = Some(*index);
     }
-    // A function that only does the same as another has its members listed
-    // under its own path; one that hangs in two places has them once.
+    // A function that only does the same as another has its members, if any,
+    // listed under its own path; one that hangs in two places has them once.
     let holders: HashSet<&str> = provider
         .tree
         .iter()
@@ -222,7 +244,8 @@ pub fn build_tree(provider: &ProviderSpec) -> (Node, Vec<usize>) {
         let Some(same) = node.same.as_deref().filter(|same| root.at(same).is_some()) else {
             continue;
         };
-        let has_members = root.at(same).is_some_and(|node| !node.children.is_empty())
+        let has_members = node.children > 0
+            && root.at(same).is_some_and(|node| !node.children.is_empty())
             && !holders.contains(node.path.as_str());
         let segments: Vec<&str> = node.path.split('.').collect();
         let place = root.child_at(&segments);

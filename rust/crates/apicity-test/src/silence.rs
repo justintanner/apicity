@@ -116,12 +116,18 @@ fn diff_timer(silence: &Value, timer: Option<Timer>) -> Option<String> {
             "ms": noted["delay"].as_f64(),
             "whole": silence["timesBody"],
             "shared": is_first && silence["step"] != json!(0),
+            "yields": silence.pointer("/beside/stuck") == Some(&json!(true)),
         })
     });
     let step = silence["step"].as_u64().unwrap_or(0);
-    let got = timer.map(
-        |timer| json!({ "ms": timer.ms, "whole": timer.whole, "shared": timer.shared && step > 0 }),
-    );
+    let got = timer.map(|timer| {
+        json!({
+            "ms": timer.ms,
+            "whole": timer.whole,
+            "shared": timer.shared && step > 0,
+            "yields": timer.yields,
+        })
+    });
     (want != got).then(|| format!("timer {got:?} != {want:?}"))
 }
 

@@ -8,6 +8,10 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "authorization",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "v1alpha1",
@@ -3216,7 +3220,7 @@
       "path": [
        "ref"
       ],
-      "encode": "raw",
+      "encode": "component",
       "prefix": "/"
      }
     },

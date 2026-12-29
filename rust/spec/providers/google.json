@@ -8,6 +8,12 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type",
+  "Api-Revision",
+  "x-goog-api-key"
+ ],
  "tree": [
   {
    "path": "v1",

@@ -25,7 +25,7 @@ const REPO = path.join(HERE, "../..");
 const STEPS = [
   { script: "catalog" },
   { script: "export-schemas" },
-  { script: "extract" },
+  { script: "extract", each: true },
   { script: "silence", each: true },
   { script: "gate" },
   { script: "fields", each: true },

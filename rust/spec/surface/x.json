@@ -5,6 +5,7 @@
 "errors":{"XError":[{"name":"status","at":0},{"name":"body","at":1,"fallback":null},{"name":"code","at":2}]},
 "constants":{},
 "lazy":[],
+"signals":{"inOptions":[],"withReason":[]},
 "callbacks":{},
 "members":{},
 "exports":{"index":[],"zod":["XMediaUploadAppendRequestSchema","XMediaUploadInitializeRequestSchema","XOAuthOptionsSchema","XOAuthTokenRequestSchema","XOptionsSchema","XTweetCreateRequestSchema","XTweetLookupRequestSchema","XUsersMeRequestSchema"]},

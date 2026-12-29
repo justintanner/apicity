@@ -55,6 +55,18 @@ function refusalOf(error, endpoint) {
   );
 }
 
+/** The rule of a function that raises one error, whatever it is given. */
+export function ruleForAll(endpoint) {
+  const { dotPath, probes } = endpoint;
+  const [first, ...others] = probes.map(({ outcome }) => outcome?.error);
+  const isSame = (error) => sameJson(error, first);
+  const sends = probes.some(({ requests = [] }) => requests.length > 0);
+  if (sends || first === undefined || !others.every(isSame)) {
+    throw new Error(`${dotPath} does more than refuse`);
+  }
+  return { cause: "always", error: refusalOf(first, endpoint) };
+}
+
 function probeAt(endpoint, name) {
   return (endpoint.probes ?? []).find((probe) => probe.name === name);
 }
@@ -381,16 +393,30 @@ function optionRules(endpoint, optionKey) {
 }
 
 /**
- * What the endpoint refuses before it sends anything, first check first.
- * `own` holds the package's own checks: those it makes before it holds the
- * request against its schema, and those after. `places` is what
- * `usualPlaces` says of the provider.
+ * The rule of a package that holds the options of its client against their
+ * schema, a missing key included.
  */
-export function inferRefusals(endpoint, optionKey, own, places) {
+function clientRules(endpoint, factoryName) {
+  const probe = endpoint.probes?.find(({ name }) => /^timeout@/.test(name));
+  if (probe === undefined) return [];
+  const { name, message } = probe.outcome.error;
+  if (name !== "ZodError") throw new Error(`${endpoint.dotPath}: ${message}`);
+  const check = `${factoryName.replace("create", "")}OptionsSchema`;
+  return [{ cause: "badOptions", check, error: { name, message: "{json}" } }];
+}
+
+/**
+ * What the endpoint refuses before it sends anything, first check first.
+ * `client` says how its client is made. `own` holds the package's own
+ * checks: those it makes before it holds the request against its schema, and
+ * those after. `places` is what `usualPlaces` says of the provider.
+ */
+export function inferRefusals(endpoint, client, own, places) {
   const schema = schemaRule(endpoint, places);
-  const [before, after] = optionRules(endpoint, optionKey);
+  const [before, after] = optionRules(endpoint, client.optionKey);
   const [first, last] = baseRules(endpoint);
   return [
+    ...clientRules(endpoint, client.factoryName),
     ...before,
     ...first,
     ...own.first,

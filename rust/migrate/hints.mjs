@@ -204,13 +204,13 @@ function dolthubV2Body(binding, { endpoint }) {
   });
 }
 
-/** dolthub.ts: `const refPath = req.ref ? \`/${req.ref}\` : ""`. */
+/** dolthub.ts: `req.ref ? \`/${encodeURIComponent(req.ref)}\` : ""`. */
 function dolthubSqlRead(binding) {
   if (!binding?.path?.refPath) return null;
   binding.path.refPath = {
     from: "field",
     path: ["ref"],
-    encode: "raw",
+    encode: "component",
     prefix: "/",
   };
   binding.query = [
@@ -473,17 +473,16 @@ function filebinPath(binding) {
   binding.path.bin = {
     from: "field",
     path: ["bin"],
-    encode: "raw",
+    encode: "component",
     generate: "filebin-bin",
   };
-  binding.path.filename.encode = "raw";
   return binding;
 }
 
-/** fal.ts `files.list`: `/serverless/files/list/${params.dir}` when set. */
+/** fal.ts `files.list`: `/serverless/files/list/${escapePath(params.dir)}`. */
 function falFilesList(binding) {
   if (!binding) return null;
-  binding.append = [{ path: ["dir"], encode: "raw" }];
+  binding.append = [{ path: ["dir"], encode: "path" }];
   binding.query = [];
   return binding;
 }

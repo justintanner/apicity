@@ -681,21 +681,44 @@ fn blob_of(value: &serde_json::Value) -> Option<Value> {
     })))
 }
 
-/// A request, as the evaluator holds it: JSON with files in it.
-pub fn from_request(value: &serde_json::Value) -> Value {
-    if let Some(blob) = blob_of(value) {
-        return blob;
-    }
+/// JSON, as the evaluator holds it, where `convert` converts what is in it.
+fn converted(value: &serde_json::Value, convert: fn(&serde_json::Value) -> Value) -> Value {
     match value {
-        serde_json::Value::Array(items) => Value::array(items.iter().map(from_request).collect()),
+        serde_json::Value::Array(items) => Value::array(items.iter().map(convert).collect()),
         serde_json::Value::Object(object) => Value::object(
             object
                 .iter()
-                .map(|(key, value)| (Rc::from(key.as_str()), from_request(value)))
+                .map(|(key, value)| (Rc::from(key.as_str()), convert(value)))
                 .collect(),
         ),
         plain => from_json(plain),
     }
+}
+
+/// A request, as the evaluator holds it: JSON with files in it.
+pub fn from_request(value: &serde_json::Value) -> Value {
+    blob_of(value).unwrap_or_else(|| converted(value, from_request))
+}
+
+/// What JavaScript told of a value JSON has no form for: `undefined` as
+/// `{"$undefined": true}`, and a number that is not finite as
+/// `{"$number": "NaN"}`.
+fn unwritable(value: &serde_json::Value) -> Option<Value> {
+    let object = value.as_object().filter(|object| object.len() == 1)?;
+    let (marker, held) = object.iter().next()?;
+    match marker.as_str() {
+        "$undefined" => Some(Value::Undefined),
+        "$number" => held.as_str()?.parse().ok().map(Value::Number),
+        _ => None,
+    }
+}
+
+/// The same for a request JavaScript told, with a word for what JSON would
+/// have left out.
+pub fn from_javascript(value: &serde_json::Value) -> Value {
+    unwritable(value)
+        .or_else(|| blob_of(value))
+        .unwrap_or_else(|| converted(value, from_javascript))
 }
 
 /// What `JSON.stringify` makes of a value, files as a request holds them:

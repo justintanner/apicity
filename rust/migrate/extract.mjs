@@ -1110,10 +1110,14 @@ function urlUnder(plain, baseURL) {
   return plain.replace(BASE_OVERRIDE, baseURL.replace(/\/+$/, ""));
 }
 
+/** What the probe of an option with a line break in its text begins with. */
+const BROKEN = "broken@";
+
 /**
  * The same request from clients built with another option. An option that
  * changes nothing here is not kept, nor is a base URL that does what every
- * base URL does: replace the default, less its trailing slashes.
+ * base URL does: replace the default, less its trailing slashes. Of a text
+ * with a line break only the refusal is: no header can hold it.
  */
 async function clientProbes(context, description, input) {
   const probes = [];
@@ -1129,7 +1133,9 @@ async function clientProbes(context, description, input) {
       input,
       "json"
     );
-    return landed(probe) ? { ...probe, options: client.options } : undefined;
+    const isBroken = client.name.startsWith(BROKEN);
+    const isKept = isBroken ? isRefused(probe) : landed(probe);
+    return isKept ? { ...probe, options: client.options } : undefined;
   };
   const plain = firstRequest(
     await runProbe(context, description, "plain", input, "json")
@@ -1138,6 +1144,10 @@ async function clientProbes(context, description, input) {
   for (const client of context.clients) {
     const probe = await run(client);
     if (probe === undefined) continue;
+    if (!landed(probe)) {
+      probes.push(probe);
+      continue;
+    }
     const [{ url }] = probe.requests;
     if (client.name === "base") base = url;
     const isUsual = client.name.startsWith("base@")
@@ -1757,7 +1767,8 @@ async function extractFunction(found, context, checkOf) {
   }
   const entry = { ...sibling, dotPath };
   const check = checkOf(`${entry.method} ${dotPath}`, fn);
-  const probe = sibling.isLocal ? localProbes : probeEndpoint;
+  const sendsNothing = sibling.isLocal || sibling.onlyRefuses;
+  const probe = sendsNothing ? localProbes : probeEndpoint;
   record.probes = await probe({ ...context, fn, entry, check }, record);
   await addVerdicts(record, check, entry.gate === "sdk");
   // A streaming function may have a URL of its own.
@@ -1811,13 +1822,16 @@ async function markTwins(tree, instance, endpoints, capture) {
   }
 }
 
+/** The names of options that hold a URL. */
+const IS_URL = /(baseurl|endpoint)$/i;
+
 /** A value for client option `option` that shows where it goes. */
 function optionValue(option, type) {
   if (type === "boolean") return true;
   // sign.ts takes nothing but 32 bytes in hexadecimal digits.
   if (option === "clobBuilderCode") return `0x${"5A".repeat(32)}`;
   if (type === "string[]") return [`zz_opt_${option}_0`, `zz_opt_${option}_1`];
-  return /(baseurl|endpoint)$/i.test(option)
+  return IS_URL.test(option)
     ? `https://${option.toLowerCase()}.example/zz`
     : `zz_opt_${option}`;
 }
@@ -1856,6 +1870,9 @@ function otherClients(factory, options, { declared, optionKey, templates }) {
         option,
         optionValue(option, type),
       ]),
+    ...Object.entries(declared)
+      .filter(([option, type]) => type === "string" && !IS_URL.test(option))
+      .map(([option]) => [`${BROKEN}${option}`, option, "zz:text\nzz:line"]),
   ];
   return wanted.flatMap(([name, option, value]) => {
     const own = { [option]: value };
@@ -1871,10 +1888,13 @@ function otherClients(factory, options, { declared, optionKey, templates }) {
 /** A base URL that is no URL. */
 const NO_URL = "zz no url";
 
+/** Timeouts a package may refuse when its client is made. */
+const ODD_TIMEOUTS = [0, -1, 1.5];
+
 /**
  * Clients built without one of the options the plain client has, or with an
- * empty text for it, and one whose base URL is no URL. `setting` is how a
- * vector says so.
+ * empty text for it, one whose base URL is no URL, and those that cannot be
+ * built with an odd timeout. `setting` is how a vector says so.
  */
 function lackingClients(factory, options, declared) {
   const names = Object.keys(options).filter((option) => option !== "fetch");
@@ -1896,7 +1916,19 @@ function lackingClients(factory, options, declared) {
   });
   const lost = { [baseOption]: NO_URL };
   const given = { ...options, ...lost };
-  return [...lacking, build(`lost@${baseOption}`, { options: lost }, given)];
+  const timed = ODD_TIMEOUTS.map((timeout) => {
+    const own = { timeout };
+    return build(
+      `timeout@${timeout}`,
+      { options: own },
+      { ...options, ...own }
+    );
+  });
+  return [
+    ...lacking,
+    build(`lost@${baseOption}`, { options: lost }, given),
+    ...timed.filter(({ refused }) => refused !== undefined),
+  ];
 }
 
 /** The probes of an endpoint whose client needs options of its own. */
@@ -2064,6 +2096,7 @@ async function extractProvider(name, spec, catalog) {
       credentialOptional: isCredentialOptional(name),
     },
     probeOptions: probeOptions(name, spec),
+    headerNames: capture.headerNames(),
     readsEnv,
     baseOverride: BASE_OVERRIDE,
     fixedNowMs: FIXED_NOW_MS,

@@ -1,13 +1,16 @@
 //! One endpoint call as a state machine: a request out, an answer in, until
 //! the result is known. No I/O: a transport carries each request.
 
+use serde_json::Value;
+
 use crate::drivers;
 use crate::error::{Error, Result};
-use crate::redact::{hidden_key, hide, key_of, redacted};
+use crate::guard_headers::{as_written, refusal};
+use crate::redact::{discreet, hidden_key, key_of, redacted};
 use crate::refusal::admitted;
 use crate::request::{build_request, Context, Input, PreparedRequest};
 use crate::response::{interpret, stream_decoder, HttpResponse, Output};
-use crate::silence::{failed, raw, worded, Raised, Silence, StatusLine, Timer};
+use crate::silence::{failed, raw, worded, Raised, Silence, StatusLine, Timer, LONGEST_MS};
 use crate::spec::{EndpointSpec, ProviderSpec, SilenceRule};
 use crate::sse::StreamDecoder;
 
@@ -34,7 +37,7 @@ pub struct CallState<'a> {
     /// The request that is out, for a driver that signs or retries.
     pub last_request: Option<PreparedRequest>,
     /// Whatever a multi-step driver has to remember.
-    pub scratch: serde_json::Value,
+    pub scratch: Value,
 }
 
 /// A provider or endpoint the declarative binding cannot describe.
@@ -75,7 +78,7 @@ impl<'a> Call<'a> {
             context,
             step: 0,
             last_request: None,
-            scratch: serde_json::Value::Null,
+            scratch: Value::Null,
         };
         let driver = drivers::lookup(endpoint);
         let request = match driver {
@@ -92,7 +95,11 @@ impl<'a> Call<'a> {
             },
         };
         state.last_request = Some(request.clone());
-        Ok((Call { state, driver }, request))
+        let mut call = Call { state, driver };
+        match call.guarded(Step::Send(request))? {
+            Step::Send(request) => Ok((call, request)),
+            Step::Done(_) => Err(Error::unsupported("a call that is over before it asks")),
+        }
     }
 
     /// Hand the answer to the request that is out.
@@ -101,7 +108,28 @@ impl<'a> Call<'a> {
         let response = redacted(response, key);
         let step = self.read(response).map_err(|error| self.discreet(error))?;
         self.note(&step);
+        self.guarded(step)
+    }
+
+    /// `step`, or what comes of it when the package refuses to send its
+    /// request: a header that HTTP does not allow ends the call as a lost
+    /// connection does.
+    fn guarded(&mut self, mut step: Step) -> Result<Step> {
+        while let Some(refusal) = self.header_refusal(&step) {
+            step = self.instead_of(Silence::Lost, Raised::type_error(&refusal))?;
+        }
         Ok(step)
+    }
+
+    /// What the package says of a header of the request in `step`.
+    fn header_refusal(&self, step: &Step) -> Option<String> {
+        let names = &self.state.provider.guarded_headers;
+        match step {
+            Step::Send(request) if !names.is_empty() => {
+                refusal(as_written(&request.headers, names))
+            }
+            _ => None,
+        }
     }
 
     /// Remember where the call stands after `step`.
@@ -151,11 +179,28 @@ impl<'a> Call<'a> {
         let rule = self.silence_rule()?;
         let own = f64::from(rule.timeout_ms?);
         let asked = self.state.context.options.get("timeout");
+        let asked = asked.and_then(Value::as_f64);
+        let ms = match asked {
+            Some(ms) if rule.zero_is_none && ms <= 0.0 => LONGEST_MS,
+            _ => asked.unwrap_or(own) + self.held_ms(),
+        };
         Some(Timer {
-            ms: asked.and_then(serde_json::Value::as_f64).unwrap_or(own),
+            ms: ms.min(LONGEST_MS),
             whole: rule.times_body,
             shared: self.state.endpoint.one_timer,
+            yields: rule.yields && asked.is_none(),
         })
+    }
+
+    /// How long the server may hold the request before it answers, which the
+    /// package waits on top: the request says it in seconds.
+    fn held_ms(&self) -> f64 {
+        let CallState {
+            endpoint, input, ..
+        } = &self.state;
+        let field = endpoint.held_by.as_ref();
+        let seconds = field.and_then(|field| input.body.as_ref()?.get(field)?.as_f64());
+        seconds.unwrap_or(0.0) * 1000.0
     }
 
     /// Where the request that is out went.
@@ -169,6 +214,11 @@ impl<'a> Call<'a> {
     /// The request that is out gets no answer: the error of that, or the
     /// request the package sends in its place.
     pub fn unanswered(&mut self, silence: Silence, raised: Raised) -> Result<Step> {
+        let step = self.instead_of(silence, raised)?;
+        self.guarded(step)
+    }
+
+    fn instead_of(&mut self, silence: Silence, raised: Raised) -> Result<Step> {
         let error = self.silent_error(silence, raised);
         self.instead(silence, error)
     }
@@ -246,7 +296,8 @@ impl<'a> Call<'a> {
         let line = StatusLine { status, text };
         let own = rule.and_then(|rule| failed(rule, line, raised, self.url()));
         let error = own.unwrap_or_else(|| self.silent_error(self.noticed(silence), raised));
-        self.instead(silence, error)
+        let step = self.instead(silence, error)?;
+        self.guarded(step)
     }
 
     /// Whether the package reads the body where it also waits for the head: a
@@ -299,11 +350,10 @@ impl<'a> Call<'a> {
     }
 
     /// `text` without the caller's key, for what a transport says of a
-    /// request it could not send: a header that is no header quotes the key.
-    /// Some packages print it there; no caller of this crate should.
+    /// request it could not send: it may quote an address with the key in it.
     pub fn without_key(&self, text: &str) -> String {
         match key_of(&self.state.context) {
-            Some(key) => hide(text, key),
+            Some(key) => discreet(text, key, self.state.provider),
             None => text.to_string(),
         }
     }

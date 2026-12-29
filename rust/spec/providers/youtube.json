@@ -8,6 +8,11 @@
  "settingsEnvVars": [],
  "credentialOptional": true,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "User-Agent",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "videos",

@@ -8,6 +8,13 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "anthropic-version",
+  "anthropic-beta",
+  "x-api-key",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "post",

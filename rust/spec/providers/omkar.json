@@ -9,6 +9,9 @@
  "credentialOptional": false,
  "driver": "http",
  "hidesKey": "every",
+ "guardedHeaders": [
+  "API-Key"
+ ],
  "readsEnv": true,
  "tree": [
   {

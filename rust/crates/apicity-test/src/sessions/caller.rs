@@ -41,7 +41,7 @@ impl Line {
     pub fn target(self, options: &Value) -> Option<String> {
         match self {
             Self::Session(kind) => kind.target(options).ok(),
-            Self::Feed(feed) => Some(feed::open(feed, options).url),
+            Self::Feed(feed) => feed::open(feed, options).ok().map(|open| open.url),
         }
     }
 

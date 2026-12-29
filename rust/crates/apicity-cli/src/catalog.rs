@@ -65,6 +65,22 @@ fn upper(text: &str) -> String {
     text.to_uppercase()
 }
 
+/// Paths whose only method erases something for good, although their name does
+/// not say so.
+const UNSAID_DELETES: [(&str, &str); 1] = [("fal", "v1.models.requests.payloads")];
+
+/// Refuse to call one of those paths without `--method DELETE`.
+pub fn assert_delete_is_named(entry: &EndpointSpec, method: Option<&str>) -> CliResult<()> {
+    let path = (entry.provider.as_str(), entry.dot_path.as_str());
+    if method.is_some() || !UNSAID_DELETES.contains(&path) {
+        return Ok(());
+    }
+    let message = format!("{} {} erases data for good", entry.provider, entry.dot_path);
+    Err(CliError::new(CliErrorCode::Ambiguous, message)
+        .with_hint("to do that, pass --method DELETE")
+        .with_meta(methods_meta(&[entry])))
+}
+
 /// Narrow a dotPath's entries to the one to call.
 ///
 /// No `(provider, dotPath, method)` triple repeats, so `--method` always

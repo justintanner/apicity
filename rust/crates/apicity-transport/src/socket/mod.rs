@@ -317,7 +317,7 @@ impl Transport {
     }
 
     fn open_feed(&self, feed: Feed, options: &Value) -> Result<Line> {
-        let handshake = feed::open(feed, options);
+        let handshake = feed::open(feed, options)?;
         let (dialed, answered) =
             dial(&handshake, || self.trust())?.map_err(|_| feed_failure(None))?;
         let rest = match answered {

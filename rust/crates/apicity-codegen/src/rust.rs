@@ -149,6 +149,9 @@ fn field_docs(endpoint: &EndpointSpec, pad: &str) -> String {
 }
 
 fn endpoint_docs(endpoint: &EndpointSpec, pad: &str) -> String {
+    if let Some(reason) = &endpoint.deprecated {
+        return format!("{pad}#[deprecated(note = {reason:?})]\n");
+    }
     let mut out = format!("{pad}/// `{} {}`\n", endpoint.method, endpoint.full_url);
     if !endpoint.docs_url.is_empty() {
         out.push_str(&format!(

@@ -162,7 +162,7 @@ fn commands_with_random_words_answer_the_same() {
 
 /// One endpoint of each kind of call shape, whose package checks nothing
 /// before it sends.
-const ENDPOINTS: [(&str, &str, &str); 24] = [
+const ENDPOINTS: [(&str, &str, &str); 25] = [
     ("openai", "POST", "v1.chat.completions"),
     ("openai", "GET", "v1.chat.completions"),
     ("openai", "GET", "v1.models"),
@@ -191,12 +191,12 @@ const ENDPOINTS: [(&str, &str, &str); 24] = [
         "managementApi.v1.collections.documents.batchGet",
     ),
     ("binance", "GET", "api.v3.klines"),
+    ("fal", "DELETE", "v1.models.requests.payloads"),
 ];
 
-/// Not among them, since the two command lines are known to differ on them:
-/// a number beyond a double, which JavaScript reads as `Infinity`, and a
-/// member named `__proto__`, which its request hash leaves out.
-const BODIES: [&str; 23] = [
+/// Not among them, since the two command lines are known to differ on it: a
+/// number beyond a double, which JavaScript reads as `Infinity`.
+const BODIES: [&str; 24] = [
     "{}",
     "{\"model\":\"m\"}",
     "{\"model\":",
@@ -219,6 +219,7 @@ const BODIES: [&str; 23] = [
     "{\"fileIds\":[\"a\"],\"file_ids\":[\"b\"]}",
     "{\"media_id\":\"7\",\"mediaId\":\"7\"}",
     "{\"mediaId\":7}",
+    "{\"model\":\"m\",\"__proto__\":{\"x\":1}}",
     "{'a':1}",
 ];
 
@@ -307,16 +308,13 @@ fn call_words(dice: &mut Dice, endpoint: &EndpointSpec) -> Vec<String> {
     words
 }
 
-/// Whether the two command lines are known to answer the call differently.
-/// TheSportsDB's package puts the key into a URL and names the URL when it is
-/// none, where Rust hides the key; and a list for a request has a method
-/// `filter`, which the package takes for the field.
+/// Whether the two command lines are known to answer the call differently: a
+/// list for a request has a method `filter`, which the package takes for the
+/// field.
 fn is_known(dot_path: &str, args: &[String], bodies: [&str; 2]) -> bool {
-    let is_given = |word: &str| args.iter().any(|arg| arg == word);
     let data = args.iter().filter_map(|arg| arg.strip_prefix("--data="));
     let is_list = data.chain(bodies).any(|body| body.starts_with('['));
-    let shows_key = args[0] == "thesportsdb" && is_given("--base-url=nonsense");
-    shows_key || (dot_path == "v1.vectorStores.files" && is_list)
+    dot_path == "v1.vectorStores.files" && is_list
 }
 
 #[test]

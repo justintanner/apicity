@@ -290,14 +290,15 @@ fn white_space_around_a_key_is_not_sent() {
     );
 }
 
-/// The error is the one Node words, without the key it quotes.
+/// The error is the one the package raises, or Node words. It names no key.
 #[test]
 fn a_key_no_header_can_carry_is_not_sent() {
     let (base, log) = serve(json_answer(200, json!({"data": []})));
     for (key, reason) in [
         (
             "test\nkey",
-            "Headers.append: \"Bearer [REDACTED]\" is an invalid header value.",
+            "The Authorization header was not sent: its value has a line break or NUL character \
+             inside, which HTTP does not allow",
         ),
         (
             "test\u{65e5}key",

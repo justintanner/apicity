@@ -9,6 +9,10 @@
  "credentialOptional": false,
  "driver": "http",
  "hidesKey": "failures",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type"
+ ],
  "readsEnv": true,
  "tree": [
   {

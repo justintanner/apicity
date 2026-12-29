@@ -8,7 +8,7 @@ use serde_json::{Map, Value};
 use crate::error::{Error, ErrorKind, Result};
 use crate::json::js_coerce;
 use crate::refusal::{Finding, Trouble};
-use crate::request::{get_path, Input};
+use crate::request::{get_path, Context, Input};
 use crate::spec::{EndpointSpec, Given, ProviderSpec, RefusalRule};
 
 fn as_error(failure: Failure) -> Error {
@@ -65,10 +65,10 @@ fn placed(provider: &ProviderSpec, place: usize) -> Result<(&'static Schemas, Sc
 }
 
 /// `schema.safeParse(value)`, `None` being `undefined`: what a schema makes
-/// of a value, whether or not the package itself asks.
+/// of a value JavaScript told, whether or not the package itself asks.
 pub fn safe_parse(provider: &ProviderSpec, place: usize, value: Option<&Value>) -> Result<Verdict> {
     let (schemas, schema) = placed(provider, place)?;
-    schemas.judge(schema, value).map_err(as_error)
+    schemas.judge_told(schema, value).map_err(as_error)
 }
 
 /// A schema as a JSON Schema document.
@@ -88,16 +88,39 @@ pub(crate) fn judged(
     let Some((schema, value)) = subject(rule, schemas, endpoint, input) else {
         return Ok(Finding::Fine);
     };
-    Ok(
-        match schemas.judge(schema, value.as_ref()).map_err(as_error)? {
-            Ok(parsed) if rule.parses => Finding::Parsed(parsed),
-            Ok(_) => Finding::Fine,
-            Err(issues) => Finding::Wrong(Trouble {
-                issues,
-                ..Trouble::default()
-            }),
-        },
-    )
+    let verdict = schemas.judge(schema, value.as_ref()).map_err(as_error)?;
+    Ok(match verdict {
+        Ok(parsed) if rule.parses => Finding::Parsed(parsed),
+        verdict => finding_of(verdict),
+    })
+}
+
+fn finding_of(verdict: Verdict) -> Finding {
+    match verdict {
+        Ok(_) => Finding::Fine,
+        Err(issues) => Finding::Wrong(Trouble {
+            issues,
+            ..Trouble::default()
+        }),
+    }
+}
+
+/// What the schema of the client's options makes of them.
+pub(crate) fn options_judged(
+    rule: &RefusalRule,
+    provider: &ProviderSpec,
+    context: &Context,
+) -> Result<Finding> {
+    let schemas = schemas_of(provider)?;
+    let name = rule.check.as_deref().unwrap_or_default();
+    let missing = || Error::new(ErrorKind::Spec, format!("no schema {name}"));
+    let schema = *schemas.named().get(name).ok_or_else(missing)?;
+    let mut options = context.options.clone();
+    if let Some(key) = &context.credential {
+        options.insert(provider.option_key.clone(), Value::from(key.as_str()));
+    }
+    let verdict = schemas.judge(schema, Some(&Value::Object(options)));
+    Ok(finding_of(verdict.map_err(as_error)?))
 }
 
 /// What a check of the package's own says about the request.

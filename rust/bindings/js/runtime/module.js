@@ -49,7 +49,8 @@ export function moduleAt(url, read = readNow) {
       await compiled(source, url),
       {}
     );
-    own = instance.exports;
+    // A call that did not wait may have loaded it.
+    own ??= instance.exports;
   }
 
   /**
@@ -66,19 +67,27 @@ export function moduleAt(url, read = readNow) {
     return loading;
   }
 
-  /** Load it here and now, for a function that cannot wait. */
-  function initNow() {
-    if (own !== undefined) return;
+  /**
+   * Load it here and now, where its file can be read that way. Whether it is
+   * loaded: a call that has to wait for it sends its first request late.
+   */
+  function loadNow() {
+    if (own !== undefined) return true;
     const bytes = url.protocol === "file:" ? read(url) : undefined;
-    if (bytes === undefined) {
-      throw new ApicityError({
-        kind: "usage",
-        message: "the core is not loaded: await init() first",
-      });
-    }
+    if (bytes === undefined) return false;
     const module = new WebAssembly.Module(bytes);
     own = new WebAssembly.Instance(module, {}).exports;
     loading ??= Promise.resolve();
+    return true;
+  }
+
+  /** The same for a function that cannot wait. */
+  function initNow() {
+    if (loadNow()) return;
+    throw new ApicityError({
+      kind: "usage",
+      message: "the core is not loaded: await init() first",
+    });
   }
 
   /** Copy `bytes` into the module's memory; returns where. */
@@ -117,8 +126,7 @@ export function moduleAt(url, read = readNow) {
     ask,
     init,
     initNow,
-    /** Whether a call need not wait for the module. */
-    isLoaded: () => own !== undefined,
+    loadNow,
     /** Tell the function `apicity_<name>` a number; it says nothing back. */
     tell: (name, number) => own[`apicity_${name}`](number),
   };

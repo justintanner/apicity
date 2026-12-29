@@ -271,8 +271,10 @@ export interface EndpointFacts {
   lazy?: boolean;
   /** True for a request whose text `fetch` gets as `URLSearchParams`. */
   form?: boolean;
-  /** True for a function that takes the signal inside its request. */
-  ownSignal?: boolean;
+  /** Where a function takes the signal that does not take it last. */
+  signalIn?: "request" | "options";
+  /** True when a call ends with the reason its caller gives for ending it. */
+  passesReason?: boolean;
   /** True when a request carries the client's key. */
   keyed?: boolean;
   /** The WebSocket session it opens. */

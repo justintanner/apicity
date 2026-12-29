@@ -4,17 +4,15 @@ use serde_json::{json, Map, Value};
 
 use super::{field_of, read_like, request_like};
 use crate::call::{CallState, Driver, Step};
-use crate::encode::encode_uri_component;
 use crate::error::{Error, Result};
 use crate::json::{js_coerce, js_spread};
 use crate::number::js_number;
 use crate::request::{is_truthy, Input, PreparedRequest};
 use crate::response::{HttpResponse, Output};
+use crate::silence::LONGEST_MS;
 
 const MODEL: &str = "grok-imagine-video-1.5-preview";
 const POLL_INTERVAL_MS: u64 = 5000;
-/// The longest a JavaScript timer waits. One set to more goes off at once.
-const LONGEST_TIMER_MS: f64 = 2_147_483_647.0;
 const MAX_POLLS: u64 = 60;
 
 /// What `scratch` holds between polls: the id the first answer gave, how
@@ -79,10 +77,18 @@ fn max_polls(state: &CallState) -> Result<Value> {
 
 /// The id of the generation as a template string prints it.
 fn id_text(state: &CallState) -> String {
-    match state.scratch.get(ID) {
-        None => "undefined".to_string(),
-        Some(id) => js_coerce(id),
-    }
+    js_coerce(&state.scratch[ID])
+}
+
+/// The id in the first answer: without one nobody can ask after the clip.
+fn id_of(start: &Value) -> Result<&Value> {
+    let id = start.get("request_id").filter(|id| is_truthy(Some(id)));
+    id.ok_or_else(|| {
+        // The status of the answer, so that nobody takes it for a reason to
+        // start, and pay for, another clip.
+        let message = "XAI video generation started without a request_id".to_string();
+        error(message, 200).with_body(start.clone())
+    })
 }
 
 /// Ask after the clip, or give up when it was asked after often enough.
@@ -92,19 +98,13 @@ fn ask(state: &CallState, wait_ms: u64) -> Result<PreparedRequest> {
     let id = id_text(state);
     // `poll < maxPolls`, false for a limit that is no number.
     if (polls as f64) < js_number(Some(&limit)) {
-        let input = Input::new(
-            [("requestId".to_string(), encode_uri_component(&id))].into(),
-            None,
-        );
+        let input = Input::new([("requestId".to_string(), id)].into(), None);
         let mut request = request_like(state, "GET", "v1.videos", &input)?;
         request.wait_ms = wait_ms;
         return Ok(request);
     }
     let last = state.scratch.get(LAST).cloned();
-    let known = || match state.scratch.get(ID) {
-        Some(id) => json!({ "request_id": id }),
-        None => json!({}),
-    };
+    let known = || json!({ "request_id": state.scratch[ID] });
     let message = format!(
         "XAI video generation timed out after {} polls: {id}",
         js_coerce(&limit)
@@ -112,34 +112,23 @@ fn ask(state: &CallState, wait_ms: u64) -> Result<PreparedRequest> {
     Err(error(message, 408).with_body(last.unwrap_or_else(known)))
 }
 
-/// `{ ...status, name: value }`, or without `name` when there is no value.
-fn with_field(status: &Value, name: &str, value: Option<&Value>) -> Value {
+/// `{ ...status, name: value }`
+fn with_field(status: &Value, name: &str, value: &Value) -> Value {
     let mut out = js_spread(status);
-    match value {
-        Some(value) => {
-            out.insert(name.to_string(), value.clone());
-        }
-        None => {
-            out.shift_remove(name);
-        }
-    }
+    out.insert(name.to_string(), value.clone());
     Value::Object(out)
 }
 
-/// The first of two values that is neither missing nor `null`; the second
-/// as it is.
-fn or_else<'a>(first: Option<&'a Value>, second: Option<&'a Value>) -> Option<&'a Value> {
-    first.filter(|value| !value.is_null()).or(second)
+/// `status[name] ?? usual`
+fn or_else<'a>(status: &'a Value, name: &str, usual: &'a Value) -> &'a Value {
+    let given = status.get(name).filter(|value| !value.is_null());
+    given.unwrap_or(usual)
 }
 
 /// What an answer about the clip leads to.
 fn poll_result(state: &mut CallState, status: Value) -> Result<Step> {
-    let id = state.scratch.get(ID).cloned();
-    let last = with_field(
-        &status,
-        "request_id",
-        or_else(status.get("request_id"), id.as_ref()),
-    );
+    let id = state.scratch[ID].clone();
+    let last = with_field(&status, "request_id", or_else(&status, "request_id", &id));
     let told = status.get("status").and_then(Value::as_str).unwrap_or("");
     let id_shown = id_text(state);
     match told {
@@ -151,9 +140,9 @@ fn poll_result(state: &mut CallState, status: Value) -> Result<Step> {
                     format!("XAI video generation completed without a video URL: {id_shown}");
                 return Err(error(message, 502).with_body(last));
             }
-            let named = with_field(&status, "request_id", id.as_ref());
+            let named = with_field(&status, "request_id", &id);
             let model = json!(MODEL);
-            let done = with_field(&named, "model", or_else(status.get("model"), Some(&model)));
+            let done = with_field(&named, "model", or_else(&status, "model", &model));
             Ok(Step::Done(Output::Json(done)))
         }
         "failed" | "expired" => {
@@ -174,7 +163,7 @@ fn poll_interval(state: &CallState) -> Result<u64> {
     let told = field_of(state, "pollIntervalMs")?;
     Ok(told.map_or(POLL_INTERVAL_MS, |told| {
         let wait = js_number(Some(told));
-        let is_timed = (0.0..=LONGEST_TIMER_MS).contains(&wait);
+        let is_timed = (0.0..=LONGEST_MS).contains(&wait);
         if is_timed {
             wait as u64
         } else {
@@ -202,10 +191,7 @@ impl Driver for ImageToVideo {
         if state.step > 0 {
             return poll_result(state, status);
         }
-        state.scratch = json!({ POLLS: 0 });
-        if let Some(id) = status.get("request_id") {
-            state.scratch[ID] = id.clone();
-        }
+        state.scratch = json!({ POLLS: 0, ID: id_of(&status)? });
         Ok(Step::Send(ask(state, 0)?))
     }
 }

@@ -21,7 +21,7 @@ const ODD_PATHS: [&str; 12] = [
 /// Fields whose odd values are known to end differently, by endpoint. The
 /// TypeScript package mostly fails on them before it sends anything, where
 /// Rust sends what it was given.
-const KNOWN: [(&str, &str, &[&str]); 14] = [
+const KNOWN: [(&str, &str, &[&str]); 19] = [
     ("anthropic", "v1.files", &["file"]),
     ("anthropic", "v1.skills.create", &["files"]),
     ("anthropic", "v1.skills.versions.create", &["files"]),
@@ -56,6 +56,11 @@ const KNOWN: [(&str, &str, &[&str]); 14] = [
         &["enable_logging", "output_format"],
     ),
     ("elevenlabs", "v1.textToVoice.remix", &["output_format"]),
+    ("fal", "v1.queue.result", &["endpoint_id"]),
+    ("fal", "v1.queue.status", &["endpoint_id"]),
+    ("fal", "v1.queue.submit", &["endpoint_id"]),
+    ("fal", "v1.serverless.files.uploadLocal", &["target_path"]),
+    ("fal", "v1.serverless.files.uploadUrl", &["file"]),
     ("x", "v2.media.upload", &["mediaId"]),
     (
         "xai",

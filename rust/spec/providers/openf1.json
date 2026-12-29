@@ -8,6 +8,10 @@
  "settingsEnvVars": [],
  "credentialOptional": true,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "token",

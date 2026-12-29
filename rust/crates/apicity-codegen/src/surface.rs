@@ -57,6 +57,17 @@ impl Callbacks {
     }
 }
 
+/// What is special in how functions take their caller's signal, each as
+/// "METHOD dotPath".
+#[derive(Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Signals {
+    /// Those that take it in an object behind the request.
+    pub in_options: Vec<String>,
+    /// Those that end with the reason the caller gives.
+    pub with_reason: Vec<String>,
+}
+
 /// `rust/spec/surface/<provider>.json`.
 #[derive(Debug, Deserialize)]
 pub struct Surface {
@@ -71,6 +82,7 @@ pub struct Surface {
     /// The functions that give a stream at once and send nothing until
     /// somebody reads it, as "METHOD dotPath".
     pub lazy: Vec<String>,
+    pub signals: Signals,
     pub callbacks: Callbacks,
     /// What the client carries that is no function.
     pub members: IndexMap<String, Value>,

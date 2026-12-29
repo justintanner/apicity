@@ -89,12 +89,26 @@ function transcriptionOf(Socket, { url }) {
   };
 }
 
+/**
+ * A socket opened with the headers of the handshake, or, on a platform that
+ * can send none and refuses them, with what says the same in a subprotocol.
+ */
+function openSocket(Socket, handshake) {
+  const { url, headers, protocols, withoutHeaders } = handshake;
+  if (headers.length === 0) return new Socket(url, protocols);
+  const options = { headers: Object.fromEntries(headers) };
+  try {
+    // React Native reads them from the third argument, all others from the
+    // second.
+    return new Socket(url, options, options);
+  } catch {
+    return new Socket(url, withoutHeaders);
+  }
+}
+
 /** xAI's voice agent: events both ways. */
-function conversationOf(Socket, { url, headers, protocols }) {
-  const socket =
-    protocols.length > 0
-      ? new Socket(url, protocols)
-      : new Socket(url, undefined, { headers: Object.fromEntries(headers) });
+function conversationOf(Socket, handshake) {
+  const socket = openSocket(Socket, handshake);
   const arrivals = new Arrivals();
   socket.onmessage = ({ data }) => arrivals.push(JSON.parse(textOf(data)));
   socket.onclose = () => arrivals.end();

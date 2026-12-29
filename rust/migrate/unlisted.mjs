@@ -7,8 +7,9 @@
  * function in the package does: its method, its place on the client, its URL
  * and the page that documents it. `takes` is what the function takes after
  * the parameters of its path: a `request`, or nothing. A function that
- * `isLocal` sends nothing and takes only a request. `accessPath` is its place
- * on the client where that is not its dot path.
+ * `isLocal` sends nothing and takes only a request; one that `onlyRefuses`
+ * does not even give a result. `accessPath` is its place on the client where
+ * that is not its dot path, and `deprecated` says what to call instead of it.
  */
 
 const ELEVENLABS = {
@@ -42,6 +43,22 @@ const presigners = (host) =>
 
 const ROWS = {
   b2: presigners("s3.{region}.backblazeb2.com"),
+  fal: [
+    {
+      // Up to 0.34.5 it sent the DELETE of its namesake.
+      method: "GET",
+      dotPath: "v1.models.requests.payloads",
+      accessPath: "get.v1.models.requests.payloads",
+      fullUrl: "https://api.fal.ai/v1/models/requests/{param}/payloads",
+      docsUrl: "https://docs.fal.ai",
+      takes: "request",
+      onlyRefuses: true,
+      deprecated:
+        "fal has no GET here, so this only raises an error and sends " +
+        "nothing. To erase a request's stored input and output for good, " +
+        "call `v1.models.requests.payloads`, which sends DELETE.",
+    },
+  ],
   fireworks: [
     billed({
       method: "WS",
@@ -204,10 +221,10 @@ function shapeOf(provider, { method, dotPath, takes }, pathParams) {
 
 /** One row as `describeEndpoint` of the CLI describes a row of the catalog. */
 function describe(provider, row) {
-  const { method, dotPath, accessPath, fullUrl, docsUrl } = row;
-  const { isBilled = false, isLocal = false } = row;
+  const { method, dotPath, accessPath, fullUrl, docsUrl, deprecated } = row;
+  const { isBilled = false, isLocal = false, onlyRefuses = false } = row;
   const inUrl = [...fullUrl.matchAll(/\{(\w+)\}/g)].map(([, name]) => name);
-  const pathParams = isLocal ? [] : inUrl;
+  const pathParams = isLocal || onlyRefuses ? [] : inUrl;
   return {
     provider,
     dotPath,
@@ -225,6 +242,8 @@ function describe(provider, row) {
       callShape: shapeOf(provider, row, pathParams),
     }),
     ...(isLocal && { isLocal }),
+    ...(onlyRefuses && { onlyRefuses }),
+    ...(deprecated !== undefined && { deprecated }),
   };
 }
 

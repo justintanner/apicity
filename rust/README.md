@@ -6,7 +6,7 @@ from the same description of the endpoints, and all of them run the same core.
 
 |                    |                                                                                |
 | ------------------ | ------------------------------------------------------------------------------ |
-| Endpoints          | 2,160 of 38 providers: all that the TypeScript packages have                   |
+| Endpoints          | 2,159 of 38 providers: all that the TypeScript packages have                   |
 | Command lines      | `apicity` and `apicity-paygate`, one binary each, without Node                 |
 | JavaScript clients | `bindings/js`: ES modules over the core as WebAssembly, with `.d.ts`           |
 | Rust client        | `bindings/rust/apicity`: a blocking method for every endpoint                  |
@@ -89,7 +89,7 @@ of the packages:
 npx vitest run --config rust/suite/vitest.config.mjs
 ```
 
-There 104 of its 17,255 tests fail; on the packages none does. 94 use `.schema`
+There 104 of its 17,569 tests fail; on the packages none does. 94 use `.schema`
 as a zod object, 3 change `PRICING` while they run, 5 hold a function from
 inside the KIE package against the error class of the bindings, one looks for a
 header name of S3 in the caller's capitals, and one knows the random number
@@ -110,10 +110,11 @@ cd rust
 cargo run --release -p apicity-codegen     # bindings/; --check only compares
 ```
 
-Add `--traces` to the first command when recordings were added. An endpoint of
-a usual kind needs nothing else: the last 18 commits of `main` brought three,
-and none needed a hint.
-Set the version in `Cargo.toml` to that of the packages.
+Add `--traces` to the first command when recordings were added, and set the
+version in `Cargo.toml` to that of the packages. An endpoint of a usual kind
+needs nothing else. A fix to something that is written by hand here has to be
+made here too: the tests then compare with the new packages and fail until it
+is.
 
 Do not edit `spec/` or `bindings/` by hand. What the scripts cannot learn by
 asking is written down in `migrate/hints.mjs`, `own-checks.mjs`,
@@ -136,26 +137,33 @@ In the JavaScript clients:
 - Answers are typed as `Json` or `unknown`, where the packages declare most of
   them.
 - A missing key or a bad base URL is an error at the first call. Four packages
-  (alibaba, kimicoding, telegram, zaicoding) refuse to make the client.
+  (alibaba, kimicoding, telegram, zaicoding) refuse to make the client, and so
+  does telegram for a timeout that is not above 0.
+- In a call, a field that holds `undefined` counts as left out, and `NaN` as
+  `null`. In the packages, `undefined` turns off the package's own default for
+  the field, and Google, KIE and Telegram refuse a field they do not know even
+  then.
 - `PRICING` is a copy: changing a row changes no estimate.
 - S3 and B2 send your own headers with their names in lower case.
 
 In every client and the command line:
 
 - Whole numbers beyond 2^53 keep all their digits in a request.
-- Your key is hidden where WaveSpeed's and TheSportsDB's packages print it.
+- Your key is hidden in two places where a package prints it: when an answer of
+  WaveSpeed's that is no JSON repeats it, and when an error answer repeats a key
+  that you gave with a line break or a space at its end.
+- A timeout beyond 24.8 days counts. In most packages Node's timer then ends
+  the call at once.
 - JSON nested deeper than 128 levels is refused (512 in a recording).
 - A value of a type the endpoint does not take, or a required field left out,
   can end differently. The TypeScript package then often fails before it sends
   anything, where Rust sends what it was given. With every field of every
-  endpoint left out or given one of 14 odd values, 431 of 233,625 calls ended
+  endpoint left out or given one of 14 odd values, 485 of 233,580 calls ended
   differently.
 
 In the command line:
 
 - Header values outside ASCII are refused.
-- A `--timeout` beyond 24.8 days counts. Node's timer then ends the call at
-  once.
 - `NODE_EXTRA_CA_CERTS` works. `NODE_OPTIONS`, `NODE_TLS_REJECT_UNAUTHORIZED`
   and `NODE_USE_ENV_PROXY` have no effect.
 - A recording says `"runtime": "rust"`, and requests carry other client-added
@@ -165,7 +173,6 @@ In WebSocket sessions opened from Rust:
 
 - Compression is not offered, a proxy is not used, and there is no abort
   signal: use `timeout` and `close()`.
-- xAI's voice agent gets the key. The TypeScript package sends none on Node.
 
 ## Benchmarks
 

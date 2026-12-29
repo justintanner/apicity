@@ -9,7 +9,7 @@ use apicity_core::spec::{EndpointSpec, HandsOver, ProviderSpec};
 
 use crate::beside::{self, Other};
 use crate::helpers;
-use crate::model::{self, Declared, Node, Provider, Signature};
+use crate::model::{self, Declared, Node, Provider, SignalPlace, Signature};
 use crate::names::{js_key, pascal_case, Names};
 use crate::realtime::type_name;
 use crate::surface;
@@ -44,6 +44,9 @@ const PRESIGNED: &str = "{ url: string; headers: Record<string, string>; expires
 fn result_type(endpoint: &EndpointSpec, is_lazy: bool) -> String {
     if local::is_local(endpoint) {
         return PRESIGNED.to_string();
+    }
+    if endpoint.only_refuses() {
+        return "Promise<never>".to_string();
     }
     match endpoint.hands_over {
         Some(HandsOver::Response) => return "Promise<Response>".to_string(),
@@ -122,13 +125,21 @@ fn tail_parameters(
 /// The request of a function that takes its signal inside it.
 const WITH_SIGNAL: &str = "{ [field: string]: unknown; signal?: AbortSignal }";
 
-fn call_signature(lead: &[String], tail: &[String], result: &str) -> String {
+fn call_signature(lead: &[String], tail: &[String], signal: &str, result: &str) -> String {
     let mut parameters: Vec<String> = lead.to_vec();
     parameters.extend_from_slice(tail);
     if result != PRESIGNED {
-        parameters.push("signal?: AbortSignal".to_string());
+        parameters.push(signal.to_string());
     }
     format!("({}): {result}", parameters.join(", "))
+}
+
+/// The parameter a caller's signal goes in.
+fn signal_parameter(place: SignalPlace) -> &'static str {
+    match place {
+        SignalPlace::Options => "options?: { signal?: AbortSignal }",
+        SignalPlace::Last | SignalPlace::Request => "signal?: AbortSignal",
+    }
 }
 
 /// How a function is called that opens a WebSocket session: with what its
@@ -156,12 +167,17 @@ fn session_signature(endpoint: &EndpointSpec, name: &str, request: Option<&str>)
 
 /// Every way `endpoint` can be called: one signature, or two when a leading
 /// URL placeholder may be left out.
-fn call_signatures(endpoint: &EndpointSpec, request: Option<&str>, is_lazy: bool) -> Vec<String> {
+fn call_signatures(
+    provider: &Provider,
+    endpoint: &EndpointSpec,
+    request: Option<&str>,
+) -> Vec<String> {
     if let Some(name) = &endpoint.session {
         return vec![session_signature(endpoint, name, request)];
     }
     let signature = model::signature(endpoint);
-    let result = result_type(endpoint, is_lazy);
+    let result = result_type(endpoint, provider.is_lazy(endpoint));
+    let signal = signal_parameter(provider.signal_place(endpoint));
     let tail = tail_parameters(endpoint, &signature, request);
     let all: Vec<String> = signature
         .positional
@@ -175,7 +191,7 @@ fn call_signatures(endpoint: &EndpointSpec, request: Option<&str>, is_lazy: bool
         .map(|entry| format!("{}: string", entry.param))
         .collect();
     if required.len() == all.len() || !signature.declared.is_empty() {
-        return vec![call_signature(&all, &tail, &result)];
+        return vec![call_signature(&all, &tail, signal, &result)];
     }
     // With the optional placeholder given, the request may be left out.
     let loose: Vec<String> = tail
@@ -183,13 +199,17 @@ fn call_signatures(endpoint: &EndpointSpec, request: Option<&str>, is_lazy: bool
         .map(|text| text.replacen(": ", "?: ", 1).replace("??", "?"))
         .collect();
     vec![
-        call_signature(&required, &tail, &result),
-        call_signature(&all, &loose, &result),
+        call_signature(&required, &tail, signal, &result),
+        call_signature(&all, &loose, signal, &result),
     ]
 }
 
 fn endpoint_doc(endpoint: &EndpointSpec, depth: usize) -> String {
     let pad = "  ".repeat(depth);
+    if let Some(reason) = &endpoint.deprecated {
+        let reason = doc_text(reason);
+        return format!("{pad}/** @deprecated {reason} */\n");
+    }
     let mut out = format!(
         "{pad}/**\n{pad} * `{} {}`\n",
         endpoint.method,
@@ -222,17 +242,13 @@ fn node_type(types: &Types, node: &Node, depth: usize) -> String {
     let Some((endpoint, request)) = called else {
         return members.unwrap_or_else(|| "{}".to_string());
     };
-    let signatures = if types.provider.has_own_signal(endpoint) {
+    let signatures = if types.provider.signal_place(endpoint) == SignalPlace::Request {
         vec![format!(
             "(request: {WITH_SIGNAL}): {}",
             result_type(endpoint, false)
         )]
     } else {
-        call_signatures(
-            endpoint,
-            request.as_deref(),
-            types.provider.is_lazy(endpoint),
-        )
+        call_signatures(types.provider, endpoint, request.as_deref())
     };
     let pad = "  ".repeat(depth + 1);
     let mut out = String::from("{\n");

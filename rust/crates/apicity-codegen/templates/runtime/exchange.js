@@ -4,25 +4,26 @@
 // ended early by the caller's signal, and worded as the package does when no
 // answer comes.
 
-import { signedPairs } from "./callbacks.js";
+import { refuseBroken, signedPairs } from "./callbacks.js";
 import { errorOf } from "./errors.js";
 import { fetchBody, joinedBody } from "./values.js";
 import { ask } from "./wasm.js";
 
 /**
  * What can end a call early: the timer of the request that is out, and the
- * caller's signal. `why()` says which of them did.
+ * caller's signal, whose reason `fetch` gets to see when `passesReason` says
+ * so. `why()` says which of them did.
  */
-export function createWatch(signal) {
+export function createWatch(signal, passesReason) {
   const isOver = signal?.aborted === true;
   let controller = new AbortController();
   let alarm;
   let why;
-  const end = (reason) => {
-    why ??= reason;
-    controller.abort();
+  const end = (cause, reason) => {
+    why ??= cause;
+    controller.abort(reason);
   };
-  const quit = () => end("stopped");
+  const quit = () => end("stopped", passesReason ? signal.reason : undefined);
   if (signal?.aborted) quit();
   else signal?.addEventListener("abort", quit, { once: true });
   return {
@@ -36,11 +37,15 @@ export function createWatch(signal) {
       controller = new AbortController();
       why = undefined;
     },
-    /** Start the timer of the next request; a shared one goes on. */
+    /**
+     * Start the timer of the next request. A shared one goes on, and one that
+     * yields is off for a caller with a signal.
+     */
     arm(timer) {
       if (timer?.shared && alarm !== undefined) return;
       clearTimeout(alarm);
-      alarm = timer && setTimeout(end, timer.ms, "late");
+      const isOn = timer && !(timer.yields && signal);
+      alarm = isOn ? setTimeout(end, timer.ms, "late") : undefined;
     },
     disarm: () => clearTimeout(alarm),
     /** Stop listening to the caller as well. */
@@ -130,9 +135,8 @@ function bodyOf(shape, body, files) {
  */
 export async function send(client, shape, call, request, files, watch) {
   const { headers, body, sign } = request;
-  const pairs = sign
-    ? [...headers, ...(await signedPairs(client, sign))]
-    : headers;
+  const signed = sign ? await signedPairs(client, sign) : [];
+  const pairs = [...headers, ...signed];
   const joined = body.kind === "joined";
   const given = joined
     ? await joinedBody(body, files)
@@ -142,6 +146,7 @@ export async function send(client, shape, call, request, files, watch) {
   const doFetch = client.fetch ?? globalThis.fetch;
   watch.arm(request.timer);
   try {
+    refuseBroken(provider, signed);
     return { response: await doFetch(request.url, init) };
   } catch (cause) {
     return unanswered(client.provider, call, watch, cause);

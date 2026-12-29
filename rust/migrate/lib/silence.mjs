@@ -13,6 +13,8 @@ import {
 /** What `fetch` says when a connection fails, and when one breaks. */
 export const LOST = "zz fetch failed";
 export const BROKEN = "zz terminated";
+/** What a caller gives as the reason to end a call, when it gives one. */
+export const REASON = "zz the caller is done";
 /** The status line of the error answer that breaks off. */
 export const FAILED = { status: 503, statusText: "zz Not Now" };
 
@@ -25,11 +27,14 @@ const bare = (answer) => ({ ...answer, headers: {} });
 
 /**
  * Each way a request can go unanswered: the `kind` of silence, and what
- * stands in the place of its usual answer.
+ * stands in the place of its usual answer. With `hasSignal` the caller could
+ * end the call and does not; `reason` is what one gives who does.
  */
 export const SILENCES = {
   lost: { kind: "lost" },
   late: { kind: "late" },
+  beside: { kind: "late", hasSignal: true },
+  told: { kind: "stopped", reason: REASON },
   cut: { kind: "cut" },
   withheld: { kind: "withheld" },
   failedLate: { kind: "withheld", answer: failure },
@@ -41,8 +46,29 @@ export const SILENCES = {
 };
 
 /** Whether the caller ends the call. */
-export function isStopping(kind) {
-  return kind === "stopped" || kind === "quit";
+const isStopping = (kind) => kind === "stopped" || kind === "quit";
+
+/** Whether the caller must have a signal for this. */
+export const needsSignal = ({ kind, hasSignal }) =>
+  hasSignal === true || isStopping(kind);
+
+/**
+ * Where a function may take its caller's signal: behind all it declares,
+ * behind the last argument it is given, or behind all it declares in an
+ * object, `{ signal }`.
+ */
+export const SIGNAL_PLACES = ["declared", "last", "option"];
+
+/** `args` with the caller's signal in one of these places. */
+export function withSignal(args, shape, signal, place) {
+  if (signal === undefined) return args;
+  const declared = (shape?.arguments ?? []).map(({ index }) => index);
+  const usual =
+    (shape?.positional ?? []).length + (shape?.body === "none" ? 0 : 1);
+  const at = declared.length > 0 ? 1 + Math.max(...declared) : usual;
+  const out = [...args];
+  while (place !== "last" && out.length < at) out.push(undefined);
+  return [...out, place === "option" ? { signal } : signal];
 }
 
 /** The answers of `responder`, with that to request `step` put in place. */
@@ -55,10 +81,11 @@ export function answeringAt(responder, step, answer = (usual) => usual) {
 
 /**
  * How long a call may do nothing before it counts as stuck: both this long
- * and this many turns of the event loop, for a machine with much to do.
+ * and this many turns of the event loop, for a machine with much to do. Once
+ * its timers have run out or its caller gave up, it has little left to do.
  */
-const STUCK_MS = 150;
-const STUCK_TURNS = 3000;
+const PATIENCE = { ms: 150, turns: 3000 };
+const LAST_PATIENCE = { ms: 20, turns: 400 };
 /** Turns of the event loop a call gets before its timers run out. */
 const QUIET_TURNS = 12;
 
@@ -139,12 +166,22 @@ async function brokenOff(response, onRead) {
  * Make the call `run(fetch, signal)` with request `step` silent in the way
  * `kind` names and those before it answered from `responder`: `lost`, `late`,
  * `stopped`, `cut`, where the answer breaks off half way, `withheld`, where
- * its body never comes, or `quit`, where the caller gives up on that body.
+ * its body never comes, or `quit`, where the caller gives up on that body,
+ * for `reason` if there is one. With `hasSignal` the caller could give up on
+ * any other silence as well, and does not.
  * Returns what the call ended with, the timers that ran while the request was
  * out, whether one ran while its body was read, and whether the request went
  * out alongside an earlier one.
  */
-export async function silenced({ run, kind, step, responder, timers }) {
+export async function silenced({
+  run,
+  kind,
+  step,
+  responder,
+  timers,
+  reason,
+  hasSignal = isStopping(kind),
+}) {
   const seen = {
     url: undefined,
     timers: [],
@@ -189,19 +226,26 @@ export async function silenced({ run, kind, step, responder, timers }) {
 
   timers.reset();
   let outcome;
-  const signal = isQuitting ? caller.signal : undefined;
+  const signal = hasSignal ? caller.signal : undefined;
   (async () => describeValue(await run(fetch, signal)))().then(
     (value) => (outcome = { ok: true, value }),
     (error) => (outcome = { ok: false, error: describeError(error) })
   );
-  const start = performance.now();
+  let patience = PATIENCE;
+  let start = { ms: performance.now(), turns: 0 };
   const isStuck = (turns) =>
-    turns > STUCK_TURNS && performance.now() - start > STUCK_MS;
+    turns - start.turns > patience.turns &&
+    performance.now() - start.ms > patience.ms;
   for (let turns = 0; outcome === undefined && !isStuck(turns); turns += 1) {
     await turn();
     const isQuiet = turns % QUIET_TURNS === QUIET_TURNS - 1;
-    if (isQuitting && isWaiting) caller.abort();
+    const isEnding = isWaiting && (isQuitting || isQuiet);
+    if (isQuitting && isWaiting) caller.abort(reason && new Error(reason));
     else if (isQuiet) timers.expire();
+    if (isEnding && patience === PATIENCE) {
+      patience = LAST_PATIENCE;
+      start = { ms: performance.now(), turns };
+    }
   }
   timers.reset();
   return { ...seen, outcome: outcome ?? { stuck: true } };

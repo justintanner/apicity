@@ -738,6 +738,9 @@ const FEED_OPTIONS = {
   "xai-feed": {
     "a token": { token: "token-1" },
     "a model": { model: "grok voice/1" },
+    "a model and a token": { model: "grok-voice", token: "token-1" },
+    "a model and a token of two lines": { model: "a", token: "one\ntwo" },
+    "a model and a line break after the token": { model: "a", token: "one\n" },
     "an empty model": { model: "", token: null },
     "a place without a path": { baseURL: "http://$PLACE" },
   },

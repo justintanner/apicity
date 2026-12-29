@@ -181,12 +181,15 @@ fn a_good_password_is_spent_the_same() {
 fn a_failed_call_spends_the_password_the_same() {
     let calls = TARGETS
         .into_iter()
-        .map(|target| {
-            let case = with_otp(armed(target), &otp(&payload(target)));
-            Call::new(
-                case,
-                Answer::status_json(500, r#"{"error":{"message":"down"}}"#),
-            )
+        .flat_map(|target| {
+            let case = || with_otp(armed(target), &otp(&payload(target)));
+            let down = Answer::status_json(500, r#"{"error":{"message":"down"}}"#);
+            // No header can carry this key, so the call is never sent.
+            let two_lines = case().env(target.key_variable, "key-1\nkey-2");
+            [
+                Call::new(case(), down),
+                Call::new(two_lines, Answer::json(r#"{"ok":1}"#)),
+            ]
         })
         .collect();
     assert_same_calls("a failed call", calls);

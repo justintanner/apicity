@@ -17,10 +17,12 @@ import { firstPinnedFraction, LIMIT_REACHED } from "./lib/capture.mjs";
 import {
   inferKeyless,
   inferRefusals,
+  ruleForAll,
   takesNullForNone,
   usualPlaces,
   withParsedRequests,
 } from "./lib/refuse.mjs";
+import { requestsLike } from "./lib/answers.mjs";
 import { inferResponse } from "./lib/respond.mjs";
 import { learnSilence, silenceVectors } from "./lib/unanswered.mjs";
 import {
@@ -39,6 +41,7 @@ import { ownChecks } from "./own-checks.mjs";
 import { sessionOf } from "./sessions.mjs";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
+const PACKAGES = path.join(REPO, "packages/provider");
 const RAW_DIR = path.join(REPO, "rust/spec/raw");
 /** Where the spec is written; elsewhere, to try a change out. */
 const OUT_DIR = process.env.APICITY_SPEC_OUT ?? path.join(REPO, "rust/spec");
@@ -65,12 +68,13 @@ const ODD_PROBES = [
 /**
  * Whether a probe shows how a request is built: not those that show how an
  * answer is read, which get another answer, those of a client that has an
- * option more or lacks one, a call without a request, nor a base URL that is
- * none.
+ * option more or lacks one or has one that cannot be used, nor a call without
+ * a request.
  */
 function isRequestProbe({ name, response }) {
   const isOdd =
-    /^(option|pair|without|blank|lost)@/.test(name) || name === "null";
+    /^(option|pair|without|blank|lost|broken|timeout)@/.test(name) ||
+    name === "null";
   return response === "json" && !isOdd;
 }
 
@@ -1856,6 +1860,7 @@ const CATALOG_KEYS = [
   "gate",
   "gateReason",
   "billing",
+  "deprecated",
 ];
 
 /**
@@ -2058,7 +2063,7 @@ function describeRequest(record, endpoint, bound, context) {
 function refusalsOf(endpoint, context) {
   const own = ownChecks(endpoint);
   const { raw, places } = context;
-  return inferRefusals(endpoint, raw.spec.optionKey, own, places);
+  return inferRefusals(endpoint, raw.spec, own, places);
 }
 
 /**
@@ -2067,9 +2072,10 @@ function refusalsOf(endpoint, context) {
  */
 function describeRefusals(record, refuses, endpoint, context) {
   const { place } = context.refusals;
+  const itself = ["nullRequest", "always"];
   const kept = record.http
     ? refuses
-    : refuses.filter(({ cause }) => cause === "nullRequest");
+    : refuses.filter(({ cause }) => itself.includes(cause));
   if (kept.length > 0) {
     record.refuses = kept.map(({ error, blank, ...rule }) => ({
       ...rule,
@@ -2123,6 +2129,12 @@ function endpointRecord(endpoint, context) {
     context.totals.local += 1;
     return { ...record, http: null, transport: "local" };
   }
+  if (endpoint.onlyRefuses) {
+    context.totals.refused += 1;
+    record.http = null;
+    describeRefusals(record, [ruleForAll(endpoint)], endpoint, context);
+    return record;
+  }
   const driver = FLOWS.has(labelOf(endpoint)) ? "flow" : context.driver;
   const refuses = refusalsOf(endpoint, context);
   record.handsOver = handedOver(endpoint);
@@ -2156,16 +2168,31 @@ function hidesKey(endpoints) {
   return isHidden("success") ? "every" : "failures";
 }
 
-const keyOf = ({ method, dotPath }) => `${method} ${dotPath}`;
+/** What a package that looks through the headers itself says of one. */
+const NOT_SENT = /The (\S+) header was not sent: its value has a line break/;
 
-/** The first `count` requests of a call that sends as `source` does. */
-function requestsLike({ probes }, source, count) {
-  const longer = probes.find(
-    ({ requests = [], input }) =>
-      requests.length >= count && sameJson(input, source.input)
-  );
-  return (longer ?? source).requests.slice(0, count);
+/**
+ * The headers the package looks through, as it spells and orders them: all
+ * its requests had, and those it names when an option has a line break in it.
+ * `undefined` for a package that leaves them to `fetch`, and for one whose
+ * driver has the check.
+ */
+function guardedHeaders(raw, endpoints, driver) {
+  const probes = endpoints.flatMap((endpoint) => endpoint.probes ?? []);
+  const named = probes.flatMap(({ name, outcome }) => {
+    if (!name.startsWith("broken@")) return [];
+    return NOT_SENT.exec(outcome.error?.message)?.[1] ?? [];
+  });
+  const file = `${raw.provider}/src/guard-headers.ts`;
+  const isGuarding = fs.existsSync(path.join(PACKAGES, file));
+  if (isGuarding !== named.length > 0) {
+    throw new Error(`${raw.provider}: does it look through its headers?`);
+  }
+  if (!isGuarding || driver !== "http") return undefined;
+  return [...new Set([...raw.headerNames, ...named])];
 }
+
+const keyOf = ({ method, dotPath }) => `${method} ${dotPath}`;
 
 /**
  * What `fields.mjs` saw the endpoint make of answers, as probes like the
@@ -2178,13 +2205,13 @@ function readingProbes(endpoint, readings) {
     const source = endpoint.probes.find(({ name }) => name === probe);
     const isLike = like !== undefined;
     const said = isLike ? readings.get(like).ways[way].ends : ends;
-    return said.map(({ name, responder, outcome, requests }) => ({
+    return said.map(({ name, responder, outcome, requests, sent }) => ({
       ...source,
       name: `${probe}:${name}`,
       response: "inline",
       responder,
       outcome,
-      requests: requestsLike(endpoint, source, requests),
+      requests: sent ?? requestsLike(endpoint, source, requests),
       isLike,
     }));
   });
@@ -2232,6 +2259,7 @@ function inferProvider(raw, shared) {
     credentialOptional: raw.spec.credentialOptional,
     driver,
     hidesKey: hidesKey(all),
+    guardedHeaders: guardedHeaders(raw, all, driver),
     readsEnv: raw.readsEnv,
     tree: raw.tree,
     code: code?.functions.length > 0 ? code : undefined,
@@ -2339,6 +2367,7 @@ function main() {
       answered: 0,
       driver: 0,
       local: 0,
+      refused: 0,
       ws: 0,
       unbound: 0,
     },

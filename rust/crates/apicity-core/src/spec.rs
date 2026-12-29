@@ -33,6 +33,10 @@ pub struct ProviderSpec {
     /// reads them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hides_key: Option<HidesKey>,
+    /// The headers its package looks through before `fetch` does, as it
+    /// spells and orders them. Without any it leaves them to `fetch`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub guarded_headers: Vec<String>,
     /// Its package takes the key from `env_var` when it is given none.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub reads_env: bool,
@@ -157,6 +161,10 @@ pub struct EndpointSpec {
     pub gate_reason: Option<String>,
     #[serde(default)]
     pub billing: String,
+    /// Why nobody should call the function any more, and what to call
+    /// instead.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deprecated: Option<String>,
     /// Where the function sits in the JavaScript provider tree.
     #[serde(default)]
     pub access_path: Option<String>,
@@ -193,6 +201,10 @@ pub struct EndpointSpec {
     /// The timer of the call's first request is the timer of them all.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub one_timer: bool,
+    /// The field of the request that says for how many seconds the server may
+    /// hold it open: the timer runs that much longer.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub held_by: Option<String>,
     /// The package never reads the body of a good answer.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub unread: bool,
@@ -237,6 +249,11 @@ impl EndpointSpec {
     /// `provider METHOD dotPath`, the key every lookup uses.
     pub fn key(&self) -> String {
         format!("{} {} {}", self.provider, self.method, self.dot_path)
+    }
+
+    /// True when the function refuses every call.
+    pub fn only_refuses(&self) -> bool {
+        self.refuses.iter().any(|rule| rule.cause == Cause::Always)
     }
 
     /// True when the endpoint declares arguments instead of a request object.
@@ -348,6 +365,13 @@ pub struct SilenceRule {
     /// there.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub times_body: bool,
+    /// The timer is off for a caller with a signal of its own, unless the
+    /// caller also says how long to wait.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub yields: bool,
+    /// A caller who says to wait for no time at all waits for ever.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub zero_is_none: bool,
     /// The connection failed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lost: Option<Refusal>,
@@ -390,7 +414,8 @@ pub struct RefusalRule {
     /// For `invalid`: the package goes on with what the schema gives back.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub parses: bool,
-    /// The package's own function, for `rejected`, and what it is given.
+    /// The package's own function, for `rejected`, and what it is given; for
+    /// `badOptions`, the name of the schema.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub check: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -467,6 +492,10 @@ pub enum Cause {
     Rejected,
     /// The client's base URL is no URL, and the package parses it.
     BadBase,
+    /// The client's options do not meet their schema.
+    BadOptions,
+    /// Nothing: the function refuses every call.
+    Always,
 }
 
 /// What a client without a credential sends, where that is not the text

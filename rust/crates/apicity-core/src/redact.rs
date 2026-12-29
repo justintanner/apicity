@@ -1,5 +1,7 @@
 //! The caller's secrets, kept out of what a server says back.
 
+use crate::encode::encode_uri_component;
+use crate::guard_headers::trimmed;
 use crate::request::Context;
 use crate::response::HttpResponse;
 use crate::spec::{HidesKey, ProviderSpec};
@@ -10,6 +12,37 @@ const HIDDEN: &str = "[REDACTED]";
 /// `text.replaceAll(secret, "[REDACTED]")`
 pub(crate) fn hide(text: &str, secret: &str) -> String {
     text.replace(secret, HIDDEN)
+}
+
+/// A key shorter than this is no secret, and its text may be anywhere:
+/// TheSportsDB gives everybody `3`.
+const SHORTEST_SECRET: usize = 4;
+
+/// `key` as a URL has it, and as it is.
+fn spelled(key: &str) -> [String; 3] {
+    let encoded = encode_uri_component(key);
+    // telegram.ts leaves the colon of its key alone.
+    [encoded.replace("%3A", ":"), encoded, key.to_string()]
+}
+
+/// `text` without `key`, however it is spelled there. A key read from a file
+/// ends with a line break, which is not sent with it.
+pub(crate) fn hide_key(text: &str, key: &str) -> String {
+    let sent = trimmed(key);
+    let is_other = sent != key && sent.len() >= SHORTEST_SECRET;
+    [Some(key), is_other.then_some(sent)]
+        .into_iter()
+        .flatten()
+        .flat_map(spelled)
+        .fold(text.to_string(), |text, spelled| hide(&text, &spelled))
+}
+
+/// What a transport says of a request to `provider`, without `key`.
+pub(crate) fn discreet(text: &str, key: &str, provider: &ProviderSpec) -> String {
+    if trimmed(key).len() < SHORTEST_SECRET && provider.hides_key.is_none() {
+        return text.replace(&format!("/{key}/"), &format!("/{HIDDEN}/"));
+    }
+    hide_key(text, key)
 }
 
 /// The caller's key, unless it is empty.
@@ -36,8 +69,63 @@ pub(crate) fn redacted(mut response: HttpResponse, key: Option<&str>) -> HttpRes
         return response;
     };
     let text = String::from_utf8_lossy(&response.body);
-    if text.contains(key) {
-        response.body = hide(&text, key).into_bytes();
+    let hidden = hide_key(&text, key);
+    if hidden != text {
+        response.body = hidden.into_bytes();
     }
     response
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn provider(hides: Option<&str>) -> ProviderSpec {
+        serde_json::from_value(json!({
+            "provider": "p", "package": "@apicity/p", "factory": "createP",
+            "envVar": "P_KEY", "optionKey": "apiKey", "driver": "http",
+            "hidesKey": hides, "endpoints": [], "errorProfiles": [],
+        }))
+        .expect("provider")
+    }
+
+    #[test]
+    fn a_key_is_hidden_however_a_url_spells_it() {
+        let hidden = "x/[REDACTED]/y";
+        assert_eq!(hide_key("x/1:a b/y", "1:a b"), hidden);
+        assert_eq!(hide_key("x/1:a%20b/y", "1:a b"), hidden);
+        assert_eq!(hide_key("x/1%3Aa%20b/y", "1:a b"), hidden);
+    }
+
+    #[test]
+    fn a_key_with_white_space_around_it_is_hidden_as_it_was_sent() {
+        let said = "\"Bearer one\ntwo\" is an invalid header value";
+        let hidden = "\"Bearer [REDACTED]\" is an invalid header value";
+        for key in ["one\ntwo", "one\ntwo\n", " one\ntwo\r\n"] {
+            assert_eq!(hide_key(said, key), hidden, "{key:?}");
+        }
+        // White space alone, or next to nothing, is in every text.
+        for key in [" ", "\n", " e\n"] {
+            assert_eq!(
+                hide_key("one e", key),
+                "one e".replace(key, HIDDEN),
+                "{key:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_key_everybody_has_is_hidden_only_where_it_is_the_key() {
+        let said = "no URL: host/json/3/table.php?l=4328";
+        assert_eq!(
+            discreet(said, "3", &provider(None)),
+            "no URL: host/json/[REDACTED]/table.php?l=4328"
+        );
+        assert_eq!(
+            discreet("a 3", "3", &provider(Some("every"))),
+            "a [REDACTED]"
+        );
+        assert_eq!(discreet("a key1", "key1", &provider(None)), "a [REDACTED]");
+    }
 }

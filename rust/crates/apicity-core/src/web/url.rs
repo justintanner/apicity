@@ -12,9 +12,7 @@
 //! (non-ASCII), and a URL whose scheme is `file:` or is not one of the
 //! standard's special ones (`foo:bar`). The provider would read a path from
 //! those as well; no request to them can be sent, so [`special`] refuses
-//! them instead of signing a path this module did not parse. A host that is
-//! already in punycode (`xn--…`) is taken as written, so a malformed one,
-//! which the standard refuses, passes here and fails when it is looked up.
+//! them instead of signing a path this module did not parse.
 
 use crate::error::{Error, Result};
 

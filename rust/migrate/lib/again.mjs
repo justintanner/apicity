@@ -7,6 +7,7 @@ import path from "node:path";
 import { sameJson } from "./answers.mjs";
 import { resetDeterminism } from "./capture.mjs";
 import { valueFrom } from "./requests.mjs";
+import { withSignal } from "./silence.mjs";
 
 const REPO = path.resolve(import.meta.dirname, "../../..");
 const RAW = path.join(REPO, "rust/spec/raw");
@@ -86,27 +87,14 @@ export async function loadProbed(name, catalog) {
   return { name, factory, options: raw.probeOptions, endpoints };
 }
 
-/** `args` with the caller's signal where the function takes it. */
-function withSignal(args, shape, signal, isPadded) {
-  if (signal === undefined) return args;
-  const declared = (shape?.arguments ?? []).map(({ index }) => index);
-  const usual =
-    (shape?.positional ?? []).length + (shape?.body === "none" ? 0 : 1);
-  const at = declared.length > 0 ? 1 + Math.max(...declared) : usual;
-  const out = [...args];
-  while (isPadded && out.length < at) out.push(undefined);
-  return [...out, signal];
-}
-
 /**
  * The call of one probe, ready to be made with a given `fetch`, and options
- * of the client in place of its `own`. With a `signal` of the caller's:
- * `isPadded` puts it where the function declares it, however few arguments
- * come before it.
+ * of the client in place of its `own`. A `signal` of the caller's goes to
+ * `place`, one of `SIGNAL_PLACES` in `silence.mjs`.
  */
 export function callerOf(provider, endpoint, probe, own) {
   const { factory, options } = provider;
-  return function callWith(isPadded) {
+  return function callWith(place) {
     return (fetch, signal) => {
       resetDeterminism();
       const client = factory({ ...options, ...probe.options, ...own, fetch });
@@ -117,7 +105,7 @@ export function callerOf(provider, endpoint, probe, own) {
         body: valueFrom(probe.input.body),
       });
       const fn = nodeAt(client, endpoint.accessPath);
-      return fn(...withSignal(args, endpoint.callShape, signal, isPadded));
+      return fn(...withSignal(args, endpoint.callShape, signal, place));
     };
   };
 }

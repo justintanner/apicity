@@ -3,10 +3,10 @@
 //! `buildRequestUrl` parses the endpoint with `new URL(…)`, then assigns
 //! `hostname`, `pathname` and `search`, and the signer reads `host`,
 //! `pathname` and `searchParams` back. Each of those follows the WHATWG URL
-//! Standard, and its corners are visible on the wire: a key with a `..`
-//! segment is collapsed, a bucket name the host setter rejects leaves the
-//! host untouched. This module is that behaviour for `http` and `https`
-//! URLs, checked against Node.
+//! Standard, and its corners are visible on the wire: a `.` segment of a key
+//! is dropped, and a bucket name that is no part of a host is noticed by what
+//! the host setter makes of it. This module is that behaviour for `http` and
+//! `https` URLs, checked against Node.
 
 use crate::encode::{form_decode, form_encode};
 use crate::web::host::parse_host;
@@ -188,6 +188,26 @@ fn parse_port(text: &str, https: bool) -> Result<Option<u16>, UrlError> {
     Ok((port != default).then_some(port as u16))
 }
 
+/// The host that `url.hostname = value` sets, or `None` when it changes
+/// nothing.
+fn assigned_host(value: &str) -> Option<String> {
+    let cleaned = without_tabs_and_newlines(value);
+    let end = cleaned.find(['/', '\\', '?', '#']).unwrap_or(cleaned.len());
+    let buffer = &cleaned[..end];
+    if buffer.is_empty() || port_colon(buffer).is_some() {
+        return None;
+    }
+    parse_host(buffer)
+}
+
+/// `fitsInHost(name, hostname)`: whether a URL can hold `<name>.<hostname>`
+/// as it stands. It ignores, cuts or changes any other name, and the request
+/// would then go to another bucket or another host.
+pub fn fits_in_host(name: &str, hostname: &str) -> bool {
+    let host = format!("{name}.{hostname}");
+    assigned_host(&host).as_ref() == Some(&host)
+}
+
 impl Url {
     /// `new URL(input)` for an absolute `http(s)` URL.
     pub fn parse(input: &str) -> Result<Url, UrlError> {
@@ -262,13 +282,7 @@ impl Url {
     /// `url.hostname = value`. A value the host parser rejects changes
     /// nothing, exactly as the setter does.
     pub fn set_hostname(&mut self, value: &str) {
-        let cleaned = without_tabs_and_newlines(value);
-        let end = cleaned.find(['/', '\\', '?', '#']).unwrap_or(cleaned.len());
-        let buffer = &cleaned[..end];
-        if buffer.is_empty() || port_colon(buffer).is_some() {
-            return;
-        }
-        if let Some(host) = parse_host(buffer) {
+        if let Some(host) = assigned_host(value) {
             self.host = host;
         }
     }
@@ -447,6 +461,34 @@ mod tests {
             url.set_hostname(value);
             assert_eq!(url.href(), want, "hostname = {value:?}");
         }
+    }
+
+    /// Expectations are `fitsInHost(name, hostname)` in Node 22.
+    #[test]
+    fn a_name_fits_in_a_host_that_the_setter_leaves_alone() {
+        let aws = "s3.us-east-1.amazonaws.com";
+        for name in ["my-bucket", "a.b", "a_b", "1", "a..b", "xn--bcher-kva"] {
+            assert!(fits_in_host(name, aws), "{name:?}");
+        }
+        for name in [
+            "MyBucket",
+            "zz bucket",
+            "a/b",
+            "a?b",
+            "a#b",
+            "a\\b",
+            "a:b",
+            "a@b",
+            "a%41b",
+            "a\tb",
+            "b\u{fc}cher",
+            "undefined ",
+        ] {
+            assert!(!fits_in_host(name, aws), "{name:?}");
+        }
+        assert!(!fits_in_host("b", "127.0.0.1"));
+        assert!(!fits_in_host("b", "[::1]"));
+        assert!(fits_in_host("b", "localhost"));
     }
 
     /// Expectations are Node 22 after `url.pathname = value` on

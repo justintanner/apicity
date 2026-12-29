@@ -5,6 +5,7 @@
 "errors":{"B2Error":[{"name":"status","at":0},{"name":"body","at":1,"fallback":null},{"name":"code","at":2},{"name":"requestId","at":3},{"name":"hostId","at":4}],"S3Error":[{"name":"status","at":0},{"name":"body","at":1,"fallback":null},{"name":"code","at":2},{"name":"requestId","at":3},{"name":"hostId","at":4}]},
 "constants":{},
 "lazy":[],
+"signals":{"inOptions":[],"withReason":[]},
 "callbacks":{},
 "members":{},
 "exports":{"index":[],"zod":["B2OptionsSchema","S3AbortMultipartUploadRequestSchema","S3BucketRequestSchema","S3CompleteMultipartUploadRequestSchema","S3CopyObjectRequestSchema","S3CreateBucketRequestSchema","S3CreateMultipartUploadRequestSchema","S3DeleteObjectRequestSchema","S3DeleteObjectsRequestSchema","S3GetBucketVersioningRequestSchema","S3GetObjectRequestSchema","S3HeadObjectRequestSchema","S3ListMultipartUploadsRequestSchema","S3ListObjectVersionsRequestSchema","S3ListObjectsRequestSchema","S3ListObjectsV2RequestSchema","S3ListPartsRequestSchema","S3ObjectGovernanceRequestSchema","S3OptionsSchema","S3PresignObjectRequestSchema","S3PutBucketAclRequestSchema","S3PutBucketXmlConfigRequestSchema","S3PutObjectAclRequestSchema","S3PutObjectLegalHoldRequestSchema","S3PutObjectLockConfigurationRequestSchema","S3PutObjectRequestSchema","S3PutObjectRetentionRequestSchema","S3UploadPartCopyRequestSchema","S3UploadPartRequestSchema"]},

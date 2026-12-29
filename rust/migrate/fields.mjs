@@ -16,6 +16,7 @@
 // First: it empties the environment some packages look into.
 import { callerOf, forEachProvider } from "./lib/again.mjs";
 
+import { requestsLike, sameJson } from "./lib/answers.mjs";
 import {
   failuresWith,
   fieldPaths,
@@ -92,18 +93,23 @@ async function ended(run) {
   }
 }
 
-/** What a call comes to when every request of it gets `responder`. */
-async function endOf(capture, call, responder) {
+/**
+ * What a call comes to when every request of it gets `responder`, and how
+ * many it sends: which, where they are not the `usual` ones.
+ */
+async function endOf(capture, { call, usual }, responder) {
   capture.begin(() => makeResponse(responder), MOST_REQUESTS);
   const outcome = await atMost(
     PATIENCE_MS,
     ended(() => call(capture.fetch))
   );
-  return { outcome, requests: capture.requests().length };
+  const sent = capture.requests();
+  const count = { outcome, requests: sent.length };
+  return sameJson(sent, usual(sent.length)) ? count : { ...count, sent };
 }
 
 /** The fields the call asks the answers of one way for. */
-async function pathsAsked(capture, call, asking) {
+async function pathsAsked(capture, { call }, asking) {
   const callWith = (body) => {
     capture.begin(() => makeResponse(asking(body)), MOST_REQUESTS);
     return call(capture.fetch);
@@ -114,13 +120,13 @@ async function pathsAsked(capture, call, asking) {
 }
 
 /** Every answer made of what the call asks for, and what it comes to. */
-async function readingOf(capture, call, way) {
+async function readingOf(capture, asked, way) {
   const { asking, answers } = WAYS[way];
-  const paths = await pathsAsked(capture, call, asking);
+  const paths = await pathsAsked(capture, asked, asking);
   if (paths.length === 0 && way !== "failure") return undefined;
   const ends = [];
   for (const [name, responder] of answers(paths)) {
-    const end = await endOf(capture, call, responder);
+    const end = await endOf(capture, asked, responder);
     ends.push({ name: `${way}@${name}`, responder, ...end });
   }
   return { asked: paths.map((path) => path.join(".")), ends };
@@ -142,8 +148,9 @@ async function fieldsOf(context, endpoint) {
   for (const [way, { probe: which }] of Object.entries(WAYS)) {
     const probe = probes[which];
     if (probe === undefined) continue;
-    const call = callerOf(context, endpoint, probe, {})(false);
-    const reading = await readingOf(capture, call, way);
+    const call = callerOf(context, endpoint, probe, {})();
+    const usual = (count) => requestsLike(endpoint, probe, count);
+    const reading = await readingOf(capture, { call, usual }, way);
     if (reading === undefined) continue;
     const told = toldOnce(known, `${method} ${dotPath}`, reading);
     said.ways[way] = { probe: probe.name, ...told };

@@ -8,6 +8,10 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "inference",
@@ -2270,7 +2274,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -2335,12 +2339,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "userId": {
       "from": "positional",
       "name": "userId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -2409,12 +2413,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "userId": {
       "from": "positional",
       "name": "userId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -2489,12 +2493,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "userId": {
       "from": "positional",
       "name": "userId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -2560,12 +2564,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -2625,12 +2629,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -2683,7 +2687,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -2752,7 +2756,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -2818,12 +2822,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "datasetId": {
       "from": "positional",
       "name": "datasetId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -2882,12 +2886,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "datasetId": {
       "from": "positional",
       "name": "datasetId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -2946,7 +2950,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -3015,12 +3019,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "datasetId": {
       "from": "positional",
       "name": "datasetId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -3085,12 +3089,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "datasetId": {
       "from": "positional",
       "name": "datasetId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -3159,7 +3163,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -3224,12 +3228,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "datasetId": {
       "from": "positional",
       "name": "datasetId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -3298,12 +3302,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "datasetId": {
       "from": "positional",
       "name": "datasetId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -3373,12 +3377,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deployedModelId": {
       "from": "positional",
       "name": "deployedModelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -3437,12 +3441,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deployedModelId": {
       "from": "positional",
       "name": "deployedModelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -3501,7 +3505,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -3570,7 +3574,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -3635,12 +3639,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deployedModelId": {
       "from": "positional",
       "name": "deployedModelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -3709,12 +3713,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "shapeId": {
       "from": "positional",
       "name": "shapeId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -3785,17 +3789,17 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "shapeId": {
       "from": "positional",
       "name": "shapeId",
-      "encode": "raw"
+      "encode": "component"
      },
      "versionId": {
       "from": "positional",
       "name": "versionId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -3866,12 +3870,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "shapeId": {
       "from": "positional",
       "name": "shapeId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -3936,12 +3940,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deploymentId": {
       "from": "positional",
       "name": "deploymentId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -4007,12 +4011,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deploymentId": {
       "from": "positional",
       "name": "deploymentId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4065,7 +4069,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4134,7 +4138,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -4199,12 +4203,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deploymentId": {
       "from": "positional",
       "name": "deploymentId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4274,12 +4278,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deploymentId": {
       "from": "positional",
       "name": "deploymentId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4346,12 +4350,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "deploymentId": {
       "from": "positional",
       "name": "deploymentId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4421,12 +4425,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4485,12 +4489,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -4549,7 +4553,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4619,12 +4623,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4683,7 +4687,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -4749,12 +4753,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4822,12 +4826,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluationJobId": {
       "from": "positional",
       "name": "evaluationJobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -4886,12 +4890,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluationJobId": {
       "from": "positional",
       "name": "evaluationJobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -4950,7 +4954,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5020,12 +5024,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluationJobId": {
       "from": "positional",
       "name": "evaluationJobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5084,7 +5088,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5150,12 +5154,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluatorId": {
       "from": "positional",
       "name": "evaluatorId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5214,12 +5218,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluatorId": {
       "from": "positional",
       "name": "evaluatorId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5278,7 +5282,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5347,12 +5351,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluatorId": {
       "from": "positional",
       "name": "evaluatorId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5417,12 +5421,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluatorId": {
       "from": "positional",
       "name": "evaluatorId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5487,12 +5491,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluatorId": {
       "from": "positional",
       "name": "evaluatorId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5561,7 +5565,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5626,12 +5630,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluatorId": {
       "from": "positional",
       "name": "evaluatorId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5701,12 +5705,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "evaluatorId": {
       "from": "positional",
       "name": "evaluatorId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5815,12 +5819,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "modelId": {
       "from": "positional",
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -5879,12 +5883,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "modelId": {
       "from": "positional",
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -5943,7 +5947,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6012,12 +6016,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "modelId": {
       "from": "positional",
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -6082,12 +6086,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "modelId": {
       "from": "positional",
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6156,7 +6160,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -6221,12 +6225,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "modelId": {
       "from": "positional",
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6295,12 +6299,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "modelId": {
       "from": "positional",
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6369,12 +6373,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "modelId": {
       "from": "positional",
       "name": "modelId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -6440,12 +6444,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6504,12 +6508,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -6568,7 +6572,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "query": [
@@ -6663,7 +6667,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -6729,12 +6733,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6802,12 +6806,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6866,12 +6870,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -6930,7 +6934,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -6999,12 +7003,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7073,7 +7077,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -7139,12 +7143,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "jobId": {
       "from": "positional",
       "name": "jobId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7212,12 +7216,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "secretId": {
       "from": "positional",
       "name": "secretId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7276,12 +7280,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "secretId": {
       "from": "positional",
       "name": "secretId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -7340,7 +7344,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7409,7 +7413,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -7474,12 +7478,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "secretId": {
       "from": "positional",
       "name": "secretId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7548,14 +7552,14 @@
       "path": [
        "accountId"
       ],
-      "encode": "raw"
+      "encode": "component"
      },
      "param2": {
       "from": "field",
       "path": [
        "jobId"
       ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7624,14 +7628,14 @@
       "path": [
        "accountId"
       ],
-      "encode": "raw"
+      "encode": "component"
      },
      "param2": {
       "from": "field",
       "path": [
        "jobId"
       ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7695,7 +7699,7 @@
       "path": [
        "accountId"
       ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "query": [
@@ -7792,7 +7796,7 @@
       "path": [
        "accountId"
       ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "query": [
@@ -7907,14 +7911,14 @@
       "path": [
        "accountId"
       ],
-      "encode": "raw"
+      "encode": "component"
      },
      "param2": {
       "from": "field",
       "path": [
        "jobId"
       ],
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -7993,12 +7997,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "userId": {
       "from": "positional",
       "name": "userId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -8057,7 +8061,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -8126,7 +8130,7 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "queryRest": {
@@ -8191,12 +8195,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "userId": {
       "from": "positional",
       "name": "userId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -8265,12 +8269,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "userId": {
       "from": "positional",
       "name": "userId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -8340,12 +8344,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "batchId": {
       "from": "positional",
       "name": "batchId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [
@@ -9476,12 +9480,12 @@
      "accountId": {
       "from": "positional",
       "name": "accountId",
-      "encode": "raw"
+      "encode": "component"
      },
      "userId": {
       "from": "positional",
       "name": "userId",
-      "encode": "raw"
+      "encode": "component"
      }
     },
     "headers": [

@@ -61,7 +61,7 @@ export type ZaiCodingProvider = {
                * @see https://docs.z.ai/api-reference/llm/chat-completion
                */
               completions: {
-                (request: PostApiCodingPaasV4ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+                (request: PostApiCodingPaasV4ChatCompletionsRequest, options?: { signal?: AbortSignal }): Promise<Json>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiCodingPaasV4ChatCompletionsRequest>;
                 /** A recorded example. */
@@ -83,7 +83,7 @@ export type ZaiCodingProvider = {
              * @see https://docs.z.ai/api-reference/introduction
              */
             limit: {
-              (signal?: AbortSignal): Promise<Json>;
+              (options?: { signal?: AbortSignal }): Promise<Json>;
             };
           };
           /**
@@ -91,14 +91,14 @@ export type ZaiCodingProvider = {
            * @see https://docs.z.ai/api-reference/introduction
            */
           modelUsage: {
-            (signal?: AbortSignal): Promise<Json>;
+            (options?: { signal?: AbortSignal }): Promise<Json>;
           };
           /**
            * `GET https://api.z.ai/api/monitor/usage/tool-usage`
            * @see https://docs.z.ai/api-reference/introduction
            */
           toolUsage: {
-            (signal?: AbortSignal): Promise<Json>;
+            (options?: { signal?: AbortSignal }): Promise<Json>;
           };
         };
       };

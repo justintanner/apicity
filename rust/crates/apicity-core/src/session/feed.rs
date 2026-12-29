@@ -6,7 +6,8 @@
 use serde_json::{json, Value};
 
 use crate::encode::encode_uri_component;
-use crate::error::Result;
+use crate::error::{Error, Result};
+use crate::guard_headers::{refusal, trimmed};
 use crate::json::{js_coerce, js_join, stringify};
 use crate::request::{is_truthy, Context};
 use crate::v8_json;
@@ -109,20 +110,51 @@ fn handshake(url: String) -> Handshake {
         url,
         headers: Vec::new(),
         protocols: Vec::new(),
+        without_headers: Vec::new(),
         timeout: Value::Null,
         max_payload: MAX_PAYLOAD,
         reads_refusals: false,
     }
 }
 
-/// What to open the socket with. `options` is the function's own argument,
-/// with the client's `apiKey` and `baseURL` where the caller gave none.
-pub fn open(feed: Feed, options: &Value) -> Handshake {
+/// xAI's voice agent is signed in to with a header, which only some platforms
+/// can send.
+fn agent(address: String, token: &str) -> Result<Handshake> {
+    let bearer = format!("Bearer {token}");
+    if let Some(refused) = refusal([("Authorization", bearer.as_str())]) {
+        return Err(Error::type_error(refused));
+    }
+    let header = ("Authorization".to_string(), trimmed(&bearer).to_string());
+    Ok(Handshake {
+        headers: vec![header],
+        without_headers: vec![format!("xai-client-secret.{token}")],
+        ..handshake(address)
+    })
+}
+
+/// A session without a model signs in as OpenAI's own do.
+fn like_openai(address: String, token: &str) -> Handshake {
+    let protocols = [
+        "realtime",
+        &format!("openai-insecure-api-key.{token}"),
+        "openai-beta.realtime-v1",
+    ];
+    Handshake {
+        protocols: protocols.map(str::to_string).to_vec(),
+        ..handshake(address)
+    }
+}
+
+/// What to open the socket with, or why the package opens none. `options` is
+/// the function's own argument, with the client's `apiKey` and `baseURL` where
+/// the caller gave none.
+pub fn open(feed: Feed, options: &Value) -> Result<Handshake> {
     match feed {
         Feed::FireworksTranscription => {
             let base = text_or(options, "baseURL", "wss://audio-streaming.api.fireworks.ai");
             let query = transcription_query(options).to_text();
-            handshake(format!("{base}/v1/audio/transcriptions/streaming?{query}"))
+            let address = format!("{base}/v1/audio/transcriptions/streaming?{query}");
+            Ok(handshake(address))
         }
         Feed::XaiRealtime => {
             let base = socket_scheme(&text_or(options, "baseURL", "https://api.x.ai/v1"));
@@ -130,26 +162,12 @@ pub fn open(feed: Feed, options: &Value) -> Handshake {
             let token = own
                 .or(options.get("apiKey"))
                 .map_or("undefined".to_string(), js_coerce);
-            let Some(model) = options.get("model").filter(|model| is_truthy(Some(model))) else {
-                let key = format!("openai-insecure-api-key.{token}");
-                let protocols = [
-                    "realtime".to_string(),
-                    key,
-                    "openai-beta.realtime-v1".to_string(),
-                ];
-                let opened = handshake(format!("{base}/realtime"));
-                return Handshake {
-                    protocols: protocols.to_vec(),
-                    ..opened
-                };
+            let model = options.get("model").filter(|model| is_truthy(Some(model)));
+            let Some(model) = model.map(js_coerce) else {
+                return Ok(like_openai(format!("{base}/realtime"), &token));
             };
-            let model = encode_uri_component(&js_coerce(model));
-            let opened = handshake(format!("{base}/realtime?model={model}"));
-            let bearer = ("Authorization".to_string(), format!("Bearer {token}"));
-            Handshake {
-                headers: vec![bearer],
-                ..opened
-            }
+            let model = encode_uri_component(&model);
+            agent(format!("{base}/realtime?model={model}"), &token)
         }
     }
 }

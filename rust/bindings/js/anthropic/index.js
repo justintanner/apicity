@@ -40,6 +40,8 @@ export function createAnthropic(options = {}) {
   const f3 = e(3, ["fileId"], { plain: true, bare: true });
   const f17 = e(17, ["skillId"], { plain: true, bare: true });
   const f21 = e(21, ["skillId", "version"], { plain: true, bare: true });
+  const f6_2 = e(6, [], { plain: true });
+  const f7_2 = e(7, [], { plain: true });
   const f0 = e(0, [], { plain: true, bare: true });
   Object.assign(f6, {
     countTokens: f13,
@@ -48,12 +50,12 @@ export function createAnthropic(options = {}) {
   Object.assign(f7, {
     cancel: f8,
   });
-  Object.assign(f6, {
+  Object.assign(f6_2, {
     stream: f23,
     countTokens: f13,
-    batches: f7,
+    batches: f7_2,
   });
-  Object.assign(f7, {
+  Object.assign(f7_2, {
     list: f10,
     retrieve: f12,
     cancel: f8,
@@ -124,7 +126,7 @@ export function createAnthropic(options = {}) {
       },
     },
     v1: {
-      messages: f6,
+      messages: f6_2,
       models: {
         list: f14,
         retrieve: f15,

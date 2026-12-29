@@ -95,7 +95,7 @@ fn start_demo(provider: u64, body: Value) -> Value {
         &json!({
             "provider": provider, "endpoint": 0,
             "input": {"positional": {"id": "a b"}, "body": body},
-            "context": {"options": {"apiKey": "k"}},
+            "context": {"options": {"apiKey": "key-1"}},
         }),
     )
 }
@@ -109,9 +109,9 @@ fn a_call_goes_out_and_its_answer_comes_back() {
         json!({
             "method": "POST",
             "url": "https://demo.example/v1/things/a%20b",
-            "headers": [["authorization", "Bearer k"], ["content-type", "application/json"]],
+            "headers": [["authorization", "Bearer key-1"], ["content-type", "application/json"]],
             "body": {"kind": "text", "text": "{\"n\":1}"},
-            "timer": {"ms": 30000.0, "whole": false, "shared": false},
+            "timer": {"ms": 30000.0, "whole": false, "shared": false, "yields": false},
         })
     );
     let call = started["call"].as_u64().expect("a call number") as u32;
@@ -239,7 +239,7 @@ fn a_request_without_an_answer_is_worded_as_the_package_does() {
 #[test]
 fn the_key_is_taken_out_of_what_fetch_says() {
     let lost = silent_demo(json!({
-        "silence": "lost", "name": "TypeError", "message": "Bearer k is no header",
+        "silence": "lost", "name": "TypeError", "message": "Bearer key-1 is no header",
     }));
     let words = "Demo request failed: TypeError: Bearer [REDACTED] is no header";
     assert_eq!(

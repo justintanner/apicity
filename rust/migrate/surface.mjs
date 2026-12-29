@@ -19,6 +19,10 @@
 //               {index: [name…], zod: [name…]}
 //   forms       the functions that hand `fetch` a form as `URLSearchParams`:
 //               ["METHOD dotPath"…]
+//   signals     the functions that take their caller's signal inside an
+//               object behind the request, `inOptions`, and those that end
+//               with the reason their caller gives, `withReason`:
+//               {inOptions: ["METHOD dotPath"…], withReason: […]}
 //   beside      the functions it exports that the runtime of the bindings
 //               has, each with its own name in the package
 //   others      what makes a client of its own, and the options it needs
@@ -28,10 +32,11 @@
 //
 //   node rust/migrate/surface.mjs [provider…]
 //
-// It needs what `extract.mjs` wrote.
-import { callerOf, forEachProvider } from "./lib/again.mjs";
+// It needs what `extract.mjs` and `silence.mjs` wrote.
+import { callerOf, forEachProvider, readJson } from "./lib/again.mjs";
 import { makeResponse } from "./lib/capture.mjs";
 import { IN_THE_RUNTIME } from "./lib/helpers.mjs";
+import { REASON } from "./lib/silence.mjs";
 import {
   loadModule,
   nodeAt,
@@ -43,6 +48,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
+const RAW = path.join(REPO, "rust/spec/raw");
 const SPEC = process.env.APICITY_SPEC_OUT ?? path.join(REPO, "rust/spec");
 const OUT = path.join(SPEC, "surface");
 /** How long a call may take that waits before its next request. */
@@ -156,10 +162,34 @@ async function requestFactsOf(provider) {
       forms.add(`${endpoint.method} ${endpoint.dotPath}`);
     };
     for (const probe of tellingProbes(endpoint)) {
-      await watch(callerOf(provider, endpoint, probe)(false), note);
+      await watch(callerOf(provider, endpoint, probe)(), note);
     }
   }
   return { ...headings.toJSON(), forms: [...forms] };
+}
+
+// ---------------------------------------------------------------------------
+// Signals
+// ---------------------------------------------------------------------------
+
+/** Whether each request that is ended for a reason ends the call with it. */
+function passesReason({ dotPath, steps, stream }) {
+  const seen = [...steps, stream].filter((one) => one?.told !== undefined);
+  const passes = seen.map(({ told }) => JSON.stringify(told).includes(REASON));
+  if (new Set(passes).size > 1) {
+    throw new Error(`${dotPath}: what becomes of its caller's reason?`);
+  }
+  return passes[0] === true;
+}
+
+function signalsOf(name) {
+  const said = readJson(path.join(RAW, "silence", `${name}.json`));
+  const keysOf = (endpoints) =>
+    endpoints.map(({ method, dotPath }) => `${method} ${dotPath}`);
+  return {
+    inOptions: keysOf(said.filter(({ signal }) => signal === "option")),
+    withReason: keysOf(said.filter(passesReason)),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -413,6 +443,7 @@ async function surfaceOf(provider) {
     errors,
     constants,
     lazy: lazyOf(client, endpoints),
+    signals: signalsOf(name),
     callbacks: CALLBACKS[name] ?? {},
     members: plainMembers(client),
     exports,

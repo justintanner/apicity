@@ -113,7 +113,7 @@ export function createOpenLigaDB(options = {}) {
 /** Another client of the package, with options of its own. */
 export function createOpenLigaDBRequest(options = {}) {
   const e = createClient(PROVIDER, options);
-  const f23 = e(23, [], { random: true, ownSignal: true });
+  const f23 = e(23, [], { random: true, signalIn: "request" });
   return f23;
 }
 

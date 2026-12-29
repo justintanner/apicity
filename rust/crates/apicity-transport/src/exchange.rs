@@ -308,6 +308,7 @@ mod tests {
             ms,
             whole: false,
             shared,
+            yields: false,
         };
         SendPlan::new(Some(timer), Duration::from_secs(2)).timeout
     }

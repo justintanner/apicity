@@ -42,3 +42,23 @@ export async function signedPairs({ signer }, { asked, headers }) {
   const signed = await signer(asked);
   return headers.map(([name, field]) => [name, String(signed[field])]);
 }
+
+/** What `fetch` takes off both ends of a value, and what it refuses inside. */
+const OUTER_WHITESPACE = /^[\t\n\r ]+|[\t\n\r ]+$/g;
+const LINE_BREAK_OR_NUL = /[\0\r\n]/;
+
+/**
+ * Raise what the package says of a signed header that HTTP does not allow,
+ * where `fetch` would quote its value. The core looks at all other headers.
+ */
+export function refuseBroken({ headings }, signed) {
+  const refused = signed.find(([, value]) =>
+    LINE_BREAK_OR_NUL.test(value.replace(OUTER_WHITESPACE, ""))
+  );
+  if (refused === undefined) return;
+  const name = headings.names[refused[0]] ?? refused[0];
+  throw new TypeError(
+    `The ${name} header was not sent: its value has a line break or NUL ` +
+      "character inside, which HTTP does not allow"
+  );
+}

@@ -8,6 +8,9 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization"
+ ],
  "readsEnv": true,
  "tree": [
   {
@@ -362,6 +365,7 @@
  "silences": [
   {
    "timeoutMs": 30000,
+   "zeroIsNone": true,
    "lost": {
     "name": "ZaiCodingError",
     "message": "Failed to reach {url}: {reason}",
@@ -375,6 +379,12 @@
    "failed": {
     "name": "ZaiCodingError",
     "message": "HTTP {status}: {statusText}"
+   },
+   "yields": true,
+   "stopped": {
+    "name": "ZaiCodingError",
+    "message": "Failed to reach {url}: {reason}",
+    "body": {}
    }
   }
  ],

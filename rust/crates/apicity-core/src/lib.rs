@@ -14,6 +14,7 @@ pub mod drivers;
 pub mod encode;
 pub mod error;
 mod faults;
+mod guard_headers;
 mod headers;
 pub mod helpers;
 pub mod json;

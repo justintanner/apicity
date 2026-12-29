@@ -5,8 +5,9 @@
 //! JavaScript `URL` makes of that text decides where the request goes (a
 //! bucket name the setter rejects leaves the host alone), so the rules are
 //! reproduced here: percent-decoding, lower-casing, the forbidden code
-//! points, and the IPv4 and IPv6 forms. A name that is not all ASCII goes
-//! through the `url` crate, which has the IDNA tables.
+//! points, and the IPv4 and IPv6 forms. A name that is not all ASCII, or has
+//! a label in punycode, goes through the `url` crate, which has the IDNA
+//! tables.
 
 use crate::encode::percent_decode;
 
@@ -297,6 +298,15 @@ fn parse_bracketed(input: &str) -> Option<String> {
     Some(format!("[{}]", serialize_ipv6(&parse_ipv6(inner)?)))
 }
 
+/// Whether a label of `domain` is in punycode, or says it is.
+fn has_punycode(domain: &str) -> bool {
+    let is_punycode = |label: &str| {
+        let start = label.as_bytes().get(..4);
+        start.is_some_and(|start| start.eq_ignore_ascii_case(b"xn--"))
+    };
+    domain.split('.').any(is_punycode)
+}
+
 /// The host of an `http(s)` URL, serialized the way `url.hostname` reads
 /// back; `None` when the URL Standard rejects it.
 pub fn parse_host(input: &str) -> Option<String> {
@@ -309,7 +319,7 @@ pub fn parse_host(input: &str) -> Option<String> {
     if decoded.contains(char::REPLACEMENT_CHARACTER) {
         return None;
     }
-    if !decoded.is_ascii() {
+    if !decoded.is_ascii() || has_punycode(&decoded) {
         return url::Host::parse(input).ok().map(|host| host.to_string());
     }
     let domain = decoded.to_ascii_lowercase();
@@ -331,7 +341,7 @@ mod tests {
     /// `None` where the setter left `x` in place.
     #[test]
     fn domains_follow_the_hostname_setter() {
-        let cases: [(&str, Option<&str>); 22] = [
+        let cases: [(&str, Option<&str>); 28] = [
             ("A_B", Some("a_b")),
             ("a%41b", Some("aab")),
             ("a..b", Some("a..b")),
@@ -340,6 +350,12 @@ mod tests {
             ("a!\"$&'()*+,-.;=_`{}~b", Some("a!\"$&'()*+,-.;=_`{}~b")),
             ("xn--bcher-kva", Some("xn--bcher-kva")),
             ("XN--BCHER-KVA", Some("xn--bcher-kva")),
+            ("a.xn--bcher-kva.example", Some("a.xn--bcher-kva.example")),
+            ("xn--a", None),
+            ("xn--", None),
+            ("a.xn--a.example", None),
+            ("xn--bcher-kva.xn--$", None),
+            ("axn--a", Some("axn--a")),
             ("a b", None),
             ("a%zz", None),
             ("a%2Fb", None),

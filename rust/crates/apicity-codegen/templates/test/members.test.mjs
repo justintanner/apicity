@@ -2,6 +2,7 @@
 //
 // What hangs off a client's functions behaves like any other member: it can
 // be listed, copied and replaced, and a pay gate around the client keeps it.
+// The schema among it sees what JSON would leave out.
 //
 //   node rust/bindings/js/test/members.test.mjs
 import "../../../migrate/lib/clean-env.mjs";
@@ -9,7 +10,10 @@ import "../../../migrate/lib/clean-env.mjs";
 import assert from "node:assert/strict";
 
 import { withPaidGate } from "../cost/index.js";
-import { createKie } from "../kie/index.js";
+import {
+  BytedanceSeedAudio15TextToAudioInputSchema as SpeechSchema,
+  createKie,
+} from "../kie/index.js";
 import { createOpenAi } from "../openai/index.js";
 
 const chatOf = (client) => client.post.v1.chat.completions;
@@ -42,6 +46,31 @@ function aPayGateKeepsThem() {
   );
 }
 
-const checks = [membersAreListed, membersCanBeReplaced, aPayGateKeepsThem];
+/** What the schema says about a request with these fields besides a prompt. */
+function saidOf(fields) {
+  const prompt = 'He says: "Hello."';
+  const { error } = SpeechSchema.safeParse({ prompt, ...fields });
+  return error?.issues.map(({ message }) => message) ?? [];
+}
+
+function aSchemaSeesWhatJsonLeavesOut() {
+  assert.deepEqual(saidOf({ output_format: undefined }), []);
+  assert.deepEqual(saidOf({ video_url: undefined }), [
+    'Unrecognized key: "video_url"',
+  ]);
+  assert.deepEqual(saidOf({ prompt: undefined }), [
+    "Invalid input: expected string, received undefined",
+  ]);
+  assert.deepEqual(saidOf({ prompt: Number.NaN }), [
+    "Invalid input: expected string, received NaN",
+  ]);
+}
+
+const checks = [
+  membersAreListed,
+  membersCanBeReplaced,
+  aPayGateKeepsThem,
+  aSchemaSeesWhatJsonLeavesOut,
+];
 for (const check of checks) check();
 console.log(`members: ${checks.length} passed, 0 failed`);

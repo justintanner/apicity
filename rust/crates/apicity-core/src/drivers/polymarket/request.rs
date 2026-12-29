@@ -149,15 +149,16 @@ mod tests {
         );
     }
 
-    /// The headers are made before the request, so a header `fetch` refuses
+    /// The headers are made before the request, so one that cannot be sent
     /// fails the request, while a missing secret fails before it.
     #[test]
-    fn a_header_fetch_refuses_is_a_failed_request() {
+    fn a_header_that_cannot_be_sent_is_a_failed_request() {
         let options = probe_options_with(json!({"clobApiPassphrase": "p\nq"}));
         let error = signed(&context(options), "GET", ORDER_URL.to_string(), None).unwrap_err();
         assert_eq!(
             error.message,
-            "Polymarket request failed: TypeError: Headers.append: \"p\nq\" is an invalid header value."
+            "Polymarket request failed: TypeError: The POLY_PASSPHRASE header was not sent: its \
+             value has a line break or NUL character inside, which HTTP does not allow"
         );
         assert_eq!(error.status, Some(500));
     }

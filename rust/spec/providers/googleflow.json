@@ -8,6 +8,10 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "v1",

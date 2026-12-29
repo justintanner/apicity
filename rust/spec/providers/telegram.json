@@ -8,6 +8,7 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "hidesKey": "failures",
  "tree": [
   {
    "path": "approveSuggestedPost",
@@ -2010,6 +2011,10 @@
      "errorMessage": [
       "i",
       "#3"
+     ],
+     "orTextOrNull": [
+      "i",
+      "#4"
      ]
     },
     "code": [
@@ -2018,36 +2023,8 @@
       [
        "e",
        [
-        "po",
-        [
-         [
-          "k",
-          "status",
-          [
-           "i",
-           "status"
-          ],
-          null
-         ],
-         [
-          "k",
-          "isJson",
-          [
-           "i",
-           "isJson"
-          ],
-          null
-         ],
-         [
-          "k",
-          "body",
-          [
-           "i",
-           "json"
-          ],
-          null
-         ]
-        ]
+        "i",
+        "answer"
        ],
        null
       ]
@@ -2056,51 +2033,29 @@
       "blk",
       [
        [
-        "if",
+        "var",
         [
-         "&&",
-         [
-          "!",
-          [
-           "i",
-           "isJson"
-          ]
-         ],
-         [
-          "bin",
-          "!==",
-          [
-           "i",
-           "status"
-          ],
-          304
-         ]
-        ],
-        [
-         "blk",
          [
           [
-           "ret",
+           "po",
            [
-            "()",
             [
-             "i",
-             "TelegramError"
-            ],
-            [
+             "k",
+             "status",
              [
-              "bin",
-              "+",
-              "Telegram request failed: TypeError: Body is unusable: ",
-              "Body has already been read"
+              "i",
+              "status"
              ],
-             500
+             null
             ]
            ]
+          ],
+          [
+           "i",
+           "answer"
           ]
          ]
-        ],
-        null
+        ]
        ],
        [
         "var",
@@ -2111,16 +2066,17 @@
            "body"
           ],
           [
-           "?:",
+           "()",
            [
             "i",
-            "isJson"
+            "orTextOrNull"
            ],
            [
-            "i",
-            "json"
-           ],
-           ""
+            [
+             "i",
+             "answer"
+            ]
+           ]
           ]
          ]
         ]
@@ -2580,6 +2536,83 @@
       ]
      ]
     ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "?:",
+        [
+         "bin",
+         "===",
+         [
+          "i",
+          "text"
+         ],
+         ""
+        ],
+        [
+         "null"
+        ],
+        [
+         "i",
+         "text"
+        ]
+       ]
+      ]
+     ]
+    ]
    }
   ],
   "values": []
@@ -2603,15 +2636,15 @@
  "refusals": [
   {
    "name": "ZodError",
+   "message": "{json}"
+  },
+  {
+   "name": "ZodError",
    "message": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"botToken\"\n    ],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]"
   },
   {
    "name": "ZodError",
    "message": "[\n  {\n    \"origin\": \"string\",\n    \"code\": \"too_small\",\n    \"minimum\": 1,\n    \"inclusive\": true,\n    \"path\": [\n      \"botToken\"\n    ],\n    \"message\": \"Too small: expected string to have >=1 characters\"\n  }\n]"
-  },
-  {
-   "name": "ZodError",
-   "message": "{json}"
   }
  ],
  "silences": [
@@ -2630,12 +2663,7 @@
     "status": 500,
     "body": null
    },
-   "failed": {
-    "name": "TelegramError",
-    "body": null,
-    "message": "Telegram request failed: TypeError: Body is unusable: Body has already been read",
-    "status": 500
-   },
+   "yields": true,
    "stopped": {
     "name": "TelegramError",
     "message": "Telegram request failed: {error}",
@@ -2702,15 +2730,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -2771,15 +2804,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -2838,15 +2876,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -2905,15 +2948,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -2974,15 +3022,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3041,15 +3094,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3108,15 +3166,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3175,15 +3238,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3244,15 +3312,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3311,15 +3384,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3380,15 +3458,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3447,15 +3530,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3514,15 +3602,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3581,15 +3674,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3650,15 +3748,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3717,15 +3820,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3784,15 +3892,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3853,15 +3966,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3922,15 +4040,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -3989,15 +4112,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4056,15 +4184,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4123,15 +4256,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4192,15 +4330,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4261,15 +4404,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4328,15 +4476,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4395,15 +4548,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4464,15 +4622,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4533,15 +4696,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4602,15 +4770,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4671,15 +4844,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4738,15 +4916,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4805,15 +4988,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4872,15 +5060,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -4939,15 +5132,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5008,15 +5206,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5077,15 +5280,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5146,15 +5354,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5215,15 +5428,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5284,15 +5502,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5353,15 +5576,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5420,15 +5648,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5489,15 +5722,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5556,15 +5794,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5625,15 +5868,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5694,15 +5942,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5761,15 +6014,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5830,15 +6088,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5897,15 +6160,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -5966,15 +6234,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6035,15 +6308,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6104,15 +6382,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6171,15 +6454,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6238,15 +6526,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6305,15 +6598,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6374,15 +6672,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6443,15 +6746,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6512,15 +6820,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6579,15 +6892,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6648,15 +6966,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6717,15 +7040,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6786,15 +7114,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6855,15 +7188,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6924,15 +7262,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -6993,15 +7336,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7060,15 +7408,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7127,15 +7480,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7196,15 +7554,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7265,15 +7628,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7334,15 +7702,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7401,15 +7774,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7470,15 +7848,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7539,15 +7922,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7606,15 +7994,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7675,15 +8068,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7744,15 +8142,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7811,15 +8214,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7878,15 +8286,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -7947,15 +8360,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8014,21 +8432,27 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
     "ok": "json",
     "errors": 0
-   }
+   },
+   "heldBy": "timeout"
   },
   {
    "provider": "telegram",
@@ -8081,15 +8505,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8150,15 +8579,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8219,15 +8653,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8286,15 +8725,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8355,15 +8799,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8422,15 +8871,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8489,15 +8943,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8556,15 +9015,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8625,15 +9089,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8692,15 +9161,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8759,15 +9233,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8828,15 +9307,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8895,15 +9379,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -8962,15 +9451,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9031,15 +9525,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9100,15 +9599,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9167,15 +9671,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9234,15 +9743,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9303,15 +9817,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9372,15 +9891,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9441,15 +9965,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9508,15 +10037,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9575,15 +10109,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9642,15 +10181,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9711,15 +10255,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9778,15 +10327,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9845,15 +10399,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9914,15 +10473,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -9981,15 +10545,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10050,15 +10619,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10119,15 +10693,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10189,15 +10768,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10258,15 +10842,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10327,15 +10916,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10394,15 +10988,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10463,15 +11062,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10532,15 +11136,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10601,15 +11210,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10670,15 +11284,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10737,15 +11356,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10804,15 +11428,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10873,15 +11502,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -10951,15 +11585,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11020,15 +11659,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11089,15 +11733,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11158,15 +11807,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11227,15 +11881,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11294,15 +11953,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11363,15 +12027,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11432,15 +12101,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11499,15 +12173,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11568,15 +12247,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11635,15 +12319,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11704,15 +12393,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11773,15 +12467,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11842,15 +12541,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11909,15 +12613,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -11978,15 +12687,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12047,15 +12761,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12116,15 +12835,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12185,15 +12909,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12252,15 +12981,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12321,15 +13055,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12390,15 +13129,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12459,15 +13203,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12526,15 +13275,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12595,15 +13349,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12662,15 +13421,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12731,15 +13495,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12798,15 +13567,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12865,15 +13639,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -12934,15 +13713,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13001,15 +13785,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13068,15 +13857,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13135,15 +13929,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13204,15 +14003,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13271,15 +14075,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13338,15 +14147,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13405,15 +14219,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13474,15 +14293,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13541,15 +14365,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13608,15 +14437,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13677,15 +14511,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13744,15 +14583,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13811,15 +14655,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13883,15 +14732,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -13950,15 +14804,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14019,15 +14878,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14088,15 +14952,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14155,15 +15024,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14224,15 +15098,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14293,15 +15172,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14362,15 +15246,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14429,15 +15318,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14498,15 +15392,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14565,15 +15464,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14632,15 +15536,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14699,15 +15608,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14768,15 +15682,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14837,15 +15756,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {
@@ -14906,15 +15830,20 @@
    "transport": "http",
    "refuses": [
     {
+     "cause": "badOptions",
+     "check": "TelegramOptionsSchema",
+     "error": 0
+    },
+    {
      "cause": "noCredential",
-     "error": 0,
-     "blank": 1
+     "error": 1,
+     "blank": 2
     },
     {
      "cause": "invalid",
      "absentIsEmpty": true,
      "parses": true,
-     "error": 2
+     "error": 0
     }
    ],
    "response": {

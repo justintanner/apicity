@@ -139,6 +139,13 @@ export const OpenAiImageComplexitySchema = z.enum(["low", "medium", "high"]);
 export const OpenAiImageEditRequestSchema = z.object({
   image: z.union([blobSchema, z.array(blobSchema)]),
   prompt: z.string().min(1),
+  encrypted_edit_state: z
+    .string()
+    .max(33_555_456)
+    .optional()
+    .describe(
+      "Send the latest image first and pass its encrypted_edit_state unchanged. Request one PNG, JPEG or WebP (n = 1) without streaming, partial images, a mask or markup. Keep the same organization, project and region across turns."
+    ),
   mask: blobSchema.optional(),
   markup: blobSchema.optional(),
   model: z.string().optional(),

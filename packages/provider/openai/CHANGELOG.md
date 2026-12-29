@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Continue a multi-turn edit by passing `data[0].encrypted_edit_state` from `v1.images.edits` or `v1.images.generations` back to `v1.images.edits` with the matching image first. The multipart field accepts up to 33,555,456 characters. Request one PNG, JPEG or WebP per turn without streaming, partial images, masks or markup. Follow-up edits use additional input tokens (ac-p2vf6u).
+
 - GPT-Live-1.2 on `post.v1.live.sessions` and `ws.v1.live.sessions`: `OpenAiLiveModelSchema` lists `gpt-live-1.2` (live camera input from an H.264 video section in the WebRTC offer), the Live session config adds `speech_eagerness` (exports `OpenAiLiveSpeechEagernessSchema` and `OpenAiLiveSpeechEagerness`), and `OpenAiLiveResponsesDelegationConfigSchema` adds `include_input_audio` (ac-wwutzx).
 
 - Export `OpenAiResponseReasoningEffortSchema` / `OpenAiResponseReasoningEffort` and widen `OpenAiResponseReasoningSchema.effort` (used by `v1.responses`, `v1.responses.inputTokens`, and `OpenAiResponseResponseReasoning`) from `"low" | "medium" | "high"` to OpenAI's documented Responses API enum `"none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max"` (read 2026-12-13; `gpt-6.3-astra` supports `low`, `medium`, `high`, `xhigh`, and `max`) (ac-r1mtqc).
@@ -28,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** `OpenAiResponseOutputItem` gains `OpenAiResponseReasoningItem` (`type: "reasoning"`: `id`, `summary`, and optional `content`, `encrypted_content` and `status`), so `v1.responses` output, the input-items list `data` and the compact `output` type the reasoning items the API already returns. There is no runtime change. The committed o4-mini recording holds one, and 205 of the 210 `v1.responses` calls in the videobook capture corpus held 230 (204 of 204 on gpt-5.6-sol), each with `encrypted_content` and none with `status`. Code that treated the union as four kinds stops compiling: a `switch (item.type)` that ends in a `never` check, a final `else` that assumes `file_search_call`, a table keyed by `OpenAiResponseOutputItem["type"]`, an assignment to your own union of the four item types, and `item.status` read before narrowing (now possibly `undefined`). Each of those already mishandled a reasoning item at runtime. Migration: add a `"reasoning"` case or a `default` branch, and narrow on `item.type` before reading `status`. The API documents more item kinds than apicity models, so keep the `default` branch (ac-puf914).
 
 ### Fixed
+
+- `v1.images.edits` sends arrays as ordered `image[]` multipart fields, fixing the HTTP 400 `duplicate_parameter` error for multiple inputs. A single file still uses `image` (ac-p2vf6u).
 
 - Finished and failed requests now remove their abort listener from the caller's `AbortSignal` in `finally`. Before, `attachAbortHandler` registered an anonymous listener that was never detached, so reusing one long-lived `AbortSignal` accumulated one listener and `AbortController` closure per call (ac-nr4d2c).
 

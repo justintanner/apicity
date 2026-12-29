@@ -856,6 +856,15 @@ const FIREWORKS_AUDIO_BATCH_STATE = [
  */
 export const ENDPOINT_NOTES = new Map([
   [
+    "xai\tv1.videos.generations.imageToVideo\tPOST",
+    [
+      "Once xAI returns a `request_id`, `withRetry` will never start another",
+      "video for this call. The helper retries transient status reads after",
+      "`pollIntervalMs`. Each read counts toward `maxPolls`. The helper throws",
+      "the last error after three consecutive failures or a failed final read.",
+    ].join(" "),
+  ],
+  [
     "wavespeed\tapi.v3.bytedance.seedreamV5p5.edit\tPOST",
     "The `resolution` defaults to `1k`. Each edit has a base price of $0.020 at `1k` or `1.5k`, $0.035 at `2k`, or $0.079 at `3k`. Each input image adds $0.008.",
   ],

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **bach** now replays successful text-to-video and image-only reference-to-video tasks at 480p. The tests verify that `@apicity/cost` matches the billed output for both clips ($0.15 for 5 seconds and $0.12 for 4 seconds) (ac-z7np5j).
+
 - **bach**: `api.vdr.batchUpload.commit` (`POST https://api-gen-na.bach.art/api/vdr/batch-upload/commit`) uploads images, videos or audio for free and answers with a `batch_id`. Send public URLs or Base64 data as JSON, or local files with an optional list of URLs or Base64 data in the same batch. `@apicity/cost` lists the call as free (ac-k6phks).
 
 - **kie**: Suno Speech text-to-speech, `ai-music-api/speech` on `api.v1.jobs.createTask`. A required camelCase `customMode` switches between Simple (`false`, `prompt` 1–3,000 trimmed characters) and Advanced (`true`, `script` 1–5,000 trimmed characters plus optional `tone`, integer `variety` `0`–`4`, case-insensitive `vocalGender` `"f"`/`"m"`, and `backgroundMusic`), with optional `input.model` (`V6_MINI` default, `V6`, `V6_WILD`, `V6_1`, `V6_1_WILD`), rejecting mode mixing and snake_case music fields before transport. `@apicity/cost` prices it at a flat 12 credits ($0.06) per request across both modes and all five versions, and maps the `"Suno, Generate Speech"` feed row specifically to `ai-music-api/speech`. The recorded minimal call (`customMode: true`, `script: "Hello."`, default `V6_MINI`) returned two MP3 tracks (14.4 s and 19.16 s) in 20 s and billed 12 credits ($0.06) (ac-3dxy1s).

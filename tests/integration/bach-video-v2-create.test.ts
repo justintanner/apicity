@@ -1,7 +1,7 @@
 import { appendFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, assert, describe, expect, it } from "vitest";
 
 import {
   BachError,
@@ -9,19 +9,24 @@ import {
   type BachVideoTaskResponse,
   type BachVideoV2Request,
 } from "@apicity/bach";
+import { computeEstimate } from "@apicity/cost";
 import {
   lastExchangeWasLive,
   setupPolly,
   teardownPolly,
   type PollyContext,
 } from "../harness";
-import { stillClipPrompt, stillUrl } from "../street-scene-helpers";
+import {
+  stillClipPrompt,
+  stillUrl,
+  textClipPrompt,
+} from "../street-scene-helpers";
 
 // A video from a street still (ac-netblw): the soi's still is the first
 // frame, so the man, the street and the monitor lizards are in the picture
 // before the prompt starts, and the prompt is the soi's wordless beat. `i2v`
 // takes no aspect ratio: the clip keeps the still's 4:5 frame.
-const I2V_PAYLOAD: BachVideoV2Request = {
+const I2V_PAYLOAD = {
   model_name: "Bach-1.0-Pro",
   input: {
     task: "i2v",
@@ -30,7 +35,34 @@ const I2V_PAYLOAD: BachVideoV2Request = {
     resolution: "480p",
     image_url: stillUrl("soiWires"),
   },
-};
+} satisfies BachVideoV2Request;
+
+const T2V_PAYLOAD = {
+  model_name: "Bach-1.0-Pro",
+  input: {
+    task: "t2v",
+    prompt: textClipPrompt("floodStreet"),
+    duration: 5,
+    resolution: "480p",
+    aspect_ratio: "9:16",
+  },
+} satisfies BachVideoV2Request;
+
+// Bach numbers images in reference_inputs from @Image1. The street still
+// supplies the only reference, so only output seconds are billed.
+const R2V_PAYLOAD = {
+  model_name: "Bach-1.0-Pro",
+  input: {
+    task: "r2v",
+    prompt: stillClipPrompt("floodSoi", { still: "@Image1" }),
+    duration: 4,
+    resolution: "480p",
+    aspect_ratio: "9:16",
+    reference_inputs: [{ type: "image", url: stillUrl("floodSoi") }],
+  },
+} satisfies BachVideoV2Request;
+
+const BACH_480P_USD_PER_SECOND = 0.03;
 
 const LIVE_WINDOW_MS = 20 * 60_000;
 const LIVE_POLL_INTERVAL_MS = 10_000;
@@ -71,20 +103,37 @@ describe("bach api.vdr.video.v2 integration", () => {
     });
   });
 
-  it(
-    "creates a 5 s 480p Bach 1.0 Pro image-to-video task and polls to completion",
-    async () => {
-      const recording = "bach/video-v2-i2v";
-      ctx = setupPolly(recording);
+  it.each([
+    {
+      mode: "image-to-video",
+      setup: () => setupPolly("bach/video-v2-i2v"),
+      payload: I2V_PAYLOAD,
+    },
+    {
+      mode: "text-to-video",
+      setup: () => setupPolly("bach/video-v2-t2v"),
+      payload: T2V_PAYLOAD,
+    },
+    {
+      mode: "reference-to-video",
+      setup: () => setupPolly("bach/video-v2-r2v"),
+      payload: R2V_PAYLOAD,
+    },
+  ])(
+    "creates a $payload.input.duration s 480p Bach 1.0 Pro $mode task and polls to completion",
+    { timeout: TEST_TIMEOUT_MS },
+    async ({ setup, payload }) => {
+      ctx = setup();
+      const recording = ctx.polly.recordingName;
       const bach = createBach({
         apiKey: process.env.BACH_API_KEY ?? "bach-test-key",
       });
 
-      expect(bach.api.vdr.video.v2.schema.safeParse(I2V_PAYLOAD).success).toBe(
+      expect(bach.api.vdr.video.v2.schema.safeParse(payload).success).toBe(
         true
       );
 
-      const created = await bach.api.vdr.video.v2(I2V_PAYLOAD);
+      const created = await bach.api.vdr.video.v2(payload);
       let live = lastExchangeWasLive(recording);
       if (live) {
         appendFileSync(
@@ -93,7 +142,8 @@ describe("bach api.vdr.video.v2 integration", () => {
           JSON.stringify({
             utc: new Date().toISOString(),
             recording,
-            model_name: I2V_PAYLOAD.model_name,
+            model_name: payload.model_name,
+            task: payload.input.task,
             task_id: created.data.task_id,
             status: created.data.status,
           }) + "\n"
@@ -135,13 +185,21 @@ describe("bach api.vdr.video.v2 integration", () => {
       expect(created.data.status).toBe("TASK_PENDING");
       expect(created.data.created_at).toBeGreaterThan(0);
 
-      expect(task).toBeDefined();
-      expect(task!.code).toBe(200);
-      expect(task!.data.task_id).toBe(created.data.task_id);
-      expect(task!.data.status).toBe("TASK_SUCCEEDED");
-      expect(task!.data.video_url).toMatch(/^https:\/\//);
-      expect(task!.data.usage).toMatchObject({ video_output: 5 });
-    },
-    TEST_TIMEOUT_MS
+      assert.isDefined(task);
+      expect(task.code).toBe(200);
+      expect(task.data.task_id).toBe(created.data.task_id);
+      expect(task.data.status).toBe("TASK_SUCCEEDED");
+      expect(task.data.video_url).toMatch(/^https:\/\//);
+
+      assert.isDefined(task.data.usage);
+      const billedSeconds = task.data.usage.video_output;
+      expect(billedSeconds).toBe(payload.input.duration);
+      const estimate = computeEstimate({ provider: "bach", payload });
+      expect(estimate.warnings).toEqual([]);
+      expect(estimate.usd).toBeCloseTo(
+        billedSeconds * BACH_480P_USD_PER_SECOND,
+        9
+      );
+    }
   );
 });

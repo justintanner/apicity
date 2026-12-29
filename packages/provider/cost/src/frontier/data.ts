@@ -1791,7 +1791,14 @@ export const FRONTIER = {
         creator: "Video Rebirth",
         score: 1209,
         elo: 1209,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "bach",
+            dotPath: "api.vdr.video.v2",
+            modelId: "Bach-1.0-Pro",
+            note: 'Set input.task to "r2v" and input.task_mode to "edit" with exactly one 5-16 s video in input.reference_inputs. Output follows the video\'s length and aspect ratio. Bach bills both videos at the output resolution\'s rate. Pass the video length as costHints.inputDurationSeconds for estimates.',
+          },
+        ],
       },
       {
         rank: 6,

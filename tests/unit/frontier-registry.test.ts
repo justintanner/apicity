@@ -1308,6 +1308,23 @@ function liveRegistry() {
     if (type === "t2v" || type === "v2v" || type === "r2v") {
       if (entry.modelId === undefined) return false;
       if (
+        type === "v2v" &&
+        entry.provider === "bach" &&
+        entry.dotPath === "api.vdr.video.v2"
+      ) {
+        return BachVideoV2RequestSchema.safeParse({
+          model_name: entry.modelId,
+          input: {
+            task: "r2v",
+            task_mode: "edit",
+            prompt: "Edit @Video1.",
+            reference_inputs: [
+              { type: "video", url: "https://example.com/ref.mp4" },
+            ],
+          },
+        }).success;
+      }
+      if (
         entry.provider === "kie" &&
         entry.dotPath === "api.v1.jobs.createTask"
       ) {

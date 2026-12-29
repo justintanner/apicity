@@ -1,4 +1,5 @@
-import { asNumber, asObject, asString } from "./helpers";
+import type { CostHints } from "../types";
+import { asNumber, asObject, asString, hintInputSeconds } from "./helpers";
 import type { ModelPricing, PerUnitPricing } from "./types";
 
 // Bach (Video Rebirth) published rates, read 2026-12-27 from
@@ -6,9 +7,8 @@ import type { ModelPricing, PerUnitPricing } from "./types";
 // 480p $0.03/s, 1080p $0.12/s, 4k $0.24/s across all three model ids
 // (`Bach-1.0-Pro`, `Bach-1.0-Pro-Ads`, `Bach-1.0-Pro-Film`).
 //
-// Reference images and audio are free. Reference videos and `task_mode: "edit"`
-// also bill the reference video's duration; those fail closed here until
-// reference-video pricing lands in V3 (ac-09i979).
+// Reference images and audio are free. The same rate applies to input and
+// output video. An edit renders the length of its single reference video.
 
 const SOURCE = {
   url: "https://www.bach.art/api/docs/pricing",
@@ -26,7 +26,10 @@ interface BachParsedUnits {
   problem?: string;
 }
 
-function parseBachUnits(payload: Record<string, unknown>): BachParsedUnits {
+function parseBachUnits(
+  payload: Record<string, unknown>,
+  hints?: CostHints
+): BachParsedUnits {
   const input = asObject(payload.input);
   if (!input) {
     return { problem: "bach: payload.input object is required" };
@@ -42,18 +45,13 @@ function parseBachUnits(payload: Record<string, unknown>): BachParsedUnits {
 
   const rawTaskMode = input.task_mode;
   const taskMode = rawTaskMode === undefined ? "auto" : asString(rawTaskMode);
-  if (taskMode === "edit") {
-    return {
-      problem:
-        'bach: task_mode "edit" bills reference video duration as well as output duration and is not priced yet',
-    };
-  }
-  if (taskMode !== "auto") {
+  if (taskMode !== "auto" && taskMode !== "edit") {
     return {
       problem: `bach: unrecognized input.task_mode '${String(rawTaskMode)}'`,
     };
   }
 
+  let videos = 0;
   if (input.reference_inputs !== undefined) {
     if (!Array.isArray(input.reference_inputs)) {
       return { problem: "bach: input.reference_inputs must be an array" };
@@ -68,12 +66,8 @@ function parseBachUnits(payload: Record<string, unknown>): BachParsedUnits {
       }
       const refType = asString(ref.type);
       if (refType === "video") {
-        return {
-          problem:
-            "bach: requests with a reference video in input.reference_inputs bill reference video duration as well as output duration and are not priced yet",
-        };
-      }
-      if (refType === "image") {
+        videos++;
+      } else if (refType === "image") {
         hasImage = true;
       } else if (refType !== "audio") {
         return {
@@ -81,7 +75,7 @@ function parseBachUnits(payload: Record<string, unknown>): BachParsedUnits {
         };
       }
     }
-    if (task === "r2v" && !hasImage) {
+    if (task === "r2v" && !hasImage && videos === 0) {
       return {
         problem:
           "bach: r2v reference_inputs requires at least one image or video reference",
@@ -91,6 +85,32 @@ function parseBachUnits(payload: Record<string, unknown>): BachParsedUnits {
     return {
       problem: "bach: r2v requires a non-empty input.reference_inputs array",
     };
+  }
+
+  const edit = taskMode === "edit";
+  if (edit && (task !== "r2v" || videos !== 1)) {
+    return {
+      problem: 'bach: task_mode "edit" requires r2v with exactly one video',
+    };
+  }
+  let referenceSeconds = 0;
+  if (videos > 0) {
+    if (task !== "r2v" || videos > 3) {
+      return { problem: "bach: only r2v accepts videos (at most three)" };
+    }
+    // The URLs carry no lengths. The hint is the total across all clips,
+    // each at least 2 s (5 s for an edit), with a combined limit of 16 s.
+    const seconds = hintInputSeconds(hints);
+    const minimum = edit ? 5 : 2 * videos;
+    if (seconds === undefined || seconds < minimum || seconds > 16) {
+      return {
+        problem: `bach: pass the total reference video length (${minimum}–16 s) as costHints.inputDurationSeconds`,
+      };
+    }
+    referenceSeconds = Math.ceil(seconds);
+    // Bach ignores input.duration for edits. usage.video_output reports
+    // only the output half of the bill.
+    if (edit) return { units: 2 * referenceSeconds };
   }
 
   const rawDuration = input.duration;
@@ -105,13 +125,13 @@ function parseBachUnits(payload: Record<string, unknown>): BachParsedUnits {
       problem: `bach: input.duration must be between ${minSeconds} and ${maxSeconds} seconds for ${task}`,
     };
   }
-  return { units: Math.ceil(duration) };
+  return { units: referenceSeconds + Math.ceil(duration) };
 }
 
 const BACH_VIDEO_ENTRY: PerUnitPricing = {
   kind: "perUnit",
   unit: "seconds",
-  units: (payload) => parseBachUnits(payload).units,
+  units: (payload, hints) => parseBachUnits(payload, hints).units,
   select: [
     {
       name: "resolution",
@@ -130,8 +150,8 @@ const BACH_VIDEO_ENTRY: PerUnitPricing = {
     "1080p": 0.12,
     "4k": 0.24,
   },
-  warn: (payload) => {
-    const { problem } = parseBachUnits(payload);
+  warn: (payload, hints) => {
+    const { problem } = parseBachUnits(payload, hints);
     return problem ? [problem] : [];
   },
   source: SOURCE,

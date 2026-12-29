@@ -160,6 +160,8 @@ export interface CostHints {
   // kie `kling-4.0/reference-to-video` reads it as the summed length of its
   // `video_urls` clips and video elements, billing output + max(output,
   // input) seconds.
+  // Bach r2v bills the total reference video length alongside output seconds
+  // at the output resolution. For edits this hint determines both lengths.
   // The fal Seedance 2.0 US, 2.5 and 2.5 US reference-to-video entries read
   // it as the summed length of their `video_urls` clips, billed at the
   // output size, and fail closed below 4 s. For fal

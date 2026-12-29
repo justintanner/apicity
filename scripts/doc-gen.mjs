@@ -536,6 +536,14 @@ function formatUsageSnippet(
       "});",
     ].join("\n");
   }
+  if (providerName === "bach" && dotPath === "api.vdr.batchUpload.commit") {
+    return [
+      `const batch = await ${call}({`,
+      '  upload_type: "url",',
+      '  images: [{ image_data: "https://example.com/first.png" }],',
+      "});",
+    ].join("\n");
+  }
   if (providerName === "bach" && dotPath === "api.vdr.video.v2.retrieve") {
     return `const task = await ${call}("task_id");`;
   }
@@ -1308,7 +1316,14 @@ const PROVIDER_NOTES = new Map([
       "$0.24/s across `Bach-1.0-Pro`, `Bach-1.0-Pro-Ads` and",
       "`Bach-1.0-Pro-Film`; reference images and audio are free. After a",
       "timeout, query the same id again rather than resubmitting a paid",
-      "create. The key starts with `sk-bach-` and goes in `Authorization:",
+      "create. `api.vdr.batchUpload.commit` uploads reference images, videos",
+      "and audio for free and answers with `data.batch_id`. Send public URLs",
+      "or Base64 data as `{ upload_type, images }`, and local files as",
+      "`{ files }` (a `File`, or a `Blob` with a media `type`), with `items`",
+      "for a list of URLs or Base64 data in the same batch. Raise `timeout`",
+      "for large files. Reading a batch's asset URLs",
+      "(`GET /batch-upload/status/{batch_id}`) is not wrapped yet. The key",
+      "starts with `sk-bach-` and goes in `Authorization:",
       "Bearer`; Bach's older Access Key and Secret Key pairs, which sign a",
       "token, are not supported. Errors answer `{ code, message, data? }` and",
       "reject with `BachError`, which keeps the HTTP status, the body and",

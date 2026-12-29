@@ -41,6 +41,15 @@ const recordingsDir = path.resolve(import.meta.dirname, "../recordings");
 
 const historicalFormDataFixtures: FormDataFixture[] = [
   {
+    path: "bach_1521754127/batch-upload-commit-file_3368653668/recording.har",
+    entryIndex: 0,
+    expected: {
+      _multipart: true,
+      files: fileSummary("flood-alley.jpg", "image/jpeg", 239676),
+      image_names: "flood-alley.jpg",
+    },
+  },
+  {
     path: "alibaba_1329897167/uploads-policy_611870938/recording.har",
     entryIndex: 1,
     expected: {

@@ -569,7 +569,13 @@ apicity agnes agnesapi --data '{"video_id":"<video_id>","model_name":"agnes-vide
 failure). Never resubmit a paid create automatically; on a timeout, query the
 same task id again.
 
+`api.vdr.batchUpload.commit` uploads reference images, videos or audio for free
+from public URLs or Base64 data (`upload_type` `url` or `base64`; the field
+names say image for all three) and answers with `data.batch_id`. The CLI does
+not send local files to it yet.
+
 ```bash
+apicity bach api.vdr.batchUpload.commit --data '{"upload_type":"url","images":[{"image_data":"<url>"}]}' --json
 apicity bach api.vdr.video.v2 --data '{"model_name":"Bach-1.0-Pro","input":{"task":"i2v","prompt":"<prompt>","duration":5,"resolution":"480p","image_url":"<url>"}}' --json
 apicity bach api.vdr.video.v2.retrieve --taskId <task_id> --json
 ```

@@ -242,7 +242,9 @@ function collectTelegramFixtureLeaks(dir: string): string[] {
       };
     };
 
-    if (/https:\/\/api\.telegram\.org\/bot(?!\*\*\*)[^/"\\]+/i.test(raw)) {
+    if (
+      /https?:\/\/api\.telegram\.org\/(file\/)?bot(?!\*\*\*)[^/"\\]+/i.test(raw)
+    ) {
       leaks.push(`${relativePath} contains raw Telegram bot token URL`);
     }
 

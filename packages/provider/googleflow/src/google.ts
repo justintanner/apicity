@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { GoogleFlowError } from "./types";
 import type { z } from "zod";
 import type {
@@ -172,7 +173,7 @@ export function createGoogleFlow(opts: GoogleFlowOptions): GoogleFlowProvider {
   const baseURL = opts.baseURL ?? "https://api.useapi.net/v1/google-flow";
   const normalizedFlowBaseURL = baseURL.replace(/\/+$/, "");
   const flowApiKey = opts.apiKey;
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
 
   async function makeFlowRequest<T>(

@@ -37,15 +37,15 @@
  * cross-provider source pins, cross-provider registry parity, documentation
  * inventories, fal credential wiring, provider export surface, cross-ref
  * namespace shape, namespace-shape CLI, recorded request secrets, example
- * provenance, har report golden, captured payload failures, and recording
- * accuracy. Those are the categories tests/unit/cross-cutting-tests.test.ts
- * sorts the block into, and it fails when this paragraph stops naming one of
- * them. The registry-parity guard, `tests/unit/cost-slugs.test.ts`, enforces
- * exact `fal` pricing/slug key sets, slug/display coverage for every provider,
- * every `kie` pricing key resolving through both slug and display
- * registries, and exact `googleflow` slug/display keys;
- * `tests/unit/cost-pricing.test.ts` enforces the mirror direction. The
- * documentation inventories,
+ * provenance, har report golden, captured payload failures, recording
+ * accuracy, and calls to every endpoint. Those are the categories
+ * tests/unit/cross-cutting-tests.test.ts sorts the block into, and it fails
+ * when this paragraph stops naming one of them. The registry-parity guard,
+ * `tests/unit/cost-slugs.test.ts`, enforces exact `fal` pricing/slug key sets,
+ * slug/display coverage for every provider, every `kie` pricing key resolving
+ * through both slug and display registries, and exact `googleflow`
+ * slug/display keys; `tests/unit/cost-pricing.test.ts` enforces the mirror
+ * direction. The documentation inventories,
  * `tests/unit/provider-inventory-docs.test.ts`, pin the provider and
  * script-alias lists to the repository. The credential-wiring guard,
  * `tests/unit/recording-credential-hosts.test.ts`, requires every fal

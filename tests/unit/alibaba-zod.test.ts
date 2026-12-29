@@ -1271,6 +1271,20 @@ describe("Alibaba Zod schema validation", () => {
       expect(result.success).toBe(true);
     });
 
+    it.each(["qwen-image-2.0-pro", "qwen-image-edit"])(
+      "should reject an empty messages array for %s",
+      (model) => {
+        const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
+          model,
+          input: { messages: [] },
+        });
+        expect(result.success).toBe(false);
+        expect(issueLeafPaths(result.error?.issues)).toEqual([
+          "input.messages",
+        ]);
+      }
+    );
+
     it("should reject more than 3 images in content", () => {
       const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
         model: "qwen-image-2.0-pro",

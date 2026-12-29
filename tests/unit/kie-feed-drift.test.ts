@@ -1602,6 +1602,13 @@ describe("KIE feed drift", () => {
       modelDescription: string;
       creditPrice: string;
       usdPrice: string;
+      interfaceType?: string;
+      provider?: string;
+      creditUnit?: string;
+      falPrice?: string;
+      discountRate?: number;
+      anchor?: string;
+      discountPrice?: boolean;
     }
     const rowsOf = async (file: string): Promise<FeedRow[]> =>
       (
@@ -2143,6 +2150,143 @@ describe("KIE feed drift", () => {
           variant: "",
           tableUsd: 0.000025,
           feedUsd: [0.00005, 0.00005],
+        }),
+      ]);
+    });
+
+    // ac-9npd7z wraps bytedance/seed-audio-1-5-text-to-audio. Its single feed
+    // row ("Seed Audio 1.5, text to audio, output audio") anchors with
+    // ?model=bytedance%2Fseed-audio-1-5-text-to-audio and bills 0.45 credits
+    // ($0.00225) per output second. Sibling Seed Audio 1.5 rows (such as video
+    // dubbing) must stay unmapped rather than collapsing onto this key.
+    it("maps Seed Audio 1.5 Text to Audio feed row to bytedance/seed-audio-1-5-text-to-audio", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/bytedance-seed-audio-1-5-text-to-audio-2026-12-28.json"
+      );
+      expect(rows).toHaveLength(1);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(1);
+      expect(result.same).toBe(1);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+      expect(result.uncoveredKeys).not.toContain(
+        "bytedance/seed-audio-1-5-text-to-audio"
+      );
+
+      // Even without the anchor query param, the description selects the exact
+      // text-to-audio key and never grabs the video dubbing sibling.
+      const withoutQuery = await reportFor([
+        {
+          ...rows[0]!,
+          anchor: "https://kie.ai/seed-audio-1-5",
+        },
+        {
+          modelDescription: "Seed Audio 1.5, video dubbing, output audio",
+          interfaceType: "music",
+          provider: "ByteDance",
+          creditPrice: "1.8",
+          creditUnit: "per second",
+          usdPrice: "0.009",
+          falPrice: "0.01",
+          discountRate: 10,
+          anchor:
+            "https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-video-dubbing",
+          discountPrice: false,
+        },
+      ]);
+      expect(withoutQuery.compared).toBe(1);
+      expect(withoutQuery.same).toBe(1);
+      expect(withoutQuery.notCompared).toHaveLength(1);
+      expect(withoutQuery.notCompared[0]?.description).toBe(
+        "Seed Audio 1.5, video dubbing, output audio"
+      );
+
+      const moved = await reportFor(
+        rows.map((row) => ({
+          ...row,
+          creditPrice: "1",
+          usdPrice: "0.005",
+        }))
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "bytedance/seed-audio-1-5-text-to-audio",
+          variant: "",
+          tableUsd: 0.00225,
+          feedUsd: [0.005, 0.005],
+        }),
+      ]);
+    });
+
+    // ac-3dxy1s wraps ai-music-api/speech (Suno Speech). Its single feed row
+    // ("Suno, Generate Speech") bills 12 credits ($0.06) per request — the same
+    // base price as both music keys (ai-music-api/generate and suno/generate).
+    // Verify it maps specifically to ai-music-api/speech (not suno/generate or
+    // ai-music-api/generate), both with and without the ?model= anchor query.
+    it("maps Suno Generate Speech to ai-music-api/speech separately from both music keys", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/suno-speech-2026-12-28.json"
+      );
+      expect(rows).toHaveLength(1);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(1);
+      expect(result.same).toBe(1);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+      expect(result.uncoveredKeys).not.toContain("ai-music-api/speech");
+      // Speech must not accidentally cover either music key.
+      expect(result.uncoveredKeys).toContain("ai-music-api/generate");
+      expect(result.uncoveredKeys).toContain("suno/generate");
+
+      // Without the anchor query param, "Suno, Generate Speech" must STILL
+      // resolve to ai-music-api/speech instead of substring-matching legacy
+      // suno/generate, while Generate Music resolves to ai-music-api/generate.
+      const withoutQueryAndMusic = await reportFor([
+        {
+          ...rows[0]!,
+          anchor: "https://kie.ai/suno-api",
+        },
+        {
+          modelDescription: "Suno, Generate Music",
+          interfaceType: "music",
+          provider: "Suno",
+          creditPrice: "12.0",
+          creditUnit: "per request",
+          usdPrice: "0.06",
+          falPrice: "",
+          discountRate: 0,
+          anchor: "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
+          discountPrice: false,
+        },
+      ]);
+      expect(withoutQueryAndMusic.compared).toBe(2);
+      expect(withoutQueryAndMusic.same).toBe(2);
+      expect(withoutQueryAndMusic.differ).toEqual([]);
+      expect(withoutQueryAndMusic.uncoveredKeys).not.toContain(
+        "ai-music-api/speech"
+      );
+      expect(withoutQueryAndMusic.uncoveredKeys).not.toContain(
+        "ai-music-api/generate"
+      );
+      expect(withoutQueryAndMusic.uncoveredKeys).toContain("suno/generate");
+
+      // Moving the speech row's price must flag ai-music-api/speech (not
+      // suno/generate or ai-music-api/generate), proving the exact key agrees
+      // even though all three share the $0.06 base price.
+      const moved = await reportFor(
+        rows.map((row) => ({
+          ...row,
+          anchor: "https://kie.ai/suno-api",
+          creditPrice: "20.0",
+          usdPrice: "0.10",
+        }))
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "ai-music-api/speech",
+          variant: "",
+          tableUsd: 0.06,
+          feedUsd: [0.1, 0.1],
         }),
       ]);
     });

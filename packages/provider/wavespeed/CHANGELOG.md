@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
+
 ### Added
 
 - Add `api.v3.aceMusic.aceMusicV1` for ACE Music v1. Describe the style in `prompt` and optionally supply `lyrics` for vocals. Choose a target length of 30–360 seconds and MP3, WAV or FLAC output. Poll `api.v3.predictions.result` for the song URL (ac-3btkh2).

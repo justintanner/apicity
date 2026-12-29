@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import {
   findInternalOverloadPlaceholders,
+  findMethodMismatch,
   parseMethodCommentLine,
   validateCatalogTsv,
 } from "../../scripts/check-endpoint-comments.mjs";
@@ -65,6 +66,38 @@ describe("parseMethodCommentLine", () => {
     expect(
       findInternalOverloadPlaceholders("https://api.openai.com/v1/batches/{id}")
     ).toEqual([]);
+  });
+});
+
+describe("findMethodMismatch", () => {
+  const payloads = {
+    provider: "fal",
+    fullDotPath: "get.v1.models.requests.payloads",
+    method: "GET",
+  };
+
+  it("reports a call filed under GET that sends DELETE", () => {
+    expect(findMethodMismatch({ ...payloads, bodyMethod: "DELETE" })).toBe(
+      "filed under GET as get.v1.models.requests.payloads but sends DELETE"
+    );
+  });
+
+  it("accepts a call that sends what it is filed under, or cannot be read", () => {
+    expect(findMethodMismatch({ ...payloads, bodyMethod: "GET" })).toBeNull();
+    expect(findMethodMismatch({ ...payloads, bodyMethod: null })).toBeNull();
+  });
+
+  it("accepts only the listed differences", () => {
+    const apiKeys = {
+      provider: "fireworks",
+      fullDotPath: "inference.v1.accounts.apiKeys.delete",
+      method: "DELETE",
+      bodyMethod: "POST",
+    };
+    expect(findMethodMismatch(apiKeys)).toBeNull();
+    expect(findMethodMismatch({ ...apiKeys, provider: "openai" })).toBe(
+      "filed under DELETE as inference.v1.accounts.apiKeys.delete but sends POST"
+    );
   });
 });
 

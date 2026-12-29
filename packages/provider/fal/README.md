@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-359 endpoints across 52 groups. Each method mirrors an upstream URL path.
+358 endpoints across 52 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -4610,23 +4610,6 @@ Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
 </details>
 
 ### models
-
-<details>
-<summary><code>GET</code> <b><code>fal.v1.models.requests.payloads</code></b></summary>
-
-<code>GET https://api.fal.ai/v1/models/requests/{param}/payloads</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://docs.fal.ai)
-
-```typescript
-const res = await fal.get.v1.models.requests.payloads({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
 
 <details>
 <summary><code>GET</code> <b><code>fal.v1.models</code></b></summary>

@@ -65,8 +65,12 @@ export const KNOWN_GAPS = {
     "kie file upload": "File is not defined",
     "polymarket signed call": "requires Web Crypto",
     "xai ws.v1.realtime": "WebSocket is not defined",
+    "xai ws.v1.realtime sign-in": "WebSocket is not defined",
   },
-  node20: { "xai ws.v1.realtime": "WebSocket is not defined" },
+  node20: {
+    "xai ws.v1.realtime": "WebSocket is not defined",
+    "xai ws.v1.realtime sign-in": "WebSocket is not defined",
+  },
   bun: {},
   deno: {},
   workers: { "realtime subpath": "WebSocket is not a constructor" },

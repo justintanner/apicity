@@ -186,6 +186,23 @@ export function findEntries(
   );
 }
 
+// Paths whose only method erases something for good, although their name does
+// not say so.
+const UNSAID_DELETES = new Set(["fal v1.models.requests.payloads"]);
+
+/** Refuse to call one of those paths without `--method DELETE`. */
+export function assertDeleteIsNamed(
+  entry: CatalogEntry,
+  method?: string
+): void {
+  const name = `${entry.provider} ${entry.dotPath}`;
+  if (method !== undefined || !UNSAID_DELETES.has(name)) return;
+  throw new CliError("ambiguous", `${name} erases data for good`, {
+    hint: "to do that, pass --method DELETE",
+    meta: { methods: [entry.method] },
+  });
+}
+
 /**
  * Narrow a dotPath's entries to the one to call.
  *

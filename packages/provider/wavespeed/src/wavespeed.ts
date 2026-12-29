@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { WaveSpeedError } from "./types";
 import type {
@@ -353,7 +354,7 @@ export function createWaveSpeed(
     /\/+$/,
     ""
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 60000;
 
   async function request<T>(

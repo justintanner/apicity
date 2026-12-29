@@ -872,6 +872,11 @@ describe("modelSlug", () => {
       display: "Nemotron 3.5 Transcribe",
     },
     {
+      model: "bytedance/seed-audio-1-5-text-to-audio",
+      slug: "seedaudio1p5tta",
+      display: "Seed Audio 1.5 Text to Audio",
+    },
+    {
       model: "seedream/5-5-image-to-image",
       slug: "sd5p5",
       display: "Seedream 5.5 Edit",
@@ -1406,6 +1411,8 @@ describe("kie pricing-refresh slugs (REQ-007)", () => {
     },
     { model: "suno/persona-generate", slug: "suno", display: "Suno Persona" },
     { model: "suno/midi-generate", slug: "suno", display: "Suno MIDI" },
+    { model: "ai-music-api/generate", slug: "suno", display: "Suno" },
+    { model: "ai-music-api/speech", slug: "suno", display: "Suno Speech" },
     // createTask image families (WI-4).
     {
       model: "seedream/5-pro-text-to-image",

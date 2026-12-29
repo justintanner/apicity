@@ -1,3 +1,5 @@
+import { guardHeaders } from "./guard-headers";
+
 export interface ParsedErrorBody {
   message: string;
   code?: string;
@@ -104,7 +106,7 @@ function parseJson(text: string): unknown {
 export function createTransport<E extends Error>(
   cfg: TransportConfig<E>
 ): Transport {
-  const doFetch = cfg.fetchImpl ?? fetch;
+  const doFetch = guardHeaders(cfg.fetchImpl ?? fetch);
   const requestFailedPrefix =
     cfg.requestFailedPrefix ??
     `${providerName(cfg.errorClass.name)} request failed`;

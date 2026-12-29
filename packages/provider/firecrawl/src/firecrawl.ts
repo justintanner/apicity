@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { FirecrawlError, isFirecrawlErrorBody } from "./types";
 import type {
@@ -23,7 +24,7 @@ export function createFirecrawl(
   const baseURL = trimTrailingSlashes(
     options.baseURL ?? "https://api.firecrawl.dev"
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   // A scrape's own `timeout` reaches 300 s, so the client waits past it
   // rather than abandon a call Firecrawl may still bill.
   const timeout = options.timeout ?? 330000;

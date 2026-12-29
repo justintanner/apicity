@@ -47,11 +47,13 @@ apicity xai v1.tokenizeText --help    # the same description, from the call form
 ```
 
 A dotPath that carries more than one HTTP method exits `ambiguous` (8) until
-`--method` picks one; a `WS` row does not make an HTTP dotPath ambiguous on its
-own, and invoking a `WS` row exits `usage` (1) because the CLI does not open
-WebSocket sessions (use `apicity describe <provider> <dotPath>` — with
-`--method WS` when the path also answers HTTP — for the message schema, then
-open the session from code). `apicity <provider>` on its own is shorthand for
+`--method` picks one. So does `fal v1.models.requests.payloads`, which only
+deletes: it erases the stored input and output of a request for good. A `WS`
+row does not make an HTTP dotPath ambiguous on its own, and invoking a `WS` row
+exits `usage` (1) because the CLI does not open WebSocket sessions (use
+`apicity describe <provider> <dotPath>` — with `--method WS` when the path also
+answers HTTP — for the message schema, then open the session from code).
+`apicity <provider>` on its own is shorthand for
 `apicity commands --provider <provider>`.
 
 ### Parameters

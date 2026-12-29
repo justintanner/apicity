@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price KIE `ai-music-api/speech` (Suno Speech) at a flat 12 credits ($0.06) per request across both modes (Simple and Advanced) and all five versions (`V6_MINI` default, `V6`, `V6_WILD`, `V6_1`, `V6_1_WILD`), with no Max Mode multiplier and no top-up bonus assumed — matching the public feed row (`Suno, Generate Speech`), `GET /api/v1/models` `pricingDesc`, `GET /api/v1/models/ai-music-api/speech/price` and `https://kie.ai/suno-api?model=ai-music-api%2Fspeech` (301-redirects to `https://kie.ai/music-api?model=ai-music-api%2Fspeech`; `asOf: "2026-12-28"`, slug `suno`, display `Suno Speech`). Adds an exact reconciliation mapping so `"Suno, Generate Speech"` compares strictly against `ai-music-api/speech` (separately from `suno/generate` and `ai-music-api/generate`) even when the query anchor is absent. The recorded minimal call (`customMode: true`, `script: "Hello."`) returned two MP3 tracks (14.4 s and 19.16 s) and billed 12 credits ($0.06; wallet 6546.93 → 6534.93) (ac-3dxy1s).
+
+- Price KIE `bytedance/seed-audio-1-5-text-to-audio` (Seed Audio 1.5 Text to Audio, ByteDance) at 0.45 credits ($0.00225) per actual output audio second ($0.135/min, billed to 0.01 credits; failed tasks are not charged) — matching the public feed row (`Seed Audio 1.5, text to audio, output audio`), `GET /api/v1/models` `pricingDesc`, `GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price` and `https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio` (`asOf: "2026-12-28"`, slug `seedaudio1p5tta`, display `Seed Audio 1.5 Text to Audio`). Optional `reference_audio_urls`, `reference_image_url` and `output_format` do not change the rate; callers declare expected output length in `costHints.durationSeconds` (omission fails closed, without inventing a fixed duration or inferring one from prompt characters). `check:kie-feed-drift` compares the row against `bytedance/seed-audio-1-5-text-to-audio`. The recorded minimal spoken line (`A narrator says: "Hello."`, ~0.49 s MP3 output) billed 0.22 credits ($0.0011; wallet 6571.15 → 6570.93) (ac-9npd7z).
+
 - Both music frontiers now list KIE for Suno v6.1-wild at rank 5 for instrumentals and rank 6 for vocals. The existing `ai-music-api/generate` rate applies to `V6_1_WILD` at $0.06 per request or $0.12 with Max Mode (ac-kda36g).
 
 - Price fal `mureka/v9.6/generate/instrumental` (`POST mureka.v9p6.generate.instrumental`, slug `mureka`, display `"Mureka V9.6 Instrumental"`) from the model card and pricing API read 2026-12-28: a flat $0.15 per track, times `num_outputs` (1–3). The frontier registry maps the `music-instrumental` #3 row to it. The recorded call billed `x-fal-billable-units: 30` at $0.005, $0.15, the same as the estimate (ac-5cvfuf).
@@ -426,6 +430,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Price Google Gemini Nano Banana 3 (`google` `gemini-nano-banana-3`) at the Vertex Standard rates, the same as Nano Banana 2.1: $1.50/1M input tokens ($0.15 cached), $7.50/1M text and thinking output, and $30/1M image output tokens (1K/2K/4K/8K = 1,120/1,680/3,780/11,340 image tokens), read 2026-12-09 (ac-lxt0db).
 
 ### Fixed
+
+- `apicity-paygate grant mint` leaves no draft file behind when it cannot put the grant in place. The draft held a valid grant (ac-s835sc).
+
+- Pay gate: an OTP now covers everything the approved request sends. The request hash left out a member named `__proto__` and the value of a `Date` or a `URL` object, so two requests that differed only there shared one approval. A request that uses the same object twice is no longer refused as circular. The hash of plain JSON is unchanged (ac-clozuw).
+
+- Drops the billing record of fal `GET v1.models.requests.payloads`, an endpoint fal does not have (ac-1fu8xu).
 
 - Price KIE Suno Max Mode at the 2026-12-14 feed: `max_mode: true` is 24 credits ($0.12) on `ai-music-api/generate`, `suno/extend`, `suno/upload-cover`, `suno/mashup-generate`, `suno/add-vocals-generate` and `suno/add-instrumental-generate`, and 10 credits ($0.05) on `suno/replace-music-section-generate`. The base rows stay 12 credits ($0.06) and 5 credits ($0.025). Omitting the flag keeps the base rate. `source.asOf` on those entries is `2026-12-14`. (ac-3ks7cb)
 

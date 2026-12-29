@@ -5,8 +5,8 @@ Deno and Bun. The CLI needs Node 20 or newer.
 
 CI checks this on every push with `pnpm run check:runtimes`. It packs the
 packages the way npm ships them, imports every entry point on each runtime and
-makes six calls against a local server: a call with no key, a signed S3 call, a
-file upload, a signed Polymarket call and two realtime sockets. Other endpoints
+makes seven calls against a local server: a call with no key, a signed S3 call, a
+file upload, a signed Polymarket call and three realtime sockets. Other endpoints
 are not called there.
 
 | Runtime            | Version CI runs        |
@@ -39,6 +39,9 @@ The replay tests run on Node 22.
 - `b2`, `cost`, `har`, `kie`, `s3` and `xai` import Node built-in modules.
   Workers offers those by default from compatibility date 2026-08-04. With an
   earlier date, set the `nodejs_compat` flag.
+- A socket cannot carry a header there, so `xai` `ws.v1.realtime({ model })`
+  sends the token as the `xai-client-secret.<token>` subprotocol, as in a
+  browser. Pass it an ephemeral `token` from `post.v1.realtime.clientSecrets`.
 - The `/realtime` subpaths of `alibaba`, `elevenlabs`, `fal`, `google`, `openai`
   and `xai` load, but cannot open a socket: they use the `ws` package, which
   does not run there.

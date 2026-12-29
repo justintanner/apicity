@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { TheSportsDBError } from "./types";
 import type {
@@ -173,7 +174,7 @@ export function createTheSportsDB(
   ).replace(/\/+$/, "");
   const apiKey = encodeURIComponent(opts?.apiKey ?? "123");
   const v2ApiKey = opts?.apiKey;
-  const doFetch = opts?.fetch ?? fetch;
+  const doFetch = guardHeaders(opts?.fetch ?? fetch);
   const timeout = opts?.timeout ?? 30000;
 
   function attachAbortHandler(
@@ -279,7 +280,9 @@ export function createTheSportsDB(
     } catch (error) {
       clearTimeout(timeoutId);
       if (error instanceof TheSportsDBError) throw error;
-      throw new TheSportsDBError(`TheSportsDB request failed: ${error}`, 500);
+      // A V1 address holds the key, and fetch may quote the address.
+      const reason = String(error).replaceAll(`/${apiKey}/`, "/[REDACTED]/");
+      throw new TheSportsDBError(`TheSportsDB request failed: ${reason}`, 500);
     }
   }
 

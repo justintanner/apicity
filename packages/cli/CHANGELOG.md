@@ -100,6 +100,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The request hash that an OTP approves now covers a member named `__proto__`. It was sent but left out of the hash, so two requests that differed only there shared one approval (ac-clozuw).
+
 - No longer lists fal `GET v1.models.requests.payloads`, which sent DELETE and so erased the stored input and output of a request for good. To erase them, pass `--method DELETE`. Without it, `apicity fal v1.models.requests.payloads` still exits `ambiguous` and sends nothing (ac-1fu8xu).
 
 - `kie api.v1.jobs.recordInfo` now saves each segment mask once. The path appears beside its `maskUrl` as `maskUrl_savedTo` and in `resultJson_savedTo` when the link appears in `resultJson` (ac-9r8m2q).

@@ -71,6 +71,32 @@ describe("canonicalizeJson", () => {
     const obj: Record<string, unknown> = {};
     obj.self = obj;
     expect(() => canonicalizeJson(obj)).toThrow(TypeError);
+
+    const list: unknown[] = [];
+    list.push(list);
+    expect(() => canonicalizeJson(list)).toThrow(TypeError);
+  });
+
+  it("accepts an object that is used twice", () => {
+    const image = { url: "https://a.example/1.png" };
+    expect(canonicalizeJson({ last: image, first: image })).toBe(
+      '{"first":{"url":"https://a.example/1.png"},"last":{"url":"https://a.example/1.png"}}'
+    );
+  });
+
+  // An OTP approves one request, so all that is sent has to be in the hash.
+  it.each([
+    ["a key named __proto__", JSON.parse('{"__proto__":{"n":1}}') as unknown],
+    ["a Date", { at: new Date(0) }],
+    ["a URL", { image_url: new URL("https://a.example/1.png") }],
+    [
+      "a class instance",
+      new (class Video {
+        seconds = 5;
+      })(),
+    ],
+  ])("covers %s as JSON.stringify sends it", (_what, request) => {
+    expect(canonicalizeJson(request)).toBe(JSON.stringify(request));
   });
 });
 

@@ -132,49 +132,45 @@ export interface VerifyOtpInput {
   isJtiConsumed: (jti: string) => boolean;
 }
 
+function toCanonical(value: unknown, parents: readonly object[]): unknown {
+  if (
+    value === null ||
+    typeof value === "boolean" ||
+    typeof value === "number" ||
+    typeof value === "string"
+  ) {
+    return value;
+  }
+  if (typeof value !== "object") {
+    throw new TypeError("Cannot canonicalize non-JSON value: " + typeof value);
+  }
+  if (parents.includes(value)) {
+    throw new TypeError("Cannot canonicalize circular reference");
+  }
+  const path = [...parents, value];
+  if (Array.isArray(value)) {
+    return value.map((item) => toCanonical(item, path));
+  }
+  // `JSON.stringify` sends what `toJSON` gives, as for a `Date` or a `URL`.
+  if ("toJSON" in value && typeof value.toJSON === "function") {
+    return toCanonical(value.toJSON(), path);
+  }
+  // Without a prototype, `__proto__` is a key like any other.
+  const sorted = Object.create(null) as Record<string, unknown>;
+  for (const key of Object.keys(value).sort()) {
+    sorted[key] = toCanonical((value as Record<string, unknown>)[key], path);
+  }
+  return sorted;
+}
+
 /**
- * Canonicalize a JSON value by sorting object keys recursively.
- * Arrays preserve order. Non-JSON values (undefined, functions, symbols,
- * circular references) cause a TypeError so the caller can fail closed.
+ * Canonicalize a value as `JSON.stringify` sends it, with the object keys
+ * sorted recursively. Arrays preserve order. Non-JSON values (undefined,
+ * functions, symbols, circular references) cause a TypeError so the caller can
+ * fail closed.
  */
 export function canonicalizeJson(value: unknown): string {
-  const seen = new WeakSet<object>();
-
-  function walk(v: unknown): unknown {
-    if (
-      v === null ||
-      typeof v === "boolean" ||
-      typeof v === "number" ||
-      typeof v === "string"
-    ) {
-      return v;
-    }
-    if (
-      typeof v === "undefined" ||
-      typeof v === "function" ||
-      typeof v === "symbol"
-    ) {
-      throw new TypeError("Cannot canonicalize non-JSON value: " + typeof v);
-    }
-    if (Array.isArray(v)) {
-      return v.map(walk);
-    }
-    if (typeof v === "object") {
-      if (seen.has(v)) {
-        throw new TypeError("Cannot canonicalize circular reference");
-      }
-      seen.add(v);
-      const sortedKeys = Object.keys(v).sort();
-      const out: Record<string, unknown> = {};
-      for (const k of sortedKeys) {
-        out[k] = walk((v as Record<string, unknown>)[k]);
-      }
-      return out;
-    }
-    throw new TypeError("Cannot canonicalize unexpected type: " + typeof v);
-  }
-
-  return JSON.stringify(walk(value));
+  return JSON.stringify(toCanonical(value, []));
 }
 
 /**

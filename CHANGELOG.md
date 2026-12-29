@@ -445,6 +445,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost`: `apicity-paygate grant mint` leaves no draft file behind when it cannot put the grant in place. The draft held a valid grant (ac-s835sc).
+
 - `@apicity/cost`, `@apicity/kie`, `@apicity/xai`, `@apicity/cli`: Pay gate: an OTP now covers everything the approved request sends. The request hash left out a member named `__proto__` and the value of a `Date` or a `URL` object, so two requests that differed only there shared one approval. A request that uses the same object twice is no longer refused as circular. The hash of plain JSON is unchanged (ac-clozuw).
 
 - Two request schemas threw a `TypeError` instead of giving a result: `@apicity/alibaba` multimodal generation on an empty `messages` list, and `@apicity/google` interactions on a `null` in the content of a Gemini Omni step (ac-07y8pf).

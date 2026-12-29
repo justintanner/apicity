@@ -1,13 +1,14 @@
-import { afterEach, describe, expect, expectTypeOf, it } from "vitest";
-import { createServer } from "node:http";
+import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import { createServer, type IncomingHttpHeaders } from "node:http";
 import { once } from "node:events";
-import { WebSocketServer } from "ws";
+import { WebSocketServer, WebSocket as WsWebSocket } from "ws";
 import type {
   XaiRealtimeAudioConfig,
   XaiRealtimeConversationItem,
   XaiRealtimeConversationItemCreate,
   XaiRealtimeForceMessageItem,
 } from "@apicity/xai";
+import { createXai } from "../../packages/provider/xai/src/index";
 import { connectXaiRealtime } from "../../packages/provider/xai/src/realtime";
 import type {
   XaiRealtimeClientEvent,
@@ -204,5 +205,103 @@ describe("xAI Realtime WebSocket transport", () => {
       http.closeAllConnections();
       await new Promise<void>((resolve) => http.close(() => resolve()));
     }
+  });
+});
+
+const NodeWebSocket = globalThis.WebSocket;
+
+// Reads headers from the third argument only.
+class ReactNativeWebSocket extends WsWebSocket {
+  constructor(
+    url: string,
+    protocols?: unknown,
+    options?: { headers: Record<string, string> }
+  ) {
+    super(
+      url,
+      Array.isArray(protocols) ? (protocols as string[]) : [],
+      options
+    );
+  }
+}
+
+// Takes subprotocols only, and refuses anything else as a wrong subprotocol.
+class BrowserWebSocket extends NodeWebSocket {
+  constructor(url: string, protocols?: unknown) {
+    super(
+      url,
+      Array.isArray(protocols) ? (protocols as string[]) : String(protocols)
+    );
+  }
+}
+
+describe("xai.ws.v1.realtime with a model", () => {
+  const servers: WebSocketServer[] = [];
+
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    for (const server of servers.splice(0)) {
+      for (const socket of server.clients) socket.terminate();
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
+  interface Handshake {
+    url: string | undefined;
+    headers: IncomingHttpHeaders;
+  }
+
+  async function handshakeOf(apiKey: string): Promise<Handshake> {
+    const server = new WebSocketServer({ port: 0, host: "127.0.0.1" });
+    servers.push(server);
+    await once(server, "listening");
+    const { port } = server.address() as { port: number };
+    const connected = once(server, "connection");
+    const connection = createXai({
+      apiKey,
+      baseURL: `http://127.0.0.1:${port}/v1`,
+    }).ws.v1.realtime({ model: "grok-voice-latest" });
+    const [socket, request] = (await connected) as [
+      WsWebSocket,
+      { url?: string; headers: IncomingHttpHeaders },
+    ];
+    socket.send(JSON.stringify({ type: "session.created" }));
+    const { value } = await connection[Symbol.asyncIterator]().next();
+    expect(value).toEqual({ type: "session.created" });
+    connection.close();
+    return { url: request.url, headers: request.headers };
+  }
+
+  it.each([
+    ["the built-in WebSocket", NodeWebSocket],
+    ["the ws package", WsWebSocket],
+    ["React Native's WebSocket", ReactNativeWebSocket],
+  ])("signs in with the Authorization header on %s", async (_name, Socket) => {
+    vi.stubGlobal("WebSocket", Socket);
+
+    const { url, headers } = await handshakeOf("made-up-key");
+
+    expect(url).toBe("/v1/realtime?model=grok-voice-latest");
+    expect(headers.authorization).toBe("Bearer made-up-key");
+    expect(headers["sec-websocket-protocol"]).toBeUndefined();
+  });
+
+  it("signs in with xAI's subprotocol where headers cannot be set", async () => {
+    vi.stubGlobal("WebSocket", BrowserWebSocket);
+
+    const { url, headers } = await handshakeOf("made-up-secret");
+
+    expect(url).toBe("/v1/realtime?model=grok-voice-latest");
+    expect(headers["sec-websocket-protocol"]).toBe(
+      "xai-client-secret.made-up-secret"
+    );
+  });
+
+  it("does not quote a token that has a line break inside", () => {
+    const { realtime } = createXai({ apiKey: "made-up\nkey" }).ws.v1;
+
+    expect(() => realtime({ model: "grok-voice-latest" })).toThrow(
+      /^The Authorization header was not sent/
+    );
   });
 });

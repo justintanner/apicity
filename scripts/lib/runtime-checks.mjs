@@ -73,6 +73,20 @@ const CHECKS = {
       throw new Error(`first event was ${JSON.stringify(value)}`);
     }
   },
+  // The key on that socket: a header or, in Workers, a subprotocol.
+  "xai ws.v1.realtime sign-in": async (base) => {
+    const { createXai } = await import("@apicity/xai");
+    const connection = createXai({
+      apiKey: "key",
+      baseURL: base,
+    }).ws.v1.realtime({ model: "model" });
+    const events = connection[Symbol.asyncIterator]();
+    const { value } = await withTimeout(events.next());
+    connection.close();
+    if (!value?.signed_in) {
+      throw new Error(`the server got no key: ${JSON.stringify(value)}`);
+    }
+  },
   // The `ws` package, which every `/realtime` subpath uses.
   "realtime subpath": async (base) => {
     const { connectOpenAiRealtime } = await import("@apicity/openai/realtime");

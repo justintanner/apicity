@@ -97,8 +97,13 @@ async function startServer() {
       );
     });
   });
-  new WebSocketServer({ server }).on("connection", (socket) => {
-    socket.send(JSON.stringify({ type: "session.created" }));
+  new WebSocketServer({ server }).on("connection", (socket, { headers }) => {
+    const signedIn =
+      headers.authorization === "Bearer key" ||
+      headers["sec-websocket-protocol"] === "xai-client-secret.key";
+    socket.send(
+      JSON.stringify({ type: "session.created", signed_in: signedIn })
+    );
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   return { server, base: `http://127.0.0.1:${server.address().port}` };

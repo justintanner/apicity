@@ -18,21 +18,25 @@ function findRefusedHeader(headers: RequestInit["headers"]): string | null {
 }
 
 /**
- * Wrap `fetch` so that it never gets a header value it would refuse.
+ * Throw if a request would refuse one of these headers.
  *
- * Node's `fetch` quotes a refused value in its error, and the value is often a
- * credential, such as an API key read from a file that has two lines. The error
- * given here names the header and leaves the value out.
+ * Node's `fetch` and `WebSocket` quote a refused value in their error, and the
+ * value is often a credential, such as an API key read from a file that has two
+ * lines. The error given here names the header and leaves the value out.
  */
+export function checkHeaders(headers: RequestInit["headers"]): void {
+  const refused = findRefusedHeader(headers);
+  if (refused === null) return;
+  throw new TypeError(
+    `The ${refused} header was not sent: its value has a line break or NUL ` +
+      "character inside, which HTTP does not allow"
+  );
+}
+
+/** Wrap `fetch` so that `checkHeaders` runs before every request. */
 export function guardHeaders(fetchImpl: typeof fetch): typeof fetch {
   return async (...args: Parameters<typeof fetch>): Promise<Response> => {
-    const refused = findRefusedHeader(args[1]?.headers);
-    if (refused !== null) {
-      throw new TypeError(
-        `The ${refused} header was not sent: its value has a line break or ` +
-          "NUL character inside, which HTTP does not allow"
-      );
-    }
+    checkHeaders(args[1]?.headers);
     return await fetchImpl(...args);
   };
 }

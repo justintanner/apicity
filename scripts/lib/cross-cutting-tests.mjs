@@ -181,6 +181,14 @@ import { repoRoot } from "./provider-scope.mjs";
  * provider's. It reads only recordings holding a stated-charge field, 190 of
  * 1,057, to stay inside the block's budget (ac-ikcpvf).
  *
+ * Two guards call every endpoint of every provider with a stand-in `fetch`, so
+ * nothing is sent. `tests/unit/credential-in-errors.test.ts` gives each a key
+ * with a line break inside and fails an error that quotes it (ac-xe33p6).
+ * `tests/unit/ids-in-addresses.test.ts` gives each an id with a slash, a
+ * question mark and a number sign, and fails an address that does not hold it
+ * in one place (ac-hs6fqf). A new endpoint is a provider-scoped diff, and
+ * neither file is named after a provider.
+ *
  * The fast gates run these guards so a broken repo-wide invariant cannot pass
  * the local merge gate. They are filesystem- and source-parse-only (no Polly
  * replay, no network); `CROSS_CUTTING_COST_SECONDS` records their measured
@@ -286,6 +294,14 @@ import { repoRoot } from "./provider-scope.mjs";
  * kernel match the reference; Node v22.23.4 differs from v22.23.2. Retain 14.9
  * by the protocol below.
  *
+ * Re-measured for ac-hs6fqf at base 71306284f with the two endpoint-call
+ * guards: nineteen entries, 1,343 tests in 19 files. Warm-up 8.361s (load
+ * 4.14); timed runs 8.482s, 8.375s, 8.190s at loads 4.45, 6.30, 7.25 (median
+ * 8.375s), interleaved with the seventeen entries before them (7.711s, 7.694s,
+ * 7.766s, median 7.711s). None of the four host facts match: this was an Apple
+ * M1 Pro, 10 threads, Darwin 27.3.0, Node v22.17.1. Retain 14.9 by the protocol
+ * below.
+ *
  * Re-measure when the membership changes, and record the result here. The
  * protocol is the one this figure was taken by (ac-iag7fk): on this host -
  * `/proc/cpuinfo` model name, `nproc`, `uname -r` and `node -v` must match the
@@ -332,6 +348,8 @@ export const CROSS_CUTTING_TESTS = [
   "tests/unit/har-report-golden.test.ts",
   "tests/integration/captured-failures.test.ts",
   "tests/unit/cost-recording-accuracy.test.ts",
+  "tests/unit/credential-in-errors.test.ts",
+  "tests/unit/ids-in-addresses.test.ts",
 ];
 
 /**

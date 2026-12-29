@@ -1,5 +1,5 @@
 [
-{"at":129,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
+{"at":130,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
 {"at":1161,"billing":{"kind":"unpriced","reason":"Multipart upload is documented, but no upstream upload price is stated. A balance observation is not a free-rate guarantee; ruling ac-2h3t3v, no follow-up","source":{"url":"https://www.machgen.ai/docs/rest_api/models/h3#upscale-your-own-video-to-2k","asOf":"2026-11-21"}},"rows":[["POST","api.v0.upload"]]},
 {"at":1162,"billing":{"kind":"followup","reason":"Task poll or asset read; billed on the generate call","source":{"url":"https://api.machgen.ai/api/v0/billing/pricebook/public","asOf":"2026-11-04"}},"rows":[["GET","api.v0.assets"],["GET","api.v0.tasks"]]},
 {"at":1164,"billing":{"kind":"metered","unit":"seconds","reason":"Per second, per image, per character for Eleven-v4 speech, or per UTF-8 byte for Fish-S3-Pro and Fish-Drama-3 speech, by model. MiniMax-H3 and Gemini-Omni-1.2-Flash upscales price from the table and Topaz upscales through the free quote; other audio and Topaz models in the pricebook have no row.","source":{"url":"https://api.machgen.ai/api/v0/billing/pricebook/public","asOf":"2026-12-18"}},"rows":[["POST","api.v0.generate"]]},

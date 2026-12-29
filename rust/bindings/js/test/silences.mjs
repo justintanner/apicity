@@ -7,8 +7,10 @@ import { outcomeOf, resetDeterminism } from "../../../migrate/lib/capture.mjs";
 import {
   answeringAt,
   installStillTimers,
+  ownError,
   silenced,
   SILENCES,
+  withSignal,
 } from "../../../migrate/lib/silence.mjs";
 import { bindArguments, functionFor, responderOf } from "./calls.mjs";
 import { diffOutcome, sameJson } from "./compare.mjs";
@@ -51,20 +53,27 @@ function settled(outcome) {
 /** Replay every silence of `vector`; `report` gets each verdict. */
 export async function runSilences(suite, provider, endpoint, vector, report) {
   const { silence } = vector;
-  const { step } = silence;
+  const { step, signal: place } = silence;
   const responder = responderOf(suite, vector);
+  const OwnError = provider.module[silence.raised?.name];
   const run = (fetch, signal) => {
     resetDeterminism();
     const fn = functionFor(provider, endpoint, vector, { fetch });
     const args = bindArguments(endpoint, vector.input);
-    return fn(...args, ...(signal === undefined ? [] : [signal]));
+    return fn(...withSignal(args, endpoint.callShape, signal, place));
   };
   await inStillTime(async (timers) => {
-    for (const [name, { kind, answer }] of Object.entries(SILENCES)) {
+    for (const [name, { answer, ...how }] of Object.entries(SILENCES)) {
       if (silence[name] === undefined) continue;
       const answers = answeringAt(responder, step, answer);
-      const how = { run, kind, step, responder: answers, timers };
-      const said = await silenced(how);
+      const said = await silenced({
+        ...how,
+        own: OwnError && ownError(OwnError),
+        run,
+        step,
+        responder: answers,
+        timers,
+      });
       const [want, got] = [silence[name], said.outcome].map(settled);
       report(name, diffOutcome(want, got, suite.universal));
       if (name === "lost") report("timer", diffTimer(silence, said));

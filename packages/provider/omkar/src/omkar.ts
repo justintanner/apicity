@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { OmkarError } from "./types";
 import type {
@@ -43,7 +44,7 @@ export function createOmkar(options: OmkarOptions = {}): OmkarProvider {
   const baseURL = (
     options.baseURL ?? "https://tiktok-scraper.omkar.cloud"
   ).replace(/\/+$/, "");
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 60000;
 
   function apiKey(): string {

@@ -11,7 +11,7 @@ use indexmap::IndexMap;
 use crate::answers::Way;
 use crate::beside::{self, Other};
 use crate::helpers;
-use crate::model::{self, Declared, Node, Provider, Signature};
+use crate::model::{self, Declared, Node, Provider, SignalPlace, Signature};
 use crate::names::{js_key, pascal_case, Names};
 use crate::realtime::type_name;
 use crate::surface;
@@ -95,6 +95,14 @@ fn told_apart(request: &str, when: &IndexMap<String, bool>) -> String {
     format!("{name}: {kind} & {{ {} }}", fields.join("; "))
 }
 
+/// The parameter a caller's signal goes in.
+fn signal_parameter(place: SignalPlace) -> &'static str {
+    match place {
+        SignalPlace::Options => "options?: { signal?: AbortSignal }",
+        SignalPlace::Last | SignalPlace::Request => "signal?: AbortSignal",
+    }
+}
+
 /// How a function is called that opens a WebSocket session: with what its
 /// path takes, and the options of its kind of session.
 fn session_signature(endpoint: &EndpointSpec, name: &str, request: Option<&str>) -> String {
@@ -144,11 +152,12 @@ fn call_signatures(
     let Some(usual) = answers.usual(endpoint) else {
         return Vec::new();
     };
-    if provider.has_own_signal(endpoint) {
+    let place = provider.signal_place(endpoint);
+    if place == SignalPlace::Request {
         return vec![written(&[format!("request: {WITH_SIGNAL}")], usual)];
     }
     // What only signs a URL has nothing to be stopped in.
-    let signal = (!local::is_local(endpoint)).then(|| "signal?: AbortSignal".to_string());
+    let signal = (!local::is_local(endpoint)).then(|| signal_parameter(place).to_string());
     let call = |lead: &[String], tail: &[String], way: &Way| {
         let parameters = lead.iter().chain(tail).chain(&signal).cloned();
         written(&parameters.collect::<Vec<String>>(), way)
@@ -187,6 +196,10 @@ fn call_signatures(
 
 fn endpoint_doc(endpoint: &EndpointSpec, depth: usize) -> String {
     let pad = "  ".repeat(depth);
+    if let Some(reason) = &endpoint.deprecated {
+        let reason = doc_text(reason);
+        return format!("{pad}/** @deprecated {reason} */\n");
+    }
     let mut out = format!(
         "{pad}/**\n{pad} * `{} {}`\n",
         endpoint.method,

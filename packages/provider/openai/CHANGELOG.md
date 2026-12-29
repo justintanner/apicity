@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Requests whose raw address path contains a `.` or `..` segment (including percent-encoded `%2e` / `%2E` forms) are now refused before `fetch` resolves them, so an id of `.` or `..` cannot move a call onto another resource (ac-pa5rn5).
+
+- An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
+
 - Declare `ws` `^8.23.0` (was `^8.21.0`). 8.23.0 is the first release that
   fixes GHSA-37g9-w4hg-h9qr (CVE-2026-140009, high), a memory exhaustion
   through unbounded automatic pong responses. A consumer whose lockfile

@@ -1032,9 +1032,6 @@ export type PostV1ModelsPricingEstimateRequest = zod.FalPricingEstimateRequest;
 /** The request of `DELETE v1.models.requests.payloads`. */
 export type DeleteV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
 
-/** The request of `GET v1.models.requests.payloads`. */
-export type GetV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
-
 /** The request of `POST v1.queue.submit`. */
 export type PostV1QueueSubmitRequest = zod.FalQueueSubmitRequest;
 
@@ -1769,6 +1766,9 @@ export type RunFalAiMinimaxMusicV2p5Request = zod.FalMinimaxMusicV2p5Request;
 
 /** The request of `POST stream.v1.serverless.logs.stream`. */
 export type PostStreamV1ServerlessLogsStreamRequest = zod.FalLogsStreamRequest;
+
+/** The request of `GET v1.models.requests.payloads`. */
+export type GetV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
 
 /** The object `createFal` returns: every endpoint at its path. */
 export type FalProvider = {
@@ -6063,10 +6063,7 @@ export type FalProvider = {
             /** A recorded example. */
             readonly example: Json;
           };
-          /**
-           * `GET https://api.fal.ai/v1/models/requests/{param}/payloads`
-           * @see https://docs.fal.ai
-           */
+          /** @deprecated fal has no GET here, so this only raises an error and sends nothing. To erase a request's stored input and output for good, call `v1.models.requests.payloads`, which sends DELETE. */
           payloads: {
             (request: GetV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<FalDeletePayloadsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */

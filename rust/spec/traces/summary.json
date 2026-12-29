@@ -1,15 +1,15 @@
 {
   "testFiles": {
-    "run": 1050,
-    "withCalls": 1038,
+    "run": 1053,
+    "withCalls": 1041,
     "withoutCalls": 12,
     "results": {
-      "passed": 1050
+      "passed": 1053
     }
   },
   "tests": {
     "results": {
-      "passed": 2273
+      "passed": 2280
     },
     "repeatedNames": [
       {
@@ -19,7 +19,7 @@
     ]
   },
   "calls": {
-    "total": 7894,
+    "total": 7914,
     "nested": 1,
     "outsideTests": 0,
     "withPinnedClockOrRandom": 32,
@@ -28,7 +28,7 @@
       "alibaba": 158,
       "anthropic": 9,
       "b2": 11,
-      "bach": 41,
+      "bach": 44,
       "binance": 87,
       "dolthub": 19,
       "dropbox": 15,
@@ -41,7 +41,7 @@
       "free-media-upload": 10,
       "google": 23,
       "googleflow": 43,
-      "kie": 1929,
+      "kie": 1946,
       "kimicoding": 7,
       "machgen": 580,
       "meta": 6,
@@ -63,14 +63,14 @@
       "zaicoding": 3
     },
     "outcomes": {
-      "error": 337,
-      "ok": 7557
+      "error": 338,
+      "ok": 7576
     },
-    "returnedTheRecordedAnswer": 7157,
+    "returnedTheRecordedAnswer": 7176,
     "runDependentValuesReplaced": {
       "jti": 1,
       "now": 9,
-      "otp": 524
+      "otp": 532
     },
     "streams": {
       "done": 20,
@@ -79,13 +79,13 @@
     }
   },
   "clients": {
-    "total": 2344,
+    "total": 2351,
     "byFactory": {
       "createAgnes": 4,
       "createAlibaba": 24,
       "createAnthropic": 6,
       "createB2": 2,
-      "createBach": 4,
+      "createBach": 7,
       "createBinance": 22,
       "createDoltHub": 19,
       "createDropbox": 4,
@@ -98,7 +98,7 @@
       "createFreeMediaUpload": 10,
       "createGoogle": 19,
       "createGoogleFlow": 11,
-      "createKie": 273,
+      "createKie": 277,
       "createKimiCoding": 7,
       "createMachGen": 87,
       "createMeta": 2,
@@ -127,10 +127,10 @@
     },
     "arguments": {
       "$blob (base64)": 28,
-      "$blob (path)": 86,
+      "$blob (path)": 87,
       "$blob (zeros)": 22,
       "$bytes (path)": 1,
-      "$otp": 262,
+      "$otp": 266,
       "$text (path)": 109,
       "$text (zeros)": 11,
       "$undefined": 5
@@ -141,16 +141,16 @@
       "$bytes (digest only)": 21,
       "$fn": 2,
       "$headers": 1,
-      "$responder": 7157,
+      "$responder": 7176,
       "$undefined": 261
     }
   },
   "endpoints": {
-    "mapped": 7885,
+    "mapped": 7905,
     "unmapped": 9,
     "byKind": {
       "alias": 319,
-      "endpoint": 7566,
+      "endpoint": 7586,
       "helper": 3,
       "variant": 6
     },
@@ -197,7 +197,7 @@
     ]
   },
   "inputs": {
-    "recoveredExactly": 7883,
+    "recoveredExactly": 7903,
     "recoveredWithNote": 0,
     "recoveredAgainstVariantOf": 6,
     "recoveredAgainstLegacyOf": 0,
@@ -218,22 +218,22 @@
     ]
   },
   "exchanges": {
-    "attributed": 7492,
+    "attributed": 7512,
     "unattributed": 40,
     "attributedWithoutAnswer": 0,
     "callsWithNone": 403,
-    "callsWithOne": 7489,
+    "callsWithOne": 7509,
     "callsWithMoreThanOne": 2,
     "checkedAgainstRecordings": {
-      "found": 7532,
+      "found": 7552,
       "differs": 0,
       "missing": 0,
       "unanswered": 0
     }
   },
   "recordings": {
-    "total": 1248,
-    "usedByCalls": 1248,
+    "total": 1255,
+    "usedByCalls": 1255,
     "notUsedByCalls": 0,
     "unused": []
   }

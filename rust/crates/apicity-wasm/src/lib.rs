@@ -405,7 +405,8 @@ fn unanswered(call: u32, said: &Value) -> Value {
 /// Tell a call that its request got no answer, or no whole one: `{silence:
 /// "lost" | "late" | "stopped" | "cut", name, message, head?}`, where `name`
 /// and `message` are what `fetch` raised and `head` is that of an answer
-/// whose body did not arrive. Answers as [`apicity_advance`] does, with `hid`
+/// whose body did not arrive. When that is an error of the package's own
+/// class, `own` describes it. Answers as [`apicity_advance`] does, with `hid`
 /// true when the caller's key had to be taken out of `message`.
 ///
 /// # Safety

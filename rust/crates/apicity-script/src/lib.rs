@@ -33,8 +33,8 @@ pub use library::{Code, Function, FunctionId, Library, LibrarySource};
 pub use regex::Regex;
 pub use scope::{Names, Scope};
 pub use value::{
-    entries_of, from_js, from_json, from_json_object, from_request, get_property, has_own,
-    has_property, is_instance, iterate, looped_keys, ordered_entries, own_keys, parsed_type,
-    same_value_zero, set_property, strict_eq, to_js, to_json, BlobValue, Global, ObjectMap, Res,
-    Value,
+    entries_of, from_javascript, from_js, from_json, from_json_object, from_request, get_property,
+    has_own, has_property, is_instance, iterate, looped_keys, ordered_entries, own_keys,
+    parsed_type, same_value_zero, set_property, strict_eq, to_js, to_json, BlobValue, Global,
+    ObjectMap, Res, Value,
 };

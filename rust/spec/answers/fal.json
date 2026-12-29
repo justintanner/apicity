@@ -104,7 +104,6 @@
 "POST v1.models.pricing.estimate":[{"gives":"Promise<FalEstimateResponse>"}],
 "GET v1.models.requests.byEndpoint":[{"gives":"Promise<FalRequestsResponse>"}],
 "DELETE v1.models.requests.payloads":[{"gives":"Promise<FalDeletePayloadsResponse>"}],
-"GET v1.models.requests.payloads":[{"gives":"Promise<FalDeletePayloadsResponse>"}],
 "GET v1.models.usage":[{"gives":"Promise<FalUsageResponse>"}],
 "GET v1.queue.result":[{"gives":"Promise<FalQueueResultResponse>"}],
 "GET v1.queue.status":[{"gives":"Promise<FalQueueStatusResponse>"}],
@@ -356,7 +355,8 @@
 "POST falAi.elevenlabs.music":[{"gives":"Promise<FalElevenlabsMusicResponse>"}],
 "POST elevenlabs.music.v2":[{"gives":"Promise<FalElevenlabsMusicV2Response>"}],
 "POST falAi.minimaxMusic.v2p5":[{"gives":"Promise<FalMinimaxMusicV2p5Response>"}],
-"POST stream.v1.serverless.logs.stream":[{"gives":"Promise<AsyncIterable<FalLogEntry>>"}]
+"POST stream.v1.serverless.logs.stream":[{"gives":"Promise<AsyncIterable<FalLogEntry>>"}],
+"GET v1.models.requests.payloads":[{"gives":"Promise<FalDeletePayloadsResponse>"}]
 },
 "types":{
 "FalAlibabaHappyHorseImageToVideoResponse":"export interface FalAlibabaHappyHorseImageToVideoResponse {\n  video: {\n    url: string;\n    content_type?: string | null;\n    file_name?: string | null;\n    file_size?: number | null;\n    width?: number | null;\n    height?: number | null;\n    fps?: number | null;\n    duration?: number | null;\n    num_frames?: number | null;\n  };\n  seed: number;\n}",

@@ -74,6 +74,7 @@ b2	objects.putLegalHold	PUT	cheap	Backblaze B2 S3-compatible request ops; per-re
 b2	objects.putRetention	PUT	cheap	Backblaze B2 S3-compatible request ops; per-request cost << $0.01
 b2	objects.uploadPart	PUT	cheap	Backblaze B2 S3-compatible request ops; per-request cost << $0.01
 b2	objects.uploadPartCopy	PUT	cheap	Backblaze B2 S3-compatible request ops; per-request cost << $0.01
+bach	api.vdr.batchUpload.commit	POST	expensive	Free upload of reference media (billing row: free); a priced provider is never cheap, so it sits below the prohibitive create
 bach	api.vdr.video.v2	POST	prohibitive	Video generation billed per second of output and reference video; a 5 s Bach 1.0 Pro clip lists at $0.60 at 1080p, the default, and the cost depends on the request
 bach	api.vdr.video.v2.retrieve	GET	expensive	Free video task status query (billing row: free); a priced provider is never cheap, so it sits below the prohibitive create
 binance	api.v3.aggTrades	GET	cheap	Public spot market-data REST; no per-call USD compute cost
@@ -822,7 +823,6 @@ fal	v1.models.pricing	GET	prohibitive	Media-generation marketplace (image/video/
 fal	v1.models.pricing.estimate	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	v1.models.requests.byEndpoint	GET	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	v1.models.requests.payloads	DELETE	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
-fal	v1.models.requests.payloads	GET	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	v1.models.usage	GET	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	v1.queue.result	GET	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	v1.queue.status	GET	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1

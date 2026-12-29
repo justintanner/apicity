@@ -8,6 +8,12 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type",
+  "anthropic-version",
+  "Accept"
+ ],
  "tree": [
   {
    "path": "veo",
@@ -662,7 +668,7 @@
   {
    "path": "modelInputSchemas",
    "callable": false,
-   "children": 210
+   "children": 212
   },
   {
    "path": "modelInputSchemas.vidu-q4/image-to-video",
@@ -4704,6 +4710,41 @@
    "children": 0
   },
   {
+   "path": "modelInputSchemas.bytedance/seed-audio-1-5-text-to-audio",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "modelInputSchemas.bytedance/seed-audio-1-5-text-to-audio.fields",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "modelInputSchemas.bytedance/seed-audio-1-5-text-to-audio.fields.prompt",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.bytedance/seed-audio-1-5-text-to-audio.fields.reference_audio_urls",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "modelInputSchemas.bytedance/seed-audio-1-5-text-to-audio.fields.reference_audio_urls.items",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.bytedance/seed-audio-1-5-text-to-audio.fields.reference_image_url",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.bytedance/seed-audio-1-5-text-to-audio.fields.output_format",
+   "callable": false,
+   "children": 0
+  },
+  {
    "path": "modelInputSchemas.nano-banana-2-lite",
    "callable": false,
    "children": 1
@@ -8221,6 +8262,56 @@
   },
   {
    "path": "modelInputSchemas.ai-music-api/generate.fields.midi_urls.items",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields",
+   "callable": false,
+   "children": 8
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.customMode",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.model",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.prompt",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.script",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.tone",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.variety",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.vocalGender",
+   "callable": false,
+   "children": 0
+  },
+  {
+   "path": "modelInputSchemas.ai-music-api/speech.fields.backgroundMusic",
    "callable": false,
    "children": 0
   },
@@ -23929,6 +24020,7 @@
     "status": 500,
     "body": null
    },
+   "wrapsOwn": true,
    "cut": {
     "name": "KieError",
     "message": "Failed to get credits: 500",
@@ -25603,11 +25695,12 @@
    "billing": "metered",
    "accessPath": "post.api.v1.jobs.createTask",
    "example": {
-    "source": "kie/grok-video-upscale",
+    "source": "kie/suno-speech",
     "payload": {
-     "model": "grok-imagine/upscale",
+     "model": "ai-music-api/speech",
      "input": {
-      "task_id": "d43f0d0ab29f28fdfcf68a9dccbd7a42"
+      "customMode": true,
+      "script": "Hello."
      }
     },
     "tier": "prohibitive",
@@ -25681,9 +25774,9 @@
     "body": "none"
    },
    "example": {
-    "source": "kie/bytedance-seedance-2",
+    "source": "kie/bytedance-seed-audio-1-5-text-to-audio",
     "payload": {
-     "taskId": "49265b81be9607661c0246b892144776"
+     "taskId": "5e3b653e8e7291c100ea4823b6035ecd"
     },
     "tier": "prohibitive",
     "runByDefault": false

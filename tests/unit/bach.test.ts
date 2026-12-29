@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  BachBatchUploadCommitRequestSchema,
   BachError,
   BachVideoV2RequestObjectSchema,
   BachVideoV2RequestSchema,
   createBach,
   isBachErrorBody,
+  type BachBatchUploadCommitRequest,
   type BachVideoV2Request,
 } from "@apicity/bach";
 
@@ -747,5 +749,271 @@ describe("BachVideoV2RequestSchema", () => {
         false
       );
     }
+  });
+});
+
+describe("bach batch upload", () => {
+  const JPG = "https://example.com/a.jpg";
+  // Recorded 2026-12-29: a success has no `message` beside `code`.
+  const COMMITTED = {
+    code: 200,
+    data: {
+      batch_id: "x1y2z3a4b5c6",
+      total_count: 1,
+      message:
+        "Batch upload task submitted. please use batch id to query upload progress.",
+      status: "TASK_PENDING",
+    },
+    timestamp: 1798522629,
+  };
+
+  async function send(req: BachBatchUploadCommitRequest) {
+    const { requests, fetch } = capture(() => jsonResponse(COMMITTED));
+    const bach = createBach({ apiKey: "sk-bach-key", fetch });
+    await expect(bach.api.vdr.batchUpload.commit(req)).resolves.toEqual(
+      COMMITTED
+    );
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api-gen-na.bach.art/api/vdr/batch-upload/commit"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    return requests[0].init;
+  }
+
+  async function sendForm(req: BachBatchUploadCommitRequest) {
+    const init = await send(req);
+    // No Content-Type: fetch adds it with the boundary.
+    expect(init.headers).toEqual({ Authorization: "Bearer sk-bach-key" });
+    expect(init.body).toBeInstanceOf(FormData);
+    return init.body as FormData;
+  }
+
+  it("sends Base64 assets as the documented JSON body", async () => {
+    const body: BachBatchUploadCommitRequest = {
+      upload_type: "base64",
+      batch_id: "my-batch",
+      images: [
+        { image_data: "aGk=", image_name: "logo.png", format: "png" },
+        { image_data: "data:image/jpeg;base64,aGk=" },
+      ],
+    };
+    const init = await send(body);
+
+    expect(init.headers).toEqual({
+      Authorization: "Bearer sk-bach-key",
+      "Content-Type": "application/json",
+    });
+    expect(JSON.parse(String(init.body))).toEqual(body);
+  });
+
+  it("sends files, names, items and the batch id as one form", async () => {
+    const items = {
+      upload_type: "url" as const,
+      images: [{ image_data: JPG, image_name: "c.jpg" }],
+    };
+    const form = await sendForm({
+      files: [
+        new File(["one"], "a.png", { type: "image/png" }),
+        new Blob(["three"], { type: "audio/mpeg" }),
+      ],
+      items,
+      image_names: ["first.png", "second.mp3"],
+      batch_id: "my-batch",
+    });
+
+    expect([...form.keys()]).toEqual([
+      "files",
+      "files",
+      "items",
+      "image_names",
+      "image_names",
+      "batch_id",
+    ]);
+    const files = form.getAll("files") as File[];
+    expect(files.map((file) => [file.name, file.type])).toEqual([
+      ["a.png", "image/png"],
+      ["blob", "audio/mpeg"],
+    ]);
+    expect(await Promise.all(files.map((file) => file.text()))).toEqual([
+      "one",
+      "three",
+    ]);
+    expect(JSON.parse(String(form.get("items")))).toEqual(items);
+    expect(form.getAll("image_names")).toEqual(["first.png", "second.mp3"]);
+    expect(form.get("batch_id")).toBe("my-batch");
+  });
+
+  it("sends an asset list alone as a form when it is given as items", async () => {
+    const items = {
+      upload_type: "url" as const,
+      images: [{ image_data: JPG }],
+    };
+    const form = await sendForm({ items });
+
+    expect([...form.keys()]).toEqual(["items"]);
+    expect(JSON.parse(String(form.get("items")))).toEqual(items);
+  });
+
+  it("reports a timeout as 408 and a caller abort as 499 for a form", async () => {
+    const req = { files: [new File(["x"], "a.png")] };
+    const timedOut = await rejection(
+      createBach({
+        apiKey: "sk-bach-key",
+        timeout: 1,
+        fetch: hangingFetch,
+      }).api.vdr.batchUpload.commit(req)
+    );
+    expect(timedOut.status).toBe(408);
+
+    const caller = new AbortController();
+    const pending = rejection(
+      createBach({
+        apiKey: "sk-bach-key",
+        fetch: hangingFetch,
+      }).api.vdr.batchUpload.commit(req, caller.signal)
+    );
+    caller.abort();
+    expect((await pending).status).toBe(499);
+  });
+
+  it("does not type a request that mixes the two forms", () => {
+    // @ts-expect-error `files` would drop the list, which belongs in `items`.
+    const mixed: BachBatchUploadCommitRequest = {
+      upload_type: "url",
+      images: [{ image_data: JPG }],
+      files: [new Blob(["x"], { type: "image/png" })],
+    };
+    expect(BachBatchUploadCommitRequestSchema.safeParse(mixed).success).toBe(
+      false
+    );
+  });
+
+  const urls = (count: number, extension: string) => ({
+    upload_type: "url",
+    images: Array.from({ length: count }, (_, i) => ({
+      image_data: `https://example.com/${i}.${extension}`,
+    })),
+  });
+  const files = (count: number, type: string) =>
+    Array.from({ length: count }, () => new Blob(["x"], { type }));
+
+  it("accepts the documented requests up to each count limit", () => {
+    const valid: Array<[string, unknown]> = [
+      ["query string", { ...urls(1, "jpg?size=2") }],
+      ["upper-case extension", urls(1, "JPG")],
+      ["300 images", urls(300, "webp")],
+      ["10 videos", urls(10, "mov")],
+      ["50 audio files", urls(50, "wav")],
+      [
+        "base64 with format",
+        {
+          upload_type: "base64",
+          images: [{ image_data: "aGk=", format: "mp4" }],
+        },
+      ],
+      [
+        "base64 data URL",
+        {
+          upload_type: "base64",
+          images: [{ image_data: "data:audio/mpeg;base64,aGk=" }],
+        },
+      ],
+      ["files", { files: files(2, "image/png"), image_names: ["a", "b"] }],
+      ["items", { items: urls(1, "png"), batch_id: "mine" }],
+      ["mixed", { files: files(200, "image/png"), items: urls(100, "png") }],
+    ];
+    for (const [label, payload] of valid) {
+      const result = BachBatchUploadCommitRequestSchema.safeParse(payload);
+      expect(result.success, label).toBe(true);
+    }
+  });
+
+  it("rejects what Bach refuses without looking inside a file", () => {
+    const invalid: Array<[string, unknown, string]> = [
+      ["no assets", { upload_type: "url", images: [] }, "images"],
+      [
+        "empty image_data",
+        { upload_type: "url", images: [{ image_data: "" }] },
+        "images.0.image_data",
+      ],
+      [
+        "url without an extension",
+        { upload_type: "url", images: [{ image_data: "https://e.com/a" }] },
+        "images.0.image_data",
+      ],
+      ["unsupported extension", urls(1, "svg"), "images.0.image_data"],
+      [
+        "extension in the query only",
+        {
+          upload_type: "url",
+          images: [{ image_data: "https://example.com/a?name=b.jpg" }],
+        },
+        "images.0.image_data",
+      ],
+      [
+        "ftp url",
+        { upload_type: "url", images: [{ image_data: "ftp://e.com/a.jpg" }] },
+        "images.0.image_data",
+      ],
+      [
+        "base64 without a format",
+        {
+          upload_type: "base64",
+          images: [{ image_data: "aGk=", image_name: "a.png" }],
+        },
+        "images.0.format",
+      ],
+      ["301 images", urls(301, "jpg"), "images"],
+      ["11 videos", urls(11, "mp4"), "images"],
+      ["51 audio files", urls(51, "mp3"), "images"],
+      [
+        "too few names",
+        { files: files(2, "image/png"), image_names: ["a"] },
+        "image_names",
+      ],
+      [
+        "names without files",
+        { items: urls(1, "png"), image_names: ["a"] },
+        "image_names",
+      ],
+      [
+        "files and items over a limit together",
+        { files: files(200, "image/png"), items: urls(101, "png") },
+        "files",
+      ],
+      [
+        "a bad URL inside items",
+        { files: files(1, "image/png"), items: urls(1, "svg") },
+        "items.images.0.image_data",
+      ],
+    ];
+    for (const [label, payload, path] of invalid) {
+      const result = BachBatchUploadCommitRequestSchema.safeParse(payload);
+      expect(
+        result.error?.issues.map((issue) => issue.path.join(".")),
+        label
+      ).toEqual([path]);
+    }
+  });
+
+  it("rejects a form without files and items, and an unknown upload_type", () => {
+    for (const payload of [
+      {},
+      { files: [] },
+      { batch_id: "mine" },
+      { upload_type: "zip", images: [{ image_data: JPG }] },
+    ]) {
+      expect(
+        BachBatchUploadCommitRequestSchema.safeParse(payload).success,
+        JSON.stringify(payload)
+      ).toBe(false);
+    }
+  });
+
+  it("attaches the request schema", () => {
+    expect(createBach().api.vdr.batchUpload.commit.schema).toBe(
+      BachBatchUploadCommitRequestSchema
+    );
   });
 });

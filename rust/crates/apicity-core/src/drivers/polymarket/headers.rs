@@ -1,13 +1,14 @@
 //! Request headers, as `new Headers(...)` accepts and stores them.
 //!
-//! The provider hands `fetch` a plain object of headers, and every `fetch`
-//! turns it into a `Headers`: each value is converted to a byte string,
-//! trimmed, checked, and stored under its lower-cased name. A value the
-//! conversion or the check refuses makes `fetch` throw, which the provider
-//! reports as a failed request. The oracle records headers after all of
-//! that, so this module does the same steps in the same order.
+//! The provider looks for line breaks in a plain object of headers before it
+//! hands it to `fetch`, and every `fetch` turns that into a `Headers`: each
+//! value is converted to a byte string, trimmed, and stored under its
+//! lower-cased name. A value the look or the conversion refuses is a failed
+//! request. The oracle records headers after all of that, so this module does
+//! the same steps in the same order.
 
 use crate::error::Result;
+use crate::guard_headers::refusal;
 
 use super::errors::request_failed;
 
@@ -20,6 +21,15 @@ fn first_wide_unit(text: &str) -> Option<(usize, u16)> {
     text.encode_utf16()
         .enumerate()
         .find(|(_, unit)| *unit > 255)
+}
+
+/// Refuse the first value, in the order written, with a line break inside.
+fn check_line_breaks(entries: &[Entry]) -> Result<()> {
+    let written = entries.iter().map(|(name, value)| (*name, value.as_str()));
+    match refusal(written) {
+        Some(message) => Err(request_failed(&format!("TypeError: {message}"))),
+        None => Ok(()),
+    }
 }
 
 /// Refuse the first value, in the order written, that is no byte string.
@@ -39,27 +49,19 @@ fn is_http_whitespace(ch: char) -> bool {
     matches!(ch, '\t' | '\n' | '\r' | ' ')
 }
 
-/// The value `Headers` stores, or the error `Headers.append` raises for a
-/// value that still holds a NUL or a line break.
-fn stored_value(value: &str) -> Result<String> {
+/// A header as `Headers` stores it.
+fn stored((name, value): &Entry) -> (String, String) {
     let trimmed = value.trim_matches(is_http_whitespace);
-    if trimmed.contains(['\0', '\n', '\r']) {
-        return Err(request_failed(&format!(
-            "TypeError: Headers.append: \"{trimmed}\" is an invalid header value."
-        )));
-    }
-    Ok(trimmed.to_string())
+    (name.to_ascii_lowercase(), trimmed.to_string())
 }
 
 /// The header list of a request: lower-case names, sorted by name.
 pub fn finish(entries: &[Entry]) -> Result<Vec<(String, String)>> {
+    check_line_breaks(entries)?;
     check_byte_strings(entries)?;
-    let mut stored: Vec<(String, String)> = Vec::with_capacity(entries.len());
-    for (name, value) in entries {
-        stored.push((name.to_ascii_lowercase(), stored_value(value)?));
-    }
-    stored.sort_by(|left, right| left.0.cmp(&right.0));
-    Ok(stored)
+    let mut list: Vec<(String, String)> = entries.iter().map(stored).collect();
+    list.sort_by(|left, right| left.0.cmp(&right.0));
+    Ok(list)
 }
 
 #[cfg(test)]
@@ -103,23 +105,23 @@ mod tests {
         assert_eq!(latin[0].1, "a\u{e9}b");
         let control = pairs(&[("POLY_ADDRESS", "a\u{1}b".to_string())]);
         assert_eq!(control[0].1, "a\u{1}b");
-        assert_eq!(
-            message(&[("POLY_ADDRESS", "a\nb".to_string())]),
-            "Polymarket request failed: TypeError: Headers.append: \"a\nb\" is an invalid header value."
-        );
-        assert_eq!(
-            message(&[("POLY_ADDRESS", "a\0b".to_string())]),
-            "Polymarket request failed: TypeError: Headers.append: \"a\0b\" is an invalid header value."
-        );
+        for value in ["a\nb", "a\0b"] {
+            assert_eq!(
+                message(&[("POLY_ADDRESS", value.to_string())]),
+                "Polymarket request failed: TypeError: The POLY_ADDRESS header was not sent: its \
+                 value has a line break or NUL character inside, which HTTP does not allow"
+            );
+        }
     }
 
     #[test]
-    fn a_wide_character_is_refused_before_any_other_check() {
+    fn a_line_break_is_noticed_before_a_wide_character() {
         let entries = [
-            ("POLY_ADDRESS", "a\nb".to_string()),
             ("POLY_PASSPHRASE", "p\u{20ac}".to_string()),
+            ("POLY_ADDRESS", "a\nb".to_string()),
         ];
-        let error = finish(&entries).unwrap_err();
+        assert!(message(&entries).contains("The POLY_ADDRESS header was not sent"));
+        let error = finish(&entries[..1]).unwrap_err();
         assert_eq!(
             error.message,
             "Polymarket request failed: TypeError: Cannot convert argument to a ByteString because the character at index 1 has a value of 8364 which is greater than 255."

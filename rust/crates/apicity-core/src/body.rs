@@ -527,12 +527,15 @@ pub(crate) fn build_body(
     context: &Context,
     consumed: &[String],
 ) -> Result<BuiltBody> {
-    let Some(spec) = spec.filter(|spec| holds(spec.when.as_ref(), body)) else {
+    let Some(spec) = spec else {
         return Ok(BuiltBody {
             body: Body::None,
             is_json: false,
         });
     };
+    if !holds(spec.when.as_ref(), body) {
+        return build_body(spec.otherwise.as_deref(), body, context, consumed);
+    }
     let from = spec.from.as_deref().unwrap_or(&[]);
     let built = match spec.kind.as_str() {
         "fetch" => return Ok(build_fetch_body(spec, body)),

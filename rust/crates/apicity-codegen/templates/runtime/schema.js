@@ -4,7 +4,7 @@
 // answers, and those its package exports by name.
 
 import { errorOf, ZodError } from "./errors.js";
-import { textOf, withFiles } from "./values.js";
+import { wholeTextOf, withFiles } from "./values.js";
 import { ask, initNow, numberOf } from "./wasm.js";
 
 /** Each provider's schema table, read when somebody looks into a schema. */
@@ -50,7 +50,8 @@ class Schema {
     initNow();
     const provider = this.#provider;
     const about = { provider: numberOf(provider), schema: this.#place };
-    const answer = ask(name, [], textOf({ ...about, ...asked }, files));
+    const text = wholeTextOf({ ...about, ...asked }, files);
+    const answer = ask(name, [], text);
     if (!answer.ok) throw errorOf(provider, answer.error);
     return answer;
   }

@@ -157,16 +157,26 @@ fn a_header_value_is_trimmed_or_refused_the_same() {
         "sk x",
         "sk\u{2028}x",
         "\u{65e5}\u{672c}",
+        "sk-one\nsk-two",
+        "\nsk-one\r\n\r\nsk-two\n",
     ] {
         for command in [
             "openai v1.models --method GET",
             "elevenlabs v1.models",
             "telegram getMe",
+            "fal v1.models.pricing --endpoint-id x",
+            "binance api.v3.ping",
+            "s3 buckets.list --region us-east-1",
         ] {
             let case = line(&format!("{command} --base-url {{server}}"))
                 .env("OPENAI_API_KEY", key)
                 .env("ELEVENLABS_API_KEY", key)
-                .env("TELEGRAM_BOT_KEY", key);
+                .env("TELEGRAM_BOT_KEY", key)
+                .env("FAL_ADMIN_API_KEY", key)
+                .env("FAL_API_KEY", key)
+                .env("S3_ACCESS_KEY_ID", key)
+                .env("S3_SECRET_ACCESS_KEY", FAKE)
+                .env("S3_ENDPOINT", "{server}");
             calls.push(Call::new(case, Answer::json(JSON_RESULT)));
         }
     }

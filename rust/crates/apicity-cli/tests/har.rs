@@ -13,12 +13,12 @@ use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 
 use base64::Engine;
-use common::calls::{assert_same_calls, judge, run_call, to_server, Call};
+use common::calls::{assert_same_calls, to_server, Call};
 use common::oracle::assert_same_batched;
-use common::server::{Answer, Pace, Seen, Server};
+use common::server::{Answer, Pace, Seen};
 use common::sweep::{assert_same_sweep, assert_same_sweep_except, Swept};
 use common::vectors::{calls_named, ordinary_answer, unwelcome_answers};
-use common::{both_forms, case, line, repo_root, Case, Cli};
+use common::{both_forms, case, line, repo_root, Case};
 use serde_json::json;
 
 fn captured(call: Swept) -> Swept {
@@ -214,24 +214,19 @@ fn a_call_that_never_got_an_answer_is_recorded_the_same() {
     );
 }
 
-/// A key no header can carry ends the capture, not the call. The Rust CLI
-/// prints `[REDACTED]` where the TypeScript CLI quotes the key.
+/// A key with a line break is refused before there is a request to record. One
+/// `fetch` cannot turn into a header ends the capture, not the call.
 #[test]
-fn a_request_that_cannot_be_built_ends_the_capture() {
-    let command = "elevenlabs v1.models --method GET --capture-har all --verbose";
-    let case = to_server(line(command)).env("ELEVENLABS_API_KEY", "two\nlines");
-    let call = Call::new(case, Answer::json("{}"));
-    let server = Server::start(call.respond.clone());
-    let mut typescript = run_call(Cli::TypeScript, &call, &server);
-    let rust = run_call(Cli::Rust, &call, &server);
-    let quoted = "two\\nlines";
-    assert!(
-        typescript.outcome.stderr.contains(quoted),
-        "{}",
-        typescript.outcome.stderr
+fn a_key_no_header_can_carry_is_recorded_the_same() {
+    let with_key = |key: &str| {
+        let command = "elevenlabs v1.models --method GET --capture-har all --verbose";
+        let case = to_server(line(command)).env("ELEVENLABS_API_KEY", key);
+        Call::new(case, Answer::json("{}"))
+    };
+    assert_same_calls(
+        "keys no header can carry",
+        ["two\nlines", "\u{65e5}\u{672c}"].map(with_key).to_vec(),
     );
-    typescript.outcome.stderr = typescript.outcome.stderr.replace(quoted, "[REDACTED]");
-    assert_eq!(judge(&call.case, &typescript, &rust), None);
 }
 
 #[test]

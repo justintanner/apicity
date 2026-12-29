@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { AgnesError, isAgnesErrorBody } from "./types";
 import type {
@@ -66,7 +67,7 @@ export function createAgnes(options: AgnesOptions = {}): AgnesProvider {
   const baseURL = trimTrailingSlashes(
     options.baseURL ?? "https://apihub.agnes-ai.com"
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 180000;
 
   function apiKey(): string {

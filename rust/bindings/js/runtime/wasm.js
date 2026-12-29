@@ -7,7 +7,7 @@ import { moduleAt } from "./module.js";
 
 const core = moduleAt(new URL("./apicity_core.wasm", import.meta.url));
 
-export const { ask, init, initNow, isLoaded } = core;
+export const { ask, init, initNow, loadNow } = core;
 
 /** Provider numbers the core gave out, by provider name. */
 const numbers = new Map();

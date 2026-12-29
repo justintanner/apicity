@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import {
   PolymarketOptions,
   PolymarketGammaEvent,
@@ -41,7 +42,7 @@ export function createGammaProvider(
   opts: PolymarketOptions
 ): PolymarketGammaSubProvider {
   const baseURL = opts.gammaBaseURL ?? "https://gamma-api.polymarket.com";
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
   const { makeGetRequest } = createRequestHelpers(doFetch, timeout);
 

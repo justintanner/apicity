@@ -73,28 +73,24 @@ fn ends_path_secret(ch: char) -> bool {
     matches!(ch, '/' | '?' | '#' | '"' | '\\') || is_space(ch)
 }
 
-/// One `(prefix)[^/?#"\\\s]+` rule: the URL text before a path credential.
-struct PathSecretRule {
-    prefixes: &'static [&'static str],
-    ignore_case: bool,
-}
-
-/// `https://api.telegram.org/bot<token>`.
-const TELEGRAM_PATH_SECRET: PathSecretRule = PathSecretRule {
-    prefixes: &["https://api.telegram.org/bot"],
-    ignore_case: false,
-};
-
-/// Per-provider URL path credentials: thesportsdb puts its key in the path.
-const PROVIDER_PATH_SECRET_RULES: [PathSecretRule; 1] = [PathSecretRule {
-    prefixes: &[
+/// The URL texts before a credential that is a part of the path, by provider,
+/// in the order in which the rules `(prefix)[^/?#"\\\s]+` are applied.
+const PATH_SECRET_PREFIXES: [&[&str]; 2] = [
+    // Telegram's bot token, in the links of its files too.
+    &[
+        "https://api.telegram.org/bot",
+        "https://api.telegram.org/file/bot",
+        "http://api.telegram.org/bot",
+        "http://api.telegram.org/file/bot",
+    ],
+    // TheSportsDB's key.
+    &[
         "https://www.thesportsdb.com/api/v1/json/",
         "https://thesportsdb.com/api/v1/json/",
         "http://www.thesportsdb.com/api/v1/json/",
         "http://thesportsdb.com/api/v1/json/",
     ],
-    ignore_case: true,
-}];
+];
 
 /// The placeholder the harness writes for one request header, matched without
 /// regard to case, or `None` when the harness keeps the header's value.
@@ -115,30 +111,23 @@ pub fn is_signed_url_query_param(name: &str) -> bool {
         .any(|(_, names)| names.contains(&key.as_str()))
 }
 
-/// The length of the rule prefix that starts at byte `at`, if one does.
-fn path_prefix_at(text: &str, at: usize, rule: &PathSecretRule) -> Option<usize> {
+/// The length of the prefix that starts at byte `at`, if one does.
+fn path_prefix_at(text: &str, at: usize, prefixes: &[&str]) -> Option<usize> {
     let rest = text.as_bytes().get(at..)?;
-    rule.prefixes
-        .iter()
-        .find(|prefix| {
-            let pin = prefix.as_bytes();
-            rest.len() >= pin.len()
-                && if rule.ignore_case {
-                    rest[..pin.len()].eq_ignore_ascii_case(pin)
-                } else {
-                    &rest[..pin.len()] == pin
-                }
-        })
-        .map(|prefix| prefix.len())
+    let starts_here = |prefix: &&&str| {
+        let start = rest.get(..prefix.len());
+        start.is_some_and(|start| start.eq_ignore_ascii_case(prefix.as_bytes()))
+    };
+    prefixes.iter().find(starts_here).map(|prefix| prefix.len())
 }
 
-/// `text.replace(/(PREFIX)[^/?#"\\\s]+/g, "$1***")` for one rule.
-fn redact_path_secret(text: &str, rule: &PathSecretRule) -> String {
+/// `text.replace(/(PREFIX)[^/?#"\\\s]+/gi, "$1***")` for one rule.
+fn redact_path_secret(text: &str, prefixes: &[&str]) -> String {
     let mut out = String::with_capacity(text.len());
     let mut copied = 0;
     let mut at = 0;
     while let Some(start) = find_ignore_case(text, "http", at) {
-        let Some(prefix) = path_prefix_at(text, start, rule) else {
+        let Some(prefix) = path_prefix_at(text, start, prefixes) else {
             at = start + 1;
             continue;
         };
@@ -318,10 +307,11 @@ pub fn redact_url_secrets(text: &str) -> String {
     if find_ignore_case(text, "http", 0).is_none() {
         return text.to_string();
     }
-    let telegram = redact_path_secret(text, &TELEGRAM_PATH_SECRET);
-    let paths = PROVIDER_PATH_SECRET_RULES
+    let paths = PATH_SECRET_PREFIXES
         .iter()
-        .fold(telegram, |text, rule| redact_path_secret(&text, rule));
+        .fold(text.to_string(), |text, prefixes| {
+            redact_path_secret(&text, prefixes)
+        });
     let encoded = replace_urls(&paths, encoded_url_end, clean_encoded_url);
     replace_urls(&encoded, raw_url_end, clean_raw_url)
 }
@@ -699,6 +689,10 @@ mod tests {
         assert_eq!(
             redact_url_secrets("https://api.telegram.org/bot123:abc/sendMessage"),
             "https://api.telegram.org/bot***/sendMessage"
+        );
+        assert_eq!(
+            redact_url_secrets("HTTP://api.telegram.org/file/bot123:abc/photos/file_1.jpg"),
+            "HTTP://api.telegram.org/file/bot***/photos/file_1.jpg"
         );
         assert_eq!(
             redact_url_secrets("HTTPS://WWW.TheSportsDB.com/api/v1/json/3/search.php"),

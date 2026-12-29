@@ -12,6 +12,12 @@ function errorOf(outcome) {
   return outcome?.error;
 }
 
+/** An error without the mark that says not to call again: no rule words it. */
+function unmarked(error) {
+  const others = Object.entries(error).filter(([name]) => name !== "noRetry");
+  return Object.fromEntries(others);
+}
+
 function isRaw({ name, message }) {
   return REASONS.includes(message) && /^(Type|Abort)Error$/.test(name);
 }
@@ -24,7 +30,7 @@ function isRaw({ name, message }) {
 function wordingOf(outcome, url) {
   const error = errorOf(outcome);
   if (error === undefined || isRaw(error)) return undefined;
-  const { name, message, status, body, ...extra } = error;
+  const { name, message, status, body, ...extra } = unmarked(error);
   const text = REASONS.reduce(
     (said, reason) =>
       said
@@ -46,6 +52,19 @@ function isKnown(outcome) {
   return outcome !== undefined && outcome.stuck === undefined;
 }
 
+/** Whether nothing came of it: the package made up for it. */
+function isMadeGood(outcome) {
+  return outcome?.ok === true && errorOf(outcome) === undefined;
+}
+
+/**
+ * Whether the package lets an error of its own class through. The few that do
+ * not quote more of it than the runtime does, so no vector holds that.
+ */
+function isLetThrough({ own, raised }) {
+  return own !== undefined && sameJson(unmarked(errorOf(own)), raised);
+}
+
 /**
  * The wording for an error answer that breaks off, when it is not the one for
  * a good answer. Its status is the answer's own unless the rule names one.
@@ -65,16 +84,24 @@ function failedWording({ cut, lost, failedCut, url }) {
   };
 }
 
-/** The rule for one request of a call, as far as the call shows it. */
+/**
+ * The rule for one request of a call, as far as the call shows it: how it is
+ * worded does not show when the package sends another one in its place.
+ */
 function ruleOf(said) {
+  const { beside, timed } = said;
+  const zero = timed.find(({ options }) => options.timeout === 0);
   const rule = {
     timeoutMs: said.timers[0]?.delay,
     timesBody: said.timesBody || undefined,
-    lost: wordingOf(said.lost, said.url),
-    late: wordingOf(said.late, said.url),
-    failed: failedWording(said),
+    zeroIsNone: zero.timers[0]?.delay > 0 || undefined,
   };
-  // Whether a function takes no signal shows only in that nothing stops it.
+  const { lost, late, failedCut, own } = said;
+  if (!isMadeGood(lost)) rule.lost = wordingOf(lost, said.url);
+  if (!isMadeGood(late)) rule.late = wordingOf(late, said.url);
+  if (!isMadeGood(failedCut)) rule.failed = failedWording(said);
+  if (!isMadeGood(own)) rule.wrapsOwn = !isLetThrough(said) || undefined;
+  if (beside !== undefined) rule.yields = !isKnown(beside) || undefined;
   if (isKnown(said.stopped)) rule.stopped = wordingOf(said.stopped, said.url);
   // An answer nobody reads, or that is read later, says nothing here.
   if (said.cut.ok !== true) rule.cut = wordingOf(said.cut, said.url);
@@ -89,7 +116,8 @@ function isJudgedByItsHead({ cut, bareCut }) {
 
 /** What does not fit the rules at all. */
 function oddities(said) {
-  const { timers, oddTimers, late, withheld, failedCut } = said;
+  const { timers, timed, late, withheld, failedCut } = said;
+  const [set] = timed;
   const found = [];
   const failed = errorOf(failedCut);
   if (failed?.status === undefined && failed && !isRaw(failed)) {
@@ -99,8 +127,11 @@ function oddities(said) {
     found.push("only an error answer that breaks off is raised as it came");
   }
   if (timers.length > 1) found.push(`${timers.length} timers at once`);
-  if (timers.length > 0 && oddTimers[0]?.delay !== 1234) {
+  if (timers.length > 0 && set.timers[0]?.delay !== set.options.timeout) {
     found.push("its timer does not follow the option");
+  }
+  if (timed.some(({ beside }) => beside?.stuck)) {
+    found.push("a timer that is asked for gives way to a signal");
   }
   if (withheld && !sameJson(errorOf(withheld), errorOf(late))) {
     found.push("a late body is worded unlike a late answer");
@@ -109,7 +140,15 @@ function oddities(said) {
 }
 
 /** What a call need not show of its rule. */
-const HIDDEN = ["stopped", "cut"];
+const HIDDEN = [
+  "lost",
+  "late",
+  "failed",
+  "wrapsOwn",
+  "stopped",
+  "cut",
+  "yields",
+];
 
 /** Whether two rules agree wherever both say something. */
 function agrees(one, other) {
@@ -137,6 +176,19 @@ function shortened(places) {
 }
 
 /**
+ * The field of the request that says for how many seconds the server may hold
+ * it, and what else makes the package wait longer or shorter.
+ */
+function heldBy({ held, steps }) {
+  const isSeconds = ({ value, timers }) =>
+    timers[0]?.delay === steps[0].timers[0]?.delay + value * 1000;
+  const [first, ...others] = held.filter(isSeconds);
+  const strange = [...held.filter((one) => !isSeconds(one)), ...others];
+  const odd = strange.map(({ field }) => `its timer depends on ${field}`);
+  return { field: first?.field, odd };
+}
+
+/**
  * Learn one endpoint's rules: adds them to `rules`, and returns the fields
  * of its record and what did not fit.
  */
@@ -151,6 +203,8 @@ export function learnSilence(rules, said) {
   }
   const isHeadFirst = steps.some(isJudgedByItsHead);
   const { cut, url } = said.stream ?? {};
+  const waits = heldBy(said);
+  odd.push(...waits.odd);
   // A body that is handed on breaks off in the hands of the caller.
   const isUnread = steps.every(
     (step) => step.cut.ok && !JSON.stringify(step.cut).includes(BROKEN)
@@ -159,6 +213,7 @@ export function learnSilence(rules, said) {
     fields: {
       silence: sameJson(places, [0]) ? undefined : places,
       oneTimer: isShared || undefined,
+      heldBy: waits.field,
       unread: isUnread || undefined,
       headFirst: isHeadFirst || undefined,
       wrapsCut: said.stream && wordingOf(cut, url) ? true : undefined,
@@ -169,7 +224,10 @@ export function learnSilence(rules, said) {
 
 const KINDS = [
   "lost",
+  "own",
   "late",
+  "beside",
+  "told",
   "withheld",
   "stopped",
   "quit",
@@ -180,32 +238,64 @@ const KINDS = [
   "bareCut",
 ];
 
+/** What one call says of a silence: its timer, and how it ended each time. */
+function silenceOf(said, step) {
+  const { timers, timesBody, raised } = said;
+  const isOwnSame = isMadeGood(said.own) || isLetThrough(said);
+  const outcomes = KINDS.filter(
+    (kind) => said[kind] !== undefined && (kind !== "own" || isOwnSame)
+  );
+  const isTold = (kind) => kind === "beside" || isKnown(said[kind]);
+  return {
+    step,
+    timers,
+    timesBody,
+    raised: isOwnSame ? raised : undefined,
+    ...Object.fromEntries(
+      outcomes.filter(isTold).map((kind) => [kind, said[kind]])
+    ),
+  };
+}
+
 /** Golden vectors: one for each request of a call left without an answer. */
 export function silenceVectors(endpoint, said) {
   const { provider, method, dotPath } = endpoint;
-  const steps = said.steps.map((step, index) => [said.probe, step, index]);
-  if (said.stream) steps.push([said.stream.probe, said.stream, 0, ":stream"]);
-  return steps.map(([name, step, index, tail = ""]) => {
-    const probe = endpoint.probes.find((one) => one.name === name);
-    const outcomes = KINDS.filter((kind) => isKnown(step[kind])).map((kind) => [
-      kind,
-      step[kind],
-    ]);
-    return {
-      provider,
-      method,
-      dotPath,
-      name: `silent@${index}${tail}`,
-      input: probe.input,
-      options: probe.options,
-      without: probe.without,
-      responder: probe.response === "inline" ? probe.responder : probe.response,
-      silence: {
-        step: index,
-        timers: step.timers,
-        timesBody: step.timesBody,
-        ...Object.fromEntries(outcomes),
-      },
-    };
+  const { signal, held, stream } = said;
+  const vector = (name, probe, input, silence) => ({
+    provider,
+    method,
+    dotPath,
+    name: `silent@${name}`,
+    input,
+    options: probe.options,
+    without: probe.without,
+    responder: probe.response === "inline" ? probe.responder : probe.response,
+    silence: { signal, ...silence },
   });
+  /** That of one request, and those of clients with a timeout of their own. */
+  const vectorsAt = (place, called, seen, step) => {
+    const probe = endpoint.probes.find(({ name }) => name === called);
+    const { input } = probe;
+    const timed = seen.timed.filter(({ timers }) => timers.length > 0);
+    return [
+      vector(place, probe, input, silenceOf(seen, step)),
+      ...timed.map(({ options, ...one }) => {
+        const asked = { ...probe, options: { ...probe.options, ...options } };
+        const name = `${place}:timeout=${options.timeout}`;
+        const silence = { ...one, timesBody: seen.timesBody };
+        return vector(name, asked, input, silenceOf(silence, step));
+      }),
+    ];
+  };
+  const probe = endpoint.probes.find(({ name }) => name === said.probe);
+  return [
+    ...said.steps.flatMap((seen, step) =>
+      vectorsAt(step, said.probe, seen, step)
+    ),
+    ...(stream ? vectorsAt("0:stream", stream.probe, stream, 0) : []),
+    ...held.map(({ field, input, ...one }) => {
+      const silence = { ...one, timesBody: said.steps[0].timesBody };
+      return vector(`0:${field}`, probe, input, silenceOf(silence, 0));
+    }),
+  ];
 }

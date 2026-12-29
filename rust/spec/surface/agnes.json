@@ -5,6 +5,7 @@
 "errors":{"AgnesError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2},{"name":"type","at":3}]},
 "constants":{},
 "lazy":[],
+"signals":{"inOptions":[],"withReason":[]},
 "callbacks":{},
 "members":{},
 "exports":{"index":["AgnesAgnesapiRequestSchema","AgnesV1VideosRequestSchema","AgnesVideoModelAliasSchema","AgnesVideoModelSchema"],"zod":["AgnesAgnesapiRequestSchema","AgnesV1VideosRequestSchema","AgnesVideoModelAliasSchema","AgnesVideoModelSchema"]},

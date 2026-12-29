@@ -11,6 +11,11 @@
  "credentialOptional": false,
  "driver": "http",
  "hidesKey": "every",
+ "guardedHeaders": [
+  "Authorization",
+  "Accept-Language",
+  "Content-Type"
+ ],
  "readsEnv": true,
  "tree": [
   {

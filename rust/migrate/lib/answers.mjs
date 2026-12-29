@@ -15,6 +15,18 @@ export function sameJson(a, b) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+/**
+ * The first `count` requests of a call of the endpoint that sends as
+ * `source` does.
+ */
+export function requestsLike({ probes }, source, count) {
+  const longer = probes.find(
+    ({ requests = [], input }) =>
+      requests.length >= count && sameJson(input, source.input)
+  );
+  return (longer ?? source).requests.slice(0, count);
+}
+
 export function sha256Hex(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }

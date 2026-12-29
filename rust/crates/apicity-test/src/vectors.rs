@@ -267,18 +267,6 @@ fn fetch_refusal(request: &PreparedRequest) -> Option<String> {
     Some(refused.fetch_message(&request.url))
 }
 
-/// The oracle's error without the caller's key in its message: what `fetch`
-/// says of a request may quote it, and this runtime never repeats it there,
-/// whatever the package does.
-fn discreet(outcome: &Value, call: &Call) -> Value {
-    let mut outcome = outcome.clone();
-    if let Some(message) = outcome.pointer_mut("/error/message") {
-        let said = message.as_str().unwrap_or("");
-        *message = Value::from(call.without_key(said));
-    }
-    outcome
-}
-
 /// The error a call ends with when `fetch` refuses `request` and whatever
 /// the call sends in its place, or the request it does send.
 fn refused_error(mut call: Call, mut request: PreparedRequest) -> Result<Error, PreparedRequest> {
@@ -302,24 +290,18 @@ fn run_refused(
     label: &str,
     tally: &mut Tally,
 ) {
-    let (outcome, error) = match started {
-        Err(error) => (outcome.clone(), error),
-        Ok((call, request)) => {
-            let outcome = discreet(outcome, &call);
-            match refused_error(call, request) {
-                Ok(error) => (outcome, error),
-                Err(request) => {
-                    let why = outcome.pointer("/error/message").unwrap_or(&Value::Null);
-                    tally.fail(format!(
-                        "{label}: sends {} {}; the oracle ends with {why}",
-                        request.method, request.url
-                    ));
-                    return;
-                }
-            }
+    let error = match started.map(|(call, request)| refused_error(call, request)) {
+        Err(error) | Ok(Ok(error)) => error,
+        Ok(Err(request)) => {
+            let why = outcome.pointer("/error/message").unwrap_or(&Value::Null);
+            tally.fail(format!(
+                "{label}: sends {} {}; the oracle ends with {why}",
+                request.method, request.url
+            ));
+            return;
         }
     };
-    match diff_outcome(&outcome, &suite.universal, &Err(error)) {
+    match diff_outcome(outcome, &suite.universal, &Err(error)) {
         Some(diff) => tally.fail(format!("{label}: refused otherwise: {diff}")),
         None => tally.pass(),
     }
@@ -378,7 +360,7 @@ fn run_vector(suite: &Suite, vector: &Value, tallies: &mut VectorTallies) {
     let requests = vector.get("requests").and_then(Value::as_array);
     let count = requests_sent(vector);
     let driven = drivers::lookup(endpoint).is_some();
-    let can_request = endpoint.http.is_some() || driven;
+    let can_request = endpoint.http.is_some() || driven || endpoint.only_refuses();
     let can_answer = can_request && (endpoint.response.is_some() || driven);
     let outcome = vector
         .get("outcome")

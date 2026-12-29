@@ -348,35 +348,18 @@ fn a_failing_op_is_reported_the_same() {
     assert_same_calls("a failing op", answered(cases));
 }
 
-/// The one thing the Rust CLI changes on purpose. The TypeScript CLI prints
-/// the caller's key in this failure, as `printed`. A key does not belong in an
-/// error message, so the Rust CLI says `[REDACTED]` there; everything else
-/// must be the same.
-fn assert_only_the_key_differs(call: &Call, printed: &str) {
-    let server = Server::start(call.respond.clone());
-    let mut typescript = run_call(Cli::TypeScript, call, &server);
-    let rust = run_call(Cli::Rust, call, &server);
-    let said = &typescript.outcome.stderr;
-    assert!(said.contains(printed), "{said}");
-    typescript.outcome.stderr = said.replace(printed, "[REDACTED]");
-    assert_eq!(judge(&call.case, &typescript, &rust), None);
-}
-
-/// `fetch` refuses a header value with a line break, and quotes it.
+/// A key of two lines, which no header can carry.
 #[test]
-fn a_key_that_fits_no_header_is_not_printed() {
+fn a_key_that_fits_no_header_is_refused_the_same() {
     let script = "sed -e 's/{{.*}}/line1\\\nline2/' \"$3\"";
     let vault = openai().arg("--op-vault").arg("V");
     let reference = openai().env("OPENAI_API_KEY", REFERENCE);
-    for case in [vault, reference] {
-        let case = with_failing_op(
-            case.arg("--op-token").arg("ops_secret"),
-            ITEMS,
-            "inject",
-            script,
-        );
-        assert_only_the_key_differs(&Call::new(case, Answer::json("{}")), "line1\\nline2");
-    }
+    let two_lines = |case: Case| {
+        let case = case.arg("--op-token").arg("ops_secret");
+        with_failing_op(case, ITEMS, "inject", script)
+    };
+    let cases = [vault, reference].map(two_lines);
+    assert_same_calls("a key of two lines", answered(cases.to_vec()));
 }
 
 /// An answer that is no JSON. The error about it quotes it.
@@ -384,13 +367,21 @@ fn no_json() -> Answer {
     Answer::new(200, "text/plain", FAKE.as_bytes())
 }
 
-/// WaveSpeed's package hides the key in what the server says about a failure,
-/// but forgets it in the words of `JSON.parse`.
+/// The one thing the Rust CLI changes on purpose. WaveSpeed's package hides
+/// the key in what the server says about a failure, but forgets it in the
+/// words of `JSON.parse`.
 #[test]
 fn a_key_in_an_answer_that_is_no_json_is_not_printed() {
     let case = to_server(line("wavespeed api.v3.predictions.result --id x"))
         .env("WAVESPEED_API_KEY", FAKE);
-    assert_only_the_key_differs(&Call::new(case, no_json()), FAKE);
+    let call = Call::new(case, no_json());
+    let server = Server::start(call.respond.clone());
+    let mut typescript = run_call(Cli::TypeScript, &call, &server);
+    let rust = run_call(Cli::Rust, &call, &server);
+    let said = &typescript.outcome.stderr;
+    assert!(said.contains(FAKE), "{said}");
+    typescript.outcome.stderr = said.replace(FAKE, "[REDACTED]");
+    assert_eq!(judge(&call.case, &typescript, &rust), None);
 }
 
 /// Some packages hide the caller's key when a server sends it back: in every

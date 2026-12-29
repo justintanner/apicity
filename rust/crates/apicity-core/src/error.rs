@@ -42,6 +42,9 @@ pub struct Error {
     /// Other properties the JavaScript error carries, by their own names
     /// (`type`, `request_id`, `statusCode`).
     pub extra: serde_json::Map<String, Value>,
+    /// The provider has taken the job: to call again would start, and pay
+    /// for, another one.
+    pub no_retry: bool,
 }
 
 impl Error {
@@ -55,6 +58,7 @@ impl Error {
             body: None,
             hint: None,
             extra: serde_json::Map::new(),
+            no_retry: false,
         }
     }
 
@@ -121,6 +125,31 @@ impl Error {
     pub fn with_extra(mut self, name: &str, value: Value) -> Self {
         self.extra.insert(name.to_string(), value);
         self
+    }
+
+    /// Say that nobody is to call again.
+    pub fn without_retry(mut self) -> Self {
+        self.no_retry = true;
+        self
+    }
+
+    /// The status the failure tells: that of the answer, or a number the
+    /// provider gives in its place.
+    fn told_status(&self) -> Option<f64> {
+        let told = [
+            self.status.map(f64::from),
+            self.extra.get("status").and_then(Value::as_f64),
+            self.extra.get("statusCode").and_then(Value::as_f64),
+            self.code.as_ref().and_then(Value::as_f64),
+        ];
+        told.into_iter().flatten().find(|status| *status != 0.0)
+    }
+
+    /// `isTransientError(error)`: whether another try may end otherwise. The
+    /// provider was too slow, too busy or broken, or there was no answer.
+    pub fn may_pass(&self) -> bool {
+        let passes = |status| [408.0, 418.0, 429.0].contains(&status) || status >= 500.0;
+        !self.no_retry && self.told_status().is_none_or(passes)
     }
 }
 

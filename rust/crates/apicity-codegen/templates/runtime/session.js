@@ -8,7 +8,7 @@
 import { WebSocket } from "ws";
 import { errorOf } from "./errors.js";
 import { base64Of, bytesOfBase64 } from "./values.js";
-import { ask, dropSession, init, initNow, isLoaded } from "./wasm.js";
+import { ask, dropSession, init, initNow, loadNow } from "./wasm.js";
 
 /** Of the body of a refused handshake no more is read: characters. */
 const MAX_REFUSAL = 32_000;
@@ -220,7 +220,7 @@ class Session {
  * connection once the socket is open.
  */
 export async function openSession(facts, options, asked) {
-  if (!isLoaded()) await init();
+  if (!loadNow()) await init();
   const { session, provider, packs } = facts;
   const aborted = options.signal?.aborted === true;
   const text = JSON.stringify(

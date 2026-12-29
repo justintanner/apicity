@@ -118,6 +118,8 @@ import {
   computeXaiVideoModeGroups,
 } from "./zod";
 import { attachExamples } from "./example";
+import { checkHeaders } from "./guard-headers";
+import { isTransientError, NO_RETRY } from "./middleware";
 import { createTransport, type Transport } from "./transport";
 import { withPaidGate } from "./with-paid-gate";
 
@@ -199,6 +201,7 @@ function appendOptionalFormField(
 
 const DEFAULT_VIDEO_POLL_INTERVAL_MS = 5000;
 const DEFAULT_VIDEO_MAX_POLLS = 60;
+const MAX_CONSECUTIVE_POLL_FAILURES = 3;
 
 function normalizeImageReference(image: XaiImageReference): XaiImageReference {
   const { image_url, ...rest } = image;
@@ -341,6 +344,32 @@ function waitForPollInterval(ms: number, signal?: AbortSignal): Promise<void> {
   });
 }
 
+interface HeaderOptions {
+  headers: Record<string, string>;
+}
+
+// Node, Bun, Deno and the `ws` package read the options from the second
+// argument, React Native only from the third.
+type WebSocketWithHeaders = new (
+  url: string,
+  options: HeaderOptions,
+  sameOptions: HeaderOptions
+) => WebSocket;
+
+function openBearerWebSocket(url: string, token: string): WebSocket {
+  const options = { headers: { Authorization: `Bearer ${token}` } };
+  checkHeaders(options.headers);
+  try {
+    const Socket = WebSocket as unknown as WebSocketWithHeaders;
+    return new Socket(url, options, options);
+  } catch {
+    // Browsers and Workers cannot set a header on a socket and refuse the
+    // options. xAI takes the token in the subprotocol there. A URL that is
+    // wrong is refused again here.
+    return new WebSocket(url, [`xai-client-secret.${token}`]);
+  }
+}
+
 export function createXai(opts: XaiOptions): XaiProvider {
   const baseURL = opts.baseURL ?? "https://api.x.ai/v1";
   const managementBaseURL =
@@ -462,23 +491,69 @@ export function createXai(opts: XaiOptions): XaiProvider {
       "/videos/generations",
       generationRequest
     );
+    if (!start.request_id) {
+      // The status of the answer. `withRetry` would take a 5xx as a reason to
+      // start, and pay for, another video.
+      throw new XaiError(
+        "XAI video generation started without a request_id",
+        200,
+        start
+      );
+    }
+
+    // Once xAI accepts the job, retrying this helper would buy another video.
+    try {
+      return await pollVideo(start.request_id, maxPolls, pollIntervalMs);
+    } catch (error) {
+      // An injected fetch can reject with a frozen XaiError. A TypeError
+      // from marking it would itself trigger a retry.
+      const failure =
+        error instanceof XaiError && !Object.isExtensible(error)
+          ? new XaiError(error.message, error.status, error.body, error.code)
+          : error;
+      if (typeof failure === "object" && failure !== null) {
+        Object.defineProperty(failure, NO_RETRY, { value: true });
+      }
+      throw failure;
+    }
+  }
+
+  async function pollVideo(
+    requestId: string,
+    maxPolls: number,
+    pollIntervalMs: number
+  ): Promise<XaiGrokImagineVideo15ImageToVideoResponse> {
+    const path = `/videos/${encodeURIComponent(requestId)}`;
     let lastStatus: XaiVideoResult | undefined;
+    let consecutiveFailures = 0;
 
     for (let poll = 0; poll < maxPolls; poll++) {
-      const status = await makeRequest<XaiVideoResult>(
-        "GET",
-        `/videos/${encodeURIComponent(start.request_id)}`,
-        undefined
-      );
+      if (poll > 0) await waitForPollInterval(pollIntervalMs);
+
+      let status: XaiVideoResult;
+      try {
+        status = await makeRequest<XaiVideoResult>("GET", path);
+      } catch (error) {
+        consecutiveFailures++;
+        if (
+          !isTransientError(error) ||
+          consecutiveFailures >= MAX_CONSECUTIVE_POLL_FAILURES ||
+          poll + 1 >= maxPolls
+        ) {
+          throw error;
+        }
+        continue;
+      }
+      consecutiveFailures = 0;
       lastStatus = {
         ...status,
-        request_id: status.request_id ?? start.request_id,
+        request_id: status.request_id ?? requestId,
       };
 
       if (status.status === "done") {
         if (!status.video?.url) {
           throw new XaiError(
-            `XAI video generation completed without a video URL: ${start.request_id}`,
+            `XAI video generation completed without a video URL: ${requestId}`,
             502,
             lastStatus
           );
@@ -486,7 +561,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         return {
           ...status,
           status: "done",
-          request_id: start.request_id,
+          request_id: requestId,
           video: status.video,
           model: status.model ?? XAI_GROK_IMAGINE_VIDEO_1_5_PREVIEW,
         };
@@ -494,21 +569,17 @@ export function createXai(opts: XaiOptions): XaiProvider {
 
       if (status.status === "failed" || status.status === "expired") {
         throw new XaiError(
-          `XAI video generation ${status.status}: ${start.request_id}`,
+          `XAI video generation ${status.status}: ${requestId}`,
           500,
           lastStatus
         );
       }
-
-      if (poll < maxPolls - 1) {
-        await waitForPollInterval(pollIntervalMs);
-      }
     }
 
     throw new XaiError(
-      `XAI video generation timed out after ${maxPolls} polls: ${start.request_id}`,
+      `XAI video generation timed out after ${maxPolls} polls: ${requestId}`,
       408,
-      lastStatus ?? { request_id: start.request_id }
+      lastStatus ?? { request_id: requestId }
     );
   }
 
@@ -611,7 +682,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       ): Promise<XaiBatch> {
         return await makeRequest(
           "POST",
-          `/batches/${batchId}:cancel`,
+          `/batches/${encodeURIComponent(batchId)}:cancel`,
           {},
           signal
         );
@@ -626,7 +697,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         ): Promise<void> {
           await makeRequest(
             "POST",
-            `/batches/${batchId}/requests`,
+            `/batches/${encodeURIComponent(batchId)}/requests`,
             req,
             signal
           );
@@ -658,7 +729,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         ): Promise<void> {
           await makeManagementRequest(
             "POST",
-            `/collections/${collectionId}/documents/${fileId}`,
+            `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(fileId)}`,
             req ?? {},
             signal
           );
@@ -730,7 +801,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiModel>(
         "GET",
-        `/models/${modelIdOrSignal}`,
+        `/models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -752,7 +823,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiLanguageModel>(
         "GET",
-        `/language-models/${modelIdOrSignal}`,
+        `/language-models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -774,7 +845,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiImageGenerationModel>(
         "GET",
-        `/image-generation-models/${modelIdOrSignal}`,
+        `/image-generation-models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -796,7 +867,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof modelIdOrSignal === "string") {
       return makeRequest<XaiVideoGenerationModel>(
         "GET",
-        `/video-generation-models/${modelIdOrSignal}`,
+        `/video-generation-models/${encodeURIComponent(modelIdOrSignal)}`,
         undefined,
         signal
       );
@@ -818,7 +889,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof paramsOrIdOrSignal === "string") {
       return makeRequest<XaiBatch>(
         "GET",
-        `/batches/${paramsOrIdOrSignal}`,
+        `/batches/${encodeURIComponent(paramsOrIdOrSignal)}`,
         undefined,
         signal
       );
@@ -843,7 +914,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       const query = buildQuery(params ?? {});
       return await makeRequest(
         "GET",
-        `/batches/${batchId}/requests${query}`,
+        `/batches/${encodeURIComponent(batchId)}/requests${query}`,
         undefined,
         signal
       );
@@ -858,7 +929,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       const query = buildQuery(params ?? {});
       return await makeRequest(
         "GET",
-        `/batches/${batchId}/results${query}`,
+        `/batches/${encodeURIComponent(batchId)}/results${query}`,
         undefined,
         signal
       );
@@ -874,7 +945,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     if (typeof paramsOrIdOrSignal === "string") {
       return makeManagementRequest<XaiCollection>(
         "GET",
-        `/collections/${paramsOrIdOrSignal}`,
+        `/collections/${encodeURIComponent(paramsOrIdOrSignal)}`,
         undefined,
         signal
       );
@@ -899,7 +970,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       if (typeof paramsOrFileId === "string") {
         return makeManagementRequest<XaiDocument>(
           "GET",
-          `/collections/${collectionId}/documents/${paramsOrFileId}`,
+          `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(paramsOrFileId)}`,
           undefined,
           signal
         );
@@ -907,7 +978,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       const query = buildManagementQuery(paramsOrFileId ?? {});
       return makeManagementRequest<XaiDocumentListResponse>(
         "GET",
-        `/collections/${collectionId}/documents${query}`,
+        `/collections/${encodeURIComponent(collectionId)}/documents${query}`,
         undefined,
         signal
       );
@@ -926,7 +997,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
         const query = params ? `?${params}` : "";
         return await makeManagementRequest(
           "GET",
-          `/collections/${collectionId}/documents:batchGet${query}`,
+          `/collections/${encodeURIComponent(collectionId)}/documents:batchGet${query}`,
           undefined,
           signal
         );
@@ -947,7 +1018,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     ): Promise<void> {
       await makeManagementRequest(
         "DELETE",
-        `/collections/${collectionId}`,
+        `/collections/${encodeURIComponent(collectionId)}`,
         undefined,
         signal
       );
@@ -962,7 +1033,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
       ): Promise<void> {
         await makeManagementRequest(
           "DELETE",
-          `/collections/${collectionId}/documents/${fileId}`,
+          `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(fileId)}`,
           undefined,
           signal
         );
@@ -980,7 +1051,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     ): Promise<XaiCollection> {
       return await makeManagementRequest(
         "PUT",
-        `/collections/${collectionId}`,
+        `/collections/${encodeURIComponent(collectionId)}`,
         req,
         signal
       );
@@ -1542,7 +1613,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
             ): Promise<XaiVideoResult> {
               return await makeRequest(
                 "GET",
-                `/videos/${requestId}`,
+                `/videos/${encodeURIComponent(requestId)}`,
                 undefined,
                 signal
               );
@@ -1665,7 +1736,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
             ): Promise<{ id: string; deleted: boolean }> {
               return await makeRequest(
                 "DELETE",
-                `/files/${fileId}`,
+                `/files/${encodeURIComponent(fileId)}`,
                 undefined,
                 signal
               );
@@ -1702,7 +1773,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
                 ): Promise<void> {
                   await makeManagementRequest(
                     "PATCH",
-                    `/collections/${collectionId}/documents/${fileId}`,
+                    `/collections/${encodeURIComponent(collectionId)}/documents/${encodeURIComponent(fileId)}`,
                     undefined,
                     signal
                   );
@@ -1721,26 +1792,17 @@ export function createXai(opts: XaiOptions): XaiProvider {
               const model = connectOpts?.model;
 
               // Voice-agent connection: ?model= query string + Authorization
-              // header (no subprotocols). Otherwise, OpenAI-compat subprotocol auth.
-              let ws: WebSocket;
-              if (model) {
-                const url = `${wsBaseURL}/realtime?model=${encodeURIComponent(model)}`;
-                // Node `ws` accepts a third-arg options object with `headers`;
-                // browsers ignore it. Cast keeps TS happy across DOM/Node lib defs.
-                ws = new (WebSocket as unknown as new (
-                  url: string,
-                  protocols: string[] | undefined,
-                  opts: { headers: Record<string, string> }
-                ) => WebSocket)(url, undefined, {
-                  headers: { Authorization: `Bearer ${token}` },
-                });
-              } else {
-                ws = new WebSocket(`${wsBaseURL}/realtime`, [
-                  "realtime",
-                  `openai-insecure-api-key.${token}`,
-                  "openai-beta.realtime-v1",
-                ]);
-              }
+              // header. Otherwise, OpenAI-compat subprotocol auth.
+              const ws = model
+                ? openBearerWebSocket(
+                    `${wsBaseURL}/realtime?model=${encodeURIComponent(model)}`,
+                    token
+                  )
+                : new WebSocket(`${wsBaseURL}/realtime`, [
+                    "realtime",
+                    `openai-insecure-api-key.${token}`,
+                    "openai-beta.realtime-v1",
+                  ]);
 
               let resolveNext:
                 | ((value: IteratorResult<XaiRealtimeServerEvent>) => void)

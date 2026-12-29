@@ -8,7 +8,7 @@ use serde_json::Value;
 
 use crate::beside;
 use crate::helpers;
-use crate::model::{self, Node, Provider, Signature};
+use crate::model::{self, Node, Provider, SignalPlace, Signature};
 use crate::names::js_key;
 use crate::surface;
 
@@ -188,8 +188,13 @@ fn extra_of(provider: &Provider, endpoint: &EndpointSpec, signature: &Signature)
     if provider.sends_form(endpoint) {
         fields.push("form: true".to_string());
     }
-    if provider.has_own_signal(endpoint) {
-        fields.push("ownSignal: true".to_string());
+    match provider.signal_place(endpoint) {
+        SignalPlace::Last => {}
+        SignalPlace::Request => fields.push("signalIn: \"request\"".to_string()),
+        SignalPlace::Options => fields.push("signalIn: \"options\"".to_string()),
+    }
+    if provider.passes_reason(endpoint) {
+        fields.push("passesReason: true".to_string());
     }
     let key = provider.surface.callbacks.key.as_ref();
     if key.is_some_and(|(_, option)| model::reads_option(endpoint, option)) {
@@ -213,15 +218,23 @@ fn endpoint_call(provider: &Provider, index: usize, endpoint: &EndpointSpec) -> 
     }
 }
 
-/// Every endpoint index that sits somewhere in the tree, in order.
-fn placed(node: &Node, out: &mut Vec<usize>) {
-    if let Some(index) = node.endpoint {
-        if !out.contains(&index) {
-            out.push(index);
-        }
-    }
-    for child in node.children.values() {
-        placed(child, out);
+/// A function of a client: the index of its endpoint, and the path under which
+/// its members are listed, if it has any.
+type Function = (usize, Option<String>);
+
+/// The function that hangs at `path`, if one does.
+fn function_at(root: &Node, node: &Node, path: &str) -> Option<Function> {
+    let is_bare = node.members(root).children.is_empty();
+    let home = node.same.as_deref().unwrap_or(path);
+    Some((node.endpoint?, (!is_bare).then(|| home.to_string())))
+}
+
+/// Every function that hangs somewhere in the tree, in order.
+fn placed(root: &Node, node: &Node, path: &str, out: &mut Vec<Function>) {
+    let function = function_at(root, node, path);
+    out.extend(function.filter(|function| !out.contains(function)));
+    for (name, child) in &node.children {
+        placed(root, child, &under(path, name), out);
     }
 }
 
@@ -274,6 +287,7 @@ fn order_members(root: &Node, shared: &[String], node: &Node, path: &str, out: &
 /// The object tree as JavaScript.
 struct Tree {
     root: Node,
+    functions: Vec<Function>,
     shared: Vec<String>,
 }
 
@@ -284,14 +298,31 @@ impl Tree {
         for path in &unordered {
             order(&root, &unordered, path, &mut shared);
         }
-        Self { root, shared }
+        let mut functions = Vec::new();
+        placed(&root, &root, "", &mut functions);
+        Self {
+            root,
+            functions,
+            shared,
+        }
+    }
+
+    /// What a function is called: `f3`, and `f3_2` for a second one of the same
+    /// endpoint. The package has two where they carry other members.
+    fn name_of(&self, function: &Function) -> String {
+        let (index, _) = function;
+        let twins = self.functions.iter().filter(|(other, _)| other == index);
+        match twins.take_while(|twin| *twin != function).count() {
+            0 => format!("f{index}"),
+            before => format!("f{index}_{}", before + 1),
+        }
     }
 
     /// The expression for the node at `path`: a function or a shared namespace
     /// by name, or a namespace literal.
     fn expression(&self, node: &Node, path: &str, depth: usize) -> String {
-        if let Some(index) = node.endpoint {
-            return format!("f{index}");
+        if let Some(function) = function_at(&self.root, node, path) {
+            return self.name_of(&function);
         }
         let first = node.same.as_deref().unwrap_or(path);
         match self.shared.iter().position(|shared| shared == first) {
@@ -314,6 +345,16 @@ impl Tree {
         out
     }
 
+    /// `const f3 = e(3);` for every function.
+    fn calls(&self, provider: &Provider) -> String {
+        let define = |function: &Function| {
+            let (index, _) = *function;
+            let call = endpoint_call(provider, index, provider.spec.callable(index)?);
+            Some(format!("  const {} = {call};\n", self.name_of(function)))
+        };
+        self.functions.iter().filter_map(define).collect()
+    }
+
     /// `const n0 = {...}` for every shared namespace.
     fn definitions(&self) -> String {
         let define = |(number, path): (usize, &String)| {
@@ -329,9 +370,11 @@ impl Tree {
     /// `Object.assign(f3, {...})` for every function that carries children.
     fn assignments(&self, node: &Node, path: &str) -> String {
         let mut out = String::new();
-        if let (Some(index), false) = (node.endpoint, node.children.is_empty()) {
+        let function = function_at(&self.root, node, path);
+        if let Some(function) = function.filter(|_| !node.children.is_empty()) {
             out.push_str(&format!(
-                "  Object.assign(f{index}, {});\n",
+                "  Object.assign({}, {});\n",
+                self.name_of(&function),
                 self.namespace(node, path, 1)
             ));
         }
@@ -354,18 +397,8 @@ fn header(provider: &Provider) -> String {
 fn factory_js(provider: &Provider, name: &str, about: &str, root: Node) -> String {
     let mut out = format!("\n/** {about} */\nexport function {name}(options = {{}}) {{\n");
     out.push_str("  const e = createClient(PROVIDER, options);\n");
-    let mut indexes = Vec::new();
-    placed(&root, &mut indexes);
-    for index in indexes {
-        let Some(endpoint) = provider.spec.callable(index) else {
-            continue;
-        };
-        out.push_str(&format!(
-            "  const f{index} = {};\n",
-            endpoint_call(provider, index, endpoint)
-        ));
-    }
     let tree = Tree::of(root);
+    out.push_str(&tree.calls(provider));
     out.push_str(&tree.definitions());
     out.push_str(&tree.assignments(&tree.root, ""));
     let made = tree.expression(&tree.root, "", 1);

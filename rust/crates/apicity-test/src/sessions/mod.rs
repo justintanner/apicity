@@ -82,14 +82,10 @@ fn diff_heard(wanted: &Value, heard: &[Heard]) -> Option<String> {
 }
 
 /// What Node's own `WebSocket`, which the feeds use, does otherwise: it
-/// repeats the code of a goodbye without its reason, and does not look at the
-/// headers xAI's function hands it, so that nobody learns whose key it is.
+/// repeats the code of a goodbye without its reason.
 fn as_node_does(mut known: Value) -> Value {
     if let Some(reason) = known.pointer_mut("/left/reason") {
         *reason = "".into();
-    }
-    if let Some(headers) = known["headers"].as_object_mut() {
-        headers.shift_remove("authorization");
     }
     known
 }

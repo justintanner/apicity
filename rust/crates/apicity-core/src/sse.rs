@@ -11,7 +11,7 @@ use serde_json::{json, Value};
 use crate::error::{Error, Result};
 use crate::faults::{Maker, Told};
 use crate::json::{js_trim, js_trim_start};
-use crate::redact::hide;
+use crate::redact::hide_key;
 use crate::request::Input;
 use crate::spec::StreamSpec;
 use crate::v8_json;
@@ -228,7 +228,7 @@ impl StreamDecoder {
         }
         let is_strict = self.spec.strict == Some(true);
         let data = match &self.hidden_key {
-            Some(key) => hide(&data, key),
+            Some(key) => hide_key(&data, key),
             None => data,
         };
         match v8_json::parse(&data) {

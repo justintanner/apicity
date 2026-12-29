@@ -2,6 +2,11 @@
 import { schemaAt } from "../runtime/core.js";
 import { PROVIDER } from "./provider.js";
 
+export const BytedanceSeedAudio15MediaUrlSchema = schemaAt(PROVIDER, 2294);
+export const BytedanceSeedAudio15OutputFormatSchema = schemaAt(PROVIDER, 2297);
+export const BytedanceSeedAudio15TextToAudioInputSchema = schemaAt(PROVIDER, 2290);
+export const BytedanceSeedAudio15TextToAudioRequestSchema = schemaAt(PROVIDER, 2286);
+export const BytedanceSeedAudio15TextToAudioTaskResultJsonSchema = schemaAt(PROVIDER, 5218);
 export const BytedanceSeedreamImageSizeSchema = schemaAt(PROVIDER, 2169);
 export const BytedanceSeedreamInputSchema = schemaAt(PROVIDER, 2166);
 export const BytedanceSeedreamRequestSchema = schemaAt(PROVIDER, 2162);
@@ -28,89 +33,89 @@ export const BytedanceV1VideoDurationSchema = schemaAt(PROVIDER, 2216);
 export const BytedanceV1VideoResolutionSchema = schemaAt(PROVIDER, 2214);
 export const CreateTaskRequestSchema = schemaAt(PROVIDER, 343);
 export const DownloadUrlRequestSchema = schemaAt(PROVIDER, 90);
-export const ElevenLabsAudioIsolationRequestSchema = schemaAt(PROVIDER, 2905);
-export const ElevenLabsSoundEffectV2RequestSchema = schemaAt(PROVIDER, 2990);
-export const ElevenLabsTextToDialogueV3RequestSchema = schemaAt(PROVIDER, 2911);
-export const ElevenLabsTextToSpeechMultilingualV2RequestSchema = schemaAt(PROVIDER, 2925);
-export const ElevenLabsTextToSpeechTurbo25RequestSchema = schemaAt(PROVIDER, 2948);
-export const ElevenLabsTextToSpeechV4AudioEffectsSchema = schemaAt(PROVIDER, 2973);
-export const ElevenLabsTextToSpeechV4BackgroundNoiseSchema = schemaAt(PROVIDER, 2977);
-export const ElevenLabsTextToSpeechV4DialogueSegmentSchema = schemaAt(PROVIDER, 2963);
-export const ElevenLabsTextToSpeechV4EnvironmentSchema = schemaAt(PROVIDER, 2979);
-export const ElevenLabsTextToSpeechV4FilterPresetSchema = schemaAt(PROVIDER, 2975);
-export const ElevenLabsTextToSpeechV4InputSchema = schemaAt(PROVIDER, 2956);
-export const ElevenLabsTextToSpeechV4LanguageCodeSchema = schemaAt(PROVIDER, 2971);
-export const ElevenLabsTextToSpeechV4RequestSchema = schemaAt(PROVIDER, 2952);
-export const ElevenLabsTextToSpeechV4TurboRequestSchema = schemaAt(PROVIDER, 2986);
+export const ElevenLabsAudioIsolationRequestSchema = schemaAt(PROVIDER, 2918);
+export const ElevenLabsSoundEffectV2RequestSchema = schemaAt(PROVIDER, 3003);
+export const ElevenLabsTextToDialogueV3RequestSchema = schemaAt(PROVIDER, 2924);
+export const ElevenLabsTextToSpeechMultilingualV2RequestSchema = schemaAt(PROVIDER, 2938);
+export const ElevenLabsTextToSpeechTurbo25RequestSchema = schemaAt(PROVIDER, 2961);
+export const ElevenLabsTextToSpeechV4AudioEffectsSchema = schemaAt(PROVIDER, 2986);
+export const ElevenLabsTextToSpeechV4BackgroundNoiseSchema = schemaAt(PROVIDER, 2990);
+export const ElevenLabsTextToSpeechV4DialogueSegmentSchema = schemaAt(PROVIDER, 2976);
+export const ElevenLabsTextToSpeechV4EnvironmentSchema = schemaAt(PROVIDER, 2992);
+export const ElevenLabsTextToSpeechV4FilterPresetSchema = schemaAt(PROVIDER, 2988);
+export const ElevenLabsTextToSpeechV4InputSchema = schemaAt(PROVIDER, 2969);
+export const ElevenLabsTextToSpeechV4LanguageCodeSchema = schemaAt(PROVIDER, 2984);
+export const ElevenLabsTextToSpeechV4RequestSchema = schemaAt(PROVIDER, 2965);
+export const ElevenLabsTextToSpeechV4TurboRequestSchema = schemaAt(PROVIDER, 2999);
 export const FileBase64UploadRequestSchema = schemaAt(PROVIDER, 70);
 export const FileUrlUploadRequestSchema = schemaAt(PROVIDER, 85);
-export const Flux2FlexImageToImageRequestSchema = schemaAt(PROVIDER, 3485);
-export const Flux2FlexTextToImageRequestSchema = schemaAt(PROVIDER, 3470);
-export const Flux2ImageToImageAspectRatioSchema = schemaAt(PROVIDER, 3482);
-export const Flux2ProImageToImageRequestSchema = schemaAt(PROVIDER, 3474);
-export const Flux2ProTextToImageRequestSchema = schemaAt(PROVIDER, 3460);
-export const Flux2ResolutionSchema = schemaAt(PROVIDER, 3467);
-export const Flux2TextToImageAspectRatioSchema = schemaAt(PROVIDER, 3466);
-export const Flux3KleinAspectRatioSchema = schemaAt(PROVIDER, 3450);
-export const Flux3KleinEditImageRequestSchema = schemaAt(PROVIDER, 3451);
-export const Flux3KleinResolutionSchema = schemaAt(PROVIDER, 3434);
-export const Flux3KleinTextToImageRequestSchema = schemaAt(PROVIDER, 3427);
+export const Flux2FlexImageToImageRequestSchema = schemaAt(PROVIDER, 3520);
+export const Flux2FlexTextToImageRequestSchema = schemaAt(PROVIDER, 3505);
+export const Flux2ImageToImageAspectRatioSchema = schemaAt(PROVIDER, 3517);
+export const Flux2ProImageToImageRequestSchema = schemaAt(PROVIDER, 3509);
+export const Flux2ProTextToImageRequestSchema = schemaAt(PROVIDER, 3495);
+export const Flux2ResolutionSchema = schemaAt(PROVIDER, 3502);
+export const Flux2TextToImageAspectRatioSchema = schemaAt(PROVIDER, 3501);
+export const Flux3KleinAspectRatioSchema = schemaAt(PROVIDER, 3485);
+export const Flux3KleinEditImageRequestSchema = schemaAt(PROVIDER, 3486);
+export const Flux3KleinResolutionSchema = schemaAt(PROVIDER, 3469);
+export const Flux3KleinTextToImageRequestSchema = schemaAt(PROVIDER, 3462);
 export const FluxKontextAspectRatioSchema = schemaAt(PROVIDER, 101);
-export const FluxKontextCallbackDataSchema = schemaAt(PROVIDER, 5290);
-export const FluxKontextCallbackInfoSchema = schemaAt(PROVIDER, 5293);
-export const FluxKontextCallbackPayloadSchema = schemaAt(PROVIDER, 5300);
+export const FluxKontextCallbackDataSchema = schemaAt(PROVIDER, 5356);
+export const FluxKontextCallbackInfoSchema = schemaAt(PROVIDER, 5359);
+export const FluxKontextCallbackPayloadSchema = schemaAt(PROVIDER, 5366);
 export const FluxKontextGenerateRequestSchema = schemaAt(PROVIDER, 92);
 export const FluxKontextModelSchema = schemaAt(PROVIDER, 107);
-export const FluxKontextRecordInfoDataSchema = schemaAt(PROVIDER, 4582);
+export const FluxKontextRecordInfoDataSchema = schemaAt(PROVIDER, 4617);
 export const FluxKontextRecordInfoRequestSchema = schemaAt(PROVIDER, 116);
-export const FluxKontextRecordInfoResponseSchema = schemaAt(PROVIDER, 4577);
-export const FluxKontextSuccessFlagSchema = schemaAt(PROVIDER, 4596);
-export const GeminiOmniAudioCreateRequestSchema = schemaAt(PROVIDER, 3704);
-export const GeminiOmniAudioVoiceIdSchema = schemaAt(PROVIDER, 3705);
-export const GeminiOmniCharacterCreateDataSchema = schemaAt(PROVIDER, 4830);
-export const GeminiOmniCharacterCreateRequestSchema = schemaAt(PROVIDER, 3711);
-export const GeminiOmniCharacterCreateResponseSchema = schemaAt(PROVIDER, 4825);
-export const GeminiOmniVideoAspectRatioSchema = schemaAt(PROVIDER, 2833);
-export const GeminiOmniVideoDurationSchema = schemaAt(PROVIDER, 2831);
-export const GeminiOmniVideoRequestSchema = schemaAt(PROVIDER, 2810);
-export const GeminiOmniVideoResolutionSchema = schemaAt(PROVIDER, 2837);
-export const GoogleGemini25ProTtsRequestSchema = schemaAt(PROVIDER, 3268);
-export const GoogleGemini31FlashTtsRequestSchema = schemaAt(PROVIDER, 3296);
-export const GoogleGemini38FlashLiteTtsRequestSchema = schemaAt(PROVIDER, 3321);
-export const GoogleGemini38FlashTtsRequestSchema = schemaAt(PROVIDER, 3300);
-export const GoogleGemini38TtsDialogueTurnSchema = schemaAt(PROVIDER, 3315);
-export const GoogleGemini38TtsInputSchema = schemaAt(PROVIDER, 3304);
-export const GoogleGemini38TtsSpeakerSchema = schemaAt(PROVIDER, 3308);
-export const GoogleGemini38TtsVoiceNameSchema = schemaAt(PROVIDER, 3310);
-export const GoogleGeminiOmniFlash11RequestSchema = schemaAt(PROVIDER, 2838);
-export const GoogleGeminiOmniFlash11ResolutionSchema = schemaAt(PROVIDER, 2867);
-export const GoogleGeminiOmniFlash12AspectRatioSchema = schemaAt(PROVIDER, 2877);
-export const GoogleGeminiOmniFlash12ExtendRequestSchema = schemaAt(PROVIDER, 2894);
-export const GoogleGeminiOmniFlash12RequestSchema = schemaAt(PROVIDER, 2868);
-export const GoogleGeminiTtsAccentSchema = schemaAt(PROVIDER, 3285);
-export const GoogleGeminiTtsDialogueTurnSchema = schemaAt(PROVIDER, 3292);
-export const GoogleGeminiTtsInputSchema = schemaAt(PROVIDER, 3272);
-export const GoogleGeminiTtsPaceSchema = schemaAt(PROVIDER, 3289);
-export const GoogleGeminiTtsSpeakerIdSchema = schemaAt(PROVIDER, 3281);
-export const GoogleGeminiTtsSpeakerSchema = schemaAt(PROVIDER, 3280);
-export const GoogleGeminiTtsStyleSchema = schemaAt(PROVIDER, 3287);
-export const GoogleGeminiTtsVoiceNameSchema = schemaAt(PROVIDER, 3282);
-export const GoogleImagen4AspectRatioSchema = schemaAt(PROVIDER, 3334);
-export const GoogleImagen4FastRequestSchema = schemaAt(PROVIDER, 3337);
-export const GoogleImagen4RequestSchema = schemaAt(PROVIDER, 3325);
-export const GoogleImagen4UltraRequestSchema = schemaAt(PROVIDER, 3348);
-export const GoogleNanoBananaAspectRatioSchema = schemaAt(PROVIDER, 3361);
-export const GoogleNanoBananaEditRequestSchema = schemaAt(PROVIDER, 3365);
-export const GoogleNanoBananaOutputFormatSchema = schemaAt(PROVIDER, 3359);
-export const GoogleNanoBananaRequestSchema = schemaAt(PROVIDER, 3352);
-export const Gpt4oImageCallbackDataSchema = schemaAt(PROVIDER, 5304);
-export const Gpt4oImageCallbackInfoSchema = schemaAt(PROVIDER, 5308);
-export const Gpt4oImageCallbackPayloadSchema = schemaAt(PROVIDER, 5314);
+export const FluxKontextRecordInfoResponseSchema = schemaAt(PROVIDER, 4612);
+export const FluxKontextSuccessFlagSchema = schemaAt(PROVIDER, 4631);
+export const GeminiOmniAudioCreateRequestSchema = schemaAt(PROVIDER, 3739);
+export const GeminiOmniAudioVoiceIdSchema = schemaAt(PROVIDER, 3740);
+export const GeminiOmniCharacterCreateDataSchema = schemaAt(PROVIDER, 4865);
+export const GeminiOmniCharacterCreateRequestSchema = schemaAt(PROVIDER, 3746);
+export const GeminiOmniCharacterCreateResponseSchema = schemaAt(PROVIDER, 4860);
+export const GeminiOmniVideoAspectRatioSchema = schemaAt(PROVIDER, 2846);
+export const GeminiOmniVideoDurationSchema = schemaAt(PROVIDER, 2844);
+export const GeminiOmniVideoRequestSchema = schemaAt(PROVIDER, 2823);
+export const GeminiOmniVideoResolutionSchema = schemaAt(PROVIDER, 2850);
+export const GoogleGemini25ProTtsRequestSchema = schemaAt(PROVIDER, 3303);
+export const GoogleGemini31FlashTtsRequestSchema = schemaAt(PROVIDER, 3331);
+export const GoogleGemini38FlashLiteTtsRequestSchema = schemaAt(PROVIDER, 3356);
+export const GoogleGemini38FlashTtsRequestSchema = schemaAt(PROVIDER, 3335);
+export const GoogleGemini38TtsDialogueTurnSchema = schemaAt(PROVIDER, 3350);
+export const GoogleGemini38TtsInputSchema = schemaAt(PROVIDER, 3339);
+export const GoogleGemini38TtsSpeakerSchema = schemaAt(PROVIDER, 3343);
+export const GoogleGemini38TtsVoiceNameSchema = schemaAt(PROVIDER, 3345);
+export const GoogleGeminiOmniFlash11RequestSchema = schemaAt(PROVIDER, 2851);
+export const GoogleGeminiOmniFlash11ResolutionSchema = schemaAt(PROVIDER, 2880);
+export const GoogleGeminiOmniFlash12AspectRatioSchema = schemaAt(PROVIDER, 2890);
+export const GoogleGeminiOmniFlash12ExtendRequestSchema = schemaAt(PROVIDER, 2907);
+export const GoogleGeminiOmniFlash12RequestSchema = schemaAt(PROVIDER, 2881);
+export const GoogleGeminiTtsAccentSchema = schemaAt(PROVIDER, 3320);
+export const GoogleGeminiTtsDialogueTurnSchema = schemaAt(PROVIDER, 3327);
+export const GoogleGeminiTtsInputSchema = schemaAt(PROVIDER, 3307);
+export const GoogleGeminiTtsPaceSchema = schemaAt(PROVIDER, 3324);
+export const GoogleGeminiTtsSpeakerIdSchema = schemaAt(PROVIDER, 3316);
+export const GoogleGeminiTtsSpeakerSchema = schemaAt(PROVIDER, 3315);
+export const GoogleGeminiTtsStyleSchema = schemaAt(PROVIDER, 3322);
+export const GoogleGeminiTtsVoiceNameSchema = schemaAt(PROVIDER, 3317);
+export const GoogleImagen4AspectRatioSchema = schemaAt(PROVIDER, 3369);
+export const GoogleImagen4FastRequestSchema = schemaAt(PROVIDER, 3372);
+export const GoogleImagen4RequestSchema = schemaAt(PROVIDER, 3360);
+export const GoogleImagen4UltraRequestSchema = schemaAt(PROVIDER, 3383);
+export const GoogleNanoBananaAspectRatioSchema = schemaAt(PROVIDER, 3396);
+export const GoogleNanoBananaEditRequestSchema = schemaAt(PROVIDER, 3400);
+export const GoogleNanoBananaOutputFormatSchema = schemaAt(PROVIDER, 3394);
+export const GoogleNanoBananaRequestSchema = schemaAt(PROVIDER, 3387);
+export const Gpt4oImageCallbackDataSchema = schemaAt(PROVIDER, 5370);
+export const Gpt4oImageCallbackInfoSchema = schemaAt(PROVIDER, 5374);
+export const Gpt4oImageCallbackPayloadSchema = schemaAt(PROVIDER, 5380);
 export const Gpt4oImageDownloadUrlRequestSchema = schemaAt(PROVIDER, 319);
 export const Gpt4oImageFallbackModelSchema = schemaAt(PROVIDER, 340);
 export const Gpt4oImageGenerateRequestSchema = schemaAt(PROVIDER, 322);
-export const Gpt4oImageRecordInfoDataSchema = schemaAt(PROVIDER, 4659);
-export const Gpt4oImageRecordInfoResponseSchema = schemaAt(PROVIDER, 4654);
+export const Gpt4oImageRecordInfoDataSchema = schemaAt(PROVIDER, 4694);
+export const Gpt4oImageRecordInfoResponseSchema = schemaAt(PROVIDER, 4689);
 export const Gpt4oImageSizeSchema = schemaAt(PROVIDER, 328);
 export const GptImage15TextToImageAspectRatioSchema = schemaAt(PROVIDER, 1367);
 export const GptImage15TextToImageRequestSchema = schemaAt(PROVIDER, 1361);
@@ -164,7 +169,7 @@ export const GrokImagineImage2SegmentMapInputSchema = schemaAt(PROVIDER, 937);
 export const GrokImagineImage2SegmentMapRequestSchema = schemaAt(PROVIDER, 933);
 export const GrokImagineImage2TextToImageRequestSchema = schemaAt(PROVIDER, 925);
 export const GrokImagineImageUrlSchema = schemaAt(PROVIDER, 863);
-export const GrokImagineModeSchema = schemaAt(PROVIDER, 5183);
+export const GrokImagineModeSchema = schemaAt(PROVIDER, 5221);
 export const GrokImagineResolutionSchema = schemaAt(PROVIDER, 851);
 export const GrokTextToImageRequestSchema = schemaAt(PROVIDER, 813);
 export const GrokTextToVideoAspectRatioSchema = schemaAt(PROVIDER, 843);
@@ -178,30 +183,30 @@ export const GrokVideo15PreviewRequestSchema = schemaAt(PROVIDER, 877);
 export const GrokVideoExtendRequestSchema = schemaAt(PROVIDER, 906);
 export const GrokVideoUpscaleRequestSchema = schemaAt(PROVIDER, 917);
 export const GrokVideoUpscaleResolutionSchema = schemaAt(PROVIDER, 924);
-export const Hailuo02ImageToVideoProRequestSchema = schemaAt(PROVIDER, 3511);
-export const Hailuo02ImageToVideoStandardRequestSchema = schemaAt(PROVIDER, 3524);
-export const Hailuo02StandardResolutionSchema = schemaAt(PROVIDER, 3535);
-export const Hailuo02TextToVideoProRequestSchema = schemaAt(PROVIDER, 3489);
-export const Hailuo02TextToVideoStandardRequestSchema = schemaAt(PROVIDER, 3499);
-export const Hailuo23ImageToVideoProRequestSchema = schemaAt(PROVIDER, 3540);
-export const Hailuo23ImageToVideoStandardRequestSchema = schemaAt(PROVIDER, 3552);
-export const Hailuo23ResolutionSchema = schemaAt(PROVIDER, 3549);
-export const HailuoDurationSchema = schemaAt(PROVIDER, 3506);
-export const HappyHorse11AspectRatioSchema = schemaAt(PROVIDER, 2726);
-export const HappyHorse11CreateTaskResponseSchema = schemaAt(PROVIDER, 5184);
-export const HappyHorse11ErrorResponseCodeSchema = schemaAt(PROVIDER, 5191);
-export const HappyHorse11ImageToVideoRequestSchema = schemaAt(PROVIDER, 2728);
-export const HappyHorse11ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2739);
-export const HappyHorse11ResponseCodeSchema = schemaAt(PROVIDER, 5205);
-export const HappyHorse11TextToVideoRequestSchema = schemaAt(PROVIDER, 2718);
-export const HappyHorseAspectRatioSchema = schemaAt(PROVIDER, 2672);
-export const HappyHorseAudioSettingSchema = schemaAt(PROVIDER, 2715);
-export const HappyHorseDurationSchema = schemaAt(PROVIDER, 2674);
-export const HappyHorseImageToVideoRequestSchema = schemaAt(PROVIDER, 2677);
-export const HappyHorseReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2690);
-export const HappyHorseResolutionSchema = schemaAt(PROVIDER, 2670);
-export const HappyHorseTextToVideoRequestSchema = schemaAt(PROVIDER, 2663);
-export const HappyHorseVideoEditRequestSchema = schemaAt(PROVIDER, 2703);
+export const Hailuo02ImageToVideoProRequestSchema = schemaAt(PROVIDER, 3546);
+export const Hailuo02ImageToVideoStandardRequestSchema = schemaAt(PROVIDER, 3559);
+export const Hailuo02StandardResolutionSchema = schemaAt(PROVIDER, 3570);
+export const Hailuo02TextToVideoProRequestSchema = schemaAt(PROVIDER, 3524);
+export const Hailuo02TextToVideoStandardRequestSchema = schemaAt(PROVIDER, 3534);
+export const Hailuo23ImageToVideoProRequestSchema = schemaAt(PROVIDER, 3575);
+export const Hailuo23ImageToVideoStandardRequestSchema = schemaAt(PROVIDER, 3587);
+export const Hailuo23ResolutionSchema = schemaAt(PROVIDER, 3584);
+export const HailuoDurationSchema = schemaAt(PROVIDER, 3541);
+export const HappyHorse11AspectRatioSchema = schemaAt(PROVIDER, 2739);
+export const HappyHorse11CreateTaskResponseSchema = schemaAt(PROVIDER, 5222);
+export const HappyHorse11ErrorResponseCodeSchema = schemaAt(PROVIDER, 5229);
+export const HappyHorse11ImageToVideoRequestSchema = schemaAt(PROVIDER, 2741);
+export const HappyHorse11ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2752);
+export const HappyHorse11ResponseCodeSchema = schemaAt(PROVIDER, 5243);
+export const HappyHorse11TextToVideoRequestSchema = schemaAt(PROVIDER, 2731);
+export const HappyHorseAspectRatioSchema = schemaAt(PROVIDER, 2685);
+export const HappyHorseAudioSettingSchema = schemaAt(PROVIDER, 2728);
+export const HappyHorseDurationSchema = schemaAt(PROVIDER, 2687);
+export const HappyHorseImageToVideoRequestSchema = schemaAt(PROVIDER, 2690);
+export const HappyHorseReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2703);
+export const HappyHorseResolutionSchema = schemaAt(PROVIDER, 2683);
+export const HappyHorseTextToVideoRequestSchema = schemaAt(PROVIDER, 2676);
+export const HappyHorseVideoEditRequestSchema = schemaAt(PROVIDER, 2716);
 export const HappyWanAspectRatioSchema = schemaAt(PROVIDER, 1202);
 export const HappyWanDurationSchema = schemaAt(PROVIDER, 1204);
 export const HappyWanOutputFormatSchema = schemaAt(PROVIDER, 1210);
@@ -214,19 +219,19 @@ export const HappyWanVideoPrimeInputSchema = schemaAt(PROVIDER, 1219);
 export const HappyWanVideoPrimeRequestSchema = schemaAt(PROVIDER, 1215);
 export const HappyWanVideoPrimeResolutionSchema = schemaAt(PROVIDER, 1221);
 export const HappyWanVideoRequestSchema = schemaAt(PROVIDER, 1177);
-export const IdeogramCharacterEditRequestSchema = schemaAt(PROVIDER, 3626);
-export const IdeogramCharacterRemixRequestSchema = schemaAt(PROVIDER, 3643);
-export const IdeogramCharacterRequestSchema = schemaAt(PROVIDER, 3607);
-export const IdeogramCharacterStyleSchema = schemaAt(PROVIDER, 3617);
-export const IdeogramImageSizeSchema = schemaAt(PROVIDER, 3569);
-export const IdeogramNumImagesSchema = schemaAt(PROVIDER, 3600);
-export const IdeogramRenderingSpeedSchema = schemaAt(PROVIDER, 3563);
-export const IdeogramV3EditRequestSchema = schemaAt(PROVIDER, 3574);
-export const IdeogramV3RemixRequestSchema = schemaAt(PROVIDER, 3587);
-export const IdeogramV3StyleSchema = schemaAt(PROVIDER, 3565);
-export const IdeogramV3TextToImageRequestSchema = schemaAt(PROVIDER, 3556);
-export const InfinitalkFromAudioRequestSchema = schemaAt(PROVIDER, 3406);
-export const InfinitalkFromAudioResolutionSchema = schemaAt(PROVIDER, 3415);
+export const IdeogramCharacterEditRequestSchema = schemaAt(PROVIDER, 3661);
+export const IdeogramCharacterRemixRequestSchema = schemaAt(PROVIDER, 3678);
+export const IdeogramCharacterRequestSchema = schemaAt(PROVIDER, 3642);
+export const IdeogramCharacterStyleSchema = schemaAt(PROVIDER, 3652);
+export const IdeogramImageSizeSchema = schemaAt(PROVIDER, 3604);
+export const IdeogramNumImagesSchema = schemaAt(PROVIDER, 3635);
+export const IdeogramRenderingSpeedSchema = schemaAt(PROVIDER, 3598);
+export const IdeogramV3EditRequestSchema = schemaAt(PROVIDER, 3609);
+export const IdeogramV3RemixRequestSchema = schemaAt(PROVIDER, 3622);
+export const IdeogramV3StyleSchema = schemaAt(PROVIDER, 3600);
+export const IdeogramV3TextToImageRequestSchema = schemaAt(PROVIDER, 3591);
+export const InfinitalkFromAudioRequestSchema = schemaAt(PROVIDER, 3441);
+export const InfinitalkFromAudioResolutionSchema = schemaAt(PROVIDER, 3450);
 export const KieAnthropicEffortSchema = schemaAt(PROVIDER, 52);
 export const KieAnthropicJsonOutputFormatSchema = schemaAt(PROVIDER, 55);
 export const KieAnthropicMessagesModelSchema = schemaAt(PROVIDER, 1);
@@ -236,177 +241,177 @@ export const KieAnthropicOutputConfigSchema = schemaAt(PROVIDER, 49);
 export const KieAnthropicTextBlockSchema = schemaAt(PROVIDER, 20);
 export const KieAnthropicToolSchema = schemaAt(PROVIDER, 35);
 export const KieAnthropicTypedObjectSchema = schemaAt(PROVIDER, 44);
-export const KieApiResponsesModelSchema = schemaAt(PROVIDER, 3721);
-export const KieApiResponsesRequestSchema = schemaAt(PROVIDER, 3720);
-export const KieCatalogModelIdSchema = schemaAt(PROVIDER, 3693);
-export const KieChatContentPartSchema = schemaAt(PROVIDER, 4557);
-export const KieChatMessageSchema = schemaAt(PROVIDER, 4552);
-export const KieChatRequestSchema = schemaAt(PROVIDER, 4549);
+export const KieApiResponsesModelSchema = schemaAt(PROVIDER, 3756);
+export const KieApiResponsesRequestSchema = schemaAt(PROVIDER, 3755);
+export const KieCatalogModelIdSchema = schemaAt(PROVIDER, 3728);
+export const KieChatContentPartSchema = schemaAt(PROVIDER, 4592);
+export const KieChatMessageSchema = schemaAt(PROVIDER, 4587);
+export const KieChatRequestSchema = schemaAt(PROVIDER, 4584);
 export const KieClaudeContentPartSchema = schemaAt(PROVIDER, 11);
 export const KieClaudeMessageSchema = schemaAt(PROVIDER, 6);
-export const KieClaudeRequestSchema = schemaAt(PROVIDER, 3904);
-export const KieClaudeToolInputSchemaSchema = schemaAt(PROVIDER, 3913);
-export const KieClaudeToolSchema = schemaAt(PROVIDER, 3910);
-export const KieGemini31ProChatCompletionsRequestSchema = schemaAt(PROVIDER, 3940);
-export const KieGemini31ProContentItemSchema = schemaAt(PROVIDER, 3947);
-export const KieGemini31ProContentItemTypeSchema = schemaAt(PROVIDER, 5217);
-export const KieGemini31ProMediaContentItemSchema = schemaAt(PROVIDER, 3952);
-export const KieGemini31ProMessageRoleSchema = schemaAt(PROVIDER, 3943);
-export const KieGemini31ProMessageSchema = schemaAt(PROVIDER, 3942);
-export const KieGemini31ProReasoningEffortSchema = schemaAt(PROVIDER, 3985);
-export const KieGemini31ProTextContentItemSchema = schemaAt(PROVIDER, 3948);
-export const KieGemini31ProToolFunctionNameSchema = schemaAt(PROVIDER, 3966);
-export const KieGemini31ProToolFunctionParametersSchema = schemaAt(PROVIDER, 3970);
-export const KieGemini31ProToolFunctionSchema = schemaAt(PROVIDER, 3965);
-export const KieGemini31ProToolSchema = schemaAt(PROVIDER, 3963);
-export const KieGemini31ProToolTypeSchema = schemaAt(PROVIDER, 3964);
-export const KieGemini36FlashOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 3987);
-export const KieGemini36FlashOpenaiContentItemSchema = schemaAt(PROVIDER, 3992);
-export const KieGemini36FlashOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5218);
-export const KieGemini36FlashOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 3997);
-export const KieGemini36FlashOpenaiMessageRoleSchema = schemaAt(PROVIDER, 3990);
-export const KieGemini36FlashOpenaiMessageSchema = schemaAt(PROVIDER, 3989);
-export const KieGemini36FlashOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4030);
-export const KieGemini36FlashOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4032);
-export const KieGemini36FlashOpenaiTextContentItemSchema = schemaAt(PROVIDER, 3993);
-export const KieGemini36FlashOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4015);
-export const KieGemini36FlashOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4010);
-export const KieGemini36FlashOpenaiToolSchema = schemaAt(PROVIDER, 4008);
-export const KieGemini36FlashOpenaiToolTypeSchema = schemaAt(PROVIDER, 4009);
-export const KieGemini36FlashStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4335);
-export const KieGemini37FlashOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4045);
-export const KieGemini37FlashOpenaiContentItemSchema = schemaAt(PROVIDER, 4050);
-export const KieGemini37FlashOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5219);
-export const KieGemini37FlashOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4055);
-export const KieGemini37FlashOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4048);
-export const KieGemini37FlashOpenaiMessageSchema = schemaAt(PROVIDER, 4047);
-export const KieGemini37FlashOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4088);
-export const KieGemini37FlashOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4090);
-export const KieGemini37FlashOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4051);
-export const KieGemini37FlashOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4073);
-export const KieGemini37FlashOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4068);
-export const KieGemini37FlashOpenaiToolSchema = schemaAt(PROVIDER, 4066);
-export const KieGemini37FlashOpenaiToolTypeSchema = schemaAt(PROVIDER, 4067);
-export const KieGemini37FlashStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4404);
-export const KieGemini38FlashOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4103);
-export const KieGemini38FlashOpenaiContentItemSchema = schemaAt(PROVIDER, 4108);
-export const KieGemini38FlashOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5220);
-export const KieGemini38FlashOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4113);
-export const KieGemini38FlashOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4106);
-export const KieGemini38FlashOpenaiMessageSchema = schemaAt(PROVIDER, 4105);
-export const KieGemini38FlashOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4146);
-export const KieGemini38FlashOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4148);
-export const KieGemini38FlashOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4109);
-export const KieGemini38FlashOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4131);
-export const KieGemini38FlashOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4126);
-export const KieGemini38FlashOpenaiToolSchema = schemaAt(PROVIDER, 4124);
-export const KieGemini38FlashOpenaiToolTypeSchema = schemaAt(PROVIDER, 4125);
-export const KieGemini38FlashStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4412);
-export const KieGemini3ProChatCompletionsRequestSchema = schemaAt(PROVIDER, 4277);
-export const KieGemini3ProContentItemSchema = schemaAt(PROVIDER, 4282);
-export const KieGemini3ProContentItemTypeSchema = schemaAt(PROVIDER, 5221);
-export const KieGemini3ProMediaContentItemSchema = schemaAt(PROVIDER, 4287);
-export const KieGemini3ProMessageRoleSchema = schemaAt(PROVIDER, 4280);
-export const KieGemini3ProMessageSchema = schemaAt(PROVIDER, 4279);
-export const KieGemini3ProReasoningEffortSchema = schemaAt(PROVIDER, 4320);
-export const KieGemini3ProResponseFormatSchema = schemaAt(PROVIDER, 4322);
-export const KieGemini3ProTextContentItemSchema = schemaAt(PROVIDER, 4283);
-export const KieGemini3ProToolFunctionParametersSchema = schemaAt(PROVIDER, 4305);
-export const KieGemini3ProToolFunctionSchema = schemaAt(PROVIDER, 4300);
-export const KieGemini3ProToolSchema = schemaAt(PROVIDER, 4298);
-export const KieGemini3ProToolTypeSchema = schemaAt(PROVIDER, 4299);
-export const KieGemini4ArgonOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4161);
-export const KieGemini4ArgonOpenaiContentItemSchema = schemaAt(PROVIDER, 4166);
-export const KieGemini4ArgonOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5222);
-export const KieGemini4ArgonOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4171);
-export const KieGemini4ArgonOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4164);
-export const KieGemini4ArgonOpenaiMessageSchema = schemaAt(PROVIDER, 4163);
-export const KieGemini4ArgonOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4204);
-export const KieGemini4ArgonOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4206);
-export const KieGemini4ArgonOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4167);
-export const KieGemini4ArgonOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4189);
-export const KieGemini4ArgonOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4184);
-export const KieGemini4ArgonOpenaiToolSchema = schemaAt(PROVIDER, 4182);
-export const KieGemini4ArgonOpenaiToolTypeSchema = schemaAt(PROVIDER, 4183);
-export const KieGemini4NeonGenerationConfigSchema = schemaAt(PROVIDER, 4427);
-export const KieGemini4NeonOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4219);
-export const KieGemini4NeonOpenaiContentItemSchema = schemaAt(PROVIDER, 4224);
-export const KieGemini4NeonOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5223);
-export const KieGemini4NeonOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4229);
-export const KieGemini4NeonOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4222);
-export const KieGemini4NeonOpenaiMessageSchema = schemaAt(PROVIDER, 4221);
-export const KieGemini4NeonOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4262);
-export const KieGemini4NeonOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4264);
-export const KieGemini4NeonOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4225);
-export const KieGemini4NeonOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4247);
-export const KieGemini4NeonOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4242);
-export const KieGemini4NeonOpenaiToolSchema = schemaAt(PROVIDER, 4240);
-export const KieGemini4NeonOpenaiToolTypeSchema = schemaAt(PROVIDER, 4241);
-export const KieGemini4NeonStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4420);
-export const KieGemini4NeonThinkingConfigSchema = schemaAt(PROVIDER, 4429);
-export const KieGemini4NeonThinkingLevelSchema = schemaAt(PROVIDER, 4433);
-export const KieGeminiContentSchema = schemaAt(PROVIDER, 4339);
-export const KieGeminiFileDataSchema = schemaAt(PROVIDER, 4350);
-export const KieGeminiFunctionDeclarationSchema = schemaAt(PROVIDER, 4362);
-export const KieGeminiFunctionDeclarationsToolSchema = schemaAt(PROVIDER, 5224);
-export const KieGeminiFunctionParametersSchema = schemaAt(PROVIDER, 4367);
-export const KieGeminiGenerationConfigSchema = schemaAt(PROVIDER, 4381);
-export const KieGeminiGoogleSearchSchema = schemaAt(PROVIDER, 4358);
-export const KieGeminiGoogleSearchToolSchema = schemaAt(PROVIDER, 5227);
-export const KieGeminiInlineDataSchema = schemaAt(PROVIDER, 4346);
-export const KieGeminiPartSchema = schemaAt(PROVIDER, 4342);
-export const KieGeminiRoleSchema = schemaAt(PROVIDER, 4340);
-export const KieGeminiThinkingConfigSchema = schemaAt(PROVIDER, 4396);
-export const KieGeminiThinkingLevelSchema = schemaAt(PROVIDER, 4400);
-export const KieGeminiToolSchema = schemaAt(PROVIDER, 4356);
-export const KieGpt52ChatCompletionsRequestSchema = schemaAt(PROVIDER, 4436);
-export const KieGpt52ContentItemSchema = schemaAt(PROVIDER, 4443);
-export const KieGpt52ContentItemTypeSchema = schemaAt(PROVIDER, 5229);
-export const KieGpt52MediaContentItemSchema = schemaAt(PROVIDER, 4448);
-export const KieGpt52MessageRoleSchema = schemaAt(PROVIDER, 4439);
-export const KieGpt52MessageSchema = schemaAt(PROVIDER, 4438);
-export const KieGpt52ReasoningEffortSchema = schemaAt(PROVIDER, 4477);
-export const KieGpt52TextContentItemSchema = schemaAt(PROVIDER, 4444);
-export const KieGpt52ToolFunctionNameSchema = schemaAt(PROVIDER, 4460);
-export const KieGpt52ToolFunctionParametersSchema = schemaAt(PROVIDER, 4464);
-export const KieGpt52ToolFunctionSchema = schemaAt(PROVIDER, 4459);
-export const KieGpt52ToolSchema = schemaAt(PROVIDER, 4457);
-export const KieGpt52ToolTypeSchema = schemaAt(PROVIDER, 4458);
-export const KieGrokResponsesModelSchema = schemaAt(PROVIDER, 4480);
-export const KieGrokResponsesRequestSchema = schemaAt(PROVIDER, 4479);
-export const KieImageUpscaleFactorSchema = schemaAt(PROVIDER, 3397);
-export const KieImageUpscaleRequestSchema = schemaAt(PROVIDER, 3390);
+export const KieClaudeRequestSchema = schemaAt(PROVIDER, 3939);
+export const KieClaudeToolInputSchemaSchema = schemaAt(PROVIDER, 3948);
+export const KieClaudeToolSchema = schemaAt(PROVIDER, 3945);
+export const KieGemini31ProChatCompletionsRequestSchema = schemaAt(PROVIDER, 3975);
+export const KieGemini31ProContentItemSchema = schemaAt(PROVIDER, 3982);
+export const KieGemini31ProContentItemTypeSchema = schemaAt(PROVIDER, 5255);
+export const KieGemini31ProMediaContentItemSchema = schemaAt(PROVIDER, 3987);
+export const KieGemini31ProMessageRoleSchema = schemaAt(PROVIDER, 3978);
+export const KieGemini31ProMessageSchema = schemaAt(PROVIDER, 3977);
+export const KieGemini31ProReasoningEffortSchema = schemaAt(PROVIDER, 4020);
+export const KieGemini31ProTextContentItemSchema = schemaAt(PROVIDER, 3983);
+export const KieGemini31ProToolFunctionNameSchema = schemaAt(PROVIDER, 4001);
+export const KieGemini31ProToolFunctionParametersSchema = schemaAt(PROVIDER, 4005);
+export const KieGemini31ProToolFunctionSchema = schemaAt(PROVIDER, 4000);
+export const KieGemini31ProToolSchema = schemaAt(PROVIDER, 3998);
+export const KieGemini31ProToolTypeSchema = schemaAt(PROVIDER, 3999);
+export const KieGemini36FlashOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4022);
+export const KieGemini36FlashOpenaiContentItemSchema = schemaAt(PROVIDER, 4027);
+export const KieGemini36FlashOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5256);
+export const KieGemini36FlashOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4032);
+export const KieGemini36FlashOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4025);
+export const KieGemini36FlashOpenaiMessageSchema = schemaAt(PROVIDER, 4024);
+export const KieGemini36FlashOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4065);
+export const KieGemini36FlashOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4067);
+export const KieGemini36FlashOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4028);
+export const KieGemini36FlashOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4050);
+export const KieGemini36FlashOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4045);
+export const KieGemini36FlashOpenaiToolSchema = schemaAt(PROVIDER, 4043);
+export const KieGemini36FlashOpenaiToolTypeSchema = schemaAt(PROVIDER, 4044);
+export const KieGemini36FlashStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4370);
+export const KieGemini37FlashOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4080);
+export const KieGemini37FlashOpenaiContentItemSchema = schemaAt(PROVIDER, 4085);
+export const KieGemini37FlashOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5257);
+export const KieGemini37FlashOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4090);
+export const KieGemini37FlashOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4083);
+export const KieGemini37FlashOpenaiMessageSchema = schemaAt(PROVIDER, 4082);
+export const KieGemini37FlashOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4123);
+export const KieGemini37FlashOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4125);
+export const KieGemini37FlashOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4086);
+export const KieGemini37FlashOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4108);
+export const KieGemini37FlashOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4103);
+export const KieGemini37FlashOpenaiToolSchema = schemaAt(PROVIDER, 4101);
+export const KieGemini37FlashOpenaiToolTypeSchema = schemaAt(PROVIDER, 4102);
+export const KieGemini37FlashStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4439);
+export const KieGemini38FlashOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4138);
+export const KieGemini38FlashOpenaiContentItemSchema = schemaAt(PROVIDER, 4143);
+export const KieGemini38FlashOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5258);
+export const KieGemini38FlashOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4148);
+export const KieGemini38FlashOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4141);
+export const KieGemini38FlashOpenaiMessageSchema = schemaAt(PROVIDER, 4140);
+export const KieGemini38FlashOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4181);
+export const KieGemini38FlashOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4183);
+export const KieGemini38FlashOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4144);
+export const KieGemini38FlashOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4166);
+export const KieGemini38FlashOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4161);
+export const KieGemini38FlashOpenaiToolSchema = schemaAt(PROVIDER, 4159);
+export const KieGemini38FlashOpenaiToolTypeSchema = schemaAt(PROVIDER, 4160);
+export const KieGemini38FlashStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4447);
+export const KieGemini3ProChatCompletionsRequestSchema = schemaAt(PROVIDER, 4312);
+export const KieGemini3ProContentItemSchema = schemaAt(PROVIDER, 4317);
+export const KieGemini3ProContentItemTypeSchema = schemaAt(PROVIDER, 5259);
+export const KieGemini3ProMediaContentItemSchema = schemaAt(PROVIDER, 4322);
+export const KieGemini3ProMessageRoleSchema = schemaAt(PROVIDER, 4315);
+export const KieGemini3ProMessageSchema = schemaAt(PROVIDER, 4314);
+export const KieGemini3ProReasoningEffortSchema = schemaAt(PROVIDER, 4355);
+export const KieGemini3ProResponseFormatSchema = schemaAt(PROVIDER, 4357);
+export const KieGemini3ProTextContentItemSchema = schemaAt(PROVIDER, 4318);
+export const KieGemini3ProToolFunctionParametersSchema = schemaAt(PROVIDER, 4340);
+export const KieGemini3ProToolFunctionSchema = schemaAt(PROVIDER, 4335);
+export const KieGemini3ProToolSchema = schemaAt(PROVIDER, 4333);
+export const KieGemini3ProToolTypeSchema = schemaAt(PROVIDER, 4334);
+export const KieGemini4ArgonOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4196);
+export const KieGemini4ArgonOpenaiContentItemSchema = schemaAt(PROVIDER, 4201);
+export const KieGemini4ArgonOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5260);
+export const KieGemini4ArgonOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4206);
+export const KieGemini4ArgonOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4199);
+export const KieGemini4ArgonOpenaiMessageSchema = schemaAt(PROVIDER, 4198);
+export const KieGemini4ArgonOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4239);
+export const KieGemini4ArgonOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4241);
+export const KieGemini4ArgonOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4202);
+export const KieGemini4ArgonOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4224);
+export const KieGemini4ArgonOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4219);
+export const KieGemini4ArgonOpenaiToolSchema = schemaAt(PROVIDER, 4217);
+export const KieGemini4ArgonOpenaiToolTypeSchema = schemaAt(PROVIDER, 4218);
+export const KieGemini4NeonGenerationConfigSchema = schemaAt(PROVIDER, 4462);
+export const KieGemini4NeonOpenaiChatCompletionsRequestSchema = schemaAt(PROVIDER, 4254);
+export const KieGemini4NeonOpenaiContentItemSchema = schemaAt(PROVIDER, 4259);
+export const KieGemini4NeonOpenaiContentItemTypeSchema = schemaAt(PROVIDER, 5261);
+export const KieGemini4NeonOpenaiMediaContentItemSchema = schemaAt(PROVIDER, 4264);
+export const KieGemini4NeonOpenaiMessageRoleSchema = schemaAt(PROVIDER, 4257);
+export const KieGemini4NeonOpenaiMessageSchema = schemaAt(PROVIDER, 4256);
+export const KieGemini4NeonOpenaiReasoningEffortSchema = schemaAt(PROVIDER, 4297);
+export const KieGemini4NeonOpenaiResponseFormatSchema = schemaAt(PROVIDER, 4299);
+export const KieGemini4NeonOpenaiTextContentItemSchema = schemaAt(PROVIDER, 4260);
+export const KieGemini4NeonOpenaiToolFunctionParametersSchema = schemaAt(PROVIDER, 4282);
+export const KieGemini4NeonOpenaiToolFunctionSchema = schemaAt(PROVIDER, 4277);
+export const KieGemini4NeonOpenaiToolSchema = schemaAt(PROVIDER, 4275);
+export const KieGemini4NeonOpenaiToolTypeSchema = schemaAt(PROVIDER, 4276);
+export const KieGemini4NeonStreamGenerateContentRequestSchema = schemaAt(PROVIDER, 4455);
+export const KieGemini4NeonThinkingConfigSchema = schemaAt(PROVIDER, 4464);
+export const KieGemini4NeonThinkingLevelSchema = schemaAt(PROVIDER, 4468);
+export const KieGeminiContentSchema = schemaAt(PROVIDER, 4374);
+export const KieGeminiFileDataSchema = schemaAt(PROVIDER, 4385);
+export const KieGeminiFunctionDeclarationSchema = schemaAt(PROVIDER, 4397);
+export const KieGeminiFunctionDeclarationsToolSchema = schemaAt(PROVIDER, 5262);
+export const KieGeminiFunctionParametersSchema = schemaAt(PROVIDER, 4402);
+export const KieGeminiGenerationConfigSchema = schemaAt(PROVIDER, 4416);
+export const KieGeminiGoogleSearchSchema = schemaAt(PROVIDER, 4393);
+export const KieGeminiGoogleSearchToolSchema = schemaAt(PROVIDER, 5265);
+export const KieGeminiInlineDataSchema = schemaAt(PROVIDER, 4381);
+export const KieGeminiPartSchema = schemaAt(PROVIDER, 4377);
+export const KieGeminiRoleSchema = schemaAt(PROVIDER, 4375);
+export const KieGeminiThinkingConfigSchema = schemaAt(PROVIDER, 4431);
+export const KieGeminiThinkingLevelSchema = schemaAt(PROVIDER, 4435);
+export const KieGeminiToolSchema = schemaAt(PROVIDER, 4391);
+export const KieGpt52ChatCompletionsRequestSchema = schemaAt(PROVIDER, 4471);
+export const KieGpt52ContentItemSchema = schemaAt(PROVIDER, 4478);
+export const KieGpt52ContentItemTypeSchema = schemaAt(PROVIDER, 5267);
+export const KieGpt52MediaContentItemSchema = schemaAt(PROVIDER, 4483);
+export const KieGpt52MessageRoleSchema = schemaAt(PROVIDER, 4474);
+export const KieGpt52MessageSchema = schemaAt(PROVIDER, 4473);
+export const KieGpt52ReasoningEffortSchema = schemaAt(PROVIDER, 4512);
+export const KieGpt52TextContentItemSchema = schemaAt(PROVIDER, 4479);
+export const KieGpt52ToolFunctionNameSchema = schemaAt(PROVIDER, 4495);
+export const KieGpt52ToolFunctionParametersSchema = schemaAt(PROVIDER, 4499);
+export const KieGpt52ToolFunctionSchema = schemaAt(PROVIDER, 4494);
+export const KieGpt52ToolSchema = schemaAt(PROVIDER, 4492);
+export const KieGpt52ToolTypeSchema = schemaAt(PROVIDER, 4493);
+export const KieGrokResponsesModelSchema = schemaAt(PROVIDER, 4515);
+export const KieGrokResponsesRequestSchema = schemaAt(PROVIDER, 4514);
+export const KieImageUpscaleFactorSchema = schemaAt(PROVIDER, 3432);
+export const KieImageUpscaleRequestSchema = schemaAt(PROVIDER, 3425);
 export const KieMediaModelSchema = schemaAt(PROVIDER, 345);
-export const KieModelIdRequestSchema = schemaAt(PROVIDER, 3692);
-export const KieModelTaskTypeAliasSchema = schemaAt(PROVIDER, 3686);
-export const KieModelTaskTypeSchema = schemaAt(PROVIDER, 3684);
-export const KieModelsRequestSchema = schemaAt(PROVIDER, 3681);
-export const KieOpenAiResponsesModelSchema = schemaAt(PROVIDER, 4494);
-export const KieOpenAiResponsesReasoningEffortSchema = schemaAt(PROVIDER, 4508);
-export const KieOpenAiResponsesRequestSchema = schemaAt(PROVIDER, 4493);
-export const KieOpenAiResponsesToolChoiceSchema = schemaAt(PROVIDER, 4516);
-export const KieOptionsSchema = schemaAt(PROVIDER, 5230);
-export const KieResponsesFunctionToolSchema = schemaAt(PROVIDER, 3753);
-export const KieResponsesInputContentSchema = schemaAt(PROVIDER, 3733);
-export const KieResponsesInputFileSchema = schemaAt(PROVIDER, 3740);
-export const KieResponsesInputImageSchema = schemaAt(PROVIDER, 3737);
-export const KieResponsesInputMessageSchema = schemaAt(PROVIDER, 3730);
-export const KieResponsesInputTextSchema = schemaAt(PROVIDER, 3734);
-export const KieResponsesMessageRoleSchema = schemaAt(PROVIDER, 3731);
-export const KieResponsesModelSchema = schemaAt(PROVIDER, 3927);
-export const KieResponsesReasoningEffortSchema = schemaAt(PROVIDER, 3747);
-export const KieResponsesReasoningSchema = schemaAt(PROVIDER, 3744);
-export const KieResponsesRequestSchema = schemaAt(PROVIDER, 3926);
-export const KieResponsesTextFormatSchema = schemaAt(PROVIDER, 4523);
-export const KieResponsesTextSchema = schemaAt(PROVIDER, 4522);
-export const KieResponsesThinkingSchema = schemaAt(PROVIDER, 4510);
-export const KieResponsesToolSchema = schemaAt(PROVIDER, 3750);
-export const KieResponsesToolsSchema = schemaAt(PROVIDER, 3749);
-export const KieResponsesWebSearchToolSchema = schemaAt(PROVIDER, 3751);
-export const KieVideoUpscaleRequestSchema = schemaAt(PROVIDER, 3398);
-export const KieVideoUpscaleResolutionSchema = schemaAt(PROVIDER, 3405);
-export const KieXaiResponsesModelSchema = schemaAt(PROVIDER, 4536);
-export const KieXaiResponsesRequestSchema = schemaAt(PROVIDER, 4535);
+export const KieModelIdRequestSchema = schemaAt(PROVIDER, 3727);
+export const KieModelTaskTypeAliasSchema = schemaAt(PROVIDER, 3721);
+export const KieModelTaskTypeSchema = schemaAt(PROVIDER, 3719);
+export const KieModelsRequestSchema = schemaAt(PROVIDER, 3716);
+export const KieOpenAiResponsesModelSchema = schemaAt(PROVIDER, 4529);
+export const KieOpenAiResponsesReasoningEffortSchema = schemaAt(PROVIDER, 4543);
+export const KieOpenAiResponsesRequestSchema = schemaAt(PROVIDER, 4528);
+export const KieOpenAiResponsesToolChoiceSchema = schemaAt(PROVIDER, 4551);
+export const KieOptionsSchema = schemaAt(PROVIDER, 5268);
+export const KieResponsesFunctionToolSchema = schemaAt(PROVIDER, 3788);
+export const KieResponsesInputContentSchema = schemaAt(PROVIDER, 3768);
+export const KieResponsesInputFileSchema = schemaAt(PROVIDER, 3775);
+export const KieResponsesInputImageSchema = schemaAt(PROVIDER, 3772);
+export const KieResponsesInputMessageSchema = schemaAt(PROVIDER, 3765);
+export const KieResponsesInputTextSchema = schemaAt(PROVIDER, 3769);
+export const KieResponsesMessageRoleSchema = schemaAt(PROVIDER, 3766);
+export const KieResponsesModelSchema = schemaAt(PROVIDER, 3962);
+export const KieResponsesReasoningEffortSchema = schemaAt(PROVIDER, 3782);
+export const KieResponsesReasoningSchema = schemaAt(PROVIDER, 3779);
+export const KieResponsesRequestSchema = schemaAt(PROVIDER, 3961);
+export const KieResponsesTextFormatSchema = schemaAt(PROVIDER, 4558);
+export const KieResponsesTextSchema = schemaAt(PROVIDER, 4557);
+export const KieResponsesThinkingSchema = schemaAt(PROVIDER, 4545);
+export const KieResponsesToolSchema = schemaAt(PROVIDER, 3785);
+export const KieResponsesToolsSchema = schemaAt(PROVIDER, 3784);
+export const KieResponsesWebSearchToolSchema = schemaAt(PROVIDER, 3786);
+export const KieVideoUpscaleRequestSchema = schemaAt(PROVIDER, 3433);
+export const KieVideoUpscaleResolutionSchema = schemaAt(PROVIDER, 3440);
+export const KieXaiResponsesModelSchema = schemaAt(PROVIDER, 4571);
+export const KieXaiResponsesRequestSchema = schemaAt(PROVIDER, 4570);
 export const Kling26ImageToVideoRequestSchema = schemaAt(PROVIDER, 455);
 export const Kling26MotionControlRequestSchema = schemaAt(PROVIDER, 464);
 export const Kling26TextToVideoRequestSchema = schemaAt(PROVIDER, 447);
@@ -433,12 +438,12 @@ export const Kling40LongImageInputSchema = schemaAt(PROVIDER, 801);
 export const Kling40LongImageLengthSchema = schemaAt(PROVIDER, 809);
 export const Kling40LongImageRequestSchema = schemaAt(PROVIDER, 797);
 export const Kling40LongImageResolutionSchema = schemaAt(PROVIDER, 811);
-export const Kling40LongImageSkillSchema = schemaAt(PROVIDER, 5242);
+export const Kling40LongImageSkillSchema = schemaAt(PROVIDER, 5280);
 export const Kling40MediaUrlSchema = schemaAt(PROVIDER, 664);
 export const Kling40ReferenceToVideoInputSchema = schemaAt(PROVIDER, 652);
 export const Kling40ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 648);
 export const Kling40ResolutionSchema = schemaAt(PROVIDER, 657);
-export const Kling40TaskResultJsonSchema = schemaAt(PROVIDER, 5243);
+export const Kling40TaskResultJsonSchema = schemaAt(PROVIDER, 5281);
 export const Kling40VoiceSchema = schemaAt(PROVIDER, 683);
 export const Kling45PreviewAspectRatioSchema = schemaAt(PROVIDER, 768);
 export const Kling45PreviewDurationSchema = schemaAt(PROVIDER, 745);
@@ -490,7 +495,7 @@ export const KlingVideoRequestSchema = schemaAt(PROVIDER, 376);
 export const LongcatAvatar16InputSchema = schemaAt(PROVIDER, 1317);
 export const LongcatAvatar16RequestSchema = schemaAt(PROVIDER, 1313);
 export const LongcatAvatar16ResolutionSchema = schemaAt(PROVIDER, 1323);
-export const LongcatAvatar16TaskResultJsonSchema = schemaAt(PROVIDER, 5246);
+export const LongcatAvatar16TaskResultJsonSchema = schemaAt(PROVIDER, 5284);
 export const Ltx25AspectRatioSchema = schemaAt(PROVIDER, 1122);
 export const Ltx25FastAudioToVideoInputSchema = schemaAt(PROVIDER, 1140);
 export const Ltx25FastAudioToVideoRequestSchema = schemaAt(PROVIDER, 1136);
@@ -516,28 +521,28 @@ export const Magi2ReferenceToVideoInputSchema = schemaAt(PROVIDER, 1303);
 export const Magi2ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1299);
 export const Magi2ResolutionSchema = schemaAt(PROVIDER, 1294);
 export const MediaGenerationRequestSchema = schemaAt(PROVIDER, 375);
-export const MediaTypeSchema = schemaAt(PROVIDER, 5249);
-export const MiniMaxH3DurationSchema = schemaAt(PROVIDER, 3206);
-export const MiniMaxH3FixedAspectRatioSchema = schemaAt(PROVIDER, 3205);
-export const MiniMaxH3ImageAspectRatioSchema = schemaAt(PROVIDER, 3242);
-export const MiniMaxH3ImageDimensionSchema = schemaAt(PROVIDER, 3252);
-export const MiniMaxH3ImageEditRequestSchema = schemaAt(PROVIDER, 3255);
-export const MiniMaxH3ImageOutputFormatSchema = schemaAt(PROVIDER, 3250);
-export const MiniMaxH3ImagePromptSchema = schemaAt(PROVIDER, 5250);
-export const MiniMaxH3ImageResolutionSchema = schemaAt(PROVIDER, 3244);
-export const MiniMaxH3ImageSeedSchema = schemaAt(PROVIDER, 3246);
-export const MiniMaxH3ImageTaskResultJsonSchema = schemaAt(PROVIDER, 5251);
-export const MiniMaxH3ImageToVideoInputSchema = schemaAt(PROVIDER, 3214);
-export const MiniMaxH3ImageToVideoRequestSchema = schemaAt(PROVIDER, 3210);
-export const MiniMaxH3MediaAddressSchema = schemaAt(PROVIDER, 3216);
-export const MiniMaxH3PromptSchema = schemaAt(PROVIDER, 3204);
-export const MiniMaxH3ReferenceAspectRatioSchema = schemaAt(PROVIDER, 3232);
-export const MiniMaxH3ReferenceToVideoInputSchema = schemaAt(PROVIDER, 3224);
-export const MiniMaxH3ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3220);
-export const MiniMaxH3ResolutionSchema = schemaAt(PROVIDER, 3208);
-export const MiniMaxH3TextToImageRequestSchema = schemaAt(PROVIDER, 3235);
-export const MiniMaxH3TextToVideoInputSchema = schemaAt(PROVIDER, 3203);
-export const MiniMaxH3TextToVideoRequestSchema = schemaAt(PROVIDER, 3199);
+export const MediaTypeSchema = schemaAt(PROVIDER, 5287);
+export const MiniMaxH3DurationSchema = schemaAt(PROVIDER, 3241);
+export const MiniMaxH3FixedAspectRatioSchema = schemaAt(PROVIDER, 3240);
+export const MiniMaxH3ImageAspectRatioSchema = schemaAt(PROVIDER, 3277);
+export const MiniMaxH3ImageDimensionSchema = schemaAt(PROVIDER, 3287);
+export const MiniMaxH3ImageEditRequestSchema = schemaAt(PROVIDER, 3290);
+export const MiniMaxH3ImageOutputFormatSchema = schemaAt(PROVIDER, 3285);
+export const MiniMaxH3ImagePromptSchema = schemaAt(PROVIDER, 5288);
+export const MiniMaxH3ImageResolutionSchema = schemaAt(PROVIDER, 3279);
+export const MiniMaxH3ImageSeedSchema = schemaAt(PROVIDER, 3281);
+export const MiniMaxH3ImageTaskResultJsonSchema = schemaAt(PROVIDER, 5289);
+export const MiniMaxH3ImageToVideoInputSchema = schemaAt(PROVIDER, 3249);
+export const MiniMaxH3ImageToVideoRequestSchema = schemaAt(PROVIDER, 3245);
+export const MiniMaxH3MediaAddressSchema = schemaAt(PROVIDER, 3251);
+export const MiniMaxH3PromptSchema = schemaAt(PROVIDER, 3239);
+export const MiniMaxH3ReferenceAspectRatioSchema = schemaAt(PROVIDER, 3267);
+export const MiniMaxH3ReferenceToVideoInputSchema = schemaAt(PROVIDER, 3259);
+export const MiniMaxH3ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3255);
+export const MiniMaxH3ResolutionSchema = schemaAt(PROVIDER, 3243);
+export const MiniMaxH3TextToImageRequestSchema = schemaAt(PROVIDER, 3270);
+export const MiniMaxH3TextToVideoInputSchema = schemaAt(PROVIDER, 3238);
+export const MiniMaxH3TextToVideoRequestSchema = schemaAt(PROVIDER, 3234);
 export const MultiShotPromptSchema = schemaAt(PROVIDER, 395);
 export const MuseImage20AspectRatioSchema = schemaAt(PROVIDER, 1234);
 export const MuseImage20InputSchema = schemaAt(PROVIDER, 1231);
@@ -566,41 +571,41 @@ export const NanoBanana3UpscaleResolutionSchema = schemaAt(PROVIDER, 1049);
 export const NanoBananaOutputFormatSchema = schemaAt(PROVIDER, 978);
 export const NanoBananaProRequestSchema = schemaAt(PROVIDER, 964);
 export const NanoBananaResolutionSchema = schemaAt(PROVIDER, 976);
-export const NvidiaNemotron35TranscribeAudioUrlSchema = schemaAt(PROVIDER, 5256);
+export const NvidiaNemotron35TranscribeAudioUrlSchema = schemaAt(PROVIDER, 5294);
 export const NvidiaNemotron35TranscribeInputSchema = schemaAt(PROVIDER, 1332);
 export const NvidiaNemotron35TranscribeRequestSchema = schemaAt(PROVIDER, 1328);
-export const NvidiaNemotron35TranscribeResultObjectSchema = schemaAt(PROVIDER, 5257);
+export const NvidiaNemotron35TranscribeResultObjectSchema = schemaAt(PROVIDER, 5295);
 export const NvidiaNemotron35TranscribeTargetLanguageSchema = schemaAt(PROVIDER, 1337);
-export const NvidiaNemotron35TranscribeTaskResultJsonSchema = schemaAt(PROVIDER, 5262);
-export const Omnihuman15HumanIdentificationRequestSchema = schemaAt(PROVIDER, 2768);
-export const Omnihuman15OutputResolutionSchema = schemaAt(PROVIDER, 2763);
-export const Omnihuman15RequestSchema = schemaAt(PROVIDER, 2750);
-export const Omnihuman15SubjectDetectionRequestSchema = schemaAt(PROVIDER, 2774);
-export const Omnihuman20InputSchema = schemaAt(PROVIDER, 2784);
-export const Omnihuman20RequestSchema = schemaAt(PROVIDER, 2780);
-export const Omnihuman20TaskResultJsonSchema = schemaAt(PROVIDER, 5263);
-export const PixverseV6ExtendInputSchema = schemaAt(PROVIDER, 3106);
-export const PixverseV6ExtendRequestSchema = schemaAt(PROVIDER, 3102);
-export const PixverseV6ImageToVideoInputSchema = schemaAt(PROVIDER, 3081);
-export const PixverseV6ImageToVideoRequestSchema = schemaAt(PROVIDER, 3077);
-export const PixverseV6MaxImageToVideoInputSchema = schemaAt(PROVIDER, 3146);
-export const PixverseV6MaxImageToVideoRequestSchema = schemaAt(PROVIDER, 3142);
-export const PixverseV6MaxTaskResultJsonSchema = schemaAt(PROVIDER, 5266);
-export const PixverseV6MaxTextToVideoInputSchema = schemaAt(PROVIDER, 3133);
-export const PixverseV6MaxTextToVideoRequestSchema = schemaAt(PROVIDER, 3129);
-export const PixverseV6ReferenceToVideoInputSchema = schemaAt(PROVIDER, 3118);
-export const PixverseV6ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3114);
-export const PixverseV6TextToVideoInputSchema = schemaAt(PROVIDER, 3066);
-export const PixverseV6TextToVideoRequestSchema = schemaAt(PROVIDER, 3062);
-export const PixverseV6TransitionInputSchema = schemaAt(PROVIDER, 3096);
-export const PixverseV6TransitionRequestSchema = schemaAt(PROVIDER, 3092);
-export const PixverseV7ImageToVideoInputSchema = schemaAt(PROVIDER, 3169);
-export const PixverseV7ImageToVideoRequestSchema = schemaAt(PROVIDER, 3165);
-export const PixverseV7QualitySchema = schemaAt(PROVIDER, 3162);
-export const PixverseV7ReferenceToVideoInputSchema = schemaAt(PROVIDER, 3180);
-export const PixverseV7ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3176);
-export const PixverseV7TextToVideoInputSchema = schemaAt(PROVIDER, 3156);
-export const PixverseV7TextToVideoRequestSchema = schemaAt(PROVIDER, 3152);
+export const NvidiaNemotron35TranscribeTaskResultJsonSchema = schemaAt(PROVIDER, 5300);
+export const Omnihuman15HumanIdentificationRequestSchema = schemaAt(PROVIDER, 2781);
+export const Omnihuman15OutputResolutionSchema = schemaAt(PROVIDER, 2776);
+export const Omnihuman15RequestSchema = schemaAt(PROVIDER, 2763);
+export const Omnihuman15SubjectDetectionRequestSchema = schemaAt(PROVIDER, 2787);
+export const Omnihuman20InputSchema = schemaAt(PROVIDER, 2797);
+export const Omnihuman20RequestSchema = schemaAt(PROVIDER, 2793);
+export const Omnihuman20TaskResultJsonSchema = schemaAt(PROVIDER, 5301);
+export const PixverseV6ExtendInputSchema = schemaAt(PROVIDER, 3141);
+export const PixverseV6ExtendRequestSchema = schemaAt(PROVIDER, 3137);
+export const PixverseV6ImageToVideoInputSchema = schemaAt(PROVIDER, 3116);
+export const PixverseV6ImageToVideoRequestSchema = schemaAt(PROVIDER, 3112);
+export const PixverseV6MaxImageToVideoInputSchema = schemaAt(PROVIDER, 3181);
+export const PixverseV6MaxImageToVideoRequestSchema = schemaAt(PROVIDER, 3177);
+export const PixverseV6MaxTaskResultJsonSchema = schemaAt(PROVIDER, 5304);
+export const PixverseV6MaxTextToVideoInputSchema = schemaAt(PROVIDER, 3168);
+export const PixverseV6MaxTextToVideoRequestSchema = schemaAt(PROVIDER, 3164);
+export const PixverseV6ReferenceToVideoInputSchema = schemaAt(PROVIDER, 3153);
+export const PixverseV6ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3149);
+export const PixverseV6TextToVideoInputSchema = schemaAt(PROVIDER, 3101);
+export const PixverseV6TextToVideoRequestSchema = schemaAt(PROVIDER, 3097);
+export const PixverseV6TransitionInputSchema = schemaAt(PROVIDER, 3131);
+export const PixverseV6TransitionRequestSchema = schemaAt(PROVIDER, 3127);
+export const PixverseV7ImageToVideoInputSchema = schemaAt(PROVIDER, 3204);
+export const PixverseV7ImageToVideoRequestSchema = schemaAt(PROVIDER, 3200);
+export const PixverseV7QualitySchema = schemaAt(PROVIDER, 3197);
+export const PixverseV7ReferenceToVideoInputSchema = schemaAt(PROVIDER, 3215);
+export const PixverseV7ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3211);
+export const PixverseV7TextToVideoInputSchema = schemaAt(PROVIDER, 3191);
+export const PixverseV7TextToVideoRequestSchema = schemaAt(PROVIDER, 3187);
 export const Qwen21AspectRatioSchema = schemaAt(PROVIDER, 1791);
 export const Qwen21BackgroundSchema = schemaAt(PROVIDER, 1795);
 export const Qwen21ImageToImageRequestSchema = schemaAt(PROVIDER, 1805);
@@ -624,21 +629,21 @@ export const QwenImageSizeSchema = schemaAt(PROVIDER, 1864);
 export const QwenImageToImageRequestSchema = schemaAt(PROVIDER, 1908);
 export const QwenTextToImageRequestSchema = schemaAt(PROVIDER, 1857);
 export const RecordInfoRequestSchema = schemaAt(PROVIDER, 341);
-export const RecraftCrispUpscaleRequestSchema = schemaAt(PROVIDER, 3050);
-export const RecraftRemoveBackgroundRequestSchema = schemaAt(PROVIDER, 3056);
-export const RunwayAspectRatioSchema = schemaAt(PROVIDER, 3778);
-export const RunwayDurationSchema = schemaAt(PROVIDER, 3772);
-export const RunwayExtendCallbackDataSchema = schemaAt(PROVIDER, 5318);
-export const RunwayExtendCallbackPayloadSchema = schemaAt(PROVIDER, 5327);
-export const RunwayExtendRequestSchema = schemaAt(PROVIDER, 3762);
-export const RunwayGenerateCallbackDataSchema = schemaAt(PROVIDER, 5318);
-export const RunwayGenerateCallbackPayloadSchema = schemaAt(PROVIDER, 5327);
-export const RunwayGenerateParamSchema = schemaAt(PROVIDER, 4847);
-export const RunwayGenerateRequestSchema = schemaAt(PROVIDER, 3770);
-export const RunwayQualitySchema = schemaAt(PROVIDER, 3765);
-export const RunwayRecordDetailDataSchema = schemaAt(PROVIDER, 4839);
-export const RunwayRecordDetailResponseSchema = schemaAt(PROVIDER, 4834);
-export const RunwayVideoInfoSchema = schemaAt(PROVIDER, 4862);
+export const RecraftCrispUpscaleRequestSchema = schemaAt(PROVIDER, 3085);
+export const RecraftRemoveBackgroundRequestSchema = schemaAt(PROVIDER, 3091);
+export const RunwayAspectRatioSchema = schemaAt(PROVIDER, 3813);
+export const RunwayDurationSchema = schemaAt(PROVIDER, 3807);
+export const RunwayExtendCallbackDataSchema = schemaAt(PROVIDER, 5384);
+export const RunwayExtendCallbackPayloadSchema = schemaAt(PROVIDER, 5393);
+export const RunwayExtendRequestSchema = schemaAt(PROVIDER, 3797);
+export const RunwayGenerateCallbackDataSchema = schemaAt(PROVIDER, 5384);
+export const RunwayGenerateCallbackPayloadSchema = schemaAt(PROVIDER, 5393);
+export const RunwayGenerateParamSchema = schemaAt(PROVIDER, 4882);
+export const RunwayGenerateRequestSchema = schemaAt(PROVIDER, 3805);
+export const RunwayQualitySchema = schemaAt(PROVIDER, 3800);
+export const RunwayRecordDetailDataSchema = schemaAt(PROVIDER, 4874);
+export const RunwayRecordDetailResponseSchema = schemaAt(PROVIDER, 4869);
+export const RunwayVideoInfoSchema = schemaAt(PROVIDER, 4897);
 export const Seedance25DraftInputSchema = schemaAt(PROVIDER, 2040);
 export const Seedance25DraftRequestSchema = schemaAt(PROVIDER, 2036);
 export const Seedance25FlashInputSchema = schemaAt(PROVIDER, 2053);
@@ -655,12 +660,12 @@ export const Seedance2FastRequestSchema = schemaAt(PROVIDER, 1932);
 export const Seedance2InputSchema = schemaAt(PROVIDER, 1969);
 export const Seedance2MiniAspectRatioSchema = schemaAt(PROVIDER, 2153);
 export const Seedance2MiniInputSchema = schemaAt(PROVIDER, 2134);
-export const Seedance2MiniRecordInfoDataSchema = schemaAt(PROVIDER, 4693);
-export const Seedance2MiniRecordInfoResponseSchema = schemaAt(PROVIDER, 4689);
+export const Seedance2MiniRecordInfoDataSchema = schemaAt(PROVIDER, 4728);
+export const Seedance2MiniRecordInfoResponseSchema = schemaAt(PROVIDER, 4724);
 export const Seedance2MiniRequestSchema = schemaAt(PROVIDER, 2130);
 export const Seedance2MiniResolutionSchema = schemaAt(PROVIDER, 2151);
-export const Seedance2MiniTaskResultJsonSchema = schemaAt(PROVIDER, 5269);
-export const Seedance2MiniTaskStateSchema = schemaAt(PROVIDER, 4696);
+export const Seedance2MiniTaskResultJsonSchema = schemaAt(PROVIDER, 5307);
+export const Seedance2MiniTaskStateSchema = schemaAt(PROVIDER, 4731);
 export const Seedance2RequestSchema = schemaAt(PROVIDER, 1965);
 export const Seedream45EditRequestSchema = schemaAt(PROVIDER, 1742);
 export const Seedream45TextToImageRequestSchema = schemaAt(PROVIDER, 1731);
@@ -681,181 +686,187 @@ export const SeedreamProImageToImageRequestSchema = schemaAt(PROVIDER, 1601);
 export const SeedreamProLayerDecompositionRequestSchema = schemaAt(PROVIDER, 1658);
 export const SeedreamProTextToImageRequestSchema = schemaAt(PROVIDER, 1616);
 export const SeedreamTextToImageRequestSchema = schemaAt(PROVIDER, 1590);
-export const SunoAddInstrumentalCallbackDataSchema = schemaAt(PROVIDER, 5331);
-export const SunoAddInstrumentalCallbackPayloadSchema = schemaAt(PROVIDER, 5364);
-export const SunoAddInstrumentalCallbackTrackSchema = schemaAt(PROVIDER, 5339);
+export const SunoAddInstrumentalCallbackDataSchema = schemaAt(PROVIDER, 5397);
+export const SunoAddInstrumentalCallbackPayloadSchema = schemaAt(PROVIDER, 5430);
+export const SunoAddInstrumentalCallbackTrackSchema = schemaAt(PROVIDER, 5405);
 export const SunoAddInstrumentalRequestSchema = schemaAt(PROVIDER, 142);
-export const SunoAddVocalsCallbackDataSchema = schemaAt(PROVIDER, 5331);
-export const SunoAddVocalsCallbackPayloadSchema = schemaAt(PROVIDER, 5364);
-export const SunoAddVocalsCallbackTrackSchema = schemaAt(PROVIDER, 5339);
+export const SunoAddVocalsCallbackDataSchema = schemaAt(PROVIDER, 5397);
+export const SunoAddVocalsCallbackPayloadSchema = schemaAt(PROVIDER, 5430);
+export const SunoAddVocalsCallbackTrackSchema = schemaAt(PROVIDER, 5405);
 export const SunoAddVocalsRequestSchema = schemaAt(PROVIDER, 159);
-export const SunoBoostStyleRequestSchema = schemaAt(PROVIDER, 3783);
-export const SunoCoverCallbackDataSchema = schemaAt(PROVIDER, 5368);
-export const SunoCoverCallbackPayloadSchema = schemaAt(PROVIDER, 5375);
-export const SunoCoverGenerateRequestSchema = schemaAt(PROVIDER, 3785);
-export const SunoCoverRecordInfoRequestSchema = schemaAt(PROVIDER, 3789);
-export const SunoCoverRecordInfoResponseSchema = schemaAt(PROVIDER, 4880);
-export const SunoExtendCallbackDataSchema = schemaAt(PROVIDER, 5331);
-export const SunoExtendCallbackPayloadSchema = schemaAt(PROVIDER, 5364);
-export const SunoExtendCallbackTrackSchema = schemaAt(PROVIDER, 5339);
+export const SunoBoostStyleRequestSchema = schemaAt(PROVIDER, 3818);
+export const SunoCoverCallbackDataSchema = schemaAt(PROVIDER, 5434);
+export const SunoCoverCallbackPayloadSchema = schemaAt(PROVIDER, 5441);
+export const SunoCoverGenerateRequestSchema = schemaAt(PROVIDER, 3820);
+export const SunoCoverRecordInfoRequestSchema = schemaAt(PROVIDER, 3824);
+export const SunoCoverRecordInfoResponseSchema = schemaAt(PROVIDER, 4915);
+export const SunoExtendCallbackDataSchema = schemaAt(PROVIDER, 5397);
+export const SunoExtendCallbackPayloadSchema = schemaAt(PROVIDER, 5430);
+export const SunoExtendCallbackTrackSchema = schemaAt(PROVIDER, 5405);
 export const SunoExtendRequestSchema = schemaAt(PROVIDER, 176);
-export const SunoGenerateCallbackDataSchema = schemaAt(PROVIDER, 5331);
-export const SunoGenerateCallbackPayloadSchema = schemaAt(PROVIDER, 5364);
-export const SunoGenerateCallbackTrackSchema = schemaAt(PROVIDER, 5339);
+export const SunoGenerateCallbackDataSchema = schemaAt(PROVIDER, 5397);
+export const SunoGenerateCallbackPayloadSchema = schemaAt(PROVIDER, 5430);
+export const SunoGenerateCallbackTrackSchema = schemaAt(PROVIDER, 5405);
 export const SunoGeneratePersonaRequestSchema = schemaAt(PROVIDER, 201);
-export const SunoGeneratePersonaResponseSchema = schemaAt(PROVIDER, 4609);
+export const SunoGeneratePersonaResponseSchema = schemaAt(PROVIDER, 4644);
 export const SunoGenerateRequestSchema = schemaAt(PROVIDER, 118);
 export const SunoGetTimestampedLyricsRequestSchema = schemaAt(PROVIDER, 213);
-export const SunoGetTimestampedLyricsResponseSchema = schemaAt(PROVIDER, 4624);
-export const SunoLyricsCallbackDataSchema = schemaAt(PROVIDER, 5379);
-export const SunoLyricsCallbackPayloadSchema = schemaAt(PROVIDER, 5396);
-export const SunoLyricsItemSchema = schemaAt(PROVIDER, 5385);
-export const SunoLyricsRecordInfoRequestSchema = schemaAt(PROVIDER, 3672);
-export const SunoLyricsRecordInfoResponseSchema = schemaAt(PROVIDER, 4709);
-export const SunoLyricsRequestSchema = schemaAt(PROVIDER, 3669);
+export const SunoGetTimestampedLyricsResponseSchema = schemaAt(PROVIDER, 4659);
+export const SunoLyricsCallbackDataSchema = schemaAt(PROVIDER, 5445);
+export const SunoLyricsCallbackPayloadSchema = schemaAt(PROVIDER, 5462);
+export const SunoLyricsItemSchema = schemaAt(PROVIDER, 5451);
+export const SunoLyricsRecordInfoRequestSchema = schemaAt(PROVIDER, 3707);
+export const SunoLyricsRecordInfoResponseSchema = schemaAt(PROVIDER, 4744);
+export const SunoLyricsRequestSchema = schemaAt(PROVIDER, 3704);
 export const SunoMashupRequestSchema = schemaAt(PROVIDER, 217);
-export const SunoMidiCallbackDataSchema = schemaAt(PROVIDER, 5400);
-export const SunoMidiCallbackInstrumentSchema = schemaAt(PROVIDER, 5406);
-export const SunoMidiCallbackNoteSchema = schemaAt(PROVIDER, 5411);
-export const SunoMidiCallbackPayloadSchema = schemaAt(PROVIDER, 5427);
-export const SunoMidiRecordInfoRequestSchema = schemaAt(PROVIDER, 3679);
-export const SunoMidiRecordInfoResponseSchema = schemaAt(PROVIDER, 4744);
-export const SunoMidiRequestSchema = schemaAt(PROVIDER, 3674);
+export const SunoMidiCallbackDataSchema = schemaAt(PROVIDER, 5466);
+export const SunoMidiCallbackInstrumentSchema = schemaAt(PROVIDER, 5472);
+export const SunoMidiCallbackNoteSchema = schemaAt(PROVIDER, 5477);
+export const SunoMidiCallbackPayloadSchema = schemaAt(PROVIDER, 5493);
+export const SunoMidiRecordInfoRequestSchema = schemaAt(PROVIDER, 3714);
+export const SunoMidiRecordInfoResponseSchema = schemaAt(PROVIDER, 4779);
+export const SunoMidiRequestSchema = schemaAt(PROVIDER, 3709);
 export const SunoModelAliasSchema = schemaAt(PROVIDER, 122);
-export const SunoMp4CallbackDataSchema = schemaAt(PROVIDER, 5431);
-export const SunoMp4CallbackPayloadSchema = schemaAt(PROVIDER, 5437);
-export const SunoMp4RecordInfoRequestSchema = schemaAt(PROVIDER, 3702);
-export const SunoMp4RecordInfoResponseSchema = schemaAt(PROVIDER, 4796);
-export const SunoMp4RequestSchema = schemaAt(PROVIDER, 3694);
-export const SunoMusicCallbackDataSchema = schemaAt(PROVIDER, 5331);
-export const SunoMusicCallbackPayloadSchema = schemaAt(PROVIDER, 5364);
-export const SunoMusicCallbackTypeSchema = schemaAt(PROVIDER, 5332);
-export const SunoMusicGenerateInputSchema = schemaAt(PROVIDER, 3006);
-export const SunoMusicGenerateRequestSchema = schemaAt(PROVIDER, 3002);
-export const SunoMusicModelAliasSchema = schemaAt(PROVIDER, 3011);
-export const SunoMusicModelSchema = schemaAt(PROVIDER, 3010);
-export const SunoMusicPersonaModelSchema = schemaAt(PROVIDER, 3033);
-export const SunoMusicTrackSchema = schemaAt(PROVIDER, 5339);
-export const SunoRecoveryRecordInfoRequestSchema = schemaAt(PROVIDER, 3796);
-export const SunoRecoveryRecordInfoResponseSchema = schemaAt(PROVIDER, 4914);
-export const SunoRecoveryRequestSchema = schemaAt(PROVIDER, 3792);
-export const SunoReplaceSectionCallbackDataSchema = schemaAt(PROVIDER, 5331);
-export const SunoReplaceSectionCallbackPayloadSchema = schemaAt(PROVIDER, 5364);
-export const SunoReplaceSectionCallbackTrackSchema = schemaAt(PROVIDER, 5339);
+export const SunoMp4CallbackDataSchema = schemaAt(PROVIDER, 5497);
+export const SunoMp4CallbackPayloadSchema = schemaAt(PROVIDER, 5503);
+export const SunoMp4RecordInfoRequestSchema = schemaAt(PROVIDER, 3737);
+export const SunoMp4RecordInfoResponseSchema = schemaAt(PROVIDER, 4831);
+export const SunoMp4RequestSchema = schemaAt(PROVIDER, 3729);
+export const SunoMusicCallbackDataSchema = schemaAt(PROVIDER, 5397);
+export const SunoMusicCallbackPayloadSchema = schemaAt(PROVIDER, 5430);
+export const SunoMusicCallbackTypeSchema = schemaAt(PROVIDER, 5398);
+export const SunoMusicGenerateInputSchema = schemaAt(PROVIDER, 3019);
+export const SunoMusicGenerateRequestSchema = schemaAt(PROVIDER, 3015);
+export const SunoMusicModelAliasSchema = schemaAt(PROVIDER, 3024);
+export const SunoMusicModelSchema = schemaAt(PROVIDER, 3023);
+export const SunoMusicPersonaModelSchema = schemaAt(PROVIDER, 3046);
+export const SunoMusicTrackSchema = schemaAt(PROVIDER, 5405);
+export const SunoRecoveryRecordInfoRequestSchema = schemaAt(PROVIDER, 3831);
+export const SunoRecoveryRecordInfoResponseSchema = schemaAt(PROVIDER, 4949);
+export const SunoRecoveryRequestSchema = schemaAt(PROVIDER, 3827);
+export const SunoReplaceSectionCallbackDataSchema = schemaAt(PROVIDER, 5397);
+export const SunoReplaceSectionCallbackPayloadSchema = schemaAt(PROVIDER, 5430);
+export const SunoReplaceSectionCallbackTrackSchema = schemaAt(PROVIDER, 5405);
 export const SunoReplaceSectionRequestSchema = schemaAt(PROVIDER, 241);
 export const SunoSoundsRequestSchema = schemaAt(PROVIDER, 255);
-export const SunoUploadCallbackDataSchema = schemaAt(PROVIDER, 5441);
-export const SunoUploadCallbackPayloadSchema = schemaAt(PROVIDER, 5475);
-export const SunoUploadCoverCallbackDataSchema = schemaAt(PROVIDER, 5441);
-export const SunoUploadCoverCallbackPayloadSchema = schemaAt(PROVIDER, 5475);
-export const SunoUploadCoverCallbackTrackSchema = schemaAt(PROVIDER, 5446);
+export const SunoSpeechInputSchema = schemaAt(PROVIDER, 3067);
+export const SunoSpeechModelSchema = schemaAt(PROVIDER, 3071);
+export const SunoSpeechRequestSchema = schemaAt(PROVIDER, 3063);
+export const SunoSpeechTaskResultJsonSchema = schemaAt(PROVIDER, 5315);
+export const SunoSpeechTrackSchema = schemaAt(PROVIDER, 5323);
+export const SunoSpeechVocalGenderSchema = schemaAt(PROVIDER, 3081);
+export const SunoUploadCallbackDataSchema = schemaAt(PROVIDER, 5507);
+export const SunoUploadCallbackPayloadSchema = schemaAt(PROVIDER, 5541);
+export const SunoUploadCoverCallbackDataSchema = schemaAt(PROVIDER, 5507);
+export const SunoUploadCoverCallbackPayloadSchema = schemaAt(PROVIDER, 5541);
+export const SunoUploadCoverCallbackTrackSchema = schemaAt(PROVIDER, 5512);
 export const SunoUploadCoverRequestSchema = schemaAt(PROVIDER, 269);
-export const SunoUploadExtendCallbackDataSchema = schemaAt(PROVIDER, 5441);
-export const SunoUploadExtendCallbackPayloadSchema = schemaAt(PROVIDER, 5475);
-export const SunoUploadExtendCallbackTrackSchema = schemaAt(PROVIDER, 5446);
+export const SunoUploadExtendCallbackDataSchema = schemaAt(PROVIDER, 5507);
+export const SunoUploadExtendCallbackPayloadSchema = schemaAt(PROVIDER, 5541);
+export const SunoUploadExtendCallbackTrackSchema = schemaAt(PROVIDER, 5512);
 export const SunoUploadExtendRequestSchema = schemaAt(PROVIDER, 293);
-export const SunoUploadTrackSchema = schemaAt(PROVIDER, 5446);
-export const SunoVocalRemovalCallbackInfoSchema = schemaAt(PROVIDER, 5479);
-export const SunoVocalRemovalCallbackOriginDataItemSchema = schemaAt(PROVIDER, 5482);
-export const SunoVocalRemovalCallbackStemPartSchema = schemaAt(PROVIDER, 5484);
-export const SunoVocalRemovalRecordInfoRequestSchema = schemaAt(PROVIDER, 3858);
-export const SunoVocalRemovalRecordInfoResponseSchema = schemaAt(PROVIDER, 4998);
-export const SunoVocalRemovalRequestSchema = schemaAt(PROVIDER, 3852);
-export const SunoVocalSeparationCallbackDataSchema = schemaAt(PROVIDER, 5497);
-export const SunoVocalSeparationCallbackPayloadSchema = schemaAt(PROVIDER, 5534);
-export const SunoVocalSeparationInfoSchema = schemaAt(PROVIDER, 5501);
-export const SunoVoiceCheckVoiceRequestSchema = schemaAt(PROVIDER, 3875);
-export const SunoVoiceCheckVoiceResponseSchema = schemaAt(PROVIDER, 5095);
-export const SunoVoiceGenerateCallbackDataSchema = schemaAt(PROVIDER, 5538);
-export const SunoVoiceGenerateCallbackPayloadSchema = schemaAt(PROVIDER, 5551);
-export const SunoVoiceGenerateRequestSchema = schemaAt(PROVIDER, 3861);
-export const SunoVoiceRecordInfoRequestSchema = schemaAt(PROVIDER, 3878);
-export const SunoVoiceRecordInfoResponseSchema = schemaAt(PROVIDER, 5105);
-export const SunoVoiceRegenerateRequestSchema = schemaAt(PROVIDER, 3890);
-export const SunoVoiceRegenerateResponseSchema = schemaAt(PROVIDER, 5131);
-export const SunoVoiceValidateCallbackDataSchema = schemaAt(PROVIDER, 5555);
-export const SunoVoiceValidateCallbackPayloadSchema = schemaAt(PROVIDER, 5568);
-export const SunoVoiceValidateInfoRequestSchema = schemaAt(PROVIDER, 3894);
-export const SunoVoiceValidateInfoResponseSchema = schemaAt(PROVIDER, 5141);
-export const SunoVoiceValidateRequestSchema = schemaAt(PROVIDER, 3881);
-export const SunoVoiceValidateResponseSchema = schemaAt(PROVIDER, 5121);
-export const SunoWavCallbackDataSchema = schemaAt(PROVIDER, 5572);
-export const SunoWavCallbackPayloadSchema = schemaAt(PROVIDER, 5578);
-export const SunoWavRecordInfoRequestSchema = schemaAt(PROVIDER, 3901);
-export const SunoWavRecordInfoResponseSchema = schemaAt(PROVIDER, 5156);
-export const SunoWavRequestSchema = schemaAt(PROVIDER, 3897);
-export const TaskResponseSchema = schemaAt(PROVIDER, 5277);
-export const TopazImageUpscaleRequestSchema = schemaAt(PROVIDER, 3376);
-export const TopazUpscaleFactorSchema = schemaAt(PROVIDER, 3382);
-export const TopazVideoUpscaleRequestSchema = schemaAt(PROVIDER, 3383);
+export const SunoUploadTrackSchema = schemaAt(PROVIDER, 5512);
+export const SunoVocalRemovalCallbackInfoSchema = schemaAt(PROVIDER, 5545);
+export const SunoVocalRemovalCallbackOriginDataItemSchema = schemaAt(PROVIDER, 5548);
+export const SunoVocalRemovalCallbackStemPartSchema = schemaAt(PROVIDER, 5550);
+export const SunoVocalRemovalRecordInfoRequestSchema = schemaAt(PROVIDER, 3893);
+export const SunoVocalRemovalRecordInfoResponseSchema = schemaAt(PROVIDER, 5033);
+export const SunoVocalRemovalRequestSchema = schemaAt(PROVIDER, 3887);
+export const SunoVocalSeparationCallbackDataSchema = schemaAt(PROVIDER, 5563);
+export const SunoVocalSeparationCallbackPayloadSchema = schemaAt(PROVIDER, 5600);
+export const SunoVocalSeparationInfoSchema = schemaAt(PROVIDER, 5567);
+export const SunoVoiceCheckVoiceRequestSchema = schemaAt(PROVIDER, 3910);
+export const SunoVoiceCheckVoiceResponseSchema = schemaAt(PROVIDER, 5130);
+export const SunoVoiceGenerateCallbackDataSchema = schemaAt(PROVIDER, 5604);
+export const SunoVoiceGenerateCallbackPayloadSchema = schemaAt(PROVIDER, 5617);
+export const SunoVoiceGenerateRequestSchema = schemaAt(PROVIDER, 3896);
+export const SunoVoiceRecordInfoRequestSchema = schemaAt(PROVIDER, 3913);
+export const SunoVoiceRecordInfoResponseSchema = schemaAt(PROVIDER, 5140);
+export const SunoVoiceRegenerateRequestSchema = schemaAt(PROVIDER, 3925);
+export const SunoVoiceRegenerateResponseSchema = schemaAt(PROVIDER, 5166);
+export const SunoVoiceValidateCallbackDataSchema = schemaAt(PROVIDER, 5621);
+export const SunoVoiceValidateCallbackPayloadSchema = schemaAt(PROVIDER, 5634);
+export const SunoVoiceValidateInfoRequestSchema = schemaAt(PROVIDER, 3929);
+export const SunoVoiceValidateInfoResponseSchema = schemaAt(PROVIDER, 5176);
+export const SunoVoiceValidateRequestSchema = schemaAt(PROVIDER, 3916);
+export const SunoVoiceValidateResponseSchema = schemaAt(PROVIDER, 5156);
+export const SunoWavCallbackDataSchema = schemaAt(PROVIDER, 5638);
+export const SunoWavCallbackPayloadSchema = schemaAt(PROVIDER, 5644);
+export const SunoWavRecordInfoRequestSchema = schemaAt(PROVIDER, 3936);
+export const SunoWavRecordInfoResponseSchema = schemaAt(PROVIDER, 5191);
+export const SunoWavRequestSchema = schemaAt(PROVIDER, 3932);
+export const TaskResponseSchema = schemaAt(PROVIDER, 5343);
+export const TopazImageUpscaleRequestSchema = schemaAt(PROVIDER, 3411);
+export const TopazUpscaleFactorSchema = schemaAt(PROVIDER, 3417);
+export const TopazVideoUpscaleRequestSchema = schemaAt(PROVIDER, 3418);
 export const UploadMediaRequestSchema = schemaAt(PROVIDER, 77);
-export const VeoDurationSchema = schemaAt(PROVIDER, 3832);
-export const VeoExtendRequestSchema = schemaAt(PROVIDER, 3799);
-export const VeoGenerateRequestSchema = schemaAt(PROVIDER, 3810);
-export const VeoGet1080pVideoRequestSchema = schemaAt(PROVIDER, 3840);
-export const VeoGet1080pVideoResponseSchema = schemaAt(PROVIDER, 4924);
-export const VeoGet4kVideoRequestSchema = schemaAt(PROVIDER, 3844);
-export const VeoGet4kVideoResponseSchema = schemaAt(PROVIDER, 4932);
-export const VeoRecordInfoDataSchema = schemaAt(PROVIDER, 4954);
-export const VeoRecordInfoRequestSchema = schemaAt(PROVIDER, 3850);
-export const VeoRecordInfoResponseSchema = schemaAt(PROVIDER, 4949);
-export const VeoRecordInfoResultSchema = schemaAt(PROVIDER, 4963);
-export const VeoResolutionSchema = schemaAt(PROVIDER, 3830);
-export const VeoSuccessFlagSchema = schemaAt(PROVIDER, 4981);
+export const VeoDurationSchema = schemaAt(PROVIDER, 3867);
+export const VeoExtendRequestSchema = schemaAt(PROVIDER, 3834);
+export const VeoGenerateRequestSchema = schemaAt(PROVIDER, 3845);
+export const VeoGet1080pVideoRequestSchema = schemaAt(PROVIDER, 3875);
+export const VeoGet1080pVideoResponseSchema = schemaAt(PROVIDER, 4959);
+export const VeoGet4kVideoRequestSchema = schemaAt(PROVIDER, 3879);
+export const VeoGet4kVideoResponseSchema = schemaAt(PROVIDER, 4967);
+export const VeoRecordInfoDataSchema = schemaAt(PROVIDER, 4989);
+export const VeoRecordInfoRequestSchema = schemaAt(PROVIDER, 3885);
+export const VeoRecordInfoResponseSchema = schemaAt(PROVIDER, 4984);
+export const VeoRecordInfoResultSchema = schemaAt(PROVIDER, 4998);
+export const VeoResolutionSchema = schemaAt(PROVIDER, 3865);
+export const VeoSuccessFlagSchema = schemaAt(PROVIDER, 5016);
 export const ViduQ4DurationSchema = schemaAt(PROVIDER, 1076);
 export const ViduQ4ImageToVideoRequestSchema = schemaAt(PROVIDER, 1067);
 export const ViduQ4MediaUrlSchema = schemaAt(PROVIDER, 1088);
 export const ViduQ4ReferenceAspectRatioSchema = schemaAt(PROVIDER, 1092);
 export const ViduQ4ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1081);
 export const ViduQ4ResolutionSchema = schemaAt(PROVIDER, 1078);
-export const VolcengineVideoToVideoLipSyncModeSchema = schemaAt(PROVIDER, 2797);
-export const VolcengineVideoToVideoLipSyncRequestSchema = schemaAt(PROVIDER, 2792);
-export const Wan22A14bImageToVideoTurboRequestSchema = schemaAt(PROVIDER, 2477);
-export const Wan22A14bSpeechToVideoTurboRequestSchema = schemaAt(PROVIDER, 2494);
-export const Wan22A14bTextToVideoTurboRequestSchema = schemaAt(PROVIDER, 2520);
-export const Wan22A14bTurboAccelerationSchema = schemaAt(PROVIDER, 2491);
-export const Wan22A14bTurboAspectRatioSchema = schemaAt(PROVIDER, 2528);
-export const Wan22A14bTurboResolutionSchema = schemaAt(PROVIDER, 2485);
-export const Wan22AnimateMoveRequestSchema = schemaAt(PROVIDER, 2534);
-export const Wan22AnimateReplaceRequestSchema = schemaAt(PROVIDER, 2544);
-export const Wan22ExtendedResolutionSchema = schemaAt(PROVIDER, 2507);
-export const Wan25AspectRatioSchema = schemaAt(PROVIDER, 2579);
-export const Wan25DurationSchema = schemaAt(PROVIDER, 2561);
-export const Wan25ImageToVideoRequestSchema = schemaAt(PROVIDER, 2554);
-export const Wan25ResolutionSchema = schemaAt(PROVIDER, 2563);
-export const Wan25TextToVideoRequestSchema = schemaAt(PROVIDER, 2572);
-export const Wan26DurationSchema = schemaAt(PROVIDER, 2598);
-export const Wan26FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 2589);
-export const Wan26FlashVideoToVideoRequestSchema = schemaAt(PROVIDER, 2606);
-export const Wan26ImageToVideoRequestSchema = schemaAt(PROVIDER, 2623);
-export const Wan26ResolutionSchema = schemaAt(PROVIDER, 2600);
-export const Wan26TextToVideoRequestSchema = schemaAt(PROVIDER, 2637);
-export const Wan26VideoDurationSchema = schemaAt(PROVIDER, 2615);
-export const Wan26VideoToVideoRequestSchema = schemaAt(PROVIDER, 2649);
-export const Wan27AspectRatioSchema = schemaAt(PROVIDER, 2371);
-export const Wan27AudioSettingSchema = schemaAt(PROVIDER, 2429);
-export const Wan27ImageAspectRatioSchema = schemaAt(PROVIDER, 2448);
-export const Wan27ImageColorPaletteSchema = schemaAt(PROVIDER, 2459);
-export const Wan27ImageInputSchema = schemaAt(PROVIDER, 2442);
-export const Wan27ImageProRequestSchema = schemaAt(PROVIDER, 2473);
-export const Wan27ImageRequestSchema = schemaAt(PROVIDER, 2438);
-export const Wan27ImageResolutionSchema = schemaAt(PROVIDER, 2454);
-export const Wan27ImageResultSchema = schemaAt(PROVIDER, 5283);
-export const Wan27ImageToVideoRequestSchema = schemaAt(PROVIDER, 2331);
-export const Wan27RefToVideoRequestSchema = schemaAt(PROVIDER, 2382);
-export const Wan27ResolutionSchema = schemaAt(PROVIDER, 2348);
-export const Wan27TaskResultJsonSchema = schemaAt(PROVIDER, 5283);
-export const Wan27TextToVideoRequestSchema = schemaAt(PROVIDER, 2359);
-export const Wan27VideoEditDurationSchema = schemaAt(PROVIDER, 2427);
-export const Wan27VideoEditRequestSchema = schemaAt(PROVIDER, 2412);
-export const Wan27VideoResultSchema = schemaAt(PROVIDER, 5283);
-export const Wan30AspectRatioSchema = schemaAt(PROVIDER, 2315);
-export const Wan30DurationSchema = schemaAt(PROVIDER, 2317);
-export const Wan30ResolutionSchema = schemaAt(PROVIDER, 2313);
-export const Wan30VideoPrimeRequestSchema = schemaAt(PROVIDER, 2326);
-export const Wan30VideoRequestSchema = schemaAt(PROVIDER, 2286);
-export const ZImageAspectRatioSchema = schemaAt(PROVIDER, 3424);
-export const ZImageRequestSchema = schemaAt(PROVIDER, 3418);
+export const VolcengineVideoToVideoLipSyncModeSchema = schemaAt(PROVIDER, 2810);
+export const VolcengineVideoToVideoLipSyncRequestSchema = schemaAt(PROVIDER, 2805);
+export const Wan22A14bImageToVideoTurboRequestSchema = schemaAt(PROVIDER, 2490);
+export const Wan22A14bSpeechToVideoTurboRequestSchema = schemaAt(PROVIDER, 2507);
+export const Wan22A14bTextToVideoTurboRequestSchema = schemaAt(PROVIDER, 2533);
+export const Wan22A14bTurboAccelerationSchema = schemaAt(PROVIDER, 2504);
+export const Wan22A14bTurboAspectRatioSchema = schemaAt(PROVIDER, 2541);
+export const Wan22A14bTurboResolutionSchema = schemaAt(PROVIDER, 2498);
+export const Wan22AnimateMoveRequestSchema = schemaAt(PROVIDER, 2547);
+export const Wan22AnimateReplaceRequestSchema = schemaAt(PROVIDER, 2557);
+export const Wan22ExtendedResolutionSchema = schemaAt(PROVIDER, 2520);
+export const Wan25AspectRatioSchema = schemaAt(PROVIDER, 2592);
+export const Wan25DurationSchema = schemaAt(PROVIDER, 2574);
+export const Wan25ImageToVideoRequestSchema = schemaAt(PROVIDER, 2567);
+export const Wan25ResolutionSchema = schemaAt(PROVIDER, 2576);
+export const Wan25TextToVideoRequestSchema = schemaAt(PROVIDER, 2585);
+export const Wan26DurationSchema = schemaAt(PROVIDER, 2611);
+export const Wan26FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 2602);
+export const Wan26FlashVideoToVideoRequestSchema = schemaAt(PROVIDER, 2619);
+export const Wan26ImageToVideoRequestSchema = schemaAt(PROVIDER, 2636);
+export const Wan26ResolutionSchema = schemaAt(PROVIDER, 2613);
+export const Wan26TextToVideoRequestSchema = schemaAt(PROVIDER, 2650);
+export const Wan26VideoDurationSchema = schemaAt(PROVIDER, 2628);
+export const Wan26VideoToVideoRequestSchema = schemaAt(PROVIDER, 2662);
+export const Wan27AspectRatioSchema = schemaAt(PROVIDER, 2384);
+export const Wan27AudioSettingSchema = schemaAt(PROVIDER, 2442);
+export const Wan27ImageAspectRatioSchema = schemaAt(PROVIDER, 2461);
+export const Wan27ImageColorPaletteSchema = schemaAt(PROVIDER, 2472);
+export const Wan27ImageInputSchema = schemaAt(PROVIDER, 2455);
+export const Wan27ImageProRequestSchema = schemaAt(PROVIDER, 2486);
+export const Wan27ImageRequestSchema = schemaAt(PROVIDER, 2451);
+export const Wan27ImageResolutionSchema = schemaAt(PROVIDER, 2467);
+export const Wan27ImageResultSchema = schemaAt(PROVIDER, 5349);
+export const Wan27ImageToVideoRequestSchema = schemaAt(PROVIDER, 2344);
+export const Wan27RefToVideoRequestSchema = schemaAt(PROVIDER, 2395);
+export const Wan27ResolutionSchema = schemaAt(PROVIDER, 2361);
+export const Wan27TaskResultJsonSchema = schemaAt(PROVIDER, 5349);
+export const Wan27TextToVideoRequestSchema = schemaAt(PROVIDER, 2372);
+export const Wan27VideoEditDurationSchema = schemaAt(PROVIDER, 2440);
+export const Wan27VideoEditRequestSchema = schemaAt(PROVIDER, 2425);
+export const Wan27VideoResultSchema = schemaAt(PROVIDER, 5349);
+export const Wan30AspectRatioSchema = schemaAt(PROVIDER, 2328);
+export const Wan30DurationSchema = schemaAt(PROVIDER, 2330);
+export const Wan30ResolutionSchema = schemaAt(PROVIDER, 2326);
+export const Wan30VideoPrimeRequestSchema = schemaAt(PROVIDER, 2339);
+export const Wan30VideoRequestSchema = schemaAt(PROVIDER, 2299);
+export const ZImageAspectRatioSchema = schemaAt(PROVIDER, 3459);
+export const ZImageRequestSchema = schemaAt(PROVIDER, 3453);
 export const CREATE_TASK_GUARDS = {
   "kling-3.0/video": schemaAt(PROVIDER, 376),
   "kling-3.0/motion-control": schemaAt(PROVIDER, 409),
@@ -958,100 +969,102 @@ export const CREATE_TASK_GUARDS = {
   "bytedance/v1-pro-fast-image-to-video": schemaAt(PROVIDER, 2243),
   "bytedance/v1-pro-image-to-video": schemaAt(PROVIDER, 2255),
   "bytedance/v1-pro-text-to-video": schemaAt(PROVIDER, 2270),
-  "wan/3-0-video": schemaAt(PROVIDER, 2286),
-  "wan/3-0-video-prime": schemaAt(PROVIDER, 2326),
-  "wan/2-7-image-to-video": schemaAt(PROVIDER, 2331),
-  "wan/2-7-text-to-video": schemaAt(PROVIDER, 2359),
-  "wan/2-7-r2v": schemaAt(PROVIDER, 2382),
-  "wan/2-7-videoedit": schemaAt(PROVIDER, 2412),
-  "wan/2-7-image": schemaAt(PROVIDER, 2438),
-  "wan/2-7-image-pro": schemaAt(PROVIDER, 2473),
-  "wan/2-2-a14b-image-to-video-turbo": schemaAt(PROVIDER, 2477),
-  "wan/2-2-a14b-speech-to-video-turbo": schemaAt(PROVIDER, 2494),
-  "wan/2-2-a14b-text-to-video-turbo": schemaAt(PROVIDER, 2520),
-  "wan/2-2-animate-move": schemaAt(PROVIDER, 2534),
-  "wan/2-2-animate-replace": schemaAt(PROVIDER, 2544),
-  "wan/2-5-image-to-video": schemaAt(PROVIDER, 2554),
-  "wan/2-5-text-to-video": schemaAt(PROVIDER, 2572),
-  "wan/2-6-flash-image-to-video": schemaAt(PROVIDER, 2589),
-  "wan/2-6-flash-video-to-video": schemaAt(PROVIDER, 2606),
-  "wan/2-6-image-to-video": schemaAt(PROVIDER, 2623),
-  "wan/2-6-text-to-video": schemaAt(PROVIDER, 2637),
-  "wan/2-6-video-to-video": schemaAt(PROVIDER, 2649),
-  "happyhorse/text-to-video": schemaAt(PROVIDER, 2663),
-  "happyhorse/image-to-video": schemaAt(PROVIDER, 2677),
-  "happyhorse/reference-to-video": schemaAt(PROVIDER, 2690),
-  "happyhorse/video-edit": schemaAt(PROVIDER, 2703),
-  "happyhorse-1-1/text-to-video": schemaAt(PROVIDER, 2718),
-  "happyhorse-1-1/image-to-video": schemaAt(PROVIDER, 2728),
-  "happyhorse-1-1/reference-to-video": schemaAt(PROVIDER, 2739),
-  "omnihuman-1-5": schemaAt(PROVIDER, 2750),
-  "omnihuman-1-5/human-identification": schemaAt(PROVIDER, 2768),
-  "omnihuman-1-5/subject-detection": schemaAt(PROVIDER, 2774),
-  "omnihuman-2-0": schemaAt(PROVIDER, 2780),
-  "volcengine/video-to-video-lip-sync": schemaAt(PROVIDER, 2792),
-  "gemini-omni-video": schemaAt(PROVIDER, 2810),
-  "elevenlabs/audio-isolation": schemaAt(PROVIDER, 2905),
-  "elevenlabs/text-to-dialogue-v3": schemaAt(PROVIDER, 2911),
-  "elevenlabs/text-to-speech-multilingual-v2": schemaAt(PROVIDER, 2925),
-  "elevenlabs/text-to-speech-turbo-2-5": schemaAt(PROVIDER, 2948),
-  "elevenlabs/text-to-speech-v4": schemaAt(PROVIDER, 2952),
-  "elevenlabs/text-to-speech-v4-turbo": schemaAt(PROVIDER, 2986),
-  "elevenlabs/sound-effect-v2": schemaAt(PROVIDER, 2990),
-  "ai-music-api/generate": schemaAt(PROVIDER, 3002),
-  "recraft/crisp-upscale": schemaAt(PROVIDER, 3050),
-  "recraft/remove-background": schemaAt(PROVIDER, 3056),
-  "pixverse-v6/text-to-video": schemaAt(PROVIDER, 3062),
-  "pixverse-v6/image-to-video": schemaAt(PROVIDER, 3077),
-  "pixverse-v6/transition": schemaAt(PROVIDER, 3092),
-  "pixverse-v6/extend": schemaAt(PROVIDER, 3102),
-  "pixverse-v6/reference-to-video": schemaAt(PROVIDER, 3114),
-  "pixverse-v6-max/text-to-video": schemaAt(PROVIDER, 3129),
-  "pixverse-v6-max/image-to-video": schemaAt(PROVIDER, 3142),
-  "pixverse-v7/text-to-video": schemaAt(PROVIDER, 3152),
-  "pixverse-v7/image-to-video": schemaAt(PROVIDER, 3165),
-  "pixverse-v7/reference-to-video": schemaAt(PROVIDER, 3176),
-  "minimax-h3/text-to-video": schemaAt(PROVIDER, 3199),
-  "minimax-h3/image-to-video": schemaAt(PROVIDER, 3210),
-  "minimax-h3/reference-to-video": schemaAt(PROVIDER, 3220),
-  "minimax-h3/text-to-image": schemaAt(PROVIDER, 3235),
-  "minimax-h3/image-edit": schemaAt(PROVIDER, 3255),
-  "google/gemini-2-5-pro-tts": schemaAt(PROVIDER, 3268),
-  "google/gemini-3-1-flash-tts": schemaAt(PROVIDER, 3296),
-  "google/gemini-3-8-flash-tts": schemaAt(PROVIDER, 3300),
-  "google/gemini-3-8-flash-lite-tts": schemaAt(PROVIDER, 3321),
-  "google/gemini-omni-flash-1-1": schemaAt(PROVIDER, 2838),
-  "google/gemini-omni-flash-1-2": schemaAt(PROVIDER, 2868),
-  "google/gemini-omni-flash-1-2-extend": schemaAt(PROVIDER, 2894),
-  "google/imagen4": schemaAt(PROVIDER, 3325),
-  "google/imagen4-fast": schemaAt(PROVIDER, 3337),
-  "google/imagen4-ultra": schemaAt(PROVIDER, 3348),
-  "google/nano-banana": schemaAt(PROVIDER, 3352),
-  "google/nano-banana-edit": schemaAt(PROVIDER, 3365),
-  "topaz/image-upscale": schemaAt(PROVIDER, 3376),
-  "topaz/video-upscale": schemaAt(PROVIDER, 3383),
-  "kie/image-upscale": schemaAt(PROVIDER, 3390),
-  "video/upscale": schemaAt(PROVIDER, 3398),
-  "infinitalk/from-audio": schemaAt(PROVIDER, 3406),
-  "z-image": schemaAt(PROVIDER, 3418),
-  "flux-2/flex-image-to-image": schemaAt(PROVIDER, 3485),
-  "flux-2/flex-text-to-image": schemaAt(PROVIDER, 3470),
-  "flux-2/pro-image-to-image": schemaAt(PROVIDER, 3474),
-  "flux-2/pro-text-to-image": schemaAt(PROVIDER, 3460),
-  "flux-3/klein-text-to-image": schemaAt(PROVIDER, 3427),
-  "flux-3/klein-edit-image": schemaAt(PROVIDER, 3451),
-  "ideogram/character": schemaAt(PROVIDER, 3607),
-  "ideogram/character-edit": schemaAt(PROVIDER, 3626),
-  "ideogram/character-remix": schemaAt(PROVIDER, 3643),
-  "ideogram/v3-edit": schemaAt(PROVIDER, 3574),
-  "ideogram/v3-remix": schemaAt(PROVIDER, 3587),
-  "ideogram/v3-text-to-image": schemaAt(PROVIDER, 3556),
-  "hailuo/02-image-to-video-pro": schemaAt(PROVIDER, 3511),
-  "hailuo/02-image-to-video-standard": schemaAt(PROVIDER, 3524),
-  "hailuo/02-text-to-video-pro": schemaAt(PROVIDER, 3489),
-  "hailuo/02-text-to-video-standard": schemaAt(PROVIDER, 3499),
-  "hailuo/2-3-image-to-video-pro": schemaAt(PROVIDER, 3540),
-  "hailuo/2-3-image-to-video-standard": schemaAt(PROVIDER, 3552),
+  "bytedance/seed-audio-1-5-text-to-audio": schemaAt(PROVIDER, 2286),
+  "wan/3-0-video": schemaAt(PROVIDER, 2299),
+  "wan/3-0-video-prime": schemaAt(PROVIDER, 2339),
+  "wan/2-7-image-to-video": schemaAt(PROVIDER, 2344),
+  "wan/2-7-text-to-video": schemaAt(PROVIDER, 2372),
+  "wan/2-7-r2v": schemaAt(PROVIDER, 2395),
+  "wan/2-7-videoedit": schemaAt(PROVIDER, 2425),
+  "wan/2-7-image": schemaAt(PROVIDER, 2451),
+  "wan/2-7-image-pro": schemaAt(PROVIDER, 2486),
+  "wan/2-2-a14b-image-to-video-turbo": schemaAt(PROVIDER, 2490),
+  "wan/2-2-a14b-speech-to-video-turbo": schemaAt(PROVIDER, 2507),
+  "wan/2-2-a14b-text-to-video-turbo": schemaAt(PROVIDER, 2533),
+  "wan/2-2-animate-move": schemaAt(PROVIDER, 2547),
+  "wan/2-2-animate-replace": schemaAt(PROVIDER, 2557),
+  "wan/2-5-image-to-video": schemaAt(PROVIDER, 2567),
+  "wan/2-5-text-to-video": schemaAt(PROVIDER, 2585),
+  "wan/2-6-flash-image-to-video": schemaAt(PROVIDER, 2602),
+  "wan/2-6-flash-video-to-video": schemaAt(PROVIDER, 2619),
+  "wan/2-6-image-to-video": schemaAt(PROVIDER, 2636),
+  "wan/2-6-text-to-video": schemaAt(PROVIDER, 2650),
+  "wan/2-6-video-to-video": schemaAt(PROVIDER, 2662),
+  "happyhorse/text-to-video": schemaAt(PROVIDER, 2676),
+  "happyhorse/image-to-video": schemaAt(PROVIDER, 2690),
+  "happyhorse/reference-to-video": schemaAt(PROVIDER, 2703),
+  "happyhorse/video-edit": schemaAt(PROVIDER, 2716),
+  "happyhorse-1-1/text-to-video": schemaAt(PROVIDER, 2731),
+  "happyhorse-1-1/image-to-video": schemaAt(PROVIDER, 2741),
+  "happyhorse-1-1/reference-to-video": schemaAt(PROVIDER, 2752),
+  "omnihuman-1-5": schemaAt(PROVIDER, 2763),
+  "omnihuman-1-5/human-identification": schemaAt(PROVIDER, 2781),
+  "omnihuman-1-5/subject-detection": schemaAt(PROVIDER, 2787),
+  "omnihuman-2-0": schemaAt(PROVIDER, 2793),
+  "volcengine/video-to-video-lip-sync": schemaAt(PROVIDER, 2805),
+  "gemini-omni-video": schemaAt(PROVIDER, 2823),
+  "elevenlabs/audio-isolation": schemaAt(PROVIDER, 2918),
+  "elevenlabs/text-to-dialogue-v3": schemaAt(PROVIDER, 2924),
+  "elevenlabs/text-to-speech-multilingual-v2": schemaAt(PROVIDER, 2938),
+  "elevenlabs/text-to-speech-turbo-2-5": schemaAt(PROVIDER, 2961),
+  "elevenlabs/text-to-speech-v4": schemaAt(PROVIDER, 2965),
+  "elevenlabs/text-to-speech-v4-turbo": schemaAt(PROVIDER, 2999),
+  "elevenlabs/sound-effect-v2": schemaAt(PROVIDER, 3003),
+  "ai-music-api/generate": schemaAt(PROVIDER, 3015),
+  "ai-music-api/speech": schemaAt(PROVIDER, 3063),
+  "recraft/crisp-upscale": schemaAt(PROVIDER, 3085),
+  "recraft/remove-background": schemaAt(PROVIDER, 3091),
+  "pixverse-v6/text-to-video": schemaAt(PROVIDER, 3097),
+  "pixverse-v6/image-to-video": schemaAt(PROVIDER, 3112),
+  "pixverse-v6/transition": schemaAt(PROVIDER, 3127),
+  "pixverse-v6/extend": schemaAt(PROVIDER, 3137),
+  "pixverse-v6/reference-to-video": schemaAt(PROVIDER, 3149),
+  "pixverse-v6-max/text-to-video": schemaAt(PROVIDER, 3164),
+  "pixverse-v6-max/image-to-video": schemaAt(PROVIDER, 3177),
+  "pixverse-v7/text-to-video": schemaAt(PROVIDER, 3187),
+  "pixverse-v7/image-to-video": schemaAt(PROVIDER, 3200),
+  "pixverse-v7/reference-to-video": schemaAt(PROVIDER, 3211),
+  "minimax-h3/text-to-video": schemaAt(PROVIDER, 3234),
+  "minimax-h3/image-to-video": schemaAt(PROVIDER, 3245),
+  "minimax-h3/reference-to-video": schemaAt(PROVIDER, 3255),
+  "minimax-h3/text-to-image": schemaAt(PROVIDER, 3270),
+  "minimax-h3/image-edit": schemaAt(PROVIDER, 3290),
+  "google/gemini-2-5-pro-tts": schemaAt(PROVIDER, 3303),
+  "google/gemini-3-1-flash-tts": schemaAt(PROVIDER, 3331),
+  "google/gemini-3-8-flash-tts": schemaAt(PROVIDER, 3335),
+  "google/gemini-3-8-flash-lite-tts": schemaAt(PROVIDER, 3356),
+  "google/gemini-omni-flash-1-1": schemaAt(PROVIDER, 2851),
+  "google/gemini-omni-flash-1-2": schemaAt(PROVIDER, 2881),
+  "google/gemini-omni-flash-1-2-extend": schemaAt(PROVIDER, 2907),
+  "google/imagen4": schemaAt(PROVIDER, 3360),
+  "google/imagen4-fast": schemaAt(PROVIDER, 3372),
+  "google/imagen4-ultra": schemaAt(PROVIDER, 3383),
+  "google/nano-banana": schemaAt(PROVIDER, 3387),
+  "google/nano-banana-edit": schemaAt(PROVIDER, 3400),
+  "topaz/image-upscale": schemaAt(PROVIDER, 3411),
+  "topaz/video-upscale": schemaAt(PROVIDER, 3418),
+  "kie/image-upscale": schemaAt(PROVIDER, 3425),
+  "video/upscale": schemaAt(PROVIDER, 3433),
+  "infinitalk/from-audio": schemaAt(PROVIDER, 3441),
+  "z-image": schemaAt(PROVIDER, 3453),
+  "flux-2/flex-image-to-image": schemaAt(PROVIDER, 3520),
+  "flux-2/flex-text-to-image": schemaAt(PROVIDER, 3505),
+  "flux-2/pro-image-to-image": schemaAt(PROVIDER, 3509),
+  "flux-2/pro-text-to-image": schemaAt(PROVIDER, 3495),
+  "flux-3/klein-text-to-image": schemaAt(PROVIDER, 3462),
+  "flux-3/klein-edit-image": schemaAt(PROVIDER, 3486),
+  "ideogram/character": schemaAt(PROVIDER, 3642),
+  "ideogram/character-edit": schemaAt(PROVIDER, 3661),
+  "ideogram/character-remix": schemaAt(PROVIDER, 3678),
+  "ideogram/v3-edit": schemaAt(PROVIDER, 3609),
+  "ideogram/v3-remix": schemaAt(PROVIDER, 3622),
+  "ideogram/v3-text-to-image": schemaAt(PROVIDER, 3591),
+  "hailuo/02-image-to-video-pro": schemaAt(PROVIDER, 3546),
+  "hailuo/02-image-to-video-standard": schemaAt(PROVIDER, 3559),
+  "hailuo/02-text-to-video-pro": schemaAt(PROVIDER, 3524),
+  "hailuo/02-text-to-video-standard": schemaAt(PROVIDER, 3534),
+  "hailuo/2-3-image-to-video-pro": schemaAt(PROVIDER, 3575),
+  "hailuo/2-3-image-to-video-standard": schemaAt(PROVIDER, 3587),
   "vidu-q4/image-to-video": schemaAt(PROVIDER, 1067),
   "vidu-q4/reference-to-video": schemaAt(PROVIDER, 1081),
   "ltx/2-5-fast-text-to-video": schemaAt(PROVIDER, 1097),
@@ -1082,7 +1095,7 @@ export const GoogleGeminiTtsVoiceNames = ["Achernar","Achird","Algenib","Algieba
 export const HAPPYHORSE_DURATION_MAX_SECONDS = 15;
 export const HAPPYHORSE_DURATION_MIN_SECONDS = 3;
 export const KIE_ANTHROPIC_MESSAGES_MODELS = ["claude-fable-5","claude-opus-5-5","claude-opus-5","claude-sonnet-5-5","claude-sonnet-5","claude-opus-4-8","claude-opus-4-7","claude-opus-4-6","claude-sonnet-4-6","claude-opus-4-5","claude-sonnet-4-5","claude-haiku-4-5"];
-export const KIE_MEDIA_MODELS = ["kling-3.0/video","kling-3.0/motion-control","kling/v3-turbo-image-to-video","kling/v3-turbo-text-to-video","kling-2.6/image-to-video","kling-2.6/motion-control","kling-2.6/text-to-video","kling/ai-avatar-pro","kling/ai-avatar-standard","kling/v2-1-master-image-to-video","kling/v2-1-master-text-to-video","kling/v2-1-pro","kling/v2-1-standard","kling/v2-5-turbo-image-to-video-pro","kling/v2-5-turbo-text-to-video-pro","kling-3.0-omni/text-to-video","kling-3.0-omni/image-to-video","kling-3.0-omni/reference-to-video","kling-3.0-omni/transformation","kling-4.0/reference-to-video","kling-4.0/keyframe-to-video","kling-4.0/flash-keyframe-to-video","kling-4.0/flash-reference-to-video","kling-4.5-preview/text-to-video","kling-4.5-preview/image-to-video","kling-4.5-preview/reference-to-video","kling-4-0/image","kling-4-0/long-image","grok-imagine/text-to-image","grok-imagine/image-to-image","grok-imagine/text-to-video","grok-imagine/image-to-video","grok-imagine-video-1-5-preview","nano-banana-pro","nano-banana-2","nano-banana-2-1","nano-banana-3","nano-banana-3-layer-decomposition","nano-banana-3-upscale","nano-banana-3-segment","nano-banana-2-lite","gpt-image/1.5-image-to-image","gpt-image/1.5-text-to-image","gpt-image-2-image-to-image","gpt-image-2-text-to-image","gpt-image-2-5-flare-image-to-image","gpt-image-2-5-flare-text-to-image","gpt-image-2-5-sunburst-image-to-image","gpt-image-2-5-sunburst-text-to-image","gpt-image-2-6/sunburst-text-to-image","gpt-image-2-6/sunburst-image-to-image","gpt-image-2-6/flare-text-to-image","gpt-image-2-6/flare-image-to-image","gpt-image-2-6/economy-text-to-image","gpt-image-2-6/economy-image-to-image","seedream/5-lite-image-to-image","seedream/5-lite-text-to-image","seedream/5-pro-image-to-image","seedream/5-pro-text-to-image","seedream/5-flash-text-to-image","seedream/5-flash-image-to-image","seedream/5-pro-layer-decomposition","seedream/5-flash-layer-decomposition","seedream/5-5-image-to-image","seedream/5-5-text-to-image","seedream/5-5-layer-decomposition","seedream/4.5-text-to-image","seedream/4.5-edit","grok-imagine/extend","grok-imagine/upscale","grok-imagine-image-2-0/text-to-image","grok-imagine-image-2-0/segment-map","grok-imagine-image-2-0/image-edit","grok-imagine-image-2-0/segment-edit","qwen2/text-to-image","qwen2/image-edit","qwen2-1/text-to-image","qwen2-1/image-to-image","qwen3/text-to-image","qwen3/image-to-image","qwen3/pro-text-to-image","qwen3/pro-image-to-image","qwen/text-to-image","qwen/image-edit","qwen/image-to-image","bytedance/seedance-2-fast","bytedance/seedance-2","bytedance/seedance-2-5","bytedance/seedance-2-5-draft","bytedance/seedance-2-5-flash","bytedance/seedance-2-6","bytedance/seedance-2-6-flash","bytedance/seedance-2-mini","bytedance/seedream","bytedance/seedream-v4-edit","bytedance/seedream-v4-text-to-image","bytedance/v1-lite-image-to-video","bytedance/v1-lite-text-to-video","bytedance/v1-pro-fast-image-to-video","bytedance/v1-pro-image-to-video","bytedance/v1-pro-text-to-video","wan/3-0-video","wan/3-0-video-prime","wan/2-7-image-to-video","wan/2-7-text-to-video","wan/2-7-r2v","wan/2-7-videoedit","wan/2-7-image","wan/2-7-image-pro","wan/2-2-a14b-image-to-video-turbo","wan/2-2-a14b-speech-to-video-turbo","wan/2-2-a14b-text-to-video-turbo","wan/2-2-animate-move","wan/2-2-animate-replace","wan/2-5-image-to-video","wan/2-5-text-to-video","wan/2-6-flash-image-to-video","wan/2-6-flash-video-to-video","wan/2-6-image-to-video","wan/2-6-text-to-video","wan/2-6-video-to-video","happyhorse/text-to-video","happyhorse/image-to-video","happyhorse/reference-to-video","happyhorse/video-edit","happyhorse-1-1/text-to-video","happyhorse-1-1/image-to-video","happyhorse-1-1/reference-to-video","omnihuman-1-5","omnihuman-1-5/human-identification","omnihuman-1-5/subject-detection","omnihuman-2-0","volcengine/video-to-video-lip-sync","gemini-omni-video","elevenlabs/audio-isolation","elevenlabs/text-to-dialogue-v3","elevenlabs/text-to-speech-multilingual-v2","elevenlabs/text-to-speech-turbo-2-5","elevenlabs/text-to-speech-v4","elevenlabs/text-to-speech-v4-turbo","elevenlabs/sound-effect-v2","ai-music-api/generate","recraft/crisp-upscale","recraft/remove-background","pixverse-v6/text-to-video","pixverse-v6/image-to-video","pixverse-v6/transition","pixverse-v6/extend","pixverse-v6/reference-to-video","pixverse-v6-max/text-to-video","pixverse-v6-max/image-to-video","pixverse-v7/text-to-video","pixverse-v7/image-to-video","pixverse-v7/reference-to-video","minimax-h3/text-to-video","minimax-h3/image-to-video","minimax-h3/reference-to-video","minimax-h3/text-to-image","minimax-h3/image-edit","google/gemini-2-5-pro-tts","google/gemini-3-1-flash-tts","google/gemini-3-8-flash-tts","google/gemini-3-8-flash-lite-tts","google/gemini-omni-flash-1-1","google/gemini-omni-flash-1-2","google/gemini-omni-flash-1-2-extend","google/imagen4","google/imagen4-fast","google/imagen4-ultra","google/nano-banana","google/nano-banana-edit","topaz/image-upscale","topaz/video-upscale","kie/image-upscale","video/upscale","infinitalk/from-audio","z-image","flux-2/flex-image-to-image","flux-2/flex-text-to-image","flux-2/pro-image-to-image","flux-2/pro-text-to-image","flux-3/klein-text-to-image","flux-3/klein-edit-image","ideogram/character","ideogram/character-edit","ideogram/character-remix","ideogram/v3-edit","ideogram/v3-remix","ideogram/v3-text-to-image","hailuo/02-image-to-video-pro","hailuo/02-image-to-video-standard","hailuo/02-text-to-video-pro","hailuo/02-text-to-video-standard","hailuo/2-3-image-to-video-pro","hailuo/2-3-image-to-video-standard","vidu-q4/image-to-video","vidu-q4/reference-to-video","ltx/2-5-fast-text-to-video","ltx/2-5-fast-image-to-video","ltx/2-5-fast-audio-to-video","ltx/2-5-pro-text-to-video","ltx/2-5-pro-image-to-video","happywan/video","happywan/video-prime","muse/image-2-0","muse/video-2-0","magi-2/image-to-video","magi-2/reference-to-video","longcat/avatar-1-6","nvidia/nemotron-3-5-transcribe"];
+export const KIE_MEDIA_MODELS = ["kling-3.0/video","kling-3.0/motion-control","kling/v3-turbo-image-to-video","kling/v3-turbo-text-to-video","kling-2.6/image-to-video","kling-2.6/motion-control","kling-2.6/text-to-video","kling/ai-avatar-pro","kling/ai-avatar-standard","kling/v2-1-master-image-to-video","kling/v2-1-master-text-to-video","kling/v2-1-pro","kling/v2-1-standard","kling/v2-5-turbo-image-to-video-pro","kling/v2-5-turbo-text-to-video-pro","kling-3.0-omni/text-to-video","kling-3.0-omni/image-to-video","kling-3.0-omni/reference-to-video","kling-3.0-omni/transformation","kling-4.0/reference-to-video","kling-4.0/keyframe-to-video","kling-4.0/flash-keyframe-to-video","kling-4.0/flash-reference-to-video","kling-4.5-preview/text-to-video","kling-4.5-preview/image-to-video","kling-4.5-preview/reference-to-video","kling-4-0/image","kling-4-0/long-image","grok-imagine/text-to-image","grok-imagine/image-to-image","grok-imagine/text-to-video","grok-imagine/image-to-video","grok-imagine-video-1-5-preview","nano-banana-pro","nano-banana-2","nano-banana-2-1","nano-banana-3","nano-banana-3-layer-decomposition","nano-banana-3-upscale","nano-banana-3-segment","nano-banana-2-lite","gpt-image/1.5-image-to-image","gpt-image/1.5-text-to-image","gpt-image-2-image-to-image","gpt-image-2-text-to-image","gpt-image-2-5-flare-image-to-image","gpt-image-2-5-flare-text-to-image","gpt-image-2-5-sunburst-image-to-image","gpt-image-2-5-sunburst-text-to-image","gpt-image-2-6/sunburst-text-to-image","gpt-image-2-6/sunburst-image-to-image","gpt-image-2-6/flare-text-to-image","gpt-image-2-6/flare-image-to-image","gpt-image-2-6/economy-text-to-image","gpt-image-2-6/economy-image-to-image","seedream/5-lite-image-to-image","seedream/5-lite-text-to-image","seedream/5-pro-image-to-image","seedream/5-pro-text-to-image","seedream/5-flash-text-to-image","seedream/5-flash-image-to-image","seedream/5-pro-layer-decomposition","seedream/5-flash-layer-decomposition","seedream/5-5-image-to-image","seedream/5-5-text-to-image","seedream/5-5-layer-decomposition","seedream/4.5-text-to-image","seedream/4.5-edit","grok-imagine/extend","grok-imagine/upscale","grok-imagine-image-2-0/text-to-image","grok-imagine-image-2-0/segment-map","grok-imagine-image-2-0/image-edit","grok-imagine-image-2-0/segment-edit","qwen2/text-to-image","qwen2/image-edit","qwen2-1/text-to-image","qwen2-1/image-to-image","qwen3/text-to-image","qwen3/image-to-image","qwen3/pro-text-to-image","qwen3/pro-image-to-image","qwen/text-to-image","qwen/image-edit","qwen/image-to-image","bytedance/seedance-2-fast","bytedance/seedance-2","bytedance/seedance-2-5","bytedance/seedance-2-5-draft","bytedance/seedance-2-5-flash","bytedance/seedance-2-6","bytedance/seedance-2-6-flash","bytedance/seedance-2-mini","bytedance/seedream","bytedance/seedream-v4-edit","bytedance/seedream-v4-text-to-image","bytedance/v1-lite-image-to-video","bytedance/v1-lite-text-to-video","bytedance/v1-pro-fast-image-to-video","bytedance/v1-pro-image-to-video","bytedance/v1-pro-text-to-video","bytedance/seed-audio-1-5-text-to-audio","wan/3-0-video","wan/3-0-video-prime","wan/2-7-image-to-video","wan/2-7-text-to-video","wan/2-7-r2v","wan/2-7-videoedit","wan/2-7-image","wan/2-7-image-pro","wan/2-2-a14b-image-to-video-turbo","wan/2-2-a14b-speech-to-video-turbo","wan/2-2-a14b-text-to-video-turbo","wan/2-2-animate-move","wan/2-2-animate-replace","wan/2-5-image-to-video","wan/2-5-text-to-video","wan/2-6-flash-image-to-video","wan/2-6-flash-video-to-video","wan/2-6-image-to-video","wan/2-6-text-to-video","wan/2-6-video-to-video","happyhorse/text-to-video","happyhorse/image-to-video","happyhorse/reference-to-video","happyhorse/video-edit","happyhorse-1-1/text-to-video","happyhorse-1-1/image-to-video","happyhorse-1-1/reference-to-video","omnihuman-1-5","omnihuman-1-5/human-identification","omnihuman-1-5/subject-detection","omnihuman-2-0","volcengine/video-to-video-lip-sync","gemini-omni-video","elevenlabs/audio-isolation","elevenlabs/text-to-dialogue-v3","elevenlabs/text-to-speech-multilingual-v2","elevenlabs/text-to-speech-turbo-2-5","elevenlabs/text-to-speech-v4","elevenlabs/text-to-speech-v4-turbo","elevenlabs/sound-effect-v2","ai-music-api/generate","ai-music-api/speech","recraft/crisp-upscale","recraft/remove-background","pixverse-v6/text-to-video","pixverse-v6/image-to-video","pixverse-v6/transition","pixverse-v6/extend","pixverse-v6/reference-to-video","pixverse-v6-max/text-to-video","pixverse-v6-max/image-to-video","pixverse-v7/text-to-video","pixverse-v7/image-to-video","pixverse-v7/reference-to-video","minimax-h3/text-to-video","minimax-h3/image-to-video","minimax-h3/reference-to-video","minimax-h3/text-to-image","minimax-h3/image-edit","google/gemini-2-5-pro-tts","google/gemini-3-1-flash-tts","google/gemini-3-8-flash-tts","google/gemini-3-8-flash-lite-tts","google/gemini-omni-flash-1-1","google/gemini-omni-flash-1-2","google/gemini-omni-flash-1-2-extend","google/imagen4","google/imagen4-fast","google/imagen4-ultra","google/nano-banana","google/nano-banana-edit","topaz/image-upscale","topaz/video-upscale","kie/image-upscale","video/upscale","infinitalk/from-audio","z-image","flux-2/flex-image-to-image","flux-2/flex-text-to-image","flux-2/pro-image-to-image","flux-2/pro-text-to-image","flux-3/klein-text-to-image","flux-3/klein-edit-image","ideogram/character","ideogram/character-edit","ideogram/character-remix","ideogram/v3-edit","ideogram/v3-remix","ideogram/v3-text-to-image","hailuo/02-image-to-video-pro","hailuo/02-image-to-video-standard","hailuo/02-text-to-video-pro","hailuo/02-text-to-video-standard","hailuo/2-3-image-to-video-pro","hailuo/2-3-image-to-video-standard","vidu-q4/image-to-video","vidu-q4/reference-to-video","ltx/2-5-fast-text-to-video","ltx/2-5-fast-image-to-video","ltx/2-5-fast-audio-to-video","ltx/2-5-pro-text-to-video","ltx/2-5-pro-image-to-video","happywan/video","happywan/video-prime","muse/image-2-0","muse/video-2-0","magi-2/image-to-video","magi-2/reference-to-video","longcat/avatar-1-6","nvidia/nemotron-3-5-transcribe"];
 export const KIE_MODEL_TASK_TYPES = ["Text to Video","Image to Video","Image Editing","Text to Image","Image to Image","Speech to Video","Text to Speech","Lip Sync","Video to Video","Text to Music","Audio to Audio","Chat","Video Editing"];
 export const KIE_RESPONSES_MODELS = ["gpt-5-4","gpt-5-5","gpt-5-6-luna","gpt-5-6-sol","gpt-5-6-terra","gpt-6-astra","gpt-6-luna","gpt-6-sol","gpt-6-1-sol","gpt-6-3-astra"];
 export const KIE_XAI_RESPONSES_MODELS = ["grok-4-7","grok-4-6","grok-4-5","grok-4-3"];

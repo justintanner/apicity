@@ -8,6 +8,12 @@
  "settingsEnvVars": [],
  "credentialOptional": true,
  "driver": "http",
+ "guardedHeaders": [
+  "User-Agent",
+  "Accept",
+  "Accept-Language",
+  "Referer"
+ ],
  "tree": [
   {
    "path": "ads",

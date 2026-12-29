@@ -69,6 +69,7 @@ fn masked_word(word: &str) -> &str {
         () if is_hex(bare, 32) => "<id>",
         () if bare.len() == 24 && bare.ends_with('Z') && bare.contains('T') => "<date>",
         () if bare.matches('.').count() == 1 && bare.len() > 150 => "<password>",
+        () if word.ends_with(".tmp'") => "<draft>",
         () => word,
     }
 }
@@ -315,6 +316,7 @@ fn both_programs_hash_a_request_alike() {
         r#"{"a":"\u00fc\/\u2028","é":"\ud83d\ude00"}"#,
         r#"[1E3, 1e-7, true, null, {"z":{},"a":[]}]"#,
         r#"{"a":1,"a":2}"#,
+        r#"{"a":1,"__proto__":{"__proto__":2,"a":[]}}"#,
     ];
     let homes = both("hashes");
     for request in requests {
@@ -468,6 +470,34 @@ fn a_grant_is_minted_listed_and_revoked_alike() {
         (list(&[]), &[]),
     ];
     agree("grants", &steps);
+}
+
+/// A folder is in the way of the grant's file, so its draft cannot take the
+/// place. It must not stay behind: it holds a grant that is good.
+#[test]
+fn a_mint_that_fails_leaves_no_draft() {
+    let mint = [
+        "grant",
+        "mint",
+        "--provider",
+        "kie",
+        "--secret-file",
+        "secret",
+        "--grant-dir",
+        "grants",
+    ];
+    let homes = both("draft");
+    let [rust, node] = homes.each_ref().map(|home| {
+        fs::create_dir_all(home.path.join("grants/kie.grant/full")).expect("a folder");
+        home.masked(home.run_with(&mint, &[]))
+    });
+    assert_eq!(rust, node);
+    assert_eq!(rust.code, Some(1));
+    for home in &homes {
+        let mut left: Vec<String> = home.files().into_keys().collect();
+        left.retain(|name| name.starts_with("grants/"));
+        assert_eq!(left, ["grants/kie.grant", "grants/kie.grant/full"]);
+    }
 }
 
 /// Another signature than `signature`: the first letter holds six of its bits.

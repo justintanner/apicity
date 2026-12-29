@@ -171,7 +171,11 @@ fn diff_extra(expected: &Value, error: &Error) -> Option<String> {
         .hint
         .clone()
         .map(|hint| ("hint".to_string(), Value::from(hint)));
-    let extra: Map<String, Value> = error.extra.clone().into_iter().chain(hint).collect();
+    let mark = error
+        .no_retry
+        .then(|| ("noRetry".to_string(), Value::from(true)));
+    let others = error.extra.clone().into_iter();
+    let extra: Map<String, Value> = others.chain(hint).chain(mark).collect();
     let named = expected.as_object().into_iter().flat_map(Map::keys);
     let mut keys = named
         .chain(extra.keys())

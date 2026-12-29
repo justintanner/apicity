@@ -1,0 +1,77 @@
+{
+  "capturedAt": "2026-12-28",
+  "source": "https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio",
+  "models": ["bytedance/seed-audio-1-5-text-to-audio"],
+  "basis": "KIE lists bytedance/seed-audio-1-5-text-to-audio (Seed Audio 1.5 Text to Audio, ByteDance) on GET /api/v1/models with a docs page and one feed row billed at 0.45 credits ($0.00225) per second of output audio ($0.135/min), billed on actual output length to 0.01 credits (failed tasks are not charged). The public model-pricing feed, GET /api/v1/models pricingDesc, GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price and the product page agree. Reference voices/image and output_format do not change the rate.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-27T14:20:00Z",
+    "rows": [
+      {
+        "modelDescription": "Seed Audio 1.5, text to audio, output audio",
+        "interfaceType": "music",
+        "provider": "ByteDance",
+        "creditPrice": "0.45",
+        "creditUnit": "per second",
+        "usdPrice": "0.00225",
+        "falPrice": "0.0025",
+        "discountRate": 10,
+        "anchor": "https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio",
+        "discountPrice": false
+      }
+    ],
+    "recheckedAt": "2026-12-28"
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-28",
+    "entries": [
+      {
+        "model": "bytedance/seed-audio-1-5-text-to-audio",
+        "slug": "bytedance/seed-audio-1-5-text-to-audio",
+        "title": "Seed Audio 1.5 Text to Audio",
+        "provider": "ByteDance",
+        "taskType": ["Audio to Audio"],
+        "pricingDesc": "Seed Audio 1.5 Text to Audio: 0.45 credits per second of output audio ($0.00225/s, $0.135/min), billed on the actual output length. Billed to 0.01 credits; failed tasks are not charged.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price",
+    "fetchedAt": "2026-12-28",
+    "pricingDesc": "Seed Audio 1.5 Text to Audio: 0.45 credits per second of output audio ($0.00225/s, $0.135/min), billed on the actual output length. Billed to 0.01 credits; failed tasks are not charged.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "product_page": {
+    "url": "https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio",
+    "fetchedAt": "2026-12-28",
+    "quote": "Seed Audio 1.5 Text to Audio: 0.45 credits per second of output audio ($0.00225/s, $0.135/min), billed on the actual output length. Billed to 0.01 credits; failed tasks are not charged."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md",
+    "fetchedAt": "2026-12-28",
+    "sha256": "63d054cfb55712e5469bc4f5190e81905fcc5feb335b09cb46fa5da0327e5675",
+    "quote": "The prompt must contain the exact words to be spoken, in quotes. Prompts with only music or sound effects are rejected.",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/bytedance/seed-audio-1-5-text-to-audio/schema",
+    "note": "The live schema endpoint matches docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md on all four input fields (prompt, reference_audio_urls, reference_image_url, output_format) and the mp3/wav output_format enum."
+  },
+  "recorded_bill": {
+    "recording": "kie/bytedance-seed-audio-1-5-text-to-audio",
+    "har": "tests/recordings/kie_2079838932/bytedance-seed-audio-1-5-text-to-audio_240706102/recording.har",
+    "taskId": "5e3b653e8e7291c100ea4823b6035ecd",
+    "completedAt": "2026-12-28T18:41:55Z",
+    "input": {
+      "prompt": "A narrator says: \"Hello.\""
+    },
+    "outputFormat": "mp3",
+    "measuredAudioDurationSeconds": 0.49,
+    "mp3FrameDurationSeconds": 0.522449,
+    "costTimeSeconds": 11,
+    "creditsConsumed": 0.22,
+    "usd": 0.0011,
+    "balanceCredits": {
+      "before": 6571.15,
+      "after": 6570.93
+    },
+    "note": "Minimal spoken line ('A narrator says: \"Hello.\"') produced a 20-frame 44.1 kHz MP3 (~0.49 s audio, 0.5224 s frame container) and billed 0.22 credits ($0.0011) at 0.45 credits/s ($0.00225/s); the account balance fell by the same 0.22 credits (6571.15 -> 6570.93)."
+  }
+}

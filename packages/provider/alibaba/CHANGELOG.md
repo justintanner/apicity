@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Requests whose raw address path contains a `.` or `..` segment (including percent-encoded `%2e` / `%2E` forms) are now refused before `fetch` resolves them, so an id of `.` or `..` cannot move a call onto another resource (ac-pa5rn5).
+
+- The multimodal generation schema reports an empty `messages` list as an error. It threw a `TypeError` instead (ac-07y8pf).
+
+- An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
+
 ### Added
 
 - Support `happywan-prime-us`, the US (Virginia) deployment of `happywan-prime`, on `api.v1.services.aigc.videoGeneration.videoSynthesis` with every `happywan-prime` rule. It needs a `baseURL` of `https://{WorkspaceId}.us-east-1.maas.aliyuncs.com` and a key from that US workspace. Added from Alibaba's published documentation, with no recorded call (ac-0wp8pf).

@@ -11,6 +11,7 @@ import {
   type StdinReader,
 } from "./args.js";
 import {
+  assertDeleteIsNamed,
   callShapeFor,
   findEntries,
   loadCatalog,
@@ -498,6 +499,7 @@ export async function runEndpoint(
     }
 
     const entry = selectEntry(entries, flags.method);
+    assertDeleteIsNamed(entry, flags.method);
     context.provider = entry.provider;
     context.method = entry.method;
     const shape = callShapeFor(entry);

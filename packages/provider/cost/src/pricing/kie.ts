@@ -5108,6 +5108,34 @@ export const kie: Record<string, ModelPricing> = {
     source: pricePage("https://kie.ai/nemotron-3-5-transcribe", "2026-12-28"),
   },
 
+  // bytedance/seed-audio-1-5-text-to-audio (Seed Audio 1.5 Text to Audio,
+  // ByteDance): speech, dialogue, sound effects and music billed on actual
+  // output length at 0.45 credits/s ($0.00225/s, $0.135/min), billed to 0.01
+  // credit; failed tasks are not charged.
+  // The public model-pricing feed row
+  // ("Seed Audio 1.5, text to audio, output audio"), GET /api/v1/models
+  // pricingDesc, GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/price
+  // and https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio
+  // (read 2026-12-28; archived in
+  // tests/fixtures/kie-pricing-evidence/bytedance-seed-audio-1-5-text-to-audio-2026-12-28.json)
+  // agree. Reference voices/image and output_format do not change the rate.
+  // The request carries no duration field (output length depends on the
+  // generated audio), so callers declare the expected output length as
+  // costHints.durationSeconds; omission fails closed. Recorded minimal spoken
+  // line ('A narrator says: "Hello."', ~0.49 s MP3 output) billed 0.22 credits
+  // ($0.0011; wallet 6571.15 -> 6570.93).
+  "bytedance/seed-audio-1-5-text-to-audio": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => hintSeconds(hints),
+    select: [],
+    rates: { "": 0.00225 },
+    source: pricePage(
+      "https://kie.ai/seed-audio-1-5?model=bytedance%2Fseed-audio-1-5-text-to-audio",
+      "2026-12-28"
+    ),
+  },
+
   // Suno music generation on createTask: model "ai-music-api/generate", with
   // the Suno version in input.model. All versions share the same base rate.
   // Each request costs 12 credits ($0.06). input.max_mode true (custom mode
@@ -5119,6 +5147,30 @@ export const kie: Record<string, ModelPricing> = {
     0.12,
     "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate"
   ),
+
+  // Suno Speech on createTask: model "ai-music-api/speech", with optional Suno
+  // version in input.model (V6_MINI default, V6, V6_WILD, V6_1, V6_1_WILD) and
+  // camelCase customMode switching Simple vs Advanced mode. Flat 12 credits
+  // ($0.06) per request across both modes and all five versions (no Max Mode
+  // multiplier, no top-up bonus assumed). The public model-pricing feed row
+  // ("Suno, Generate Speech", anchor https://kie.ai/suno-api?model=ai-music-api%2Fspeech,
+  // which 301-redirects to https://kie.ai/music-api?model=ai-music-api%2Fspeech),
+  // GET /api/v1/models pricingDesc and GET /api/v1/models/ai-music-api/speech/price
+  // (read 2026-12-28; archived in
+  // tests/fixtures/kie-pricing-evidence/suno-speech-2026-12-28.json) all agree.
+  // Verified against the 2026-12-28 recorded minimal call (two tracks, 14.4 s
+  // and 19.16 s, billed 12 credits = $0.06; wallet 6546.93 -> 6534.93).
+  "ai-music-api/speech": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.06 },
+    source: pricePage(
+      "https://kie.ai/suno-api?model=ai-music-api%2Fspeech",
+      "2026-12-28"
+    ),
+  },
 
   // Suno: keyed by endpoint, NOT by audio model version. The kie payload's
   // `model` field is V3_5/.../V5_5 (audio version), but pricing is the

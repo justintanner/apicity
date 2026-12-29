@@ -1,5 +1,5 @@
 [
-{"at":132,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
+{"at":133,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
 {"at":1178,"billing":{"kind":"free","reason":"Reads the ChatGPT plan's usage windows; no charge","source":{"url":"https://developers.openai.com/api/docs/pricing","asOf":"2026-11-04"}},"rows":[["GET","codex.usage"]]},
 {"at":1179,"billing":{"kind":"metered","unit":"characters","source":{"url":"https://developers.openai.com/api/docs/pricing","asOf":"2026-11-04"}},"rows":[["POST","v1.audio.speech"]]},
 {"at":1180,"billing":{"kind":"metered","unit":"seconds","source":{"url":"https://developers.openai.com/api/docs/pricing","asOf":"2026-11-04"}},"rows":[["POST","v1.audio.transcriptions"],["POST","v1.audio.translations"]]},

@@ -91,17 +91,6 @@ function finished({ outcome }) {
     : undefined;
 }
 
-/**
- * The outcome with the caller's key taken out of the words of `fetch`: some
- * packages print it there, which these bindings do not.
- */
-function discreet(provider, outcome) {
-  const key = provider.options[provider.optionKey];
-  if (outcome.ok || typeof key !== "string") return outcome;
-  const message = outcome.error.message.replaceAll(key, "[REDACTED]");
-  return { ...outcome, error: { ...outcome.error, message } };
-}
-
 async function runCall(suite, provider, endpoint, vector, label) {
   const { tallies, universal, verbose } = suite;
   const { requests } = vector;
@@ -122,13 +111,26 @@ async function runCall(suite, provider, endpoint, vector, label) {
   const diff =
     isRefused && sent.length > 0
       ? `sent ${sent[0].method} ${clip(sent[0].url)}`
-      : diffOutcome(
-          isRefused ? discreet(provider, outcome) : outcome,
-          actual,
-          universal
-        );
+      : diffOutcome(outcome, actual, universal);
   count(tally, label, diff);
   if (verbose && diff === undefined) console.log(`ok ${label}`);
+}
+
+/**
+ * Replay the first call of each endpoint at the other places its function
+ * hangs, such as `v1.files` beside `post.v1.files`: it must do the same there.
+ */
+async function runElsewhere(suite, provider, endpoint, vector, label) {
+  const places = provider.elsewhere.get(endpoint.accessPath) ?? [];
+  provider.elsewhere.delete(endpoint.accessPath);
+  for (const { path: accessPath } of places) {
+    const there = { ...endpoint, accessPath };
+    const { actual, sent } = await replay(suite, provider, there, vector);
+    const diff =
+      diffRequests(vector.requests ?? [], sent) ??
+      diffOutcome(vector.outcome, actual, suite.universal);
+    count(suite.tallies.places, `${label} at ${accessPath}`, diff);
+  }
 }
 
 async function runVector(suite, provider, vector) {
@@ -146,7 +148,15 @@ async function runVector(suite, provider, vector) {
     await runGate(suite, provider, endpoint, vector, report);
   } else {
     await runCall(suite, provider, endpoint, vector, label);
+    if (finished(vector) === undefined) return;
+    await runElsewhere(suite, provider, endpoint, vector, label);
   }
+}
+
+/** The places in the client beside its own of each function, by its own. */
+function placesOf({ tree }) {
+  const others = tree.filter(({ callable, same }) => callable && same);
+  return Map.groupBy(others, ({ same }) => same);
 }
 
 async function loadProvider(name, meta) {
@@ -154,7 +164,9 @@ async function loadProvider(name, meta) {
   const module = await import(`../${name}/index.js`);
   const callables = [...spec.endpoints, ...(spec.functions ?? [])];
   return {
+    elsewhere: placesOf(spec),
     factory: withOthers(name, module, module[spec.factory]),
+    module,
     options: meta[name]?.options ?? {},
     optionKey: spec.optionKey,
     endpoints: new Map(
@@ -191,6 +203,7 @@ async function main() {
     requests: newTally(),
     responses: newTally(),
     refusals: newTally(),
+    places: newTally(),
     silences: newTally(),
     gates: newTally(),
     helpers: newTally(),
@@ -227,6 +240,7 @@ async function main() {
   report("request vectors", tallies.requests);
   report("response vectors", tallies.responses);
   report("refusal vectors", tallies.refusals);
+  report("other places of a function", tallies.places);
   report("silence vectors", tallies.silences);
   report("pay gate vectors", tallies.gates);
   report("helper vectors", tallies.helpers);

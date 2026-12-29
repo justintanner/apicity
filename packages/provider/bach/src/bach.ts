@@ -1,13 +1,20 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { BachError, isBachErrorBody } from "./types";
 import type {
+  BachBatchUploadCommitRequest,
+  BachBatchUploadCommitResponse,
+  BachBatchUploadFormRequest,
   BachOptions,
   BachProvider,
   BachVideoTaskCreateResponse,
   BachVideoTaskResponse,
   BachVideoV2Request,
 } from "./types";
-import { BachVideoV2RequestSchema } from "./zod";
+import {
+  BachBatchUploadCommitRequestSchema,
+  BachVideoV2RequestSchema,
+} from "./zod";
 
 // Drops trailing slashes in one linear pass. A `/\/+$/` replace backtracks
 // quadratically on a caller's long run of slashes (CodeQL js/polynomial-redos).
@@ -17,11 +24,20 @@ function trimTrailingSlashes(url: string): string {
   return url.slice(0, end);
 }
 
+function uploadForm(req: BachBatchUploadFormRequest): FormData {
+  const form = new FormData();
+  for (const file of req.files ?? []) form.append("files", file);
+  if (req.items) form.append("items", JSON.stringify(req.items));
+  for (const name of req.image_names ?? []) form.append("image_names", name);
+  if (req.batch_id !== undefined) form.append("batch_id", req.batch_id);
+  return form;
+}
+
 export function createBach(options: BachOptions = {}): BachProvider {
   const baseURL = trimTrailingSlashes(
     options.baseURL ?? "https://api-gen-na.bach.art/api/vdr"
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 60000;
 
   function apiKey(): string {
@@ -47,14 +63,21 @@ export function createBach(options: BachOptions = {}): BachProvider {
     if (signal?.aborted) controller.abort();
     else signal?.addEventListener("abort", relayAbort, { once: true });
     const timer = setTimeout(() => controller.abort(), timeout);
+    // fetch sets a form's Content-Type itself, with the boundary: Bach ignores
+    // the files of a request that says application/json.
+    const isForm = body instanceof FormData;
     try {
       const response = await doFetch(`${baseURL}${path}`, {
         method,
         headers: {
           Authorization: `Bearer ${key}`,
-          ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+          ...(body === undefined || isForm
+            ? {}
+            : { "Content-Type": "application/json" }),
         },
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        ...(body === undefined
+          ? {}
+          : { body: isForm ? body : JSON.stringify(body) }),
         signal: controller.signal,
       });
       const raw = (await response.text()).replaceAll(key, "[REDACTED]");
@@ -108,6 +131,21 @@ export function createBach(options: BachOptions = {}): BachProvider {
   return attachExamples({
     api: {
       vdr: {
+        batchUpload: {
+          // POST https://api-gen-na.bach.art/api/vdr/batch-upload/commit
+          // Docs: https://www.bach.art/api/docs/upload_references
+          commit: Object.assign(
+            async (req: BachBatchUploadCommitRequest, signal?: AbortSignal) => {
+              return request<BachBatchUploadCommitResponse>(
+                "POST",
+                "/batch-upload/commit",
+                req.files || req.items ? uploadForm(req) : req,
+                signal
+              );
+            },
+            { schema: BachBatchUploadCommitRequestSchema }
+          ),
+        },
         video: {
           // POST https://api-gen-na.bach.art/api/vdr/video/v2
           // Docs: https://www.bach.art/api/docs/create_task

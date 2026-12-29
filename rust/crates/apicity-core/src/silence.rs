@@ -18,7 +18,13 @@ pub struct Timer {
     pub whole: bool,
     /// It started with the first request of the call and goes on.
     pub shared: bool,
+    /// It is off for a caller with a signal of its own to end the call.
+    pub yields: bool,
 }
+
+/// The longest a timer of JavaScript waits, about 25 days: one set for longer
+/// would run out at once.
+pub(crate) const LONGEST_MS: f64 = 2_147_483_647.0;
 
 /// Why there is no answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

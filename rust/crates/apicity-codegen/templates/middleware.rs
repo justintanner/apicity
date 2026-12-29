@@ -22,30 +22,14 @@ use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use serde_json::Value;
-
 use crate::client::chance;
 use crate::{Error, ErrorKind, Result};
 
-/// The status of a failure: that of the answer, or a number the provider
-/// gives in its place.
-fn status_of(error: &Error) -> Option<f64> {
-    let number = |value: Option<&Value>| {
-        value
-            .and_then(Value::as_f64)
-            .filter(|number| *number != 0.0)
-    };
-    let status = error.status.map(f64::from);
-    status
-        .or_else(|| number(error.extra.get("status")))
-        .or_else(|| number(error.extra.get("statusCode")))
-        .or_else(|| number(error.code.as_ref()))
-}
-
 /// Whether a failure may pass by itself: the provider was too slow, too busy
-/// or broken, or there was no answer at all.
+/// or broken, or there was no answer at all. One that may, but after which
+/// another call would start and pay for a second job, does not count.
 pub fn may_pass(error: &Error) -> bool {
-    status_of(error).is_none_or(|status| [408.0, 418.0, 429.0].contains(&status) || status >= 500.0)
+    error.may_pass()
 }
 
 /// How often a call is made again, and after which waits.

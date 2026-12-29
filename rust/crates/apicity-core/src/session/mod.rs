@@ -52,6 +52,9 @@ pub struct Handshake {
     pub headers: Vec<(String, String)>,
     /// The subprotocols to offer.
     pub protocols: Vec<String>,
+    /// Those to offer in place of the headers where a platform sends none:
+    /// a browser does not.
+    pub without_headers: Vec<String>,
     /// Milliseconds until the server must have answered.
     pub timeout: Value,
     /// The most bytes one message of the server may have.
@@ -207,6 +210,7 @@ impl Session {
             url,
             headers: kind.headers(options)?,
             protocols: Vec::new(),
+            without_headers: Vec::new(),
             timeout: given.cloned().unwrap_or(json!(HANDSHAKE_MS)),
             max_payload: kind.limit,
             reads_refusals: kind.refusal != Refusal::Unread,

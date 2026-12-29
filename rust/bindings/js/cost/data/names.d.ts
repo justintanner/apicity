@@ -270,6 +270,7 @@ export interface ModelSlugs {
     readonly "elevenlabs/text-to-speech-v4": "elv4";
     readonly "elevenlabs/text-to-speech-v4-turbo": "elv4t";
     readonly "nvidia/nemotron-3-5-transcribe": "nemotron3p5transcribe";
+    readonly "bytedance/seed-audio-1-5-text-to-audio": "seedaudio1p5tta";
     readonly "suno/generate": "suno";
     readonly "suno/extend": "suno";
     readonly "suno/upload-cover": "suno";
@@ -289,6 +290,7 @@ export interface ModelSlugs {
     readonly "suno/persona-generate": "suno";
     readonly "suno/midi-generate": "suno";
     readonly "ai-music-api/generate": "suno";
+    readonly "ai-music-api/speech": "suno";
   };
   readonly "zaicoding": {
     readonly "glm-5.3": "glm5p3";
@@ -1490,6 +1492,7 @@ export interface ModelNames {
     readonly "elevenlabs/text-to-speech-v4": "Eleven v4";
     readonly "elevenlabs/text-to-speech-v4-turbo": "Eleven v4 Turbo";
     readonly "nvidia/nemotron-3-5-transcribe": "Nemotron 3.5 Transcribe";
+    readonly "bytedance/seed-audio-1-5-text-to-audio": "Seed Audio 1.5 Text to Audio";
     readonly "suno/generate": "Suno";
     readonly "suno/extend": "Suno Extend";
     readonly "suno/upload-cover": "Suno Cover";
@@ -1509,6 +1512,7 @@ export interface ModelNames {
     readonly "suno/persona-generate": "Suno Persona";
     readonly "suno/midi-generate": "Suno MIDI";
     readonly "ai-music-api/generate": "Suno";
+    readonly "ai-music-api/speech": "Suno Speech";
   };
   readonly "zaicoding": {
     readonly "glm-5.3": "GLM-5.3";

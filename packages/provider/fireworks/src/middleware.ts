@@ -11,7 +11,19 @@ export interface FallbackOptions {
   onFallback?: (error: unknown, index: number) => void;
 }
 
-function isTransientError(e: unknown): boolean {
+// A retry wrapper can come from a different provider than the error.
+export const NO_RETRY = Symbol.for("apicity.noRetry");
+
+export function isTransientError(e: unknown): boolean {
+  if (
+    typeof e === "object" &&
+    e !== null &&
+    NO_RETRY in e &&
+    e[NO_RETRY] === true
+  ) {
+    return false;
+  }
+
   const status: number | null =
     (typeof e === "object" &&
       e !== null &&

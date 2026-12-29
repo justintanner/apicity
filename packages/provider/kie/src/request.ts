@@ -1,3 +1,4 @@
+import { checkAddress } from "./guard-headers";
 import { createTransport, type Transport } from "./transport";
 import { KieError } from "./types";
 
@@ -225,6 +226,7 @@ export async function kieRequest<T>(
     return await requestWithTransport<T>(target, opts as KieRequestOptions);
   }
 
+  checkAddress(target);
   const url = new URL(target);
   const legacyOpts = opts as LegacyKieRequestOptions;
   const transport = createKieTransport({

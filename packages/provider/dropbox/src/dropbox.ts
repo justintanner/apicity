@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { DropboxError } from "./types";
 import type {
@@ -75,7 +76,7 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
   const apiBaseURL = (
     opts.oauthBaseURL ?? "https://api.dropboxapi.com"
   ).replace(/\/+$/, "");
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
 
   function attachAbortHandler(

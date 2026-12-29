@@ -14,7 +14,7 @@ export const PROVIDER = {
   checks: CHECKS,
   errors: ERRORS,
   headings: { names: {"authorization":"Authorization","content-type":"Content-Type"}, carrier: "object", bare: "empty" },
-  schemas: [0,null],
+  schemas: [0,26,null],
   examples: EXAMPLES,
   env: ["apiKey", "BACH_API_KEY"],
 };

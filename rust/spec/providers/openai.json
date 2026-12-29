@@ -8,6 +8,13 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type",
+  "OpenAI-Beta",
+  "User-Agent",
+  "ChatGPT-Account-Id"
+ ],
  "tree": [
   {
    "path": "post",

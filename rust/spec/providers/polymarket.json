@@ -17,6 +17,15 @@
  ],
  "credentialOptional": true,
  "driver": "http",
+ "guardedHeaders": [
+  "POLY_ADDRESS",
+  "POLY_SIGNATURE",
+  "POLY_TIMESTAMP",
+  "POLY_API_KEY",
+  "POLY_PASSPHRASE",
+  "POLY_NONCE",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "get",

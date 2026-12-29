@@ -8,6 +8,12 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type",
+  "X-DashScope-Async",
+  "X-DashScope-OssResourceResolve"
+ ],
  "tree": [
   {
    "path": "post",

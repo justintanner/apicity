@@ -202,6 +202,14 @@ function headerPairs(headers) {
   return pairs;
 }
 
+/** The names in `headers` as the package spells them; `Headers` does not say. */
+function namesIn(headers) {
+  if (!headers || headers instanceof Headers) return [];
+  return Array.isArray(headers)
+    ? headers.map(([name]) => String(name))
+    : Object.keys(headers);
+}
+
 /** The methods `fetch` spells in capitals, however they are given. */
 const SPELLED = new Set(["DELETE", "GET", "HEAD", "OPTIONS", "POST", "PUT"]);
 
@@ -263,10 +271,12 @@ export const LIMIT_REACHED = "probe: request limit reached";
  */
 export function createCapture() {
   const state = { requests: [], responder: undefined, limit: 8 };
+  const names = new Set();
   async function captureFetch(input, init) {
     if (state.requests.length >= state.limit) {
       throw new Error(LIMIT_REACHED);
     }
+    for (const name of namesIn(init?.headers)) names.add(name);
     checkRequest(input, init);
     const record = await describeRequest(input, init);
     const index = state.requests.length;
@@ -285,6 +295,10 @@ export function createCapture() {
     },
     requests() {
       return state.requests;
+    },
+    /** The header names of all requests, spelled and ordered as they came. */
+    headerNames() {
+      return [...names];
     },
   };
 }
@@ -423,9 +437,13 @@ function jsonCopy(value) {
   }
 }
 
+/** How a package marks an error after which nobody is to call again. */
+const NO_RETRY = Symbol.for("apicity.noRetry");
+
 /**
  * Everything an error carries: the properties the `<Provider>Error` classes
- * share, then the ones only some have (`request_id`, `error_summary`).
+ * share, then the ones only some have (`request_id`, `error_summary`), and
+ * `noRetry` when it is marked so.
  */
 export function describeError(error) {
   if (error === null || typeof error !== "object") {
@@ -442,5 +460,6 @@ export function describeError(error) {
     out[key] = jsonCopy(value);
   }
   if (error.body !== undefined) out.body = jsonCopy(error.body);
+  if (error[NO_RETRY] === true) out.noRetry = true;
   return out;
 }

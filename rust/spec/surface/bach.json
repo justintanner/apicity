@@ -5,9 +5,10 @@
 "errors":{"BachError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2}]},
 "constants":{},
 "lazy":[],
+"signals":{"inOptions":[],"withReason":[]},
 "callbacks":{},
 "members":{},
-"exports":{"index":["BachVideoAspectRatioSchema","BachVideoModelSchema","BachVideoReferenceInputSchema","BachVideoReferenceInputTypeSchema","BachVideoResolutionSchema","BachVideoTaskModeSchema","BachVideoTaskTypeSchema","BachVideoV2InputSchema","BachVideoV2RequestObjectSchema","BachVideoV2RequestSchema"],"zod":["BachVideoAspectRatioSchema","BachVideoModelSchema","BachVideoReferenceInputSchema","BachVideoReferenceInputTypeSchema","BachVideoResolutionSchema","BachVideoTaskModeSchema","BachVideoTaskTypeSchema","BachVideoV2InputSchema","BachVideoV2RequestObjectSchema","BachVideoV2RequestSchema"]},
+"exports":{"index":["BachBatchUploadAssetListSchema","BachBatchUploadAssetSchema","BachBatchUploadCommitRequestSchema","BachBatchUploadFormRequestSchema","BachBatchUploadFormatSchema","BachBatchUploadTypeSchema","BachVideoAspectRatioSchema","BachVideoModelSchema","BachVideoReferenceInputSchema","BachVideoReferenceInputTypeSchema","BachVideoResolutionSchema","BachVideoTaskModeSchema","BachVideoTaskTypeSchema","BachVideoV2InputSchema","BachVideoV2RequestObjectSchema","BachVideoV2RequestSchema"],"zod":["BachBatchUploadAssetListSchema","BachBatchUploadAssetSchema","BachBatchUploadCommitRequestSchema","BachBatchUploadFormRequestSchema","BachBatchUploadFormatSchema","BachBatchUploadTypeSchema","BachVideoAspectRatioSchema","BachVideoModelSchema","BachVideoReferenceInputSchema","BachVideoReferenceInputTypeSchema","BachVideoResolutionSchema","BachVideoTaskModeSchema","BachVideoTaskTypeSchema","BachVideoV2InputSchema","BachVideoV2RequestObjectSchema","BachVideoV2RequestSchema"]},
 "beside":{},
 "others":{},
 "parts":{}}

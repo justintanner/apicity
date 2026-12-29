@@ -1,5 +1,5 @@
 [
-{"at":142,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
+{"at":143,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
 {"at":1961,"billing":{"kind":"metered","unit":"generations","source":{"url":"https://wavespeed.ai/models/ace-music/ace-music-v1","asOf":"2026-12-28"}},"rows":[["POST","api.v3.aceMusic.aceMusicV1"]]},
 {"at":1962,"billing":{"kind":"metered","unit":"seconds","source":{"url":"https://wavespeed.ai/models/alibaba/happyhorse-1.0/video-edit","asOf":"2026-11-06"}},"rows":[["POST","api.v3.alibaba.happyhorse1p0.videoEdit"]]},
 {"at":1963,"billing":{"kind":"metered","unit":"seconds","source":{"url":"https://wavespeed.ai/models/alibaba/happyhorse-1.1/image-to-video","asOf":"2026-11-04"}},"rows":[["POST","api.v3.alibaba.happyhorse1p1.imageToVideo"]]},

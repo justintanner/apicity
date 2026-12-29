@@ -8,6 +8,9 @@
  "settingsEnvVars": [],
  "credentialOptional": true,
  "driver": "http",
+ "guardedHeaders": [
+  "Endless-Api-Version"
+ ],
  "tree": [
   {
    "path": "social",

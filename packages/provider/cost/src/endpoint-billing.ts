@@ -67,6 +67,19 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "bach",
     {
+      kind: "free",
+      reason:
+        "Free upload of reference media; Bach's price page bills generated and reference video seconds only",
+      source: {
+        url: "https://www.bach.art/api/docs/pricing",
+        asOf: "2026-12-29",
+      },
+    },
+    ["POST api.vdr.batchUpload.commit"]
+  ),
+  ...rows(
+    "bach",
+    {
       kind: "metered",
       unit: "seconds",
       reason:
@@ -3715,7 +3728,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "GET v1.models.pricing",
       "GET v1.models.requests.byEndpoint",
       "DELETE v1.models.requests.payloads",
-      "GET v1.models.requests.payloads",
       "GET v1.models.usage",
       "GET v1.serverless.apps.queue",
       "POST v1.serverless.logs.stream",

@@ -5,6 +5,7 @@
 "errors":{"FirecrawlError":[{"name":"status","at":0},{"name":"body","at":1},{"name":"code","at":2}]},
 "constants":{},
 "lazy":[],
+"signals":{"inOptions":[],"withReason":[]},
 "callbacks":{},
 "members":{},
 "exports":{"index":["FirecrawlAlexandriaCallSchema","FirecrawlV2ScrapeRequestSchema"],"zod":["FirecrawlAlexandriaCallSchema","FirecrawlV2ScrapeRequestSchema"]},

@@ -821,6 +821,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Requests whose raw address path contains a `.` or `..` segment (including percent-encoded `%2e` / `%2E` forms) are now refused before `fetch` resolves them, so an id of `.` or `..` cannot move a call onto another resource (ac-pa5rn5).
+
+- Ids in an address are escaped. One with a slash, a question mark or a number sign in it made the call reach another address. If you escaped one yourself, pass it as it is now. This covers queue requests and stored payloads. In a queue `endpoint_id` and in the paths of serverless files each part is escaped and the slashes stay, so a file name may hold a `?` or a `#` (ac-hs6fqf).
+
+- An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
+
+- `get.v1.models.requests.payloads` no longer sends DELETE, which erases the stored input and output of a request for good. fal has no GET there, so the call sends nothing and rejects with a `FalError` (status 405), and it is marked `@deprecated`. To erase them, call `v1.models.requests.payloads`, which sends DELETE as before (ac-1fu8xu).
+
 - `xai.grokImagineImage` and `qwenImage` name the URLs they post to. Their
   URL comments and `scripts/endpoint-docs.tsv` rows said
   `POST https://api.fal.ai/v1/xai/grok-imagine-image` and

@@ -81,6 +81,7 @@ import {
   BytedanceV1ProFastImageToVideoRequestSchema,
   BytedanceV1ProImageToVideoRequestSchema,
   BytedanceV1ProTextToVideoRequestSchema,
+  BytedanceSeedAudio15TextToAudioRequestSchema,
   PixverseV6TextToVideoRequestSchema,
   PixverseV6ImageToVideoRequestSchema,
   PixverseV6TransitionRequestSchema,
@@ -265,6 +266,7 @@ import {
   ElevenLabsTextToSpeechV4TurboRequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
   SunoMusicGenerateRequestSchema,
+  SunoSpeechRequestSchema,
   Omnihuman15RequestSchema,
   Omnihuman20RequestSchema,
   VolcengineVideoToVideoLipSyncRequestSchema,
@@ -454,6 +456,8 @@ export const CREATE_TASK_GUARDS = {
     BytedanceV1ProFastImageToVideoRequestSchema,
   "bytedance/v1-pro-image-to-video": BytedanceV1ProImageToVideoRequestSchema,
   "bytedance/v1-pro-text-to-video": BytedanceV1ProTextToVideoRequestSchema,
+  "bytedance/seed-audio-1-5-text-to-audio":
+    BytedanceSeedAudio15TextToAudioRequestSchema,
   "wan/3-0-video": Wan30VideoRequestSchema,
   "wan/3-0-video-prime": Wan30VideoPrimeRequestSchema,
   "wan/2-7-image-to-video": Wan27ImageToVideoRequestSchema,
@@ -502,6 +506,7 @@ export const CREATE_TASK_GUARDS = {
     ElevenLabsTextToSpeechV4TurboRequestSchema,
   "elevenlabs/sound-effect-v2": ElevenLabsSoundEffectV2RequestSchema,
   "ai-music-api/generate": SunoMusicGenerateRequestSchema,
+  "ai-music-api/speech": SunoSpeechRequestSchema,
   "recraft/crisp-upscale": RecraftCrispUpscaleRequestSchema,
   "recraft/remove-background": RecraftRemoveBackgroundRequestSchema,
   "pixverse-v6/text-to-video": PixverseV6TextToVideoRequestSchema,
@@ -644,10 +649,8 @@ function modelCatalogQuery(req: KieModelsRequest): string {
  * slash of a two-segment id stays literal, as the kie-models skill requires;
  * each segment is percent-encoded on its own, so `?`, `#` or a space cannot
  * leave the path. The id is never lowercased or trimmed: ids are
- * case-sensitive. Nor is it validated before the call (no provider leaf
- * validates at runtime), so one residual stays: a segment of exactly `..`
- * survives the encoding and the URL parser resolves it, so `price("..")`
- * reaches another GET path on the same host, with the caller's own key.
+ * case-sensitive. A `.` or `..` segment is refused by `guardHeaders` before
+ * `fetch` resolves it.
  */
 function modelPath(
   model: string,

@@ -1,10 +1,11 @@
 //! fal: finish a multipart upload at the address the upload was given.
 
-use serde_json::json;
+use serde_json::{json, Value};
 
 use super::field_of;
 use crate::call::{CallState, Driver, Step};
-use crate::error::Result;
+use crate::error::{Error, Result};
+use crate::guard_headers::address_refusal;
 use crate::json::{js_coerce, stringify};
 use crate::request::{Body, PreparedRequest};
 use crate::response::{payload_of, HttpResponse};
@@ -16,7 +17,11 @@ pub(super) struct CompleteMultipart;
 
 impl Driver for CompleteMultipart {
     fn start(&self, state: &mut CallState) -> Result<PreparedRequest> {
-        let address = field_of(state, "upload_url")?.map_or("undefined".to_string(), js_coerce);
+        let given = field_of(state, "upload_url")?;
+        if let Some(refusal) = given.and_then(Value::as_str).and_then(address_refusal) {
+            return Err(Error::type_error(refusal));
+        }
+        let address = given.map_or("undefined".to_string(), js_coerce);
         let upload = url::special(&address)?;
         let mut body = json!({});
         if let Some(parts) = field_of(state, "parts")? {

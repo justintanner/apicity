@@ -1,4 +1,5 @@
 import { attachExamples } from "./example";
+import { guardHeaders } from "./guard-headers";
 import { TiktokCreativeCenterError } from "./types";
 import type {
   TiktokCreativeCenterGetTopContentsListRequest,
@@ -65,7 +66,7 @@ export function createTiktokCreativeCenter(
     /\/+$/,
     ""
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 30000;
   const headers = {
     "User-Agent": options.userAgent ?? DEFAULT_USER_AGENT,

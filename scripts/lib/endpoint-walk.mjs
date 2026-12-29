@@ -1084,9 +1084,9 @@ function extractLeadingBaseIdentifier(argNode) {
 
 function synthesizePlaceholder(expr) {
   const text = expr.getText();
-  // encodeURIComponent(foo) → {foo}
-  const m = text.match(/^encodeURIComponent\(([^)]+)\)$/);
-  if (m) return `{${m[1].trim()}}`;
+  // encodeURIComponent(foo) → {foo}, but encodeURIComponent(req.foo) → {param}
+  const m = text.match(/^encodeURIComponent\(\s*(\w+)\s*\)$/);
+  if (m) return `{${m[1]}}`;
   // Simple identifier like `id` → {id}
   if (expr.getKind() === SyntaxKind.Identifier) {
     return `{${text}}`;
@@ -1409,6 +1409,7 @@ async function* walkAllEndpointsRaw(project, options = {}) {
             dotPath: logical,
             fullDotPath: full,
             method: method || null,
+            bodyMethod: methodFromBody || null,
             path: pth || null,
             fullUrl,
             stringOverload: stringOverload ?? null,

@@ -13,6 +13,7 @@ import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 const RECORDING_ENUMERATION_TESTS = [
   "tests/integration/upload-recordings.test.ts",
   "tests/integration/multipart-recordings.test.ts",
+  "tests/unit/retired-input-images.test.ts",
 ] as const;
 
 // Surface-inventory suite (compares committed TSVs to the live endpoint map).
@@ -81,6 +82,12 @@ const RECORDING_ACCURACY_TESTS = [
 // Captured-failure suites (a provider rejection is caught locally or listed).
 const CAPTURED_FAILURE_TESTS = [
   "tests/integration/captured-failures.test.ts",
+] as const;
+
+// Endpoint-call suites (call every endpoint of every provider; send nothing).
+const ENDPOINT_CALL_TESTS = [
+  "tests/unit/credential-in-errors.test.ts",
+  "tests/unit/ids-in-addresses.test.ts",
 ] as const;
 
 const CATEGORY_DOC_KEYWORDS = [
@@ -153,6 +160,11 @@ const CATEGORY_DOC_KEYWORDS = [
     name: "RECORDING_ACCURACY_TESTS",
     tests: RECORDING_ACCURACY_TESTS,
     keyword: "recording accuracy",
+  },
+  {
+    name: "ENDPOINT_CALL_TESTS",
+    tests: ENDPOINT_CALL_TESTS,
+    keyword: "calls to every endpoint",
   },
 ] as const;
 

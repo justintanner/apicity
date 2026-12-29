@@ -224,11 +224,15 @@ const PRESENCE = {
 
 /**
  * Whether a slot's `when` holds: the value at `path` is truthy, or, with
- * `equals`, is exactly that value, or is what `is` says. A slot without
- * `when` always holds.
+ * `equals`, is exactly that value, or is what `is` says; or what its `or`
+ * asks does. A slot without `when` always holds.
  */
 export function holds(when, body) {
   if (when === undefined) return true;
+  return isMet(when, body) || (when.or !== undefined && holds(when.or, body));
+}
+
+function isMet(when, body) {
   const value = getPath(body, when.path);
   if (when.is !== undefined) return PRESENCE[when.is](value);
   if ("equals" in when) {
@@ -636,6 +640,12 @@ function namedFile(part, blob, body, entry) {
   return { name: part.name, file: { ...blob, filename, type } };
 }
 
+/** The body a request has: `spec`, or what it has `otherwise`. */
+function bodyFor(spec, body) {
+  if (spec === undefined) return { kind: "none" };
+  return holds(spec.when, body) ? spec : bodyFor(spec.otherwise, body);
+}
+
 /**
  * Build the request a binding describes.
  *
@@ -767,11 +777,9 @@ export function buildRequest(binding, called, given) {
     if (slot.path && slot.path.length === 1) consumed.add(slot.path[0]);
   }
 
-  const spec = binding.body ?? { kind: "none" };
+  const spec = bodyFor(binding.body, body);
   let outBody = { kind: "none" };
-  if (!holds(spec.when, body)) {
-    outBody = { kind: "none" };
-  } else if (spec.kind === "json" && spec.fields !== undefined) {
+  if (spec.kind === "json" && spec.fields !== undefined) {
     outBody = { kind: "text", text: jsonText(jsonFields(spec, body)) };
   } else if (spec.files === "attach" && holdsFile(body)) {
     outBody = { kind: "multipart", parts: attachmentForm(body) };

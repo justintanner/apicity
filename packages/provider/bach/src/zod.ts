@@ -240,3 +240,200 @@ export const BachVideoV2RequestSchema =
       });
     }
   });
+
+export const BachBatchUploadTypeSchema = z.enum(["url", "base64"]);
+
+const UPLOAD_KIND_BY_FORMAT = {
+  jpg: "image",
+  jpeg: "image",
+  png: "image",
+  gif: "image",
+  bmp: "image",
+  webp: "image",
+  tiff: "image",
+  tif: "image",
+  mp4: "video",
+  mov: "video",
+  wav: "audio",
+  mp3: "audio",
+} as const;
+
+type UploadFormat = keyof typeof UPLOAD_KIND_BY_FORMAT;
+type UploadKind = (typeof UPLOAD_KIND_BY_FORMAT)[UploadFormat];
+
+export const BachBatchUploadFormatSchema = z.enum(
+  Object.keys(UPLOAD_KIND_BY_FORMAT) as [UploadFormat, ...UploadFormat[]]
+);
+
+// Files and items count together against these limits.
+const MAX_UPLOADS_BY_KIND: Record<UploadKind, number> = {
+  image: 300,
+  video: 10,
+  audio: 50,
+};
+
+function kindOfName(name: string): UploadKind | undefined {
+  const format = name.slice(name.lastIndexOf(".") + 1).toLowerCase();
+  return name.includes(".") && Object.hasOwn(UPLOAD_KIND_BY_FORMAT, format)
+    ? UPLOAD_KIND_BY_FORMAT[format as UploadFormat]
+    : undefined;
+}
+
+function kindOfMimeType(type: string): UploadKind | undefined {
+  const kind = type.split("/")[0].toLowerCase();
+  return kind === "image" || kind === "video" || kind === "audio"
+    ? kind
+    : undefined;
+}
+
+function dataUrlMimeType(data: string): string | undefined {
+  return /^data:([^;,]+);base64,/i.exec(data)?.[1];
+}
+
+function kindOfUrl(data: string): UploadKind | undefined {
+  if (!HttpUrlSchema.safeParse(data).success) return undefined;
+  return kindOfName(new URL(data).pathname);
+}
+
+export const BachBatchUploadAssetSchema = z.strictObject({
+  image_data: z
+    .string()
+    .min(1)
+    .describe(
+      "The image, video or audio: a public HTTP/HTTPS URL whose path ends in a supported extension (a query string may follow), or a Base64 string, as `upload_type` says."
+    ),
+  image_name: z
+    .string()
+    .optional()
+    .describe("Name for the asset, returned in the results."),
+  format: BachBatchUploadFormatSchema.optional().describe(
+    "File extension of a Base64 asset; required unless `image_data` starts with a data URL prefix such as `data:image/png;base64,`."
+  ),
+});
+
+type UploadAsset = z.infer<typeof BachBatchUploadAssetSchema>;
+
+function kindOfAsset(
+  uploadType: z.infer<typeof BachBatchUploadTypeSchema>,
+  asset: UploadAsset
+): UploadKind | undefined {
+  if (uploadType === "url") return kindOfUrl(asset.image_data);
+  if (asset.format !== undefined) return UPLOAD_KIND_BY_FORMAT[asset.format];
+  return kindOfMimeType(dataUrlMimeType(asset.image_data) ?? "");
+}
+
+function kindOfFile(file: Blob): UploadKind | undefined {
+  const name = "name" in file && typeof file.name === "string" ? file.name : "";
+  return kindOfName(name) ?? kindOfMimeType(file.type);
+}
+
+function countIssues(kinds: Array<UploadKind | undefined>): string[] {
+  return Object.entries(MAX_UPLOADS_BY_KIND)
+    .filter(([kind, max]) => kinds.filter((k) => k === kind).length > max)
+    .map(([kind, max]) => `a batch accepts at most ${max} ${kind} assets`);
+}
+
+export const BachBatchUploadAssetListSchema = z
+  .strictObject({
+    upload_type: BachBatchUploadTypeSchema.describe(
+      "How every asset in the list is given: `url` (public URLs) or `base64`."
+    ),
+    batch_id: z
+      .string()
+      .optional()
+      .describe("Your own batch ID; Bach generates one when omitted."),
+    images: z
+      .array(BachBatchUploadAssetSchema)
+      .min(1)
+      .describe(
+        "Assets to upload. Images, videos and audio all go here (at most 300 images, 10 videos and 50 audio files a batch)."
+      ),
+  })
+  .superRefine((list, ctx) => {
+    list.images.forEach((asset, index) => {
+      if (asset.image_data === "") return;
+      if (list.upload_type === "url") {
+        if (kindOfUrl(asset.image_data) === undefined) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["images", index, "image_data"],
+            message:
+              "image_data must be an HTTP/HTTPS URL whose path ends in a supported file extension",
+          });
+        }
+      } else if (
+        asset.format === undefined &&
+        dataUrlMimeType(asset.image_data) === undefined
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["images", index, "format"],
+          message:
+            "base64 needs format, or a data URL prefix such as data:image/png;base64,",
+        });
+      }
+    });
+    const kinds = list.images.map((a) => kindOfAsset(list.upload_type, a));
+    for (const message of countIssues(kinds)) {
+      ctx.addIssue({ code: "custom", path: ["images"], message });
+    }
+  });
+
+export const BachBatchUploadFormRequestSchema = z
+  .strictObject({
+    files: z
+      .array(z.instanceof(Blob))
+      .optional()
+      .describe(
+        "Local images, videos or audio files, as `File` or as `Blob` with a media `type`; required if `items` is omitted."
+      ),
+    items: BachBatchUploadAssetListSchema.optional().describe(
+      "URLs or Base64 data that join the same batch, after `files`; required if `files` is omitted."
+    ),
+    image_names: z
+      .array(z.string())
+      .optional()
+      .describe("Names for `files`: one for each file, in the same order."),
+    batch_id: z
+      .string()
+      .optional()
+      .describe("Your own batch ID; wins over the one inside `items`."),
+  })
+  .superRefine((req, ctx) => {
+    const files = req.files ?? [];
+    if (files.length === 0 && req.items === undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["files"],
+        message: "send at least one of files and items",
+        // Ends this form, so that the union below reports a bad asset list by
+        // that list's own issues instead of one "Invalid input".
+        continue: false,
+      });
+    }
+    if (
+      req.image_names !== undefined &&
+      req.image_names.length !== files.length
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["image_names"],
+        message: "image_names needs one name for each file",
+      });
+    }
+    if (files.length === 0) return;
+    const { items } = req;
+    const kinds = [
+      ...files.map(kindOfFile),
+      ...(items?.images.map((a) => kindOfAsset(items.upload_type, a)) ?? []),
+    ];
+    for (const message of countIssues(kinds)) {
+      ctx.addIssue({ code: "custom", path: ["files"], message });
+    }
+  });
+
+/** The JSON form, or the multipart form with local `files`. */
+export const BachBatchUploadCommitRequestSchema = z.union([
+  BachBatchUploadAssetListSchema,
+  BachBatchUploadFormRequestSchema,
+]);

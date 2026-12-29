@@ -19,7 +19,7 @@ mod wording;
 pub use issue::Issue;
 pub use schema::{SchemaId, SchemaSource, Schemas};
 
-use apicity_script::{from_request, get_property, iterate, to_json, Value};
+use apicity_script::{from_javascript, from_request, get_property, iterate, to_json, Value};
 
 /// Why a value could not be judged.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -37,6 +37,12 @@ impl Failure {
             false => Self::Thrown(message),
         }
     }
+
+    fn into_script(self) -> String {
+        match self {
+            Self::Thrown(message) | Self::Unsupported(message) => message,
+        }
+    }
 }
 
 /// What a schema makes of a value: the value it gives back, with defaults
@@ -50,7 +56,20 @@ impl Schemas {
         schema: SchemaId,
         value: Option<&serde_json::Value>,
     ) -> Result<Verdict, Failure> {
-        match parse::parse(self, schema, argument(value))? {
+        self.verdict(schema, argument(value))
+    }
+
+    /// The same for a value JavaScript told, see [`from_javascript`].
+    pub fn judge_told(
+        &'static self,
+        schema: SchemaId,
+        value: Option<&serde_json::Value>,
+    ) -> Result<Verdict, Failure> {
+        self.verdict(schema, value.map_or(Value::Undefined, from_javascript))
+    }
+
+    fn verdict(&'static self, schema: SchemaId, value: Value) -> Result<Verdict, Failure> {
+        match parse::parse(self, schema, value)? {
             Ok(parsed) => to_json(&parsed)
                 .map(|json| Ok(json.unwrap_or_default()))
                 .map_err(Failure::from_script),

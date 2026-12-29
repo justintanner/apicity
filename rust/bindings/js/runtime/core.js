@@ -29,7 +29,7 @@ import { openFeed } from "./feed.js";
 import { gateOf, passGate } from "./paygate.js";
 import { schemaAt } from "./schema.js";
 import { base64Of, hashesOf, textOf } from "./values.js";
-import { ask, drop, init, initNow, isLoaded, numberOf } from "./wasm.js";
+import { ask, drop, init, initNow, loadNow, numberOf } from "./wasm.js";
 
 export {
   ApicityError,
@@ -63,6 +63,15 @@ function withKey(provider, options) {
   return value === undefined ? options : { ...options, [option]: value };
 }
 
+/** The longest a timer waits, about 25 days. */
+const LONGEST_MS = 2 ** 31 - 1;
+
+/** The options as JSON can carry them, which has no infinite number. */
+function finite(options) {
+  if (options.timeout !== Infinity) return options;
+  return { ...options, timeout: LONGEST_MS };
+}
+
 function clientOf(provider, given) {
   const { fetch, WebSocket, paygate, ...others } = given ?? {};
   const { options, ...callbacks } = callbacksOf(provider, others);
@@ -72,7 +81,7 @@ function clientOf(provider, given) {
     WebSocket,
     gate: gateOf(paygate),
     ...callbacks,
-    options: withKey(provider, options),
+    options: withKey(provider, finite(options)),
   };
 }
 
@@ -208,11 +217,11 @@ function pass({ provider, gate }, index, request, approval) {
  */
 async function run(client, index, shape, args) {
   const { signal, approval, ...input } = bind(shape, args);
-  const watch = createWatch(signal);
+  const watch = createWatch(signal, shape.passesReason);
   let call;
   let step;
   try {
-    if (!isLoaded()) await init();
+    if (!loadNow()) await init();
     if (shape.gated) pass(client, index, input.body, approval);
     const hashes = shape.hashes ? await hashesOf(input.body) : undefined;
     const isAsked = shape.keyed && client.giveKey !== undefined;
@@ -253,7 +262,7 @@ async function connect(client, index, shape, args) {
   const { openSession } = await import("./session.js");
   const { positional, body: options } = bind(shape, args);
   const { provider } = client;
-  if (!isLoaded()) await init();
+  if (!loadNow()) await init();
   return openSession({ ...shape.session, provider }, options, {
     provider: numberOf(provider),
     endpoint: index,

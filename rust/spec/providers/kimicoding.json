@@ -8,6 +8,11 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "x-api-key",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "post",

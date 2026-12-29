@@ -73,6 +73,34 @@ export function textOf(value, files, hashes) {
     : JSON.stringify(value);
 }
 
+/** The word for a value JSON has no form for, if it is one. */
+function wordFor(value) {
+  if (value === undefined) return { $undefined: true };
+  const isOdd = typeof value === "number" && !Number.isFinite(value);
+  return isOdd ? { $number: String(value) } : undefined;
+}
+
+/** Whether there is such a value anywhere in `value`. */
+function needsWords(value) {
+  if (wordFor(value) !== undefined) return true;
+  if (value === null || typeof value !== "object" || isBytes(value)) {
+    return false;
+  }
+  return Object.values(value).some(needsWords);
+}
+
+/**
+ * The same for a schema, which tells a field that holds `undefined` from one
+ * that is not there.
+ */
+export function wholeTextOf(value, files) {
+  if (!needsWords(value)) return textOf(value, files);
+  const replace = fileReplacer(files);
+  return JSON.stringify(value, function say(key, item) {
+    return wordFor(item) ?? replace.call(this, key, item);
+  });
+}
+
 /** The files a value from the core names, back in their places. */
 export function withFiles(value, files) {
   if (value === null || typeof value !== "object") return value;

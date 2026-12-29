@@ -1,3 +1,4 @@
+import { guardHeaders } from "./guard-headers";
 import { attachExamples } from "./example";
 import { sseDataToIterable } from "./sse";
 import { Flow2ApiError, isFlow2ApiErrorBody } from "./types";
@@ -107,7 +108,7 @@ export function createFlow2Api(
   const baseURL = trimTrailingSlashes(
     options.baseURL ?? "http://localhost:8000"
   );
-  const doFetch = options.fetch ?? fetch;
+  const doFetch = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 1500000;
 
   function apiKey(): string {

@@ -64,6 +64,15 @@ fn write_private(path: &str, text: &str) -> io::Result<()> {
     file.write_all(text.as_bytes())
 }
 
+/// Write `text` to `draft` for its owner alone, and make that the file
+/// `target`.
+fn write_by(draft: &str, target: &str, text: &str) -> Result<(), String> {
+    write_private(draft, text).map_err(|error| syscall_error(&error, "open", draft))?;
+    set_mode(draft, 0o600)?;
+    fs::rename(draft, target)
+        .map_err(|error| format!("{} -> '{target}'", syscall_error(&error, "rename", draft)))
+}
+
 /// Write a grant for its owner alone, whole or not at all.
 fn write_grant(directory: &str, provider: &str, token: &str) -> Result<String, String> {
     make_directories(directory, 0o700)?;
@@ -75,12 +84,12 @@ fn write_grant(directory: &str, provider: &str, token: &str) -> Result<String, S
         random_hex(6)?
     );
     let draft = join(&[directory, &name]);
-    write_private(&draft, &format!("{token}\n"))
-        .map_err(|error| syscall_error(&error, "open", &draft))?;
-    set_mode(&draft, 0o600)?;
-    fs::rename(&draft, &target)
-        .map_err(|error| format!("{} -> '{target}'", syscall_error(&error, "rename", &draft)))?;
-    Ok(target)
+    let written = write_by(&draft, &target, &format!("{token}\n"));
+    if written.is_err() {
+        // The draft holds the grant, so it must not stay behind.
+        remove(&draft)?;
+    }
+    written.map(|()| target)
 }
 
 pub fn mint(arguments: &[String]) -> Result<(), String> {

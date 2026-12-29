@@ -346,7 +346,7 @@ export const KIE_MEDIA_MODELS = [
   "bytedance/seedance-2-6-flash",
   "bytedance/seedance-2-mini",
   // ByteDance non-Seedance createTask models — enum-only (Seedance alias is
-  // product-anchored; seedream/v1-* ids do not match it).
+  // product-anchored; seedream, v1-* and seed-audio-* ids do not match it).
   "bytedance/seedream",
   "bytedance/seedream-v4-edit",
   "bytedance/seedream-v4-text-to-image",
@@ -355,6 +355,8 @@ export const KIE_MEDIA_MODELS = [
   "bytedance/v1-pro-fast-image-to-video",
   "bytedance/v1-pro-image-to-video",
   "bytedance/v1-pro-text-to-video",
+  // Docs: https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio
+  "bytedance/seed-audio-1-5-text-to-audio",
   "wan/3-0-video",
   "wan/3-0-video-prime",
   "wan/2-7-image-to-video",
@@ -405,6 +407,8 @@ export const KIE_MEDIA_MODELS = [
   "elevenlabs/sound-effect-v2",
   // Suno music on createTask. Docs: https://docs.kie.ai/suno-api/generate-music
   "ai-music-api/generate",
+  // Suno speech on createTask. Docs: https://docs.kie.ai/suno-api/generate-speech
+  "ai-music-api/speech",
   // Recraft image utilities — singleton vendor ids (no alias hatch yet).
   "recraft/crisp-upscale",
   "recraft/remove-background",
@@ -5097,6 +5101,85 @@ export const BytedanceV1ProTextToVideoRequestSchema = z.object({
   model: z.literal("bytedance/v1-pro-text-to-video"),
   callBackUrl: z.string().optional(),
   input: BytedanceV1ProTextToVideoInputSchema,
+});
+
+// Seed Audio 1.5 Text to Audio (ByteDance) — speech, dialogue, sound effects
+// and music on POST /api/v1/jobs/createTask.
+// Docs: https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio
+// (read 2026-12-28; matches
+// GET /api/v1/models/bytedance/seed-audio-1-5-text-to-audio/schema).
+// Prompt must contain the exact spoken words in quotes; prompts with only
+// sound effects or music are rejected. Optional reference_audio_urls (up to 6
+// MP3/WAV voices) and reference_image_url (one scene image) are mutually
+// exclusive. Strict input rejects sibling-only fields (video_url, audio_url,
+// target_language, even empty strings) before transport.
+export const BytedanceSeedAudio15OutputFormatSchema = z.enum(["mp3", "wav"]);
+
+export const BytedanceSeedAudio15MediaUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/.+/i, "Expected a public http(s) URL");
+
+const BYTEDANCE_SEED_AUDIO_15_QUOTED_SPEECH_RE =
+  /"[^"]*\S[^"]*"|\u201c[^\u201d]*\S[^\u201d]*\u201d|\u300c[^\u300d]*\S[^\u300d]*\u300d|\u300e[^\u300f]*\S[^\u300f]*\u300f|\u00ab[^\u00bb]*\S[^\u00bb]*\u00bb/;
+
+export const BytedanceSeedAudio15TextToAudioInputSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(10000)
+      .describe(
+        'Required. Up to 10,000 characters. Must contain the exact words to be spoken in quotes (e.g. `A narrator says: "Hello."`); prompts with only music or sound effects are rejected. Describe speaker, emotion, pace, sound effects, music, or an optional timeline'
+      ),
+    reference_audio_urls: z
+      .array(BytedanceSeedAudio15MediaUrlSchema)
+      .min(1)
+      .max(6)
+      .optional()
+      .describe(
+        "Optional. Up to 6 public http(s) reference voice URLs (MP3 or WAV, 2-30 s and up to 15 MB each, 180 s total). Cannot be combined with reference_image_url"
+      ),
+    reference_image_url: BytedanceSeedAudio15MediaUrlSchema.optional().describe(
+      "Optional. One public http(s) reference image URL for the scene (JPEG, PNG, WEBP, BMP, TIFF, GIF, HEIC or HEIF; under 10 MB, 300-6000 px per side, aspect ratio 0.4-2.5). Cannot be combined with reference_audio_urls"
+    ),
+    output_format: BytedanceSeedAudio15OutputFormatSchema.default(
+      "mp3"
+    ).describe("Optional. Output audio format: mp3 (default) or wav"),
+  })
+  .strict()
+  .superRefine((input, ctx) => {
+    if (!BYTEDANCE_SEED_AUDIO_15_QUOTED_SPEECH_RE.test(input.prompt)) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "bytedance/seed-audio-1-5-text-to-audio prompt must include the exact words to be spoken in quotes (prompts with only music or sound effects are rejected)",
+        path: ["prompt"],
+      });
+    }
+    if (
+      input.reference_audio_urls !== undefined &&
+      input.reference_image_url !== undefined
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "bytedance/seed-audio-1-5-text-to-audio cannot combine reference_audio_urls with reference_image_url (these fields are mutually exclusive)",
+        path: ["reference_image_url"],
+      });
+    }
+  });
+
+export const BytedanceSeedAudio15TextToAudioRequestSchema = z.object({
+  model: z.literal("bytedance/seed-audio-1-5-text-to-audio"),
+  callBackUrl: z.string().url().optional(),
+  input: BytedanceSeedAudio15TextToAudioInputSchema,
+});
+
+// The finished task's resultJson carries resultUrls with one audio file in the
+// selected output_format.
+export const BytedanceSeedAudio15TextToAudioTaskResultJsonSchema = z.object({
+  resultUrls: z.array(z.string().url()).min(1),
 });
 
 export const NanoBanana2RequestSchema = z.object({
@@ -11661,6 +11744,188 @@ export type SunoMusicGenerateParsedRequest = z.output<
   typeof SunoMusicGenerateRequestSchema
 >;
 
+// Suno Speech generation on the unified createTask route: model
+// "ai-music-api/speech", with optional Suno version in `input.model` (default
+// V6_MINI). Unlike `ai-music-api/generate` (snake_case `custom_mode` and Max
+// Mode), speech uses camelCase `customMode` switching between two disjoint
+// shapes: Simple (`customMode: false`) takes `prompt` (1-3,000 trimmed chars)
+// only; Advanced (`customMode: true`) takes `script` (1-5,000 trimmed chars)
+// and optional `tone` (0-1,000 trimmed chars), `variety` (integer 0-4),
+// `vocalGender` (`f` or `m`, case-insensitive) and `backgroundMusic` (boolean).
+// Docs: https://docs.kie.ai/suno-api/generate-speech (read 2026-12-28; matches
+// GET /api/v1/models/ai-music-api/speech/schema).
+export const SunoSpeechModelSchema = z.enum([
+  "V6_MINI",
+  "V6",
+  "V6_WILD",
+  "V6_1",
+  "V6_1_WILD",
+]);
+
+export const SunoSpeechVocalGenderSchema = z.enum(["f", "m", "F", "M"]);
+
+const SUNO_SPEECH_ADVANCED_ONLY_FIELDS = [
+  "script",
+  "tone",
+  "variety",
+  "vocalGender",
+  "backgroundMusic",
+] as const;
+
+export const SunoSpeechInputSchema = z
+  .object({
+    customMode: z
+      .boolean()
+      .describe(
+        "Mode switch. Required. false is Simple (scene prompt; the model writes the script), true is Advanced (explicit script plus optional voice/style controls)"
+      ),
+    model: SunoSpeechModelSchema.or(SunoMusicModelAliasSchema)
+      .optional()
+      .describe(
+        "Optional, available in both modes. Suno model version used for speech (default V6_MINI): V6_MINI, V6, V6_WILD, V6_1 or V6_1_WILD"
+      ),
+    prompt: z
+      .string()
+      .optional()
+      .describe(
+        "Simple mode only (customMode: false). Required scene description; the model writes the script. After trimming whitespace, 1-3,000 characters"
+      ),
+    script: z
+      .string()
+      .optional()
+      .describe(
+        "Advanced mode only (customMode: true). Required text to be spoken. After trimming whitespace, 1-5,000 characters; multiline is supported"
+      ),
+    tone: z
+      .string()
+      .optional()
+      .describe(
+        "Advanced mode only, optional. Tone, rhythm, emotion, setting, accent and accompaniment style. After trimming whitespace, 0-1,000 characters"
+      ),
+    variety: z
+      .number()
+      .int()
+      .min(0, "variety must be between 0 and 4")
+      .max(4, "variety must be between 0 and 4")
+      .optional()
+      .describe(
+        "Advanced mode only, optional. Integer from 0 (exact style) to 4 (unreasonably varied)"
+      ),
+    vocalGender: SunoSpeechVocalGenderSchema.optional().describe(
+      "Advanced mode only, optional. Vocal gender: f or m (case-insensitive). Do not send female or male"
+    ),
+    backgroundMusic: z
+      .boolean()
+      .optional()
+      .describe(
+        "Advanced mode only, optional. Whether to add background music (true: on, false: off)"
+      ),
+  })
+  .strict()
+  .superRefine((input, ctx) => {
+    if (!input.customMode) {
+      const trimmedPrompt = input.prompt?.trim();
+      if (!trimmedPrompt) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["prompt"],
+          message:
+            "prompt is required when customMode is false (1-3000 characters after trimming)",
+        });
+      } else if (trimmedPrompt.length > 3000) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["prompt"],
+          message: "prompt must be at most 3000 characters after trimming",
+        });
+      }
+      for (const field of SUNO_SPEECH_ADVANCED_ONLY_FIELDS) {
+        if (input[field] !== undefined) {
+          ctx.addIssue({
+            code: "custom",
+            path: [field],
+            message: `${field} is only supported when customMode is true`,
+          });
+        }
+      }
+      return;
+    }
+
+    const trimmedScript = input.script?.trim();
+    if (!trimmedScript) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["script"],
+        message:
+          "script is required when customMode is true (1-5000 characters after trimming)",
+      });
+    } else if (trimmedScript.length > 5000) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["script"],
+        message: "script must be at most 5000 characters after trimming",
+      });
+    }
+    if (input.prompt !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["prompt"],
+        message: "prompt is only supported when customMode is false",
+      });
+    }
+    if (input.tone !== undefined && input.tone.trim().length > 1000) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["tone"],
+        message: "tone must be at most 1000 characters after trimming",
+      });
+    }
+  });
+
+export const SunoSpeechRequestSchema = z.object({
+  model: z.literal("ai-music-api/speech"),
+  callBackUrl: z.string().url().optional(),
+  input: SunoSpeechInputSchema,
+});
+
+// Completed Suno Speech tasks return the same track envelope both as a JSON
+// string in `data.resultJson` and as an object in `data.response`.
+export const SunoSpeechTrackSchema = z
+  .object({
+    id: z.string().min(1),
+    audio_url: z.string().url(),
+    duration: z.number().nonnegative(),
+    stream_audio_url: z.string().url().optional(),
+    image_url: z.string().url().optional(),
+    prompt: z.string().optional(),
+    model_name: z.string().optional(),
+    title: z.string().optional(),
+    tags: z.string().optional(),
+    createTime: z.number().optional(),
+  })
+  .passthrough();
+
+export const SunoSpeechTaskResultJsonSchema = z
+  .object({
+    code: z.number().optional(),
+    msg: z.string().optional(),
+    task_id: z.string().optional(),
+    data: z.array(SunoSpeechTrackSchema).min(1),
+  })
+  .passthrough();
+
+export type SunoSpeechModel = z.infer<typeof SunoSpeechModelSchema>;
+export type SunoSpeechVocalGender = z.infer<typeof SunoSpeechVocalGenderSchema>;
+export type SunoSpeechInput = z.input<typeof SunoSpeechInputSchema>;
+export type SunoSpeechParsedInput = z.output<typeof SunoSpeechInputSchema>;
+export type SunoSpeechRequest = z.input<typeof SunoSpeechRequestSchema>;
+export type SunoSpeechRequestInput = SunoSpeechRequest;
+export type SunoSpeechParsedRequest = z.output<typeof SunoSpeechRequestSchema>;
+export type SunoSpeechTrack = z.infer<typeof SunoSpeechTrackSchema>;
+export type SunoSpeechTaskResultJson = z.infer<
+  typeof SunoSpeechTaskResultJsonSchema
+>;
+
 // Suno request and response schemas, relocated here from `suno.ts` so the
 // factory declares no schema of its own. The 42 the endpoints attach are
 // exported; the helpers they are composed from stay module-private.
@@ -13245,6 +13510,7 @@ export const MediaGenerationRequestSchema = z.union([
   BytedanceV1ProFastImageToVideoRequestSchema,
   BytedanceV1ProImageToVideoRequestSchema,
   BytedanceV1ProTextToVideoRequestSchema,
+  BytedanceSeedAudio15TextToAudioRequestSchema,
   Wan30VideoRequestSchema,
   Wan30VideoPrimeRequestSchema,
   Wan27ImageToVideoRequestSchema,
@@ -13289,6 +13555,7 @@ export const MediaGenerationRequestSchema = z.union([
   ElevenLabsTextToSpeechV4TurboRequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
   SunoMusicGenerateRequestSchema,
+  SunoSpeechRequestSchema,
   RecraftCrispUpscaleRequestSchema,
   RecraftRemoveBackgroundRequestSchema,
   PixverseV6TextToVideoRequestSchema,
@@ -14157,6 +14424,26 @@ export type BytedanceV1ProTextToVideoRequestInput =
   BytedanceV1ProTextToVideoRequest;
 export type BytedanceV1ProTextToVideoParsedRequest = z.output<
   typeof BytedanceV1ProTextToVideoRequestSchema
+>;
+export type BytedanceSeedAudio15OutputFormat = z.infer<
+  typeof BytedanceSeedAudio15OutputFormatSchema
+>;
+export type BytedanceSeedAudio15TextToAudioInput = z.input<
+  typeof BytedanceSeedAudio15TextToAudioInputSchema
+>;
+export type BytedanceSeedAudio15TextToAudioParsedInput = z.output<
+  typeof BytedanceSeedAudio15TextToAudioInputSchema
+>;
+export type BytedanceSeedAudio15TextToAudioRequest = z.input<
+  typeof BytedanceSeedAudio15TextToAudioRequestSchema
+>;
+export type BytedanceSeedAudio15TextToAudioRequestInput =
+  BytedanceSeedAudio15TextToAudioRequest;
+export type BytedanceSeedAudio15TextToAudioParsedRequest = z.output<
+  typeof BytedanceSeedAudio15TextToAudioRequestSchema
+>;
+export type BytedanceSeedAudio15TextToAudioTaskResultJson = z.infer<
+  typeof BytedanceSeedAudio15TextToAudioTaskResultJsonSchema
 >;
 export type NanoBanana2Request = z.input<typeof NanoBanana2RequestSchema>;
 export type NanoBanana2RequestInput = NanoBanana2Request;

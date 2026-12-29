@@ -30,6 +30,7 @@ export function createFireworks(options = {}) {
   const f83 = e(83, ["accountId"], { plain: true });
   const f82 = e(82, ["accountId", "userId"], { plain: true });
   const f85 = e(85, ["accountId", "userId"], { plain: true });
+  const f85_2 = e(85, ["accountId", "userId"], { plain: true });
   const f3 = e(3, ["accountId", "userId"], { plain: true });
   const f2 = e(2, ["accountId", "userId"], { plain: true });
   const f1 = e(1, ["accountId", "userId"], { plain: true });
@@ -42,6 +43,7 @@ export function createFireworks(options = {}) {
   const f54 = e(54, ["accountId"], { plain: true });
   const f53 = e(53, ["accountId", "modelId"], { plain: true });
   const f59 = e(59, ["accountId", "modelId"], { plain: true });
+  const f59_2 = e(59, ["accountId", "modelId"], { plain: true });
   const f52 = e(52, ["accountId", "modelId"], { plain: true, bare: true });
   const f58 = e(58, ["accountId", "modelId"], { plain: true });
   const f56 = e(56, ["accountId", "modelId"], { plain: true });
@@ -66,8 +68,10 @@ export function createFireworks(options = {}) {
   const f81 = e(81, [], { plain: true });
   const f27 = e(27, ["accountId"], { plain: true });
   const f26 = e(26, ["accountId"], { plain: true });
+  const f26_2 = e(26, ["accountId"], { plain: true });
   const f25 = e(25, ["accountId", "deploymentId"], { plain: true, bare: true });
   const f30 = e(30, ["accountId", "deploymentId"], { plain: true });
+  const f30_2 = e(30, ["accountId", "deploymentId"], { plain: true });
   const f24 = e(24, ["accountId", "deploymentId"], { plain: true });
   const f28 = e(28, ["accountId", "deploymentId"], { plain: true });
   const f29 = e(29, ["accountId", "deploymentId"], { plain: true, bare: true });
@@ -119,16 +123,16 @@ export function createFireworks(options = {}) {
     streaming: f100,
   });
   Object.assign(f85, {
-    post: f85,
+    post: f85_2,
   });
   Object.assign(f59, {
-    post: f59,
+    post: f59_2,
   });
   Object.assign(f26, {
-    post: f26,
+    post: f26_2,
   });
   Object.assign(f30, {
-    post: f30,
+    post: f30_2,
   });
   Object.assign(f86, {
     post: f101,

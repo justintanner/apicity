@@ -54,6 +54,12 @@ function bindRequest(shape, rest) {
   return { positional, body };
 }
 
+/** A signal in an object behind the request. */
+function bindWithOptions(shape, args) {
+  const at = shape.positional.length + (shape.bare ? 0 : 1);
+  return { ...bindRequest(shape, args.slice(0, at)), signal: args[at]?.signal };
+}
+
 /** A request that carries the signal which ends its call. */
 function bindWithSignal(request) {
   if ((request ?? null) === null) return { positional: {}, body: request };
@@ -63,7 +69,8 @@ function bindWithSignal(request) {
 
 /** `{ positional, body, signal }`, with `approval` for a paid endpoint. */
 export function bind(shape, args) {
-  if (shape.ownSignal) return bindWithSignal(args[0]);
+  if (shape.signalIn === "request") return bindWithSignal(args[0]);
+  if (shape.signalIn === "options") return bindWithOptions(shape, args);
   const { rest, signal } = withoutSignal(args);
   if (shape.gated) {
     const [body, approval] = rest;

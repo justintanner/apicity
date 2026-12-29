@@ -28,12 +28,14 @@ fn tables() -> Vec<Tables> {
 #[test]
 fn the_evaluator_knows_everything_the_checks_use() {
     let mut survey = Survey::default();
-    // The one method of the context a `superRefine` function is given.
+    // The one method of the context a `superRefine` function is given, and the
+    // one of a schema.
     survey.define("addIssue");
+    survey.define("safeParse");
     let mut functions = 0;
     for tables in tables() {
         functions += tables.code.functions.len();
-        survey.library(&tables.code);
+        survey.library_beside(&tables.code, tables.nodes.len());
     }
     let missing = survey.missing();
     assert!(functions > 300, "{functions} functions");

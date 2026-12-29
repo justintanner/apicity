@@ -275,6 +275,11 @@ export type {
 
 export { PayGateError } from "../runtime/core.js";
 export {
+  BytedanceSeedAudio15MediaUrlSchema,
+  BytedanceSeedAudio15OutputFormatSchema,
+  BytedanceSeedAudio15TextToAudioInputSchema,
+  BytedanceSeedAudio15TextToAudioRequestSchema,
+  BytedanceSeedAudio15TextToAudioTaskResultJsonSchema,
   ElevenLabsTextToSpeechV4AudioEffectsSchema,
   ElevenLabsTextToSpeechV4BackgroundNoiseSchema,
   ElevenLabsTextToSpeechV4DialogueSegmentSchema,
@@ -720,6 +725,12 @@ export {
   SunoReplaceSectionCallbackDataSchema,
   SunoReplaceSectionCallbackPayloadSchema,
   SunoReplaceSectionCallbackTrackSchema,
+  SunoSpeechInputSchema,
+  SunoSpeechModelSchema,
+  SunoSpeechRequestSchema,
+  SunoSpeechTaskResultJsonSchema,
+  SunoSpeechTrackSchema,
+  SunoSpeechVocalGenderSchema,
   SunoUploadCallbackDataSchema,
   SunoUploadCallbackPayloadSchema,
   SunoUploadCoverCallbackDataSchema,

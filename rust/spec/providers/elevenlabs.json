@@ -8,6 +8,10 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "xi-api-key",
+  "Content-Type"
+ ],
  "tree": [
   {
    "path": "v1",

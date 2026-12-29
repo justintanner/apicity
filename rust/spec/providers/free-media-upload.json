@@ -8,6 +8,9 @@
  "settingsEnvVars": [],
  "credentialOptional": true,
  "driver": "http",
+ "guardedHeaders": [
+  "Accept"
+ ],
  "tree": [
   {
    "path": "tmpfiles",
@@ -636,7 +639,7 @@
       "path": [
        "bin"
       ],
-      "encode": "raw",
+      "encode": "component",
       "generate": "filebin-bin"
      },
      "filename": {
@@ -644,7 +647,7 @@
       "path": [
        "filename"
       ],
-      "encode": "raw",
+      "encode": "component",
       "default": "upload"
      }
     },

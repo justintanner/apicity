@@ -11,14 +11,15 @@ use serde_json::Value;
 
 use super::answer::Answer;
 use super::body::{self, Payload};
-use super::fault::Failure;
+use super::fault::{local_error, Failure};
 use super::headers::{fetch_headers, HeaderBag};
 use super::js::{self, Js};
 use super::options::{endpoint_for_region, Options};
 use super::sign::{sign_headers, Signable, Signer};
 use super::uri::aws_encode_value;
-use super::url::{Url, UrlError};
+use super::url::{fits_in_host, Url, UrlError};
 use crate::error::Error;
+use crate::guard_headers;
 use crate::request::{Body, PreparedRequest};
 
 /// `config.body`: what a request carries.
@@ -147,13 +148,14 @@ fn bucket_has_dot(bucket: Js) -> Result<bool, Failure> {
     }
 }
 
-/// `shouldUsePathStyle(url, bucket, forcePathStyle)`.
+/// `shouldUsePathStyle(url, bucket, forcePathStyle)`. S3 refuses a wrong name
+/// in the path, and takes an old one with capitals there.
 fn should_use_path_style(
     url: &Url,
     bucket: Js,
     force_path_style: Option<bool>,
 ) -> Result<bool, Failure> {
-    if !js::truthy(bucket) {
+    if !js::truthy(bucket) || !fits_in_host(&js::text(bucket), url.hostname()) {
         return Ok(true);
     }
     if let Some(forced) = force_path_style {
@@ -168,11 +170,22 @@ fn should_use_path_style(
     Ok(!url.hostname().ends_with("amazonaws.com"))
 }
 
-/// Move the bucket into the host name, and return the path without it.
-///
-/// The host setter ignores a name it cannot parse, so a bucket that is not
-/// a valid host label leaves the host as it was while the path still loses
-/// its bucket: the JavaScript does the same.
+/// `checkPath(path)`: refuse a path the URL would resolve to another object,
+/// or to another bucket. To S3 a `..` is a part of the key like any other. A
+/// `.` part of a key is only dropped, and the request goes out.
+fn check_path(path: &str) -> Result<(), Failure> {
+    let mut parts = path.split('/').skip(1);
+    let is_dotted_bucket = matches!(parts.next(), Some("." | ".."));
+    if !is_dotted_bucket && !parts.any(|part| part == "..") {
+        return Ok(());
+    }
+    let message = "S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a \
+                   part of the key, would reach another object";
+    Err(Failure::local(local_error(message, 400)))
+}
+
+/// Move the bucket into the host name, which has room for it, and return the
+/// path without it.
 fn virtual_hosted_path(url: &mut Url, path: &str, bucket: Js) -> Result<String, Failure> {
     let prefix = format!("/{}", aws_encode_value(bucket));
     let hostname = format!("{}.{}", js::text(bucket), url.hostname());
@@ -204,6 +217,7 @@ pub fn build_request_url(
         true => raw_path.to_string(),
         false => format!("/{raw_path}"),
     };
+    check_path(&path)?;
     let pathname = match should_use_path_style(&url, bucket, force_path_style)? {
         true => path,
         false => virtual_hosted_path(&mut url, &path, bucket)?,
@@ -258,24 +272,31 @@ fn signed_headers(
     sign_headers(&signable, &signer)
 }
 
-/// What `fetch(url, init)` checks before it sends, and the request it sends.
+/// What the provider and `fetch(url, init)` check before anything is sent,
+/// and the request that is.
 fn fetch_request(
     method: &str,
     url: &Url,
     headers: &HeaderBag,
     payload: Payload,
 ) -> Result<PreparedRequest, Failure> {
+    let pairs: Vec<(String, String)> = headers
+        .entries()
+        .iter()
+        .map(|(name, value)| (name.clone(), js::text(value.as_ref())))
+        .collect();
+    let written = pairs
+        .iter()
+        .map(|(name, value)| (name.as_str(), value.as_str()));
+    if let Some(message) = guard_headers::refusal(written) {
+        return Err(Failure::type_error(message));
+    }
     if url.has_credentials() {
         return Err(Failure::type_error(format!(
             "Request cannot be constructed from a URL that includes credentials: {}",
             url.href()
         )));
     }
-    let pairs: Vec<(String, String)> = headers
-        .entries()
-        .iter()
-        .map(|(name, value)| (name.clone(), js::text(value.as_ref())))
-        .collect();
     let headers = fetch_headers(&pairs).map_err(|error| Failure::type_error(error.0))?;
     let body = match payload.blob {
         Some(blob) => Body::Bytes(blob),
@@ -466,17 +487,48 @@ mod tests {
     }
 
     #[test]
-    fn a_bucket_the_host_setter_rejects_still_leaves_the_path() {
-        let spaced = json!("zz bucket");
-        assert_eq!(
-            href(AWS, "/zz%20bucket/k", Some(&spaced), None),
-            "https://s3.us-east-1.amazonaws.com/k"
-        );
-        let upper = json!("MyBucket");
-        assert_eq!(
-            href(AWS, "/MyBucket/k", Some(&upper), None),
-            "https://mybucket.s3.us-east-1.amazonaws.com/k"
-        );
+    fn a_bucket_that_is_no_part_of_a_host_stays_in_the_path() {
+        for (bucket, encoded) in [
+            ("zz bucket", "zz%20bucket"),
+            ("MyBucket", "MyBucket"),
+            ("evil.example/x", "evil.example%2Fx"),
+            ("evil.example#", "evil.example%23"),
+        ] {
+            let name = json!(bucket);
+            let path = format!("/{encoded}/k");
+            for forced in [None, Some(false), Some(true)] {
+                assert_eq!(
+                    href(AWS, &path, Some(&name), forced),
+                    format!("https://s3.us-east-1.amazonaws.com/{encoded}/k")
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn dots_that_would_reach_another_object_are_refused() {
+        let refused =
+            "local: S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as \
+                       a part of the key, would reach another object";
+        for (bucket, path) in [
+            ("b", "/b/a/../c"),
+            ("b", "/b/.."),
+            ("b", "/b/../other/k?versionId=v"),
+            (".", "/./k"),
+            ("..", "/../k"),
+        ] {
+            let name = json!(bucket);
+            assert_eq!(href(AWS, path, Some(&name), None), refused, "{path}");
+        }
+        let name = json!("b");
+        for (path, want) in [
+            ("/b/./a.png", "/a.png"),
+            ("/b/a..b/...", "/a..b/..."),
+            ("/b/%2E%2E%2Fx", "/%2E%2E%2Fx"),
+        ] {
+            let url = format!("https://b.s3.us-east-1.amazonaws.com{want}");
+            assert_eq!(href(AWS, path, Some(&name), None), url, "{path}");
+        }
     }
 
     #[test]
@@ -486,12 +538,17 @@ mod tests {
             href(AWS, "/ab/k", Some(&list), None),
             "https://ab.s3.us-east-1.amazonaws.com/k"
         );
-        for bucket in [json!(5), json!(true), json!({"a": 1})] {
+        for bucket in [json!(5), json!(true)] {
             assert_eq!(
                 href(AWS, "/x/k", Some(&bucket), None),
                 "thrown: TypeError: bucket.includes is not a function"
             );
         }
+        // `[object Object]` is no part of a host.
+        assert_eq!(
+            href(AWS, "/x/k", Some(&json!({"a": 1})), None),
+            "https://s3.us-east-1.amazonaws.com/x/k"
+        );
         assert_eq!(
             href(AWS, "/5/k", Some(&json!(5)), Some(true)),
             "https://s3.us-east-1.amazonaws.com/5/k"
@@ -506,7 +563,7 @@ mod tests {
     fn dot_segments_and_second_question_marks_follow_the_url_class() {
         let bucket = json!("b");
         assert_eq!(
-            href(AWS, "/b/a/../c/./d", Some(&bucket), None),
+            href(AWS, "/b/c/./d", Some(&bucket), None),
             "https://b.s3.us-east-1.amazonaws.com/c/d"
         );
         assert_eq!(
@@ -657,6 +714,15 @@ mod tests {
         assert_eq!(
             failure_text(first_request(&east, &bad_name, Some(0))),
             "TypeError: Headers.append: \"x-amz-meta-a b\" is an invalid header name."
+        );
+
+        let mut headers = HeaderBag::new();
+        headers.set_text("x-amz-meta-Note", "one\ntwo");
+        let two_lines = RequestPlan::new("GET", "/".to_string()).headers(headers);
+        assert_eq!(
+            failure_text(first_request(&east, &two_lines, Some(0))),
+            "TypeError: The x-amz-meta-Note header was not sent: its value has a line break or \
+             NUL character inside, which HTTP does not allow"
         );
     }
 

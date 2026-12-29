@@ -204,13 +204,13 @@ function dolthubV2Body(binding, { endpoint }) {
   });
 }
 
-/** dolthub.ts: `const refPath = req.ref ? \`/${req.ref}\` : ""`. */
+/** dolthub.ts: `req.ref ? \`/${encodeURIComponent(req.ref)}\` : ""`. */
 function dolthubSqlRead(binding) {
   if (!binding?.path?.refPath) return null;
   binding.path.refPath = {
     from: "field",
     path: ["ref"],
-    encode: "raw",
+    encode: "component",
     prefix: "/",
   };
   binding.query = [
@@ -473,17 +473,16 @@ function filebinPath(binding) {
   binding.path.bin = {
     from: "field",
     path: ["bin"],
-    encode: "raw",
+    encode: "component",
     generate: "filebin-bin",
   };
-  binding.path.filename.encode = "raw";
   return binding;
 }
 
-/** fal.ts `files.list`: `/serverless/files/list/${params.dir}` when set. */
+/** fal.ts `files.list`: `/serverless/files/list/${escapePath(params.dir)}`. */
 function falFilesList(binding) {
   if (!binding) return null;
-  binding.append = [{ path: ["dir"], encode: "raw" }];
+  binding.append = [{ path: ["dir"], encode: "path" }];
   binding.query = [];
   return binding;
 }
@@ -699,6 +698,40 @@ function kieStreamUpload() {
   };
 }
 
+/**
+ * bach.ts `commit`: `req.files || req.items ? uploadForm(req) : req`, the form
+ * without a Content-Type of the package's own.
+ */
+function bachUpload(binding, { endpoint }) {
+  const each = (name) => ({ name, path: [name], each: true, iterates: true });
+  return {
+    method: "POST",
+    url: endpoint.fullUrl,
+    path: {},
+    query: [],
+    headers: [
+      { name: "authorization", value: "Bearer {credential}" },
+      { name: "content-type", value: "application/json", ifJson: true },
+    ],
+    body: {
+      kind: "multipart",
+      when: { path: ["files"], or: { path: ["items"] } },
+      parts: [
+        each("files"),
+        {
+          name: "items",
+          path: ["items"],
+          when: { path: ["items"] },
+          jsonAlways: true,
+        },
+        each("image_names"),
+        { name: "batch_id", path: ["batch_id"], sendsNull: true },
+      ],
+      otherwise: { kind: "json", from: [] },
+    },
+  };
+}
+
 /** Answers no canned one explains, and the reader that knows them. */
 const READERS = {
   "dropbox POST files.download": "dropbox-download",
@@ -822,6 +855,12 @@ export const HINTS = [
     name: "google-vertex-region",
     match: (endpoint) => VERTEX_CALLS.has(key(endpoint)),
     patch: vertexCall,
+  },
+  {
+    name: "bach-upload",
+    match: (endpoint) =>
+      key(endpoint) === "bach POST api.vdr.batchUpload.commit",
+    patch: bachUpload,
   },
   {
     name: "machgen-upload",

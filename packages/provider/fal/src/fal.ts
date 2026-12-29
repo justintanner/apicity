@@ -1,3 +1,4 @@
+import { checkAddress, guardHeaders } from "./guard-headers";
 import {
   FalAlibabaHappyWanImageToVideoRequest,
   FalAlibabaHappyWanImageToVideoResponse,
@@ -1004,6 +1005,11 @@ import {
 } from "./zod";
 import { attachExamples } from "./example";
 
+/** Escapes each part of a path, such as `fal-ai/flux/dev`, not its slashes. */
+function escapePath(path: string): string {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
 // Helper function to safely handle AbortSignal across different environments
 function attachAbortHandler(
   signal: AbortSignal | undefined,
@@ -1108,7 +1114,7 @@ const providerFetch = new WeakMap<object, typeof fetch>();
 
 export function createFal(opts: FalOptions): FalProvider {
   const baseURL = opts.baseURL ?? "https://api.fal.ai/v1";
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = guardHeaders(opts.fetch ?? fetch);
   const timeout = opts.timeout ?? 30000;
 
   async function makeRequest<T>(
@@ -1422,7 +1428,7 @@ export function createFal(opts: FalOptions): FalProvider {
         }
         return makeRequest<FalDeletePayloadsResponse>(
           "DELETE",
-          `/models/requests/${params.request_id}/payloads`,
+          `/models/requests/${encodeURIComponent(params.request_id)}/payloads`,
           undefined,
           signal,
           headers
@@ -3286,6 +3292,7 @@ export function createFal(opts: FalOptions): FalProvider {
       params: FalStorageUploadCompleteMultipartParams,
       signal?: AbortSignal
     ): Promise<Response> {
+      checkAddress(params.upload_url);
       const upload = new URL(params.upload_url);
       const completeUrl = `${upload.origin}${upload.pathname}/complete${upload.search}`;
       return doFetch(completeUrl, {
@@ -6756,7 +6763,7 @@ export function createFal(opts: FalOptions): FalProvider {
         params: FalQueueSubmitParams,
         signal?: AbortSignal
       ): Promise<FalQueueSubmitResponse> {
-        const { endpoint_id } = params;
+        const endpoint_id = escapePath(params.endpoint_id);
         const headers: Record<string, string> = {};
         if (params.priority) {
           headers["X-Fal-Queue-Priority"] = params.priority;
@@ -6803,14 +6810,15 @@ export function createFal(opts: FalOptions): FalProvider {
       params: FalQueueStatusParams,
       signal?: AbortSignal
     ): Promise<FalQueueStatusResponse> {
-      const { endpoint_id, request_id } = params;
+      const { request_id } = params;
+      const endpoint_id = escapePath(params.endpoint_id);
       const queryParams: Record<string, unknown> = {};
       if (params.logs) {
         queryParams.logs = "1";
       }
       return makeRequest<FalQueueStatusResponse>(
         "GET",
-        `/${endpoint_id}/requests/${request_id}/status`,
+        `/${endpoint_id}/requests/${encodeURIComponent(request_id)}/status`,
         Object.keys(queryParams).length > 0 ? queryParams : undefined,
         signal,
         undefined,
@@ -6825,10 +6833,11 @@ export function createFal(opts: FalOptions): FalProvider {
       params: FalQueueResultParams,
       signal?: AbortSignal
     ): Promise<FalQueueResultResponse> {
-      const { endpoint_id, request_id } = params;
+      const { request_id } = params;
+      const endpoint_id = escapePath(params.endpoint_id);
       return makeRequest<FalQueueResultResponse>(
         "GET",
-        `/${endpoint_id}/requests/${request_id}`,
+        `/${endpoint_id}/requests/${encodeURIComponent(request_id)}`,
         undefined,
         signal,
         undefined,
@@ -6890,7 +6899,7 @@ export function createFal(opts: FalOptions): FalProvider {
         }
         return makeRequest<FalFileItem[]>(
           "GET",
-          `/serverless/files/list/${params.dir}`,
+          `/serverless/files/list/${escapePath(params.dir)}`,
           undefined,
           signal
         );
@@ -6906,7 +6915,7 @@ export function createFal(opts: FalOptions): FalProvider {
         ): Promise<boolean> {
           return makeRequest<boolean>(
             "POST",
-            `/serverless/files/file/url/${params.file}`,
+            `/serverless/files/file/url/${escapePath(params.file)}`,
             { url: params.url },
             signal
           );
@@ -6938,7 +6947,7 @@ export function createFal(opts: FalOptions): FalProvider {
 
           const res = await makeRawRequest(
             "POST",
-            `/serverless/files/file/local/${params.target_path}`,
+            `/serverless/files/file/local/${escapePath(params.target_path)}`,
             formData,
             signal,
             Object.keys(queryParams).length > 0 ? queryParams : undefined
@@ -7073,6 +7082,20 @@ export function createFal(opts: FalOptions): FalProvider {
     );
   };
 
+  // A call named GET must not erase anything, so it sends nothing and names the
+  // call that does.
+  function refuseGetPayloads(): Promise<FalDeletePayloadsResponse> {
+    return Promise.reject(
+      new FalError(
+        "Nothing was sent: fal has no GET for a request's payloads. To erase " +
+          "a request's stored input and output for good, call " +
+          "v1.models.requests.payloads, which sends DELETE.",
+        405,
+        "not_implemented"
+      )
+    );
+  }
+
   const getV1ModelsRequests = {
     // GET https://api.fal.ai/v1/models/requests/by-endpoint
     // Docs: https://docs.fal.ai
@@ -7088,29 +7111,10 @@ export function createFal(opts: FalOptions): FalProvider {
       );
     },
 
-    // GET https://api.fal.ai/v1/models/requests/{param}/payloads
-    // Docs: https://docs.fal.ai
-    payloads: Object.assign(
-      async function payloads(
-        params: FalDeletePayloadsParams,
-        signal?: AbortSignal
-      ): Promise<FalDeletePayloadsResponse> {
-        const headers: Record<string, string> = {};
-        if (params.idempotency_key) {
-          headers["Idempotency-Key"] = params.idempotency_key;
-        }
-        return makeRequest<FalDeletePayloadsResponse>(
-          "DELETE",
-          `/models/requests/${params.request_id}/payloads`,
-          undefined,
-          signal,
-          headers
-        );
-      },
-      {
-        schema: FalDeletePayloadsRequestSchema,
-      }
-    ),
+    // Not an endpoint: fal has only DELETE at this path. This used to send it.
+    payloads: Object.assign(refuseGetPayloads, {
+      schema: FalDeletePayloadsRequestSchema,
+    }),
   };
 
   // GET https://api.fal.ai/v1/models
@@ -7170,14 +7174,15 @@ export function createFal(opts: FalOptions): FalProvider {
       params: FalQueueStatusParams,
       signal?: AbortSignal
     ): Promise<FalQueueStatusResponse> {
-      const { endpoint_id, request_id } = params;
+      const { request_id } = params;
+      const endpoint_id = escapePath(params.endpoint_id);
       const queryParams: Record<string, unknown> = {};
       if (params.logs) {
         queryParams.logs = "1";
       }
       return makeRequest<FalQueueStatusResponse>(
         "GET",
-        `/${endpoint_id}/requests/${request_id}/status`,
+        `/${endpoint_id}/requests/${encodeURIComponent(request_id)}/status`,
         Object.keys(queryParams).length > 0 ? queryParams : undefined,
         signal,
         undefined,
@@ -7192,10 +7197,11 @@ export function createFal(opts: FalOptions): FalProvider {
       params: FalQueueResultParams,
       signal?: AbortSignal
     ): Promise<FalQueueResultResponse> {
-      const { endpoint_id, request_id } = params;
+      const { request_id } = params;
+      const endpoint_id = escapePath(params.endpoint_id);
       return makeRequest<FalQueueResultResponse>(
         "GET",
-        `/${endpoint_id}/requests/${request_id}`,
+        `/${endpoint_id}/requests/${encodeURIComponent(request_id)}`,
         undefined,
         signal,
         undefined,
@@ -7221,7 +7227,7 @@ export function createFal(opts: FalOptions): FalProvider {
       }
       return makeRequest<FalFileItem[]>(
         "GET",
-        `/serverless/files/list/${params.dir}`,
+        `/serverless/files/list/${escapePath(params.dir)}`,
         undefined,
         signal
       );
@@ -7381,7 +7387,7 @@ export function createFal(opts: FalOptions): FalProvider {
         params: FalQueueSubmitParams,
         signal?: AbortSignal
       ): Promise<FalQueueSubmitResponse> {
-        const { endpoint_id } = params;
+        const endpoint_id = escapePath(params.endpoint_id);
         const headers: Record<string, string> = {};
         if (params.priority) {
           headers["X-Fal-Queue-Priority"] = params.priority;
@@ -7433,7 +7439,7 @@ export function createFal(opts: FalOptions): FalProvider {
       ): Promise<boolean> {
         return makeRequest<boolean>(
           "POST",
-          `/serverless/files/file/url/${params.file}`,
+          `/serverless/files/file/url/${escapePath(params.file)}`,
           { url: params.url },
           signal
         );
@@ -7465,7 +7471,7 @@ export function createFal(opts: FalOptions): FalProvider {
 
         const res = await makeRawRequest(
           "POST",
-          `/serverless/files/file/local/${params.target_path}`,
+          `/serverless/files/file/local/${escapePath(params.target_path)}`,
           formData,
           signal,
           Object.keys(queryParams).length > 0 ? queryParams : undefined
@@ -7540,7 +7546,7 @@ export function createFal(opts: FalOptions): FalProvider {
         }
         return makeRequest<FalDeletePayloadsResponse>(
           "DELETE",
-          `/models/requests/${params.request_id}/payloads`,
+          `/models/requests/${encodeURIComponent(params.request_id)}/payloads`,
           undefined,
           signal,
           headers
@@ -7595,7 +7601,7 @@ export function createFal(opts: FalOptions): FalProvider {
     },
   };
 
-  providerFetch.set(storage.upload.initiate, opts.fetch ?? fetch);
+  providerFetch.set(storage.upload.initiate, doFetch);
   return attachExamples({
     // api.fal.ai/v1/* — management API
     v1: aiV1,

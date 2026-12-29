@@ -8,6 +8,9 @@
  "settingsEnvVars": [],
  "credentialOptional": false,
  "driver": "http",
+ "guardedHeaders": [
+  "Authorization"
+ ],
  "readsEnv": true,
  "tree": [
   {
@@ -351,6 +354,10 @@
   },
   {
    "name": "TypeError",
+   "message": "The request was not sent: its address has a \".\" or \"..\" path segment"
+  },
+  {
+   "name": "TypeError",
    "message": "Invalid URL",
    "extra": {
     "code": "ERR_INVALID_URL",
@@ -362,6 +369,7 @@
  "silences": [
   {
    "timeoutMs": 30000,
+   "zeroIsNone": true,
    "lost": {
     "name": "ZaiCodingError",
     "message": "Failed to reach {url}: {reason}",
@@ -375,6 +383,13 @@
    "failed": {
     "name": "ZaiCodingError",
     "message": "HTTP {status}: {statusText}"
+   },
+   "wrapsOwn": true,
+   "yields": true,
+   "stopped": {
+    "name": "ZaiCodingError",
+    "message": "Failed to reach {url}: {reason}",
+    "body": {}
    }
   }
  ],
@@ -451,8 +466,12 @@
      "error": 3
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {
@@ -506,8 +525,12 @@
      "error": 0
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {
@@ -562,8 +585,12 @@
      "error": 0
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {
@@ -618,8 +645,12 @@
      "error": 0
     },
     {
-     "cause": "badBase",
+     "cause": "steppedBase",
      "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
     }
    ],
    "response": {

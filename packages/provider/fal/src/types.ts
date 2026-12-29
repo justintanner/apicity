@@ -2864,6 +2864,19 @@ interface FalModelsRequestsNamespace {
   payloads: FalDeletePayloadsMethod;
 }
 
+interface FalGetV1ModelsRequestsNamespace {
+  byEndpoint(
+    params: FalRequestsParams,
+    signal?: AbortSignal
+  ): Promise<FalRequestsResponse>;
+  /**
+   * @deprecated fal has no GET here, so this rejects and sends nothing. It used
+   * to send DELETE. To erase a request's stored input and output for good, call
+   * `v1.models.requests.payloads`.
+   */
+  payloads: FalDeletePayloadsMethod;
+}
+
 interface FalModelsNamespace {
   (
     params?: FalModelSearchParams,
@@ -4320,7 +4333,7 @@ interface FalGetV1ModelsNamespace {
     params: FalAnalyticsParams,
     signal?: AbortSignal
   ): Promise<FalAnalyticsResponse>;
-  requests: FalModelsRequestsNamespace;
+  requests: FalGetV1ModelsRequestsNamespace;
 }
 
 interface FalGetV1QueueNamespace {

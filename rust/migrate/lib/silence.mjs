@@ -104,14 +104,16 @@ export function installStillTimers() {
   let first = 1;
   globalThis.setTimeout = (fn, delay, ...args) => {
     last += 1;
-    const handle = { id: last, ref: () => handle, unref: () => handle };
-    pending.set(last, { delay, fire: () => fn(...args) });
+    const handle = { ref: () => handle, unref: () => handle };
+    pending.set(handle, { id: last, delay, fire: () => fn(...args) });
     return handle;
   };
-  globalThis.clearTimeout = (handle) => pending.delete(handle?.id);
+  // Not by its number: a client also clears the timer of a stream that was
+  // collected, and that one can be of an earlier installation.
+  globalThis.clearTimeout = (handle) => pending.delete(handle);
   return {
     running: () =>
-      [...pending].map(([id, { delay }]) => ({ id: id - first, delay })),
+      [...pending.values()].map(({ id, delay }) => ({ id: id - first, delay })),
     reset() {
       pending.clear();
       first = last + 1;

@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added recorded tests for `api.vdr.video.v2` with text alone (`t2v`, 5 seconds) and one reference image (`r2v`, 4 seconds). Both tasks reached `TASK_SUCCEEDED`. At 480p, `data.usage.video_output` confirmed the `@apicity/cost` estimates of $0.15 and $0.12 respectively (ac-z7np5j).
+
 - `api.vdr.batchUpload.status(batchId)` (`GET https://api-gen-na.bach.art/api/vdr/batch-upload/status/{batch_id}`) reads the progress of an upload for free. A batch that is `TASK_SUCCEEDED` is finished, but each item of `data.results` has its own `status`, with an `image_url` good for 30 days or an `error_message`. Match results by `index`, because Bach does not sort them. An unknown or expired batch rejects with code 1200 (ac-ocr53o).
 
 - `api.vdr.batchUpload.commit(req)` (`POST https://api-gen-na.bach.art/api/vdr/batch-upload/commit`) uploads images, videos or audio for free and answers with a `batch_id`. `{ upload_type, images }` sends public URLs or Base64 data as JSON. `{ files }` sends `File` or `Blob` objects as a form, with `items` for a list of URLs or Base64 data in the same batch. The request schema checks file extensions, Base64 formats, name counts and the count limits of a batch (ac-k6phks).

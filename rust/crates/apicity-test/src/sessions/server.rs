@@ -139,7 +139,7 @@ fn masked(text: &str) -> String {
 }
 
 /// How long the client gets to read what the server says before it resets the
-/// connection. macOS throws away what nobody has read by then, Linux does not.
+/// connection. macOS throws away what nobody has read by then.
 const TIME_TO_READ: Duration = Duration::from_millis(200);
 
 /// Break the connection off so that the client is told: a reset and no end.

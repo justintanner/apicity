@@ -68,18 +68,33 @@ const INTERFACE_IS_UP: u32 = 1;
 fn is_up(interface: &Path) -> bool {
     let flags = fs::read_to_string(interface.join("flags")).unwrap_or_default();
     let flags = u32::from_str_radix(flags.trim().trim_start_matches("0x"), 16);
-    flags.is_ok_and(|flags| flags & INTERFACE_IS_UP != 0)
+    // Unknown state must never count as a disconnected interface.
+    flags.map_or(true, |flags| flags & INTERFACE_IS_UP != 0)
 }
 
-/// Whether this process has a network of its own without a way out, which
-/// `docker run --network none` gives it: nothing but the loopback is up.
+/// Read names from the process's own network namespace. With `unshare -rn`
+/// the sysfs mount can still list interfaces from the outer namespace.
 fn has_only_loopback() -> bool {
-    let Ok(interfaces) = fs::read_dir("/sys/class/net") else {
+    let Ok(devices) = fs::read_to_string("/proc/self/net/dev") else {
         return false;
     };
-    interfaces
-        .flatten()
-        .all(|interface| interface.file_name() == "lo" || !is_up(&interface.path()))
+    only_loopback_in(&devices, Path::new("/sys/class/net"))
+}
+
+pub fn only_loopback_in(devices: &str, interfaces: &Path) -> bool {
+    let mut found_loopback = false;
+    for line in devices.lines().skip(2) {
+        let Some((name, _)) = line.split_once(':') else {
+            return false;
+        };
+        let name = name.trim();
+        if name == "lo" {
+            found_loopback = true;
+        } else if is_up(&interfaces.join(name)) {
+            return false;
+        }
+    }
+    found_loopback
 }
 
 /// The command prefix that puts a child in the network jail, when there is

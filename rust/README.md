@@ -99,9 +99,15 @@ that Polymarket's package signs with.
 
 No test reaches a provider. The scripts here empty their environment first, so
 no key in your shell gets into a test or a file. The tests that start the
-command lines refuse to run without a network jail, which is `sandbox-exec` on
-macOS and `docker run --network none` elsewhere. The crates' own tests pass on
-macOS and on Linux, both on ARM.
+command lines refuse to run without a network jail. On macOS they use
+`sandbox-exec`. On Linux use `docker run --network none`, or start a network
+namespace with only loopback. From `rust/`, after building the TypeScript
+packages, compile first so Cargo can fetch dependencies outside the jail.
+
+```bash
+cargo test --release -p apicity-cli --no-run
+unshare -rn sh -c 'ip link set lo up && cargo test --release --offline -p apicity-cli'
+```
 
 ## Generate it again
 
@@ -111,6 +117,12 @@ node rust/migrate/wasm.mjs                 # the core and libraries as WebAssemb
 cd rust
 cargo run --release -p apicity-codegen     # bindings/; --check only compares
 ```
+
+Use Node 22.17.1 for migration to match the Unicode tables used to derive the
+spec. Add `--check` to the first command to fail if regeneration changes,
+removes or adds files under `rust/spec`. CI builds the three WebAssembly modules
+on Linux and tests those builds. Their bytes can differ between hosts, so the
+bindings check compares every other file against the committed tree.
 
 Add `--traces` to the first command when recordings were added, and set the
 version in `Cargo.toml` to that of the packages. An endpoint of a usual kind

@@ -41,7 +41,8 @@ function frameOf(data, isBinary) {
 
 /**
  * How long the client gets to read what the server says before it resets the
- * connection. macOS throws away what nobody has read by then, Linux does not.
+ * connection. macOS throws away what nobody has read by then, and Node on
+ * Linux takes a reset that comes along with it for the end.
  */
 const TIME_TO_READ_MS = 200;
 

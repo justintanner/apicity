@@ -1,7 +1,7 @@
 // Derive everything in `rust/spec` from the TypeScript packages again, in the
 // order in which its parts need each other, and say what changed.
 //
-//   node rust/migrate/all.mjs [--traces]
+//   node rust/migrate/all.mjs [--traces] [--check]
 //
 // Run it after `pnpm run build`. `--traces` also runs the integration suite
 // under the tracer (`trace/run.mjs`), which finds out what every recording is
@@ -9,7 +9,8 @@
 // finds, and it needs what they say of the endpoints: when it finds others
 // than before, all of them run once more.
 //
-// Exits 1 when a script fails.
+// Exits 1 when a script fails. With --check, also fail if the regenerated
+// spec differs from HEAD, including new files.
 import "./lib/clean-env.mjs";
 
 import { execFileSync, spawn } from "node:child_process";
@@ -91,7 +92,13 @@ async function take({ script, each }) {
 
 /** The files of `rust/spec` that are not as they were committed. */
 function changedFiles() {
-  const command = ["status", "--porcelain", "--", "rust/spec"];
+  const command = [
+    "status",
+    "--porcelain",
+    "--untracked-files=all",
+    "--",
+    "rust/spec",
+  ];
   const text = execFileSync("git", command, { cwd: REPO, encoding: "utf8" });
   return text.split("\n").filter((line) => line !== "");
 }
@@ -138,4 +145,4 @@ compareVersions();
 const changed = changedFiles();
 console.log(`${changed.length} files of rust/spec differ from the last commit`);
 for (const line of changed) console.log(line);
-process.exit(0);
+process.exit(asked.includes("--check") && changed.length > 0 ? 1 : 0);

@@ -11,6 +11,12 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  GoogleFlowResponse,
+} from "./answers.js";
+export type {
+  GoogleFlowResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -175,7 +181,7 @@ export type GoogleFlowProvider = {
      * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-accounts
      */
     accounts: {
-      (request: V1AccountsRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1AccountsRequest>;
       /** A recorded example. */
@@ -186,7 +192,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-accounts-captcha-providers
        */
       captchaProviders: {
-        (request?: V1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1AccountsCaptchaProvidersRequest>;
         /** A recorded example. */
@@ -198,7 +204,7 @@ export type GoogleFlowProvider = {
      * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-assets-email
      */
     assets: {
-      (request: V1AssetsRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1AssetsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1AssetsRequest>;
     };
@@ -207,7 +213,7 @@ export type GoogleFlowProvider = {
      * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-characters
      */
     characters: {
-      (request: V1CharactersRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1CharactersRequest>;
       /** A recorded example. */
@@ -218,7 +224,7 @@ export type GoogleFlowProvider = {
      * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-voices
      */
     voices: {
-      (request: V1VoicesRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1VoicesRequest>;
       /** A recorded example. */
@@ -229,7 +235,7 @@ export type GoogleFlowProvider = {
      * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-images
      */
     images: {
-      (request: V1ImagesRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1ImagesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1ImagesRequest>;
       /** A recorded example. */
@@ -240,7 +246,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-images-upscale
        */
       upscale: {
-        (request: V1ImagesUpscaleRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1ImagesUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1ImagesUpscaleRequest>;
         /** A recorded example. */
@@ -252,7 +258,7 @@ export type GoogleFlowProvider = {
      * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos
      */
     videos: {
-      (request: V1VideosRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1VideosRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1VideosRequest>;
       /** A recorded example. */
@@ -263,7 +269,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-upscale
        */
       upscale: {
-        (request: V1VideosUpscaleRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VideosUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VideosUpscaleRequest>;
         /** A recorded example. */
@@ -274,7 +280,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-gif
        */
       gif: {
-        (request: V1VideosGifRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VideosGifRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VideosGifRequest>;
         /** A recorded example. */
@@ -285,7 +291,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-extend
        */
       extend: {
-        (request: V1VideosExtendRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VideosExtendRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VideosExtendRequest>;
         /** A recorded example. */
@@ -296,7 +302,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-concatenate
        */
       concatenate: {
-        (request: V1VideosConcatenateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VideosConcatenateRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VideosConcatenateRequest>;
         /** A recorded example. */
@@ -311,7 +317,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-accounts
        */
       accounts: {
-        (request: V1AccountsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1AccountsRequest>;
         /** A recorded example. */
@@ -322,7 +328,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-accounts-captcha-providers
          */
         captchaProviders: {
-          (request?: V1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: V1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1AccountsCaptchaProvidersRequest>;
           /** A recorded example. */
@@ -334,7 +340,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-assets-email
        */
       assets: {
-        (request: V1AssetsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1AssetsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1AssetsRequest>;
       };
@@ -343,7 +349,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-characters
        */
       characters: {
-        (request: V1CharactersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1CharactersRequest>;
         /** A recorded example. */
@@ -354,7 +360,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-voices
        */
       voices: {
-        (request: V1VoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VoicesRequest>;
         /** A recorded example. */
@@ -365,7 +371,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-images
        */
       images: {
-        (request: V1ImagesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1ImagesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1ImagesRequest>;
         /** A recorded example. */
@@ -376,7 +382,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-images-upscale
          */
         upscale: {
-          (request: V1ImagesUpscaleRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1ImagesUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1ImagesUpscaleRequest>;
           /** A recorded example. */
@@ -388,7 +394,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos
        */
       videos: {
-        (request: V1VideosRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VideosRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VideosRequest>;
         /** A recorded example. */
@@ -399,7 +405,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-upscale
          */
         upscale: {
-          (request: V1VideosUpscaleRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VideosUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VideosUpscaleRequest>;
           /** A recorded example. */
@@ -410,7 +416,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-gif
          */
         gif: {
-          (request: V1VideosGifRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VideosGifRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VideosGifRequest>;
           /** A recorded example. */
@@ -421,7 +427,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-extend
          */
         extend: {
-          (request: V1VideosExtendRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VideosExtendRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VideosExtendRequest>;
           /** A recorded example. */
@@ -432,7 +438,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-concatenate
          */
         concatenate: {
-          (request: V1VideosConcatenateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1VideosConcatenateRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1VideosConcatenateRequest>;
           /** A recorded example. */
@@ -448,7 +454,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts
        */
       accounts: {
-        (request?: GetV1AccountsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: GetV1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<GetV1AccountsRequest>;
       } & {
@@ -457,7 +463,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts-email
          */
         retrieve: {
-          (request: GetV1AccountsRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: GetV1AccountsRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1AccountsRetrieveRequest>;
         };
@@ -466,7 +472,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts-captcha-providers
          */
         captchaProviders: {
-          (request?: GetV1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: GetV1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1AccountsCaptchaProvidersRequest>;
         };
@@ -475,7 +481,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-accounts-captcha-stats
          */
         captchaStats: {
-          (request?: GetV1AccountsCaptchaStatsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: GetV1AccountsCaptchaStatsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1AccountsCaptchaStatsRequest>;
           /** A recorded example. */
@@ -488,7 +494,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-assets-mediagenerationid
          */
         retrieve: {
-          (request: GetV1AssetsRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: GetV1AssetsRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1AssetsRetrieveRequest>;
         };
@@ -498,7 +504,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-characters
        */
       characters: {
-        (request: GetV1CharactersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: GetV1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<GetV1CharactersRequest>;
         /** A recorded example. */
@@ -509,7 +515,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-characters-ref
          */
         retrieve: {
-          (request: GetV1CharactersRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: GetV1CharactersRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1CharactersRetrieveRequest>;
         };
@@ -519,7 +525,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-voices
        */
       voices: {
-        (request: GetV1VoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: GetV1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<GetV1VoicesRequest>;
         /** A recorded example. */
@@ -530,7 +536,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-voices-ref
          */
         retrieve: {
-          (request: GetV1VoicesRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: GetV1VoicesRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1VoicesRetrieveRequest>;
         };
@@ -540,7 +546,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-jobs
        */
       jobs: {
-        (request?: GetV1JobsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: GetV1JobsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<GetV1JobsRequest>;
         /** A recorded example. */
@@ -551,7 +557,7 @@ export type GoogleFlowProvider = {
          * @see https://useapi.net/docs/api-google-flow-v1/get-google-flow-jobs-jobid
          */
         retrieve: {
-          (request: GetV1JobsRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: GetV1JobsRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetV1JobsRetrieveRequest>;
         };
@@ -565,7 +571,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/delete-google-flow-accounts-email
        */
       accounts: {
-        (request: DeleteV1AccountsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DeleteV1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DeleteV1AccountsRequest>;
       };
@@ -574,7 +580,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/delete-google-flow-characters-ref
        */
       characters: {
-        (request: DeleteV1CharactersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DeleteV1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DeleteV1CharactersRequest>;
       };
@@ -583,7 +589,7 @@ export type GoogleFlowProvider = {
        * @see https://useapi.net/docs/api-google-flow-v1/delete-google-flow-voices-ref
        */
       voices: {
-        (request: DeleteV1VoicesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DeleteV1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DeleteV1VoicesRequest>;
       };

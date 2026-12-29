@@ -11,6 +11,18 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  FirecrawlCreditUsageResponse,
+  FirecrawlV2ScrapeResponse,
+} from "./answers.js";
+export type {
+  FirecrawlAlexandriaCallError,
+  FirecrawlAlexandriaCallResult,
+  FirecrawlAlexandriaResult,
+  FirecrawlCreditUsage,
+  FirecrawlCreditUsageResponse,
+  FirecrawlV2ScrapeResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -51,7 +63,7 @@ export type FirecrawlProvider = {
      * @see https://docs.firecrawl.dev/api-reference/endpoint/scrape
      */
     scrape: {
-      (request: V2ScrapeRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V2ScrapeRequest, signal?: AbortSignal): Promise<FirecrawlV2ScrapeResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V2ScrapeRequest>;
       /** A recorded example. */
@@ -63,7 +75,7 @@ export type FirecrawlProvider = {
        * @see https://docs.firecrawl.dev/api-reference/endpoint/credit-usage
        */
       creditUsage: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<FirecrawlCreditUsageResponse>;
       };
     };
   };

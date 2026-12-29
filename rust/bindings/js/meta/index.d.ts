@@ -11,6 +11,17 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  MetaContainerStatusResponse,
+  MetaMediaCreateResponse,
+  MetaMediaPublishResponse,
+} from "./answers.js";
+export type {
+  MetaContainerStatusCode,
+  MetaContainerStatusResponse,
+  MetaMediaCreateResponse,
+  MetaMediaPublishResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -50,7 +61,7 @@ export type MetaProvider = {
        * @see https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media/
        */
       media: {
-        (igUserId: string, request: PostV25MediaRequest, signal?: AbortSignal): Promise<Json>;
+        (igUserId: string, request: PostV25MediaRequest, signal?: AbortSignal): Promise<MetaMediaCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV25MediaRequest>;
         /** A recorded example. */
@@ -61,7 +72,7 @@ export type MetaProvider = {
        * @see https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media_publish/
        */
       mediaPublish: {
-        (igUserId: string, request: PostV25MediaPublishRequest, signal?: AbortSignal): Promise<Json>;
+        (igUserId: string, request: PostV25MediaPublishRequest, signal?: AbortSignal): Promise<MetaMediaPublishResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostV25MediaPublishRequest>;
         /** A recorded example. */
@@ -76,7 +87,7 @@ export type MetaProvider = {
        * @see https://developers.facebook.com/docs/instagram-platform/reference/ig-container/
        */
       container: {
-        (containerId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+        (containerId: string, request?: Record<string, unknown>, signal?: AbortSignal): Promise<MetaContainerStatusResponse>;
       };
     };
   };

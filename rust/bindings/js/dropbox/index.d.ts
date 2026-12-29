@@ -11,6 +11,41 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  DropboxCheckUserResponse,
+  DropboxFileMetadata,
+  DropboxFilesCreateFolderV2Response,
+  DropboxFilesDeleteV2Response,
+  DropboxFilesDownloadResponse,
+  DropboxFilesListFolderResponse,
+  DropboxFilesRelocationResponse,
+  DropboxMetadata,
+  DropboxOAuthTokenResponse,
+  DropboxSharingListSharedLinksResponse,
+  DropboxSharingSharedLinkMetadata,
+  DropboxUploadSessionStartResponse,
+  DropboxUsersGetCurrentAccountResponse,
+} from "./answers.js";
+export type {
+  DropboxCheckUserResponse,
+  DropboxDeletedMetadata,
+  DropboxFileMetadata,
+  DropboxFilesCreateFolderV2Response,
+  DropboxFilesDeleteV2Response,
+  DropboxFilesDownloadResponse,
+  DropboxFilesListFolderResponse,
+  DropboxFilesRelocationResponse,
+  DropboxFolderMetadata,
+  DropboxMetadata,
+  DropboxMetadataBase,
+  DropboxName,
+  DropboxOAuthTokenResponse,
+  DropboxSharingListSharedLinksResponse,
+  DropboxSharingSharedLinkMetadata,
+  DropboxTagged,
+  DropboxUploadSessionStartResponse,
+  DropboxUsersGetCurrentAccountResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -130,7 +165,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#oauth2-token
      */
     token: {
-      (request: Oauth2TokenRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: Oauth2TokenRequest, signal?: AbortSignal): Promise<DropboxOAuthTokenResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<Oauth2TokenRequest>;
     };
@@ -141,7 +176,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#check-user
      */
     user: {
-      (request: CheckUserRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: CheckUserRequest, signal?: AbortSignal): Promise<DropboxCheckUserResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<CheckUserRequest>;
       /** A recorded example. */
@@ -154,7 +189,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#users-get_current_account
      */
     getCurrentAccount: {
-      (signal?: AbortSignal): Promise<Json | string>;
+      (signal?: AbortSignal): Promise<DropboxUsersGetCurrentAccountResponse>;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -166,7 +201,7 @@ export type DropboxProvider = {
        * @see https://www.dropbox.com/developers/documentation/http/documentation#files-upload_session-start
        */
       start: {
-        (request: FilesUploadSessionStartRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: FilesUploadSessionStartRequest, signal?: AbortSignal): Promise<DropboxUploadSessionStartResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FilesUploadSessionStartRequest>;
       };
@@ -175,7 +210,7 @@ export type DropboxProvider = {
        * @see https://www.dropbox.com/developers/documentation/http/documentation#files-upload_session-append_v2
        */
       appendV2: {
-        (request: FilesUploadSessionAppendV2Request, signal?: AbortSignal): Promise<Json | string>;
+        (request: FilesUploadSessionAppendV2Request, signal?: AbortSignal): Promise<null>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FilesUploadSessionAppendV2Request>;
       };
@@ -184,7 +219,7 @@ export type DropboxProvider = {
        * @see https://www.dropbox.com/developers/documentation/http/documentation#files-upload_session-finish
        */
       finish: {
-        (request: FilesUploadSessionFinishRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: FilesUploadSessionFinishRequest, signal?: AbortSignal): Promise<DropboxFileMetadata>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<FilesUploadSessionFinishRequest>;
       };
@@ -194,7 +229,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder
      */
     listFolder: {
-      (request: FilesListFolderRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesListFolderRequest, signal?: AbortSignal): Promise<DropboxFilesListFolderResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesListFolderRequest>;
     };
@@ -203,7 +238,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder-continue
      */
     listFolderContinue: {
-      (request: FilesListFolderContinueRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesListFolderContinueRequest, signal?: AbortSignal): Promise<DropboxFilesListFolderResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesListFolderContinueRequest>;
     };
@@ -212,7 +247,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-get_metadata
      */
     getMetadata: {
-      (request: FilesGetMetadataRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesGetMetadataRequest, signal?: AbortSignal): Promise<DropboxMetadata>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesGetMetadataRequest>;
     };
@@ -221,7 +256,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-create_folder_v2
      */
     createFolderV2: {
-      (request: FilesCreateFolderV2Request, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesCreateFolderV2Request, signal?: AbortSignal): Promise<DropboxFilesCreateFolderV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesCreateFolderV2Request>;
     };
@@ -230,7 +265,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-delete_v2
      */
     deleteV2: {
-      (request: FilesDeleteV2Request, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesDeleteV2Request, signal?: AbortSignal): Promise<DropboxFilesDeleteV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesDeleteV2Request>;
     };
@@ -239,7 +274,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-copy_v2
      */
     copyV2: {
-      (request: FilesCopyV2Request, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesCopyV2Request, signal?: AbortSignal): Promise<DropboxFilesRelocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesCopyV2Request>;
     };
@@ -248,7 +283,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-move_v2
      */
     moveV2: {
-      (request: FilesMoveV2Request, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesMoveV2Request, signal?: AbortSignal): Promise<DropboxFilesRelocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesMoveV2Request>;
     };
@@ -257,7 +292,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-upload
      */
     upload: {
-      (request: FilesUploadRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: FilesUploadRequest, signal?: AbortSignal): Promise<DropboxFileMetadata>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesUploadRequest>;
     };
@@ -266,7 +301,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#files-download
      */
     download: {
-      (request: FilesDownloadRequest, signal?: AbortSignal): Promise<Download>;
+      (request: FilesDownloadRequest, signal?: AbortSignal): Promise<DropboxFilesDownloadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<FilesDownloadRequest>;
     };
@@ -277,7 +312,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#sharing-create_shared_link_with_settings
      */
     createSharedLinkWithSettings: {
-      (request: SharingCreateSharedLinkWithSettingsRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request: SharingCreateSharedLinkWithSettingsRequest, signal?: AbortSignal): Promise<DropboxSharingSharedLinkMetadata>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SharingCreateSharedLinkWithSettingsRequest>;
     };
@@ -286,7 +321,7 @@ export type DropboxProvider = {
      * @see https://www.dropbox.com/developers/documentation/http/documentation#sharing-list_shared_links
      */
     listSharedLinks: {
-      (request?: SharingListSharedLinksRequest, signal?: AbortSignal): Promise<Json | string>;
+      (request?: SharingListSharedLinksRequest, signal?: AbortSignal): Promise<DropboxSharingListSharedLinksResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<SharingListSharedLinksRequest>;
     };

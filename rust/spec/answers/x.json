@@ -1,0 +1,27 @@
+{"answers":{
+"GET v2.media.upload":[{"gives":"Promise<XMediaUploadStatusResponse>"}],
+"POST v2.media.upload.append":[{"gives":"Promise<XMediaUploadAppendResponse>"}],
+"POST v2.media.upload.finalize":[{"gives":"Promise<XMediaUploadFinalizeResponse>"}],
+"POST v2.media.upload.initialize":[{"gives":"Promise<XMediaUploadInitializeResponse>"}],
+"GET v2.users.me":[{"gives":"Promise<XUsersMeResponse>"}],
+"POST v2.tweets":[{"gives":"Promise<XTweetCreateResponse>"}],
+"GET v2.tweets":[{"gives":"Promise<XTweetLookupResponse>"}],
+"POST createXOAuth.post.v2.oauth2.token":[{"gives":"Promise<XOAuthTokenResponse>"}]
+},
+"types":{
+"XApiProblem":"export interface XApiProblem {\n  [key: string]: unknown;\n  title?: string;\n  type?: string;\n  detail?: string;\n  status?: number;\n}",
+"XMediaProcessingInfo":"export interface XMediaProcessingInfo {\n  type: string;\n  state: \"pending\" | \"in_progress\" | \"succeeded\" | \"failed\";\n  progress_percent?: number;\n  check_after_secs?: number;\n  error?: {\n    name?: string;\n    message?: string;\n  };\n}",
+"XMediaUploadAppendResponse":"export interface XMediaUploadAppendResponse {\n  data: {\n    expires_at: number;\n  };\n}",
+"XMediaUploadFinalizeResponse":"export type XMediaUploadFinalizeResponse = XMediaUploadInitializeResponse;",
+"XMediaUploadInitializeData":"export interface XMediaUploadInitializeData {\n  id: string;\n  media_key: string;\n  expires_after_secs: number;\n  size: number;\n  processing_info?: XMediaProcessingInfo;\n}",
+"XMediaUploadInitializeResponse":"export interface XMediaUploadInitializeResponse {\n  data: XMediaUploadInitializeData;\n}",
+"XMediaUploadStatusResponse":"export type XMediaUploadStatusResponse = XMediaUploadInitializeResponse;",
+"XOAuthTokenResponse":"export interface XOAuthTokenResponse {\n  access_token: string;\n  refresh_token?: string;\n  expires_in: number;\n  token_type?: string;\n  scope?: string;\n}",
+"XTweet":"export interface XTweet {\n  [key: string]: unknown;\n  id: string;\n  text?: string;\n}",
+"XTweetCreateResponse":"export interface XTweetCreateResponse {\n  data: {\n    id: string;\n    text: string;\n  };\n}",
+"XTweetLookupResponse":"export interface XTweetLookupResponse {\n  data?: XTweet & {\n    author_id?: string;\n    created_at?: string;\n    public_metrics?: Record<string, number>;\n    non_public_metrics?: Record<string, number>;\n    organic_metrics?: Record<string, number>;\n    attachments?: {\n      media_keys?: string[];\n    };\n  };\n  includes?: {\n    media?: Array<{\n      media_key: string;\n      type: string;\n      public_metrics?: Record<string, number>;\n      non_public_metrics?: Record<string, number>;\n      organic_metrics?: Record<string, number>;\n    }>;\n    users?: XUser[];\n  };\n  errors?: XApiProblem[];\n}",
+"XUser":"export interface XUser {\n  [key: string]: unknown;\n  id: string;\n  name: string;\n  username: string;\n}",
+"XUsersMeIncludes":"export interface XUsersMeIncludes {\n  [key: string]: unknown;\n  media?: Array<Record<string, unknown>>;\n  places?: Array<Record<string, unknown>>;\n  polls?: Array<Record<string, unknown>>;\n  topics?: Array<Record<string, unknown>>;\n  tweets?: XTweet[];\n  users?: XUser[];\n}",
+"XUsersMeResponse":"export interface XUsersMeResponse {\n  data: XUser;\n  errors?: XApiProblem[];\n  includes?: XUsersMeIncludes;\n}"
+},
+"inner":[]}

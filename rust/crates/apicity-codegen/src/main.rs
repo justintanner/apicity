@@ -9,6 +9,7 @@
 //! what would be generated. `--wasm` is where cargo put the WebAssembly
 //! modules.
 
+mod answers;
 mod beside;
 mod cost;
 mod dts;
@@ -85,7 +86,11 @@ const RUNTIME_DTS: [(&str, &str); 3] = [
 const CLIENT_RS: &str = include_str!("../templates/client.rs");
 const BINDINGS_CARGO: &str = include_str!("../templates/bindings.Cargo.toml");
 const BINDINGS_RUSTFMT: &str = include_str!("../templates/bindings.rustfmt.toml");
-const JS_TESTS: [(&str, &str); 15] = [
+const JS_TESTS: [(&str, &str); 16] = [
+    (
+        "answers.test.mjs",
+        include_str!("../templates/test/answers.test.mjs"),
+    ),
     ("beside.mjs", include_str!("../templates/test/beside.mjs")),
     ("calls.mjs", include_str!("../templates/test/calls.mjs")),
     ("compare.mjs", include_str!("../templates/test/compare.mjs")),
@@ -289,6 +294,10 @@ fn javascript_files(
         let name = &provider.spec.provider;
         files.add(format!("js/{name}/index.js"), js::index_js(provider));
         files.add(format!("js/{name}/index.d.ts"), dts::index_dts(provider));
+        files.add(
+            format!("js/{name}/answers.d.ts"),
+            answers::answers_dts(provider),
+        );
         files.add(
             format!("js/{name}/provider.js"),
             surface::provider_js(provider),

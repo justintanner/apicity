@@ -11,6 +11,33 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  Flow2ApiChatCompletion,
+  Flow2ApiChatCompletionChunk,
+  Flow2ApiGeminiModel,
+  Flow2ApiGeminiModelList,
+  Flow2ApiGenerateContentResponse,
+  Flow2ApiModelAliasList,
+  Flow2ApiModelList,
+  Flow2ApiStreamGenerateContentChunk,
+} from "./answers.js";
+export type {
+  Flow2ApiCandidate,
+  Flow2ApiChatCompletion,
+  Flow2ApiChatCompletionChunk,
+  Flow2ApiFileData,
+  Flow2ApiGeminiModel,
+  Flow2ApiGeminiModelList,
+  Flow2ApiGenerateContentResponse,
+  Flow2ApiInlineData,
+  Flow2ApiModel,
+  Flow2ApiModelAlias,
+  Flow2ApiModelAliasList,
+  Flow2ApiModelList,
+  Flow2ApiPart,
+  Flow2ApiStreamCandidate,
+  Flow2ApiStreamGenerateContentChunk,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -65,14 +92,14 @@ export type Flow2ApiProvider = {
      * @see https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
      */
     models: {
-      (signal?: AbortSignal): Promise<Json>;
+      (signal?: AbortSignal): Promise<Flow2ApiModelList>;
     } & {
       /**
        * `GET http://localhost:8000/v1/models/aliases`
        * @see https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
        */
       aliases: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<Flow2ApiModelAliasList>;
       };
     };
     chat: {
@@ -81,7 +108,9 @@ export type Flow2ApiProvider = {
        * @see https://github.com/justintanner/flow2api/blob/main/README.md
        */
       completions: {
-        (request: V1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+        (request: V1ChatCompletionsRequest & { stream: true }, signal?: AbortSignal): Promise<AsyncIterable<Flow2ApiChatCompletionChunk>>;
+        (request: V1ChatCompletionsRequest & { stream?: false }, signal?: AbortSignal): Promise<Flow2ApiChatCompletion>;
+        (request: V1ChatCompletionsRequest, signal?: AbortSignal): Promise<Flow2ApiChatCompletion | AsyncIterable<Flow2ApiChatCompletionChunk>>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1ChatCompletionsRequest>;
         /** A recorded example. */
@@ -95,21 +124,21 @@ export type Flow2ApiProvider = {
      * @see https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
      */
     models: {
-      (signal?: AbortSignal): Promise<Json>;
+      (signal?: AbortSignal): Promise<Flow2ApiGeminiModelList>;
     } & {
       /**
        * `GET http://localhost:8000/v1beta/models/{model}`
        * @see https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
        */
       retrieve: {
-        (model: string, signal?: AbortSignal): Promise<Json>;
+        (model: string, signal?: AbortSignal): Promise<Flow2ApiGeminiModel>;
       };
       /**
        * `POST http://localhost:8000/v1beta/models/{model}:generateContent`
        * @see https://github.com/justintanner/flow2api/blob/main/README.md
        */
       generateContent: {
-        (model: string, request: V1betaModelsGenerateContentRequest, signal?: AbortSignal): Promise<Json>;
+        (model: string, request: V1betaModelsGenerateContentRequest, signal?: AbortSignal): Promise<Flow2ApiGenerateContentResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1betaModelsGenerateContentRequest>;
         /** A recorded example. */
@@ -120,7 +149,7 @@ export type Flow2ApiProvider = {
        * @see https://github.com/justintanner/flow2api/blob/main/README.md
        */
       streamGenerateContent: {
-        (model: string, request: V1betaModelsStreamGenerateContentRequest, signal?: AbortSignal): Promise<AsyncIterable<Json>>;
+        (model: string, request: V1betaModelsStreamGenerateContentRequest, signal?: AbortSignal): Promise<AsyncIterable<Flow2ApiStreamGenerateContentChunk>>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1betaModelsStreamGenerateContentRequest>;
         /** A recorded example. */

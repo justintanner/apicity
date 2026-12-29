@@ -1,0 +1,20 @@
+{"answers":{
+"POST api.coding.paas.v4.chat.completions":[{"gives":"Promise<ZaiCodingChatResponse>"}],
+"GET api.monitor.usage.quota.limit":[{"gives":"Promise<ZaiCodingQuotaLimitResponse>"}],
+"GET api.monitor.usage.modelUsage":[{"gives":"Promise<ZaiCodingModelUsageResponse>"}],
+"GET api.monitor.usage.toolUsage":[{"gives":"Promise<ZaiCodingToolUsageResponse>"}]
+},
+"types":{
+"ZaiCodingChatChoice":"export interface ZaiCodingChatChoice {\n  index: number;\n  message: ZaiCodingMessage;\n  finish_reason: string;\n}",
+"ZaiCodingChatResponse":"export interface ZaiCodingChatResponse {\n  id: string;\n  object: string;\n  created: number;\n  model: string;\n  choices: ZaiCodingChatChoice[];\n  usage?: {\n    prompt_tokens: number;\n    completion_tokens: number;\n    total_tokens: number;\n  };\n}",
+"ZaiCodingEnvelope":"/** Response envelope shared by the monitor endpoints. */\n/** Response envelope shared by the monitor endpoints. */\nexport interface ZaiCodingEnvelope<T> {\n  code?: number;\n  msg?: string;\n  success?: boolean;\n  data?: T;\n}",
+"ZaiCodingMessage":"export interface ZaiCodingMessage {\n  role: \"system\" | \"user\" | \"assistant\";\n  content: string;\n}",
+"ZaiCodingModelUsageData":"export interface ZaiCodingModelUsageData {\n  totalUsage?: {\n    totalTokensUsage?: number;\n    totalModelCallCount?: number;\n  };\n  /** Optional per-model rows; left loose since the shape varies by plan. */\n  modelUsageList?: unknown[];\n}",
+"ZaiCodingModelUsageResponse":"export type ZaiCodingModelUsageResponse = ZaiCodingEnvelope<ZaiCodingModelUsageData>;",
+"ZaiCodingQuotaLimitData":"export interface ZaiCodingQuotaLimitData {\n  /** Plan tier, e.g. \"Lite\" / \"Pro\" / \"Max\". */\n  level?: string;\n  limits?: ZaiCodingQuotaLimitItem[];\n}",
+"ZaiCodingQuotaLimitItem":"/** A single quota line item (a token budget, a time window, etc.). */\n/** A single quota line item (a token budget, a time window, etc.). */\nexport interface ZaiCodingQuotaLimitItem {\n  /** Limit type discriminator, e.g. \"TOKENS_LIMIT\" or \"TIME_LIMIT\". */\n  type?: string;\n  /**\n   * Unit code for the limit's window, paired with `number` to describe the\n   * span (e.g. the rolling 5h window and the weekly 1w window). The live API\n   * returns a numeric code; older/string responses are tolerated.\n   */\n  unit?: number | string;\n  /** The window length in `unit`s (e.g. 5 for the 5h window, 1 for the 1w). */\n  number?: number;\n  /** Consumed fraction of the limit, 0–100. */\n  percentage?: number;\n  /** Amount consumed so far in `unit`s. */\n  currentValue?: number;\n  /** Alias some responses use for the consumed amount. */\n  usage?: number;\n  /** Optional per-source breakdown of usage. */\n  usageDetails?: unknown;\n  /** Epoch-ms (or ISO string) when this limit resets. */\n  nextResetTime?: number | string;\n}",
+"ZaiCodingQuotaLimitResponse":"export type ZaiCodingQuotaLimitResponse = ZaiCodingEnvelope<ZaiCodingQuotaLimitData>;",
+"ZaiCodingToolUsageData":"export interface ZaiCodingToolUsageData {\n  totalUsage?: {\n    totalNetworkSearchCount?: number;\n    totalWebReadMcpCount?: number;\n    totalZreadMcpCount?: number;\n  };\n  toolUsageList?: unknown[];\n}",
+"ZaiCodingToolUsageResponse":"export type ZaiCodingToolUsageResponse = ZaiCodingEnvelope<ZaiCodingToolUsageData>;"
+},
+"inner":[]}

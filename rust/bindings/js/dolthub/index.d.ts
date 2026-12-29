@@ -11,6 +11,78 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  DoltHubBranchCreateResponse,
+  DoltHubBranchesListResponse,
+  DoltHubDatabaseCreateResponse,
+  DoltHubForkCreateResponse,
+  DoltHubOperationsGetResponse,
+  DoltHubPullCreateResponse,
+  DoltHubPullGetResponse,
+  DoltHubPullMergeResponse,
+  DoltHubPullsListResponse,
+  DoltHubSqlReadResponse,
+  DoltHubSqlWriteResponse,
+  DoltHubUserGetResponse,
+  DoltHubV2BranchCreateResponse,
+  DoltHubV2BranchesListResponse,
+  DoltHubV2DatabaseCreateResponse,
+  DoltHubV2PullCreateResponse,
+  DoltHubV2PullGetResponse,
+  DoltHubV2PullMergeResponse,
+  DoltHubV2PullsListResponse,
+  DoltHubV2SqlReadResponse,
+  DoltHubV2SqlWriteResponse,
+  DoltHubV2UserGetResponse,
+  DoltHubWritePollResponse,
+} from "./answers.js";
+export type {
+  DoltHubBranch,
+  DoltHubBranchCreateResponse,
+  DoltHubBranchesListResponse,
+  DoltHubDatabaseCreateResponse,
+  DoltHubForkCreateResponse,
+  DoltHubOperation,
+  DoltHubOperationError,
+  DoltHubOperationRef,
+  DoltHubOperationStatus,
+  DoltHubOperationType,
+  DoltHubOperationsGetResponse,
+  DoltHubPullCreateResponse,
+  DoltHubPullGetResponse,
+  DoltHubPullMergeResponse,
+  DoltHubPullRequest,
+  DoltHubPullsListResponse,
+  DoltHubSchemaColumn,
+  DoltHubSqlReadResponse,
+  DoltHubSqlRow,
+  DoltHubSqlWriteResponse,
+  DoltHubUser,
+  DoltHubUserGetResponse,
+  DoltHubV2Branch,
+  DoltHubV2BranchCreateResponse,
+  DoltHubV2BranchesListResponse,
+  DoltHubV2Database,
+  DoltHubV2DatabaseCreateResponse,
+  DoltHubV2DatabaseRef,
+  DoltHubV2Envelope,
+  DoltHubV2Meta,
+  DoltHubV2Pull,
+  DoltHubV2PullBranchRef,
+  DoltHubV2PullCreateResponse,
+  DoltHubV2PullDetail,
+  DoltHubV2PullGetResponse,
+  DoltHubV2PullMergeResponse,
+  DoltHubV2PullsListResponse,
+  DoltHubV2SqlReadColumn,
+  DoltHubV2SqlReadResponse,
+  DoltHubV2SqlRow,
+  DoltHubV2SqlWriteResponse,
+  DoltHubV2User,
+  DoltHubV2UserEmail,
+  DoltHubV2UserGetResponse,
+  DoltHubWritePollResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -111,7 +183,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/sql
        */
       read: {
-        (request: V1alpha1SqlReadRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1SqlReadRequest, signal?: AbortSignal): Promise<DoltHubSqlReadResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1SqlReadRequest>;
       };
@@ -120,7 +192,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/sql
        */
       write: {
-        (request: V1alpha1SqlWriteRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1SqlWriteRequest, signal?: AbortSignal): Promise<DoltHubSqlWriteResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1SqlWriteRequest>;
       };
@@ -129,7 +201,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/sql
        */
       writePoll: {
-        (request: V1alpha1SqlWritePollRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1SqlWritePollRequest, signal?: AbortSignal): Promise<DoltHubWritePollResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1SqlWritePollRequest>;
       };
@@ -140,7 +212,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/database
        */
       create: {
-        (request?: V1alpha1DatabaseCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: V1alpha1DatabaseCreateRequest, signal?: AbortSignal): Promise<DoltHubDatabaseCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1DatabaseCreateRequest>;
       };
@@ -151,7 +223,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/database
        */
       list: {
-        (request: V1alpha1BranchesListRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1BranchesListRequest, signal?: AbortSignal): Promise<DoltHubBranchesListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1BranchesListRequest>;
       };
@@ -160,7 +232,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/database
        */
       create: {
-        (request: V1alpha1BranchesCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1BranchesCreateRequest, signal?: AbortSignal): Promise<DoltHubBranchCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1BranchesCreateRequest>;
       };
@@ -171,7 +243,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/database
        */
       list: {
-        (request: V1alpha1PullsListRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1PullsListRequest, signal?: AbortSignal): Promise<DoltHubPullsListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1PullsListRequest>;
       };
@@ -180,7 +252,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/database
        */
       create: {
-        (request: V1alpha1PullsCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1PullsCreateRequest, signal?: AbortSignal): Promise<DoltHubPullCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1PullsCreateRequest>;
       };
@@ -188,7 +260,7 @@ export type DoltHubProvider = {
        * `GET https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls/{pullId}`
        */
       get: {
-        (request: V1alpha1PullsGetRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1PullsGetRequest, signal?: AbortSignal): Promise<DoltHubPullGetResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1PullsGetRequest>;
       };
@@ -197,7 +269,7 @@ export type DoltHubProvider = {
        * @see https://www.dolthub.com/docs/products/dolthub/api/database
        */
       merge: {
-        (request: V1alpha1PullsMergeRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1alpha1PullsMergeRequest, signal?: AbortSignal): Promise<DoltHubPullMergeResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1alpha1PullsMergeRequest>;
       };
@@ -207,7 +279,7 @@ export type DoltHubProvider = {
        * `GET https://www.dolthub.com/api/v1alpha1/user`
        */
       get: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<DoltHubUserGetResponse>;
       };
     };
   };
@@ -219,7 +291,7 @@ export type DoltHubProvider = {
          * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
          */
         create: {
-          (request: ApiV2DatabasesCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV2DatabasesCreateRequest, signal?: AbortSignal): Promise<DoltHubV2DatabaseCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV2DatabasesCreateRequest>;
         };
@@ -229,14 +301,14 @@ export type DoltHubProvider = {
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           list: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<DoltHubV2BranchesListResponse>;
           };
           /**
            * `POST https://www.dolthub.com/api/v2/databases/{owner}/{database}/branches`
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           create: {
-            (request: ApiV2DatabasesBranchesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV2DatabasesBranchesCreateRequest, signal?: AbortSignal): Promise<DoltHubV2BranchCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV2DatabasesBranchesCreateRequest>;
           };
@@ -247,14 +319,14 @@ export type DoltHubProvider = {
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           list: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<DoltHubV2PullsListResponse>;
           };
           /**
            * `POST https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls`
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           create: {
-            (request: ApiV2DatabasesPullsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV2DatabasesPullsCreateRequest, signal?: AbortSignal): Promise<DoltHubV2PullCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV2DatabasesPullsCreateRequest>;
           };
@@ -263,14 +335,14 @@ export type DoltHubProvider = {
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           get: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<DoltHubV2PullGetResponse>;
           };
           /**
            * `POST https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls/{pullNumber}/merge`
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           merge: {
-            (request: ApiV2DatabasesPullsMergeRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV2DatabasesPullsMergeRequest, signal?: AbortSignal): Promise<DoltHubV2PullMergeResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV2DatabasesPullsMergeRequest>;
           };
@@ -281,7 +353,7 @@ export type DoltHubProvider = {
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           create: {
-            (request: ApiV2DatabasesForksCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV2DatabasesForksCreateRequest, signal?: AbortSignal): Promise<DoltHubForkCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV2DatabasesForksCreateRequest>;
           };
@@ -292,14 +364,14 @@ export type DoltHubProvider = {
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           read: {
-            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+            (request?: Record<string, unknown>, signal?: AbortSignal): Promise<DoltHubV2SqlReadResponse>;
           };
           /**
            * `POST https://www.dolthub.com/api/v2/databases/{owner}/{database}/sql-writes`
            * @see https://www.dolthub.com/docs/products/dolthub/api/v2/database
            */
           write: {
-            (request: ApiV2DatabasesSqlWriteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiV2DatabasesSqlWriteRequest, signal?: AbortSignal): Promise<DoltHubV2SqlWriteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV2DatabasesSqlWriteRequest>;
           };
@@ -311,7 +383,7 @@ export type DoltHubProvider = {
          * @see https://www.dolthub.com/docs/products/dolthub/api/v2/operations
          */
         get: {
-          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<Json>;
+          (request?: Record<string, unknown>, signal?: AbortSignal): Promise<DoltHubOperationsGetResponse>;
         };
       };
       user: {
@@ -320,7 +392,7 @@ export type DoltHubProvider = {
          * @see https://www.dolthub.com/docs/products/dolthub/api/v2/user
          */
         get: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<DoltHubV2UserGetResponse>;
         };
       };
     };

@@ -11,6 +11,25 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  ZaiCodingChatResponse,
+  ZaiCodingModelUsageResponse,
+  ZaiCodingQuotaLimitResponse,
+  ZaiCodingToolUsageResponse,
+} from "./answers.js";
+export type {
+  ZaiCodingChatChoice,
+  ZaiCodingChatResponse,
+  ZaiCodingEnvelope,
+  ZaiCodingMessage,
+  ZaiCodingModelUsageData,
+  ZaiCodingModelUsageResponse,
+  ZaiCodingQuotaLimitData,
+  ZaiCodingQuotaLimitItem,
+  ZaiCodingQuotaLimitResponse,
+  ZaiCodingToolUsageData,
+  ZaiCodingToolUsageResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -61,7 +80,7 @@ export type ZaiCodingProvider = {
                * @see https://docs.z.ai/api-reference/llm/chat-completion
                */
               completions: {
-                (request: PostApiCodingPaasV4ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+                (request: PostApiCodingPaasV4ChatCompletionsRequest, signal?: AbortSignal): Promise<ZaiCodingChatResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiCodingPaasV4ChatCompletionsRequest>;
                 /** A recorded example. */
@@ -83,7 +102,7 @@ export type ZaiCodingProvider = {
              * @see https://docs.z.ai/api-reference/introduction
              */
             limit: {
-              (signal?: AbortSignal): Promise<Json>;
+              (signal?: AbortSignal): Promise<ZaiCodingQuotaLimitResponse>;
             };
           };
           /**
@@ -91,14 +110,14 @@ export type ZaiCodingProvider = {
            * @see https://docs.z.ai/api-reference/introduction
            */
           modelUsage: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ZaiCodingModelUsageResponse>;
           };
           /**
            * `GET https://api.z.ai/api/monitor/usage/tool-usage`
            * @see https://docs.z.ai/api-reference/introduction
            */
           toolUsage: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<ZaiCodingToolUsageResponse>;
           };
         };
       };

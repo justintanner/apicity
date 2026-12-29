@@ -11,6 +11,26 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  MachGenAdapterDeleteResponse,
+  MachGenAdapterList,
+  MachGenAdapterUpload,
+  MachGenGenerateResponse,
+  MachGenTaskBillingResponse,
+  MachGenTaskStatusResponse,
+  MachGenUploadResponse,
+  MachGenUpscaleQuoteResponse,
+} from "./answers.js";
+export type {
+  MachGenAdapterDeleteResponse,
+  MachGenAdapterList,
+  MachGenAdapterUpload,
+  MachGenGenerateResponse,
+  MachGenTaskBillingResponse,
+  MachGenTaskStatusResponse,
+  MachGenUploadResponse,
+  MachGenUpscaleQuoteResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -86,7 +106,7 @@ export type MachGenProvider = {
        * @see https://www.machgen.ai/docs/rest_api/models/h3#upscale-your-own-video-to-2k
        */
       upload: {
-        (request: ApiV0UploadRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV0UploadRequest, signal?: AbortSignal): Promise<MachGenUploadResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV0UploadRequest>;
       };
@@ -95,7 +115,7 @@ export type MachGenProvider = {
        * @see https://www.machgen.ai/docs/rest_api#submit-a-task
        */
       generate: {
-        (request: ApiV0GenerateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiV0GenerateRequest, signal?: AbortSignal): Promise<MachGenGenerateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiV0GenerateRequest>;
         /** A recorded example. */
@@ -106,14 +126,14 @@ export type MachGenProvider = {
        * @see https://www.machgen.ai/docs/reference#taskstatusresponse
        */
       tasks: {
-        (taskId: string, signal?: AbortSignal): Promise<Json>;
+        (taskId: string, signal?: AbortSignal): Promise<MachGenTaskStatusResponse>;
       } & {
         /**
          * `GET https://api.machgen.ai/api/v0/tasks/{taskId}/billing`
          * @see https://www.machgen.ai/docs/rest_api#check-what-a-task-cost
          */
         billing: {
-          (taskId: string, signal?: AbortSignal): Promise<Json>;
+          (taskId: string, signal?: AbortSignal): Promise<MachGenTaskBillingResponse>;
         };
       };
       /**
@@ -128,7 +148,7 @@ export type MachGenProvider = {
          * `POST https://api.machgen.ai/api/v0/upscale/quote`
          */
         quote: {
-          (request: ApiV0UpscaleQuoteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV0UpscaleQuoteRequest, signal?: AbortSignal): Promise<MachGenUpscaleQuoteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV0UpscaleQuoteRequest>;
           /** A recorded example. */
@@ -141,7 +161,7 @@ export type MachGenProvider = {
          * @see https://www.machgen.ai/docs/rest_api/custom-loras#1-reserve
          */
         create: {
-          (request: ApiV0AdaptersCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiV0AdaptersCreateRequest, signal?: AbortSignal): Promise<MachGenAdapterUpload>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiV0AdaptersCreateRequest>;
           /** A recorded example. */
@@ -152,28 +172,28 @@ export type MachGenProvider = {
          * @see https://www.machgen.ai/docs/rest_api/custom-loras#3-commit
          */
         commit: {
-          (adapterId: string, signal?: AbortSignal): Promise<Json>;
+          (adapterId: string, signal?: AbortSignal): Promise<MachGenAdapterUpload>;
         };
         /**
          * `GET https://api.machgen.ai/api/v0/adapters/{adapterId}`
          * @see https://www.machgen.ai/docs/rest_api/custom-loras#manage
          */
         retrieve: {
-          (adapterId: string, signal?: AbortSignal): Promise<Json>;
+          (adapterId: string, signal?: AbortSignal): Promise<MachGenAdapterUpload>;
         };
         /**
          * `GET https://api.machgen.ai/api/v0/adapters`
          * @see https://www.machgen.ai/docs/rest_api/custom-loras#manage
          */
         list: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<MachGenAdapterList>;
         };
         /**
          * `DELETE https://api.machgen.ai/api/v0/adapters/{adapterId}`
          * @see https://www.machgen.ai/docs/rest_api/custom-loras#manage
          */
         del: {
-          (adapterId: string, signal?: AbortSignal): Promise<Json>;
+          (adapterId: string, signal?: AbortSignal): Promise<MachGenAdapterDeleteResponse>;
         };
       };
     };

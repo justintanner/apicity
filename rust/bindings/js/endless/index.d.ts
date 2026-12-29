@@ -11,6 +11,23 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  EndlessTikTokTrendsPublicResponse,
+  EndlessTrendsPublicResponse,
+} from "./answers.js";
+export type {
+  EndlessLongestTrend,
+  EndlessTikTokAuthor,
+  EndlessTikTokHashtag,
+  EndlessTikTokLongestVideo,
+  EndlessTikTokMusic,
+  EndlessTikTokSound,
+  EndlessTikTokTrendsPublicResponse,
+  EndlessTikTokVideo,
+  EndlessTrend,
+  EndlessTrendsPublicResponse,
+  EndlessTrendsTimelineEntry,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -56,7 +73,7 @@ export type EndlessProvider = {
        * @see https://endless.app/docs/api/social/public-tiktok-trends
        */
       public: {
-        (request: SocialTiktokTrendsPublicRequest, signal?: AbortSignal): Promise<Json>;
+        (request: SocialTiktokTrendsPublicRequest, signal?: AbortSignal): Promise<EndlessTikTokTrendsPublicResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<SocialTiktokTrendsPublicRequest>;
         /** A recorded example. */
@@ -69,7 +86,7 @@ export type EndlessProvider = {
        * @see https://endless.app/docs/api/social/public-trends
        */
       public: {
-        (request: SocialTrendsPublicRequest, signal?: AbortSignal): Promise<Json>;
+        (request: SocialTrendsPublicRequest, signal?: AbortSignal): Promise<EndlessTrendsPublicResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<SocialTrendsPublicRequest>;
         /** A recorded example. */

@@ -11,6 +11,16 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  AgnesVideoCreateResponse,
+  AgnesVideoTask,
+} from "./answers.js";
+export type {
+  AgnesVideoCreateResponse,
+  AgnesVideoStatus,
+  AgnesVideoTask,
+  AgnesVideoUsage,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -56,7 +66,7 @@ export type AgnesProvider = {
      * @see https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview
      */
     videos: {
-      (request: V1VideosRequest, signal?: AbortSignal): Promise<Json>;
+      (request: V1VideosRequest, signal?: AbortSignal): Promise<AgnesVideoCreateResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<V1VideosRequest>;
       /** A recorded example. */
@@ -68,7 +78,7 @@ export type AgnesProvider = {
    * @see https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview
    */
   agnesapi: {
-    (request: AgnesapiRequest, signal?: AbortSignal): Promise<Json>;
+    (request: AgnesapiRequest, signal?: AbortSignal): Promise<AgnesVideoTask>;
     /** The request schema: what a call takes, and `safeParse`. */
     readonly schema: RequestSchema<AgnesapiRequest>;
     /** A recorded example. */

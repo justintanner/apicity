@@ -11,6 +11,255 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  DownloadUrlResponse,
+  FluxKontextRecordInfoResponse,
+  GeminiOmniAudioCreateResponse,
+  GeminiOmniCharacterCreateResponse,
+  Gpt4oImageDownloadUrlResponse,
+  Gpt4oImageRecordInfo,
+  KieAnthropicMessagesResponse,
+  KieAnthropicModelsResponse,
+  KieChatResponse,
+  KieClaudeResponse,
+  KieCreditsResponse,
+  KieGemini31ProChatCompletionsResult,
+  KieGemini36FlashOpenaiChatCompletionsResult,
+  KieGemini36FlashStreamGenerateContentResult,
+  KieGemini37FlashOpenaiChatCompletionsResult,
+  KieGemini37FlashStreamGenerateContentResult,
+  KieGemini38FlashOpenaiChatCompletionsResult,
+  KieGemini38FlashStreamGenerateContentResult,
+  KieGemini3ProChatCompletionsResult,
+  KieGemini4ArgonOpenaiChatCompletionsResult,
+  KieGemini4NeonOpenaiChatCompletionsResult,
+  KieGemini4NeonStreamGenerateContentResult,
+  KieGpt52ChatCompletionsResult,
+  KieModelPriceResponse,
+  KieModelSchemaResponse,
+  KieModelSuccessRateResponse,
+  KieModelsResponse,
+  KieOpenAiModelsResponse,
+  KieResponsesResponse,
+  KieResponsesStreamEvent,
+  KieTaskInfo,
+  KieXaiModelsResponse,
+  RunwayRecordDetail,
+  SunoCoverRecordInfoResponse,
+  SunoGeneratePersonaResponse,
+  SunoGetTimestampedLyricsResponse,
+  SunoLyricsRecordInfoResponse,
+  SunoMidiRecordInfoResponse,
+  SunoMp4RecordInfoResponse,
+  SunoRecordInfoResponse,
+  SunoRecoveryRecordInfoResponse,
+  SunoRecoveryResponse,
+  SunoSubmitResponse,
+  SunoVocalRemovalRecordInfoResponse,
+  SunoVoiceCheckVoiceResponse,
+  SunoVoiceRecordInfoResponse,
+  SunoVoiceRegenerateResponse,
+  SunoVoiceValidateInfoResponse,
+  SunoVoiceValidateResponse,
+  SunoWavRecordInfoResponse,
+  TaskResponse,
+  UploadMediaResponse,
+  VeoGet1080pVideoResponse,
+  VeoGet4kVideoResponse,
+  VeoRecordInfoResponse,
+  VeoSubmitResponse,
+} from "./answers.js";
+export type {
+  DownloadUrlResponse,
+  FluxKontextRecordInfoResponse,
+  GeminiOmniAudioCreateData,
+  GeminiOmniAudioCreateResponse,
+  GeminiOmniCharacterCreateResponse,
+  Gpt4oImageDownloadUrlResponse,
+  Gpt4oImageRecordInfo,
+  Gpt4oImageRecordInfoData,
+  Gpt4oImageStatus,
+  KieAnthropicContentBlock,
+  KieAnthropicMessagesResponse,
+  KieAnthropicModel,
+  KieAnthropicModelsResponse,
+  KieAnthropicTextContent,
+  KieAnthropicToolUseContent,
+  KieAnthropicUsage,
+  KieApiEnvelope,
+  KieCatalogModel,
+  KieChatChoice,
+  KieChatResponse,
+  KieChatUsage,
+  KieClaudeContentBlock,
+  KieClaudeResponse,
+  KieClaudeTextContent,
+  KieClaudeToolUseContent,
+  KieClaudeUsage,
+  KieCreditsResponse,
+  KieDataEnvelope,
+  KieGemini31ProChatChoice,
+  KieGemini31ProChatCompletionChunk,
+  KieGemini31ProChatCompletionResponse,
+  KieGemini31ProChatCompletionsResult,
+  KieGemini31ProChatDelta,
+  KieGemini31ProChatMessage,
+  KieGemini31ProChatUsage,
+  KieGemini31ProCompletionTokensDetails,
+  KieGemini36FlashGenerateContentResponse,
+  KieGemini36FlashOpenaiChatChoice,
+  KieGemini36FlashOpenaiChatCompletionChunk,
+  KieGemini36FlashOpenaiChatCompletionResponse,
+  KieGemini36FlashOpenaiChatCompletionsResult,
+  KieGemini36FlashOpenaiChatDelta,
+  KieGemini36FlashOpenaiChatMessage,
+  KieGemini36FlashOpenaiChatUsage,
+  KieGemini36FlashOpenaiCompletionTokensDetails,
+  KieGemini36FlashStreamGenerateContentChunk,
+  KieGemini36FlashStreamGenerateContentResult,
+  KieGemini37FlashGenerateContentResponse,
+  KieGemini37FlashOpenaiChatChoice,
+  KieGemini37FlashOpenaiChatCompletionChunk,
+  KieGemini37FlashOpenaiChatCompletionResponse,
+  KieGemini37FlashOpenaiChatCompletionsResult,
+  KieGemini37FlashOpenaiChatDelta,
+  KieGemini37FlashOpenaiChatMessage,
+  KieGemini37FlashOpenaiChatUsage,
+  KieGemini37FlashOpenaiCompletionTokensDetails,
+  KieGemini37FlashStreamGenerateContentChunk,
+  KieGemini37FlashStreamGenerateContentResult,
+  KieGemini38FlashGenerateContentResponse,
+  KieGemini38FlashOpenaiChatChoice,
+  KieGemini38FlashOpenaiChatCompletionChunk,
+  KieGemini38FlashOpenaiChatCompletionResponse,
+  KieGemini38FlashOpenaiChatCompletionsResult,
+  KieGemini38FlashOpenaiChatDelta,
+  KieGemini38FlashOpenaiChatMessage,
+  KieGemini38FlashOpenaiChatUsage,
+  KieGemini38FlashOpenaiCompletionTokensDetails,
+  KieGemini38FlashStreamGenerateContentChunk,
+  KieGemini38FlashStreamGenerateContentResult,
+  KieGemini3ProChatChoice,
+  KieGemini3ProChatCompletionChunk,
+  KieGemini3ProChatCompletionResponse,
+  KieGemini3ProChatCompletionsResult,
+  KieGemini3ProChatDelta,
+  KieGemini3ProChatMessage,
+  KieGemini3ProChatUsage,
+  KieGemini3ProCompletionTokensDetails,
+  KieGemini4ArgonOpenaiChatChoice,
+  KieGemini4ArgonOpenaiChatCompletionChunk,
+  KieGemini4ArgonOpenaiChatCompletionResponse,
+  KieGemini4ArgonOpenaiChatCompletionsResult,
+  KieGemini4ArgonOpenaiChatDelta,
+  KieGemini4ArgonOpenaiChatMessage,
+  KieGemini4ArgonOpenaiChatUsage,
+  KieGemini4ArgonOpenaiCompletionTokensDetails,
+  KieGemini4NeonGenerateContentResponse,
+  KieGemini4NeonOpenaiChatChoice,
+  KieGemini4NeonOpenaiChatCompletionChunk,
+  KieGemini4NeonOpenaiChatCompletionResponse,
+  KieGemini4NeonOpenaiChatCompletionsResult,
+  KieGemini4NeonOpenaiChatDelta,
+  KieGemini4NeonOpenaiChatMessage,
+  KieGemini4NeonOpenaiChatUsage,
+  KieGemini4NeonOpenaiCompletionTokensDetails,
+  KieGemini4NeonOpenaiPromptTokensDetails,
+  KieGemini4NeonStreamGenerateContentChunk,
+  KieGemini4NeonStreamGenerateContentResult,
+  KieGeminiCandidate,
+  KieGeminiFunctionCall,
+  KieGeminiResponseContent,
+  KieGeminiResponsePart,
+  KieGeminiUsageMetadata,
+  KieGpt52ChatChoice,
+  KieGpt52ChatCompletionChunk,
+  KieGpt52ChatCompletionResponse,
+  KieGpt52ChatCompletionsResult,
+  KieGpt52ChatDelta,
+  KieGpt52ChatMessage,
+  KieGpt52ChatUsage,
+  KieGpt52CompletionTokensDetails,
+  KieModelOpenApiDocument,
+  KieModelPriceData,
+  KieModelPriceResponse,
+  KieModelSchemaData,
+  KieModelSchemaResponse,
+  KieModelSuccessRateData,
+  KieModelSuccessRatePoint,
+  KieModelSuccessRateResponse,
+  KieModelsCatalog,
+  KieModelsResponse,
+  KieOpenAiCodexModel,
+  KieOpenAiCodexReasoningLevel,
+  KieOpenAiModel,
+  KieOpenAiModelsResponse,
+  KieResponsesFunctionCallOutput,
+  KieResponsesOutput,
+  KieResponsesOutputMessage,
+  KieResponsesOutputTextContent,
+  KieResponsesReasoningOutput,
+  KieResponsesResponse,
+  KieResponsesStreamEvent,
+  KieResponsesUsage,
+  KieTaskInfo,
+  KieTaskInfoData,
+  KieXaiModel,
+  KieXaiModelsResponse,
+  RunwayGenerateParam,
+  RunwayRecordDetail,
+  RunwayRecordDetailData,
+  RunwayVideoInfo,
+  SunoAlignedWord,
+  SunoCoverRecordInfoData,
+  SunoCoverRecordInfoResponse,
+  SunoCoverRecordInfoResult,
+  SunoCoverSuccessFlag,
+  SunoGeneratePersonaData,
+  SunoGeneratePersonaResponse,
+  SunoGetTimestampedLyricsData,
+  SunoGetTimestampedLyricsResponse,
+  SunoMidiData,
+  SunoMidiInstrument,
+  SunoMidiNote,
+  SunoMidiRecordInfoData,
+  SunoMidiRecordInfoResponse,
+  SunoMidiSuccessFlag,
+  SunoMp4RecordInfoData,
+  SunoMp4RecordInfoResponse,
+  SunoMp4RecordInfoResult,
+  SunoMp4TaskStatus,
+  SunoRecoveryRecordInfoEntry,
+  SunoRecoveryRecordInfoResponse,
+  SunoRecoveryResponse,
+  SunoVocalRemovalOriginDataItem,
+  SunoVocalRemovalRecordInfoData,
+  SunoVocalRemovalRecordInfoResponse,
+  SunoVocalRemovalRecordInfoResult,
+  SunoVocalRemovalTaskStatus,
+  SunoVoiceCheckVoiceData,
+  SunoVoiceCheckVoiceResponse,
+  SunoVoiceRecordInfoData,
+  SunoVoiceRecordInfoResponse,
+  SunoVoiceRegenerateData,
+  SunoVoiceRegenerateResponse,
+  SunoVoiceTaskStatus,
+  SunoVoiceValidateData,
+  SunoVoiceValidateInfoData,
+  SunoVoiceValidateInfoResponse,
+  SunoVoiceValidateResponse,
+  SunoWavRecordInfoData,
+  SunoWavRecordInfoResponse,
+  SunoWavTaskStatus,
+  TaskResponse,
+  UploadFileData,
+  UploadMediaResponse,
+  VeoGet1080pVideoResponse,
+  VeoGet4kVideoResponse,
+  VeoRecordInfoData,
+  VeoRecordInfoResponse,
+  VeoRecordInfoResult,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -780,7 +1029,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/veo3-api/generate-veo-3-video
              */
             generate: {
-              (request: VeoPostApiV1VeoGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: VeoPostApiV1VeoGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<VeoPostApiV1VeoGenerateRequest>;
               /** A recorded example. */
@@ -791,7 +1040,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/veo3-api/extend-video
              */
             extend: {
-              (request: VeoPostApiV1VeoExtendRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: VeoPostApiV1VeoExtendRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<VeoPostApiV1VeoExtendRequest>;
             };
@@ -800,7 +1049,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/veo3-api/get-veo-3-4k-video
              */
             get4kVideo: {
-              (request: VeoPostApiV1VeoGet4kVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: VeoPostApiV1VeoGet4kVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoGet4kVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<VeoPostApiV1VeoGet4kVideoRequest>;
               readonly responseSchema: RequestSchema<zod.VeoGet4kVideoResponse>;
@@ -818,7 +1067,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/veo3-api/get-veo-3-video-details
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<VeoRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<VeoGetApiV1VeoRecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.VeoRecordInfoResponse>;
@@ -830,7 +1079,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/veo3-api/get-veo-3-1080-p-video
              */
             get1080pVideo: {
-              (request: VeoGetApiV1VeoGet1080pVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: VeoGetApiV1VeoGet1080pVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoGet1080pVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<VeoGetApiV1VeoGet1080pVideoRequest>;
               readonly responseSchema: RequestSchema<zod.VeoGet1080pVideoResponse>;
@@ -849,7 +1098,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/suno-api/generate-music
            */
           generate: {
-            (request: SunoPostApiV1GenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+            (request: SunoPostApiV1GenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<SunoPostApiV1GenerateRequest>;
           } & {
@@ -857,7 +1106,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/generate/extend`
              */
             extend: {
-              (request: SunoPostApiV1GenerateExtendRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateExtendRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateExtendRequest>;
             };
@@ -865,7 +1114,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/generate/upload-cover`
              */
             uploadCover: {
-              (request: SunoPostApiV1GenerateUploadCoverRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateUploadCoverRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateUploadCoverRequest>;
             };
@@ -873,7 +1122,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/generate/upload-extend`
              */
             uploadExtend: {
-              (request: SunoPostApiV1GenerateUploadExtendRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateUploadExtendRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateUploadExtendRequest>;
             };
@@ -882,7 +1131,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/generate-mashup
              */
             mashup: {
-              (request: SunoPostApiV1GenerateMashupRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateMashupRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateMashupRequest>;
             };
@@ -891,7 +1140,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/replace-section
              */
             replaceSection: {
-              (request: SunoPostApiV1GenerateReplaceSectionRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateReplaceSectionRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateReplaceSectionRequest>;
             };
@@ -900,7 +1149,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/generate-sounds
              */
             sounds: {
-              (request: SunoPostApiV1GenerateSoundsRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateSoundsRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateSoundsRequest>;
             };
@@ -909,7 +1158,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/add-instrumental
              */
             addInstrumental: {
-              (request: SunoPostApiV1GenerateAddInstrumentalRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateAddInstrumentalRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateAddInstrumentalRequest>;
             };
@@ -918,7 +1167,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/add-vocals
              */
             addVocals: {
-              (request: SunoPostApiV1GenerateAddVocalsRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateAddVocalsRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateAddVocalsRequest>;
             };
@@ -927,7 +1176,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/generate-persona
              */
             generatePersona: {
-              (request: SunoPostApiV1GenerateGeneratePersonaRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateGeneratePersonaRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoGeneratePersonaResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateGeneratePersonaRequest>;
               readonly responseSchema: RequestSchema<zod.SunoGeneratePersonaResponse>;
@@ -937,7 +1186,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/get-timestamped-lyrics
              */
             getTimestampedLyrics: {
-              (request: SunoPostApiV1GenerateGetTimestampedLyricsRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1GenerateGetTimestampedLyricsRequest, signal?: AbortSignal): Promise<SunoGetTimestampedLyricsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1GenerateGetTimestampedLyricsRequest>;
               readonly responseSchema: RequestSchema<zod.SunoGetTimestampedLyricsResponse>;
@@ -948,7 +1197,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/wav/generate`
              */
             generate: {
-              (request: SunoPostApiV1WavGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1WavGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1WavGenerateRequest>;
             };
@@ -958,7 +1207,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/vocal-removal/generate`
              */
             generate: {
-              (request: SunoPostApiV1VocalRemovalGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1VocalRemovalGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1VocalRemovalGenerateRequest>;
             };
@@ -969,7 +1218,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/suno-voice-generate
              */
             generate: {
-              (request: SunoPostApiV1VoiceGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1VoiceGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1VoiceGenerateRequest>;
             };
@@ -978,7 +1227,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/suno-voice-validate
              */
             validate: {
-              (request: SunoPostApiV1VoiceValidateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1VoiceValidateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoVoiceValidateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1VoiceValidateRequest>;
               readonly responseSchema: RequestSchema<zod.SunoVoiceValidateResponse>;
@@ -988,7 +1237,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/suno-voice-regenerate
              */
             regenerate: {
-              (request: SunoPostApiV1VoiceRegenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1VoiceRegenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoVoiceRegenerateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1VoiceRegenerateRequest>;
               readonly responseSchema: RequestSchema<zod.SunoVoiceRegenerateResponse>;
@@ -998,7 +1247,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/suno-voice-check-voice
              */
             checkVoice: {
-              (request: SunoPostApiV1VoiceCheckVoiceRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1VoiceCheckVoiceRequest, signal?: AbortSignal): Promise<SunoVoiceCheckVoiceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1VoiceCheckVoiceRequest>;
               readonly responseSchema: RequestSchema<zod.SunoVoiceCheckVoiceResponse>;
@@ -1011,7 +1260,7 @@ export type KieProvider = {
                * @see https://docs.kie.ai/suno-api/cover-suno
                */
               generate: {
-                (request: SunoPostApiV1SunoCoverGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+                (request: SunoPostApiV1SunoCoverGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<SunoPostApiV1SunoCoverGenerateRequest>;
               };
@@ -1021,7 +1270,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/recovery-audio
              */
             recovery: {
-              (request: SunoPostApiV1SunoRecoveryRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1SunoRecoveryRequest, signal?: AbortSignal): Promise<SunoRecoveryResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1SunoRecoveryRequest>;
             };
@@ -1031,7 +1280,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/mp4/generate`
              */
             generate: {
-              (request: SunoPostApiV1Mp4GenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1Mp4GenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1Mp4GenerateRequest>;
             };
@@ -1040,7 +1289,7 @@ export type KieProvider = {
            * `POST https://api.kie.ai/api/v1/lyrics`
            */
           lyrics: {
-            (request: SunoPostApiV1LyricsRequest, signal?: AbortSignal): Promise<Json>;
+            (request: SunoPostApiV1LyricsRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<SunoPostApiV1LyricsRequest>;
           };
@@ -1049,7 +1298,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/style/generate`
              */
             generate: {
-              (request: SunoPostApiV1StyleGenerateRequest, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1StyleGenerateRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1StyleGenerateRequest>;
             };
@@ -1059,7 +1308,7 @@ export type KieProvider = {
              * `POST https://api.kie.ai/api/v1/midi/generate`
              */
             generate: {
-              (request: SunoPostApiV1MidiGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: SunoPostApiV1MidiGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoPostApiV1MidiGenerateRequest>;
             };
@@ -1075,7 +1324,7 @@ export type KieProvider = {
              * `GET https://api.kie.ai/api/v1/generate/record-info?taskId={taskId}`
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoRecordInfoResponse>;
             };
           };
           mp4: {
@@ -1084,7 +1333,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/get-music-video-details
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoMp4RecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoGetApiV1Mp4RecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.SunoMp4RecordInfoResponse>;
@@ -1096,7 +1345,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/get-lyrics-details
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoLyricsRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoGetApiV1LyricsRecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.SunoLyricsRecordInfoResponse>;
@@ -1108,7 +1357,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/get-midi-details
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoMidiRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoGetApiV1MidiRecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.SunoMidiRecordInfoResponse>;
@@ -1120,7 +1369,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/get-wav-details
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoWavRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoGetApiV1WavRecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.SunoWavRecordInfoResponse>;
@@ -1132,7 +1381,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/get-vocal-separation-details
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoVocalRemovalRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoGetApiV1VocalRemovalRecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.SunoVocalRemovalRecordInfoResponse>;
@@ -1144,7 +1393,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/suno-voice-record-info
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoVoiceRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoGetApiV1VoiceRecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.SunoVoiceRecordInfoResponse>;
@@ -1154,7 +1403,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/suno-api/suno-voice-validate-info
              */
             validateInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<SunoVoiceValidateInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<SunoGetApiV1VoiceValidateInfoRequest>;
               readonly responseSchema: RequestSchema<zod.SunoVoiceValidateInfoResponse>;
@@ -1167,7 +1416,7 @@ export type KieProvider = {
                * @see https://docs.kie.ai/suno-api/get-cover-suno-details
                */
               recordInfo: {
-                (taskId: string, signal?: AbortSignal): Promise<Json>;
+                (taskId: string, signal?: AbortSignal): Promise<SunoCoverRecordInfoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<SunoGetApiV1SunoCoverRecordInfoRequest>;
                 readonly responseSchema: RequestSchema<zod.SunoCoverRecordInfoResponse>;
@@ -1181,7 +1430,7 @@ export type KieProvider = {
                * @see https://docs.kie.ai/suno-api/recovery-audio
                */
               recordInfo: {
-                (taskId: string, signal?: AbortSignal): Promise<Json>;
+                (taskId: string, signal?: AbortSignal): Promise<SunoRecoveryRecordInfoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<SunoGetApiV1SunoRecoveryRecordInfoRequest>;
                 readonly responseSchema: RequestSchema<zod.SunoRecoveryRecordInfoResponse>;
@@ -1198,7 +1447,7 @@ export type KieProvider = {
      * @see https://docs.kie.ai/market/chat/gpt-5-5
      */
     completions: {
-      (request: ChatCompletionsRequest, signal?: AbortSignal): Promise<Json>;
+      (request: ChatCompletionsRequest, signal?: AbortSignal): Promise<KieChatResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ChatCompletionsRequest>;
     };
@@ -1211,7 +1460,7 @@ export type KieProvider = {
          * @see https://docs.kie.ai/market/claude/claude-sonnet-4-6
          */
         messages: {
-          (request: ClaudePostV1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ClaudePostV1MessagesRequest, signal?: AbortSignal): Promise<KieClaudeResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ClaudePostV1MessagesRequest>;
           /** A recorded example. */
@@ -1230,7 +1479,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/market/gemini/gemini-3-6-flash
              */
             streamGenerateContent: {
-              (request: GeminiPostV1ModelsGemini36FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+              (request: GeminiPostV1ModelsGemini36FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini36FlashStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<GeminiPostV1ModelsGemini36FlashStreamGenerateContentRequest>;
               /** A recorded example. */
@@ -1243,7 +1492,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/market/gemini/gemini-3-7-flash
              */
             streamGenerateContent: {
-              (request: GeminiPostV1ModelsGemini37FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+              (request: GeminiPostV1ModelsGemini37FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini37FlashStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<GeminiPostV1ModelsGemini37FlashStreamGenerateContentRequest>;
               /** A recorded example. */
@@ -1256,7 +1505,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/market/gemini/gemini-3-8-flash
              */
             streamGenerateContent: {
-              (request: GeminiPostV1ModelsGemini38FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+              (request: GeminiPostV1ModelsGemini38FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini38FlashStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<GeminiPostV1ModelsGemini38FlashStreamGenerateContentRequest>;
               /** A recorded example. */
@@ -1269,7 +1518,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/market/gemini/gemini-4-neon
              */
             streamGenerateContent: {
-              (request: GeminiPostV1ModelsGemini4NeonStreamGenerateContentRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+              (request: GeminiPostV1ModelsGemini4NeonStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini4NeonStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<GeminiPostV1ModelsGemini4NeonStreamGenerateContentRequest>;
               /** A recorded example. */
@@ -1289,7 +1538,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/gemini/gemini-3-1-pro
            */
           completions: {
-            (request: Gemini31ProPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gemini31ProPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini31ProChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gemini31ProPostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1308,7 +1557,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/chat/gpt-5-2
            */
           completions: {
-            (request: Gpt52PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gpt52PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGpt52ChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gpt52PostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1327,7 +1576,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/gemini/gemini-3-6-flash-openai
            */
           completions: {
-            (request: Gemini36FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gemini36FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini36FlashOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gemini36FlashOpenaiPostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1346,7 +1595,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/gemini/gemini-3-7-flash-openai
            */
           completions: {
-            (request: Gemini37FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gemini37FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini37FlashOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gemini37FlashOpenaiPostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1365,7 +1614,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/gemini/gemini-3-8-flash-openai
            */
           completions: {
-            (request: Gemini38FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gemini38FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini38FlashOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gemini38FlashOpenaiPostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1384,7 +1633,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/gemini/gemini-4-argon-openai
            */
           completions: {
-            (request: Gemini4ArgonOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gemini4ArgonOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini4ArgonOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gemini4ArgonOpenaiPostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1403,7 +1652,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/gemini/gemini-4-neon-openai
            */
           completions: {
-            (request: Gemini4NeonOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gemini4NeonOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini4NeonOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gemini4NeonOpenaiPostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1422,7 +1671,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/gemini/gemini-3-pro
            */
           completions: {
-            (request: Gemini3ProPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+            (request: Gemini3ProPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini3ProChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<Gemini3ProPostV1ChatCompletionsRequest>;
             /** A recorded example. */
@@ -1440,7 +1689,7 @@ export type KieProvider = {
          * @see https://docs.kie.ai/ai-agent/claude-code
          */
         messages: {
-          (request: PostAnthropicV1MessagesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: PostAnthropicV1MessagesRequest, signal?: AbortSignal): Promise<KieAnthropicMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostAnthropicV1MessagesRequest>;
           /** A recorded example. */
@@ -1455,7 +1704,9 @@ export type KieProvider = {
          * @see https://docs.kie.ai/market/chat/gpt-5-5
          */
         responses: {
-          (request: PostCodexV1ResponsesRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+          (request: PostCodexV1ResponsesRequest & { stream: true }, signal?: AbortSignal): Promise<AsyncIterable<KieResponsesStreamEvent>>;
+          (request: PostCodexV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
+          (request: PostCodexV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostCodexV1ResponsesRequest>;
           /** A recorded example. */
@@ -1470,7 +1721,9 @@ export type KieProvider = {
          * @see https://docs.kie.ai/market/grok/grok-4-7
          */
         responses: {
-          (request: PostGrokV1ResponsesRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+          (request: PostGrokV1ResponsesRequest & { stream: true }, signal?: AbortSignal): Promise<AsyncIterable<KieResponsesStreamEvent>>;
+          (request: PostGrokV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
+          (request: PostGrokV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostGrokV1ResponsesRequest>;
           /** A recorded example. */
@@ -1485,7 +1738,9 @@ export type KieProvider = {
          * @see https://docs.kie.ai/market/kimi/kimi-k3
          */
         responses: {
-          (request: PostOpenaiV1ResponsesRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+          (request: PostOpenaiV1ResponsesRequest & { stream: true }, signal?: AbortSignal): Promise<AsyncIterable<KieResponsesStreamEvent>>;
+          (request: PostOpenaiV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
+          (request: PostOpenaiV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostOpenaiV1ResponsesRequest>;
           /** A recorded example. */
@@ -1500,7 +1755,9 @@ export type KieProvider = {
          * @see https://docs.kie.ai/ai-agent/grok-build
          */
         responses: {
-          (request: PostXaiV1ResponsesRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+          (request: PostXaiV1ResponsesRequest & { stream: true }, signal?: AbortSignal): Promise<AsyncIterable<KieResponsesStreamEvent>>;
+          (request: PostXaiV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
+          (request: PostXaiV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostXaiV1ResponsesRequest>;
           /** A recorded example. */
@@ -1515,7 +1772,9 @@ export type KieProvider = {
          * @see https://docs.kie.ai/market/codex/gpt-codex
          */
         responses: {
-          (request: PostApiV1ResponsesRequest, signal?: AbortSignal): Promise<Json | AsyncIterable<Json>>;
+          (request: PostApiV1ResponsesRequest & { stream: true }, signal?: AbortSignal): Promise<AsyncIterable<KieResponsesStreamEvent>>;
+          (request: PostApiV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
+          (request: PostApiV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<PostApiV1ResponsesRequest>;
           /** A recorded example. */
@@ -1527,7 +1786,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/quickstart
            */
           createTask: {
-            (request: PostApiV1JobsCreateTaskRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+            (request: PostApiV1JobsCreateTaskRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostApiV1JobsCreateTaskRequest>;
             /** A recorded example. */
@@ -1540,7 +1799,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/common-api/download-url
            */
           downloadUrl: {
-            (request: PostApiV1CommonDownloadUrlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: PostApiV1CommonDownloadUrlRequest, signal?: AbortSignal): Promise<DownloadUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostApiV1CommonDownloadUrlRequest>;
           };
@@ -1552,7 +1811,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/market/gemini-omni-audio
              */
             create: {
-              (request: PostApiV1OmniAudioCreateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: PostApiV1OmniAudioCreateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<GeminiOmniAudioCreateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostApiV1OmniAudioCreateRequest>;
               /** A recorded example. */
@@ -1565,7 +1824,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/market/gemini-omni-character
              */
             create: {
-              (request: PostApiV1OmniCharacterCreateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: PostApiV1OmniCharacterCreateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<GeminiOmniCharacterCreateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostApiV1OmniCharacterCreateRequest>;
               readonly responseSchema: RequestSchema<zod.GeminiOmniCharacterCreateResponse>;
@@ -1579,7 +1838,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/flux-kontext-api/generate-or-edit-image
              */
             generate: {
-              (request: PostApiV1FluxKontextGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+              (request: PostApiV1FluxKontextGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<PostApiV1FluxKontextGenerateRequest>;
               /** A recorded example. */
@@ -1593,7 +1852,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/4o-image-api/generate-4-o-image
            */
           generate: {
-            (request: PostApiV1Gpt4oImageGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+            (request: PostApiV1Gpt4oImageGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostApiV1Gpt4oImageGenerateRequest>;
             /** A recorded example. */
@@ -1604,7 +1863,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/4o-image-api/get-4-o-image-download-url
            */
           downloadUrl: {
-            (request: PostApiV1Gpt4oImageDownloadUrlRequest, signal?: AbortSignal): Promise<Json>;
+            (request: PostApiV1Gpt4oImageDownloadUrlRequest, signal?: AbortSignal): Promise<Gpt4oImageDownloadUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostApiV1Gpt4oImageDownloadUrlRequest>;
           };
@@ -1615,7 +1874,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/runway-api/generate-ai-video
            */
           generate: {
-            (request: PostApiV1RunwayGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+            (request: PostApiV1RunwayGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostApiV1RunwayGenerateRequest>;
             /** A recorded example. */
@@ -1626,7 +1885,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/runway-api/extend-ai-video
            */
           extend: {
-            (request: PostApiV1RunwayExtendRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<Json>;
+            (request: PostApiV1RunwayExtendRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<PostApiV1RunwayExtendRequest>;
             /** A recorded example. */
@@ -1639,7 +1898,7 @@ export type KieProvider = {
        * @see https://docs.kie.ai/file-upload-api/upload-file-stream
        */
       fileStreamUpload: {
-        (request: PostApiFileStreamUploadRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostApiFileStreamUploadRequest, signal?: AbortSignal): Promise<UploadMediaResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostApiFileStreamUploadRequest>;
       };
@@ -1648,7 +1907,7 @@ export type KieProvider = {
        * @see https://docs.kie.ai/file-upload-api/upload-file-url
        */
       fileUrlUpload: {
-        (request: PostApiFileUrlUploadRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostApiFileUrlUploadRequest, signal?: AbortSignal): Promise<UploadMediaResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostApiFileUrlUploadRequest>;
         /** A recorded example. */
@@ -1659,7 +1918,7 @@ export type KieProvider = {
        * @see https://docs.kie.ai/file-upload-api/upload-file-base-64
        */
       fileBase64Upload: {
-        (request: PostApiFileBase64UploadRequest, signal?: AbortSignal): Promise<Json>;
+        (request: PostApiFileBase64UploadRequest, signal?: AbortSignal): Promise<UploadMediaResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<PostApiFileBase64UploadRequest>;
         /** A recorded example. */
@@ -1675,7 +1934,7 @@ export type KieProvider = {
          * @see https://docs.kie.ai/ai-agent/claude-code
          */
         models: {
-          (request?: GetAnthropicV1ModelsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: GetAnthropicV1ModelsRequest, signal?: AbortSignal): Promise<KieAnthropicModelsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetAnthropicV1ModelsRequest>;
         };
@@ -1689,7 +1948,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/market/common/get-task-detail
            */
           recordInfo: {
-            (taskId: string, signal?: AbortSignal): Promise<Json>;
+            (taskId: string, signal?: AbortSignal): Promise<KieTaskInfo>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetApiV1JobsRecordInfoRequest>;
             readonly seedance2MiniResponseSchema: RequestSchema<zod.Seedance2MiniRecordInfoResponse>;
@@ -1703,7 +1962,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/4o-image-api/get-4-o-image-details
            */
           recordInfo: {
-            (taskId: string, signal?: AbortSignal): Promise<Json>;
+            (taskId: string, signal?: AbortSignal): Promise<Gpt4oImageRecordInfo>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetApiV1Gpt4oImageRecordInfoRequest>;
             readonly responseSchema: RequestSchema<zod.Gpt4oImageRecordInfoResponse>;
@@ -1715,7 +1974,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/runway-api/get-ai-video-details
            */
           recordDetail: {
-            (taskId: string, signal?: AbortSignal): Promise<Json>;
+            (taskId: string, signal?: AbortSignal): Promise<RunwayRecordDetail>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetApiV1RunwayRecordDetailRequest>;
             readonly responseSchema: RequestSchema<zod.RunwayRecordDetailResponse>;
@@ -1730,7 +1989,7 @@ export type KieProvider = {
              * @see https://docs.kie.ai/flux-kontext-api/get-image-details
              */
             recordInfo: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<FluxKontextRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<GetApiV1FluxKontextRecordInfoRequest>;
               readonly responseSchema: RequestSchema<zod.FluxKontextRecordInfoResponse>;
@@ -1743,7 +2002,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/common-api/get-account-credits
            */
           credit: {
-            (signal?: AbortSignal): Promise<Json>;
+            (signal?: AbortSignal): Promise<KieCreditsResponse>;
           };
         };
         /**
@@ -1751,7 +2010,7 @@ export type KieProvider = {
          * @see https://docs.kie.ai/ai-agent/install-kie-models
          */
         models: {
-          (request?: GetApiV1ModelsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: GetApiV1ModelsRequest, signal?: AbortSignal): Promise<KieModelsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<GetApiV1ModelsRequest>;
           /** A recorded example. */
@@ -1762,7 +2021,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/ai-agent/install-kie-models
            */
           modelSchema: {
-            (model: string, signal?: AbortSignal): Promise<Json>;
+            (model: string, signal?: AbortSignal): Promise<KieModelSchemaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetApiV1ModelsModelSchemaRequest>;
           };
@@ -1771,7 +2030,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/ai-agent/install-kie-models
            */
           price: {
-            (model: string, signal?: AbortSignal): Promise<Json>;
+            (model: string, signal?: AbortSignal): Promise<KieModelPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetApiV1ModelsPriceRequest>;
           };
@@ -1780,7 +2039,7 @@ export type KieProvider = {
            * @see https://docs.kie.ai/ai-agent/install-kie-models
            */
           successRate: {
-            (model: string, signal?: AbortSignal): Promise<Json>;
+            (model: string, signal?: AbortSignal): Promise<KieModelSuccessRateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<GetApiV1ModelsSuccessRateRequest>;
           };
@@ -1794,7 +2053,7 @@ export type KieProvider = {
          * @see https://docs.kie.ai/ai-agent/codex-cli
          */
         models: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<KieOpenAiModelsResponse>;
         };
       };
     };
@@ -1805,7 +2064,7 @@ export type KieProvider = {
          * @see https://docs.kie.ai/ai-agent/grok-build
          */
         models: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<KieXaiModelsResponse>;
         };
       };
     };

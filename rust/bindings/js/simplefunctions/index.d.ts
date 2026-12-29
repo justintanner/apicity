@@ -11,6 +11,62 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  SimpleFunctionsCandlesResponse,
+  SimpleFunctionsDataMarket,
+  SimpleFunctionsHeartbeatResponse,
+  SimpleFunctionsInspectResult,
+  SimpleFunctionsJsonResponse,
+  SimpleFunctionsMarketDetailResponse,
+  SimpleFunctionsMarketHistoryResponse,
+  SimpleFunctionsMarketsResponse,
+  SimpleFunctionsMoversResponse,
+  SimpleFunctionsOrderbookResponse,
+  SimpleFunctionsQueryResponse,
+  SimpleFunctionsSearchResponse,
+  SimpleFunctionsSnapshotResponse,
+  SimpleFunctionsTopicFeedResult,
+  SimpleFunctionsTradesResponse,
+  SimpleFunctionsWorldDeltaResult,
+  SimpleFunctionsWorldResponse,
+} from "./answers.js";
+export type {
+  SimpleFunctionsAction,
+  SimpleFunctionsBookLevel,
+  SimpleFunctionsCandle,
+  SimpleFunctionsCandlesResponse,
+  SimpleFunctionsDataMarket,
+  SimpleFunctionsHeartbeatResponse,
+  SimpleFunctionsInspectResponse,
+  SimpleFunctionsInspectResult,
+  SimpleFunctionsMarketDepthLevel,
+  SimpleFunctionsMarketDepthLevelObject,
+  SimpleFunctionsMarketDetailResponse,
+  SimpleFunctionsMarketHistoryResponse,
+  SimpleFunctionsMarketIndicatorHistoryRow,
+  SimpleFunctionsMarketIndicators,
+  SimpleFunctionsMarketMatch,
+  SimpleFunctionsMarketRegime,
+  SimpleFunctionsMarketRegimeHistoryRow,
+  SimpleFunctionsMarketsResponse,
+  SimpleFunctionsMover,
+  SimpleFunctionsMoversResponse,
+  SimpleFunctionsNextActionsBlock,
+  SimpleFunctionsOrderbookResponse,
+  SimpleFunctionsQueryMeta,
+  SimpleFunctionsQueryResponse,
+  SimpleFunctionsSearchResponse,
+  SimpleFunctionsSnapshotMarket,
+  SimpleFunctionsSnapshotResponse,
+  SimpleFunctionsTopicFeedResponse,
+  SimpleFunctionsTopicFeedResult,
+  SimpleFunctionsTrade,
+  SimpleFunctionsTradesResponse,
+  SimpleFunctionsWorldDeltaResponse,
+  SimpleFunctionsWorldDeltaResult,
+  SimpleFunctionsWorldResponse,
+  SimpleFunctionsWorldSnapshotResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -653,7 +709,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/world-state
        */
       world: {
-        (request?: ApiAgentWorldRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request?: ApiAgentWorldRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAgentWorldRequest>;
         /** A recorded example. */
@@ -664,7 +720,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/world-state
          */
         delta: {
-          (request: ApiAgentWorldDeltaRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: ApiAgentWorldDeltaRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldDeltaResult>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAgentWorldDeltaRequest>;
         };
@@ -682,7 +738,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/world-state
          */
         path: {
-          (request: ApiAgentWorldPathRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: ApiAgentWorldPathRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAgentWorldPathRequest>;
         };
@@ -692,7 +748,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/agent
        */
       inspect: {
-        (request: ApiAgentInspectRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: ApiAgentInspectRequest, signal?: AbortSignal): Promise<SimpleFunctionsInspectResult>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAgentInspectRequest>;
       };
@@ -701,7 +757,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/agent
        */
       feed: {
-        (request: ApiAgentFeedRequest, signal?: AbortSignal): Promise<Json | string>;
+        (request: ApiAgentFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsTopicFeedResult>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAgentFeedRequest>;
       };
@@ -712,7 +768,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/keys
        */
       cli: {
-        (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAuthCliRequest>;
       } & {
@@ -721,7 +777,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         poll: {
-          (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAuthCliPollRequest>;
         };
@@ -730,7 +786,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         complete: {
-          (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAuthCliCompleteRequest>;
         };
@@ -741,7 +797,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/index-regime
      */
     calibration: {
-      (request?: ApiCalibrationRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiCalibrationRequest>;
     };
@@ -750,7 +806,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/reference/daily-data
      */
     changes: {
-      (request?: ApiChangesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiChangesRequest>;
     };
@@ -760,7 +816,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/contract-tools
        */
       tools: {
-        (request?: ApiContractsToolsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiContractsToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiContractsToolsRequest>;
       };
@@ -771,7 +827,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/account
        */
       usage: {
-        (request?: ApiDashboardUsageRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiDashboardUsageRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiDashboardUsageRequest>;
       };
@@ -782,7 +838,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/market-watch
        */
       marketWatchV2: {
-        (request?: ApiDashboard2MarketWatchV2Request, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiDashboard2MarketWatchV2Request, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiDashboard2MarketWatchV2Request>;
       };
@@ -793,7 +849,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/market-watch
            */
           create: {
-            (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsCreateRequest>;
           };
@@ -802,7 +858,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/market-watch
            */
           update: {
-            (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsUpdateRequest>;
           };
@@ -811,7 +867,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/market-watch
            */
           delete: {
-            (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsDeleteRequest>;
           };
@@ -820,7 +876,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/market-watch
            */
           reorder: {
-            (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsReorderRequest>;
           };
@@ -829,7 +885,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/market-watch
            */
           run: {
-            (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsRunRequest>;
           };
@@ -841,7 +897,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/index-regime
      */
     edges: {
-      (request?: ApiEdgesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiEdgesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiEdgesRequest>;
     };
@@ -850,7 +906,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/account
      */
     feed: {
-      (request?: ApiFeedRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiFeedRequest>;
     };
@@ -859,7 +915,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/execution-intents
      */
     intents: {
-      (request?: ApiIntentsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiIntentsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiIntentsRequest>;
     } & {
@@ -868,7 +924,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/execution-intents
        */
       create: {
-        (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiIntentsCreateRequest>;
       };
@@ -877,7 +933,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/execution-intents
        */
       retrieve: {
-        (request: ApiIntentsRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiIntentsRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiIntentsRetrieveRequest>;
       };
@@ -886,7 +942,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/execution-intents
        */
       update: {
-        (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiIntentsUpdateRequest>;
       };
@@ -895,7 +951,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/execution-intents
        */
       delete: {
-        (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiIntentsDeleteRequest>;
       };
@@ -905,7 +961,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/keys
      */
     keys: {
-      (request?: ApiKeysRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiKeysRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiKeysRequest>;
     } & {
@@ -914,7 +970,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/keys
        */
       create: {
-        (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiKeysCreateRequest>;
       };
@@ -923,7 +979,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/keys
        */
       delete: {
-        (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiKeysDeleteRequest>;
       };
@@ -942,7 +998,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/tools
        */
       call: {
-        (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiMcpCallRequest>;
       };
@@ -953,7 +1009,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       state: {
-        (request?: ApiPortfolioStateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioStateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioStateRequest>;
       } & {
@@ -962,7 +1018,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         update: {
-          (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioStateUpdateRequest>;
         };
@@ -972,7 +1028,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       config: {
-        (request?: ApiPortfolioConfigRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioConfigRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioConfigRequest>;
       } & {
@@ -981,7 +1037,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         update: {
-          (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioConfigUpdateRequest>;
         };
@@ -991,7 +1047,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       ticks: {
-        (request?: ApiPortfolioTicksRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioTicksRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioTicksRequest>;
       } & {
@@ -1000,7 +1056,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         retrieve: {
-          (request: ApiPortfolioTicksRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPortfolioTicksRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTicksRetrieveRequest>;
         };
@@ -1009,7 +1065,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         create: {
-          (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTicksCreateRequest>;
         };
@@ -1019,7 +1075,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       trades: {
-        (request?: ApiPortfolioTradesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioTradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioTradesRequest>;
       } & {
@@ -1028,7 +1084,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         retrieve: {
-          (request: ApiPortfolioTradesRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPortfolioTradesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTradesRetrieveRequest>;
         };
@@ -1037,7 +1093,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         create: {
-          (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTradesCreateRequest>;
         };
@@ -1047,7 +1103,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       ledger: {
-        (request?: ApiPortfolioLedgerRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioLedgerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioLedgerRequest>;
       } & {
@@ -1057,7 +1113,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           kalshi: {
-            (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiRequest>;
           } & {
@@ -1066,7 +1122,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/portfolio
              */
             pull: {
-              (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiPullRequest>;
             };
@@ -1076,7 +1132,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           polymarket: {
-            (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioLedgerImportPolymarketRequest>;
           };
@@ -1087,7 +1143,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       fills: {
-        (request?: ApiPortfolioFillsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioFillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioFillsRequest>;
       };
@@ -1096,7 +1152,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       positions: {
-        (request?: ApiPortfolioPositionsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioPositionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioPositionsRequest>;
       };
@@ -1105,7 +1161,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       activity: {
-        (request?: ApiPortfolioActivityRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioActivityRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioActivityRequest>;
       };
@@ -1115,7 +1171,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         daily: {
-          (request?: ApiPortfolioAttributionDailyRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioAttributionDailyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioAttributionDailyRequest>;
         };
@@ -1124,7 +1180,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         grouped: {
-          (request?: ApiPortfolioAttributionGroupedRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioAttributionGroupedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioAttributionGroupedRequest>;
         };
@@ -1134,7 +1190,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       risk: {
-        (request?: ApiPortfolioRiskRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioRiskRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioRiskRequest>;
       };
@@ -1143,7 +1199,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       views: {
-        (request?: ApiPortfolioViewsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioViewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioViewsRequest>;
       } & {
@@ -1152,7 +1208,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         create: {
-          (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioViewsCreateRequest>;
         };
@@ -1161,7 +1217,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         update: {
-          (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioViewsUpdateRequest>;
         };
@@ -1170,7 +1226,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         delete: {
-          (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioViewsDeleteRequest>;
         };
@@ -1180,7 +1236,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       strategy: {
-        (request?: ApiPortfolioStrategyRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioStrategyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioStrategyRequest>;
       } & {
@@ -1189,7 +1245,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         create: {
-          (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioStrategyCreateRequest>;
         };
@@ -1198,7 +1254,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         update: {
-          (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioStrategyUpdateRequest>;
         };
@@ -1207,7 +1263,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         delete: {
-          (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioStrategyDeleteRequest>;
         };
@@ -1218,7 +1274,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         create: {
-          (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioSecretsCreateRequest>;
         };
@@ -1227,7 +1283,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         delete: {
-          (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioSecretsDeleteRequest>;
         };
@@ -1237,7 +1293,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/portfolio
        */
       trigger: {
-        (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPortfolioTriggerRequest>;
       };
@@ -1247,7 +1303,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/tools
      */
     prompt: {
-      (request?: ApiPromptRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiPromptRequest>;
     };
@@ -1277,7 +1333,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/query
        */
       query: {
-        (request: ApiPublicQueryRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicQueryRequest, signal?: AbortSignal): Promise<SimpleFunctionsQueryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicQueryRequest>;
         /** A recorded example. */
@@ -1288,7 +1344,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/market-detail
        */
       market: {
-        (request: ApiPublicMarketRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicMarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketDetailResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicMarketRequest>;
         readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketDetailResponse>;
@@ -1298,7 +1354,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/market-detail
          */
         history: {
-          (request: ApiPublicMarketHistoryRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicMarketHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketHistoryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicMarketHistoryRequest>;
           readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketHistoryResponse>;
@@ -1308,7 +1364,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         candles: {
-          (request: ApiPublicMarketCandlesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicMarketCandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicMarketCandlesRequest>;
         };
@@ -1318,7 +1374,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       markets: {
-        (request?: ApiPublicMarketsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicMarketsRequest>;
       };
@@ -1327,7 +1383,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       newmarkets: {
-        (request?: ApiPublicNewmarketsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicNewmarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicNewmarketsRequest>;
       };
@@ -1336,7 +1392,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       scan: {
-        (request?: ApiPublicScanRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicScanRequest>;
       };
@@ -1345,7 +1401,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       screen: {
-        (request?: ApiPublicScreenRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicScreenRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicScreenRequest>;
       };
@@ -1354,7 +1410,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       screenByTickers: {
-        (request: ApiPublicScreenByTickersRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicScreenByTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicScreenByTickersRequest>;
       };
@@ -1363,7 +1419,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       search: {
-        (request: ApiPublicSearchRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicSearchRequest>;
         /** A recorded example. */
@@ -1374,7 +1430,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       liveTickers: {
-        (request?: ApiPublicLiveTickersRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicLiveTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicLiveTickersRequest>;
       };
@@ -1383,7 +1439,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       marketMicrostructureHistory: {
-        (request: ApiPublicMarketMicrostructureHistoryRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicMarketMicrostructureHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicMarketMicrostructureHistoryRequest>;
       };
@@ -1393,7 +1449,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         pairs: {
-          (request?: ApiPublicCrossVenuePairsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicCrossVenuePairsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicCrossVenuePairsRequest>;
         };
@@ -1402,7 +1458,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         stats: {
-          (request?: ApiPublicCrossVenueStatsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicCrossVenueStatsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicCrossVenueStatsRequest>;
         };
@@ -1412,7 +1468,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/index-regime
        */
       index: {
-        (request?: ApiPublicIndexRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicIndexRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicIndexRequest>;
       } & {
@@ -1421,7 +1477,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/index-regime
          */
         history: {
-          (request?: ApiPublicIndexHistoryRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicIndexHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicIndexHistoryRequest>;
         };
@@ -1432,7 +1488,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/index-regime
          */
         scan: {
-          (request?: ApiPublicRegimeScanRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicRegimeScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicRegimeScanRequest>;
         };
@@ -1442,7 +1498,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       odds: {
-        (request?: ApiPublicOddsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicOddsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicOddsRequest>;
       };
@@ -1460,7 +1516,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/index-regime
        */
       calendar: {
-        (request?: ApiPublicCalendarRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicCalendarRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicCalendarRequest>;
       };
@@ -1469,7 +1525,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       yieldCurves: {
-        (request?: ApiPublicYieldCurvesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicYieldCurvesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicYieldCurvesRequest>;
       } & {
@@ -1478,7 +1534,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         event: {
-          (request: ApiPublicYieldCurvesEventRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicYieldCurvesEventRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicYieldCurvesEventRequest>;
         };
@@ -1488,7 +1544,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       liquidityByTheme: {
-        (request?: ApiPublicLiquidityByThemeRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicLiquidityByThemeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicLiquidityByThemeRequest>;
       };
@@ -1497,7 +1553,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       contagion: {
-        (request?: ApiPublicContagionRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicContagionRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicContagionRequest>;
       };
@@ -1506,7 +1562,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/gov-econ
        */
       queryGov: {
-        (request: ApiPublicQueryGovRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicQueryGovRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicQueryGovRequest>;
       };
@@ -1515,7 +1571,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/gov-econ
        */
       legislation: {
-        (request?: ApiPublicLegislationRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicLegislationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicLegislationRequest>;
       } & {
@@ -1524,7 +1580,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/gov-econ
          */
         byBillId: {
-          (request: ApiPublicLegislationByBillIdRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicLegislationByBillIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicLegislationByBillIdRequest>;
         };
@@ -1535,7 +1591,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         members: {
-          (request?: ApiPublicCongressMembersRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicCongressMembersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicCongressMembersRequest>;
         };
@@ -1544,7 +1600,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         member: {
-          (request: ApiPublicCongressMemberRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicCongressMemberRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicCongressMemberRequest>;
         };
@@ -1554,7 +1610,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/gov-econ
        */
       queryEcon: {
-        (request: ApiPublicQueryEconRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicQueryEconRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicQueryEconRequest>;
       };
@@ -1563,7 +1619,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/gov-econ
        */
       fred: {
-        (request: ApiPublicFredRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicFredRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicFredRequest>;
       };
@@ -1572,7 +1628,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       databento: {
-        (request?: ApiPublicDatabentoRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicDatabentoRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicDatabentoRequest>;
       };
@@ -1581,7 +1637,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       tradMarkets: {
-        (request?: ApiPublicTradMarketsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicTradMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicTradMarketsRequest>;
       };
@@ -1590,7 +1646,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/daily-data
        */
       context: {
-        (request?: ApiPublicContextRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicContextRequest>;
       };
@@ -1599,7 +1655,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/daily-data
        */
       briefing: {
-        (request?: ApiPublicBriefingRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicBriefingRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicBriefingRequest>;
       };
@@ -1608,7 +1664,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       topic: {
-        (request: ApiPublicTopicRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicTopicRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicTopicRequest>;
       };
@@ -1617,7 +1673,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       answer: {
-        (request: ApiPublicAnswerRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicAnswerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicAnswerRequest>;
       };
@@ -1626,7 +1682,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/daily-data
        */
       glossary: {
-        (request?: ApiPublicGlossaryRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicGlossaryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicGlossaryRequest>;
       } & {
@@ -1635,7 +1691,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         entry: {
-          (request: ApiPublicGlossaryEntryRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicGlossaryEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicGlossaryEntryRequest>;
         };
@@ -1645,7 +1701,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       guide: {
-        (request?: ApiPublicGuideRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicGuideRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicGuideRequest>;
       };
@@ -1654,7 +1710,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       highlights: {
-        (request?: ApiPublicHighlightsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicHighlightsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicHighlightsRequest>;
       };
@@ -1663,7 +1719,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       diff: {
-        (request?: ApiPublicDiffRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicDiffRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicDiffRequest>;
       };
@@ -1672,7 +1728,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       discuss: {
-        (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicDiscussRequest>;
       };
@@ -1681,7 +1737,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       skills: {
-        (request?: ApiPublicSkillsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicSkillsRequest>;
       };
@@ -1690,7 +1746,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       skill: {
-        (request: ApiPublicSkillRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicSkillRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicSkillRequest>;
       };
@@ -1699,7 +1755,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/daily-data
        */
       theses: {
-        (request?: ApiPublicThesesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicThesesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicThesesRequest>;
       };
@@ -1708,7 +1764,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/daily-data
        */
       thesis: {
-        (request: ApiPublicThesisRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiPublicThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicThesisRequest>;
       };
@@ -1717,7 +1773,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       opinions: {
-        (request?: ApiPublicOpinionsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicOpinionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicOpinionsRequest>;
       } & {
@@ -1726,7 +1782,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         entry: {
-          (request: ApiPublicOpinionsEntryRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicOpinionsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicOpinionsEntryRequest>;
         };
@@ -1736,7 +1792,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/public-market-data
        */
       technicals: {
-        (request?: ApiPublicTechnicalsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicTechnicalsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicTechnicalsRequest>;
       } & {
@@ -1745,7 +1801,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         entry: {
-          (request: ApiPublicTechnicalsEntryRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicTechnicalsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicTechnicalsEntryRequest>;
         };
@@ -1755,7 +1811,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/daily-data
        */
       ideas: {
-        (request?: ApiPublicIdeasRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicIdeasRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicIdeasRequest>;
       } & {
@@ -1764,7 +1820,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         byId: {
-          (request: ApiPublicIdeasByIdRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicIdeasByIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicIdeasByIdRequest>;
         };
@@ -1774,7 +1830,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/index-regime
        */
       calibration: {
-        (request?: ApiPublicCalibrationRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPublicCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPublicCalibrationRequest>;
       };
@@ -1785,7 +1841,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/execution-intents
        */
       exec: {
-        (request?: ApiRuntimeExecRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiRuntimeExecRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiRuntimeExecRequest>;
       } & {
@@ -1794,7 +1850,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         trigger: {
-          (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiRuntimeExecTriggerRequest>;
         };
@@ -1805,7 +1861,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/keys
      */
     signup: {
-      (request?: ApiSignupRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiSignupRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiSignupRequest>;
     };
@@ -1814,7 +1870,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/tools
      */
     skills: {
-      (request?: ApiSkillsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiSkillsRequest>;
     };
@@ -1823,7 +1879,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/thesis
      */
     thesis: {
-      (request?: ApiThesisRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiThesisRequest>;
     } & {
@@ -1832,7 +1888,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       create: {
-        (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisCreateRequest>;
       };
@@ -1841,7 +1897,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       retrieve: {
-        (request: ApiThesisRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisRetrieveRequest>;
       };
@@ -1850,7 +1906,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       update: {
-        (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisUpdateRequest>;
       };
@@ -1859,7 +1915,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       delete: {
-        (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisDeleteRequest>;
       };
@@ -1868,7 +1924,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       byTicker: {
-        (request: ApiThesisByTickerRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisByTickerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisByTickerRequest>;
       };
@@ -1877,7 +1933,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       signal: {
-        (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisSignalRequest>;
       };
@@ -1886,7 +1942,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       evaluate: {
-        (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisEvaluateRequest>;
       };
@@ -1895,7 +1951,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       augment: {
-        (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisAugmentRequest>;
       };
@@ -1904,7 +1960,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       nodes: {
-        (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisNodesRequest>;
       };
@@ -1913,7 +1969,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       fork: {
-        (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisForkRequest>;
       };
@@ -1922,7 +1978,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       whatif: {
-        (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisWhatifRequest>;
       };
@@ -1931,7 +1987,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       context: {
-        (request: ApiThesisContextRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisContextRequest>;
       };
@@ -1940,7 +1996,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       changes: {
-        (request: ApiThesisChangesRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisChangesRequest>;
       };
@@ -1949,7 +2005,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       prompt: {
-        (request: ApiThesisPromptRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisPromptRequest>;
       };
@@ -1958,7 +2014,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       evaluations: {
-        (request: ApiThesisEvaluationsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisEvaluationsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisEvaluationsRequest>;
       };
@@ -1968,7 +2024,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         get: {
-          (request: ApiThesisHeartbeatGetRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisHeartbeatGetRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisHeartbeatGetRequest>;
         };
@@ -1977,7 +2033,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         update: {
-          (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisHeartbeatUpdateRequest>;
         };
@@ -1988,7 +2044,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         list: {
-          (request: ApiThesisPositionsListRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisPositionsListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisPositionsListRequest>;
         };
@@ -1997,7 +2053,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         create: {
-          (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisPositionsCreateRequest>;
         };
@@ -2006,7 +2062,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         update: {
-          (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisPositionsUpdateRequest>;
         };
@@ -2015,7 +2071,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         delete: {
-          (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisPositionsDeleteRequest>;
         };
@@ -2026,7 +2082,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         list: {
-          (request: ApiThesisStrategiesListRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisStrategiesListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisStrategiesListRequest>;
         };
@@ -2035,7 +2091,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         create: {
-          (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisStrategiesCreateRequest>;
         };
@@ -2044,7 +2100,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         update: {
-          (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisStrategiesUpdateRequest>;
         };
@@ -2053,7 +2109,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         delete: {
-          (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisStrategiesDeleteRequest>;
         };
@@ -2063,7 +2119,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       publish: {
-        (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisPublishRequest>;
       };
@@ -2072,7 +2128,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       unpublish: {
-        (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisUnpublishRequest>;
       };
@@ -2082,7 +2138,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         list: {
-          (request: ApiThesisVideosListRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisVideosListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisVideosListRequest>;
         };
@@ -2091,7 +2147,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         create: {
-          (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisVideosCreateRequest>;
         };
@@ -2101,7 +2157,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       videoData: {
-        (request: ApiThesisVideoDataRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiThesisVideoDataRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisVideoDataRequest>;
       };
@@ -2111,7 +2167,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/tools
      */
     tools: {
-      (request?: ApiToolsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiToolsRequest>;
     };
@@ -2120,7 +2176,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
      */
     watch: {
-      (request?: ApiWatchRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiWatchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiWatchRequest>;
     } & {
@@ -2129,7 +2185,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       create: {
-        (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWatchCreateRequest>;
       };
@@ -2138,7 +2194,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       identify: {
-        (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWatchIdentifyRequest>;
       };
@@ -2147,7 +2203,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       retrieve: {
-        (request: ApiWatchRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiWatchRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWatchRetrieveRequest>;
       };
@@ -2156,7 +2212,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       update: {
-        (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWatchUpdateRequest>;
       };
@@ -2165,7 +2221,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       delete: {
-        (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWatchDeleteRequest>;
       };
@@ -2174,7 +2230,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       refresh: {
-        (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWatchRefreshRequest>;
       };
@@ -2184,7 +2240,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
      */
     alertRules: {
-      (request?: ApiAlertRulesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiAlertRulesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiAlertRulesRequest>;
     } & {
@@ -2193,7 +2249,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       create: {
-        (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAlertRulesCreateRequest>;
       };
@@ -2202,7 +2258,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       retrieve: {
-        (request: ApiAlertRulesRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiAlertRulesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAlertRulesRetrieveRequest>;
       };
@@ -2211,7 +2267,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       update: {
-        (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAlertRulesUpdateRequest>;
       };
@@ -2220,7 +2276,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       delete: {
-        (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAlertRulesDeleteRequest>;
       };
@@ -2229,7 +2285,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       test: {
-        (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAlertRulesTestRequest>;
       };
@@ -2239,7 +2295,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
      */
     webhookEndpoints: {
-      (request?: ApiWebhookEndpointsRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiWebhookEndpointsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiWebhookEndpointsRequest>;
     } & {
@@ -2248,7 +2304,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       create: {
-        (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWebhookEndpointsCreateRequest>;
       };
@@ -2257,7 +2313,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       update: {
-        (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWebhookEndpointsUpdateRequest>;
       };
@@ -2266,7 +2322,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       delete: {
-        (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWebhookEndpointsDeleteRequest>;
       };
@@ -2275,7 +2331,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       test: {
-        (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<Json>;
+        (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWebhookEndpointsTestRequest>;
       };
@@ -2285,7 +2341,7 @@ export type SimpleFunctionsProvider = {
      * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
      */
     alertDeliveries: {
-      (request?: ApiAlertDeliveriesRequest, signal?: AbortSignal): Promise<Json>;
+      (request?: ApiAlertDeliveriesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
       readonly schema: RequestSchema<ApiAlertDeliveriesRequest>;
     };
@@ -2295,7 +2351,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/inventory/surface-map
        */
       search: {
-        (request?: ApiXSearchRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiXSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiXSearchRequest>;
       };
@@ -2304,7 +2360,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/inventory/surface-map
        */
       volume: {
-        (request?: ApiXVolumeRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiXVolumeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiXVolumeRequest>;
       };
@@ -2313,7 +2369,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/inventory/surface-map
        */
       news: {
-        (request?: ApiXNewsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiXNewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiXNewsRequest>;
       };
@@ -2322,7 +2378,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/inventory/surface-map
        */
       account: {
-        (request?: ApiXAccountRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiXAccountRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiXAccountRequest>;
       };
@@ -2335,7 +2391,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       heartbeat: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<SimpleFunctionsHeartbeatResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1HeartbeatRequest>;
       };
@@ -2344,7 +2400,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       markets: {
-        (request?: DataV1MarketsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: DataV1MarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1MarketsRequest>;
       } & {
@@ -2353,7 +2409,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         featured: {
-          (request?: DataV1MarketsFeaturedRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: DataV1MarketsFeaturedRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1MarketsFeaturedRequest>;
         };
@@ -2362,7 +2418,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         retrieve: {
-          (ticker: string, signal?: AbortSignal): Promise<Json>;
+          (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsDataMarket>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1MarketsRetrieveRequest>;
         };
@@ -2372,7 +2428,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       search: {
-        (request: DataV1SearchRequest, signal?: AbortSignal): Promise<Json>;
+        (request: DataV1SearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1SearchRequest>;
         /** A recorded example. */
@@ -2383,7 +2439,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       snapshot: {
-        (signal?: AbortSignal): Promise<Json>;
+        (signal?: AbortSignal): Promise<SimpleFunctionsSnapshotResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1SnapshotRequest>;
       };
@@ -2392,7 +2448,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       movers: {
-        (request?: DataV1MoversRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: DataV1MoversRequest, signal?: AbortSignal): Promise<SimpleFunctionsMoversResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1MoversRequest>;
       };
@@ -2401,7 +2457,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       orderbook: {
-        (ticker: string, signal?: AbortSignal): Promise<Json>;
+        (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsOrderbookResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1OrderbookRequest>;
       };
@@ -2410,7 +2466,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       candles: {
-        (ticker: string, request?: DataV1CandlesRequest, signal?: AbortSignal): Promise<Json>;
+        (ticker: string, request?: DataV1CandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsCandlesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1CandlesRequest>;
       };
@@ -2419,7 +2475,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/realtime-data
        */
       trades: {
-        (ticker: string, request?: DataV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+        (ticker: string, request?: DataV1TradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<DataV1TradesRequest>;
       };
@@ -2433,7 +2489,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/world-state
          */
         world: {
-          (request?: ApiAgentWorldRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request?: ApiAgentWorldRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAgentWorldRequest>;
           /** A recorded example. */
@@ -2444,7 +2500,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/world-state
            */
           delta: {
-            (request: ApiAgentWorldDeltaRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: ApiAgentWorldDeltaRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldDeltaResult>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiAgentWorldDeltaRequest>;
           };
@@ -2462,7 +2518,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/world-state
            */
           path: {
-            (request: ApiAgentWorldPathRequest, signal?: AbortSignal): Promise<Json | string>;
+            (request: ApiAgentWorldPathRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiAgentWorldPathRequest>;
           };
@@ -2472,7 +2528,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/agent
          */
         inspect: {
-          (request: ApiAgentInspectRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: ApiAgentInspectRequest, signal?: AbortSignal): Promise<SimpleFunctionsInspectResult>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAgentInspectRequest>;
         };
@@ -2481,7 +2537,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/agent
          */
         feed: {
-          (request: ApiAgentFeedRequest, signal?: AbortSignal): Promise<Json | string>;
+          (request: ApiAgentFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsTopicFeedResult>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAgentFeedRequest>;
         };
@@ -2492,7 +2548,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         cli: {
-          (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAuthCliRequest>;
         } & {
@@ -2501,7 +2557,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/keys
            */
           poll: {
-            (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiAuthCliPollRequest>;
           };
@@ -2510,7 +2566,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/keys
            */
           complete: {
-            (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiAuthCliCompleteRequest>;
           };
@@ -2521,7 +2577,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/index-regime
        */
       calibration: {
-        (request?: ApiCalibrationRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiCalibrationRequest>;
       };
@@ -2530,7 +2586,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/reference/daily-data
        */
       changes: {
-        (request?: ApiChangesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiChangesRequest>;
       };
@@ -2540,7 +2596,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/contract-tools
          */
         tools: {
-          (request?: ApiContractsToolsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiContractsToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiContractsToolsRequest>;
         };
@@ -2551,7 +2607,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/account
          */
         usage: {
-          (request?: ApiDashboardUsageRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiDashboardUsageRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiDashboardUsageRequest>;
         };
@@ -2562,7 +2618,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/market-watch
          */
         marketWatchV2: {
-          (request?: ApiDashboard2MarketWatchV2Request, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiDashboard2MarketWatchV2Request, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiDashboard2MarketWatchV2Request>;
         };
@@ -2573,7 +2629,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             create: {
-              (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsCreateRequest>;
             };
@@ -2582,7 +2638,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             update: {
-              (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsUpdateRequest>;
             };
@@ -2591,7 +2647,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             delete: {
-              (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+              (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsDeleteRequest>;
             };
@@ -2600,7 +2656,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             reorder: {
-              (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsReorderRequest>;
             };
@@ -2609,7 +2665,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             run: {
-              (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<Json>;
+              (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsRunRequest>;
             };
@@ -2621,7 +2677,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/index-regime
        */
       edges: {
-        (request?: ApiEdgesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiEdgesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiEdgesRequest>;
       };
@@ -2630,7 +2686,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/account
        */
       feed: {
-        (request?: ApiFeedRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiFeedRequest>;
       };
@@ -2639,7 +2695,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/execution-intents
        */
       intents: {
-        (request?: ApiIntentsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiIntentsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiIntentsRequest>;
       } & {
@@ -2648,7 +2704,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         create: {
-          (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiIntentsCreateRequest>;
         };
@@ -2657,7 +2713,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         retrieve: {
-          (request: ApiIntentsRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiIntentsRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiIntentsRetrieveRequest>;
         };
@@ -2666,7 +2722,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         update: {
-          (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiIntentsUpdateRequest>;
         };
@@ -2675,7 +2731,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         delete: {
-          (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiIntentsDeleteRequest>;
         };
@@ -2685,7 +2741,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/keys
        */
       keys: {
-        (request?: ApiKeysRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiKeysRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiKeysRequest>;
       } & {
@@ -2694,7 +2750,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         create: {
-          (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiKeysCreateRequest>;
         };
@@ -2703,7 +2759,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         delete: {
-          (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiKeysDeleteRequest>;
         };
@@ -2722,7 +2778,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/tools
          */
         call: {
-          (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiMcpCallRequest>;
         };
@@ -2733,7 +2789,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         state: {
-          (request?: ApiPortfolioStateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioStateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioStateRequest>;
         } & {
@@ -2742,7 +2798,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStateUpdateRequest>;
           };
@@ -2752,7 +2808,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         config: {
-          (request?: ApiPortfolioConfigRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioConfigRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioConfigRequest>;
         } & {
@@ -2761,7 +2817,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioConfigUpdateRequest>;
           };
@@ -2771,7 +2827,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         ticks: {
-          (request?: ApiPortfolioTicksRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioTicksRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTicksRequest>;
         } & {
@@ -2780,7 +2836,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           retrieve: {
-            (request: ApiPortfolioTicksRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPortfolioTicksRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioTicksRetrieveRequest>;
           };
@@ -2789,7 +2845,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioTicksCreateRequest>;
           };
@@ -2799,7 +2855,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         trades: {
-          (request?: ApiPortfolioTradesRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioTradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTradesRequest>;
         } & {
@@ -2808,7 +2864,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           retrieve: {
-            (request: ApiPortfolioTradesRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPortfolioTradesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioTradesRetrieveRequest>;
           };
@@ -2817,7 +2873,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioTradesCreateRequest>;
           };
@@ -2827,7 +2883,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         ledger: {
-          (request?: ApiPortfolioLedgerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioLedgerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioLedgerRequest>;
         } & {
@@ -2837,7 +2893,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/portfolio
              */
             kalshi: {
-              (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiRequest>;
             } & {
@@ -2846,7 +2902,7 @@ export type SimpleFunctionsProvider = {
                * @see https://docs.simplefunctions.dev/api-reference/portfolio
                */
               pull: {
-                (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<Json>;
+                (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiPullRequest>;
               };
@@ -2856,7 +2912,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/portfolio
              */
             polymarket: {
-              (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiPortfolioLedgerImportPolymarketRequest>;
             };
@@ -2867,7 +2923,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         fills: {
-          (request?: ApiPortfolioFillsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioFillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioFillsRequest>;
         };
@@ -2876,7 +2932,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         positions: {
-          (request?: ApiPortfolioPositionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioPositionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioPositionsRequest>;
         };
@@ -2885,7 +2941,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         activity: {
-          (request?: ApiPortfolioActivityRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioActivityRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioActivityRequest>;
         };
@@ -2895,7 +2951,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           daily: {
-            (request?: ApiPortfolioAttributionDailyRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioAttributionDailyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioAttributionDailyRequest>;
           };
@@ -2904,7 +2960,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           grouped: {
-            (request?: ApiPortfolioAttributionGroupedRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioAttributionGroupedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioAttributionGroupedRequest>;
           };
@@ -2914,7 +2970,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         risk: {
-          (request?: ApiPortfolioRiskRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioRiskRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioRiskRequest>;
         };
@@ -2923,7 +2979,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         views: {
-          (request?: ApiPortfolioViewsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioViewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioViewsRequest>;
         } & {
@@ -2932,7 +2988,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioViewsCreateRequest>;
           };
@@ -2941,7 +2997,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioViewsUpdateRequest>;
           };
@@ -2950,7 +3006,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           delete: {
-            (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioViewsDeleteRequest>;
           };
@@ -2960,7 +3016,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         strategy: {
-          (request?: ApiPortfolioStrategyRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioStrategyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioStrategyRequest>;
         } & {
@@ -2969,7 +3025,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStrategyCreateRequest>;
           };
@@ -2978,7 +3034,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStrategyUpdateRequest>;
           };
@@ -2987,7 +3043,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           delete: {
-            (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStrategyDeleteRequest>;
           };
@@ -2998,7 +3054,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioSecretsCreateRequest>;
           };
@@ -3007,7 +3063,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           delete: {
-            (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioSecretsDeleteRequest>;
           };
@@ -3017,7 +3073,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         trigger: {
-          (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTriggerRequest>;
         };
@@ -3027,7 +3083,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/tools
        */
       prompt: {
-        (request?: ApiPromptRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiPromptRequest>;
       };
@@ -3057,7 +3113,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/query
          */
         query: {
-          (request: ApiPublicQueryRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicQueryRequest, signal?: AbortSignal): Promise<SimpleFunctionsQueryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicQueryRequest>;
           /** A recorded example. */
@@ -3068,7 +3124,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/market-detail
          */
         market: {
-          (request: ApiPublicMarketRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicMarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketDetailResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicMarketRequest>;
           readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketDetailResponse>;
@@ -3078,7 +3134,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/market-detail
            */
           history: {
-            (request: ApiPublicMarketHistoryRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicMarketHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketHistoryResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicMarketHistoryRequest>;
             readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketHistoryResponse>;
@@ -3088,7 +3144,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           candles: {
-            (request: ApiPublicMarketCandlesRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicMarketCandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicMarketCandlesRequest>;
           };
@@ -3098,7 +3154,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         markets: {
-          (request?: ApiPublicMarketsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicMarketsRequest>;
         };
@@ -3107,7 +3163,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         newmarkets: {
-          (request?: ApiPublicNewmarketsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicNewmarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicNewmarketsRequest>;
         };
@@ -3116,7 +3172,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         scan: {
-          (request?: ApiPublicScanRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicScanRequest>;
         };
@@ -3125,7 +3181,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         screen: {
-          (request?: ApiPublicScreenRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicScreenRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicScreenRequest>;
         };
@@ -3134,7 +3190,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         screenByTickers: {
-          (request: ApiPublicScreenByTickersRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicScreenByTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicScreenByTickersRequest>;
         };
@@ -3143,7 +3199,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         search: {
-          (request: ApiPublicSearchRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicSearchRequest>;
           /** A recorded example. */
@@ -3154,7 +3210,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         liveTickers: {
-          (request?: ApiPublicLiveTickersRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicLiveTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicLiveTickersRequest>;
         };
@@ -3163,7 +3219,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         marketMicrostructureHistory: {
-          (request: ApiPublicMarketMicrostructureHistoryRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicMarketMicrostructureHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicMarketMicrostructureHistoryRequest>;
         };
@@ -3173,7 +3229,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           pairs: {
-            (request?: ApiPublicCrossVenuePairsRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPublicCrossVenuePairsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicCrossVenuePairsRequest>;
           };
@@ -3182,7 +3238,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           stats: {
-            (request?: ApiPublicCrossVenueStatsRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPublicCrossVenueStatsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicCrossVenueStatsRequest>;
           };
@@ -3192,7 +3248,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/index-regime
          */
         index: {
-          (request?: ApiPublicIndexRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicIndexRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicIndexRequest>;
         } & {
@@ -3201,7 +3257,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/index-regime
            */
           history: {
-            (request?: ApiPublicIndexHistoryRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPublicIndexHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicIndexHistoryRequest>;
           };
@@ -3212,7 +3268,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/index-regime
            */
           scan: {
-            (request?: ApiPublicRegimeScanRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPublicRegimeScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicRegimeScanRequest>;
           };
@@ -3222,7 +3278,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         odds: {
-          (request?: ApiPublicOddsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicOddsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicOddsRequest>;
         };
@@ -3240,7 +3296,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/index-regime
          */
         calendar: {
-          (request?: ApiPublicCalendarRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicCalendarRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicCalendarRequest>;
         };
@@ -3249,7 +3305,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         yieldCurves: {
-          (request?: ApiPublicYieldCurvesRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicYieldCurvesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicYieldCurvesRequest>;
         } & {
@@ -3258,7 +3314,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           event: {
-            (request: ApiPublicYieldCurvesEventRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicYieldCurvesEventRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicYieldCurvesEventRequest>;
           };
@@ -3268,7 +3324,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         liquidityByTheme: {
-          (request?: ApiPublicLiquidityByThemeRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicLiquidityByThemeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicLiquidityByThemeRequest>;
         };
@@ -3277,7 +3333,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         contagion: {
-          (request?: ApiPublicContagionRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicContagionRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicContagionRequest>;
         };
@@ -3286,7 +3342,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/gov-econ
          */
         queryGov: {
-          (request: ApiPublicQueryGovRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicQueryGovRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicQueryGovRequest>;
         };
@@ -3295,7 +3351,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/gov-econ
          */
         legislation: {
-          (request?: ApiPublicLegislationRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicLegislationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicLegislationRequest>;
         } & {
@@ -3304,7 +3360,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/gov-econ
            */
           byBillId: {
-            (request: ApiPublicLegislationByBillIdRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicLegislationByBillIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicLegislationByBillIdRequest>;
           };
@@ -3315,7 +3371,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           members: {
-            (request?: ApiPublicCongressMembersRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPublicCongressMembersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicCongressMembersRequest>;
           };
@@ -3324,7 +3380,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           member: {
-            (request: ApiPublicCongressMemberRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicCongressMemberRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicCongressMemberRequest>;
           };
@@ -3334,7 +3390,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/gov-econ
          */
         queryEcon: {
-          (request: ApiPublicQueryEconRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicQueryEconRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicQueryEconRequest>;
         };
@@ -3343,7 +3399,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/gov-econ
          */
         fred: {
-          (request: ApiPublicFredRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicFredRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicFredRequest>;
         };
@@ -3352,7 +3408,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         databento: {
-          (request?: ApiPublicDatabentoRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicDatabentoRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicDatabentoRequest>;
         };
@@ -3361,7 +3417,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         tradMarkets: {
-          (request?: ApiPublicTradMarketsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicTradMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicTradMarketsRequest>;
         };
@@ -3370,7 +3426,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         context: {
-          (request?: ApiPublicContextRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicContextRequest>;
         };
@@ -3379,7 +3435,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         briefing: {
-          (request?: ApiPublicBriefingRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicBriefingRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicBriefingRequest>;
         };
@@ -3388,7 +3444,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         topic: {
-          (request: ApiPublicTopicRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicTopicRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicTopicRequest>;
         };
@@ -3397,7 +3453,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         answer: {
-          (request: ApiPublicAnswerRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicAnswerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicAnswerRequest>;
         };
@@ -3406,7 +3462,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         glossary: {
-          (request?: ApiPublicGlossaryRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicGlossaryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicGlossaryRequest>;
         } & {
@@ -3415,7 +3471,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/reference/daily-data
            */
           entry: {
-            (request: ApiPublicGlossaryEntryRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicGlossaryEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicGlossaryEntryRequest>;
           };
@@ -3425,7 +3481,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         guide: {
-          (request?: ApiPublicGuideRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicGuideRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicGuideRequest>;
         };
@@ -3434,7 +3490,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         highlights: {
-          (request?: ApiPublicHighlightsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicHighlightsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicHighlightsRequest>;
         };
@@ -3443,7 +3499,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         diff: {
-          (request?: ApiPublicDiffRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicDiffRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicDiffRequest>;
         };
@@ -3452,7 +3508,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         discuss: {
-          (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicDiscussRequest>;
         };
@@ -3461,7 +3517,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         skills: {
-          (request?: ApiPublicSkillsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicSkillsRequest>;
         };
@@ -3470,7 +3526,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         skill: {
-          (request: ApiPublicSkillRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicSkillRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicSkillRequest>;
         };
@@ -3479,7 +3535,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         theses: {
-          (request?: ApiPublicThesesRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicThesesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicThesesRequest>;
         };
@@ -3488,7 +3544,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         thesis: {
-          (request: ApiPublicThesisRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiPublicThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicThesisRequest>;
         };
@@ -3497,7 +3553,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         opinions: {
-          (request?: ApiPublicOpinionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicOpinionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicOpinionsRequest>;
         } & {
@@ -3506,7 +3562,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           entry: {
-            (request: ApiPublicOpinionsEntryRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicOpinionsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicOpinionsEntryRequest>;
           };
@@ -3516,7 +3572,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         technicals: {
-          (request?: ApiPublicTechnicalsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicTechnicalsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicTechnicalsRequest>;
         } & {
@@ -3525,7 +3581,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/public-market-data
            */
           entry: {
-            (request: ApiPublicTechnicalsEntryRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicTechnicalsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicTechnicalsEntryRequest>;
           };
@@ -3535,7 +3591,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/daily-data
          */
         ideas: {
-          (request?: ApiPublicIdeasRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicIdeasRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicIdeasRequest>;
         } & {
@@ -3544,7 +3600,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/reference/daily-data
            */
           byId: {
-            (request: ApiPublicIdeasByIdRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiPublicIdeasByIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPublicIdeasByIdRequest>;
           };
@@ -3554,7 +3610,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/index-regime
          */
         calibration: {
-          (request?: ApiPublicCalibrationRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicCalibrationRequest>;
         };
@@ -3565,7 +3621,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         exec: {
-          (request?: ApiRuntimeExecRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiRuntimeExecRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiRuntimeExecRequest>;
         } & {
@@ -3574,7 +3630,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/execution-intents
            */
           trigger: {
-            (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiRuntimeExecTriggerRequest>;
           };
@@ -3585,7 +3641,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/keys
        */
       signup: {
-        (request?: ApiSignupRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiSignupRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiSignupRequest>;
       };
@@ -3594,7 +3650,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/tools
        */
       skills: {
-        (request?: ApiSkillsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiSkillsRequest>;
       };
@@ -3603,7 +3659,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/thesis
        */
       thesis: {
-        (request?: ApiThesisRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiThesisRequest>;
       } & {
@@ -3612,7 +3668,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         create: {
-          (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisCreateRequest>;
         };
@@ -3621,7 +3677,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         retrieve: {
-          (request: ApiThesisRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisRetrieveRequest>;
         };
@@ -3630,7 +3686,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         update: {
-          (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisUpdateRequest>;
         };
@@ -3639,7 +3695,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         delete: {
-          (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisDeleteRequest>;
         };
@@ -3648,7 +3704,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         byTicker: {
-          (request: ApiThesisByTickerRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisByTickerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisByTickerRequest>;
         };
@@ -3657,7 +3713,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         signal: {
-          (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisSignalRequest>;
         };
@@ -3666,7 +3722,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         evaluate: {
-          (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisEvaluateRequest>;
         };
@@ -3675,7 +3731,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         augment: {
-          (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisAugmentRequest>;
         };
@@ -3684,7 +3740,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         nodes: {
-          (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisNodesRequest>;
         };
@@ -3693,7 +3749,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         fork: {
-          (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisForkRequest>;
         };
@@ -3702,7 +3758,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         whatif: {
-          (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisWhatifRequest>;
         };
@@ -3711,7 +3767,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         context: {
-          (request: ApiThesisContextRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisContextRequest>;
         };
@@ -3720,7 +3776,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         changes: {
-          (request: ApiThesisChangesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisChangesRequest>;
         };
@@ -3729,7 +3785,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         prompt: {
-          (request: ApiThesisPromptRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisPromptRequest>;
         };
@@ -3738,7 +3794,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         evaluations: {
-          (request: ApiThesisEvaluationsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisEvaluationsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisEvaluationsRequest>;
         };
@@ -3748,7 +3804,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           get: {
-            (request: ApiThesisHeartbeatGetRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisHeartbeatGetRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisHeartbeatGetRequest>;
           };
@@ -3757,7 +3813,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           update: {
-            (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisHeartbeatUpdateRequest>;
           };
@@ -3768,7 +3824,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           list: {
-            (request: ApiThesisPositionsListRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisPositionsListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisPositionsListRequest>;
           };
@@ -3777,7 +3833,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           create: {
-            (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisPositionsCreateRequest>;
           };
@@ -3786,7 +3842,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           update: {
-            (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisPositionsUpdateRequest>;
           };
@@ -3795,7 +3851,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           delete: {
-            (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisPositionsDeleteRequest>;
           };
@@ -3806,7 +3862,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           list: {
-            (request: ApiThesisStrategiesListRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisStrategiesListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisStrategiesListRequest>;
           };
@@ -3815,7 +3871,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           create: {
-            (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisStrategiesCreateRequest>;
           };
@@ -3824,7 +3880,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           update: {
-            (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisStrategiesUpdateRequest>;
           };
@@ -3833,7 +3889,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           delete: {
-            (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisStrategiesDeleteRequest>;
           };
@@ -3843,7 +3899,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         publish: {
-          (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisPublishRequest>;
         };
@@ -3852,7 +3908,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         unpublish: {
-          (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisUnpublishRequest>;
         };
@@ -3862,7 +3918,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           list: {
-            (request: ApiThesisVideosListRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisVideosListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisVideosListRequest>;
           };
@@ -3871,7 +3927,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           create: {
-            (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisVideosCreateRequest>;
           };
@@ -3881,7 +3937,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         videoData: {
-          (request: ApiThesisVideoDataRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisVideoDataRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisVideoDataRequest>;
         };
@@ -3891,7 +3947,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/tools
        */
       tools: {
-        (request?: ApiToolsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiToolsRequest>;
       };
@@ -3900,7 +3956,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       watch: {
-        (request?: ApiWatchRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiWatchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWatchRequest>;
       } & {
@@ -3909,7 +3965,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         create: {
-          (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchCreateRequest>;
         };
@@ -3918,7 +3974,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         identify: {
-          (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchIdentifyRequest>;
         };
@@ -3927,7 +3983,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         retrieve: {
-          (request: ApiWatchRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWatchRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchRetrieveRequest>;
         };
@@ -3936,7 +3992,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         update: {
-          (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchUpdateRequest>;
         };
@@ -3945,7 +4001,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         delete: {
-          (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchDeleteRequest>;
         };
@@ -3954,7 +4010,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         refresh: {
-          (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchRefreshRequest>;
         };
@@ -3964,7 +4020,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       alertRules: {
-        (request?: ApiAlertRulesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiAlertRulesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAlertRulesRequest>;
       } & {
@@ -3973,7 +4029,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         create: {
-          (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesCreateRequest>;
         };
@@ -3982,7 +4038,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         retrieve: {
-          (request: ApiAlertRulesRetrieveRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAlertRulesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesRetrieveRequest>;
         };
@@ -3991,7 +4047,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         update: {
-          (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesUpdateRequest>;
         };
@@ -4000,7 +4056,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         delete: {
-          (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesDeleteRequest>;
         };
@@ -4009,7 +4065,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         test: {
-          (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesTestRequest>;
         };
@@ -4019,7 +4075,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       webhookEndpoints: {
-        (request?: ApiWebhookEndpointsRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiWebhookEndpointsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiWebhookEndpointsRequest>;
       } & {
@@ -4028,7 +4084,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         create: {
-          (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsCreateRequest>;
         };
@@ -4037,7 +4093,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         update: {
-          (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsUpdateRequest>;
         };
@@ -4046,7 +4102,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         delete: {
-          (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsDeleteRequest>;
         };
@@ -4055,7 +4111,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         test: {
-          (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsTestRequest>;
         };
@@ -4065,7 +4121,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
        */
       alertDeliveries: {
-        (request?: ApiAlertDeliveriesRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiAlertDeliveriesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiAlertDeliveriesRequest>;
       };
@@ -4075,7 +4131,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/inventory/surface-map
          */
         search: {
-          (request?: ApiXSearchRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiXSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiXSearchRequest>;
         };
@@ -4084,7 +4140,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/inventory/surface-map
          */
         volume: {
-          (request?: ApiXVolumeRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiXVolumeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiXVolumeRequest>;
         };
@@ -4093,7 +4149,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/inventory/surface-map
          */
         news: {
-          (request?: ApiXNewsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiXNewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiXNewsRequest>;
         };
@@ -4102,7 +4158,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/inventory/surface-map
          */
         account: {
-          (request?: ApiXAccountRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiXAccountRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiXAccountRequest>;
         };
@@ -4115,7 +4171,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         heartbeat: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<SimpleFunctionsHeartbeatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1HeartbeatRequest>;
         };
@@ -4124,7 +4180,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         markets: {
-          (request?: DataV1MarketsRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: DataV1MarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1MarketsRequest>;
         } & {
@@ -4133,7 +4189,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/reference/realtime-data
            */
           featured: {
-            (request?: DataV1MarketsFeaturedRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: DataV1MarketsFeaturedRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DataV1MarketsFeaturedRequest>;
           };
@@ -4142,7 +4198,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/reference/realtime-data
            */
           retrieve: {
-            (ticker: string, signal?: AbortSignal): Promise<Json>;
+            (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsDataMarket>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<DataV1MarketsRetrieveRequest>;
           };
@@ -4152,7 +4208,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         search: {
-          (request: DataV1SearchRequest, signal?: AbortSignal): Promise<Json>;
+          (request: DataV1SearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1SearchRequest>;
           /** A recorded example. */
@@ -4163,7 +4219,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         snapshot: {
-          (signal?: AbortSignal): Promise<Json>;
+          (signal?: AbortSignal): Promise<SimpleFunctionsSnapshotResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1SnapshotRequest>;
         };
@@ -4172,7 +4228,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         movers: {
-          (request?: DataV1MoversRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: DataV1MoversRequest, signal?: AbortSignal): Promise<SimpleFunctionsMoversResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1MoversRequest>;
         };
@@ -4181,7 +4237,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         orderbook: {
-          (ticker: string, signal?: AbortSignal): Promise<Json>;
+          (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsOrderbookResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1OrderbookRequest>;
         };
@@ -4190,7 +4246,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         candles: {
-          (ticker: string, request?: DataV1CandlesRequest, signal?: AbortSignal): Promise<Json>;
+          (ticker: string, request?: DataV1CandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsCandlesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1CandlesRequest>;
         };
@@ -4199,7 +4255,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/reference/realtime-data
          */
         trades: {
-          (ticker: string, request?: DataV1TradesRequest, signal?: AbortSignal): Promise<Json>;
+          (ticker: string, request?: DataV1TradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<DataV1TradesRequest>;
         };
@@ -4214,7 +4270,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         cli: {
-          (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAuthCliRequest>;
         } & {
@@ -4223,7 +4279,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/keys
            */
           poll: {
-            (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiAuthCliPollRequest>;
           };
@@ -4232,7 +4288,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/keys
            */
           complete: {
-            (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiAuthCliCompleteRequest>;
           };
@@ -4246,7 +4302,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             create: {
-              (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsCreateRequest>;
             };
@@ -4255,7 +4311,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             reorder: {
-              (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsReorderRequest>;
             };
@@ -4264,7 +4320,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             run: {
-              (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<Json>;
+              (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsRunRequest>;
             };
@@ -4277,7 +4333,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         create: {
-          (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiIntentsCreateRequest>;
         };
@@ -4288,7 +4344,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         create: {
-          (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiKeysCreateRequest>;
         };
@@ -4299,7 +4355,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/tools
          */
         call: {
-          (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiMcpCallRequest>;
         };
@@ -4312,7 +4368,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/portfolio
              */
             kalshi: {
-              (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiRequest>;
             } & {
@@ -4321,7 +4377,7 @@ export type SimpleFunctionsProvider = {
                * @see https://docs.simplefunctions.dev/api-reference/portfolio
                */
               pull: {
-                (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<Json>;
+                (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiPullRequest>;
               };
@@ -4331,7 +4387,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/portfolio
              */
             polymarket: {
-              (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<Json>;
+              (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiPortfolioLedgerImportPolymarketRequest>;
             };
@@ -4343,7 +4399,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioSecretsCreateRequest>;
           };
@@ -4354,7 +4410,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStrategyCreateRequest>;
           };
@@ -4365,7 +4421,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioTicksCreateRequest>;
           };
@@ -4376,7 +4432,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioTradesCreateRequest>;
           };
@@ -4386,7 +4442,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/portfolio
          */
         trigger: {
-          (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPortfolioTriggerRequest>;
         };
@@ -4396,7 +4452,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           create: {
-            (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioViewsCreateRequest>;
           };
@@ -4428,7 +4484,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/public-market-data
          */
         discuss: {
-          (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiPublicDiscussRequest>;
         };
@@ -4440,7 +4496,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/execution-intents
            */
           trigger: {
-            (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiRuntimeExecTriggerRequest>;
           };
@@ -4451,7 +4507,7 @@ export type SimpleFunctionsProvider = {
        * @see https://docs.simplefunctions.dev/api-reference/keys
        */
       signup: {
-        (request?: ApiSignupRequest, signal?: AbortSignal): Promise<Json>;
+        (request?: ApiSignupRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<ApiSignupRequest>;
       };
@@ -4461,7 +4517,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         create: {
-          (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisCreateRequest>;
         };
@@ -4470,7 +4526,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         signal: {
-          (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisSignalRequest>;
         };
@@ -4479,7 +4535,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         evaluate: {
-          (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisEvaluateRequest>;
         };
@@ -4488,7 +4544,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         augment: {
-          (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisAugmentRequest>;
         };
@@ -4497,7 +4553,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         nodes: {
-          (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisNodesRequest>;
         };
@@ -4506,7 +4562,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         fork: {
-          (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisForkRequest>;
         };
@@ -4515,7 +4571,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         whatif: {
-          (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisWhatifRequest>;
         };
@@ -4525,7 +4581,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           create: {
-            (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisPositionsCreateRequest>;
           };
@@ -4536,7 +4592,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           create: {
-            (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisStrategiesCreateRequest>;
           };
@@ -4546,7 +4602,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         publish: {
-          (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisPublishRequest>;
         };
@@ -4556,7 +4612,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           create: {
-            (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisVideosCreateRequest>;
           };
@@ -4568,7 +4624,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         create: {
-          (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchCreateRequest>;
         };
@@ -4577,7 +4633,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         identify: {
-          (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchIdentifyRequest>;
         };
@@ -4586,7 +4642,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         refresh: {
-          (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchRefreshRequest>;
         };
@@ -4597,7 +4653,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         create: {
-          (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesCreateRequest>;
         };
@@ -4606,7 +4662,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         test: {
-          (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesTestRequest>;
         };
@@ -4617,7 +4673,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         create: {
-          (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<Json>;
+          (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsCreateRequest>;
         };
@@ -4626,7 +4682,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         test: {
-          (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsTestRequest>;
         };
@@ -4642,7 +4698,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioConfigUpdateRequest>;
           };
@@ -4653,7 +4709,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStateUpdateRequest>;
           };
@@ -4664,7 +4720,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStrategyUpdateRequest>;
           };
@@ -4675,7 +4731,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           update: {
-            (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioViewsUpdateRequest>;
           };
@@ -4693,7 +4749,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             update: {
-              (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+              (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsUpdateRequest>;
             };
@@ -4706,7 +4762,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         update: {
-          (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiIntentsUpdateRequest>;
         };
@@ -4717,7 +4773,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         update: {
-          (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisUpdateRequest>;
         };
@@ -4727,7 +4783,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           update: {
-            (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisHeartbeatUpdateRequest>;
           };
@@ -4738,7 +4794,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           update: {
-            (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisPositionsUpdateRequest>;
           };
@@ -4749,7 +4805,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           update: {
-            (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisStrategiesUpdateRequest>;
           };
@@ -4761,7 +4817,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         update: {
-          (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchUpdateRequest>;
         };
@@ -4772,7 +4828,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         update: {
-          (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesUpdateRequest>;
         };
@@ -4783,7 +4839,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         update: {
-          (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsUpdateRequest>;
         };
@@ -4800,7 +4856,7 @@ export type SimpleFunctionsProvider = {
              * @see https://docs.simplefunctions.dev/api-reference/market-watch
              */
             delete: {
-              (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+              (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsDeleteRequest>;
             };
@@ -4813,7 +4869,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/execution-intents
          */
         delete: {
-          (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiIntentsDeleteRequest>;
         };
@@ -4824,7 +4880,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/keys
          */
         delete: {
-          (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiKeysDeleteRequest>;
         };
@@ -4836,7 +4892,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           delete: {
-            (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioSecretsDeleteRequest>;
           };
@@ -4847,7 +4903,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           delete: {
-            (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioStrategyDeleteRequest>;
           };
@@ -4858,7 +4914,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/portfolio
            */
           delete: {
-            (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiPortfolioViewsDeleteRequest>;
           };
@@ -4870,7 +4926,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         delete: {
-          (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisDeleteRequest>;
         };
@@ -4879,7 +4935,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/thesis
          */
         unpublish: {
-          (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiThesisUnpublishRequest>;
         };
@@ -4889,7 +4945,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           delete: {
-            (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisPositionsDeleteRequest>;
           };
@@ -4900,7 +4956,7 @@ export type SimpleFunctionsProvider = {
            * @see https://docs.simplefunctions.dev/api-reference/thesis
            */
           delete: {
-            (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+            (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiThesisStrategiesDeleteRequest>;
           };
@@ -4912,7 +4968,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         delete: {
-          (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWatchDeleteRequest>;
         };
@@ -4923,7 +4979,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         delete: {
-          (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiAlertRulesDeleteRequest>;
         };
@@ -4934,7 +4990,7 @@ export type SimpleFunctionsProvider = {
          * @see https://docs.simplefunctions.dev/api-reference/watch-alerts
          */
         delete: {
-          (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<Json>;
+          (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<ApiWebhookEndpointsDeleteRequest>;
         };

@@ -6,11 +6,19 @@
 
 import {
   createFlow2Api,
+  type Flow2ApiChatCompletion,
+  type Flow2ApiChatCompletionChunk,
+  type Flow2ApiStreamGenerateContentChunk,
   type V1betaModelsStreamGenerateContentRequest,
 } from "../flow2api/index.js";
 import {
   createOpenAi,
+  type OpenAiChatResponse,
+  type OpenAiEmbeddingResponse,
   OpenAiError,
+  type OpenAiFileDeleteResponse,
+  type OpenAiModel,
+  type OpenAiModelListResponse,
   type OpenAiProvider,
   type PostV1ChatCompletionsRequest,
   type PostV1EmbeddingsRequest,
@@ -23,19 +31,28 @@ import {
   type PostApiV1JobsCreateTaskRequest,
   sseToIterable,
   submitMediaJob,
+  type TaskResponse,
   withRateLimit,
   withRetry,
 } from "../kie/index.js";
 import {
+  type AnthropicStreamEvent,
   createKimiCoding,
   type PostStreamCodingV1MessagesRequest,
 } from "../kimicoding/index.js";
-import { createOpenF1 } from "../openf1/index.js";
-import { createOpenLigaDBRequest } from "../openligadb/index.js";
+import {
+  createOpenF1,
+  type OpenF1CarData,
+  type V1CarDataRequest,
+} from "../openf1/index.js";
+import {
+  createOpenLigaDBRequest,
+  type OpenLigaDBTeam,
+} from "../openligadb/index.js";
 import { createQuo } from "../quo/index.js";
-import { type Json, type JsonSchema, ZodError } from "../runtime/core.js";
-import { createS3 } from "../s3/index.js";
-import { createXOAuth } from "../x/index.js";
+import { type JsonSchema, ZodError } from "../runtime/core.js";
+import { createS3, type S3PresignedUrl } from "../s3/index.js";
+import { createXOAuth, type XOAuthTokenResponse } from "../x/index.js";
 
 const openai: OpenAiProvider = createOpenAi({
   apiKey: "k",
@@ -48,17 +65,29 @@ const request: PostV1ChatCompletionsRequest = {
   messages: [{ role: "user", content: "hi" }],
 };
 
-export function chat(signal: AbortSignal): Promise<Json> {
+export function chat(signal: AbortSignal): Promise<OpenAiChatResponse> {
   return openai.post.v1.chat.completions(request, signal);
 }
 
-export function chatById(): Promise<Json> {
+export function chatById(): Promise<OpenAiChatResponse> {
   return openai.post.v1.chat.completions("chatcmpl-1");
 }
 
-export function remove(): Promise<Json> {
+export function remove(): Promise<OpenAiFileDeleteResponse> {
   return openai.delete.v1.files("file-1");
 }
+
+/** The fields of an answer have the types its package declares. */
+export async function firstText(): Promise<string | null> {
+  const { choices, usage } = await openai.post.v1.chat.completions(request);
+  const spent: number | undefined = usage?.total_tokens;
+  console.log(spent);
+  return choices[0].message.content;
+}
+
+/** With an id a function gives one thing, without it a list of them. */
+export const models: Promise<OpenAiModelListResponse> = openai.get.v1.models();
+export const model: Promise<OpenAiModel> = openai.get.v1.models("gpt-5");
 
 export function speech(): Promise<ArrayBuffer> {
   return openai.post.v1.audio.speech({
@@ -85,14 +114,21 @@ export function checked(value: unknown): PostV1ChatCompletionsRequest | string {
 /** A client that may find its key in the environment needs no options. */
 export const quo = createQuo();
 
-export function download(): Promise<{ [field: string]: unknown }> {
-  const s3 = createS3({
-    accessKeyId: "a",
-    secretAccessKey: "s",
-    region: "us-east-1",
-  });
-  return s3.objects.get({ bucket: "b", key: "k" });
+const s3 = createS3({
+  accessKeyId: "a",
+  secretAccessKey: "s",
+  region: "us-east-1",
+});
+
+export async function download(): Promise<ArrayBuffer> {
+  const { body } = await s3.objects.get({ bucket: "b", key: "k" });
+  return body;
 }
+
+export const link: S3PresignedUrl = s3.presign.getObject({
+  bucket: "b",
+  key: "k",
+});
 
 export function isProviderError(error: unknown): error is OpenAiError {
   return error instanceof OpenAiError && typeof error.status === "number";
@@ -104,8 +140,9 @@ const kimi = createKimiCoding({ apiKey: "k" });
 declare const message: PostStreamCodingV1MessagesRequest;
 
 /** Some streams are there at once, others when the answer begins. */
-export async function stream(): Promise<Json[]> {
-  const items: Json[] = [];
+export async function stream() {
+  const items: (AnthropicStreamEvent | Flow2ApiStreamGenerateContentChunk)[] =
+    [];
   const told = kimi.post.stream.coding.v1.messages(message);
   for await (const item of told) items.push(item);
   const call = flow.v1beta.models.streamGenerateContent("m", generate);
@@ -113,9 +150,18 @@ export async function stream(): Promise<Json[]> {
   return items;
 }
 
-/** An endpoint that streams only when asked returns either form. */
-export async function maybeStream(): Promise<Json | AsyncIterable<Json>> {
-  return flow.v1.chat.completions({ model: "m", messages: [] });
+const asked = { model: "m", messages: [] };
+
+/** An endpoint that streams only when asked says so by its request. */
+export const chunks: Promise<AsyncIterable<Flow2ApiChatCompletionChunk>> =
+  flow.v1.chat.completions({ ...asked, stream: true });
+export const whole: Promise<Flow2ApiChatCompletion> =
+  flow.v1.chat.completions(asked);
+
+/** Where the request does not say, it is either form. */
+export async function maybeStream(stream: boolean): Promise<string> {
+  const answer = await flow.v1.chat.completions({ ...asked, stream });
+  return "choices" in answer ? answer.id : "a stream";
 }
 
 const kie = createKie({ apiKey: "k", paygate: { secret: "s" } });
@@ -125,7 +171,7 @@ export async function paid(
   task: PostApiV1JobsCreateTaskRequest,
   otp: string,
   signal: AbortSignal
-): Promise<Json | PayGateError["code"]> {
+): Promise<TaskResponse | PayGateError["code"]> {
   try {
     return await kie.post.api.v1.jobs.createTask(task, { otp }, signal);
   } catch (error) {
@@ -135,11 +181,12 @@ export async function paid(
 }
 
 /** What wraps a function keeps its request and its answer. */
-export const patient: (request: PostV1EmbeddingsRequest) => Promise<Json> =
-  withRetry(
-    withRateLimit(openai.post.v1.embeddings, createRateLimiter({ rpm: 9 })),
-    { retries: 3 }
-  );
+export const patient: (
+  request: PostV1EmbeddingsRequest
+) => Promise<OpenAiEmbeddingResponse> = withRetry(
+  withRateLimit(openai.post.v1.embeddings, createRateLimiter({ rpm: 9 })),
+  { retries: 3 }
+);
 
 /** A part of the client has the members it has there. */
 export const veo: typeof kie.veo = createVeoProvider("https://k", "k");
@@ -154,13 +201,16 @@ export async function taskOf(task: PostApiV1JobsCreateTaskRequest) {
 }
 
 /** Clients that other factories of a package make. */
-export const token: Promise<Json> = createXOAuth({
+export const token: Promise<XOAuthTokenResponse> = createXOAuth({
   clientId: "c",
   clientSecret: "s",
 }).post.v2.oauth2.token({ grant_type: "refresh_token", refresh_token: "r" });
-export const anything: Promise<unknown> = createOpenLigaDBRequest()({
-  path: "/x",
-  signal: new AbortController().signal,
+const ask = createOpenLigaDBRequest();
+const { signal } = new AbortController();
+export const anything: Promise<unknown> = ask({ path: "/x", signal });
+/** The caller says what such a request answers with. */
+export const teams: Promise<OpenLigaDBTeam[]> = ask<OpenLigaDBTeam[]>({
+  path: "/getavailableteams/bl1/2024",
 });
 
 // @ts-expect-error such a client needs its secret
@@ -168,6 +218,15 @@ createXOAuth({ clientId: "c" });
 
 /** A provider that needs no credential takes no options. */
 export const openf1 = createOpenF1();
+
+/** What it is asked for as CSV is text. */
+export const cars: Promise<OpenF1CarData[]> = openf1.v1.carData();
+export const csv: Promise<string> = openf1.v1.carData({ csv: true });
+export function carsAs(
+  asked: V1CarDataRequest
+): Promise<string | OpenF1CarData[]> {
+  return openf1.v1.carData(asked);
+}
 
 // @ts-expect-error the credential is required
 createOpenAi({});
@@ -192,3 +251,10 @@ openai.post.v1.chat.nothing();
 // @ts-expect-error a text answer is not JSON to index into
 export const wrong: Promise<{ id: string }> =
   openai.get.v1.files.content("file-1");
+
+// @ts-expect-error a model is not a list of them
+export const mixedUp: Promise<OpenAiModel> = openai.get.v1.models();
+
+declare const answer: OpenAiChatResponse;
+// @ts-expect-error an answer has no such field
+export const missing: unknown = answer.nothing;

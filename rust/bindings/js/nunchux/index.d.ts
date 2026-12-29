@@ -11,6 +11,42 @@ import type {
   RequestSchema,
 } from "../runtime/core.js";
 import type * as zod from "./zod.js";
+import type {
+  NunchuxAlibabaTaskResponse,
+  NunchuxAlibabaVideoSynthesisResponse,
+  NunchuxBytedanceGenerationTaskCreateResponse,
+  NunchuxBytedanceTaskResponse,
+  NunchuxCreditsResponse,
+  NunchuxGoogleInteractionsResponse,
+  NunchuxKlingImageTasksResponse,
+  NunchuxKlingTaskCreateResponse,
+  NunchuxKlingTasksResponse,
+  NunchuxMinimaxTaskResponse,
+  NunchuxMinimaxVideoGenerationResponse,
+  NunchuxOpenAiImagesGenerationsResponse,
+  NunchuxSeedream55Response,
+  NunchuxVideosGenerationsResponse,
+} from "./answers.js";
+export type {
+  NunchuxAlibabaTaskResponse,
+  NunchuxAlibabaVideoSynthesisResponse,
+  NunchuxBytedanceGenerationTaskCreateResponse,
+  NunchuxBytedanceTaskResponse,
+  NunchuxCreditsResponse,
+  NunchuxGoogleInteractionsResponse,
+  NunchuxKlingImageTask,
+  NunchuxKlingImageTasksResponse,
+  NunchuxKlingTask,
+  NunchuxKlingTaskCreateResponse,
+  NunchuxKlingTasksResponse,
+  NunchuxMinimaxTaskResponse,
+  NunchuxMinimaxVideoGenerationResponse,
+  NunchuxOpenAiImageUsage,
+  NunchuxOpenAiImagesGenerationsResponse,
+  NunchuxSeedream55Response,
+  NunchuxSpendLimit,
+  NunchuxVideosGenerationsResponse,
+} from "./answers.js";
 
 export type {
   ApicityError,
@@ -118,7 +154,7 @@ export type NunchuxProvider = {
              * @see https://docs.nunchux.ai/partner-models/wan
              */
             videoSynthesis: {
-              (request: V1AlibabaServicesAigcVideoGenerationVideoSynthesisRequest, signal?: AbortSignal): Promise<Json>;
+              (request: V1AlibabaServicesAigcVideoGenerationVideoSynthesisRequest, signal?: AbortSignal): Promise<NunchuxAlibabaVideoSynthesisResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
               readonly schema: RequestSchema<V1AlibabaServicesAigcVideoGenerationVideoSynthesisRequest>;
               /** A recorded example. */
@@ -132,7 +168,7 @@ export type NunchuxProvider = {
        * @see https://docs.nunchux.ai/partner-models/wan
        */
       tasks: {
-        (taskId: string, signal?: AbortSignal): Promise<Json>;
+        (taskId: string, signal?: AbortSignal): Promise<NunchuxAlibabaTaskResponse>;
       };
     };
     bytedance: {
@@ -143,7 +179,7 @@ export type NunchuxProvider = {
            * @see https://docs.nunchux.ai/partner-models/seedance
            */
           tasks: {
-            (request: V1BytedanceContentsGenerationsTasksRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V1BytedanceContentsGenerationsTasksRequest, signal?: AbortSignal): Promise<NunchuxBytedanceGenerationTaskCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V1BytedanceContentsGenerationsTasksRequest>;
             /** A recorded example. */
@@ -154,7 +190,7 @@ export type NunchuxProvider = {
              * @see https://docs.nunchux.ai/partner-models/seedance
              */
             retrieve: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<NunchuxBytedanceTaskResponse>;
             };
           };
         };
@@ -165,7 +201,7 @@ export type NunchuxProvider = {
      * @see https://docs.nunchux.ai/credits-pricing
      */
     credits: {
-      (signal?: AbortSignal): Promise<Json>;
+      (signal?: AbortSignal): Promise<NunchuxCreditsResponse>;
     };
     google: {
       v1beta: {
@@ -174,7 +210,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/nano-banana
          */
         interactions: {
-          (request: V1GoogleV1betaInteractionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1GoogleV1betaInteractionsRequest, signal?: AbortSignal): Promise<NunchuxGoogleInteractionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1GoogleV1betaInteractionsRequest>;
           /** A recorded example. */
@@ -189,7 +225,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/kling
          */
         kling4p0: {
-          (request: V1KlingaiImageToVideoKling4p0Request, signal?: AbortSignal): Promise<Json>;
+          (request: V1KlingaiImageToVideoKling4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1KlingaiImageToVideoKling4p0Request>;
           /** A recorded example. */
@@ -202,7 +238,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/kling
          */
         kling4p0: {
-          (request: V1KlingaiOmniVideoKling4p0Request, signal?: AbortSignal): Promise<Json>;
+          (request: V1KlingaiOmniVideoKling4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1KlingaiOmniVideoKling4p0Request>;
           /** A recorded example. */
@@ -214,7 +250,7 @@ export type NunchuxProvider = {
        * @see https://docs.nunchux.ai/partner-models/kling
        */
       tasks: {
-        (taskIds: string, signal?: AbortSignal): Promise<Json>;
+        (taskIds: string, signal?: AbortSignal): Promise<NunchuxKlingTasksResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -224,7 +260,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/kling
          */
         kling4p0: {
-          (request: V1KlingaiTextToVideoKling4p0Request, signal?: AbortSignal): Promise<Json>;
+          (request: V1KlingaiTextToVideoKling4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1KlingaiTextToVideoKling4p0Request>;
           /** A recorded example. */
@@ -240,7 +276,7 @@ export type NunchuxProvider = {
            * @see https://docs.nunchux.ai/partner-models/minimax
            */
           videoGeneration: {
-            (taskId: string, signal?: AbortSignal): Promise<Json>;
+            (taskId: string, signal?: AbortSignal): Promise<NunchuxMinimaxTaskResponse>;
           };
         };
         /**
@@ -248,7 +284,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/minimax
          */
         videoGeneration: {
-          (request: V1MinimaxV2VideoGenerationRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V1MinimaxV2VideoGenerationRequest, signal?: AbortSignal): Promise<NunchuxMinimaxVideoGenerationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V1MinimaxV2VideoGenerationRequest>;
           /** A recorded example. */
@@ -262,7 +298,7 @@ export type NunchuxProvider = {
        * @see https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast
        */
       generations: {
-        (request: V1VideosGenerationsRequest, signal?: AbortSignal): Promise<Json>;
+        (request: V1VideosGenerationsRequest, signal?: AbortSignal): Promise<NunchuxVideosGenerationsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
         readonly schema: RequestSchema<V1VideosGenerationsRequest>;
         /** A recorded example. */
@@ -278,7 +314,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/seedream
          */
         generations: {
-          (request: V2BytedanceImagesGenerationsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V2BytedanceImagesGenerationsRequest, signal?: AbortSignal): Promise<NunchuxSeedream55Response>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2BytedanceImagesGenerationsRequest>;
           /** A recorded example. */
@@ -292,7 +328,7 @@ export type NunchuxProvider = {
            * @see https://docs.nunchux.ai/partner-models/seedance
            */
           tasks: {
-            (request: V2BytedanceContentsGenerationsTasksRequest, signal?: AbortSignal): Promise<Json>;
+            (request: V2BytedanceContentsGenerationsTasksRequest, signal?: AbortSignal): Promise<NunchuxBytedanceGenerationTaskCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<V2BytedanceContentsGenerationsTasksRequest>;
             /** A recorded example. */
@@ -303,7 +339,7 @@ export type NunchuxProvider = {
              * @see https://docs.nunchux.ai/partner-models/seedance
              */
             retrieve: {
-              (taskId: string, signal?: AbortSignal): Promise<Json>;
+              (taskId: string, signal?: AbortSignal): Promise<NunchuxBytedanceTaskResponse>;
             };
           };
         };
@@ -316,7 +352,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/nano-banana
          */
         interactions: {
-          (request: V2GoogleV1betaInteractionsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V2GoogleV1betaInteractionsRequest, signal?: AbortSignal): Promise<NunchuxGoogleInteractionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2GoogleV1betaInteractionsRequest>;
           /** A recorded example. */
@@ -331,7 +367,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/kling-image
          */
         klingImage4p0: {
-          (request: V2KlingaiImageGenerationKlingImage4p0Request, signal?: AbortSignal): Promise<Json>;
+          (request: V2KlingaiImageGenerationKlingImage4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2KlingaiImageGenerationKlingImage4p0Request>;
           /** A recorded example. */
@@ -343,7 +379,7 @@ export type NunchuxProvider = {
        * @see https://docs.nunchux.ai/partner-models/kling-image
        */
       imageTasks: {
-        (taskIds: string, signal?: AbortSignal): Promise<Json>;
+        (taskIds: string, signal?: AbortSignal): Promise<NunchuxKlingImageTasksResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -353,7 +389,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/kling
          */
         kling4p0Flash: {
-          (request: V2KlingaiImageToVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V2KlingaiImageToVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2KlingaiImageToVideoKling4p0FlashRequest>;
           /** A recorded example. */
@@ -366,7 +402,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/kling
          */
         kling4p0Flash: {
-          (request: V2KlingaiOmniVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V2KlingaiOmniVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2KlingaiOmniVideoKling4p0FlashRequest>;
           /** A recorded example. */
@@ -378,7 +414,7 @@ export type NunchuxProvider = {
        * @see https://docs.nunchux.ai/partner-models/kling
        */
       tasks: {
-        (taskIds: string, signal?: AbortSignal): Promise<Json>;
+        (taskIds: string, signal?: AbortSignal): Promise<NunchuxKlingTasksResponse>;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -388,7 +424,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/kling
          */
         kling4p0Flash: {
-          (request: V2KlingaiTextToVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V2KlingaiTextToVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2KlingaiTextToVideoKling4p0FlashRequest>;
           /** A recorded example. */
@@ -403,7 +439,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/gpt-image
          */
         generations: {
-          (request: V2OpenaiImagesGenerationsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V2OpenaiImagesGenerationsRequest, signal?: AbortSignal): Promise<NunchuxOpenAiImagesGenerationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2OpenaiImagesGenerationsRequest>;
           /** A recorded example. */
@@ -414,7 +450,7 @@ export type NunchuxProvider = {
          * @see https://docs.nunchux.ai/partner-models/gpt-image
          */
         edits: {
-          (request: V2OpenaiImagesEditsRequest, signal?: AbortSignal): Promise<Json>;
+          (request: V2OpenaiImagesEditsRequest, signal?: AbortSignal): Promise<NunchuxOpenAiImagesGenerationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<V2OpenaiImagesEditsRequest>;
           /** A recorded example. */

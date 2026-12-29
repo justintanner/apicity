@@ -172,6 +172,17 @@ pub fn rename_error(error: &io::Error, from: &str, to: &str) -> String {
     format!("{} -> '{to}'", syscall_error(error, "rename", from))
 }
 
+/// `CODE: description, symlink 'target' -> 'path'`.
+///
+/// The link target stays as given (relative targets are resolved from the
+/// link's parent, not `cwd`), while `path` is normalized like other syscall
+/// paths.
+pub fn symlink_error(error: &io::Error, target: &str, path: &str) -> String {
+    let (code, text) = code_and_text(error);
+    let path = error_path(path);
+    format!("{code}: {text}, symlink '{target}' -> '{path}'")
+}
+
 /// The message of a failed `readFileSync(path)`. A directory opens fine and
 /// fails at the read, which Node reports without a path.
 pub fn read_file_error(error: &io::Error, path: &str) -> String {

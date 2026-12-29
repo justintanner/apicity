@@ -17,7 +17,7 @@ use crate::session::Session;
 use crate::version::package_version;
 use apicity_node::fs::{
     entry_names, look_at, make_directories, read_text, remove_link as node_remove_link,
-    remove_tree, syscall_error, write_text,
+    remove_tree, symlink_error, write_text,
 };
 
 /// The skill, built into the program.
@@ -53,10 +53,7 @@ fn make_link(target: &str, path: &str) -> Result<(), String> {
     let result = std::os::unix::fs::symlink(target, path);
     #[cfg(windows)]
     let result = std::os::windows::fs::symlink_dir(target, path);
-    result.map_err(|error| {
-        let link = format!("{target}' -> '{path}");
-        syscall_error(&error, "symlink", &link)
-    })
+    result.map_err(|error| symlink_error(&error, target, path))
 }
 
 /// A failure of the file system, reported as its own message.
@@ -314,11 +311,7 @@ mod tests {
         #[cfg(windows)]
         let raw = 1314; // ERROR_PRIVILEGE_NOT_HELD -> EPERM
         let error = std::io::Error::from_raw_os_error(raw);
-        Err(syscall_error(
-            &error,
-            "symlink",
-            &format!("{target}' -> '{path}"),
-        ))
+        Err(symlink_error(&error, target, path))
     }
 
     /// No file system in reach of a test refuses links, so the refusal is

@@ -1,4 +1,4 @@
-import { guardHeaders } from "./guard-headers";
+import { checkAddress, guardHeaders } from "./guard-headers";
 import {
   FalAlibabaHappyWanImageToVideoRequest,
   FalAlibabaHappyWanImageToVideoResponse,
@@ -3292,6 +3292,7 @@ export function createFal(opts: FalOptions): FalProvider {
       params: FalStorageUploadCompleteMultipartParams,
       signal?: AbortSignal
     ): Promise<Response> {
+      checkAddress(params.upload_url);
       const upload = new URL(params.upload_url);
       const completeUrl = `${upload.origin}${upload.pathname}/complete${upload.search}`;
       return doFetch(completeUrl, {
@@ -7600,7 +7601,7 @@ export function createFal(opts: FalOptions): FalProvider {
     },
   };
 
-  providerFetch.set(storage.upload.initiate, opts.fetch ?? fetch);
+  providerFetch.set(storage.upload.initiate, doFetch);
   return attachExamples({
     // api.fal.ai/v1/* — management API
     v1: aiV1,

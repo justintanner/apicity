@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { attachExamples } from "./example";
+import { guardHeaders } from "./guard-headers";
 import { TelegramError } from "./types";
 import type * as Telegram from "./types";
 import {
@@ -343,7 +344,7 @@ export function createTelegram(
   const baseURL = (
     parsedOptions.baseURL ?? "https://api.telegram.org/bot{token}"
   ).replace("{token}", token);
-  const fetchImpl = parsedOptions.fetch ?? fetch;
+  const fetchImpl = guardHeaders(parsedOptions.fetch ?? fetch);
 
   // The address holds the token, and an error may repeat the address.
   function withoutToken(text: string): string {

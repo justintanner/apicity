@@ -1,4 +1,4 @@
-import { checkHeaders } from "./guard-headers";
+import { checkAddress, checkHeaders, guardHeaders } from "./guard-headers";
 import {
   ZaiCodingError,
   ZaiCodingOptions,
@@ -60,7 +60,7 @@ export function createZaiCoding(
     throw new ZaiCodingError("ZAI_CODING_PLAN_API_KEY is required");
   }
   const baseURL = options.baseUrl ?? "https://api.z.ai";
-  const fetchImpl = options.fetch ?? fetch;
+  const fetchImpl = guardHeaders(options.fetch ?? fetch);
   const timeout = options.timeout ?? 30000;
   // A timeout of 0 or Infinity is no limit.
   const delay = timeout > 0 ? Math.min(timeout, MAX_DELAY_MS) : MAX_DELAY_MS;
@@ -112,6 +112,8 @@ export function createZaiCoding(
     init: SendInit,
     auth: "bearer" | "raw"
   ): Promise<Response> {
+    checkAddress(baseURL);
+    checkAddress(path);
     const url = new URL(path, baseURL);
     const headers: Record<string, string> = {
       ...init.headers,

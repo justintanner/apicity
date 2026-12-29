@@ -136,10 +136,14 @@ const JS_TSCONFIG: &str = include_str!("../templates/tsconfig.json");
 const WS_VERSION: &str = "^8.23.0";
 const MIDDLEWARE_RS: &str = include_str!("../templates/middleware.rs");
 /// The tests of the Rust bindings, and the server they share.
-const RUST_TESTS: [(&str, &str); 6] = [
+const RUST_TESTS: [(&str, &str); 7] = [
     (
         "beside.rs",
         include_str!("../templates/rust-test/beside.rs"),
+    ),
+    (
+        "callbacks.rs",
+        include_str!("../templates/rust-test/callbacks.rs"),
     ),
     (
         "helpers.rs",

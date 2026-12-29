@@ -35,6 +35,16 @@ impl OpenF1 {
         &mut self.client
     }
 
+    /// Ask for a fresh `accessToken` on each call that uses it. An empty
+    /// string omits the credential, even when a fixed one is configured.
+    pub fn set_token_provider(
+        &mut self,
+        provide: impl Fn() -> Result<String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.client.key_provider = Some(("accessToken", Box::new(provide)));
+        self
+    }
+
     /// `POST https://api.openf1.org/token`
     ///
     /// Docs: <https://openf1.org/auth.html>

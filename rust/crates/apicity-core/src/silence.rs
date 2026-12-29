@@ -135,7 +135,7 @@ fn error_of(wording: &Refusal, kind: ErrorKind, quoted: &Quoted) -> Error {
 }
 
 /// The package's error for a request to `url` that got no answer.
-pub(crate) fn worded(rule: &SilenceRule, silence: Silence, raised: Raised, url: &str) -> Error {
+pub fn worded(rule: &SilenceRule, silence: Silence, raised: Raised, url: &str) -> Error {
     let Some(wording) = silence.wording(rule) else {
         return raw(silence, raised);
     };

@@ -35,6 +35,17 @@ impl Polymarket {
         &mut self.client
     }
 
+    /// Use the package's `clobL2HeaderSigner` callback in place of stored
+    /// credentials. The argument and result have the same JSON fields
+    /// as the package. Returning an error stops the request.
+    pub fn set_clob_l2_header_signer(
+        &mut self,
+        sign: impl Fn(&Value) -> Result<Value> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.client.signer = Some(("clobL2HeaderSigner", Box::new(sign)));
+        self
+    }
+
     /// The `get` namespace.
     pub fn get(&self) -> Get<'_> {
         Get(&self.client)

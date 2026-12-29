@@ -13,12 +13,14 @@ use apicity_core::session::feed::{self, Feed};
 use apicity_core::session::{self, kind_of, Kind};
 use apicity_core::{
     helpers, local, Blob, Body, Context, EndpointSpec, Error, ErrorKind, HttpResponse, Input,
-    Output, Part, Payload, PreparedRequest, ProviderSpec, Result,
+    Output, Part, Payload, PreparedRequest, ProviderSpec, Raised, Result, Silence,
 };
-use apicity_transport::{fetch_reason, Connection, Hooks, Transcription, Transport};
+use apicity_transport::{fetch_reason, Connection, HeaderSigner, Hooks, Transcription, Transport};
 use base64::Engine;
 use indexmap::IndexMap;
 use serde_json::{json, Map, Value};
+
+type KeyProvider = dyn Fn() -> Result<String> + Send + Sync;
 
 /// What a closure says to an item of a stream: nothing, to get the next one,
 /// or a [`ControlFlow`] whose `Break(())` leaves the stream.
@@ -45,6 +47,8 @@ pub struct Client {
     context: Context,
     transport: Transport,
     gate: Option<Gate>,
+    pub(crate) key_provider: Option<(&'static str, Box<KeyProvider>)>,
+    pub(crate) signer: Option<(&'static str, Box<HeaderSigner>)>,
 }
 
 /// An armed pay gate: the secret its passwords are signed with, and the
@@ -150,6 +154,8 @@ impl Client {
             },
             transport: Transport::new(),
             gate: None,
+            key_provider: None,
+            signer: None,
         }
     }
 
@@ -250,6 +256,38 @@ impl Client {
             })
     }
 
+    /// A failed key lookup is caught in the package's request handler.
+    fn key_error(&self, endpoint: &EndpointSpec, error: Error) -> Error {
+        let index = endpoint.silence.first().copied().unwrap_or(0);
+        let Some(rule) = self.provider.silences.get(index) else {
+            return error;
+        };
+        let raised = Raised {
+            name: error.name.as_deref().unwrap_or_default(),
+            message: &error.message,
+        };
+        apicity_core::silence::worded(rule, Silence::Lost, raised, "")
+    }
+
+    /// Only endpoints that read this option ask for a key. Replace any
+    /// fixed option on this call's copy of the context, even for an empty key.
+    fn take_key(&self, endpoint: &EndpointSpec, context: &mut Context) -> Result<Option<String>> {
+        let Some((option, provide)) = &self.key_provider else {
+            return Ok(None);
+        };
+        let mut reads = endpoint.http.iter().flat_map(|http| &http.options);
+        if !reads.any(|rule| rule.name == *option) {
+            return Ok(None);
+        }
+        let key = provide().map_err(|error| self.key_error(endpoint, error))?;
+        if key.is_empty() {
+            context.options.remove(*option);
+            return Ok(None);
+        }
+        context.options.insert((*option).into(), key.clone().into());
+        Ok(Some(key))
+    }
+
     fn run(&self, target: Target, given: Arguments, hooks: &mut Hooks) -> Result<Output> {
         let endpoint = self.endpoint(target)?;
         let Arguments {
@@ -269,8 +307,22 @@ impl Client {
             };
             return local::answer(endpoint, &input, &context).map(Output::Json);
         }
+        let mut context = self.context.clone();
+        let token = self.take_key(endpoint, &mut context)?;
+        let signer = self.signer.as_ref().map(|(name, sign)| {
+            context
+                .options
+                .insert((*name).into(), Value::from("function"));
+            sign.as_ref()
+        });
         self.transport
-            .run_with(self.provider, endpoint, input, self.context.clone(), hooks)
+            .run_with_signer(self.provider, endpoint, input, context, hooks, signer)
+            .map_err(|mut error| {
+                if let Some(key) = token {
+                    error.hide_secret(&key);
+                }
+                error
+            })
     }
 
     /// Call one endpoint and wait for its whole answer.

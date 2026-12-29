@@ -5,6 +5,7 @@ import type {
   BachBatchUploadCommitRequest,
   BachBatchUploadCommitResponse,
   BachBatchUploadFormRequest,
+  BachBatchUploadStatusResponse,
   BachOptions,
   BachProvider,
   BachVideoTaskCreateResponse,
@@ -145,6 +146,16 @@ export function createBach(options: BachOptions = {}): BachProvider {
             },
             { schema: BachBatchUploadCommitRequestSchema }
           ),
+          // GET https://api-gen-na.bach.art/api/vdr/batch-upload/status/{batchId}
+          // Docs: https://www.bach.art/api/docs/upload_references
+          status: async (batchId: string, signal?: AbortSignal) => {
+            return request<BachBatchUploadStatusResponse>(
+              "GET",
+              `/batch-upload/status/${encodeURIComponent(batchId)}`,
+              undefined,
+              signal
+            );
+          },
         },
         video: {
           // POST https://api-gen-na.bach.art/api/vdr/video/v2

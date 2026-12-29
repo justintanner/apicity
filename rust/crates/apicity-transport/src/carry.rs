@@ -11,6 +11,9 @@ use serde_json::Value;
 use crate::exchange::{open, Arriving, Exchange, SendPlan};
 use crate::unanswered::Unanswered;
 
+/// Given the package's description of one request, return its signed fields.
+pub type HeaderSigner = dyn Fn(&Value) -> Result<Value> + Send + Sync;
+
 /// What a caller may watch while a call runs, and how much of the answers it
 /// wants besides what the package reads.
 #[derive(Default)]
@@ -116,15 +119,47 @@ fn receive(
 fn step(
     agent: &ureq::Agent,
     call: &mut Call,
+    mut request: PreparedRequest,
+    hooks: &mut Hooks,
+    plan: &SendPlan,
+    signer: Option<&HeaderSigner>,
+) -> Result<Step> {
+    let Some(unsigned) = request.unsigned.take() else {
+        return exchange_step(agent, call, &request, hooks, plan);
+    };
+    let sign =
+        signer.ok_or_else(|| Error::usage("a signer of the caller's own is not supported here"))?;
+    // The core already serialized the body and chose the path and clock.
+    // An error from the signer itself is outside the package's fetch handler.
+    let signed = sign(&unsigned.asked)?;
+    for (name, field) in &unsigned.headers {
+        let value = match signed.get(field) {
+            Some(Value::String(text)) => text.clone(),
+            Some(Value::Number(number)) => number.to_string(),
+            _ => return Err(Error::usage(format!("the signer must supply {field}"))),
+        };
+        let value = value.trim_matches([' ', '\t', '\r', '\n']);
+        request.headers.push((name.to_string(), value.to_string()));
+    }
+    call.check_signed_headers(&request.headers)?;
+    request.headers.sort_by(|a, b| a.0.cmp(&b.0));
+    exchange_step(agent, call, &request, hooks, plan).map_err(|mut error| {
+        for (_, field) in unsigned.headers {
+            if let Some(value) = signed[field].as_str() {
+                error.hide_secret(value);
+            }
+        }
+        error
+    })
+}
+
+fn exchange_step(
+    agent: &ureq::Agent,
+    call: &mut Call,
     request: &PreparedRequest,
     hooks: &mut Hooks,
     plan: &SendPlan,
 ) -> Result<Step> {
-    if request.unsigned.is_some() {
-        return Err(Error::usage(
-            "a signer of the caller's own is not supported here",
-        ));
-    }
     let (mut exchange, mut arriving) = open(agent, request, plan)?;
     tell(&mut hooks.on_head, &exchange);
     let head = match &exchange.answer {
@@ -157,11 +192,12 @@ pub(crate) fn carry(
     mut call: Call,
     mut request: PreparedRequest,
     hooks: &mut Hooks,
+    signer: Option<&HeaderSigner>,
 ) -> Result<Output> {
     let started = Instant::now();
     loop {
         let plan = SendPlan::new(call.timer(), started.elapsed());
-        match step(agent, &mut call, &request, hooks, &plan)? {
+        match step(agent, &mut call, request, hooks, &plan, signer)? {
             Step::Send(next) => request = next,
             Step::Done(output) => return Ok(output),
         }

@@ -123,12 +123,31 @@ impl<'a> Call<'a> {
     /// What the package has against the request in `step`: a header that
     /// HTTP does not allow, or a step in the path of its address.
     fn own_refusal(&self, step: &Step) -> Option<String> {
-        let names = self.state.provider.guarded_headers.as_ref()?;
+        self.state.provider.guarded_headers.as_ref()?;
         let Step::Send(request) = step else {
             return None;
         };
         let in_address = || address_refusal(&request.url).map(str::to_string);
-        refusal(as_written(&request.headers, names)).or_else(in_address)
+        self.header_refusal(&request.headers).or_else(in_address)
+    }
+
+    fn header_refusal(&self, headers: &[(String, String)]) -> Option<String> {
+        let names = self
+            .state
+            .provider
+            .guarded_headers
+            .as_deref()
+            .unwrap_or_default();
+        refusal(as_written(headers, names))
+    }
+
+    /// Apply the same guard to headers supplied after the request was built.
+    /// A transport's own rejection can quote the signed value.
+    pub fn check_signed_headers(&self, headers: &[(String, String)]) -> Result<()> {
+        if let Some(message) = self.header_refusal(headers) {
+            return Err(self.silent_error(Silence::Lost, Raised::type_error(&message)));
+        }
+        Ok(())
     }
 
     /// Remember where the call stands after `step`.

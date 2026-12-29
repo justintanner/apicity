@@ -1,6 +1,9 @@
 //! The caller's secrets, kept out of what a server says back.
 
+use serde_json::Value;
+
 use crate::encode::encode_uri_component;
+use crate::error::Error;
 use crate::guard_headers::trimmed;
 use crate::request::Context;
 use crate::response::HttpResponse;
@@ -35,6 +38,39 @@ pub(crate) fn hide_key(text: &str, key: &str) -> String {
         .flatten()
         .flat_map(spelled)
         .fold(text.to_string(), |text, spelled| hide(&text, &spelled))
+}
+
+/// A response can repeat a credential in the message or in a nested field
+/// of the error body, which is also visible through `Debug`.
+fn hide_in_value(value: &mut Value, secret: &str) {
+    match value {
+        Value::String(text) => *text = hide_key(text, secret),
+        Value::Array(values) => values.iter_mut().for_each(|v| hide_in_value(v, secret)),
+        Value::Object(fields) => fields.values_mut().for_each(|v| hide_in_value(v, secret)),
+        _ => {}
+    }
+}
+
+impl Error {
+    /// Remove a per-request secret before handing an error to the caller.
+    pub fn hide_secret(&mut self, secret: &str) {
+        let secret = trimmed(secret);
+        if secret.is_empty() {
+            return;
+        }
+        self.message = hide_key(&self.message, secret);
+        if let Some(hint) = &mut self.hint {
+            *hint = hide_key(hint, secret);
+        }
+        for value in self
+            .body
+            .iter_mut()
+            .chain(&mut self.code)
+            .chain(self.extra.values_mut())
+        {
+            hide_in_value(value, secret);
+        }
+    }
 }
 
 /// What a transport says of a request to `provider`, without `key`.

@@ -12,12 +12,14 @@ use apicity_core::session::feed::{self, Feed};
 use apicity_core::session::{self, kind_of, Kind};
 use apicity_core::{
     helpers, local, Blob, Body, Context, EndpointSpec, Error, ErrorKind, HttpResponse, Input,
-    Output, Part, Payload, PreparedRequest, ProviderSpec, Result,
+    Output, Part, Payload, PreparedRequest, ProviderSpec, Raised, Result, Silence,
 };
-use apicity_transport::{fetch_reason, Connection, Hooks, Transcription, Transport};
+use apicity_transport::{fetch_reason, Connection, HeaderSigner, Hooks, Transcription, Transport};
 use base64::Engine;
 use indexmap::IndexMap;
 use serde_json::{json, Map, Value};
+
+type KeyProvider = dyn Fn() -> Result<String> + Send + Sync;
 
 /// One provider's client. The generated provider types wrap it; reach it
 /// through their `client()` to change the base URL, the timeout or an option.
@@ -26,6 +28,8 @@ pub struct Client {
     context: Context,
     transport: Transport,
     gate: Option<Gate>,
+    pub(crate) key_provider: Option<(&'static str, Box<KeyProvider>)>,
+    pub(crate) signer: Option<(&'static str, Box<HeaderSigner>)>,
 }
 
 /// An armed pay gate: the secret its passwords are signed with, and the
@@ -131,6 +135,8 @@ impl Client {
             },
             transport: Transport::new(),
             gate: None,
+            key_provider: None,
+            signer: None,
         }
     }
 
@@ -231,6 +237,19 @@ impl Client {
             })
     }
 
+    /// A failed key lookup is caught in the package's request handler.
+    fn key_error(&self, endpoint: &EndpointSpec, error: Error) -> Error {
+        let index = endpoint.silence.first().copied().unwrap_or(0);
+        let Some(rule) = self.provider.silences.get(index) else {
+            return error;
+        };
+        let raised = Raised {
+            name: error.name.as_deref().unwrap_or_default(),
+            message: &error.message,
+        };
+        apicity_core::silence::worded(rule, Silence::Lost, raised, "")
+    }
+
     fn run(&self, target: Target, given: Arguments, hooks: &mut Hooks) -> Result<Output> {
         let endpoint = self.endpoint(target)?;
         let Arguments {
@@ -250,8 +269,35 @@ impl Client {
             };
             return local::answer(endpoint, &input, &context).map(Output::Json);
         }
+        let mut context = self.context.clone();
+        let mut token = None;
+        if let Some((option, provide)) = &self.key_provider {
+            let reads = endpoint.http.iter().flat_map(|http| &http.options);
+            if reads.into_iter().any(|rule| rule.name == *option) {
+                let key = provide().map_err(|error| self.key_error(endpoint, error))?;
+                context.options.remove(*option);
+                if !key.is_empty() {
+                    context
+                        .options
+                        .insert((*option).into(), Value::from(key.clone()));
+                    token = Some(key);
+                }
+            }
+        }
+        let signer = self.signer.as_ref().map(|(name, sign)| {
+            context
+                .options
+                .insert((*name).into(), Value::from("function"));
+            sign.as_ref()
+        });
         self.transport
-            .run_with(self.provider, endpoint, input, self.context.clone(), hooks)
+            .run_with_signer(self.provider, endpoint, input, context, hooks, signer)
+            .map_err(|mut error| {
+                if let Some(key) = token {
+                    error.hide_secret(&key);
+                }
+                error
+            })
     }
 
     /// Call one endpoint and wait for its whole answer.

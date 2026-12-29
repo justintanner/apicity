@@ -46,6 +46,34 @@ Outside Node, or on Node before 20.16, `await init()` from
 `@apicity/rust-bindings/runtime` once before the first call. Nothing here is
 published to npm or crates.io.
 
+### Supplying credentials for one request in Rust
+
+The blocking clients accept synchronous callbacks that are `Send + Sync + 'static`.
+Each callback takes precedence over stored credentials. Returning an error stops
+the request before the client opens a connection.
+
+OpenF1 asks for a fresh token on every GET. An empty string omits the
+`Authorization` header. The call to `POST /token` skips the callback.
+
+```rust
+let mut openf1 = apicity::openf1::OpenF1::new();
+openf1.set_token_provider(move || tokens.current()); // apicity::Result<String>
+let drivers = openf1.v1().drivers(None)?;
+```
+
+Polymarket calls the signer once per CLOB L2 request. It receives a
+`&serde_json::Value` with `method`, `requestPath` without the query, and
+`timestamp` in Unix seconds. When there is a body, `body` holds the exact
+string the client will send. Return a JSON object with `address`, `signature`,
+`apiKey`, `passphrase` and `timestamp`. All five are strings, with a number
+also accepted for `timestamp`. Private-key order signing is separate.
+
+```rust
+let mut market = apicity::polymarket::Polymarket::new();
+market.set_clob_l2_header_signer(move |request| signer.headers(request));
+let orders = market.get().clob().data().orders(None)?;
+```
+
 ## How it fits together
 
 `migrate/` asks the built TypeScript packages what they do with every
@@ -252,6 +280,4 @@ node bench/load.mjs                        # the first call of a new process
 
 - The repository's tooling: `scripts/`, the HAR viewer, the Telegram report and
   the vitest suite stay JavaScript and TypeScript.
-- A caller's own request signer or token provider in Rust. The generated
-  JavaScript takes both.
 - Windows.

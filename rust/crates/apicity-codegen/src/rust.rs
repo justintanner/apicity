@@ -432,7 +432,9 @@ impl Module<'_> {
     }
 }
 
-fn constructors(provider: &ProviderSpec, type_name: &str) -> String {
+fn constructors(provider: &Provider, type_name: &str) -> String {
+    let callbacks = &provider.surface.callbacks;
+    let provider = &provider.spec;
     let name = &provider.provider;
     let mut out = String::new();
     if provider.env_var.is_empty() {
@@ -450,6 +452,39 @@ fn constructors(provider: &ProviderSpec, type_name: &str) -> String {
         ));
     }
     out.push_str(&client_methods(type_name));
+    if let Some((name, option)) = &callbacks.key {
+        let method = rust_ident(&format!("set_{name}"));
+        out.push_str(&format!(
+            r#"
+    /// Ask for a fresh `{option}` on each call that uses it. An empty
+    /// string omits the credential, even when a fixed one is configured.
+    pub fn {method}(
+        &mut self,
+        provide: impl Fn() -> Result<String> + Send + Sync + 'static,
+    ) -> &mut Self {{
+        self.client.key_provider = Some(({option:?}, Box::new(provide)));
+        self
+    }}
+"#
+        ));
+    }
+    if let Some(name) = &callbacks.signer {
+        let method = rust_ident(&format!("set_{name}"));
+        out.push_str(&format!(
+            r#"
+    /// Use the package's `{name}` callback in place of stored
+    /// credentials. The argument and result have the same JSON fields
+    /// as the package. Returning an error stops the request.
+    pub fn {method}(
+        &mut self,
+        sign: impl Fn(&Value) -> Result<Value> + Send + Sync + 'static,
+    ) -> &mut Self {{
+        self.client.signer = Some(({name:?}, Box::new(sign)));
+        self
+    }}
+"#
+        ));
+    }
     out
 }
 
@@ -576,7 +611,7 @@ pub fn provider_module(provider: &Provider) -> String {
     out.push_str(&client_type(
         &about,
         &type_name,
-        &constructors(spec, &type_name),
+        &constructors(provider, &type_name),
         &members,
     ));
     for item in &module.structs {

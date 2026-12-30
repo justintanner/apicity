@@ -7056,6 +7056,36 @@ export type FalGoogleLyria3p5ParsedRequest = z.output<
   typeof FalGoogleLyria3p5RequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-30
+// (sha256 2dcf3577f1f01791a980e8cb46bae4a972a8152bb1c02ef5a5eb6ef51dc1bbca).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-30
+// confirmed the prompt bounds, the output_format enum and the boolean.
+// Docs: https://fal.ai/models/google/lyria-4/api
+export const FalGoogleLyria4RequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(5000)
+    .describe(
+      "The text prompt describing the music to generate. Include genre, mood, instrumentation, tempo (BPM), vocals, and structure. Guide the length in the prompt (roughly 45 seconds to 5 minutes), use timestamps like '[0:00 - 0:15]' or section tags like '[Verse]' and '[Chorus]', include custom lyrics under section tags, or say 'Instrumental only, no vocals.'"
+    ),
+  output_format: z
+    .enum(["mp3", "wav"])
+    .default("mp3")
+    .describe("Audio format of the generated song: MP3, or uncompressed WAV."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+});
+export type FalGoogleLyria4Request = z.input<
+  typeof FalGoogleLyria4RequestSchema
+>;
+export type FalGoogleLyria4RequestInput = FalGoogleLyria4Request;
+export type FalGoogleLyria4ParsedRequest = z.output<
+  typeof FalGoogleLyria4RequestSchema
+>;
+
 // Docs: https://fal.ai/models/bria/fibo-edit-1.5/virtual-try-on/api
 export const FalBriaFiboEdit1p5VirtualTryOnRequestSchema = z.object({
   person_image_url: z
@@ -23153,6 +23183,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "bria/fibo-edit-1.5/virtual-try-on":
     FalBriaFiboEdit1p5VirtualTryOnRequestSchema,
   "google/lyria-3.5": FalGoogleLyria3p5RequestSchema,
+  "google/lyria-4": FalGoogleLyria4RequestSchema,
   "meshy/v7.1/multi-image-to-3d": FalMeshyV7p1MultiImageTo3dRequestSchema,
   "meshy/v7.1/image-to-3d": FalMeshyV7p1ImageTo3dRequestSchema,
   "meshy/v7.1/text-to-3d": FalMeshyV7p1TextTo3dRequestSchema,

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `google/lyria-4` (`POST google.lyria4`, slug `lyria4`, display `"Lyria 4"`) from the model card and pricing API read 2026-12-30: a flat $0.10 per track, whatever its length or output format. The frontier registry lists it beside WaveSpeed on the `music-instrumental` #10 row. The recorded call billed `x-fal-billable-units: 1`, $0.10, the same as the estimate (ac-0esd9g).
+
 - Price Alibaba `qwen-audio-4-asr-streaming` at $0.000035 per second in Beijing or $0.00005 in Singapore. Pass the final `usage.duration` as `costHints.durationSeconds`. Context and output tokens are free. The `stt-streaming` frontier now maps Qwen-Audio-4-ASR-Streaming-Preview to this model (ac-lfvdv6).
 
 - Price Alibaba `qwen-audio-4-tts` (`POST api.v1.services.audio.tts.speechSynthesizer`, slug `qwenaudio4tts`, display `Qwen-Audio-4-TTS`) per input character: $0.2 per 10,000 in International (Singapore) and $0.197866 in China (Beijing), the provider's default host (`asOf: "2026-12-30"`). A Chinese character counts as 2, and output audio is not billed. Other deployment scopes quote no price. `extractActual` now reads `usage.characters` from Alibaba speech responses, so it derives the charge for this model. The `tts` and `tts-clone` frontiers now list Alibaba for Qwen-Audio-4-TTS at rank 1 (ac-m1utoz).

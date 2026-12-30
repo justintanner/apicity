@@ -1680,6 +1680,9 @@ describe("apicity frontier", () => {
       /^9\s+Lyria 3\.5\s+1071\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^10\s+Lyria 4\s+1070\s+fal\s+google\.lyria4\s+-\s+0\.1 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^10\s+Lyria 4\s+1070\s+wavespeed\s+api\.v3\.google\.lyria4\.music\s+-\s+0\.125 USD\/generation\s+no$/m
     );
     expect(table).not.toContain("MiniMax Music 2.5+");
@@ -1732,6 +1735,7 @@ describe("apicity frontier", () => {
       "Lyria 3 Pro",
       "Lyria 3.5",
       "Lyria 3.5",
+      "Lyria 4",
       "Lyria 4",
     ]);
     for (const row of envelope.data) {
@@ -1861,6 +1865,15 @@ describe("apicity frontier", () => {
       price: { unit: "generations", min: 0.1, max: 0.1 },
     });
     expect(envelope.data[15]).toMatchObject({
+      rank: 10,
+      model: "Lyria 4",
+      elo: 1070,
+      provider: "fal",
+      dotPath: "google.lyria4",
+      note: "No instrumental switch: write 'Instrumental only, no vocals' in the prompt (1-5,000 characters); mp3 or wav output. One track per run at a flat price.",
+      price: { unit: "generations", min: 0.1, max: 0.1 },
+    });
+    expect(envelope.data[16]).toMatchObject({
       rank: 10,
       model: "Lyria 4",
       elo: 1070,

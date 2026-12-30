@@ -272,6 +272,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST google.gemini3p8FlashLiteTts": "google/gemini-3.8-flash-lite-tts",
   "fal POST google.gemini3p8FlashTts": "google/gemini-3.8-flash-tts",
   "fal POST google.lyria3p5": "google/lyria-3.5",
+  "fal POST google.lyria4": "google/lyria-4",
   "fal POST heygen.avatar3.digitalTwin": "fal-ai/heygen/avatar3/digital-twin",
   "fal POST heygen.avatar4.digitalTwin": "fal-ai/heygen/avatar4/digital-twin",
   "fal POST heygen.avatar4.imageToVideo":

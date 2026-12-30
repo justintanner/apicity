@@ -3556,6 +3556,28 @@ describe("frontier music snapshots", () => {
       },
     ]);
 
+    // fal's Lyria 4 leaf takes a 1-5,000-character prompt and mp3 or wav
+    // output, at a flat $0.10 per track.
+    const falLyria4 = "google.lyria4";
+    expect(
+      Object.keys(
+        (zodToJsonSchema(
+          resolveEndpointFn(fal, "POST", falLyria4)?.schema as ZodType
+        ).properties ?? {}) as JsonSchema
+      )
+    ).toEqual(["prompt", "output_format", "enable_safety_checker"]);
+    const FAL_LYRIA_4 = {
+      provider: "fal",
+      dotPath: falLyria4,
+      pricingKey: "google/lyria-4",
+    };
+    expect(frontierPrice(FAL_LYRIA_4)).toEqual({
+      unit: "generations",
+      min: 0.1,
+      max: 0.1,
+      url: "https://fal.ai/models/google/lyria-4",
+      asOf: "2026-12-30",
+    });
     // WaveSpeed's Lyria 4 leaf takes a 1-20,000-character prompt, an optional
     // reference clip and mp3 or wav output, at a flat $0.125 per run. Lyria 4
     // is on the instrumental board only.
@@ -3583,6 +3605,10 @@ describe("frontier music snapshots", () => {
       asOf: "2026-12-25",
     });
     expect(instrumental.endpointMap["Lyria 4"]).toEqual([
+      {
+        ...FAL_LYRIA_4,
+        note: "No instrumental switch: write 'Instrumental only, no vocals' in the prompt (1-5,000 characters); mp3 or wav output. One track per run at a flat price.",
+      },
       {
         ...WS_LYRIA_4,
         note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
@@ -4926,6 +4952,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
     expect(musicSection).toContain("fal `mureka.v9p6.generate.instrumental`");
     expect(musicSection).toContain("fal `google.lyria3p5`");
+    expect(musicSection).toContain("fal `google.lyria4`");
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
     expect(musicSection).not.toContain("fal `falAi.minimaxMusic.v2p5`");
     expect(musicSection).toContain("wavespeed `api.v3.aceMusic.aceMusicV1`");
@@ -5512,6 +5539,7 @@ describe("frontier metrics, scores and transport", () => {
       ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
       ["music-instrumental", "fal", "mureka.v9p6.generate.instrumental", true],
       ["music-instrumental", "fal", "falAi.lyria3.pro", true],
+      ["music-instrumental", "fal", "google.lyria4", true],
       ["music-instrumental", "fal", "falAi.minimaxMusic.v2p5", true],
       ["music-vocal", "wavespeed", "api.v3.aceMusic.aceMusicV1", true],
       [

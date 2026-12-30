@@ -730,7 +730,8 @@ is no lyrics field); optional reference image. One song per run at a flat price.
 captured 2026-12-28. Ranks music generation models on tracks without vocals, by
 Elo from blind pairwise comparisons of two tracks generated from the same
 prompt, judged by validated private evaluators. Prices as of 2026-10-05,
-2026-12-11, 2026-12-14, 2026-12-24, 2026-12-25, 2026-12-28 and 2026-12-29.
+2026-12-11, 2026-12-14, 2026-12-24, 2026-12-25, 2026-12-28, 2026-12-29 and
+2026-12-30.
 
 | Rank | Model          | Creator | Elo  | Price                                                         | apicity endpoints                                                                                                                                                                                                                                |
 | ---- | -------------- | ------- | ---- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -743,7 +744,7 @@ prompt, judged by validated private evaluators. Prices as of 2026-10-05,
 | 7    | Mureka V9      | Mureka  | 1077 | dynamic, 0.07 USD/generation                                  | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)                                                       |
 | 8    | Lyria 3 Pro    | Google  | 1074 | 0.08 USD/generation, 0.08 USD/generation, 0.08 USD/generation | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [google `lyria-3-pro-preview`](../packages/provider/google/README.md#projects), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google) |
 | 9    | Lyria 3.5      | Google  | 1071 | 0.1 USD/generation, 0.1 USD/generation                        | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google), [wavespeed `api.v3.google.lyria3p5.music`](../packages/provider/wavespeed/README.md#google)                                                                                  |
-| 10   | Lyria 4        | Google  | 1070 | 0.125 USD/generation                                          | [wavespeed `api.v3.google.lyria4.music`](../packages/provider/wavespeed/README.md#google)                                                                                                                                                        |
+| 10   | Lyria 4        | Google  | 1070 | 0.1 USD/generation, 0.125 USD/generation                      | [fal `google.lyria4`](../packages/provider/fal/README.md#google), [wavespeed `api.v3.google.lyria4.music`](../packages/provider/wavespeed/README.md#google)                                                                                      |
 
 Suno v6.1: Set input.model to "V6_1" and input.instrumental to true.
 
@@ -781,6 +782,10 @@ Lyria 3.5: No instrumental switch: ask for no vocals in the prompt.
 
 Lyria 3.5: Request instrumental music in the prompt (1-5,000 characters; there
 is no instrumental switch); optional reference image. One song per run at a flat
+price.
+
+Lyria 4: No instrumental switch: write 'Instrumental only, no vocals' in the
+prompt (1-5,000 characters); mp3 or wav output. One track per run at a flat
 price.
 
 Lyria 4: Write 'Instrumental only, no vocals' in the prompt (1-20,000

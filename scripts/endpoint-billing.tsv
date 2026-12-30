@@ -663,6 +663,7 @@ fal	geminiOmniFlash.v1p2.upscale	POST	metered	seconds	fal dynamic list: priced a
 fal	google.gemini3p8FlashLiteTts	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	google.gemini3p8FlashTts	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	google.lyria3p5	POST	metered	generations		https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	google.lyria4	POST	metered	generations		https://fal.ai/models/google/lyria-4	2026-12-30
 fal	heygen.avatar3.digitalTwin	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	heygen.avatar4.digitalTwin	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	heygen.avatar4.imageToVideo	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04

@@ -4676,6 +4676,20 @@ export const fal: Record<string, ModelPricing> = {
     source: source("google/lyria-3.5", "2026-10-05"),
   },
 
+  // Google Lyria 4 bills a flat $0.10 per generated track, "regardless of
+  // duration or file format" (card and pricing API read on 2026-12-30, unit
+  // "audios"). One request returns one track. The recorded call billed
+  // x-fal-billable-units 1, $0.10, moving the wallet from 7.316307409 to
+  // 7.216307409 USD.
+  "google/lyria-4": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.1 },
+    source: source("google/lyria-4", "2026-12-30"),
+  },
+
   // Google Lyria 3 Pro bills a flat $0.08 per generated audio (card and
   // pricing API read on 2026-12-11 and 2026-12-12, unit "audios"). The
   // recorded call ({ prompt: "Calm solo piano instrumental" }) billed

@@ -591,6 +591,9 @@ export type {
   FalGoogleLyria3p5ParsedRequest,
   FalGoogleLyria3p5RequestInput,
   FalGoogleLyria3p5Request,
+  FalGoogleLyria4ParsedRequest,
+  FalGoogleLyria4RequestInput,
+  FalGoogleLyria4Request,
   FalMeshyV7p1MultiImageTo3dParsedRequest,
   FalMeshyV7p1MultiImageTo3dRequestInput,
   FalMeshyV7p1MultiImageTo3dRequest,
@@ -1298,6 +1301,7 @@ import type {
   FalBriaFiboEdit1p5ProductHoldingRequest,
   FalBriaFiboEdit1p5VirtualTryOnRequest,
   FalGoogleLyria3p5Request,
+  FalGoogleLyria4Request,
   FalMeshyV7p1MultiImageTo3dRequest,
   FalMeshyV7p1ImageTo3dRequest,
   FalMeshyV7p1TextTo3dRequest,
@@ -5071,6 +5075,13 @@ export interface FalRunGoogleNamespace {
     schema: ApicitySchema<FalGoogleLyria3p5Request>;
   };
 
+  lyria4: ((
+    params: FalGoogleLyria4Request,
+    signal?: AbortSignal
+  ) => Promise<FalGoogleLyria4Response>) & {
+    schema: ApicitySchema<FalGoogleLyria4Request>;
+  };
+
   gemini3p8FlashLiteTts: ((
     params: FalGoogleGemini3p8FlashLiteTtsRequest,
     signal?: AbortSignal
@@ -5386,6 +5397,18 @@ export interface FalGoogleLyria3p5Response {
     file_size?: number | null;
     file_name?: string | null;
   };
+}
+
+export interface FalGoogleLyria4Response {
+  /** The generated music as an MP3 or WAV file. */
+  audio: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** The generated song structure and lyrics, if returned. */
+  lyrics?: string | null;
 }
 
 export interface FalBriaFiboEdit1p5VirtualTryOnResponse {

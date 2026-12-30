@@ -1,6 +1,6 @@
 {
   "name": "@apicity/quo",
-  "version": "0.34.7",
+  "version": "0.34.8",
   "description": "Quo API provider for sending SMS text messages.",
   "license": "MIT",
   "repository": {

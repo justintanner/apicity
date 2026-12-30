@@ -57,6 +57,8 @@ export const ALIBABA_SCOPED_MEDIA_RATES: Readonly<
     Partial<Record<AlibabaScope, Readonly<Record<string, number>>>>
   >
 > = {
+  // China (Beijing) per second of input audio.
+  "qwen-audio-4-asr-streaming": { "Chinese mainland": { "": 0.000035 } },
   // China (Beijing): $0.197866 per 10,000 input characters.
   "qwen-audio-4-tts": { "Chinese mainland": { "": 0.0000197866 } },
 };
@@ -572,6 +574,22 @@ export const alibaba: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.00009 },
     source: { ...source, asOf: "2026-12-11" },
+  },
+
+  // Qwen Audio 4 ASR Streaming bills through the last detected sentence,
+  // rounded to the nearest second. Pass task-finished payload.usage.duration
+  // once. Context and output tokens are free. The Singapore list rate
+  // excludes free quota. See ALIBABA_SCOPED_MEDIA_RATES for Beijing.
+  "qwen-audio-4-asr-streaming": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const seconds = hintSeconds(hints);
+      return seconds === undefined ? undefined : Math.round(seconds);
+    },
+    select: [],
+    rates: { "": 0.00005 },
+    source: { ...source, asOf: "2026-12-30" },
   },
 
   // Speech synthesis — Qwen-Audio-4-TTS over

@@ -2443,7 +2443,15 @@ export const FRONTIER = {
         model: "Qwen-Audio-4-ASR-Streaming-Preview",
         creator: "Alibaba Cloud",
         score: 1.87,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "apiWs.v1.inference",
+            modelId: "qwen-audio-4-asr-streaming",
+            transport: "websocket",
+            note: 'Open alibaba.ws.apiWs.v1.inference (or connectAlibabaInference from @apicity/alibaba/realtime) on the server. For the board’s Preview entry, send run-task with the GA model ID "qwen-audio-4-asr-streaming". Wait for task-started, stream binary audio via sendAudio, then send finish-task. Read payload.output.sentence.text on result-generated. Pass the final task-finished payload.usage.duration once as costHints.durationSeconds. Only audio is billed, at $0.000035/s in Beijing or $0.00005/s in Singapore. The CLI describes the WebSocket session.',
+          },
+        ],
       },
       {
         rank: 2,

@@ -92,6 +92,7 @@ import {
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaQwenAsrMessageModelSchema,
+  AlibabaQwenAsrStreamingModelSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -342,6 +343,7 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
   ([, model]) => model
 ).filter(
   (model) =>
+    model !== "Qwen-Audio-4-ASR-Streaming-Preview" &&
     model !== "MAI-Transcribe-2-Streaming" &&
     model !== "Gemini Transcribe Live 1" &&
     model !== "Grok Voice Transcribe 2.0 (Streaming)" &&
@@ -397,14 +399,12 @@ const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
   AlibabaFunAsrRealtimeModelSchema.options[0].options
 );
 
-/**
- * Alibaba Qwen-Audio-ASR-Message ids listed by name in the same inference
- * schema. They stream recognition over the socket, so they belong on
- * stt-streaming; the alias hatch is not evidence that DashScope serves an id.
- */
-const ALIBABA_QWEN_ASR_MESSAGE_MODELS = new Set<string>(
-  AlibabaQwenAsrMessageModelSchema.options[0].options
-);
+// Keep only listed Qwen ASR ids. A matching alias alone is insufficient
+// evidence that DashScope serves a streaming model.
+const ALIBABA_QWEN_ASR_MODELS = new Set<string>([
+  ...AlibabaQwenAsrMessageModelSchema.options[0].options,
+  ...AlibabaQwenAsrStreamingModelSchema.options[0].options,
+]);
 
 /**
  * Gemini Live model ids listed by name in the Vertex Live API schema. Its
@@ -1560,7 +1560,7 @@ function liveRegistry() {
         entry.dotPath === "apiWs.v1.inference"
       ) {
         return (
-          ALIBABA_QWEN_ASR_MESSAGE_MODELS.has(entry.modelId) &&
+          ALIBABA_QWEN_ASR_MODELS.has(entry.modelId) &&
           AlibabaInferenceRunTaskRequestSchema.safeParse({
             header: {
               action: "run-task",
@@ -4294,17 +4294,22 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([
       '"Gemini Transcribe Live 1"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-3.8-live is not in the google stt-streaming model registry',
     ]);
-    // Qwen Audio 3.1 ASR Flash Message left stt-streaming on 2026-12-23, when
-    // the board renamed its row Qwen-Audio-4-ASR-Streaming-Preview. Alibaba
-    // lists no Qwen-Audio-4 ASR id, so that row stays unmapped rather than
-    // pointing at the 3.1 model. The 3.1 endpoint and its pricing still ship,
-    // and the stt-streaming registry still accepts its id.
+    // The board still says Preview. DashScope serves the GA model ID.
+    expect(
+      sttStreaming.endpointMap["Qwen-Audio-4-ASR-Streaming-Preview"]
+    ).toMatchObject([
+      {
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "qwen-audio-4-asr-streaming",
+        transport: "websocket",
+        note: expect.stringContaining("payload.usage.duration"),
+      },
+    ]);
+    // Keep ASR Message available even though it left the board.
     expect(
       sttStreaming.endpointMap["Qwen Audio 3.1 ASR Flash Message"]
     ).toBeUndefined();
-    expect(
-      sttStreaming.endpointMap["Qwen-Audio-4-ASR-Streaming-Preview"]
-    ).toEqual([]);
     const qwenAsr = {
       provider: "alibaba",
       dotPath: "apiWs.v1.inference",
@@ -4329,6 +4334,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     for (const modelId of [
       "fun-asr-realtime",
       "qwen-audio-9.9-asr-flash-message",
+      "qwen-audio-9.9-asr-streaming",
     ]) {
       expect(
         resolutionProblems(
@@ -4607,6 +4613,23 @@ describe("frontier generated registry", () => {
     expect(frontier("stt-streaming")).toMatchObject([
       {
         type: "stt-streaming",
+        rank: 1,
+        model: "Qwen-Audio-4-ASR-Streaming-Preview",
+        score: 1.87,
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "qwen-audio-4-asr-streaming",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.00005,
+          max: 0.00005,
+          asOf: "2026-12-30",
+          url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        },
+      },
+      {
+        type: "stt-streaming",
         rank: 3,
         model: "MAI-Transcribe-2-Streaming",
         score: 2.33,
@@ -4823,6 +4846,8 @@ describe("frontier generated registry", () => {
     expect(sttSection).toContain("0.0001333333-0.0001733333 USD/s");
     expect(sttSection).toContain("1.87%");
     expect(sttSection).toContain("Qwen-Audio-4-ASR-Streaming-Preview");
+    expect(sttSection).toContain("alibaba `qwen-audio-4-asr-streaming`");
+    expect(sttSection).toContain("0.00005 USD/s");
     expect(sttSection).not.toContain("Qwen Audio 3.1 ASR Flash Message");
     expect(sttSection).toContain("2.20%");
     expect(sttSection).toContain("Zoom Scribe V2.1 Pro Live");

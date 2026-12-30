@@ -223,8 +223,8 @@ console.log(
 
 `@apicity/alibaba/realtime` exports `connectAlibabaInference` and
 `alibabaInferenceURL`, a WebSocket transport for DashScope's duplex
-inference socket (`/api-ws/v1/inference`, Fun-ASR-Realtime and
-Qwen-Audio-ASR-Message) built on `ws`.
+inference socket (`/api-ws/v1/inference`) built on `ws`. It supports
+Fun-ASR-Realtime, Qwen-Audio-ASR-Message and Qwen-Audio-ASR-Streaming.
 It sends your API key in an `Authorization: Bearer` header, so run it on
 the server. You can also open a session through the factory leaf
 `alibaba.ws.apiWs.v1.inference(options)`, which lazy-loads `./realtime`
@@ -284,11 +284,24 @@ await connection.closed;
   `usage.input_tokens` / `usage.output_tokens` on the final
   `result-generated` and on `task-finished`; Fun-ASR-Realtime bills the
   audio seconds in `usage.duration`.
+- For `qwen-audio-4-asr-streaming`, set `format` and the audio's actual
+  `sample_rate` in Hz. You can update `input.context` with `continue-task`
+  while streaming. Set `intermediate_result_enabled` for live previews.
+  Save `payload.output.sentence.text` when `sentence_end` is true. Final
+  sentences can include `language` and, with invitation-only speaker
+  diarization, `speaker_id`. Diarization and disfluency removal cannot
+  run together. With disfluency removal, choose either `smooth_level`
+  or `smooth_prompt` to control how the transcript is edited.
+  Wait for `task-finished` after sending `finish-task`. Pass its cumulative
+  `payload.usage.duration` once as `costHints.durationSeconds`. Only audio
+  through the last detected sentence is billed, rounded to the nearest
+  second. Context and output tokens are free.
 
 See Alibaba Cloud's
-[Fun-ASR-Realtime WebSocket API](https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api)
-and [Qwen-Audio-ASR-Message client events](https://www.alibabacloud.com/help/en/model-studio/qwen-asr-message-client-events)
-docs for client/server events and audio format limits.
+[Fun-ASR-Realtime WebSocket API](https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api),
+[Qwen-Audio-ASR-Message client events](https://www.alibabacloud.com/help/en/model-studio/qwen-asr-message-client-events),
+and [Qwen-Audio-ASR-Streaming WebSocket API](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-asr-streaming-websocket-api)
+for client/server events and audio format limits.
 
 ## Realtime WebSocket transport
 

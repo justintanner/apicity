@@ -1755,8 +1755,8 @@ export type AlibabaUploadPolicyResponse = z.infer<
 
 // ---------------------------------------------------------------------------
 // DashScope WebSocket inference: wss://dashscope.aliyuncs.com/api-ws/v1/inference
-// Fun-ASR-Realtime and Qwen-Audio-ASR-Message (task_group audio, task asr,
-// function recognition)
+// Fun-ASR-Realtime and Qwen-Audio-ASR (task_group audio, task asr, function
+// recognition)
 // ---------------------------------------------------------------------------
 
 // Dated snapshots and variants ship on DashScope's own cadence, so the id
@@ -1918,6 +1918,67 @@ export const AlibabaQwenAsrMessageRunTaskPayloadSchema = z.object({
   input: AlibabaQwenAsrMessageInputSchema,
 });
 
+// Qwen-Audio-ASR-Streaming accepts the Fun-ASR audio formats, sample rates
+// and segmentation controls, with the same context turns as ASR-Message.
+export const AlibabaQwenAsrStreamingModelAliasSchema = z
+  .string()
+  .regex(
+    /^qwen-audio-\d+(?:\.\d+)?-asr(?:-[a-z0-9]+)*-streaming(?:-\d{4}-\d{2}-\d{2})?$/
+  );
+
+export const AlibabaQwenAsrStreamingModelSchema = z
+  .enum(["qwen-audio-4-asr-streaming"])
+  .or(AlibabaQwenAsrStreamingModelAliasSchema);
+
+export const AlibabaQwenAsrStreamingParametersSchema =
+  AlibabaFunAsrRealtimeParametersSchema.extend({
+    keep_dialect: z.boolean().optional(),
+    vocabulary: z
+      .record(z.string(), z.literal([1, 2, 3, 4, 5, 50]))
+      .refine(
+        (words) =>
+          Object.values(words).filter((weight) => weight === 50).length <= 50,
+        "At most 50 hot words may have weight 50"
+      )
+      .optional(),
+    intermediate_result_enabled: z.boolean().optional(),
+    disfluency_removal_enabled: z.boolean().optional(),
+    smooth_level: z.literal([1, 2, 3, 4]).optional(),
+    smooth_prompt: z.string().optional(),
+    speaker_diarization_enabled: z
+      .boolean()
+      .describe("Invitation only")
+      .optional(),
+  })
+    .refine(
+      (p) => !p.disfluency_removal_enabled || !p.speaker_diarization_enabled,
+      {
+        path: ["speaker_diarization_enabled"],
+        message:
+          "Speaker diarization cannot be combined with disfluency removal",
+      }
+    )
+    .refine(
+      (p) =>
+        !p.disfluency_removal_enabled ||
+        p.smooth_level === undefined ||
+        !p.smooth_prompt?.trim(),
+      {
+        path: ["smooth_prompt"],
+        message:
+          "Choose smooth_level or smooth_prompt when disfluency removal is enabled",
+      }
+    );
+
+export const AlibabaQwenAsrStreamingInputSchema =
+  AlibabaQwenAsrMessageInputSchema;
+
+export const AlibabaQwenAsrStreamingRunTaskPayloadSchema =
+  AlibabaQwenAsrMessageRunTaskPayloadSchema.extend({
+    model: AlibabaQwenAsrStreamingModelSchema,
+    parameters: AlibabaQwenAsrStreamingParametersSchema,
+  });
+
 export const AlibabaInferenceRunTaskRequestSchema = z.object({
   header: z.object({
     action: z.literal("run-task"),
@@ -1927,10 +1988,11 @@ export const AlibabaInferenceRunTaskRequestSchema = z.object({
   payload: z.union([
     AlibabaFunAsrRealtimeRunTaskPayloadSchema,
     AlibabaQwenAsrMessageRunTaskPayloadSchema,
+    AlibabaQwenAsrStreamingRunTaskPayloadSchema,
   ]),
 });
 
-// Qwen-Audio-ASR-Message only: replaces the conversation context mid-task.
+// Qwen-Audio-ASR-Message and ASR-Streaming replace context mid-task.
 export const AlibabaInferenceContinueTaskRequestSchema = z.object({
   header: z.object({
     action: z.literal("continue-task"),
@@ -1975,6 +2037,18 @@ export type AlibabaQwenAsrMessageInput = z.infer<
 >;
 export type AlibabaQwenAsrMessageRunTaskPayload = z.infer<
   typeof AlibabaQwenAsrMessageRunTaskPayloadSchema
+>;
+export type AlibabaQwenAsrStreamingModel = z.infer<
+  typeof AlibabaQwenAsrStreamingModelSchema
+>;
+export type AlibabaQwenAsrStreamingParameters = z.infer<
+  typeof AlibabaQwenAsrStreamingParametersSchema
+>;
+export type AlibabaQwenAsrStreamingInput = z.infer<
+  typeof AlibabaQwenAsrStreamingInputSchema
+>;
+export type AlibabaQwenAsrStreamingRunTaskPayload = z.infer<
+  typeof AlibabaQwenAsrStreamingRunTaskPayloadSchema
 >;
 export type AlibabaInferenceRunTaskRequest = z.infer<
   typeof AlibabaInferenceRunTaskRequestSchema

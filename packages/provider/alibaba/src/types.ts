@@ -360,6 +360,8 @@ export interface AlibabaInferenceSentence {
   begin_time?: number | null;
   end_time?: number | null;
   text?: string;
+  // Qwen Audio 4 returns the detected language on final sentences.
+  language?: string;
   channel_id?: number;
   speaker_id?: string | number | null;
   heartbeat?: boolean;
@@ -374,7 +376,7 @@ export interface AlibabaInferenceSentence {
     fixed?: boolean;
     speaker_id?: string | number | null;
   }>;
-  // Qwen-Audio-ASR-Message: the text recognized after this sentence so far.
+  // Qwen ASR can preview the next sentence alongside a final result.
   stash?: {
     sentence_id?: number;
     text?: string;
@@ -382,6 +384,15 @@ export interface AlibabaInferenceSentence {
     current_time?: number;
     words?: AlibabaInferenceSentence["words"];
   };
+}
+
+export interface AlibabaInferenceOutput {
+  sentence?: AlibabaInferenceSentence;
+  // The word concatenation can differ from the transcript in sentence.text.
+  text?: string;
+  request_id?: string;
+  usage?: AlibabaInferenceUsage | null;
+  [key: string]: unknown;
 }
 
 // One open shape keyed by `header.event` (task-started, result-generated,
@@ -397,14 +408,15 @@ export interface AlibabaInferenceServerEvent {
     attributes?: Record<string, unknown>;
   };
   payload?: {
-    output?: { sentence?: AlibabaInferenceSentence; [key: string]: unknown };
+    output?: AlibabaInferenceOutput;
     usage?: AlibabaInferenceUsage | null;
     [key: string]: unknown;
   };
 }
 
-// Fun-ASR-Realtime states billed audio seconds in `duration`;
-// Qwen-Audio-ASR-Message also states the billed input and output tokens.
+// Read cumulative payload.usage once at task-finished. Fun-ASR-Realtime
+// and Qwen Audio 4 ASR Streaming bill duration in seconds. Only ASR-Message
+// bills the token counts. Qwen Audio 4 reports unbilled context tokens.
 export interface AlibabaInferenceUsage {
   duration?: number;
   input_tokens?: number;

@@ -79,7 +79,7 @@ describe("apicity frontier", () => {
       /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-25\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+5\/10\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+6\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-29\s+5\/10\s+elo$/m
@@ -127,7 +127,7 @@ describe("apicity frontier", () => {
     expect(
       envelope.data.find((row) => row.type === "stt-streaming")
     ).toMatchObject({
-      models: "5/10",
+      models: "6/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -285,7 +285,7 @@ describe("apicity frontier", () => {
     });
   });
 
-  it("prints stt-streaming with its WER (%) column, the websocket MAI-Transcribe-2-Streaming, Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 and ElevenLabs Scribe v3 Live rows, and five unmapped models", async () => {
+  it("prints the stt-streaming WER column, six WebSocket rows and four unmapped models", async () => {
     const tty = capture();
     const alias = capture();
     await expect(
@@ -308,8 +308,10 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+wer \(%\)\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(text).not.toContain("no data yet");
-    // The board renamed its #1 row Qwen-Audio-4-ASR-Streaming-Preview on
-    // 2026-12-23. Alibaba lists no such id, so the row carries no endpoint.
+    expect(text).toMatch(
+      /^1\s+Qwen-Audio-4-ASR-Streaming-Preview\s+1\.87%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+qwen-audio-4-asr-streaming\s+0\.00005 USD\/s\s+no$/m
+    );
+    expect(text).toContain('GA model ID "qwen-audio-4-asr-streaming"');
     expect(text).not.toContain("qwen-audio-3.1-asr-flash-message");
     expect(text).toMatch(
       /^3\s+MAI-Transcribe-2-Streaming\s+2\.33%\s+fal\s+microsoft\.maiTranscribe2Streaming\.realtime \(websocket\)\s+-\s+0\.00015 USD\/s\s+no$/m
@@ -327,7 +329,7 @@ describe("apicity frontier", () => {
       /^7\s+Gemini 3\.5 Transcribe Live\s+2\.68%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-3\.5-transcribe-live\s+-\s+no$/m
     );
     expect(text).toContain(
-      "not yet in apicity: Qwen-Audio-4-ASR-Streaming-Preview, Zoom Scribe V2.1 Pro Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
+      "not yet in apicity: Zoom Scribe V2.1 Pro Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
     );
     expect(text).toContain(
       "MAI-Transcribe-2-Streaming: WebSocket-only: open the session with connectFalMaiTranscribe2StreamingRealtime from @apicity/fal/realtime"
@@ -355,6 +357,23 @@ describe("apicity frontier", () => {
     expect(
       (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
     ).toMatchObject([
+      {
+        metric: "wer",
+        rank: 1,
+        model: "Qwen-Audio-4-ASR-Streaming-Preview",
+        score: 1.87,
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "qwen-audio-4-asr-streaming",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.00005,
+          max: 0.00005,
+          asOf: "2026-12-30",
+          url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        },
+      },
       {
         rank: 3,
         model: "MAI-Transcribe-2-Streaming",

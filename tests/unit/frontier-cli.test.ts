@@ -54,17 +54,20 @@ describe("apicity frontier", () => {
     ]);
     expect(table).toContain("image-to-video");
     expect(table).toMatch(
-      /^i2i\s+image-to-image\s+AA-Image-Editing v2\.1\s+2026-12-28\s+10\/10\s+elo$/m
+      /^t2i\s+text-to-image\s+AA-Image-T2I v2\.1\s+2026-12-30\s+9\/10\s+elo$/m
+    );
+    expect(table).toMatch(
+      /^i2i\s+image-to-image\s+AA-Image-Editing v2\.1\s+2026-12-30\s+9\/10\s+elo$/m
     );
     expect(table).toMatch(/^i2v\s.*\s2026-12-24\s+9\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie, Kling 4.5 Preview to fal, kie and machgen; Utopai X open.
-    expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
+    expect(table).toMatch(/^t2v\s.*\s2026-12-30\s+9\/10\s+elo$/m);
     // v2v: FLUX 3.1 (Quality) mapped to fal reference-to-video, whose
     // video_urls edit a clip (ac-um9d4b); Bach 1.0 Pro open.
     expect(table).toMatch(/^v2v\s.*\s9\/10\s+elo$/m);
     expect(table).toContain("10/10");
-    expect(table).toMatch(/derived\s+2026-12-24\s+10\/10\s+elo$/m);
+    expect(table).toMatch(/derived\s+2026-12-30\s+10\/10\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
     for (const line of lines.slice(1)) {
       expect(line).not.toContain("0/0");
@@ -669,13 +672,13 @@ describe("apicity frontier", () => {
     // pushing FLUX 3 Max off. Gemini Omni Flash 1.2, HeyGen Video 1 and
     // MiniMax H3 Max stay off t2v.
     expect(table).toMatch(
-      /^1\s+Kling 4\.5 Preview\s+1269\s+machgen\s+api\.v0\.generate\s.*Kling-v4\.5-preview/m
+      /^1\s+Kling 4\.5 Preview\s+1270\s+machgen\s+api\.v0\.generate\s.*Kling-v4\.5-preview/m
     );
     expect(table).toMatch(
-      /^1\s+Kling 4\.5 Preview\s+1269\s+fal\s+kling\.v4p5Preview\.textToVideo\s/m
+      /^1\s+Kling 4\.5 Preview\s+1270\s+fal\s+kling\.v4p5Preview\.textToVideo\s/m
     );
     expect(table).toMatch(
-      /^1\s+Kling 4\.5 Preview\s+1269\s+kie\s+api\.v1\.jobs\.createTask\s+kling-4\.5-preview\/text-to-video\s+0\.059-0\.221 USD\/s\s/m
+      /^1\s+Kling 4\.5 Preview\s+1270\s+kie\s+api\.v1\.jobs\.createTask\s+kling-4\.5-preview\/text-to-video\s+0\.059-0\.221 USD\/s\s/m
     );
     expect(table).toContain("happywan/video");
     expect(table).toContain("happywan/video-prime");
@@ -695,15 +698,15 @@ describe("apicity frontier", () => {
     // Agnes Video 3.0 Preview is served by @apicity/agnes v1.videos.
     expect(table).toContain("agnes-video-3.0-preview");
     expect(table).toMatch(
-      /^3\s+Dreamina Seedance 2\.6\s+1238\s+fal\s+bytedance\.seedance2p6\.textToVideo\s/m
+      /^3\s+Dreamina Seedance 2\.6\s+1236\s+fal\s+bytedance\.seedance2p6\.textToVideo\s/m
     );
     expect(table).not.toContain("Dreamina Seedance 2.5");
     expect(table).toMatch(
-      /^4\s+PixVerse V7\s+1208\s+kie\s+api\.v1\.jobs\.createTask\s/m
+      /^4\s+PixVerse V7\s+1207\s+kie\s+api\.v1\.jobs\.createTask\s/m
     );
     expect(table).toContain("pixverse-v7/text-to-video");
     expect(table).toMatch(
-      /^4\s+PixVerse V7\s+1208\s+fal\s+pixverse\.v7\.textToVideo\s/m
+      /^4\s+PixVerse V7\s+1207\s+fal\s+pixverse\.v7\.textToVideo\s/m
     );
     expect(table).toContain("not yet in apicity: Utopai X");
     expect(table).not.toContain("not yet in apicity: Muse Video 2");
@@ -728,7 +731,7 @@ describe("apicity frontier", () => {
     expect([...new Set(envelope.data.map((row) => row.model))]).toHaveLength(
       10
     );
-    // Kling 4.5 Preview leads r2v on its t2v Elo (1269) since fal mapped
+    // Kling 4.5 Preview leads r2v on its t2v Elo (1270) since fal mapped
     // kling/v4.5-preview/reference-to-video (ac-t11wnc) and kie added
     // kling-4.5-preview/reference-to-video (ac-fl3ig6).
     expect(envelope.data[0]).toMatchObject({
@@ -788,7 +791,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 3,
         model: "Dreamina Seedance 2.6",
-        elo: 1238,
+        elo: 1236,
         provider: "wavespeed",
         dotPath: "api.v3.bytedance.seedance2p6.referenceToVideo",
       })
@@ -855,7 +858,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
+        rank: 9,
         model: "MAGI-2",
         provider: "wavespeed",
         dotPath: "api.v3.sandAi.magi2.referenceToVideo",
@@ -868,7 +871,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
+        rank: 9,
         model: "MAGI-2",
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
@@ -884,7 +887,7 @@ describe("apicity frontier", () => {
       expect(envelope.data.some((row) => row.model === model)).toBe(false);
     }
     expect(envelope.data).toContainEqual(
-      expect.objectContaining({ rank: 9, model: "Hyperflow H3" })
+      expect.objectContaining({ rank: 10, model: "Hyperflow H3" })
     );
     expect(
       envelope.data.some(

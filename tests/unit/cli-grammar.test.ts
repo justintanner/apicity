@@ -527,6 +527,12 @@ describe("WebSocket endpoint refusal", () => {
     expect(JSON.stringify(described.data.schema)).toContain(
       "qwen-audio-3.1-asr-flash-message"
     );
+    expect(JSON.stringify(described.data.schema)).toContain(
+      "qwen-audio-4-asr-streaming"
+    );
+    expect(JSON.stringify(described.data.schema)).toContain(
+      "speaker_diarization_enabled"
+    );
     expect(JSON.stringify(described.data.schema)).toContain("run-task");
 
     const callCap = capture();

@@ -988,6 +988,73 @@ describe("PRICING data", () => {
     ]);
   });
 
+  it("prices Qwen Audio 4 streaming ASR by rounded audio seconds in Beijing and Singapore", () => {
+    const model = "qwen-audio-4-asr-streaming";
+    expect(PRICING.alibaba[model]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.00005 },
+      source: { asOf: "2026-12-30" },
+    });
+    const request = {
+      provider: "alibaba",
+      payload: {
+        header: { action: "run-task", task_id: "asr", streaming: "duplex" },
+        payload: {
+          task_group: "audio",
+          task: "asr",
+          function: "recognition",
+          model,
+          parameters: { format: "pcm", sample_rate: 16000 },
+          input: {},
+        },
+      },
+    } as const;
+    // The recorded sentence ended at 5950 ms. Context and output tokens
+    // carry no charge, even if supplied alongside the duration.
+    const costHints = {
+      durationSeconds: 5.95,
+      inputTokens: 300,
+      outputTokens: 20,
+    };
+    const beijing = computeEstimate({ ...request, costHints });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.usd).toBeCloseTo(0.00021, 12);
+    expect(beijing.breakdown).toEqual({
+      units: 6,
+      unit: "seconds",
+      perUnitUsd: 0.000035,
+    });
+    const singapore = computeEstimate({
+      provider: "alibaba",
+      baseURL: "wss://dashscope-intl.aliyuncs.com/api-ws/v1/inference",
+      payload: { model },
+      costHints: { durationSeconds: 6 },
+    });
+    expect(singapore.warnings).toEqual([]);
+    expect(singapore.usd).toBeCloseTo(0.0003, 12);
+    const hinted = computeEstimate({
+      ...request,
+      costHints: {
+        durationSeconds: 6.1,
+        alibabaDeploymentScope: "International",
+      },
+    });
+    expect(hinted.breakdown).toEqual(singapore.breakdown);
+    const missing = computeEstimate({
+      ...request,
+      costHints: { inputTokens: 300 },
+    });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
+    const eu = computeEstimate({
+      ...request,
+      costHints: { ...costHints, alibabaDeploymentScope: "EU" },
+    });
+    expect(eu.usd).toBe(0);
+    expect(eu.warnings.join(" ")).toContain("EU");
+  });
+
   it("alibaba prices qwen-audio-3.1-asr-flash-message per input and output token across Beijing, International, and Japan scopes", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-asr-flash-message"]).toMatchObject({
       kind: "tokens",

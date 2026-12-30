@@ -652,6 +652,7 @@ describe("MODEL_SLUGS", () => {
       "wan2.7-videoedit": "wan2p7",
       "fun-asr-realtime": "funasrrealtime",
       "qwen-audio-3.1-asr-flash-message": "qwenaudio3p1asrflashmessage",
+      "qwen-audio-4-asr-streaming": "qwenaudio4asrstreaming",
       "qwen-audio-4-tts": "qwenaudio4tts",
       "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
       "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash",
@@ -668,6 +669,12 @@ describe("MODEL_SLUGS", () => {
     );
     expect(modelDisplay("alibaba", "qwen-audio-3.1-asr-flash-message")).toBe(
       "Qwen Audio 3.1 ASR Flash Message"
+    );
+    expect(modelSlug("alibaba", "qwen-audio-4-asr-streaming")).toBe(
+      "qwenaudio4asrstreaming"
+    );
+    expect(modelDisplay("alibaba", "qwen-audio-4-asr-streaming")).toBe(
+      "Qwen Audio 4 ASR Streaming"
     );
     expect(modelSlug("alibaba", "fun-asr-realtime")).toBe("funasrrealtime");
     expect(modelDisplay("alibaba", "fun-asr-realtime")).toBe(

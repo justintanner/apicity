@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **alibaba** now supports `qwen-audio-4-asr-streaming` on `ws.apiWs.v1.inference`. The streaming speech-to-text frontier maps its top-ranked Preview entry to this generally available model. `@apicity/cost` prices audio at $0.000035 per second in Beijing and $0.00005 in Singapore (ac-lfvdv6).
+
 - **alibaba**: Qwen-Audio-4-TTS, `qwen-audio-4-tts`, on the existing `api.v1.services.audio.tts.speechSynthesizer`, ranked first on the `tts` and `tts-clone` frontiers. Use a system voice, or a voice cloned with `api.v1.services.audio.tts.customization` (`target_model: "qwen-audio-4-tts"`). Four optional `input` fields apply to this model only: `speaker_timbre`, `speaker_prosody`, `speech_mode` and `duration`. `@apicity/cost` prices it at $0.2 per 10,000 characters in International (Singapore) and $0.197866 in China (Beijing). The two recorded calls each billed 19 characters (ac-m1utoz).
 
 - **wavespeed**: Mureka V9.6 background music at `api.v3.murekaAi.murekaV9p6.generateBgm` (`POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm`), the second source after fal for `music-instrumental` #3 in the frontier registry. Supply a `prompt`, and optionally a target `duration` of 120–300 seconds and MP3, WAV or FLAC output. `@apicity/cost` prices each track at a flat $0.225. The recorded track billed $0.225 (ac-xvnwqs).

@@ -443,11 +443,11 @@ is the International (Singapore) list rate ($0.00009/s); China (Beijing) lists
 [AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),
 captured 2026-12-23. Ranks streaming speech-to-text models by final word error
 rate (%) across the Artificial Analysis AA-WER Streaming datasets (best host per
-model); lower is better. Prices as of 2026-12-11 and 2026-12-24.
+model); lower is better. Prices as of 2026-12-11, 2026-12-24 and 2026-12-30.
 
 | Rank | Model                                     | Creator       | WER (%) | Price              | apicity endpoints                                                                                            |
 | ---- | ----------------------------------------- | ------------- | ------- | ------------------ | ------------------------------------------------------------------------------------------------------------ |
-| 1    | Qwen-Audio-4-ASR-Streaming-Preview        | Alibaba Cloud | 1.87%   | -                  | not yet in apicity                                                                                           |
+| 1    | Qwen-Audio-4-ASR-Streaming-Preview        | Alibaba Cloud | 1.87%   | 0.00005 USD/s      | [alibaba `qwen-audio-4-asr-streaming`](../packages/provider/alibaba/README.md#apiws) (WebSocket)             |
 | 2    | Zoom Scribe V2.1 Pro Live                 | Zoom          | 2.20%   | -                  | not yet in apicity                                                                                           |
 | 3    | MAI-Transcribe-2-Streaming                | Microsoft AI  | 2.33%   | 0.00015 USD/s      | [fal `microsoft.maiTranscribe2Streaming.realtime`](../packages/provider/fal/README.md#microsoft) (WebSocket) |
 | 4    | Gemini Transcribe Live 1                  | Google        | 2.43%   | -                  | [google `gemini-transcribe-live-1`](../packages/provider/google/README.md#google) (WebSocket)                |
@@ -457,6 +457,15 @@ model); lower is better. Prices as of 2026-12-11 and 2026-12-24.
 | 8    | Rumble-2 Realtime                         | Reson8        | 2.71%   | -                  | not yet in apicity                                                                                           |
 | 9    | Muse Voice Transcribe                     | Meta          | 2.90%   | -                  | not yet in apicity                                                                                           |
 | 10   | Cartesia Ink Preview (external endpoints) | Cartesia      | 2.91%   | -                  | not yet in apicity                                                                                           |
+
+Qwen-Audio-4-ASR-Streaming-Preview: Open alibaba.ws.apiWs.v1.inference (or
+connectAlibabaInference from @apicity/alibaba/realtime) on the server. For the
+board’s Preview entry, send run-task with the GA model ID
+"qwen-audio-4-asr-streaming". Wait for task-started, stream binary audio via
+sendAudio, then send finish-task. Read payload.output.sentence.text on
+result-generated. Pass the final task-finished payload.usage.duration once as
+costHints.durationSeconds. Only audio is billed, at $0.000035/s in Beijing or
+$0.00005/s in Singapore. The CLI describes the WebSocket session.
 
 MAI-Transcribe-2-Streaming: WebSocket-only: open the session with
 connectFalMaiTranscribe2StreamingRealtime from @apicity/fal/realtime (or

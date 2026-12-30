@@ -887,6 +887,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+    },
+    tier: "expensive",
+    rationale:
+      "One edited image lists at $0.012 (1k, default) or $0.024 (2k) plus $0.008 per input image ($0.020–$0.104 across 1–10 images)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.meta.museImage2.textToImage",
     },
     tier: "expensive",

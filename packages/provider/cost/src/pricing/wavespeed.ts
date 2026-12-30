@@ -906,6 +906,39 @@ export const wavespeed: Record<string, ModelPricing> = {
   // recorded image match text-to-video's at every resolution and duration.
   // Payable is 90% of list. The page publishes no end date, so the table
   // keeps the list.
+  // base_price 12000 micros, min_price 20000, discount_rate 100 on 2026-12-30
+  // (model page, formula_shape 979b81c789750048, price_inputs: images and
+  // resolution). The page states each input image adds $0.008 including the
+  // first, on top of $0.012 (1k, default) or $0.024 (2k). Free quotes
+  // (POST /api/v3/model/pricing) read 2026-12-30 agree across 1, 2 and 10
+  // images at 1k ($0.020, $0.028, $0.092) and 2k ($0.032, $0.040, $0.104);
+  // aspect_ratio, background, consistent_edit, enable_prompt_expansion and
+  // seed add nothing. One request returns one image.
+  "alibaba/qwen-image-3.5/edit": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.012, "2k": 0.024 },
+    extra: (p) => {
+      if (
+        !Array.isArray(p.images) ||
+        p.images.length < 1 ||
+        p.images.length > 10
+      ) {
+        return undefined;
+      }
+      return 0.008 * p.images.length;
+    },
+    source: source("alibaba/qwen-image-3.5/edit", "2026-12-30"),
+  },
   "alibaba/wan-3.0/image-to-video": {
     ...wan3p0VideoPricing,
     source: {

@@ -707,7 +707,13 @@ export const FRONTIER = {
         creator: "Alibaba",
         score: 1197,
         elo: 1197,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+            pricingKey: "alibaba/qwen-image-3.5/edit",
+          },
+        ],
       },
       {
         rank: 6,

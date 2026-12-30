@@ -226,6 +226,20 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.qwenImage3p5.edit": {
+    "source": "wavespeed/alibaba-qwen-image-3-5-edit",
+    "payload": {
+      "prompt": "Put the man from the first image into the street in the seco… <truncated 665 chars>",
+      "images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/danang.jpg",
+        "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/bangkok-soi-alley-1678.jpg"
+      ],
+      "aspect_ratio": "4:5",
+      "resolution": "1k"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.wan2p7.videoEdit": {
     "source": "wavespeed/alibaba-wan-2-7-video-edit",
     "payload": {

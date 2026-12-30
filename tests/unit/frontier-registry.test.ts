@@ -2109,12 +2109,34 @@ describe("frontier image snapshots", () => {
     });
   });
 
+  it("maps Qwen-Image-3.5 to WaveSpeed for image editing", () => {
+    expect(frontier("i2i")).toContainEqual(
+      expect.objectContaining({
+        rank: 5,
+        model: "Qwen-Image-3.5",
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+        price: expect.objectContaining({
+          unit: "images",
+          min: 0.012,
+          max: 0.024,
+        }),
+      })
+    );
+    expect(i2i.endpointMap["Qwen-Image-3.5"]).toEqual([
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+        pricingKey: "alibaba/qwen-image-3.5/edit",
+      },
+    ]);
+  });
+
   it("maps WaveSpeed FLUX 3.1 Image on surviving Fast (t2i) and Quality (i2i) rows with explicit mode notes", () => {
-    // On 2026-12-30, Qwen-Image-3.5 entered t2i (#8) and i2i (#5) unmapped,
-    // pushing FLUX 3.1 Image (Quality) off t2i and FLUX 3.1 Image (Fast) off
-    // i2i; the endpoints for the leaving rows still ship.
+    // On 2026-12-30, Qwen-Image-3.5 entered t2i (#8) and i2i (#5), pushing
+    // FLUX 3.1 Image (Quality) off t2i and FLUX 3.1 Image (Fast) off i2i;
+    // the endpoints for the leaving rows still ship.
     expect(t2i.endpointMap["Qwen-Image-3.5"]).toEqual([]);
-    expect(i2i.endpointMap["Qwen-Image-3.5"]).toEqual([]);
     expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toBeUndefined();
     expect(t2i.endpointMap["FLUX 3.1 Image (Fast)"]).toContainEqual({
       provider: "wavespeed",
@@ -4993,6 +5015,7 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("kie `pixverse-v7/image-to-video`");
     expect(doc).toContain("fal `geminiOmniFlash.v1p1.edit`");
     expect(doc).toContain("Qwen-Image-3.5");
+    expect(doc).toContain("wavespeed `api.v3.alibaba.qwenImage3p5.edit`");
     expect(doc).toContain("FLUX 3.1 Image (Quality)");
     expect(doc).toContain("machgen `Alibaba-Wan-3.0`");
     expect(doc).toContain("machgen `MiniMax-H3-Turbo adapter=hyperflow`");

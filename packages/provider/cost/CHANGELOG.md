@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `alibaba/qwen-image-3.5/edit` (`POST api.v3.alibaba.qwenImage3p5.edit`, slug `qwenimg3p5`, display `Qwen Image 3.5 Edit`, tier `expensive`) at $0.008 per input image plus $0.012 (`1k`, default) or $0.024 (`2k`) (`asOf: "2026-12-30"`), across 1–10 input images ($0.020–$0.104); `aspect_ratio`, `background`, `consistent_edit`, `enable_prompt_expansion` and `seed` add nothing. The `i2i` frontier now lists WaveSpeed for `Qwen-Image-3.5` at rank 5, and the recorded 2-image 1K call billed $0.028 (ac-c9w9qd).
+
 - Price fal `google/lyria-4` (`POST google.lyria4`, slug `lyria4`, display `"Lyria 4"`) from the model card and pricing API read 2026-12-30: a flat $0.10 per track, whatever its length or output format. The frontier registry lists it beside WaveSpeed on the `music-instrumental` #10 row. The recorded call billed `x-fal-billable-units: 1`, $0.10, the same as the estimate (ac-0esd9g).
 
 - Price Alibaba `qwen-audio-4-asr-streaming` at $0.000035 per second in Beijing or $0.00005 in Singapore. Pass the final `usage.duration` as `costHints.durationSeconds`. Context and output tokens are free. The `stt-streaming` frontier now maps Qwen-Audio-4-ASR-Streaming-Preview to this model (ac-lfvdv6).

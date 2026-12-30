@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **wavespeed**: Qwen Image 3.5 image editing at `api.v3.alibaba.qwenImage3p5.edit` (`POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit`), the first endpoint for `Qwen-Image-3.5` on `i2i` #5 in the frontier registry, declaring the `api.v3.alibaba.qwenImage3p5` namespace. Supply `prompt` and 1–10 reference `images`, and optionally `aspect_ratio`, `resolution` (`1k` or `2k`), `background` (`auto` or `transparent`), `consistent_edit` (cannot be combined with `transparent`), `enable_prompt_expansion` and `seed`. `@apicity/cost` prices each edit at $0.008 per input image plus $0.012 (`1k`) or $0.024 (`2k`). The recorded 2-image 1K street-scene edit billed $0.028 (ac-c9w9qd).
+
 - **fal**: Google Lyria 4 music generation at `run.google.lyria4` (`POST https://fal.run/google/lyria-4`), the second source after WaveSpeed for `music-instrumental` #10 in the frontier registry. Send a `prompt` with the genre, tempo, structure and any lyrics, or ask for "Instrumental only, no vocals"; one request returns one track of roughly 45 seconds to 5 minutes as MP3 or WAV. `@apicity/cost` prices each track at $0.10. The recorded track billed $0.10 (ac-0esd9g).
 
 - **alibaba** now supports `qwen-audio-4-asr-streaming` on `ws.apiWs.v1.inference`. The streaming speech-to-text frontier maps its top-ranked Preview entry to this generally available model. `@apicity/cost` prices audio at $0.000035 per second in Beijing and $0.00005 in Singapore (ac-lfvdv6).

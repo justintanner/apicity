@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-164 endpoints across 21 groups. Each method mirrors an upstream URL path.
+165 endpoints across 21 groups. Each method mirrors an upstream URL path.
 
 ### aceMusic
 
@@ -371,6 +371,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.alibaba.happywanPrime.videoExtend({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.alibaba.qwenImage3p5.edit</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit)
+
+```typescript
+const res = await wavespeed.api.v3.alibaba.qwenImage3p5.edit({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

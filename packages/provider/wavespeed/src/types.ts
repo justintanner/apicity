@@ -20,6 +20,7 @@ import type {
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5EditRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -684,6 +685,21 @@ export interface WaveSpeedAlibabaWan2p7VideoEditMethod {
 export interface WaveSpeedAlibabaWan2p7Namespace {
   videoEdit: WaveSpeedAlibabaWan2p7VideoEditMethod;
 }
+export type WaveSpeedAlibabaQwenImage3p5EditRequest = z.input<
+  typeof WaveSpeedAlibabaQwenImage3p5EditRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedAlibabaQwenImage3p5EditMethod {
+  (
+    request: WaveSpeedAlibabaQwenImage3p5EditRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaQwenImage3p5EditRequestSchema;
+}
+export interface WaveSpeedAlibabaQwenImage3p5Namespace {
+  edit: WaveSpeedAlibabaQwenImage3p5EditMethod;
+}
 export interface WaveSpeedAlibabaNamespace {
   wan3p0: WaveSpeedAlibabaWan3p0Namespace;
   wan3p0Prime: WaveSpeedAlibabaWan3p0PrimeNamespace;
@@ -692,6 +708,7 @@ export interface WaveSpeedAlibabaNamespace {
   happywan: WaveSpeedAlibabaHappywanNamespace;
   happywanPrime: WaveSpeedAlibabaHappywanPrimeNamespace;
   wan2p7: WaveSpeedAlibabaWan2p7Namespace;
+  qwenImage3p5: WaveSpeedAlibabaQwenImage3p5Namespace;
 }
 
 export type WaveSpeedHeygenVideo1p0TextToVideoRequest = z.input<

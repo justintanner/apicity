@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Image-T2I v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-  "capturedOn": "2026-12-24",
+  "capturedOn": "2026-12-30",
   "methodology": "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
   "entries": [
     {
@@ -48,21 +48,21 @@
     },
     {
       "rank": 8,
+      "model": "Qwen-Image-3.5",
+      "creator": "Alibaba",
+      "elo": 1190
+    },
+    {
+      "rank": 9,
       "model": "Muse Image 2",
       "creator": "Meta",
       "elo": 1186
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "FLUX 3.1 Image (Fast)",
       "creator": "Black Forest Labs",
       "elo": 1185
-    },
-    {
-      "rank": 10,
-      "model": "FLUX 3.1 Image (Quality)",
-      "creator": "Black Forest Labs",
-      "elo": 1183
     }
   ]
 }

@@ -282,15 +282,6 @@
       "modelId": "dreamina-seedance-2-5-260628"
     }
   ],
-  "Hyperflow H3": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MiniMax-H3-Turbo",
-      "adapter": "hyperflow",
-      "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
-    }
-  ],
   "MAGI-2": [
     {
       "provider": "wavespeed",
@@ -306,6 +297,15 @@
       "provider": "kie",
       "dotPath": "api.v1.jobs.createTask",
       "modelId": "magi-2/reference-to-video"
+    }
+  ],
+  "Hyperflow H3": [
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "MiniMax-H3-Turbo",
+      "adapter": "hyperflow",
+      "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
     }
   ]
 }

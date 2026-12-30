@@ -168,22 +168,22 @@ const T2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [5, "Nano Banana 3", "Google", 1214],
   [6, "MAI-Image-2.7", "Microsoft AI", 1206],
   [7, "GPT Image 2 (high)", "OpenAI", 1200],
-  [8, "Muse Image 2", "Meta", 1186],
-  [9, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1185],
-  [10, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1183],
+  [8, "Qwen-Image-3.5", "Alibaba", 1190],
+  [9, "Muse Image 2", "Meta", 1186],
+  [10, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1185],
 ];
 
 const T2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Kling 4.5 Preview", "KlingAI", 1269],
+  [1, "Kling 4.5 Preview", "KlingAI", 1270],
   [2, "Muse Video 2 (720p)", "Meta", 1262],
-  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1238],
-  [4, "PixVerse V7", "PixVerse", 1208],
-  [5, "HappyWan", "Alibaba", 1197],
-  [6, "Agnes Video 3.0 Preview", "Sapiens AI", 1174],
-  [7, "Utopai X", "Utopai Studios", 1172],
-  [8, "Wan 3.0", "Alibaba", 1168],
-  [9, "MiniMax H3 (768p)", "MiniMax", 1162],
-  [10, "Hyperflow H3", "Video Rebirth", 1157],
+  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1236],
+  [4, "PixVerse V7", "PixVerse", 1207],
+  [5, "HappyWan", "Alibaba", 1195],
+  [6, "Agnes Video 3.0 Preview", "Sapiens AI", 1175],
+  [7, "Utopai X", "Utopai Studios", 1173],
+  [8, "Wan 3.0", "Alibaba", 1169],
+  [9, "MiniMax H3 (768p)", "MiniMax", 1161],
+  [10, "Hyperflow H3", "Video Rebirth", 1155],
 ];
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
@@ -217,16 +217,16 @@ const V2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  * Elos keep source order, the t2v model first.
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Kling 4.5 Preview", "KlingAI", 1269],
+  [1, "Kling 4.5 Preview", "KlingAI", 1270],
   [2, "Muse Video 2 (720p)", "Meta", 1262],
-  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1238],
-  [4, "PixVerse V7", "PixVerse", 1208],
-  [5, "HappyWan", "Alibaba", 1197],
-  [6, "Wan 3.0", "Alibaba", 1168],
-  [7, "MiniMax H3 (768p)", "MiniMax", 1162],
+  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1236],
+  [4, "PixVerse V7", "PixVerse", 1207],
+  [5, "HappyWan", "Alibaba", 1195],
+  [6, "Wan 3.0", "Alibaba", 1169],
+  [7, "MiniMax H3 (768p)", "MiniMax", 1161],
   [8, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [9, "Hyperflow H3", "Video Rebirth", 1157],
-  [10, "MAGI-2", "Sand.ai", 1156],
+  [9, "MAGI-2", "Sand.ai", 1156],
+  [10, "Hyperflow H3", "Video Rebirth", 1155],
 ];
 const I2V_UNMAPPED = ["Utopai X"];
 
@@ -2092,7 +2092,7 @@ describe("frontier image snapshots", () => {
   it("maps Muse Image 2 to KIE and WaveSpeed alongside MachGen for text-to-image", () => {
     expect(frontier("t2i")).toContainEqual(
       expect.objectContaining({
-        rank: 8,
+        rank: 9,
         model: "Muse Image 2",
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
@@ -2111,13 +2111,13 @@ describe("frontier image snapshots", () => {
     });
   });
 
-  it("maps WaveSpeed FLUX 3.1 Image to both Quality and Fast rows with explicit mode notes", () => {
-    expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toContainEqual({
-      provider: "wavespeed",
-      dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
-      pricingKey: "black-forest-labs/flux-3.1-image/text-to-image",
-      note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
-    });
+  it("maps WaveSpeed FLUX 3.1 Image on surviving Fast (t2i) and Quality (i2i) rows with explicit mode notes", () => {
+    // On 2026-12-30, Qwen-Image-3.5 entered t2i (#8) and i2i (#5) unmapped,
+    // pushing FLUX 3.1 Image (Quality) off t2i and FLUX 3.1 Image (Fast) off
+    // i2i; the endpoints for the leaving rows still ship.
+    expect(t2i.endpointMap["Qwen-Image-3.5"]).toEqual([]);
+    expect(i2i.endpointMap["Qwen-Image-3.5"]).toEqual([]);
+    expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toBeUndefined();
     expect(t2i.endpointMap["FLUX 3.1 Image (Fast)"]).toContainEqual({
       provider: "wavespeed",
       dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
@@ -2130,12 +2130,7 @@ describe("frontier image snapshots", () => {
       pricingKey: "black-forest-labs/flux-3.1-image/edit",
       note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
     });
-    expect(i2i.endpointMap["FLUX 3.1 Image (Fast)"]).toContainEqual({
-      provider: "wavespeed",
-      dotPath: "api.v3.blackForestLabs.flux3p1Image.edit",
-      pricingKey: "black-forest-labs/flux-3.1-image/edit",
-      note: 'WaveSpeed serves Quality and Fast on one endpoint. Pass mode="fast" for Fast; omitting mode selects Quality.',
-    });
+    expect(i2i.endpointMap["FLUX 3.1 Image (Fast)"]).toBeUndefined();
   });
 
   it("lists the Nunchux Kling Image 4.0 endpoint for editing", () => {
@@ -2347,19 +2342,19 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // Hyperflow H3 (1157) ahead of Dreamina Seedance 2.5 (1158).
+    // MAGI-2 (1156) ahead of Dreamina Seedance 2.5 (1158).
     const swapped = [entries[8], entries[7], ...entries.slice(9)];
     expect(
       problemsFor([...entries.slice(0, 7), ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Equal Elos keep source order. No two live models tie, so lower
-    // Hyperflow H3 (1157, t2v) to MAGI-2's 1156 (i2v): the t2v model still
-    // comes first, and MAGI-2 ahead of Hyperflow H3 is refused.
+    // Equal Elos keep source order. No two live models tie, so raise
+    // Hyperflow H3 (1155, t2v) to MAGI-2's 1156 (i2v): the t2v model comes
+    // first when tied, and MAGI-2 ahead of Hyperflow H3 is refused.
     expect(entries.slice(8).map((entry) => entry.model)).toEqual([
-      "Hyperflow H3",
       "MAGI-2",
+      "Hyperflow H3",
     ]);
     const tie = (entry: (typeof entries)[number]) =>
       entry.model === "Hyperflow H3" ? { ...entry, elo: 1156 } : entry;
@@ -2368,16 +2363,22 @@ describe("frontier video snapshots", () => {
       ...source,
       entries: source.entries.map(tie),
     }));
-    expect(tied.slice(8).map((entry) => entry.elo)).toEqual([1156, 1156]);
-    expect(problemsFor(tied, r2v.endpointMap, tiedSources)).toEqual([]);
+    const tiedOrdered = [...tied.slice(0, 8), tied[9], tied[8]].map(
+      (entry, index) => ({ ...entry, rank: index + 1 })
+    );
     expect(
-      problemsFor(
-        [...tied.slice(0, 8), tied[9], tied[8]],
-        r2v.endpointMap,
-        tiedSources
-      ).some((problem) => problem.includes("best Elo down"))
+      tiedOrdered.slice(8).map((entry) => [entry.model, entry.elo])
+    ).toEqual([
+      ["Hyperflow H3", 1156],
+      ["MAGI-2", 1156],
+    ]);
+    expect(problemsFor(tiedOrdered, r2v.endpointMap, tiedSources)).toEqual([]);
+    expect(
+      problemsFor(tied, r2v.endpointMap, tiedSources).some((problem) =>
+        problem.includes("best Elo down")
+      )
     ).toBe(true);
-    // Dreamina Seedance 2.6 scores 1217 on i2v and 1238 on t2v.
+    // Dreamina Seedance 2.6 scores 1217 on i2v and 1236 on t2v.
     expect(
       problemsFor(
         entries.map((entry) =>
@@ -2385,7 +2386,7 @@ describe("frontier video snapshots", () => {
             ? { ...entry, elo: 1217 }
             : entry
         )
-      ).some((problem) => problem.includes("elo must be 1238"))
+      ).some((problem) => problem.includes("elo must be 1236"))
     ).toBe(true);
     // Hyperflow H3 reaches r2v from t2v alone, so a creator that board
     // does not give it (here MiniMax, whose H3 it is built on) is refused.
@@ -4398,7 +4399,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-24",
+      capturedOn: "2026-12-30",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
@@ -4760,9 +4761,9 @@ describe("frontier generated registry", () => {
     );
     expect(doc).toContain("leaderboard\nexists.");
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-24");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-24");
-    expect(doc).toContain("editing),\ncaptured 2026-12-28");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-24");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-30");
+    expect(doc).toContain("editing),\ncaptured 2026-12-30");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-30");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-24");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
@@ -4922,11 +4923,12 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain('Mureka V9: Set model to "mureka-9"');
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-24. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-30. Derived:"
     );
     expect(doc).toContain("fal `meta.museVideo2.imageToVideo`");
     expect(doc).toContain("kie `pixverse-v7/image-to-video`");
     expect(doc).toContain("fal `geminiOmniFlash.v1p1.edit`");
+    expect(doc).toContain("Qwen-Image-3.5");
     expect(doc).toContain("FLUX 3.1 Image (Quality)");
     expect(doc).toContain("machgen `Alibaba-Wan-3.0`");
     expect(doc).toContain("machgen `MiniMax-H3-Turbo adapter=hyperflow`");

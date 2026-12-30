@@ -3365,6 +3365,12 @@ export const FRONTIER = {
         elo: 1070,
         endpoints: [
           {
+            provider: "fal",
+            dotPath: "google.lyria4",
+            pricingKey: "google/lyria-4",
+            note: "No instrumental switch: write 'Instrumental only, no vocals' in the prompt (1-5,000 characters); mp3 or wav output. One track per run at a flat price.",
+          },
+          {
             provider: "wavespeed",
             dotPath: "api.v3.google.lyria4.music",
             pricingKey: "google/lyria-4/music",

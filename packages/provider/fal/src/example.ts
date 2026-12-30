@@ -1723,6 +1723,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST google.lyria4": {
+    "source": "fal/google-lyria-4",
+    "payload": {
+      "prompt": "Calm solo piano. Instrumental only, no vocals."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST heygen.avatar3.digitalTwin": {
     "source": "fal/heygen-avatar3-digital-twin",
     "payload": {

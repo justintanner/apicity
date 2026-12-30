@@ -3319,6 +3319,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "generations",
+      source: {
+        url: "https://fal.ai/models/google/lyria-4",
+        asOf: "2026-12-30",
+      },
+    },
+    ["POST google.lyria4"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "minutes",
       source: {
         url: "https://api.fal.ai/v1/models/pricing",

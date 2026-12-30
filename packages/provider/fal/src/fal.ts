@@ -365,6 +365,8 @@ import {
   FalBriaFiboEdit1p5VirtualTryOnRequest,
   FalGoogleLyria3p5Response,
   FalGoogleLyria3p5Request,
+  FalGoogleLyria4Response,
+  FalGoogleLyria4Request,
   FalMeshyV7p1MultiImageTo3dResponse,
   FalMeshyV7p1MultiImageTo3dRequest,
   FalMeshyV7p1ImageTo3dResponse,
@@ -858,6 +860,7 @@ import {
   FalBriaFiboEdit1p5ProductHoldingRequestSchema,
   FalBriaFiboEdit1p5VirtualTryOnRequestSchema,
   FalGoogleLyria3p5RequestSchema,
+  FalGoogleLyria4RequestSchema,
   FalMeshyV7p1MultiImageTo3dRequestSchema,
   FalMeshyV7p1ImageTo3dRequestSchema,
   FalMeshyV7p1TextTo3dRequestSchema,
@@ -3544,6 +3547,15 @@ export function createFal(opts: FalOptions): FalProvider {
     base: runBaseURL,
   });
 
+  // POST https://fal.run/google/lyria-4
+  // Docs: https://fal.ai/models/google/lyria-4/api
+  const googleLyria4 = jsonBody<
+    FalGoogleLyria4Request,
+    FalGoogleLyria4Response
+  >("POST", "/google/lyria-4", FalGoogleLyria4RequestSchema, {
+    base: runBaseURL,
+  });
+
   // POST https://fal.run/bria/fibo-edit-1.5/virtual-try-on
   // Docs: https://fal.ai/models/bria/fibo-edit-1.5/virtual-try-on/api
   const briaFiboEdit1p5VirtualTryOn = jsonBody<
@@ -5975,6 +5987,9 @@ export function createFal(opts: FalOptions): FalProvider {
       // POST https://fal.run/google/lyria-3.5
       // Docs: https://fal.ai/models/google/lyria-3.5/api
       lyria3p5: googleLyria3p5,
+      // POST https://fal.run/google/lyria-4
+      // Docs: https://fal.ai/models/google/lyria-4/api
+      lyria4: googleLyria4,
       // POST https://fal.run/google/gemini-3.8-flash-lite-tts
       // Docs: https://fal.ai/models/google/gemini-3.8-flash-lite-tts/api
       gemini3p8FlashLiteTts: googleGemini3p8FlashLiteTts,

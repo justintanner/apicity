@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **fal**: Google Lyria 4 music generation at `run.google.lyria4` (`POST https://fal.run/google/lyria-4`), the second source after WaveSpeed for `music-instrumental` #10 in the frontier registry. Send a `prompt` with the genre, tempo, structure and any lyrics, or ask for "Instrumental only, no vocals"; one request returns one track of roughly 45 seconds to 5 minutes as MP3 or WAV. `@apicity/cost` prices each track at $0.10. The recorded track billed $0.10 (ac-0esd9g).
+
 - **alibaba** now supports `qwen-audio-4-asr-streaming` on `ws.apiWs.v1.inference`. The streaming speech-to-text frontier maps its top-ranked Preview entry to this generally available model. `@apicity/cost` prices audio at $0.000035 per second in Beijing and $0.00005 in Singapore (ac-lfvdv6).
 
 - **alibaba**: Qwen-Audio-4-TTS, `qwen-audio-4-tts`, on the existing `api.v1.services.audio.tts.speechSynthesizer`, ranked first on the `tts` and `tts-clone` frontiers. Use a system voice, or a voice cloned with `api.v1.services.audio.tts.customization` (`target_model: "qwen-audio-4-tts"`). Four optional `input` fields apply to this model only: `speaker_timbre`, `speaker_prosody`, `speech_mode` and `duration`. `@apicity/cost` prices it at $0.2 per 10,000 characters in International (Singapore) and $0.197866 in China (Beijing). The two recorded calls each billed 19 characters (ac-m1utoz).

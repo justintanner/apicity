@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-358 endpoints across 52 groups. Each method mirrors an upstream URL path.
+359 endpoints across 52 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -2635,6 +2635,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.google.lyria3p5({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.google.lyria4</code></b></summary>
+
+<code>POST https://fal.run/google/lyria-4</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/google/lyria-4/api)
+
+```typescript
+const res = await fal.run.google.lyria4({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

@@ -8,7 +8,7 @@ Alibaba Cloud Model Studio provider for chat completions, image generation, and 
 
 Runtime dependencies:
 
-- `ws@^8.23.0` — authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`
+- `ws@^8.23.2` — authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation

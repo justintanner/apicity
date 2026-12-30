@@ -49,10 +49,23 @@ const MEDIA_SCOPES: Readonly<Record<string, AlibabaScope>> = {
 export const alibabaMediaScope = (model: string): AlibabaScope =>
   MEDIA_SCOPES[model] ?? "International";
 
+// Media ids whose rates are also bundled for a scope other than the one their
+// row quotes. Only the rates differ; the unit and the selectors are the row's.
+export const ALIBABA_SCOPED_MEDIA_RATES: Readonly<
+  Record<
+    string,
+    Partial<Record<AlibabaScope, Readonly<Record<string, number>>>>
+  >
+> = {
+  // China (Beijing): $0.197866 per 10,000 input characters.
+  "qwen-audio-4-tts": { "Chinese mainland": { "": 0.0000197866 } },
+};
+
 // Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
 // /api/v1/services/audio/tts/SpeechSynthesizer bills separately on input and
 // output tokens (`usage.input_tokens`, `usage.output_tokens`), unlike the
-// character-billed sibling models (`qwen-audio-3.1-tts-plus`). Published USD
+// character-billed sibling models (`qwen-audio-4-tts`,
+// `qwen-audio-3.1-tts-plus`). Published USD
 // per million tokens (read 2026-12-11): China (Beijing) $0.212 / $1.696;
 // International (Singapore) and EU (Frankfurt) $0.23 / $1.87.
 export const ALIBABA_SCOPED_TOKEN_RATES: Readonly<
@@ -559,6 +572,21 @@ export const alibaba: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.00009 },
     source: { ...source, asOf: "2026-12-11" },
+  },
+
+  // Speech synthesis — Qwen-Audio-4-TTS over
+  // /api/v1/services/audio/tts/SpeechSynthesizer, International (Singapore)
+  // list rate of $0.2 per 10,000 input characters; output audio is not billed
+  // and the response states the billed count in `usage.characters`. China
+  // (Beijing) lists $0.197866, bundled in ALIBABA_SCOPED_MEDIA_RATES.
+  // Singapore's 10,000-character free quota is not modelled.
+  "qwen-audio-4-tts": {
+    kind: "perUnit",
+    unit: "characters",
+    units: ttsCharacters,
+    select: [],
+    rates: { "": 0.00002 },
+    source: { ...source, asOf: "2026-12-30" },
   },
 
   // Speech synthesis — Qwen-Audio-TTS Plus over

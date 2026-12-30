@@ -1988,8 +1988,8 @@ export type AlibabaInferenceContinueTaskRequest = z.infer<
 // POST /api/v1/services/audio/tts/SpeechSynthesizer — Qwen-Audio-TTS
 // ---------------------------------------------------------------------------
 
-// Qwen-Audio-TTS ids ship on DashScope's own cadence (3.0 and 3.1 tiers, plus
-// dated snapshots), so the id stays open to the family grammar. CosyVoice and
+// Qwen-Audio-TTS ids ship on DashScope's own cadence (3.0 and 3.1 tiers, then
+// 4, plus dated snapshots), so the id stays open to the family grammar. CosyVoice and
 // Qwen3-TTS share the route but not this request shape and do not match.
 export const AlibabaQwenAudioTtsModelAliasSchema = z
   .string()
@@ -1998,7 +1998,11 @@ export const AlibabaQwenAudioTtsModelAliasSchema = z
   );
 
 export const AlibabaQwenAudioTtsModelSchema = z
-  .enum(["qwen-audio-3.1-tts-plus", "qwen-audio-3.1-tts-flash"])
+  .enum([
+    "qwen-audio-4-tts",
+    "qwen-audio-3.1-tts-plus",
+    "qwen-audio-3.1-tts-flash",
+  ])
   .or(AlibabaQwenAudioTtsModelAliasSchema);
 
 export const AlibabaSpeechSynthesizerFormatSchema = z.enum([
@@ -2019,6 +2023,14 @@ export const AlibabaSpeechSynthesizerSampleRateSchema = z.union([
   z.literal(48000),
 ]);
 
+// qwen-audio-4-tts only. `prosody` (the default) favours natural flow and is
+// the only mode for system voices; `similarity` keeps a cloned voice closest to
+// its reference recording.
+export const AlibabaSpeechSynthesizerSpeechModeSchema = z.enum([
+  "prosody",
+  "similarity",
+]);
+
 export const AlibabaSpeechSynthesizerHotFixSchema = z.object({
   // Each entry maps a word to its Pinyin pronunciation.
   pronunciation: z.array(z.record(z.string(), z.string())).optional(),
@@ -2028,12 +2040,39 @@ export const AlibabaSpeechSynthesizerHotFixSchema = z.object({
 
 export const AlibabaSpeechSynthesizerInputSchema = z.object({
   // qwen-audio-3.1-tts-flash bills input and output tokens; character-billed
-  // models (qwen-audio-3.1-tts-plus) bill characters (a Chinese character
-  // counts as 2, any other as 1; SSML tags are not counted).
+  // models (qwen-audio-4-tts, qwen-audio-3.1-tts-plus) bill characters (a
+  // Chinese character counts as 2, any other as 1; SSML tags are not counted).
   text: z.string().min(1),
   // A system voice listed for the model, or a cloned or designed voice id
   // created for this same target model.
   voice: z.string().min(1),
+  // The next four fields apply only to qwen-audio-4-tts. No rule here checks
+  // `model`: the API decides what it does with them on another model.
+  speaker_timbre: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      "qwen-audio-4-tts only: the cloned voice id that gives the timbre; defaults to the timbre of voice. System voices are not supported."
+    ),
+  speaker_prosody: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      "qwen-audio-4-tts only: the cloned voice id that gives the speaking style, intonation and rhythm; defaults to the prosody of voice. System voices are not supported."
+    ),
+  speech_mode: AlibabaSpeechSynthesizerSpeechModeSchema.optional().describe(
+    "qwen-audio-4-tts only: prosody (default) favours natural flow; similarity stays closest to the reference recording and needs a cloned voice."
+  ),
+  duration: z
+    .number()
+    .min(0)
+    .max(60)
+    .optional()
+    .describe(
+      "qwen-audio-4-tts only: target length of the whole audio in seconds, up to 60, fractions allowed; 0 is the same as leaving it out. rate applies after it."
+    ),
   format: AlibabaSpeechSynthesizerFormatSchema.optional(),
   sample_rate: AlibabaSpeechSynthesizerSampleRateSchema.optional(),
   // kbps; applies only when format is opus.
@@ -2076,8 +2115,8 @@ export const AlibabaSpeechSynthesizerOutputSchema = z.object({
 });
 
 // qwen-audio-3.1-tts-flash bills `input_tokens` and `output_tokens`;
-// character-billed models (qwen-audio-3.1-tts-plus) bill `characters` and
-// report the token fields alongside.
+// character-billed models (qwen-audio-4-tts, qwen-audio-3.1-tts-plus) bill
+// `characters` and report the token fields alongside.
 export const AlibabaSpeechSynthesizerUsageSchema = z.object({
   input_tokens: z.number().int().optional(),
   output_tokens: z.number().int().optional(),
@@ -2099,6 +2138,9 @@ export type AlibabaSpeechSynthesizerFormat = z.infer<
 >;
 export type AlibabaSpeechSynthesizerSampleRate = z.infer<
   typeof AlibabaSpeechSynthesizerSampleRateSchema
+>;
+export type AlibabaSpeechSynthesizerSpeechMode = z.infer<
+  typeof AlibabaSpeechSynthesizerSpeechModeSchema
 >;
 export type AlibabaSpeechSynthesizerHotFix = z.infer<
   typeof AlibabaSpeechSynthesizerHotFixSchema

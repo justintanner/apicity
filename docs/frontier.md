@@ -509,11 +509,11 @@ usageMetadata.
 [AA-Speech-Arena Provider Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice),
 captured 2026-12-29. Ranks text-to-speech models using each provider's own
 voices, by Elo from blind pairwise user comparisons in the Speech Arena. Prices
-as of 2026-10-05, 2026-12-11, 2026-12-18 and 2026-12-21.
+as of 2026-10-05, 2026-12-11, 2026-12-18, 2026-12-21 and 2026-12-30.
 
 | Rank | Model                    | Creator     | Elo  | Price                                                                                                              | apicity endpoints                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ---- | ------------------------ | ----------- | ---- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Qwen-Audio-4-TTS         | Alibaba     | 1370 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 1    | Qwen-Audio-4-TTS         | Alibaba     | 1370 | 0.00002 USD/character                                                                                              | [alibaba `qwen-audio-4-tts`](../packages/provider/alibaba/README.md#services)                                                                                                                                                                                                                                                                                                                                          |
 | 2    | Qwen-Audio-3.1-TTS-Plus  | Alibaba     | 1365 | 0.00003 USD/character, 0.00003 USD/character                                                                       | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services), [fal `alibaba.qwenAudio3p1Tts.plus`](../packages/provider/fal/README.md#alibaba)                                                                                                                                                                                                                                                 |
 | 3    | Mistral Voxtral 3.1 TTS  | Mistral     | 1348 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 4    | Fish Audio S3 Pro        | Fish Audio  | 1345 | 0.000015 USD/byte                                                                                                  | [machgen `Fish-S3-Pro`](../packages/provider/machgen/README.md#generate)                                                                                                                                                                                                                                                                                                                                               |
@@ -523,6 +523,11 @@ as of 2026-10-05, 2026-12-11, 2026-12-18 and 2026-12-21.
 | 8    | StepAudio 3 TTS          | StepFun     | 1311 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 9    | MOSS-TTS-2.0-Pro-Preview | MOSS AI     | 1309 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 10   | Simba 3.5                | SpeechifyAI | 1302 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
+
+Qwen-Audio-4-TTS: Pass a qwen-audio-4-tts system voice (e.g. longanhuan_v4) as
+input.voice; the response returns an audio URL valid for 24 hours. Price is the
+International (Singapore) list rate ($0.2 per 10,000 characters, a Chinese
+character counting as 2); China (Beijing) lists $0.197866 per 10,000 characters.
 
 Qwen-Audio-3.1-TTS-Plus: Pass a system voice listed for the model (e.g.
 longanhuan_v3.1) as input.voice; the response returns an audio URL valid for 24
@@ -545,11 +550,11 @@ audio_config.turns of up to 10 voices. Billed per character of the spoken text.
 [AA-Speech-Arena Controlled Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice),
 captured 2026-12-29. Ranks voice cloning models on speaking from a controlled
 reference voice, by Elo from blind pairwise user comparisons in the Speech
-Arena. Prices as of 2026-10-23 and 2026-12-11.
+Arena. Prices as of 2026-10-23, 2026-12-11 and 2026-12-30.
 
 | Rank | Model                    | Creator        | Elo  | Price                                          | apicity endpoints                                                                                                                                                     |
 | ---- | ------------------------ | -------------- | ---- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Qwen-Audio-4-TTS         | Alibaba        | 1274 | -                                              | not yet in apicity                                                                                                                                                    |
+| 1    | Qwen-Audio-4-TTS         | Alibaba        | 1274 | 0.00002 USD/character                          | [alibaba `qwen-audio-4-tts`](../packages/provider/alibaba/README.md#services)                                                                                         |
 | 2    | MOSS-TTS-2.0-Pro-Preview | MOSS AI        | 1245 | -                                              | not yet in apicity                                                                                                                                                    |
 | 3    | Seed TTS 3.0             | ByteDance Seed | 1235 | -                                              | not yet in apicity                                                                                                                                                    |
 | 4    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1221 | -                                              | [alibaba `qwen-audio-3.1-tts-flash`](../packages/provider/alibaba/README.md#services)                                                                                 |
@@ -559,6 +564,15 @@ Arena. Prices as of 2026-10-23 and 2026-12-11.
 | 8    | Simba 3.5                | SpeechifyAI    | 1184 | -                                              | not yet in apicity                                                                                                                                                    |
 | 9    | Fish Audio S3 Pro        | Fish Audio     | 1172 | -                                              | not yet in apicity                                                                                                                                                    |
 | 10   | Mistral Voxtral 3.1 TTS  | Mistral        | 1164 | -                                              | not yet in apicity                                                                                                                                                    |
+
+Qwen-Audio-4-TTS: Two-step cloning: create a voice with
+api.v1.services.audio.tts.customization (model voice-enrollment, action
+create_voice, target_model qwen-audio-4-tts, a 10-20 s reference recording as
+audio; free), poll query_voice until status is OK, then pass its voice_id as
+input.voice to api.v1.services.audio.tts.speechSynthesizer. Set
+input.speech_mode to similarity to stay closest to the reference recording.
+Price is the International (Singapore) list rate ($0.2 per 10,000 characters);
+China (Beijing) lists $0.197866.
 
 Qwen-Audio-3.1-TTS-Flash: Two-step cloning: create a voice with
 api.v1.services.audio.tts.customization (model voice-enrollment, action

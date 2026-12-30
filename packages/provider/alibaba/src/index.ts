@@ -215,6 +215,7 @@ export type {
   AlibabaQwenAudioTtsModel,
   AlibabaSpeechSynthesizerFormat,
   AlibabaSpeechSynthesizerSampleRate,
+  AlibabaSpeechSynthesizerSpeechMode,
   AlibabaSpeechSynthesizerHotFix,
   AlibabaSpeechSynthesizerInput,
   AlibabaSpeechSynthesizerRequest,

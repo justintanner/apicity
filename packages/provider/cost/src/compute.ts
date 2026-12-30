@@ -1,5 +1,6 @@
 import {
   alibabaAllowedModalities,
+  alibabaMediaEntry,
   alibabaScope,
   alibabaTokenEntry,
   scopedPayloadProblem,
@@ -12,7 +13,6 @@ import {
   fireworksEntry,
   fireworksPricingProblem,
 } from "./pricing/fireworks";
-import { alibabaMediaScope } from "./pricing/alibaba";
 import { BACH_MODEL_BY_LOWER } from "./pricing/bach";
 import { S3_EXCLUSIONS } from "./pricing/s3";
 import { GOOGLE_MULTI_REGION_MODELS } from "./pricing/google";
@@ -32,7 +32,11 @@ import type {
   CostSource,
   EstimateRequest,
 } from "./types";
-import type { ModalityRate, TokenPricing } from "./pricing/types";
+import type {
+  ModalityRate,
+  PerUnitPricing,
+  TokenPricing,
+} from "./pricing/types";
 
 import { extractAnthropic } from "./extract/anthropic";
 import { extractChat } from "./extract/chat";
@@ -127,7 +131,10 @@ function evaluatePerUnit(
   provider: PricedProviderId,
   payload: Record<string, unknown>,
   key: PerUnitKey,
-  hints?: CostHints
+  hints?: CostHints,
+  // The row to price with instead of the table's own (an Alibaba media id in
+  // another deployment scope).
+  scopedEntry?: PerUnitPricing
 ): CostEstimate {
   const fromPayload = asString(payload.model) ?? asString(payload.model_id);
   const pricingKey =
@@ -139,7 +146,7 @@ function evaluatePerUnit(
         : `${provider}: payload.model is required`,
     ]);
   }
-  const entry = PRICING[provider][pricingKey];
+  const entry = scopedEntry ?? PRICING[provider][pricingKey];
   if (!entry) {
     return failed("per-unit-table", [
       `model '${pricingKey}' not found in pricing table for provider '${provider}'`,
@@ -1125,9 +1132,10 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
       const entry = PRICING.alibaba[model];
       let result: CostEstimate;
       if (entry?.kind === "perUnit") {
-        if (scope.scope !== alibabaMediaScope(model))
+        const selected = alibabaMediaEntry(model, scope.scope, entry);
+        if (!selected.entry)
           return failed("per-unit-table", [
-            `alibaba '${model}': no bundled media rate for scope '${scope.scope}'`,
+            selected.warning ?? "alibaba: no rate",
           ]);
         const perUnitPayload =
           asString(req.payload.model) !== undefined
@@ -1137,7 +1145,8 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
           "alibaba",
           perUnitPayload,
           { keyedBy: "model" },
-          req.costHints
+          req.costHints,
+          selected.entry
         );
       } else {
         const problem = scopedPayloadProblem(

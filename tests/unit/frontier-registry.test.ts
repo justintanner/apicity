@@ -243,7 +243,6 @@ const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [10, "Simba 3.5", "SpeechifyAI", 1302],
 ];
 const TTS_UNMAPPED = [
-  "Qwen-Audio-4-TTS",
   "Mistral Voxtral 3.1 TTS",
   "Gradium TTS",
   "StepAudio 3 TTS",
@@ -265,7 +264,6 @@ const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
     [10, "Mistral Voxtral 3.1 TTS", "Mistral", 1164],
   ];
 const TTS_CLONE_UNMAPPED = [
-  "Qwen-Audio-4-TTS",
   "MOSS-TTS-2.0-Pro-Preview",
   "Seed TTS 3.0",
   "Simba 3.5",
@@ -2896,7 +2894,6 @@ describe("frontier speech snapshots", () => {
     expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toBeUndefined();
     expect(tts.endpointMap["Sonic 3.6"]).toBeUndefined();
     expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toBeUndefined();
-    expect(tts.endpointMap["Qwen-Audio-4-TTS"]).toEqual([]);
     expect(tts.endpointMap["Gradium TTS"]).toEqual([]);
 
     expect(ttsClone.endpointMap["HeyGen Voice"]).toEqual([
@@ -2932,7 +2929,22 @@ describe("frontier speech snapshots", () => {
     expect(ttsClone.endpointMap["Eleven v4"]).toBeUndefined();
     expect(ttsClone.endpointMap["Eleven v4 Turbo"]).toBeUndefined();
     expect(ttsClone.endpointMap["QwenAudio4-TTS-Preview"]).toBeUndefined();
-    expect(ttsClone.endpointMap["Qwen-Audio-4-TTS"]).toEqual([]);
+    expect(tts.endpointMap["Qwen-Audio-4-TTS"]).toEqual([
+      {
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-4-tts",
+        note: "Pass a qwen-audio-4-tts system voice (e.g. longanhuan_v4) as input.voice; the response returns an audio URL valid for 24 hours. Price is the International (Singapore) list rate ($0.2 per 10,000 characters, a Chinese character counting as 2); China (Beijing) lists $0.197866 per 10,000 characters.",
+      },
+    ]);
+    expect(ttsClone.endpointMap["Qwen-Audio-4-TTS"]).toEqual([
+      {
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-4-tts",
+        note: "Two-step cloning: create a voice with api.v1.services.audio.tts.customization (model voice-enrollment, action create_voice, target_model qwen-audio-4-tts, a 10-20 s reference recording as audio; free), poll query_voice until status is OK, then pass its voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Set input.speech_mode to similarity to stay closest to the reference recording. Price is the International (Singapore) list rate ($0.2 per 10,000 characters); China (Beijing) lists $0.197866.",
+      },
+    ]);
 
     expect(tts.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([
       {

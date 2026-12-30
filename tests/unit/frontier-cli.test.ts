@@ -82,10 +82,10 @@ describe("apicity frontier", () => {
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-29\s+4\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-29\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-29\s+4\/10\s+elo$/m
+      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-29\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-24\s+4\/9\s+index$/m
@@ -928,6 +928,9 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
+      /^1\s+Qwen-Audio-4-TTS\s+1370\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-4-tts\s+0\.00002 USD\/character/m
+    );
+    expect(table).toMatch(
       /^2\s+Qwen-Audio-3\.1-TTS-Plus\s+1365\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
@@ -965,7 +968,7 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("Sonic 3.6");
     expect(table).not.toContain("Lightning V3.1 Pro (Oct 2026)");
     expect(table).toContain(
-      "not yet in apicity: Qwen-Audio-4-TTS, Mistral Voxtral 3.1 TTS, Gradium TTS, StepAudio 3 TTS, MOSS-TTS-2.0-Pro-Preview, Simba 3.5"
+      "not yet in apicity: Mistral Voxtral 3.1 TTS, Gradium TTS, StepAudio 3 TTS, MOSS-TTS-2.0-Pro-Preview, Simba 3.5"
     );
 
     const json = capture();
@@ -991,8 +994,9 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(12);
+    expect(envelope.data).toHaveLength(13);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
+      "Qwen-Audio-4-TTS",
       "Qwen-Audio-3.1-TTS-Plus",
       "Fish Audio S3 Pro",
       "Eleven v4 Turbo",
@@ -1002,6 +1006,21 @@ describe("apicity frontier", () => {
       expect(row.metric).toBe("elo");
       expect(row.score).toBe(row.elo);
     }
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 1,
+        model: "Qwen-Audio-4-TTS",
+        elo: 1370,
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-4-tts",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00002,
+          max: 0.00002,
+        }),
+      })
+    );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
         rank: 2,
@@ -1174,6 +1193,9 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
+      /^1\s+Qwen-Audio-4-TTS\s+1274\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-4-tts\s+0\.00002 USD\/character/m
+    );
+    expect(table).toMatch(
       /^5\s+Qwen-Audio-3\.1-TTS-Plus\s+1214\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
@@ -1194,7 +1216,7 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("Eleven v4");
     expect(table).not.toContain("QwenAudio4-TTS-Preview");
     expect(table).toContain(
-      "not yet in apicity: Qwen-Audio-4-TTS, MOSS-TTS-2.0-Pro-Preview, Seed TTS 3.0, Simba 3.5, Fish Audio S3 Pro, Mistral Voxtral 3.1 TTS"
+      "not yet in apicity: MOSS-TTS-2.0-Pro-Preview, Seed TTS 3.0, Simba 3.5, Fish Audio S3 Pro, Mistral Voxtral 3.1 TTS"
     );
 
     const canonicalJson = capture();
@@ -1229,8 +1251,9 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(6);
+    expect(envelope.data).toHaveLength(7);
     expect(envelope.data.map((row) => row.model)).toEqual([
+      "Qwen-Audio-4-TTS",
       "Qwen-Audio-3.1-TTS-Flash",
       "Qwen-Audio-3.1-TTS-Plus",
       "HeyGen Voice",
@@ -1244,6 +1267,19 @@ describe("apicity frontier", () => {
       expect(row.note).toBeTruthy();
     }
     expect(envelope.data[0]).toMatchObject({
+      rank: 1,
+      model: "Qwen-Audio-4-TTS",
+      elo: 1274,
+      provider: "alibaba",
+      dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+      modelId: "qwen-audio-4-tts",
+      price: expect.objectContaining({
+        unit: "characters",
+        min: 0.00002,
+        max: 0.00002,
+      }),
+    });
+    expect(envelope.data[1]).toMatchObject({
       rank: 4,
       model: "Qwen-Audio-3.1-TTS-Flash",
       elo: 1221,
@@ -1252,7 +1288,7 @@ describe("apicity frontier", () => {
       modelId: "qwen-audio-3.1-tts-flash",
       price: null,
     });
-    expect(envelope.data[1]).toMatchObject({
+    expect(envelope.data[2]).toMatchObject({
       rank: 5,
       model: "Qwen-Audio-3.1-TTS-Plus",
       elo: 1214,
@@ -1265,7 +1301,7 @@ describe("apicity frontier", () => {
         max: 0.00003,
       }),
     });
-    expect(envelope.data[2]).toMatchObject({
+    expect(envelope.data[3]).toMatchObject({
       rank: 6,
       model: "HeyGen Voice",
       elo: 1190,
@@ -1277,7 +1313,7 @@ describe("apicity frontier", () => {
         max: 0.00003,
       }),
     });
-    expect(envelope.data[3]).toMatchObject({
+    expect(envelope.data[4]).toMatchObject({
       rank: 6,
       model: "HeyGen Voice",
       elo: 1190,
@@ -1289,7 +1325,7 @@ describe("apicity frontier", () => {
         max: 0.000035,
       }),
     });
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[5]).toMatchObject({
       rank: 7,
       model: "HeyGen Voice Turbo",
       elo: 1188,
@@ -1301,7 +1337,7 @@ describe("apicity frontier", () => {
         max: 0.000004,
       }),
     });
-    expect(envelope.data[5]).toMatchObject({
+    expect(envelope.data[6]).toMatchObject({
       rank: 7,
       model: "HeyGen Voice Turbo",
       elo: 1188,

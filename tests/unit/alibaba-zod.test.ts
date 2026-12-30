@@ -1669,14 +1669,16 @@ describe("Alibaba Zod schema validation", () => {
           expect(hatch.test(id)).toBe(true);
         }
       });
-      it("AlibabaQwenAudioTtsModelSchema: lists plus and flash alongside the family alias hatch", () => {
+      it("AlibabaQwenAudioTtsModelSchema: lists 4, 3.1 plus and 3.1 flash alongside the family alias hatch", () => {
         const hatch = hatchPatternOf(AlibabaQwenAudioTtsModelSchema);
 
         expect(enumBranchOf(AlibabaQwenAudioTtsModelSchema)).toEqual([
+          "qwen-audio-4-tts",
           "qwen-audio-3.1-tts-plus",
           "qwen-audio-3.1-tts-flash",
         ]);
         for (const id of [
+          "qwen-audio-4-tts",
           "qwen-audio-3.1-tts-plus",
           "qwen-audio-3.1-tts-flash",
           "qwen-audio-3.0-tts-flash",
@@ -1698,6 +1700,42 @@ describe("Alibaba Zod schema validation", () => {
             false
           );
         }
+      });
+      it("AlibabaSpeechSynthesizerRequestSchema: bounds the qwen-audio-4-tts fields without tying them to the model", () => {
+        const parses = (
+          fields: Record<string, unknown>,
+          model = "qwen-audio-4-tts"
+        ) =>
+          AlibabaSpeechSynthesizerRequestSchema.safeParse({
+            model,
+            input: { text: "Hello.", voice: "longanhuan_v4", ...fields },
+          }).success;
+
+        const controls = {
+          speaker_timbre: "qwen-audio-4-tts-apicity-a",
+          speaker_prosody: "qwen-audio-4-tts-apicity-b",
+          speech_mode: "similarity",
+          duration: 12.5,
+        };
+        expect(parses({})).toBe(true);
+        expect(parses(controls)).toBe(true);
+        expect(parses(controls, "qwen-audio-3.1-tts-plus")).toBe(true);
+        expect(parses({ speech_mode: "prosody" })).toBe(true);
+        expect(parses({ duration: 0 })).toBe(true);
+        expect(parses({ duration: 60 })).toBe(true);
+
+        expect(parses({ speech_mode: "bogus" })).toBe(false);
+        expect(parses({ duration: -1 })).toBe(false);
+        expect(parses({ duration: 60.5 })).toBe(false);
+        expect(parses({ speaker_timbre: "" })).toBe(false);
+
+        // A refinement would make these throw for callers who derive schemas.
+        expect(() =>
+          AlibabaSpeechSynthesizerRequestSchema.pick({ model: true })
+        ).not.toThrow();
+        expect(() =>
+          AlibabaSpeechSynthesizerRequestSchema.shape.input.partial()
+        ).not.toThrow();
       });
     });
   });

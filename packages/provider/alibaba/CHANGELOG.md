@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `api.v1.services.audio.tts.speechSynthesizer` lists `qwen-audio-4-tts`. Pass a system voice such as `longanhuan_v4`, or a voice cloned with `api.v1.services.audio.tts.customization` and `target_model: "qwen-audio-4-tts"`. `AlibabaSpeechSynthesizerInputSchema` gains four optional fields that apply to this model only: `speaker_timbre` and `speaker_prosody` (cloned voice ids), `speech_mode` (`prosody` or `similarity`, exported as `AlibabaSpeechSynthesizerSpeechMode`) and `duration` (0 to 60 s). The schema does not check them against `model` (ac-m1utoz).
+
 - Support `happywan-prime-us`, the US (Virginia) deployment of `happywan-prime`, on `api.v1.services.aigc.videoGeneration.videoSynthesis` with every `happywan-prime` rule. It needs a `baseURL` of `https://{WorkspaceId}.us-east-1.maas.aliyuncs.com` and a key from that US workspace. Added from Alibaba's published documentation, with no recorded call (ac-0wp8pf).
 
 - `ws.apiWs.v1.inference` accepts Qwen-Audio-ASR-Message (`qwen-audio-3.1-asr-flash-message`) on the existing inference WebSocket. The run-task `payload` is a union of the unchanged Fun-ASR-Realtime shape and `AlibabaQwenAsrMessageRunTaskPayloadSchema` (family-open model id, its documented `parameters` with `sample_rate` 16000 only, and a role-paired `input.context`); `AlibabaInferenceContinueTaskRequest` joins the client events, and server `usage` types `input_tokens`, `output_tokens` and `total_tokens` (ac-k316u1).

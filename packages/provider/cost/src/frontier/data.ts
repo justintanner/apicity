@@ -2572,7 +2572,14 @@ export const FRONTIER = {
         creator: "Alibaba",
         score: 1370,
         elo: 1370,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+            modelId: "qwen-audio-4-tts",
+            note: "Pass a qwen-audio-4-tts system voice (e.g. longanhuan_v4) as input.voice; the response returns an audio URL valid for 24 hours. Price is the International (Singapore) list rate ($0.2 per 10,000 characters, a Chinese character counting as 2); China (Beijing) lists $0.197866 per 10,000 characters.",
+          },
+        ],
       },
       {
         rank: 2,
@@ -2734,7 +2741,14 @@ export const FRONTIER = {
         creator: "Alibaba",
         score: 1274,
         elo: 1274,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+            modelId: "qwen-audio-4-tts",
+            note: "Two-step cloning: create a voice with api.v1.services.audio.tts.customization (model voice-enrollment, action create_voice, target_model qwen-audio-4-tts, a 10-20 s reference recording as audio; free), poll query_voice until status is OK, then pass its voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Set input.speech_mode to similarity to stay closest to the reference recording. Price is the International (Singapore) list rate ($0.2 per 10,000 characters); China (Beijing) lists $0.197866.",
+          },
+        ],
       },
       {
         rank: 2,

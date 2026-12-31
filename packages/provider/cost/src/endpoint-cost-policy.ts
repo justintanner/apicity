@@ -897,6 +897,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.alibaba.qwenImage3p5.textToImage",
+    },
+    tier: "expensive",
+    rationale:
+      "One generated image lists at $0.012 (1k, default) or $0.024 (2k)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.meta.museImage2.textToImage",
     },
     tier: "expensive",

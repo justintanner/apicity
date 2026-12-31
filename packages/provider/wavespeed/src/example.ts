@@ -256,6 +256,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.qwenImage3p5.textToImage": {
+    "source": "wavespeed/alibaba-qwen-image-3-5-text-to-image",
+    "payload": {
+      "prompt": "A square 1:1 digital sales creative on a #07190f near-black … <truncated 1217 chars>",
+      "aspect_ratio": "1:1",
+      "resolution": "1k"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.wan2p7.videoEdit": {
     "source": "wavespeed/alibaba-wan-2-7-video-edit",
     "payload": {

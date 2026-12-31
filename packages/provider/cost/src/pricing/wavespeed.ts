@@ -895,17 +895,6 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "360p": 0.035, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
     source: source("google/gemini-omni-1.1-flash/image-to-video", "2026-12-05"),
   },
-  // base_price 100000 micros, discount_rate 95 on 2026-11-02. The formula
-  // is the text-to-video one; the input image adds nothing:
-  //   {"total_price": base_price * (resolution = "1080p" ? 2 :
-  //   (resolution = "480p" ? 0.5 : 1)) * $min([$max([$ceil(duration), 2]),
-  //   30])}
-  // Re-read 2026-11-30. discount_rate is 90; it was 95 on 2026-11-02. The
-  // page shares text-to-video's formula_shape, 7455abfba686eec1, base_price
-  // 100000 and price_inputs duration and resolution. Free quotes with the
-  // recorded image match text-to-video's at every resolution and duration.
-  // Payable is 90% of list. The page publishes no end date, so the table
-  // keeps the list.
   // base_price 12000 micros, min_price 20000, discount_rate 100 on 2026-12-30
   // (model page, formula_shape 979b81c789750048, price_inputs: images and
   // resolution). The page states each input image adds $0.008 including the
@@ -939,6 +928,38 @@ export const wavespeed: Record<string, ModelPricing> = {
     },
     source: source("alibaba/qwen-image-3.5/edit", "2026-12-30"),
   },
+  // base_price 12000 micros, min_price 12000, discount_rate 100 on 2026-12-31
+  // (model page, formula_shape 83df26a423cf8ece, price_inputs: resolution).
+  // Free quotes (POST /api/v3/model/pricing) read 2026-12-31 agree on
+  // $0.012 (1k, default) and $0.024 (2k); aspect_ratio, background,
+  // enable_prompt_expansion and seed add nothing. One request returns one
+  // image.
+  "alibaba/qwen-image-3.5/text-to-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.012, "2k": 0.024 },
+    source: source("alibaba/qwen-image-3.5/text-to-image", "2026-12-31"),
+  },
+  // base_price 100000 micros, discount_rate 95 on 2026-11-02. The formula
+  // is the text-to-video one; the input image adds nothing:
+  //   {"total_price": base_price * (resolution = "1080p" ? 2 :
+  //   (resolution = "480p" ? 0.5 : 1)) * $min([$max([$ceil(duration), 2]),
+  //   30])}
+  // Re-read 2026-11-30. discount_rate is 90; it was 95 on 2026-11-02. The
+  // page shares text-to-video's formula_shape, 7455abfba686eec1, base_price
+  // 100000 and price_inputs duration and resolution. Free quotes with the
+  // recorded image match text-to-video's at every resolution and duration.
+  // Payable is 90% of list. The page publishes no end date, so the table
+  // keeps the list.
   "alibaba/wan-3.0/image-to-video": {
     ...wan3p0VideoPricing,
     source: {

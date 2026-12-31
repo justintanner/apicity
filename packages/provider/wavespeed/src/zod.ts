@@ -124,6 +124,66 @@ export const WaveSpeedAlibabaQwenImage3p5EditRequestSchema = z
     }
   );
 
+// alibaba/qwen-image-3.5/text-to-image, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/alibaba/qwen-image-3.5/text-to-image,
+// read 2026-12-31). One request returns one image.
+export const WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema =
+  z.strictObject({
+    prompt: z
+      .string()
+      .min(1)
+      .describe("Text prompt describing the desired image."),
+    aspect_ratio: z
+      .enum([
+        "1:1",
+        "1:2",
+        "2:1",
+        "1:3",
+        "3:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "9:21",
+        "21:9",
+      ])
+      .optional()
+      .describe(
+        "The aspect ratio of the generated image. WaveSpeed defaults to `1:1`."
+      ),
+    resolution: z
+      .enum(["1k", "2k"])
+      .optional()
+      .describe(
+        "Output resolution tier used for billing. WaveSpeed defaults to `1k`."
+      ),
+    background: z
+      .enum(["auto", "transparent"])
+      .optional()
+      .describe(
+        "Background of the output image. `transparent` returns a PNG with an alpha channel; describe the transparent area in the prompt. `auto` leaves the background to the prompt. WaveSpeed defaults to `auto`."
+      ),
+    enable_prompt_expansion: z
+      .boolean()
+      .optional()
+      .describe(
+        "Whether to enable intelligent prompt expansion. WaveSpeed defaults to false."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(-1)
+      .max(2147483647)
+      .optional()
+      .describe(
+        "Random seed for reproducibility (-1 for random, 0-2147483647 for specific seed)."
+      ),
+  });
+
 // alibaba/wan-3.0/text-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0TextToVideoRequestSchema = z.object({

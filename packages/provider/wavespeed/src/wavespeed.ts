@@ -23,6 +23,7 @@ import type {
   WaveSpeedAlibabaHappywanVideoEditRequest,
   WaveSpeedAlibabaHappywanVideoExtendRequest,
   WaveSpeedAlibabaQwenImage3p5EditRequest,
+  WaveSpeedAlibabaQwenImage3p5TextToImageRequest,
   WaveSpeedAlibabaWan2p7VideoEditRequest,
   WaveSpeedAlibabaWan3p0ImageToVideoRequest,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequest,
@@ -192,6 +193,7 @@ import {
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
   WaveSpeedAlibabaQwenImage3p5EditRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -1045,6 +1047,23 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedAlibabaQwenImage3p5EditRequestSchema }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/text-to-image
+            // Docs: https://wavespeed.ai/models/alibaba/qwen-image-3.5/text-to-image
+            textToImage: Object.assign(
+              async (
+                body: WaveSpeedAlibabaQwenImage3p5TextToImageRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/qwen-image-3.5/text-to-image",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema }
             ),
           },
         },

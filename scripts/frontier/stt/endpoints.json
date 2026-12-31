@@ -1,4 +1,5 @@
 {
+  "Qwen-Audio-4-ASR": [],
   "Seed ASR 2.5": [],
   "Fun-Realtime-ASR-preview": [
     {
@@ -32,17 +33,5 @@
     }
   ],
   "Zoom Scribe V2.1 Pro": [],
-  "Mistral Voxtral Mini Transcribe 3.1": [],
-  "Scribe v2": [
-    {
-      "provider": "elevenlabs",
-      "dotPath": "v1.speechToText",
-      "modelId": "scribe_v2"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "falAi.elevenlabs.speechToText.scribeV2",
-      "pricingKey": "fal-ai/elevenlabs/speech-to-text/scribe-v2"
-    }
-  ]
+  "Mistral Voxtral Mini Transcribe 3.1": []
 }

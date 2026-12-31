@@ -57,7 +57,7 @@ describe("apicity frontier", () => {
       /^t2i\s+text-to-image\s+AA-Image-T2I v2\.1\s+2026-12-30\s+10\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^i2i\s+image-to-image\s+AA-Image-Editing v2\.1\s+2026-12-30\s+10\/10\s+elo$/m
+      /^i2i\s+image-to-image\s+AA-Image-Editing v2\.1\s+2026-12-31\s+10\/10\s+elo$/m
     );
     expect(table).toMatch(/^i2v\s.*\s2026-12-24\s+9\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
@@ -76,19 +76,19 @@ describe("apicity frontier", () => {
       expect(line).toMatch(/\selo$/);
     }
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-25\s+4\/10\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-31\s+3\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+6\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-29\s+5\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-31\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-29\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-24\s+4\/9\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-31\s+3\/9\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-28\s+9\/10\s+elo$/m
@@ -116,7 +116,7 @@ describe("apicity frontier", () => {
       metric: { key: "elo", label: "Elo", higherIsBetter: true },
     });
     expect(envelope.data.find((row) => row.type === "stt")).toMatchObject({
-      models: "4/10",
+      models: "3/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -136,7 +136,7 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
-      models: "4/9",
+      models: "3/9",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
@@ -166,26 +166,21 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
-      /^2\s+Fun-Realtime-ASR-preview\s+1\.67%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+fun-asr-realtime\s+0\.00009 USD\/s\s+no$/m
+      /^3\s+Fun-Realtime-ASR-preview\s+1\.67%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+fun-asr-realtime\s+0\.00009 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Scribe v3\s+1\.87%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556-0\.0000694444 USD\/s\s+no$/m
+      /^4\s+Scribe v3\s+1\.87%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556-0\.0000694444 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Scribe v3\s+1\.87%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV3\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
+      /^4\s+Scribe v3\s+1\.87%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV3\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+MAI-Transcribe-2\s+1\.97%\s+fal\s+microsoft\.maiTranscribe2\.speechToText\s+-\s+0\.0000277778 USD\/s\s+no$/m
+      /^8\s+MAI-Transcribe-2\s+1\.97%\s+fal\s+microsoft\.maiTranscribe2\.speechToText\s+-\s+0\.0000277778 USD\/s\s+no$/m
     );
-    expect(table).toMatch(
-      /^10\s+Scribe v2\s+2\.11%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556-0\.0000694444 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Scribe v2\s+2\.11%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
-    );
+    expect(table).not.toContain("Scribe v2");
     expect(table).not.toContain("Gemini Transcribe 1");
     expect(table).toContain(
-      "not yet in apicity: Seed ASR 2.5, MAI-Transcribe-2.5, Xing Audio ASR, Mistral Voxtral Small Transcribe 3.1, Zoom Scribe V2.1 Pro, Mistral Voxtral Mini Transcribe 3.1"
+      "not yet in apicity: Qwen-Audio-4-ASR, Seed ASR 2.5, MAI-Transcribe-2.5, Xing Audio ASR, Mistral Voxtral Small Transcribe 3.1, Zoom Scribe V2.1 Pro, Mistral Voxtral Mini Transcribe 3.1"
     );
 
     const json = capture();
@@ -211,13 +206,13 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(6);
+    expect(envelope.data).toHaveLength(4);
     for (const row of envelope.data) {
       expect(row.metric).toBe("wer");
       expect(row).not.toHaveProperty("elo");
     }
     expect(envelope.data[0]).toMatchObject({
-      rank: 2,
+      rank: 3,
       model: "Fun-Realtime-ASR-preview",
       score: 1.67,
       provider: "alibaba",
@@ -227,7 +222,7 @@ describe("apicity frontier", () => {
       price: expect.objectContaining({ unit: "seconds" }),
     });
     expect(envelope.data[1]).toMatchObject({
-      rank: 3,
+      rank: 4,
       model: "Scribe v3",
       score: 1.87,
       provider: "elevenlabs",
@@ -240,7 +235,7 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[2]).toMatchObject({
-      rank: 3,
+      rank: 4,
       model: "Scribe v3",
       score: 1.87,
       provider: "wavespeed",
@@ -253,7 +248,7 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[3]).toMatchObject({
-      rank: 7,
+      rank: 8,
       model: "MAI-Transcribe-2",
       score: 1.97,
       provider: "fal",
@@ -264,24 +259,6 @@ describe("apicity frontier", () => {
         min: 0.0000277778,
         max: 0.0000277778,
       }),
-    });
-    expect(envelope.data[4]).toMatchObject({
-      rank: 10,
-      model: "Scribe v2",
-      score: 2.11,
-      provider: "elevenlabs",
-      dotPath: "v1.speechToText",
-      modelId: "scribe_v2",
-      price: expect.objectContaining({ unit: "seconds" }),
-    });
-    expect(envelope.data[5]).toMatchObject({
-      rank: 10,
-      model: "Scribe v2",
-      score: 2.11,
-      provider: "fal",
-      dotPath: "falAi.elevenlabs.speechToText.scribeV2",
-      modelId: "-",
-      price: expect.objectContaining({ unit: "seconds" }),
     });
   });
 
@@ -477,27 +454,25 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
-      /^4\s+GPT-Live-1\.2 \(Astra, high\)\s+88\.3\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\.2\s+0\.0008333333 USD\/s\s+no$/m
+      /^5\s+GPT-Live-1\.2 \(Astra, high\)\s+88\.3\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\.2\s+0\.0008333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+0\.0013333333 USD\/s\s+no$/m
+      /^7\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+0\.0013333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
+      /^7\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Eleven Realtime v1 Max\s+80\.2\s+elevenlabs\s+v1\.convai\.realtime\.clientSecrets \(websocket\)\s+eleven_realtime_v1_max\s+0\.0013333333 USD\/s\s+no$/m
+      /^9\s+Eleven Realtime v1 Max\s+80\.2\s+elevenlabs\s+v1\.convai\.realtime\.clientSecrets \(websocket\)\s+eleven_realtime_v1_max\s+0\.0013333333 USD\/s\s+no$/m
     );
-    expect(table).toMatch(
-      /^9\s+Qwen Audio 3\.0 Realtime Plus\s+75\.5\s+alibaba\s+apiWs\.v1\.realtime \(websocket\)\s+qwen-audio-3\.0-realtime-plus\s+-\s+no$/m
-    );
+    expect(table).not.toContain("Qwen Audio 3.0 Realtime Plus");
     expect(table).not.toContain("GPT-Live-1 (Astra, medium)");
     expect(table).not.toContain("GPT-Live-1 (Sol, low)");
     expect(table).not.toContain("Gemini 3.8 Live");
     expect(table).toContain(
-      "not yet in apicity: Gemini Live Duplex 1 (Medium), Phonic 1.1 (High), Gemini Live 1 (High), Muse Realtime Voice, Realtime1-Mini"
+      "not yet in apicity: Gemini Live Duplex 1 (Medium), Phonic 1.1 (High), Gemini Live 1 (High), Qwen Audio 4 Live (alpha), Muse Realtime Voice, Realtime1-Mini"
     );
-    expect(table).toContain("connectAlibabaRealtime");
+    expect(table).not.toContain("connectAlibabaRealtime");
     expect(table).toContain("connectXaiRealtime");
     expect(table).toContain("connectElevenLabsRealtime");
     expect(table).toContain("One-shot HTTP turn");
@@ -527,20 +502,19 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(5);
+    expect(envelope.data).toHaveLength(4);
     for (const row of envelope.data) {
       expect(row.metric).toBe("index");
       expect(row).not.toHaveProperty("elo");
     }
     expect(envelope.data.map((row) => [row.rank, row.score])).toEqual([
-      [4, 88.3],
-      [6, 85.5],
-      [6, 85.5],
-      [8, 80.2],
-      [9, 75.5],
+      [5, 88.3],
+      [7, 85.5],
+      [7, 85.5],
+      [9, 80.2],
     ]);
     expect(envelope.data[0]).toMatchObject({
-      rank: 4,
+      rank: 5,
       model: "GPT-Live-1.2 (Astra, high)",
       score: 88.3,
       provider: "openai",
@@ -553,7 +527,7 @@ describe("apicity frontier", () => {
       "Astra Responses backend at high effort"
     );
     expect(envelope.data[1]).toMatchObject({
-      rank: 6,
+      rank: 7,
       model: "Grok Voice 3.0",
       provider: "xai",
       dotPath: "v1.realtime.clientSecrets",
@@ -567,7 +541,7 @@ describe("apicity frontier", () => {
     });
     expect(envelope.data[1].note).toContain("connectXaiRealtime");
     expect(envelope.data[2]).toMatchObject({
-      rank: 6,
+      rank: 7,
       model: "Grok Voice 3.0",
       provider: "fal",
       dotPath: "xai.grokVoice",
@@ -577,7 +551,7 @@ describe("apicity frontier", () => {
     expect(envelope.data[2]).not.toHaveProperty("transport");
     expect(envelope.data[2].note).toContain("One-shot HTTP turn");
     expect(envelope.data[3]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Eleven Realtime v1 Max",
       score: 80.2,
       provider: "elevenlabs",
@@ -587,17 +561,6 @@ describe("apicity frontier", () => {
       price: { unit: "seconds", min: 0.0013333333, max: 0.0013333333 },
     });
     expect(envelope.data[3].note).toContain("connectElevenLabsRealtime");
-    expect(envelope.data[4]).toMatchObject({
-      rank: 9,
-      model: "Qwen Audio 3.0 Realtime Plus",
-      score: 75.5,
-      provider: "alibaba",
-      dotPath: "apiWs.v1.realtime",
-      modelId: "qwen-audio-3.0-realtime-plus",
-      transport: "websocket",
-      price: null,
-    });
-    expect(envelope.data[4].note).toContain("connectAlibabaRealtime");
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {
@@ -950,7 +913,7 @@ describe("apicity frontier", () => {
       /^1\s+Qwen-Audio-4-TTS\s+1370\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-4-tts\s+0\.00002 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Qwen-Audio-3\.1-TTS-Plus\s+1365\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
+      /^2\s+Qwen-Audio-3\.1-TTS-Plus\s+1366\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
       /^5\s+Eleven v4 Turbo\s+1344\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
@@ -985,9 +948,9 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("Gemini 3.8 Flash TTS");
     expect(table).not.toContain("Fish Audio Drama 3");
     expect(table).not.toContain("Sonic 3.6");
-    expect(table).not.toContain("Lightning V3.1 Pro (Oct 2026)");
+    expect(table).not.toContain("Simba 3.5");
     expect(table).toContain(
-      "not yet in apicity: Mistral Voxtral 3.1 TTS, Gradium TTS, StepAudio 3 TTS, MOSS-TTS-2.0-Pro-Preview, Simba 3.5"
+      "not yet in apicity: Mistral Voxtral 3.1 TTS, Gradium TTS, StepAudio 3 TTS, MOSS-TTS-2.0-Pro-Preview, Lightning V3.1 Pro (Oct 2026)"
     );
 
     const json = capture();
@@ -1044,7 +1007,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1365,
+        elo: 1366,
         provider: "alibaba",
         dotPath: "api.v1.services.audio.tts.speechSynthesizer",
         modelId: "qwen-audio-3.1-tts-plus",
@@ -1059,7 +1022,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1365,
+        elo: 1366,
         provider: "fal",
         dotPath: "alibaba.qwenAudio3p1Tts.plus",
         price: expect.objectContaining({

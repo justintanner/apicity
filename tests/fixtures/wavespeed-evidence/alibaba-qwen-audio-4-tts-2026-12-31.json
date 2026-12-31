@@ -1,0 +1,353 @@
+{
+  "asOf": "2026-12-31",
+  "model": "alibaba/qwen-audio-4/tts",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/alibaba/qwen-audio-4/tts",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "duration": {
+        "default": 0,
+        "description": "Target length in seconds, up to 60. Leave blank or use zero for natural pacing. Actual length may vary.",
+        "maximum": 60,
+        "minimum": 0,
+        "step": 0.1,
+        "type": "number",
+        "x-ui-component": "slider"
+      },
+      "format": {
+        "default": "wav",
+        "description": "Audio file format.",
+        "enum": ["wav", "mp3"],
+        "type": "string"
+      },
+      "instruction": {
+        "description": "Optional style direction. The provider may truncate it after 100 characters, counting each Han character twice.",
+        "type": "string",
+        "x-rows": 2,
+        "x-ui-component": "textarea"
+      },
+      "language_hints": {
+        "description": "Optional language or dialect codes, such as en, zh or zh-sh.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 1,
+        "type": "array"
+      },
+      "pitch": {
+        "default": 1,
+        "description": "Pitch multiplier, from 0.5 to 2. Use 1 for the original pitch.",
+        "maximum": 2,
+        "minimum": 0.5,
+        "type": "number"
+      },
+      "sample_rate": {
+        "default": 48000,
+        "description": "Sample rate in Hz.",
+        "enum": [48000, 44100, 24000, 22050, 16000, 12000, 8000],
+        "type": "integer"
+      },
+      "speed": {
+        "default": 1,
+        "description": "Speaking speed, from 0.5 to 2. Use 1 for normal speed.",
+        "maximum": 2,
+        "minimum": 0.5,
+        "type": "number"
+      },
+      "text": {
+        "description": "Text to synthesize. Use up to 20,000 characters per request. Each Han character counts twice. Split longer scripts before submitting them.",
+        "maxLength": 20000,
+        "minLength": 1,
+        "type": "string",
+        "x-rows": 5,
+        "x-ui-component": "textarea"
+      },
+      "voice": {
+        "default": "longanlingxin_v4",
+        "description": "Preset voice for the speech.",
+        "enum": [
+          "longanlingxin_v4",
+          "longanlingxi_v4",
+          "longanfengyue_v4",
+          "tangxiaoning_v4",
+          "longanhuan_v4",
+          "xunanchuan_v4",
+          "fangqingyue_v4",
+          "hanjinzhou_v4",
+          "heyaochen_v4",
+          "zhouzhiheng_v4",
+          "chenganhe_v4",
+          "linyujia_v4",
+          "qiaoqingyou_v4",
+          "suyuan_v4",
+          "fangtinglan_v4",
+          "chenzhaoyang_v4",
+          "liangmoheng_v4",
+          "suhuaining_v4",
+          "chengshuyan_v4",
+          "Ethan_v4",
+          "Claire_v4",
+          "Beth_v4",
+          "Cally_v4",
+          "Abby_v4",
+          "xuyanchu_v4",
+          "wenhuaizhi_v4",
+          "huozhuoshi_v4",
+          "longxiaoxia_v4",
+          "yuxiaoyun_v4",
+          "anmingyuan_v4",
+          "longling_v4",
+          "longniuniu_v4",
+          "longxiu_v4"
+        ],
+        "type": "string"
+      },
+      "volume": {
+        "default": 50,
+        "description": "Output volume from 0 to 100. The default is 50.",
+        "maximum": 100,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": ["text"],
+    "type": "object",
+    "x-order-properties": [
+      "text",
+      "voice",
+      "instruction",
+      "language_hints",
+      "duration",
+      "speed",
+      "pitch",
+      "volume",
+      "format",
+      "sample_rate"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/alibaba/qwen-audio-4/tts",
+  "page": {
+    "base_price": 35000,
+    "discount_rate": 100,
+    "formula_shape": "b96f9ce99c7ad76f",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["text"]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "quotes": [
+    {
+      "input": {
+        "text": "Welcome to Apicity."
+      },
+      "price": 0.000665,
+      "discounted_price": 0.000665
+    },
+    {
+      "input": {
+        "text": "a"
+      },
+      "price": 3.5e-5,
+      "discounted_price": 3.5e-5
+    },
+    {
+      "input": {
+        "text": "汉"
+      },
+      "price": 7e-5,
+      "discounted_price": 7e-5
+    },
+    {
+      "input": {
+        "text": "🍜"
+      },
+      "price": 3.5e-5,
+      "discounted_price": 3.5e-5
+    },
+    {
+      "input": {
+        "text": "A声🍜界！"
+      },
+      "price": 0.000245,
+      "discounted_price": 0.000245
+    },
+    {
+      "input": {
+        "text": "ピアノ"
+      },
+      "price": 0.000105,
+      "discounted_price": 0.000105
+    },
+    {
+      "input": {
+        "text": "한국어"
+      },
+      "price": 0.000105,
+      "discounted_price": 0.000105
+    },
+    {
+      "input": {
+        "text": "é"
+      },
+      "price": 7e-5,
+      "discounted_price": 7e-5
+    },
+    {
+      "input": {
+        "text": "𠀀"
+      },
+      "price": 7e-5,
+      "discounted_price": 7e-5
+    },
+    {
+      "input": {
+        "text": "㐀"
+      },
+      "price": 7e-5,
+      "discounted_price": 7e-5
+    },
+    {
+      "input": {
+        "text": "〇"
+      },
+      "price": 7e-5,
+      "discounted_price": 7e-5
+    },
+    {
+      "input": {
+        "text": "豈"
+      },
+      "price": 7e-5,
+      "discounted_price": 7e-5
+    },
+    {
+      "input": {
+        "text": "一。 二\n"
+      },
+      "price": 0.000245,
+      "discounted_price": 0.000245
+    },
+    {
+      "input": {
+        "text": "a",
+        "format": "mp3",
+        "instruction": "朗读",
+        "voice": "Ethan_v4",
+        "duration": 5.1,
+        "language_hints": ["en"],
+        "speed": 1.5,
+        "pitch": 1.2,
+        "volume": 60,
+        "sample_rate": 44100
+      },
+      "price": 3.5e-5,
+      "discounted_price": 3.5e-5
+    },
+    {
+      "input": {
+        "repeat": "a",
+        "count": 1000
+      },
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "input": {
+        "repeat": "a",
+        "count": 1001
+      },
+      "price": 0.035035,
+      "discounted_price": 0.035035
+    },
+    {
+      "input": {
+        "repeat": "a",
+        "count": 20000
+      },
+      "price": 0.7,
+      "discounted_price": 0.7
+    },
+    {
+      "input": {
+        "repeat": "😀",
+        "count": 20000
+      },
+      "price": 0.7,
+      "discounted_price": 0.7
+    },
+    {
+      "input": {
+        "repeat": "汉",
+        "count": 10000
+      },
+      "price": 0.7,
+      "discounted_price": 0.7
+    },
+    {
+      "input": {
+        "text": "🪷汉",
+        "format": "mp3"
+      },
+      "price": 0.000105,
+      "discounted_price": 0.000105
+    }
+  ],
+  "refused": [
+    {
+      "input": {
+        "repeat": "a",
+        "count": 20001
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at most 20000 character(s), got string \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" (truncated, length=20001); please provide a shorter value"
+    },
+    {
+      "input": {
+        "repeat": "😀",
+        "count": 20001
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at most 20000 character(s), got string \"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\" (truncated, length=80004); please provide a shorter value"
+    },
+    {
+      "input": {
+        "repeat": "汉",
+        "count": 10001
+      },
+      "status": 400,
+      "code": 400,
+      "message": "Text exceeds 20000 characters, counting each Han character twice. Split it into shorter passages."
+    },
+    {
+      "input": {
+        "repeat": "汉",
+        "count": 20000
+      },
+      "status": 400,
+      "code": 400,
+      "message": "Text exceeds 20000 characters, counting each Han character twice. Split it into shorter passages."
+    },
+    {
+      "input": {
+        "text": ""
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at least 1 character(s), got string \"\"; please provide a longer value"
+    }
+  ],
+  "unvalidated": [
+    {
+      "input": {
+        "text": "⭐",
+        "voice": "Bogus_v4"
+      },
+      "status": 200,
+      "price": 3.5e-5,
+      "discounted_price": 3.5e-5
+    }
+  ]
+}

@@ -44,6 +44,112 @@ export const WaveSpeedAceMusicAceMusicV1RequestSchema = z.strictObject({
     .describe("Audio format. WaveSpeed defaults to mp3."),
 });
 
+// alibaba/qwen-audio-4/tts, WaveSpeed model schema and exact price quotes
+// (2026-12-31). A JS string's length counts UTF-16 code units. WaveSpeed
+// accepts 20,000 emoji but only 10,000 Han characters.
+export const WaveSpeedAlibabaQwenAudio4TtsRequestSchema = z.strictObject({
+  text: z
+    .string()
+    .min(1)
+    .refine((text) => {
+      let count = 0;
+      for (const ch of text) {
+        count += /\p{Script=Han}/u.test(ch) ? 2 : 1;
+        if (count > 20_000) return false;
+      }
+      return true;
+    }, "Text exceeds 20,000 billable characters. Each Han character counts twice.")
+    .meta({ maxLength: 20_000 })
+    .describe(
+      "Text to convert to speech, up to 20,000 characters. Each Han character counts twice."
+    ),
+  voice: z
+    .enum([
+      "longanlingxin_v4",
+      "longanlingxi_v4",
+      "longanfengyue_v4",
+      "tangxiaoning_v4",
+      "longanhuan_v4",
+      "xunanchuan_v4",
+      "fangqingyue_v4",
+      "hanjinzhou_v4",
+      "heyaochen_v4",
+      "zhouzhiheng_v4",
+      "chenganhe_v4",
+      "linyujia_v4",
+      "qiaoqingyou_v4",
+      "suyuan_v4",
+      "fangtinglan_v4",
+      "chenzhaoyang_v4",
+      "liangmoheng_v4",
+      "suhuaining_v4",
+      "chengshuyan_v4",
+      "Ethan_v4",
+      "Claire_v4",
+      "Beth_v4",
+      "Cally_v4",
+      "Abby_v4",
+      "xuyanchu_v4",
+      "wenhuaizhi_v4",
+      "huozhuoshi_v4",
+      "longxiaoxia_v4",
+      "yuxiaoyun_v4",
+      "anmingyuan_v4",
+      "longling_v4",
+      "longniuniu_v4",
+      "longxiu_v4",
+    ])
+    .optional()
+    .describe("Preset voice. WaveSpeed defaults to longanlingxin_v4."),
+  instruction: z
+    .string()
+    .optional()
+    .describe(
+      "Delivery instructions. The provider may truncate them after 100 characters, counting Han characters twice."
+    ),
+  language_hints: z
+    .array(z.string())
+    .max(1)
+    .optional()
+    .describe("At most one language or dialect code, such as en, zh or zh-sh."),
+  duration: z
+    .number()
+    .min(0)
+    .max(60)
+    .multipleOf(0.1)
+    .optional()
+    .describe(
+      "Target duration in seconds. Omit or set to 0 for natural pacing."
+    ),
+  speed: z
+    .number()
+    .min(0.5)
+    .max(2)
+    .optional()
+    .describe("Speaking speed multiplier. Defaults to 1."),
+  pitch: z
+    .number()
+    .min(0.5)
+    .max(2)
+    .optional()
+    .describe("Pitch multiplier. Defaults to 1."),
+  volume: z
+    .number()
+    .int()
+    .min(0)
+    .max(100)
+    .optional()
+    .describe("Output volume. Defaults to 50."),
+  format: z
+    .enum(["wav", "mp3"])
+    .optional()
+    .describe("Audio file format. Defaults to wav."),
+  sample_rate: z
+    .literal([48000, 44100, 24000, 22050, 16000, 12000, 8000])
+    .optional()
+    .describe("Sample rate in Hz. Defaults to 48000."),
+});
+
 // alibaba/qwen-image-3.5/edit, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/alibaba/qwen-image-3.5/edit,
 // read 2026-12-30). One request returns one edited image.

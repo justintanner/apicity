@@ -895,6 +895,26 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "360p": 0.035, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
     source: source("google/gemini-omni-1.1-flash/image-to-video", "2026-12-05"),
   },
+  // POST /api/v3/model/price (2026-12-31) prorates $0.035 per 1,000
+  // characters of text alone. Han counts twice, every other code point
+  // once. 10,000 Han or 20,000 emoji quote $0.70, one more is refused.
+  "alibaba/qwen-audio-4/tts": {
+    kind: "perUnit",
+    unit: "characters",
+    units: (p) => {
+      const text = asString(p.text);
+      if (!text) return undefined;
+      let count = 0;
+      for (const ch of text) {
+        count += /\p{Script=Han}/u.test(ch) ? 2 : 1;
+        if (count > 20_000) return undefined;
+      }
+      return count;
+    },
+    select: [],
+    rates: { "": 0.000035 },
+    source: source("alibaba/qwen-audio-4/tts", "2026-12-31"),
+  },
   // base_price 12000 micros, min_price 20000, discount_rate 100 on 2026-12-30
   // (model page, formula_shape 979b81c789750048, price_inputs: images and
   // resolution). The page states each input image adds $0.008 including the

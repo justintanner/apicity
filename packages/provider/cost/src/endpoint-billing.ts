@@ -6536,6 +6536,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "characters",
+      source: {
+        url: "https://wavespeed.ai/models/alibaba/qwen-audio-4/tts",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST api.v3.alibaba.qwenAudio4.tts"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit",

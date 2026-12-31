@@ -20,6 +20,7 @@ import type {
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
+  WaveSpeedAlibabaQwenAudio4TtsRequestSchema,
   WaveSpeedAlibabaQwenImage3p5EditRequestSchema,
   WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
@@ -686,6 +687,21 @@ export interface WaveSpeedAlibabaWan2p7VideoEditMethod {
 export interface WaveSpeedAlibabaWan2p7Namespace {
   videoEdit: WaveSpeedAlibabaWan2p7VideoEditMethod;
 }
+export type WaveSpeedAlibabaQwenAudio4TtsRequest = z.input<
+  typeof WaveSpeedAlibabaQwenAudio4TtsRequestSchema
+>;
+
+/** Poll `api.v3.predictions.result` for the synthesized audio URL. */
+export interface WaveSpeedAlibabaQwenAudio4TtsMethod {
+  (
+    request: WaveSpeedAlibabaQwenAudio4TtsRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaQwenAudio4TtsRequestSchema;
+}
+export interface WaveSpeedAlibabaQwenAudio4Namespace {
+  tts: WaveSpeedAlibabaQwenAudio4TtsMethod;
+}
 export type WaveSpeedAlibabaQwenImage3p5EditRequest = z.input<
   typeof WaveSpeedAlibabaQwenImage3p5EditRequestSchema
 >;
@@ -722,6 +738,7 @@ export interface WaveSpeedAlibabaNamespace {
   happywan: WaveSpeedAlibabaHappywanNamespace;
   happywanPrime: WaveSpeedAlibabaHappywanPrimeNamespace;
   wan2p7: WaveSpeedAlibabaWan2p7Namespace;
+  qwenAudio4: WaveSpeedAlibabaQwenAudio4Namespace;
   qwenImage3p5: WaveSpeedAlibabaQwenImage3p5Namespace;
 }
 

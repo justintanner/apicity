@@ -10,6 +10,8 @@
 
 ### Added
 
+- Add `api.v3.alibaba.qwenAudio4.tts` and export `WaveSpeedAlibabaQwenAudio4TtsRequest`, its schema, method and namespace. Pass `text` alone for WAV speech with `longanlingxin_v4`, or choose a preset voice, style, language hint, duration, speed, pitch, volume, format and sample rate. Poll `api.v3.predictions.result` for the audio URL (ac-q0pylt).
+
 - Add `api.v3.alibaba.qwenImage3p5.textToImage` (`WaveSpeedAlibabaQwenImage3p5TextToImageMethod`, `WaveSpeedAlibabaQwenImage3p5TextToImageRequest`, `WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema`) for Qwen Image 3.5 text-to-image under the existing `api.v3.alibaba.qwenImage3p5` namespace. Supply a nonempty `prompt`, and optionally `aspect_ratio` (15 ratios, default `1:1`), `resolution` (`1k` or `2k`, default `1k`), `background` (`auto` or `transparent`, default `auto`), `enable_prompt_expansion` and `seed` (`-1` or `0`–`2147483647`). Poll `api.v3.predictions.result` for the generated image URL (ac-czpzcj).
 
 - Add `api.v3.alibaba.qwenImage3p5.edit` (`WaveSpeedAlibabaQwenImage3p5EditMethod`, `WaveSpeedAlibabaQwenImage3p5EditRequest`, `WaveSpeedAlibabaQwenImage3p5EditRequestSchema`) for Qwen Image 3.5 image editing, declaring the `api.v3.alibaba.qwenImage3p5` namespace (`WaveSpeedAlibabaQwenImage3p5Namespace`). Supply a nonempty `prompt` and 1–10 reference `images`, and optionally `aspect_ratio` (15 ratios), `resolution` (`1k` or `2k`, default `1k`), `background` (`auto` or `transparent`, default `auto`), `consistent_edit` (refused together with `background: "transparent"`), `enable_prompt_expansion` and `seed` (`-1` or `0`–`2147483647`). Poll `api.v3.predictions.result` for the edited image URL (ac-c9w9qd).

@@ -54,7 +54,7 @@ describe("apicity frontier", () => {
     ]);
     expect(table).toContain("image-to-video");
     expect(table).toMatch(
-      /^t2i\s+text-to-image\s+AA-Image-T2I v2\.1\s+2026-12-30\s+9\/10\s+elo$/m
+      /^t2i\s+text-to-image\s+AA-Image-T2I v2\.1\s+2026-12-30\s+10\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^i2i\s+image-to-image\s+AA-Image-Editing v2\.1\s+2026-12-30\s+10\/10\s+elo$/m

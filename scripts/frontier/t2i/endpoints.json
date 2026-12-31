@@ -209,7 +209,13 @@
       "note": "Nunchux caps gpt-image-2 at medium quality. auto renders at medium, and high is rejected, so the board's high setting cannot be reproduced."
     }
   ],
-  "Qwen-Image-3.5": [],
+  "Qwen-Image-3.5": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.alibaba.qwenImage3p5.textToImage",
+      "pricingKey": "alibaba/qwen-image-3.5/text-to-image"
+    }
+  ],
   "Muse Image 2": [
     {
       "provider": "kie",

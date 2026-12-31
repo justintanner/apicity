@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Alibaba `qwen-audio-4-asr` (`POST api.v1.services.aigc.multimodalGeneration.generation`, slug `qwenaudio4asr`, display `Qwen Audio 4 ASR`) per second of input audio: $0.00003 in International (Singapore) and EU (Frankfurt), and $0.000028 in China (Beijing), the provider's default host (`asOf: "2026-12-31"`). Pass the length as `costHints.durationSeconds`; the response states the billed seconds in `usage.duration`, which `extractActual` reads. Context, hot words and output are free. The billing record of this endpoint now names both units, `images or seconds`. The `stt` frontier (4/10) now lists Alibaba for Qwen-Audio-4-ASR at rank 1 (ac-0wv0ph).
+
 - Bundle the China (Beijing) list rate for Alibaba `qwen-audio-3.1-tts-plus` in `ALIBABA_SCOPED_MEDIA_RATES` at $0.2 per 10,000 input characters (0.00002 USD/character, read 2026-12-31) beside `qwen-audio-4-tts`, so default-host Beijing estimates and `extractActual` derive the charge instead of failing closed; the International (Singapore) $0.3 row is unchanged (ac-pd9nza).
 
 - Price WaveSpeed `alibaba/qwen-image-3.5/text-to-image` (`POST api.v3.alibaba.qwenImage3p5.textToImage`, slug `qwenimg3p5`, display `Qwen Image 3.5`, tier `expensive`) at $0.012 (`1k`, default) or $0.024 (`2k`) per image (`asOf: "2026-12-31"`); `aspect_ratio`, `background`, `enable_prompt_expansion` and `seed` add nothing. The `t2i` frontier now lists WaveSpeed for `Qwen-Image-3.5` at rank 8, and the recorded 1:1 1K call billed $0.012 (ac-czpzcj).

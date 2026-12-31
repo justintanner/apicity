@@ -1055,6 +1055,96 @@ describe("PRICING data", () => {
     expect(eu.warnings.join(" ")).toContain("EU");
   });
 
+  it("alibaba prices qwen-audio-4-asr per second of input audio in Beijing, Singapore and Frankfurt", () => {
+    const model = "qwen-audio-4-asr";
+    expect(PRICING.alibaba[model]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.00003 },
+      source: { asOf: "2026-12-31" },
+    });
+    const payload = {
+      model,
+      input: {
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "input_audio",
+                input_audio: { data: "https://example.com/meeting.wav" },
+              },
+            ],
+          },
+        ],
+      },
+      parameters: { format: "wav" },
+    };
+    // The default host is Beijing. Context and output tokens are free.
+    const costHints = { durationSeconds: 6, inputTokens: 22, outputTokens: 9 };
+    const beijing = computeEstimate({
+      provider: "alibaba",
+      payload,
+      costHints,
+    });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.usd).toBeCloseTo(0.000168, 12);
+    expect(beijing.breakdown).toEqual({
+      units: 6,
+      unit: "seconds",
+      perUnitUsd: 0.000028,
+    });
+    for (const [baseURL, scope] of [
+      ["https://dashscope-intl.aliyuncs.com/api/v1", "International"],
+      ["https://ws.eu-central-1.maas.aliyuncs.com/api/v1", "EU"],
+    ] as const) {
+      const estimate = computeEstimate({
+        provider: "alibaba",
+        baseURL,
+        payload,
+        costHints: { ...costHints, alibabaDeploymentScope: scope },
+      });
+      expect(estimate.warnings, scope).toEqual([]);
+      expect(estimate.usd, scope).toBeCloseTo(0.00018, 12);
+    }
+    const japan = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://ws.ap-northeast-1.maas.aliyuncs.com/api/v1",
+      payload,
+      costHints: { ...costHints, alibabaDeploymentScope: "Japan" },
+    });
+    expect(japan.usd).toBe(0);
+    expect(japan.warnings.join(" ")).toContain("Japan");
+    // The request does not say how long the audio is.
+    const missing = computeEstimate({ provider: "alibaba", payload });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
+
+    // The recorded answer states usage at its top level.
+    const actual = extractActual({
+      provider: "alibaba",
+      method: "POST",
+      url: "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      status: 200,
+      requestBody: payload,
+      responseHeaders: {},
+      responseBody: {
+        text: "Hello, welcome to the meeting. ",
+        request_id: "req-1",
+        usage: {
+          duration: 6,
+          input_tokens: 0,
+          output_tokens: 0,
+          total_tokens: 0,
+        },
+      },
+    });
+    expect(actual.warnings).toEqual([]);
+    expect(actual.basis).toBe("derived");
+    expect(actual.usage.seconds).toBe(6);
+    expect(actual.derivedUsd).toBeCloseTo(0.000168, 12);
+  });
+
   it("alibaba prices qwen-audio-3.1-asr-flash-message per input and output token across Beijing, International, and Japan scopes", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-asr-flash-message"]).toMatchObject({
       kind: "tokens",

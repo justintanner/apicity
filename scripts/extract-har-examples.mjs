@@ -335,6 +335,10 @@ const PREFERRED_RECORDING = {
   // rule would replace the published video-synthesis example.
   "alibaba::POST api.v1.services.aigc.videoGeneration.videoSynthesis":
     "wan-3-0-video",
+  // The shorter qwen-audio-4-asr payload holds a placeholder for its inline
+  // audio; the image edit reads a public URL and runs as published.
+  "alibaba::POST api.v1.services.aigc.multimodalGeneration.generation":
+    "qwen-image-edit-single",
 };
 
 // Curated overrides for accepted submits with unusable media (ac-fevz1c).

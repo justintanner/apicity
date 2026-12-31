@@ -6657,6 +6657,68 @@ function renderElevenLabsConvaiRealtimeTransport() {
   ].join("\n");
 }
 
+function renderAlibabaSpeechRecognition() {
+  return [
+    "## Transcribe an audio file",
+    "",
+    "`qwen-audio-4-asr` runs on `multimodalGeneration.generation`, the route the",
+    "Qwen image models use. It takes one public URL or Base64 data URI of up to",
+    "5 minutes and answers in the same call. The transcript is at the top level",
+    "of the response, not under `output`.",
+    "",
+    "```typescript",
+    'import { readFileSync } from "node:fs";',
+    'import { createAlibaba } from "@apicity/alibaba";',
+    "",
+    "const alibaba = createAlibaba({",
+    "  apiKey: process.env.DASHSCOPE_API_KEY!,",
+    "  timeout: 120_000,",
+    "});",
+    'const audio = readFileSync("./meeting.wav").toString("base64");',
+    "",
+    "const result =",
+    "  await alibaba.post.api.v1.services.aigc.multimodalGeneration.generation({",
+    '    model: "qwen-audio-4-asr",',
+    "    input: {",
+    "      messages: [",
+    "        {",
+    '          role: "user",',
+    "          content: [",
+    "            {",
+    '              type: "input_audio",',
+    "              input_audio: { data: `data:audio/wav;base64,${audio}` },",
+    "            },",
+    "          ],",
+    "        },",
+    "      ],",
+    "    },",
+    '    parameters: { format: "wav", diarization_enabled: true },',
+    "  });",
+    "",
+    "console.log(result.text);",
+    "for (const sentence of result.sentences ?? []) {",
+    "  console.log(sentence.speaker_id, sentence.text);",
+    "}",
+    "console.log(result.usage?.duration); // billed seconds",
+    "```",
+    "",
+    "- `parameters.format` is required and must match the file.",
+    "- Put context turns before the audio message: `input_text` parts from the",
+    "  `user` and `text` parts from the `assistant`. Context and hot words are",
+    "  free.",
+    "- `sentences` is there only with `diarization_enabled`.",
+    "- Alibaba bills the whole audio, silence included. Pass",
+    "  `usage.duration` as `costHints.durationSeconds` to `@apicity/cost`.",
+    "- The provider returns the finished result. It does not send",
+    "  `X-DashScope-SSE`, so there is no partial output.",
+    "",
+    "See Alibaba Cloud's",
+    "[Qwen-Audio-ASR HTTP API](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-asr-http-api)",
+    "for every parameter and response field.",
+    "",
+  ].join("\n");
+}
+
 function renderAlibabaInferenceServerTransport() {
   return [
     "## Inference WebSocket transport",
@@ -8151,6 +8213,7 @@ async function generateReadme(providerDir, providerName, endpoints) {
 
   if (providerName === "alibaba") {
     sections.push(renderAlibabaExample());
+    sections.push(renderAlibabaSpeechRecognition());
     sections.push(renderAlibabaInferenceServerTransport());
     sections.push(renderAlibabaRealtimeServerTransport());
   }

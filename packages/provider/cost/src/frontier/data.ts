@@ -2334,7 +2334,14 @@ export const FRONTIER = {
         model: "Qwen-Audio-4-ASR",
         creator: "Alibaba",
         score: 1.58,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.multimodalGeneration.generation",
+            modelId: "qwen-audio-4-asr",
+            note: "Send one file as the input_audio part of the last user message (public URL or Base64 data URI, up to 5 minutes) and name its type in parameters.format. The transcript is in the top-level text, not under output. Pass usage.duration as costHints.durationSeconds. The price shown is International (Singapore) and Germany (Frankfurt), $0.00003/s; China (Beijing), the default host, lists $0.000028/s.",
+          },
+        ],
       },
       {
         rank: 2,

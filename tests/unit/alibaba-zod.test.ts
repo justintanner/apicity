@@ -1741,6 +1741,47 @@ describe("Alibaba Zod schema validation", () => {
           AlibabaSpeechSynthesizerRequestSchema.shape.input.partial()
         ).not.toThrow();
       });
+      it("AlibabaSpeechSynthesizerRequestSchema: accepts optional enable_llm_tn boolean without a default", () => {
+        const parse = (
+          fields: Record<string, unknown>,
+          model = "qwen-audio-3.1-tts-plus"
+        ) =>
+          AlibabaSpeechSynthesizerRequestSchema.safeParse({
+            model,
+            input: { text: "Hello.", voice: "longanhuan_v3.1", ...fields },
+          });
+
+        const withTrue = parse({ enable_llm_tn: true });
+        expect(withTrue.success).toBe(true);
+        if (withTrue.success) {
+          expect(withTrue.data.input.enable_llm_tn).toBe(true);
+        }
+
+        const withFalse = parse({ enable_llm_tn: false });
+        expect(withFalse.success).toBe(true);
+        if (withFalse.success) {
+          expect(withFalse.data.input.enable_llm_tn).toBe(false);
+        }
+
+        const omitted = parse({});
+        expect(omitted.success).toBe(true);
+        if (omitted.success) {
+          expect(omitted.data.input.enable_llm_tn).toBeUndefined();
+          expect("enable_llm_tn" in omitted.data.input).toBe(false);
+        }
+
+        expect(
+          parse({ enable_llm_tn: false }, "qwen-audio-4-tts").success
+        ).toBe(true);
+        expect(parse({ enable_llm_tn: "true" }).success).toBe(false);
+        expect(parse({ enable_llm_tn: "false" }).success).toBe(false);
+
+        const desc =
+          AlibabaSpeechSynthesizerRequestSchema.shape.input.shape.enable_llm_tn
+            .description;
+        expect(desc).toContain("default true");
+        expect(desc).toContain("false");
+      });
     });
   });
 

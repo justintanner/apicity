@@ -2166,6 +2166,12 @@ export const AlibabaSpeechSynthesizerInputSchema = z.object({
   aigc_propagator: z.string().optional(),
   aigc_propagate_id: z.string().optional(),
   hot_fix: AlibabaSpeechSynthesizerHotFixSchema.optional(),
+  enable_llm_tn: z
+    .boolean()
+    .optional()
+    .describe(
+      "Whether an LLM decides how numbers, units and other expressions are read aloud (default true, which increases time to the first audio chunk); false disables LLM-based text normalization."
+    ),
   enable_markdown_filter: z.boolean().optional(),
 });
 

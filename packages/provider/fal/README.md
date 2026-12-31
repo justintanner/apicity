@@ -8,7 +8,7 @@ Fal Platform API provider for model management, pricing, usage, and analytics.
 
 Runtime dependencies:
 
-- `ws@^8.23.2`
+- `ws@^8.23.4`
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation

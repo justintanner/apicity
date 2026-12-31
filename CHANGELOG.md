@@ -469,6 +469,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **alibaba**, **elevenlabs**, **fal**, **google**, **openai** and **xai** declare `ws` `^8.23.4` (was `^8.23.2`). 8.23.4 is the first release that fixes two high advisories: GHSA-8862-65x6-997w (decompression goes on after the payload limit is exceeded) and GHSA-25qv-j4h4-x525 (many tiny buffered chunks block the event loop). If your lockfile holds an older `ws` 8.x, update it to 8.23.4 or later. Exports and types are unchanged. The `ws` client is also stricter while it connects: it now fails on a 1xx answer other than 101 and on an invalid `permessage-deflate` answer. viem 2.58.18, the newest viem, pins `ws` 8.23.1, so an install of `@apicity/polymarket` still brings that copy until viem moves; until then, a project can override `ws` to 8.23.4 itself (ac-nzpsod).
+
 - `@apicity/cost` now counts the full input and up to 15 seconds of output for KIE `happyhorse/video-edit`. The 720p estimate for a 60-second clip drops from $16.80 to $10.50 (ac-4gog1i).
 
 - **alibaba**, **elevenlabs**, **fal**, **google**, **openai** and **xai** declare `ws` `^8.23.2` (was `^8.23.0`). 8.23.2 is the first release that fixes GHSA-rx28-c24h-x234 (high), a memory exhaustion through fragmented messages. If your lockfile holds an older `ws` 8.x, update it to 8.23.2 or later. Exports, types and behaviour are unchanged. viem 2.58.17, the newest viem, pins `ws` 8.23.1, so an install of `@apicity/polymarket` still brings that copy until viem moves; until then, a project can override `ws` to 8.23.2 itself. `@apicity/polymarket` uses viem only for signing and opens no WebSocket through it (ac-lqj7lj).

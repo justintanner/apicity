@@ -469,6 +469,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost` now counts the full input and up to 15 seconds of output for KIE `happyhorse/video-edit`. The 720p estimate for a 60-second clip drops from $16.80 to $10.50 (ac-4gog1i).
+
 - **alibaba**, **elevenlabs**, **fal**, **google**, **openai** and **xai** declare `ws` `^8.23.2` (was `^8.23.0`). 8.23.2 is the first release that fixes GHSA-rx28-c24h-x234 (high), a memory exhaustion through fragmented messages. If your lockfile holds an older `ws` 8.x, update it to 8.23.2 or later. Exports, types and behaviour are unchanged. viem 2.58.17, the newest viem, pins `ws` 8.23.1, so an install of `@apicity/polymarket` still brings that copy until viem moves; until then, a project can override `ws` to 8.23.2 itself. `@apicity/polymarket` uses viem only for signing and opens no WebSocket through it (ac-lqj7lj).
 
 - **openai** now sends input arrays to `v1.images.edits` as ordered `image[]` fields. This fixes the HTTP 400 `duplicate_parameter` error when editing with multiple images. A single file still uses `image` (ac-p2vf6u).

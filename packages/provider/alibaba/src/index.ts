@@ -216,6 +216,27 @@ export type {
 } from "./types";
 
 export {
+  AlibabaQwenAudioAsrModelSchema,
+  AlibabaQwenAudioAsrInputSchema,
+  AlibabaQwenAudioAsrParametersSchema,
+  AlibabaQwenAudioAsrRequestSchema,
+} from "./zod";
+export type {
+  AlibabaQwenAudioAsrModel,
+  AlibabaQwenAudioAsrFormat,
+  AlibabaQwenAudioAsrLanguage,
+  AlibabaQwenAudioAsrMessage,
+  AlibabaQwenAudioAsrInput,
+  AlibabaQwenAudioAsrParameters,
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrWord,
+  AlibabaQwenAudioAsrSentence,
+  AlibabaQwenAudioAsrUsage,
+  AlibabaQwenAudioAsrResponse,
+} from "./zod";
+export type { AlibabaMultimodalGenerationMethod } from "./types";
+
+export {
   AlibabaQwenAudioTtsModelSchema,
   AlibabaSpeechSynthesizerInputSchema,
   AlibabaSpeechSynthesizerRequestSchema,

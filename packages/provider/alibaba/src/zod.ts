@@ -2058,6 +2058,264 @@ export type AlibabaInferenceContinueTaskRequest = z.infer<
 >;
 
 // ---------------------------------------------------------------------------
+// Non-real-time speech recognition (native DashScope /api/v1)
+// POST /api/v1/services/aigc/multimodal-generation/generation — Qwen-Audio-ASR
+//
+// Shares its URL with the Qwen image models above and nothing else: the
+// request carries audio and conversation turns, and the answer sits at the top
+// level of the response instead of under `output`.
+// ---------------------------------------------------------------------------
+
+// Snapshots and tiers ship on DashScope's own cadence, so the id stays open to
+// the family grammar from version 4 on. The 3.x ids answer under `output` in
+// another shape. `-streaming` and `-message` ids run on the inference
+// WebSocket and `-filetrans` ids on the asynchronous transcription route.
+//
+// The static type keeps the family prefix, because that is what lets the
+// overloads of `multimodalGeneration.generation` tell a speech request from an
+// image one. `abort` keeps the error paths of the two families apart, as it
+// does for the image aliases.
+type QwenAudioAsrModelId = `qwen-audio-${string}-asr${string}`;
+export const AlibabaQwenAudioAsrModelAliasSchema = z
+  .string()
+  .regex(
+    /^qwen-audio-(?:[4-9]|[1-9]\d+)(?:\.\d+)?-asr(?:-(?!(?:streaming|message|filetrans)(?:-|$))[a-z0-9]+)*$/,
+    {
+      error:
+        "Expected qwen-audio-4-asr or a later non-streaming qwen-audio ASR id",
+      abort: true,
+    }
+  ) as unknown as z.ZodType<QwenAudioAsrModelId, QwenAudioAsrModelId>;
+
+export const AlibabaQwenAudioAsrModelSchema = z
+  .enum(["qwen-audio-4-asr"])
+  .or(AlibabaQwenAudioAsrModelAliasSchema);
+
+export const AlibabaQwenAudioAsrFormatSchema = z.enum([
+  "aac",
+  "amr",
+  "avi",
+  "flac",
+  "flv",
+  "m4a",
+  "mkv",
+  "mov",
+  "mp3",
+  "mp4",
+  "mpeg",
+  "ogg",
+  "opus",
+  "wav",
+  "webm",
+  "wma",
+  "wmv",
+]);
+
+export const AlibabaQwenAudioAsrLanguageSchema = z.enum([
+  ...AlibabaQwenAsrMessageLanguageSchema.options,
+  "tr",
+  "fa",
+  "mr",
+  "ml",
+  "ne",
+  "ky",
+  "az",
+  "ka",
+  "hy",
+  "sl",
+  "sq",
+  "et",
+  "lv",
+  "lt",
+  "ca",
+  "eu",
+  "gl",
+  "or",
+  "dv",
+  "as",
+  "kmr",
+  "tig",
+  "fy",
+  "ba",
+  "be",
+  "tt",
+  "ia",
+  "mhr",
+  "tok",
+]);
+
+export const AlibabaQwenAudioAsrAudioPartSchema = z.object({
+  type: z.literal("input_audio"),
+  input_audio: z.object({
+    data: z
+      .string()
+      .min(1)
+      .describe(
+        "Public URL (up to 2 GB) or Base64 data URI (request body up to 10 MB) of up to 5 minutes of audio"
+      ),
+  }),
+});
+
+// A user turn carries audio or `input_text` context (an earlier transcript or
+// a list of domain terms); an assistant turn carries `text` (an earlier model
+// reply).
+export const AlibabaQwenAudioAsrMessageSchema = z.discriminatedUnion("role", [
+  z.object({
+    role: z.literal("user"),
+    content: z
+      .array(
+        z.discriminatedUnion("type", [
+          AlibabaQwenAudioAsrAudioPartSchema,
+          z.object({ type: z.literal("input_text"), text: z.string() }),
+        ])
+      )
+      .min(1),
+  }),
+  z.object({
+    role: z.literal("assistant"),
+    content: z
+      .array(z.object({ type: z.literal("text"), text: z.string() }))
+      .min(1),
+  }),
+]);
+
+export const AlibabaQwenAudioAsrInputSchema = z.object({
+  messages: z
+    .array(AlibabaQwenAudioAsrMessageSchema)
+    .min(1)
+    .refine(
+      (messages) => {
+        const audio = messages.flatMap((message, index) =>
+          message.content.flatMap((part) =>
+            part.type === "input_audio" ? [index] : []
+          )
+        );
+        return audio.length === 1 && audio[0] === messages.length - 1;
+      },
+      {
+        message:
+          "Send exactly one input_audio part, in the last message; context turns come before it",
+      }
+    ),
+});
+
+export const AlibabaQwenAudioAsrParametersSchema = z.object({
+  format: AlibabaQwenAudioAsrFormatSchema,
+  // Documented as a string, unlike the WebSocket models' number.
+  sample_rate: z
+    .string()
+    .regex(/^[1-9]\d*$/)
+    .describe('Audio sample rate in Hz, as a string such as "16000"')
+    .optional(),
+  acoustic_scene: z
+    .enum(["far_field", "near_field"])
+    .describe(
+      "far_field (the default) for a room microphone, near_field for close speech such as a phone call"
+    )
+    .optional(),
+  diarization_enabled: z
+    .boolean()
+    .describe(
+      "Label the speakers of mono audio; read sentences[].speaker_id in the response"
+    )
+    .optional(),
+  keep_dialect: z.boolean().optional(),
+  language_hints: z
+    .array(AlibabaQwenAudioAsrLanguageSchema)
+    .describe("Only the first four codes take effect")
+    .optional(),
+  vocabulary_id: z.string().optional(),
+  // Instant hot words: weight 1-5, or 50 for up to 50 super hot words.
+  vocabulary: AlibabaQwenAsrStreamingParametersSchema.shape.vocabulary,
+});
+
+export const AlibabaQwenAudioAsrRequestSchema = z.object({
+  model: AlibabaQwenAudioAsrModelSchema,
+  input: AlibabaQwenAudioAsrInputSchema,
+  parameters: AlibabaQwenAudioAsrParametersSchema,
+});
+
+// Everything multimodalGeneration.generation accepts: what `apicity describe`
+// shows and what a payload of either family validates against. The image
+// request schema stays the image one.
+export const AlibabaMultimodalGenerationEndpointSchema = z.union([
+  AlibabaMultimodalGenerationRequestSchema,
+  AlibabaQwenAudioAsrRequestSchema,
+]);
+
+export const AlibabaQwenAudioAsrWordSchema = z.object({
+  begin_time: z.number().int(),
+  end_time: z.number().int().nullable(),
+  text: z.string(),
+  punctuation: z.string().optional(),
+  fixed: z.boolean().optional(),
+  speaker_id: z.number().int().nullable().optional(),
+});
+
+export const AlibabaQwenAudioAsrSentenceSchema = z.object({
+  sentence_id: z.number().int(),
+  begin_time: z.number().int(),
+  end_time: z.number().int().nullable(),
+  text: z.string(),
+  channel_id: z.number().int().optional(),
+  speaker_id: z.number().int().nullable().optional(),
+  sentence_end: z.boolean().optional(),
+  words: z.array(AlibabaQwenAudioAsrWordSchema).optional(),
+});
+
+// Only `duration` is billed: the whole audio in seconds, silence included.
+// `input_tokens` counts the free context and `output_tokens` is always 0.
+export const AlibabaQwenAudioAsrUsageSchema = z.object({
+  duration: z.number().int(),
+  input_tokens: z.number().int().optional(),
+  output_tokens: z.number().int().optional(),
+  total_tokens: z.number().int().optional(),
+});
+
+export const AlibabaQwenAudioAsrResponseSchema = z.object({
+  text: z.string(),
+  sentence: AlibabaQwenAudioAsrSentenceSchema.optional(),
+  // With diarization_enabled only.
+  sentences: z.array(AlibabaQwenAudioAsrSentenceSchema).optional(),
+  usage: AlibabaQwenAudioAsrUsageSchema.optional(),
+  request_id: z.string().optional(),
+});
+
+export type AlibabaQwenAudioAsrModel = z.infer<
+  typeof AlibabaQwenAudioAsrModelSchema
+>;
+export type AlibabaQwenAudioAsrFormat = z.infer<
+  typeof AlibabaQwenAudioAsrFormatSchema
+>;
+export type AlibabaQwenAudioAsrLanguage = z.infer<
+  typeof AlibabaQwenAudioAsrLanguageSchema
+>;
+export type AlibabaQwenAudioAsrMessage = z.infer<
+  typeof AlibabaQwenAudioAsrMessageSchema
+>;
+export type AlibabaQwenAudioAsrInput = z.infer<
+  typeof AlibabaQwenAudioAsrInputSchema
+>;
+export type AlibabaQwenAudioAsrParameters = z.infer<
+  typeof AlibabaQwenAudioAsrParametersSchema
+>;
+export type AlibabaQwenAudioAsrRequest = z.input<
+  typeof AlibabaQwenAudioAsrRequestSchema
+>;
+export type AlibabaQwenAudioAsrWord = z.infer<
+  typeof AlibabaQwenAudioAsrWordSchema
+>;
+export type AlibabaQwenAudioAsrSentence = z.infer<
+  typeof AlibabaQwenAudioAsrSentenceSchema
+>;
+export type AlibabaQwenAudioAsrUsage = z.infer<
+  typeof AlibabaQwenAudioAsrUsageSchema
+>;
+export type AlibabaQwenAudioAsrResponse = z.infer<
+  typeof AlibabaQwenAudioAsrResponseSchema
+>;
+
+// ---------------------------------------------------------------------------
 // Non-real-time speech synthesis (native DashScope /api/v1)
 // POST /api/v1/services/audio/tts/SpeechSynthesizer — Qwen-Audio-TTS
 // ---------------------------------------------------------------------------

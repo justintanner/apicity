@@ -818,6 +818,8 @@ export const MODEL_SLUGS = {
     "fun-asr-realtime": "funasrrealtime",
     "qwen-audio-3.1-asr-flash-message": "qwenaudio3p1asrflashmessage",
     "qwen-audio-4-asr-streaming": "qwenaudio4asrstreaming",
+    // Non-real-time speech recognition (multimodal-generation).
+    "qwen-audio-4-asr": "qwenaudio4asr",
     // Non-real-time speech synthesis (SpeechSynthesizer).
     "qwen-audio-4-tts": "qwenaudio4tts",
     "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
@@ -2223,6 +2225,7 @@ export const MODEL_DISPLAY = {
     "fun-asr-realtime": "Fun-ASR-Realtime",
     "qwen-audio-3.1-asr-flash-message": "Qwen Audio 3.1 ASR Flash Message",
     "qwen-audio-4-asr-streaming": "Qwen Audio 4 ASR Streaming",
+    "qwen-audio-4-asr": "Qwen Audio 4 ASR",
     "qwen-audio-4-tts": "Qwen-Audio-4-TTS",
     "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus",
     "qwen-audio-3.1-tts-flash": "Qwen-Audio-3.1-TTS-Flash",

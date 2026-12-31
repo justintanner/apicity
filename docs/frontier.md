@@ -414,11 +414,12 @@ at 480p and 768p. Video-to-video is reference-to-video with a video reference.
 [AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),
 captured 2026-12-31. Ranks non-streaming speech-to-text models by word error
 rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets;
-lower is better. Prices as of 2026-12-11, 2026-12-23, 2026-12-24 and 2026-12-25.
+lower is better. Prices as of 2026-12-11, 2026-12-23, 2026-12-24, 2026-12-25 and
+2026-12-31.
 
 | Rank | Model                                | Creator          | WER (%) | Price                                                      | apicity endpoints                                                                                                                                                               |
 | ---- | ------------------------------------ | ---------------- | ------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Qwen-Audio-4-ASR                     | Alibaba          | 1.58%   | -                                                          | not yet in apicity                                                                                                                                                              |
+| 1    | Qwen-Audio-4-ASR                     | Alibaba          | 1.58%   | 0.00003 USD/s                                              | [alibaba `qwen-audio-4-asr`](../packages/provider/alibaba/README.md#services)                                                                                                   |
 | 2    | Seed ASR 2.5                         | ByteDance Seed   | 1.59%   | -                                                          | not yet in apicity                                                                                                                                                              |
 | 3    | Fun-Realtime-ASR-preview             | Alibaba          | 1.67%   | 0.00009 USD/s                                              | [alibaba `fun-asr-realtime`](../packages/provider/alibaba/README.md#apiws) (WebSocket)                                                                                          |
 | 4    | Scribe v3                            | ElevenLabs       | 1.87%   | 0.0000555556-0.0000694444 USD/s, 0.0001666667-0.0002 USD/s | [elevenlabs `scribe_v3`](../packages/provider/elevenlabs/README.md#speechtotext), [wavespeed `api.v3.elevenlabs.scribeV3`](../packages/provider/wavespeed/README.md#elevenlabs) |
@@ -428,6 +429,13 @@ lower is better. Prices as of 2026-12-11, 2026-12-23, 2026-12-24 and 2026-12-25.
 | 8    | MAI-Transcribe-2                     | Microsoft AI     | 1.97%   | 0.0000277778 USD/s                                         | [fal `microsoft.maiTranscribe2.speechToText`](../packages/provider/fal/README.md#microsoft)                                                                                     |
 | 9    | Zoom Scribe V2.1 Pro                 | Zoom             | 1.98%   | -                                                          | not yet in apicity                                                                                                                                                              |
 | 10   | Mistral Voxtral Mini Transcribe 3.1  | Mistral          | 1.98%   | -                                                          | not yet in apicity                                                                                                                                                              |
+
+Qwen-Audio-4-ASR: Send one file as the input_audio part of the last user message
+(public URL or Base64 data URI, up to 5 minutes) and name its type in
+parameters.format. The transcript is in the top-level text, not under output.
+Pass usage.duration as costHints.durationSeconds. The price shown is
+International (Singapore) and Germany (Frankfurt), $0.00003/s; China (Beijing),
+the default host, lists $0.000028/s.
 
 Fun-Realtime-ASR-preview: WebSocket-only: open the session with
 connectAlibabaInference from @apicity/alibaba/realtime (or

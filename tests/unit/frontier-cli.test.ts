@@ -76,7 +76,7 @@ describe("apicity frontier", () => {
       expect(line).toMatch(/\selo$/);
     }
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-31\s+3\/10\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-31\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+6\/10\s+wer \(%\)$/m
@@ -116,7 +116,7 @@ describe("apicity frontier", () => {
       metric: { key: "elo", label: "Elo", higherIsBetter: true },
     });
     expect(envelope.data.find((row) => row.type === "stt")).toMatchObject({
-      models: "3/10",
+      models: "4/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -166,6 +166,9 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
+      /^1\s+Qwen-Audio-4-ASR\s+1\.58%\s+alibaba\s+api\.v1\.services\.aigc\.multimodalGeneration\.generation\s+qwen-audio-4-asr\s+0\.00003 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
       /^3\s+Fun-Realtime-ASR-preview\s+1\.67%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+fun-asr-realtime\s+0\.00009 USD\/s\s+no$/m
     );
     expect(table).toMatch(
@@ -180,7 +183,7 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("Scribe v2");
     expect(table).not.toContain("Gemini Transcribe 1");
     expect(table).toContain(
-      "not yet in apicity: Qwen-Audio-4-ASR, Seed ASR 2.5, MAI-Transcribe-2.5, Xing Audio ASR, Mistral Voxtral Small Transcribe 3.1, Zoom Scribe V2.1 Pro, Mistral Voxtral Mini Transcribe 3.1"
+      "not yet in apicity: Seed ASR 2.5, MAI-Transcribe-2.5, Xing Audio ASR, Mistral Voxtral Small Transcribe 3.1, Zoom Scribe V2.1 Pro, Mistral Voxtral Mini Transcribe 3.1"
     );
 
     const json = capture();
@@ -206,12 +209,25 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(4);
+    expect(envelope.data).toHaveLength(5);
     for (const row of envelope.data) {
       expect(row.metric).toBe("wer");
       expect(row).not.toHaveProperty("elo");
     }
     expect(envelope.data[0]).toMatchObject({
+      rank: 1,
+      model: "Qwen-Audio-4-ASR",
+      score: 1.58,
+      provider: "alibaba",
+      dotPath: "api.v1.services.aigc.multimodalGeneration.generation",
+      modelId: "qwen-audio-4-asr",
+      price: expect.objectContaining({
+        unit: "seconds",
+        min: 0.00003,
+        max: 0.00003,
+      }),
+    });
+    expect(envelope.data[1]).toMatchObject({
       rank: 3,
       model: "Fun-Realtime-ASR-preview",
       score: 1.67,
@@ -221,7 +237,7 @@ describe("apicity frontier", () => {
       transport: "websocket",
       price: expect.objectContaining({ unit: "seconds" }),
     });
-    expect(envelope.data[1]).toMatchObject({
+    expect(envelope.data[2]).toMatchObject({
       rank: 4,
       model: "Scribe v3",
       score: 1.87,
@@ -234,7 +250,7 @@ describe("apicity frontier", () => {
         max: 0.0000694444,
       }),
     });
-    expect(envelope.data[2]).toMatchObject({
+    expect(envelope.data[3]).toMatchObject({
       rank: 4,
       model: "Scribe v3",
       score: 1.87,
@@ -247,7 +263,7 @@ describe("apicity frontier", () => {
         max: 0.0002,
       }),
     });
-    expect(envelope.data[3]).toMatchObject({
+    expect(envelope.data[4]).toMatchObject({
       rank: 8,
       model: "MAI-Transcribe-2",
       score: 1.97,

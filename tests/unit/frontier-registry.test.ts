@@ -93,6 +93,8 @@ import {
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaQwenAsrMessageModelSchema,
   AlibabaQwenAsrStreamingModelSchema,
+  AlibabaQwenAudioAsrModelSchema,
+  AlibabaQwenAudioAsrRequestSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -317,7 +319,6 @@ const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [10, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
 ];
 const STT_UNMAPPED = [
-  "Qwen-Audio-4-ASR",
   "Seed ASR 2.5",
   "MAI-Transcribe-2.5",
   "Xing Audio ASR",
@@ -407,6 +408,11 @@ const ALIBABA_QWEN_ASR_MODELS = new Set<string>([
   ...AlibabaQwenAsrMessageModelSchema.options[0].options,
   ...AlibabaQwenAsrStreamingModelSchema.options[0].options,
 ]);
+
+/** Listed file-transcription ids; the alias hatch is not evidence either. */
+const ALIBABA_QWEN_AUDIO_ASR_MODELS = new Set<string>(
+  AlibabaQwenAudioAsrModelSchema.options[0].options
+);
 
 /**
  * Gemini Live model ids listed by name in the Vertex Live API schema. Its
@@ -1463,6 +1469,31 @@ function liveRegistry() {
           ELEVENLABS_STT_MODELS.has(entry.modelId) &&
           ElevenLabsSpeechToTextRequestSchema.safeParse({
             model_id: entry.modelId,
+          }).success
+        );
+      }
+      if (
+        entry.provider === "alibaba" &&
+        entry.dotPath === "api.v1.services.aigc.multimodalGeneration.generation"
+      ) {
+        return (
+          ALIBABA_QWEN_AUDIO_ASR_MODELS.has(entry.modelId) &&
+          AlibabaQwenAudioAsrRequestSchema.safeParse({
+            model: entry.modelId,
+            input: {
+              messages: [
+                {
+                  role: "user",
+                  content: [
+                    {
+                      type: "input_audio",
+                      input_audio: { data: "https://example.com/speech.wav" },
+                    },
+                  ],
+                },
+              ],
+            },
+            parameters: { format: "wav" },
           }).success
         );
       }
@@ -4007,10 +4038,30 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       '"Scribe v3"[0] elevenlabs v1.speechToText model scribe_v4 is not in the elevenlabs stt model registry',
     ]);
 
-    // Qwen-Audio-4-ASR entered stt at #1 on 2026-12-31 unmapped, pushing
+    // Qwen-Audio-4-ASR entered stt at #1 on 2026-12-31, pushing
     // Scribe v2 off the top 10; Scribe v2's ElevenLabs and fal endpoints and
     // pricing still ship and remain valid in the stt registry.
-    expect(stt.endpointMap["Qwen-Audio-4-ASR"]).toEqual([]);
+    const [qwenAsr] = stt.endpointMap["Qwen-Audio-4-ASR"];
+    expect(stt.endpointMap["Qwen-Audio-4-ASR"]).toHaveLength(1);
+    expect(qwenAsr).toMatchObject({
+      provider: "alibaba",
+      dotPath: "api.v1.services.aigc.multimodalGeneration.generation",
+      modelId: "qwen-audio-4-asr",
+      note: expect.stringContaining("top-level text"),
+    });
+    // An image model on the same route, and an unlisted alias, stay out.
+    for (const modelId of ["qwen-image-2.0", "qwen-audio-9-asr"]) {
+      expect(
+        resolutionProblems(
+          "stt",
+          { "Qwen-Audio-4-ASR": [{ ...qwenAsr, modelId }] },
+          ctx
+        ),
+        modelId
+      ).toEqual([
+        `"Qwen-Audio-4-ASR"[0] alibaba api.v1.services.aigc.multimodalGeneration.generation model ${modelId} is not in the alibaba stt model registry`,
+      ]);
+    }
     expect(stt.endpointMap["Scribe v2"]).toBeUndefined();
     expect(
       resolutionProblems(
@@ -4653,6 +4704,21 @@ describe("frontier generated registry", () => {
     expect(frontier("stt")).toMatchObject([
       {
         type: "stt",
+        rank: 1,
+        model: "Qwen-Audio-4-ASR",
+        score: 1.58,
+        provider: "alibaba",
+        dotPath: "api.v1.services.aigc.multimodalGeneration.generation",
+        modelId: "qwen-audio-4-asr",
+        price: {
+          unit: "seconds",
+          min: 0.00003,
+          max: 0.00003,
+          asOf: "2026-12-31",
+        },
+      },
+      {
+        type: "stt",
         rank: 3,
         model: "Fun-Realtime-ASR-preview",
         score: 1.67,
@@ -4894,7 +4960,7 @@ describe("frontier generated registry", () => {
       /\| Rank \| Model +\| Creator +\| WER \(%\) \| Price +\| apicity endpoints +\|/
     );
     expect(sttSection).toMatch(
-      /\| 1 +\| Qwen-Audio-4-ASR +\| Alibaba +\| 1\.58% +\| - +\| not yet in apicity +\|/
+      /\| 1 +\| Qwen-Audio-4-ASR +\| Alibaba +\| 1\.58% +\| 0\.00003 USD\/s +\| \[alibaba `qwen-audio-4-asr`\]/
     );
     expect(sttSection).toMatch(
       /\| 2 +\| Seed ASR 2\.5 +\| ByteDance Seed +\| 1\.59% +\| - +\| not yet in apicity +\|/
@@ -4915,6 +4981,8 @@ describe("frontier generated registry", () => {
     expect(sttSection).toContain("0.0001666667-0.0002 USD/s");
     expect(sttSection).toContain("1.87%");
     expect(sttSection).toContain("Qwen-Audio-4-ASR-Streaming-Preview");
+    expect(sttSection).toContain("alibaba `qwen-audio-4-asr`");
+    expect(sttSection).toContain("0.00003 USD/s");
     expect(sttSection).toContain("alibaba `qwen-audio-4-asr-streaming`");
     expect(sttSection).toContain("0.00005 USD/s");
     expect(sttSection).not.toContain("Qwen Audio 3.1 ASR Flash Message");

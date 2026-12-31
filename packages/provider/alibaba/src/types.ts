@@ -117,6 +117,9 @@ export type {
   AlibabaMultimodalGenerationOutput,
   AlibabaMultimodalGenerationUsage,
   AlibabaMultimodalGenerationResponse,
+  // Speech recognition (Qwen-Audio-ASR) on the multimodal route
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrResponse,
   // Video task response
   AlibabaVideoSynthesisSubmitOutput,
   AlibabaVideoSynthesisSubmitResponse,
@@ -190,6 +193,8 @@ import type {
   AlibabaImageGenerationSubmitResponse,
   AlibabaMultimodalGenerationRequest,
   AlibabaMultimodalGenerationResponse,
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrResponse,
   AlibabaModelListResponse,
   AlibabaTaskStatusResponse,
   AlibabaUploadPolicyResponse,
@@ -232,11 +237,39 @@ export interface AlibabaImageGenerationMethod {
   schema: ApicitySchema<AlibabaImageGenerationRequest>;
 }
 
+/** `T` when its `model` is `any` (as in `JSON.parse(...)`), else `never`. */
+type UntypedModelRequest<T extends { model: unknown }> = 0 extends 1 &
+  T["model"]
+  ? T
+  : never;
+
+/**
+ * One URL, two families: Qwen-Audio-ASR transcribes speech, the Qwen image
+ * models generate and edit images, and their responses share no field but
+ * `request_id` and `usage`.
+ *
+ * The order matters. An untyped request matches every signature, so the first
+ * one keeps giving it the image response it always had. The image signature
+ * stays last because `ReturnType` and `Parameters` read the last one.
+ */
 export interface AlibabaMultimodalGenerationMethod {
+  <T extends { model: unknown }>(
+    req: UntypedModelRequest<T>,
+    signal?: AbortSignal
+  ): Promise<AlibabaMultimodalGenerationResponse>;
+  (
+    req: AlibabaQwenAudioAsrRequest,
+    signal?: AbortSignal
+  ): Promise<AlibabaQwenAudioAsrResponse>;
   (
     req: AlibabaMultimodalGenerationRequest,
     signal?: AbortSignal
   ): Promise<AlibabaMultimodalGenerationResponse>;
+  /**
+   * Accepts both families. It is typed as the image request, so that its
+   * result can still be passed to the method; parse a speech request with
+   * `AlibabaQwenAudioAsrRequestSchema` to get the speech type.
+   */
   schema: ApicitySchema<AlibabaMultimodalGenerationRequest>;
 }
 

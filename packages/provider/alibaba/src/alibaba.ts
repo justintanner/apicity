@@ -1,4 +1,5 @@
 import {
+  ApicitySchema,
   AlibabaOptions,
   AlibabaChatRequest,
   AlibabaChatResponse,
@@ -13,6 +14,8 @@ import {
   AlibabaImageGenerationSubmitResponse,
   AlibabaMultimodalGenerationRequest,
   AlibabaMultimodalGenerationResponse,
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrResponse,
   AlibabaUploadPolicyParams,
   AlibabaUploadPolicyResponse,
   AlibabaInferenceConnection,
@@ -28,7 +31,7 @@ import {
   AlibabaChatRequestSchema,
   AlibabaVideoSynthesisRequestSchema,
   AlibabaImageGenerationRequestSchema,
-  AlibabaMultimodalGenerationRequestSchema,
+  AlibabaMultimodalGenerationEndpointSchema,
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaRealtimeParamsSchema,
   AlibabaSpeechSynthesizerRequestSchema,
@@ -277,11 +280,20 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
           // POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation
           // Docs: https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit
           generation: Object.assign(
+            // The response follows the model: AlibabaMultimodalGenerationMethod
+            // types each family, and the intersection satisfies all of them.
             async (
-              req: AlibabaMultimodalGenerationRequest,
+              req:
+                | AlibabaMultimodalGenerationRequest
+                | AlibabaQwenAudioAsrRequest,
               signal?: AbortSignal
-            ): Promise<AlibabaMultimodalGenerationResponse> => {
-              return makeRequest<AlibabaMultimodalGenerationResponse>(
+            ): Promise<
+              AlibabaMultimodalGenerationResponse & AlibabaQwenAudioAsrResponse
+            > => {
+              return makeRequest<
+                AlibabaMultimodalGenerationResponse &
+                  AlibabaQwenAudioAsrResponse
+              >(
                 "/services/aigc/multimodal-generation/generation",
                 req,
                 signal,
@@ -289,7 +301,8 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
               );
             },
             {
-              schema: AlibabaMultimodalGenerationRequestSchema,
+              schema:
+                AlibabaMultimodalGenerationEndpointSchema as ApicitySchema<AlibabaMultimodalGenerationRequest>,
             }
           ),
         },

@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Transcribe audio files with `qwen-audio-4-asr` on `api.v1.services.aigc.multimodalGeneration.generation`. The method has a separate signature for the speech request, `AlibabaQwenAudioAsrRequest`, which returns `AlibabaQwenAudioAsrResponse` with `text`, `sentence`, `sentences` and `usage.duration` at the top level. Image calls keep their request type, their response type and `AlibabaMultimodalGenerationRequestSchema`. The method's `.schema` now accepts both families and is still typed as the image request; parse a speech request with `AlibabaQwenAudioAsrRequestSchema`. Streaming output (`X-DashScope-SSE`) is not supported (ac-0wv0ph).
+
 - `AlibabaSpeechSynthesizerInputSchema` adds the optional boolean `enable_llm_tn` (defaults upstream to `true`, using an LLM to read numbers and units in context at higher first-chunk latency; `false` disables LLM-based text normalization). The schema applies no model check or client-side default (ac-pd9nza).
 
 - Stream speech to `qwen-audio-4-asr-streaming` on `ws.apiWs.v1.inference` at the source sample rate. Update context with `continue-task`, request live previews, and read the detected language on final sentences. The server reports cumulative audio seconds in `payload.usage.duration` (ac-lfvdv6).

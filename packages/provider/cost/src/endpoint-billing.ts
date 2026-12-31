@@ -1515,10 +1515,21 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-11-04",
       },
     },
-    [
-      "POST api.v1.services.aigc.imageGeneration.generation",
-      "POST api.v1.services.aigc.multimodalGeneration.generation",
-    ]
+    ["POST api.v1.services.aigc.imageGeneration.generation"]
+  ),
+  ...rows(
+    "alibaba",
+    {
+      kind: "metered",
+      unit: "images or seconds",
+      reason:
+        "Qwen image models bill output images (usage.image_count). qwen-audio-4-asr bills the seconds of input audio, silence included (usage.duration); context, hot words and output are free",
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST api.v1.services.aigc.multimodalGeneration.generation"]
   ),
   ...rows(
     "alibaba",

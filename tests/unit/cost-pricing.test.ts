@@ -1138,7 +1138,7 @@ describe("PRICING data", () => {
     expect(missing.warnings).not.toEqual([]);
   });
 
-  it("alibaba prices qwen-audio-3.1-tts-plus per input character at International rates, counting a Chinese character as 2", () => {
+  it("alibaba prices qwen-audio-3.1-tts-plus per input character in the International and Beijing scopes, counting a Chinese character as 2", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-tts-plus"]).toMatchObject({
       kind: "perUnit",
       unit: "characters",
@@ -1147,14 +1147,17 @@ describe("PRICING data", () => {
     });
 
     const intlBase = "https://dashscope-intl.aliyuncs.com/api/v1";
-    const estimate = (input: Record<string, unknown>) =>
+    const estimate = (input: Record<string, unknown>, baseURL?: string) =>
       computeEstimate({
         provider: "alibaba",
-        baseURL: intlBase,
+        ...(baseURL === undefined ? {} : { baseURL }),
         payload: { model: "qwen-audio-3.1-tts-plus", input },
       });
 
-    const hello = estimate({ text: "Hello.", voice: "longanhuan_v3.1" });
+    const hello = estimate(
+      { text: "Hello.", voice: "longanhuan_v3.1" },
+      intlBase
+    );
     expect(hello.usd).toBeCloseTo(0.00018, 10);
     expect(hello.breakdown).toEqual({
       units: 6,
@@ -1163,31 +1166,109 @@ describe("PRICING data", () => {
     });
     expect(hello.warnings).toEqual([]);
 
+    // 21 Latin characters: $0.2 / 10,000 on default host (Beijing) = 0.00042 USD,
+    // $0.3 / 10,000 on Singapore host (International) = 0.00063 USD.
+    const twentyOne = "Hello from Apicity...";
+    expect(twentyOne).toHaveLength(21);
+
+    const beijing = estimate({ text: twentyOne, voice: "longanhuan_v3.1" });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.usd).toBeCloseTo(0.00042, 12);
+    expect(beijing.breakdown).toEqual({
+      units: 21,
+      unit: "characters",
+      perUnitUsd: 0.00002,
+    });
+
+    const singapore = estimate(
+      { text: twentyOne, voice: "longanhuan_v3.1" },
+      intlBase
+    );
+    expect(singapore.warnings).toEqual([]);
+    expect(singapore.usd).toBeCloseTo(0.00063, 12);
+    expect(singapore.breakdown).toEqual({
+      units: 21,
+      unit: "characters",
+      perUnitUsd: 0.00003,
+    });
+
     // The pricing page's own example: two Chinese characters and a period
     // count as 5 characters (2+2+1).
     expect(
+      estimate({ text: "你好。", voice: "longanhuan_v3.1" }, intlBase).breakdown
+    ).toMatchObject({ units: 5, perUnitUsd: 0.00003 });
+    expect(
       estimate({ text: "你好。", voice: "longanhuan_v3.1" }).breakdown
-    ).toMatchObject({ units: 5 });
+    ).toMatchObject({ units: 5, perUnitUsd: 0.00002 });
 
     // SSML tags are not counted when enable_ssml is set.
     expect(
-      estimate({
-        text: '<speak>Hi<break time="1s"/>.</speak>',
-        voice: "longanhuan_v3.1",
-        enable_ssml: true,
-      }).breakdown
+      estimate(
+        {
+          text: '<speak>Hi<break time="1s"/>.</speak>',
+          voice: "longanhuan_v3.1",
+          enable_ssml: true,
+        },
+        intlBase
+      ).breakdown
     ).toMatchObject({ units: 3 });
 
-    const mainland = computeEstimate({
+    // No EU row is published for this model.
+    const eu = computeEstimate({
       provider: "alibaba",
+      baseURL: "https://ws.eu-central-1.maas.aliyuncs.com/api/v1",
       payload: {
         model: "qwen-audio-3.1-tts-plus",
-        input: { text: "Hello.", voice: "longanhuan_v3.1" },
+        input: { text: twentyOne, voice: "longanhuan_v3.1" },
+      },
+      costHints: { alibabaDeploymentScope: "EU" },
+    });
+    expect(eu.usd).toBe(0);
+    expect(eu.warnings).toEqual([
+      "alibaba 'qwen-audio-3.1-tts-plus': no bundled media rate for scope 'EU'",
+    ]);
+
+    // usage.characters on the default Beijing host derives the Beijing charge.
+    const actual = extractActual({
+      provider: "alibaba",
+      method: "POST",
+      url: "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+      status: 200,
+      requestBody: {
+        model: "qwen-audio-3.1-tts-plus",
+        input: { text: twentyOne, voice: "longanhuan_v3.1" },
+      },
+      responseHeaders: {},
+      responseBody: {
+        output: {
+          finish_reason: "stop",
+          audio: { url: "https://example/a.wav" },
+        },
+        usage: {
+          characters: 21,
+          input_tokens: 5,
+          output_tokens: 20,
+          total_tokens: 25,
+        },
+        request_id: "req-1",
       },
     });
-    expect(mainland.usd).toBe(0);
-    expect(mainland.warnings).toEqual([
-      "alibaba 'qwen-audio-3.1-tts-plus': no bundled media rate for scope 'Chinese mainland'",
+    expect(actual.warnings).toEqual([]);
+    expect(actual.basis).toBe("derived");
+    expect(actual.derivedUsd).toBeCloseTo(0.00042, 12);
+
+    // Media models without a bundled Beijing rate still fail closed on the
+    // default host.
+    const unbundledMainland = computeEstimate({
+      provider: "alibaba",
+      payload: {
+        model: "qwen-image-2.0",
+        input: { prompt: "a cat" },
+      },
+    });
+    expect(unbundledMainland.usd).toBe(0);
+    expect(unbundledMainland.warnings).toEqual([
+      "alibaba 'qwen-image-2.0': no bundled media rate for scope 'Chinese mainland'",
     ]);
   });
 

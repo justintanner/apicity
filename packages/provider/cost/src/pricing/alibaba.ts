@@ -61,6 +61,8 @@ export const ALIBABA_SCOPED_MEDIA_RATES: Readonly<
   "qwen-audio-4-asr-streaming": { "Chinese mainland": { "": 0.000035 } },
   // China (Beijing): $0.197866 per 10,000 input characters.
   "qwen-audio-4-tts": { "Chinese mainland": { "": 0.0000197866 } },
+  // China (Beijing): $0.2 per 10,000 input characters (read 2026-12-31).
+  "qwen-audio-3.1-tts-plus": { "Chinese mainland": { "": 0.00002 } },
 };
 
 // Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
@@ -611,7 +613,8 @@ export const alibaba: Record<string, ModelPricing> = {
   // /api/v1/services/audio/tts/SpeechSynthesizer, International (Singapore)
   // list rate of $0.3 per 10,000 input characters; output audio is not billed
   // and the response states the billed count in `usage.characters`. China
-  // (Beijing) lists $0.2 per 10,000 characters.
+  // (Beijing) lists $0.2 per 10,000 characters, bundled in
+  // ALIBABA_SCOPED_MEDIA_RATES.
   "qwen-audio-3.1-tts-plus": {
     kind: "perUnit",
     unit: "characters",

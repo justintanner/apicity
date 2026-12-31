@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `AlibabaSpeechSynthesizerInputSchema` adds the optional boolean `enable_llm_tn` (defaults upstream to `true`, using an LLM to read numbers and units in context at higher first-chunk latency; `false` disables LLM-based text normalization). The schema applies no model check or client-side default (ac-pd9nza).
+
 - Stream speech to `qwen-audio-4-asr-streaming` on `ws.apiWs.v1.inference` at the source sample rate. Update context with `continue-task`, request live previews, and read the detected language on final sentences. The server reports cumulative audio seconds in `payload.usage.duration` (ac-lfvdv6).
 
 - `api.v1.services.audio.tts.speechSynthesizer` lists `qwen-audio-4-tts`. Pass a system voice such as `longanhuan_v4`, or a voice cloned with `api.v1.services.audio.tts.customization` and `target_model: "qwen-audio-4-tts"`. `AlibabaSpeechSynthesizerInputSchema` gains four optional fields that apply to this model only: `speaker_timbre` and `speaker_prosody` (cloned voice ids), `speech_mode` (`prosody` or `similarity`, exported as `AlibabaSpeechSynthesizerSpeechMode`) and `duration` (0 to 60 s). The schema does not check them against `model` (ac-m1utoz).

@@ -561,6 +561,17 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "alibaba.qwenImage3p5.edit",
+    },
+    tier: "expensive",
+    rationale:
+      "Image editing lists at $0.008 per input image (1–10 images) plus $0.012 (<= 2,250,000 px) or $0.024 (> 2,250,000 px) per output image (1–6 outputs), up to $0.224 per call",
+  },
+
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "bytedance.seedream.v5p5.textToImage",
     },
     tier: "expensive",

@@ -2142,7 +2142,7 @@ describe("frontier image snapshots", () => {
     });
   });
 
-  it("maps Qwen-Image-3.5 to WaveSpeed for text-to-image and image editing", () => {
+  it("maps Qwen-Image-3.5 to WaveSpeed for text-to-image and to fal and WaveSpeed for image editing", () => {
     expect(frontier("t2i")).toContainEqual(
       expect.objectContaining({
         rank: 8,
@@ -2167,6 +2167,19 @@ describe("frontier image snapshots", () => {
       expect.objectContaining({
         rank: 5,
         model: "Qwen-Image-3.5",
+        provider: "fal",
+        dotPath: "alibaba.qwenImage3p5.edit",
+        price: expect.objectContaining({
+          unit: "images",
+          min: 0.012,
+          max: 0.024,
+        }),
+      })
+    );
+    expect(frontier("i2i")).toContainEqual(
+      expect.objectContaining({
+        rank: 5,
+        model: "Qwen-Image-3.5",
         provider: "wavespeed",
         dotPath: "api.v3.alibaba.qwenImage3p5.edit",
         price: expect.objectContaining({
@@ -2177,6 +2190,11 @@ describe("frontier image snapshots", () => {
       })
     );
     expect(i2i.endpointMap["Qwen-Image-3.5"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "alibaba.qwenImage3p5.edit",
+        pricingKey: "alibaba/qwen-image-3.5/edit",
+      },
       {
         provider: "wavespeed",
         dotPath: "api.v3.alibaba.qwenImage3p5.edit",
@@ -5112,6 +5130,7 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("kie `pixverse-v7/image-to-video`");
     expect(doc).toContain("fal `geminiOmniFlash.v1p1.edit`");
     expect(doc).toContain("Qwen-Image-3.5");
+    expect(doc).toContain("fal `alibaba.qwenImage3p5.edit`");
     expect(doc).toContain(
       "wavespeed `api.v3.alibaba.qwenImage3p5.textToImage`"
     );

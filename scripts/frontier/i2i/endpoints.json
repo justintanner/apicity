@@ -114,6 +114,11 @@
   ],
   "Qwen-Image-3.5": [
     {
+      "provider": "fal",
+      "dotPath": "alibaba.qwenImage3p5.edit",
+      "pricingKey": "alibaba/qwen-image-3.5/edit"
+    },
+    {
       "provider": "wavespeed",
       "dotPath": "api.v3.alibaba.qwenImage3p5.edit",
       "pricingKey": "alibaba/qwen-image-3.5/edit"

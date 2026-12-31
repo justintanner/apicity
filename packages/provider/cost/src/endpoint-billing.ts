@@ -3632,6 +3632,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "images",
       source: {
+        url: "https://fal.ai/models/alibaba/qwen-image-3.5/edit",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST alibaba.qwenImage3p5.edit"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
         url: "https://fal.ai/models/krea/v3/edit",
         asOf: "2026-12-18",
       },

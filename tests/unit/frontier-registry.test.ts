@@ -233,22 +233,22 @@ const I2V_UNMAPPED = ["Utopai X"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Qwen-Audio-4-TTS", "Alibaba", 1370],
-  [2, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1365],
-  [3, "Mistral Voxtral 3.1 TTS", "Mistral", 1348],
+  [2, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1366],
+  [3, "Mistral Voxtral 3.1 TTS", "Mistral", 1346],
   [4, "Fish Audio S3 Pro", "Fish Audio", 1345],
   [5, "Eleven v4 Turbo", "ElevenLabs", 1344],
   [6, "Eleven v4", "ElevenLabs", 1343],
   [7, "Gradium TTS", "Gradium", 1324],
-  [8, "StepAudio 3 TTS", "StepFun", 1311],
+  [8, "StepAudio 3 TTS", "StepFun", 1309],
   [9, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1309],
-  [10, "Simba 3.5", "SpeechifyAI", 1302],
+  [10, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1300],
 ];
 const TTS_UNMAPPED = [
   "Mistral Voxtral 3.1 TTS",
   "Gradium TTS",
   "StepAudio 3 TTS",
   "MOSS-TTS-2.0-Pro-Preview",
-  "Simba 3.5",
+  "Lightning V3.1 Pro (Oct 2026)",
 ];
 
 const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
@@ -305,18 +305,19 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
 const MUSIC_INSTRUMENTAL_UNMAPPED: string[] = [];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Seed ASR 2.5", "ByteDance Seed", 1.59],
-  [2, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
-  [3, "Scribe v3", "ElevenLabs", 1.87],
-  [4, "MAI-Transcribe-2.5", "Microsoft AI", 1.88],
-  [5, "Xing Audio ASR", "China Telecom AI", 1.93],
-  [6, "Mistral Voxtral Small Transcribe 3.1", "Mistral", 1.96],
-  [7, "MAI-Transcribe-2", "Microsoft AI", 1.97],
-  [8, "Zoom Scribe V2.1 Pro", "Zoom", 1.98],
-  [9, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
-  [10, "Scribe v2", "ElevenLabs", 2.11],
+  [1, "Qwen-Audio-4-ASR", "Alibaba", 1.58],
+  [2, "Seed ASR 2.5", "ByteDance Seed", 1.59],
+  [3, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
+  [4, "Scribe v3", "ElevenLabs", 1.87],
+  [5, "MAI-Transcribe-2.5", "Microsoft AI", 1.88],
+  [6, "Xing Audio ASR", "China Telecom AI", 1.93],
+  [7, "Mistral Voxtral Small Transcribe 3.1", "Mistral", 1.96],
+  [8, "MAI-Transcribe-2", "Microsoft AI", 1.97],
+  [9, "Zoom Scribe V2.1 Pro", "Zoom", 1.98],
+  [10, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
 ];
 const STT_UNMAPPED = [
+  "Qwen-Audio-4-ASR",
   "Seed ASR 2.5",
   "MAI-Transcribe-2.5",
   "Xing Audio ASR",
@@ -355,17 +356,18 @@ const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Gemini Live Duplex 1 (Medium)", "Google", 90.9],
   [2, "Phonic 1.1 (High)", "Phonic", 90.2],
   [3, "Gemini Live 1 (High)", "Google", 89.6],
-  [4, "GPT-Live-1.2 (Astra, high)", "OpenAI", 88.3],
-  [5, "Muse Realtime Voice", "Meta", 86.6],
-  [6, "Grok Voice 3.0", "SpaceXAI", 85.5],
-  [7, "Realtime1-Mini", "Fish Audio", 84.9],
-  [8, "Eleven Realtime v1 Max", "ElevenLabs", 80.2],
-  [9, "Qwen Audio 3.0 Realtime Plus", "Alibaba Cloud", 75.5],
+  [4, "Qwen Audio 4 Live (alpha)", "Alibaba Cloud", 88.9],
+  [5, "GPT-Live-1.2 (Astra, high)", "OpenAI", 88.3],
+  [6, "Muse Realtime Voice", "Meta", 86.6],
+  [7, "Grok Voice 3.0", "SpaceXAI", 85.5],
+  [8, "Realtime1-Mini", "Fish Audio", 84.9],
+  [9, "Eleven Realtime v1 Max", "ElevenLabs", 80.2],
 ];
 const S2S_UNMAPPED = [
   "Gemini Live Duplex 1 (Medium)",
   "Phonic 1.1 (High)",
   "Gemini Live 1 (High)",
+  "Qwen Audio 4 Live (alpha)",
   "Muse Realtime Voice",
   "Realtime1-Mini",
 ];
@@ -2686,7 +2688,7 @@ describe("frontier speech snapshots", () => {
 
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(tts.snapshot.capturedOn).toBe("2026-12-29");
+    expect(tts.snapshot.capturedOn).toBe("2026-12-31");
     expect(ttsClone.snapshot.capturedOn).toBe("2026-12-29");
     expect(
       tts.snapshot.entries.map((entry) => [
@@ -2934,7 +2936,8 @@ describe("frontier speech snapshots", () => {
     expect(tts.endpointMap["Fish Audio Drama 3"]).toBeUndefined();
     expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toBeUndefined();
     expect(tts.endpointMap["Sonic 3.6"]).toBeUndefined();
-    expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toBeUndefined();
+    expect(tts.endpointMap["Simba 3.5"]).toBeUndefined();
+    expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toEqual([]);
     expect(tts.endpointMap["Gradium TTS"]).toEqual([]);
 
     expect(ttsClone.endpointMap["HeyGen Voice"]).toEqual([
@@ -3827,9 +3830,9 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
 
   it("pins the stt, stt-streaming, and s2s top-10 snapshots, score directions, and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(stt.snapshot.capturedOn).toBe("2026-12-25");
+    expect(stt.snapshot.capturedOn).toBe("2026-12-31");
     expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-23");
-    expect(s2s.snapshot.capturedOn).toBe("2026-12-24");
+    expect(s2s.snapshot.capturedOn).toBe("2026-12-31");
     expect(stt.snapshot.leaderboardId).toBe("AA-WER v2.2");
     expect(sttStreaming.snapshot.leaderboardId).toBe("AA-WER Streaming");
     expect(s2s.snapshot.leaderboardId).toBe("AA-Speech-to-Speech Index v2");
@@ -3971,7 +3974,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ]);
   });
 
-  it("maps Scribe v3 and Scribe v2 on stt and rejects unlisted scribe alias ids", () => {
+  it("maps Scribe v3 on stt, keeps Scribe v2 endpoints resolvable after leaving stt, and rejects unlisted scribe alias ids", () => {
     expect([...ELEVENLABS_STT_MODELS]).toEqual([
       "scribe_v1",
       "scribe_v2",
@@ -4004,18 +4007,31 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       '"Scribe v3"[0] elevenlabs v1.speechToText model scribe_v4 is not in the elevenlabs stt model registry',
     ]);
 
-    expect(stt.endpointMap["Scribe v2"]).toEqual([
-      {
-        provider: "elevenlabs",
-        dotPath: "v1.speechToText",
-        modelId: "scribe_v2",
-      },
-      {
-        provider: "fal",
-        dotPath: "falAi.elevenlabs.speechToText.scribeV2",
-        pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
-      },
-    ]);
+    // Qwen-Audio-4-ASR entered stt at #1 on 2026-12-31 unmapped, pushing
+    // Scribe v2 off the top 10; Scribe v2's ElevenLabs and fal endpoints and
+    // pricing still ship and remain valid in the stt registry.
+    expect(stt.endpointMap["Qwen-Audio-4-ASR"]).toEqual([]);
+    expect(stt.endpointMap["Scribe v2"]).toBeUndefined();
+    expect(
+      resolutionProblems(
+        "stt",
+        {
+          "Scribe v3": [
+            {
+              provider: "elevenlabs",
+              dotPath: "v1.speechToText",
+              modelId: "scribe_v2",
+            },
+            {
+              provider: "fal",
+              dotPath: "falAi.elevenlabs.speechToText.scribeV2",
+              pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([]);
     expect(stt.endpointMap["Scribe v3"]).toEqual([
       {
         provider: "elevenlabs",
@@ -4316,16 +4332,20 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       '"Gemini 3.8 Live"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-4-live is not in the google s2s model registry',
     ]);
 
-    const [qwenRealtime] = s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"];
-    expect(s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"]).toHaveLength(1);
-    expect(qwenRealtime).toMatchObject({
+    // Qwen Audio 4 Live (alpha) entered s2s at #4 on 2026-12-31 unmapped,
+    // pushing Qwen Audio 3.0 Realtime Plus off the board; its Alibaba
+    // Realtime endpoint and pricing still ship, and the s2s registry still
+    // accepts qwen-audio-3.0-realtime-plus while refusing speech synthesizers
+    // and unlisted ids.
+    expect(s2s.endpointMap["Qwen Audio 4 Live (alpha)"]).toEqual([]);
+    expect(s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"]).toBeUndefined();
+    const qwenRealtime = {
       provider: "alibaba",
       dotPath: "apiWs.v1.realtime",
       modelId: "qwen-audio-3.0-realtime-plus",
       transport: "websocket",
-    });
-    expect(qwenRealtime.note).toContain("connectAlibabaRealtime");
-    expect(qwenRealtime.note).toContain("response.done");
+      note: 'WebSocket-only: open the session with connectAlibabaRealtime from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.realtime) with params { model: "qwen-audio-3.0-realtime-plus" }, and read usage from response.done.',
+    };
     expect(PRICING.alibaba["qwen-audio-3.0-realtime-plus"]).toMatchObject({
       kind: "tokens",
       modalityRates: { audio: { input: 5.501, output: 20.628 } },
@@ -4333,8 +4353,15 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     // A speech synthesizer does not hold a conversation, and an unlisted
     // version in the family grammar is not evidence that DashScope serves it.
     const qwenRealtimeEntry = (modelId: string) => ({
-      "Qwen Audio 3.0 Realtime Plus": [{ ...qwenRealtime, modelId }],
+      "Qwen Audio 4 Live (alpha)": [{ ...qwenRealtime, modelId }],
     });
+    expect(
+      resolutionProblems(
+        "s2s",
+        qwenRealtimeEntry("qwen-audio-3.0-realtime-plus"),
+        ctx
+      )
+    ).toEqual([]);
     for (const modelId of [
       "qwen-audio-3.1-tts-plus",
       "qwen-audio-4.0-realtime-plus",
@@ -4342,7 +4369,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       expect(
         resolutionProblems("s2s", qwenRealtimeEntry(modelId), ctx)
       ).toEqual([
-        `"Qwen Audio 3.0 Realtime Plus"[0] alibaba apiWs.v1.realtime model ${modelId} is not in the alibaba s2s model registry`,
+        `"Qwen Audio 4 Live (alpha)"[0] alibaba apiWs.v1.realtime model ${modelId} is not in the alibaba s2s model registry`,
       ]);
     }
     expect(
@@ -4609,9 +4636,9 @@ describe("frontier generated registry", () => {
     }
     // WER and index boards carry score only, with elo absent.
     const expectedNonEloCapturedOn = {
-      stt: "2026-12-25",
+      stt: "2026-12-31",
       "stt-streaming": "2026-12-23",
-      s2s: "2026-12-24",
+      s2s: "2026-12-31",
     } as const;
     for (const type of ["stt", "stt-streaming", "s2s"] as const) {
       const { snapshot } = frontierFiles(type);
@@ -4626,7 +4653,7 @@ describe("frontier generated registry", () => {
     expect(frontier("stt")).toMatchObject([
       {
         type: "stt",
-        rank: 2,
+        rank: 3,
         model: "Fun-Realtime-ASR-preview",
         score: 1.67,
         provider: "alibaba",
@@ -4636,7 +4663,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 3,
+        rank: 4,
         model: "Scribe v3",
         score: 1.87,
         provider: "elevenlabs",
@@ -4645,7 +4672,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 3,
+        rank: 4,
         model: "Scribe v3",
         score: 1.87,
         provider: "wavespeed",
@@ -4653,28 +4680,11 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 7,
+        rank: 8,
         model: "MAI-Transcribe-2",
         score: 1.97,
         provider: "fal",
         dotPath: "microsoft.maiTranscribe2.speechToText",
-      },
-      {
-        type: "stt",
-        rank: 10,
-        model: "Scribe v2",
-        score: 2.11,
-        provider: "elevenlabs",
-        dotPath: "v1.speechToText",
-        modelId: "scribe_v2",
-      },
-      {
-        type: "stt",
-        rank: 10,
-        model: "Scribe v2",
-        score: 2.11,
-        provider: "fal",
-        dotPath: "falAi.elevenlabs.speechToText.scribeV2",
       },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([
@@ -4773,7 +4783,7 @@ describe("frontier generated registry", () => {
     expect(frontier("s2s")).toMatchObject([
       {
         type: "s2s",
-        rank: 4,
+        rank: 5,
         model: "GPT-Live-1.2 (Astra, high)",
         score: 88.3,
         provider: "openai",
@@ -4790,7 +4800,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "s2s",
-        rank: 6,
+        rank: 7,
         model: "Grok Voice 3.0",
         score: 85.5,
         provider: "xai",
@@ -4807,7 +4817,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "s2s",
-        rank: 6,
+        rank: 7,
         model: "Grok Voice 3.0",
         score: 85.5,
         provider: "fal",
@@ -4816,7 +4826,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "s2s",
-        rank: 8,
+        rank: 9,
         model: "Eleven Realtime v1 Max",
         score: 80.2,
         provider: "elevenlabs",
@@ -4830,17 +4840,6 @@ describe("frontier generated registry", () => {
           asOf: "2026-12-11",
           url: "https://elevenlabs.io/pricing/api",
         },
-      },
-      {
-        type: "s2s",
-        rank: 9,
-        model: "Qwen Audio 3.0 Realtime Plus",
-        score: 75.5,
-        provider: "alibaba",
-        dotPath: "apiWs.v1.realtime",
-        modelId: "qwen-audio-3.0-realtime-plus",
-        transport: "websocket",
-        price: null,
       },
     ]);
     expect(frontierType("asr")).toBe("stt");
@@ -4864,7 +4863,7 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("leaderboard\nexists.");
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-24");
     expect(doc).toContain("text-to-image),\ncaptured 2026-12-30");
-    expect(doc).toContain("editing),\ncaptured 2026-12-30");
+    expect(doc).toContain("editing),\ncaptured 2026-12-31");
     expect(doc).toContain("text-to-video),\ncaptured 2026-12-30");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-24");
     expect(doc).toContain("not yet in apicity");
@@ -4886,7 +4885,7 @@ describe("frontier generated registry", () => {
       doc.indexOf("## text-to-speech (`tts`)")
     );
     expect(sttSection).toContain(
-      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-25"
+      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-31"
     );
     expect(sttSection).toContain(
       "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),\ncaptured 2026-12-23"
@@ -4895,22 +4894,25 @@ describe("frontier generated registry", () => {
       /\| Rank \| Model +\| Creator +\| WER \(%\) \| Price +\| apicity endpoints +\|/
     );
     expect(sttSection).toMatch(
-      /\| 1 +\| Seed ASR 2\.5 +\| ByteDance Seed +\| 1\.59% +\| - +\| not yet in apicity +\|/
+      /\| 1 +\| Qwen-Audio-4-ASR +\| Alibaba +\| 1\.58% +\| - +\| not yet in apicity +\|/
+    );
+    expect(sttSection).toMatch(
+      /\| 2 +\| Seed ASR 2\.5 +\| ByteDance Seed +\| 1\.59% +\| - +\| not yet in apicity +\|/
     );
     expect(sttSection).not.toContain("Gemini Transcribe 1");
+    expect(sttSection).not.toContain("Scribe v2");
+    expect(sttSection).not.toContain("2.11%");
     expect(sttSection).toContain("1.67%");
     expect(sttSection).toContain("1.96%");
     expect(sttSection).toContain("1.98%");
-    expect(sttSection).toContain("2.11%");
-    expect(sttSection).toContain("elevenlabs `scribe_v2`");
+    expect(sttSection).not.toContain("elevenlabs `scribe_v2`");
     expect(sttSection).toContain("elevenlabs `scribe_v3`");
     expect(sttSection).toContain("wavespeed `api.v3.elevenlabs.scribeV3`");
-    expect(sttSection).toContain(
+    expect(sttSection).not.toContain(
       "fal `falAi.elevenlabs.speechToText.scribeV2`"
     );
     expect(sttSection).toContain("0.0000555556 USD/s");
     expect(sttSection).toContain("0.0001666667-0.0002 USD/s");
-    expect(sttSection).toContain("0.0001333333-0.0001733333 USD/s");
     expect(sttSection).toContain("1.87%");
     expect(sttSection).toContain("Qwen-Audio-4-ASR-Streaming-Preview");
     expect(sttSection).toContain("alibaba `qwen-audio-4-asr-streaming`");
@@ -4924,15 +4926,18 @@ describe("frontier generated registry", () => {
       doc.indexOf("## music-generation-vocal (`music-vocal`)")
     );
     expect(s2sSection).toContain(
-      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-24"
+      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-31"
     );
     expect(s2sSection).toMatch(
       /\| Rank \| Model +\| Creator +\| Index \| Price +\| apicity endpoints +\|/
     );
     expect(s2sSection).toContain("90.9");
+    expect(s2sSection).toContain("88.9");
+    expect(s2sSection).toContain("Qwen Audio 4 Live (alpha)");
     expect(s2sSection).toContain("88.3");
     expect(s2sSection).toContain("85.5");
-    expect(s2sSection).toContain("75.5");
+    expect(s2sSection).not.toContain("75.5");
+    expect(s2sSection).not.toContain("Qwen Audio 3.0 Realtime Plus");
     expect(s2sSection).toContain(
       "[openai `gpt-live-1.2`](../packages/provider/openai/README.md#live) (WebSocket)"
     );
@@ -4947,13 +4952,18 @@ describe("frontier generated registry", () => {
       doc.indexOf("## text-to-speech (`tts`)"),
       doc.indexOf("## speech-to-speech (`s2s`)")
     );
+    const ttsOnlySection = ttsSection.slice(
+      0,
+      ttsSection.indexOf("## text-to-speech-controlled-voice (`tts-clone`)")
+    );
     expect(ttsSection).not.toContain("no data yet");
-    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-29");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-31");
     expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-29");
     expect(ttsSection).toContain("Qwen-Audio-4-TTS");
     expect(ttsSection).toContain("Gradium TTS");
     expect(ttsSection).not.toContain("Sonic 3.6");
-    expect(ttsSection).not.toContain("Lightning V3.1 Pro (Oct 2026)");
+    expect(ttsOnlySection).toContain("Lightning V3.1 Pro (Oct 2026)");
+    expect(ttsOnlySection).not.toContain("Simba 3.5");
     expect(ttsSection).not.toContain("QwenAudio4-TTS-Preview");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");

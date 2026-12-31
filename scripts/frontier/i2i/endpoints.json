@@ -48,38 +48,6 @@
       "modelId": "gpt-image-2.6-sunburst"
     }
   ],
-  "GPT Image 2.6 Flare (max)": [
-    {
-      "provider": "fal",
-      "dotPath": "openai.gptImage2p6.flare.edit",
-      "pricingKey": "openai/gpt-image-2.6/flare/edit"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "gpt-image-2-6/flare-image-to-image"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "GPT-Image-2.6-Flare"
-    },
-    {
-      "provider": "openai",
-      "dotPath": "v1.images.edits",
-      "modelId": "gpt-image-2.6-flare"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.openai.gptImage2p6Flare.edit",
-      "pricingKey": "openai/gpt-image-2.6-flare/edit"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.openai.images.edits",
-      "modelId": "gpt-image-2.6-flare"
-    }
-  ],
   "GPT Image 2.5 Sunburst (max)": [
     {
       "provider": "fal",
@@ -110,6 +78,38 @@
       "provider": "nunchux",
       "dotPath": "v2.openai.images.edits",
       "modelId": "gpt-image-2.5-sunburst"
+    }
+  ],
+  "GPT Image 2.6 Flare (max)": [
+    {
+      "provider": "fal",
+      "dotPath": "openai.gptImage2p6.flare.edit",
+      "pricingKey": "openai/gpt-image-2.6/flare/edit"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "gpt-image-2-6/flare-image-to-image"
+    },
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "GPT-Image-2.6-Flare"
+    },
+    {
+      "provider": "openai",
+      "dotPath": "v1.images.edits",
+      "modelId": "gpt-image-2.6-flare"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.openai.gptImage2p6Flare.edit",
+      "pricingKey": "openai/gpt-image-2.6-flare/edit"
+    },
+    {
+      "provider": "nunchux",
+      "dotPath": "v2.openai.images.edits",
+      "modelId": "gpt-image-2.6-flare"
     }
   ],
   "Qwen-Image-3.5": [
@@ -183,6 +183,23 @@
       "modelId": "nano-banana-3"
     }
   ],
+  "MAI-Image-2.7-Flash": [
+    {
+      "provider": "fal",
+      "dotPath": "microsoft.maiImage2p7.flash.edit",
+      "pricingKey": "microsoft/mai-image-2.7/flash/edit"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.microsoft.maiImage2p7Flash.edit",
+      "pricingKey": "microsoft/mai-image-2.7-flash/edit"
+    },
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "MAI-Image-2.7-Flash"
+    }
+  ],
   "Kling Image 4.0": [
     {
       "provider": "fal",
@@ -215,23 +232,6 @@
       "provider": "nunchux",
       "dotPath": "v2.klingai.imageGeneration.klingImage4p0",
       "pricingKey": "klingai/image-generation/kling-image-4.0"
-    }
-  ],
-  "MAI-Image-2.7-Flash": [
-    {
-      "provider": "fal",
-      "dotPath": "microsoft.maiImage2p7.flash.edit",
-      "pricingKey": "microsoft/mai-image-2.7/flash/edit"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.microsoft.maiImage2p7Flash.edit",
-      "pricingKey": "microsoft/mai-image-2.7-flash/edit"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MAI-Image-2.7-Flash"
     }
   ],
   "FLUX 3.1 Image (Quality)": [

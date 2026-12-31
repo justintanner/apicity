@@ -119,7 +119,7 @@ export const WaveSpeedAlibabaQwenAudio4TtsRequestSchema = z.strictObject({
     .multipleOf(0.1)
     .optional()
     .describe(
-      "Target duration in seconds. Omit or set to 0 for natural pacing."
+      "Target duration in 0.1-second steps, up to 60 seconds. Omit or set to 0 for natural pacing."
     ),
   speed: z
     .number()

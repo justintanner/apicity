@@ -898,6 +898,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.alibaba.qwenAudio4.tts",
+    },
+    tier: "expensive",
+    rationale:
+      "Text-to-speech lists at $0.035 per 1,000 billable characters ($0.000035–$0.700 across 1–20,000 characters, counting each Han character twice)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.alibaba.qwenImage3p5.edit",
     },
     tier: "expensive",

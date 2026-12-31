@@ -200,6 +200,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["meta/muse-image-2/text-to-image"]).toBe(
       MODEL_DISPLAY.machgen["Muse-Image-2.0"]
     );
+    expect(MODEL_SLUGS.wavespeed["alibaba/qwen-audio-4/tts"]).toBe(
+      MODEL_SLUGS.alibaba["qwen-audio-4-tts"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["alibaba/qwen-audio-4/tts"]).toBe(
+      MODEL_DISPLAY.alibaba["qwen-audio-4-tts"]
+    );
     expect(MODEL_SLUGS.wavespeed["alibaba/qwen-image-3.5/edit"]).toBe(
       "qwenimg3p5"
     );

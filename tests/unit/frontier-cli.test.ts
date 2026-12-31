@@ -929,6 +929,9 @@ describe("apicity frontier", () => {
       /^1\s+Qwen-Audio-4-TTS\s+1370\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-4-tts\s+0\.00002 USD\/character/m
     );
     expect(table).toMatch(
+      /^1\s+Qwen-Audio-4-TTS\s+1370\s+wavespeed\s+api\.v3\.alibaba\.qwenAudio4\.tts\s+-\s+0\.000035 USD\/character/m
+    );
+    expect(table).toMatch(
       /^2\s+Qwen-Audio-3\.1-TTS-Plus\s+1366\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
@@ -992,7 +995,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(13);
+    expect(envelope.data).toHaveLength(14);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-4-TTS",
       "Qwen-Audio-3.1-TTS-Plus",
@@ -1016,6 +1019,20 @@ describe("apicity frontier", () => {
           unit: "characters",
           min: 0.00002,
           max: 0.00002,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 1,
+        model: "Qwen-Audio-4-TTS",
+        elo: 1370,
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenAudio4.tts",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.000035,
+          max: 0.000035,
         }),
       })
     );

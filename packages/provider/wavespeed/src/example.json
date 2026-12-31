@@ -226,6 +226,14 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.qwenAudio4.tts": {
+    "source": "wavespeed/alibaba-qwen-audio-4-tts",
+    "payload": {
+      "text": "Welcome to Apicity."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.qwenImage3p5.edit": {
     "source": "wavespeed/alibaba-qwen-image-3-5-edit",
     "payload": {

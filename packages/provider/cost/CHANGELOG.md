@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `alibaba/qwen-audio-4/tts` at $0.035 per 1,000 billable characters of `text`. Each Han character counts twice and every other Unicode code point counts once, up to 20,000 billable characters ($0.70). The text-to-speech frontier lists WaveSpeed alongside Alibaba for `Qwen-Audio-4-TTS` (ac-q0pylt).
+
 - Price fal `alibaba/qwen-image-3.5/edit` (`POST alibaba.qwenImage3p5.edit`, slug `qwenimg3p5`, display `"Qwen Image 3.5 Edit"`, tier `expensive`) from the model card and pricing API ($0.004/unit) read 2026-12-31: $0.008 per input image (1–10) plus $0.012 per output image up to 2,250,000 pixels (1K) or $0.024 above that (2K) across 1–6 outputs ($0.020–$0.224); omitting `image_size` or passing `null` fails closed because the model selects output dimensions automatically. The `i2i` frontier now lists fal beside WaveSpeed for `Qwen-Image-3.5` at rank 5, and the recorded 2-image `portrait_4_3` call billed `x-fal-billable-units: 7`, $0.028 (ac-rz6fea).
 
 - Price Alibaba `qwen-audio-4-asr` (`POST api.v1.services.aigc.multimodalGeneration.generation`, slug `qwenaudio4asr`, display `Qwen Audio 4 ASR`) per second of input audio: $0.00003 in International (Singapore) and EU (Frankfurt), and $0.000028 in China (Beijing), the provider's default host (`asOf: "2026-12-31"`). Pass the length as `costHints.durationSeconds`; the response states the billed seconds in `usage.duration`, which `extractActual` reads. Context, hot words and output are free. The billing record of this endpoint now names both units, `images or seconds`. The `stt` frontier (4/10) now lists Alibaba for Qwen-Audio-4-ASR at rank 1 (ac-0wv0ph).

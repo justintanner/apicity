@@ -1948,6 +1948,7 @@ wavespeed	api.v3.alibaba.happywanPrime.talkingAvatar	POST	prohibitive	Per-model 
 wavespeed	api.v3.alibaba.happywanPrime.textToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.alibaba.happywanPrime.videoEdit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.alibaba.happywanPrime.videoExtend	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
+wavespeed	api.v3.alibaba.qwenAudio4.tts	POST	expensive	Text-to-speech lists at $0.035 per 1,000 billable characters ($0.000035–$0.700 across 1–20,000 characters, counting each Han character twice)
 wavespeed	api.v3.alibaba.qwenImage3p5.edit	POST	expensive	One edited image lists at $0.012 (1k, default) or $0.024 (2k) plus $0.008 per input image ($0.020–$0.104 across 1–10 images)
 wavespeed	api.v3.alibaba.qwenImage3p5.textToImage	POST	expensive	One generated image lists at $0.012 (1k, default) or $0.024 (2k)
 wavespeed	api.v3.alibaba.wan2p7.videoEdit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy

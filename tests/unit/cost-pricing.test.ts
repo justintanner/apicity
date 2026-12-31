@@ -2434,10 +2434,8 @@ describe("PRICING data", () => {
 // variant" rather than on units, which would make `warnings: []` unreachable
 // for reasons that have nothing to do with the hint.
 const HINT_ONLY_KIE = [
-  // happyhorse/video-edit bills (input video duration + output video
-  // duration) x rate and the source clip is as long as the declared output
-  // (ac-u8y5xg), so one durationSeconds counts twice: `units` is the billed
-  // seconds where it differs from the hint.
+  // happyhorse/video-edit bills input plus output. These 6 s clips fit
+  // within the 15 s edit limit, so the billed seconds count each clip twice.
   {
     label: "happyhorse/video-edit @720p",
     model: "happyhorse/video-edit",
@@ -7084,9 +7082,8 @@ describe("kie wan 2.2 / 2.5 per-model pricing (REQ-004)", () => {
       }
     );
 
-    // EX-1 to EX-3: happyhorse/video-edit counts the source clip beside the
-    // edit. The declared output length stands in for the input side unless
-    // inputDurationSeconds overrides it; no warning in the default case.
+    // happyhorse/video-edit bills the full input plus up to 15 s of output.
+    // inputDurationSeconds overrides only the input side.
     it.each([
       {
         label: "EX-1 720p, durationSeconds 6",
@@ -7110,6 +7107,46 @@ describe("kie wan 2.2 / 2.5 per-model pricing (REQ-004)", () => {
         costHints: { durationSeconds: 6, inputDurationSeconds: 10 },
         usd: 2.24,
         units: 16,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "720p, 15 s at the edit limit",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 15 },
+        usd: 4.2,
+        units: 30,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "720p, 16 s just above the edit limit",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 16 },
+        usd: 4.34,
+        units: 31,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "720p, 60 s source",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 60 },
+        usd: 10.5,
+        units: 75,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "1080p, 60 s source",
+        input: { resolution: "1080p" },
+        costHints: { durationSeconds: 60 },
+        usd: 18,
+        units: 75,
+        perUnitUsd: 0.24,
+      },
+      {
+        label: "720p, durationSeconds 60 + inputDurationSeconds 30",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 60, inputDurationSeconds: 30 },
+        usd: 6.3,
+        units: 45,
         perUnitUsd: 0.14,
       },
     ])(

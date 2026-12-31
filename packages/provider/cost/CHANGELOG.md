@@ -449,6 +449,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- KIE `happyhorse/video-edit` estimates now cap the output at 15 seconds and count the full input. A 60-second clip costs $10.50 at 720p or $18.00 at 1080p (ac-4gog1i).
+
 - `apicity-paygate grant mint` leaves no draft file behind when it cannot put the grant in place. The draft held a valid grant (ac-s835sc).
 
 - Pay gate: an OTP now covers everything the approved request sends. The request hash left out a member named `__proto__` and the value of a `Date` or a `URL` object, so two requests that differed only there shared one approval. A request that uses the same object twice is no longer refused as circular. The hash of plain JSON is unchanged (ac-clozuw).

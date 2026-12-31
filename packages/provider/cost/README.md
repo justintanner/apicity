@@ -521,10 +521,13 @@ alone. `bytedance/seedance-2.5/draft/complete` and its US twin read the same
 field as the draft's clip length: a valid value prices the completion with
 video inputs.
 
-`happyhorse/video-edit` needs no second hint in the common case: the output
-matches the source clip, so `{ durationSeconds: 6 }` alone prices 12 s
-(`(6 + 6) × $0.14 = $1.68` at 720p); pass `inputDurationSeconds` when the two
-lengths differ. `bytedance/seedance-2-5`'s "with video" / "no video" columns
+For [`happyhorse/video-edit`](https://docs.kie.ai/market/happyhorse/video-edit.md),
+pass the full source length (3–60 s) as `costHints.durationSeconds`. KIE bills
+the full input plus up to 15 s of output. At 720p, a 6 s clip costs
+`(6 + 6) × $0.14 = $1.68` and a 60 s clip costs `(60 + 15) × $0.14 = $10.50`.
+`inputDurationSeconds` overrides only the input length.
+
+`bytedance/seedance-2-5`'s "with video" / "no video" columns
 follow the same field, so its schema defaults (audio on, no video) price in
 the "no video" cell at `5 × $0.315`; the docs' audio surcharge is unpublished
 and not modelled.

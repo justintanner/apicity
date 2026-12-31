@@ -762,6 +762,7 @@ export type {
   FalElevenlabsSpeechToTextScribeV2Params,
   FalAlibabaQwenImage3TextToImageParams,
   FalAlibabaQwenImage3EditParams,
+  FalAlibabaQwenImage3p5EditParams,
   FalWan3p0TextToVideoParams,
   FalWan3p0ImageToVideoParams,
   FalWan3p0ReferenceToVideoParams,
@@ -948,6 +949,9 @@ export type {
   FalAlibabaQwenImage3EditRequest,
   FalAlibabaQwenImage3EditRequestInput,
   FalAlibabaQwenImage3EditParsedRequest,
+  FalAlibabaQwenImage3p5EditRequest,
+  FalAlibabaQwenImage3p5EditRequestInput,
+  FalAlibabaQwenImage3p5EditParsedRequest,
   FalWan3p0TextToVideoRequest,
   FalWan3p0TextToVideoRequestInput,
   FalWan3p0TextToVideoParsedRequest,
@@ -1397,6 +1401,7 @@ import type {
   FalElevenlabsSpeechToTextScribeV2Request,
   FalAlibabaQwenImage3TextToImageRequest,
   FalAlibabaQwenImage3EditRequest,
+  FalAlibabaQwenImage3p5EditRequest,
   FalWan3p0TextToVideoRequest,
   FalWan3p0ImageToVideoRequest,
   FalWan3p0ReferenceToVideoRequest,
@@ -2450,6 +2455,21 @@ export interface FalAlibabaQwenImage3TextToImageResponse {
 export interface FalAlibabaQwenImage3EditResponse {
   images: FalFile[];
   seed: number;
+}
+
+// Alibaba Qwen Image 3.5 edit
+export interface FalAlibabaQwenImage3p5EditResponse {
+  /** Generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The seed used for generation, when provided. */
+  seed?: number | null;
 }
 
 // Wan v2.7 text-to-image
@@ -3517,6 +3537,17 @@ export interface FalRunAlibabaQwenImage3Namespace {
   edit: FalAlibabaQwenImage3EditFn;
 }
 
+type FalAlibabaQwenImage3p5EditFn = ((
+  params: FalAlibabaQwenImage3p5EditRequest,
+  signal?: AbortSignal
+) => Promise<FalAlibabaQwenImage3p5EditResponse>) & {
+  schema: ApicitySchema<FalAlibabaQwenImage3p5EditRequest>;
+};
+
+export interface FalRunAlibabaQwenImage3p5Namespace {
+  edit: FalAlibabaQwenImage3p5EditFn;
+}
+
 type FalWan3p0TextToVideoFn = ((
   params: FalWan3p0TextToVideoRequest,
   signal?: AbortSignal
@@ -3548,6 +3579,7 @@ export interface FalRunAlibabaWan3p0Namespace {
 
 export interface FalRunAlibabaNamespace {
   qwenImage3: FalRunAlibabaQwenImage3Namespace;
+  qwenImage3p5: FalRunAlibabaQwenImage3p5Namespace;
   wan3p0: FalRunAlibabaWan3p0Namespace;
   wan3p0Prime: FalRunAlibabaWan3p0Namespace;
 }

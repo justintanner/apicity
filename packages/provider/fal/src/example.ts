@@ -347,6 +347,19 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST alibaba.qwenImage3p5.edit": {
+    "source": "fal/alibaba-qwen-image-3-5-edit",
+    "payload": {
+      "prompt": "Put the man from image 1 into the street in image 2. He wade… <truncated 587 chars>",
+      "image_urls": [
+        "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/danang.jpg",
+        "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/bangkok-flood-alley-2815.jpg"
+      ],
+      "image_size": "portrait_4_3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST alibaba.wan3p0.imageToVideo": {
     "source": "fal/wan3p0-image-to-video",
     "payload": {

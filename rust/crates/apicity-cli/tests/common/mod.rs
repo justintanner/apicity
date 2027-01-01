@@ -54,12 +54,26 @@ use std::thread;
 
 use sha2::{Digest, Sha256};
 
-/// Drop `CAP_DAC_OVERRIDE` and `CAP_DAC_READ_SEARCH` on Linux when present
-/// (for example inside `unshare -rn` where UID 0 holds full capabilities), so
-/// `chmod 0o000` / `chmod 0o500` permission tests behave the same as on a
-/// non-root host and match the committed oracle.
-#[cfg(target_os = "linux")]
+/// Pin the process umask to `0o022` and, on Linux, drop `CAP_DAC_OVERRIDE` and
+/// `CAP_DAC_READ_SEARCH` when present (for example inside `unshare -rn` where
+/// UID 0 holds full capabilities), so `chmod 0o000` / `chmod 0o500` permission
+/// tests and created file modes behave the same as on a non-root host and match
+/// the committed oracle.
 pub fn drop_dac_override() {
+    static UMASK_SET: std::sync::Once = std::sync::Once::new();
+    UMASK_SET.call_once(|| {
+        // SAFETY: `umask` is process-wide; setting it once before tests create
+        // sandboxes keeps recorded file modes independent of host umask.
+        unsafe {
+            libc::umask(0o022);
+        }
+    });
+    #[cfg(target_os = "linux")]
+    drop_linux_dac_capabilities();
+}
+
+#[cfg(target_os = "linux")]
+fn drop_linux_dac_capabilities() {
     #[repr(C)]
     struct CapHeader {
         version: u32,
@@ -112,9 +126,6 @@ pub fn drop_dac_override() {
         let _ = libc::syscall(libc::SYS_capset, &mut header, data.as_ptr());
     }
 }
-
-#[cfg(not(target_os = "linux"))]
-pub fn drop_dac_override() {}
 
 /// The macOS sandbox profile both CLIs run under: every outbound connection
 /// is refused except to this machine itself. Name lookups go through a local

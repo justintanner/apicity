@@ -443,6 +443,13 @@ fn masked_word(word: &str) -> &str {
 
 impl Home {
     fn new(program: Program, name: &str) -> Self {
+        #[cfg(unix)]
+        {
+            static UMASK_SET: std::sync::Once = std::sync::Once::new();
+            UMASK_SET.call_once(|| unsafe {
+                libc::umask(0o022);
+            });
+        }
         let which = if program == Program::Rust {
             "rust"
         } else {

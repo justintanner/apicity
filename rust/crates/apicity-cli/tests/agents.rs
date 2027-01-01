@@ -386,12 +386,17 @@ fn doctor_cases() -> Vec<Case> {
             .env("APICITY_HAR_DIR", "deep/er/still"),
         doctor().env("APICITY_HAR_CAPTURE", "sometimes"),
         doctor().env("APICITY_HAR_CAPTURE", ""),
+        // A non-existent directory under a read-only ancestor (`{sandbox}/locked`,
+        // mode 0o500) exercises the unwritable-capture branch consistently across
+        // both non-root hosts (CI) and UID-0 containers where `/` is owned by UID 0.
         doctor()
             .env("APICITY_HAR_CAPTURE", "all")
-            .env("APICITY_HAR_DIR", "/nowhere/at/all"),
+            .env("APICITY_HAR_DIR", "{sandbox}/locked/at/all")
+            .arrange(|root| lock(root, "locked")),
         doctor()
             .env("APICITY_HAR_CAPTURE", "off")
-            .env("APICITY_HAR_DIR", "/nowhere"),
+            .env("APICITY_HAR_DIR", "{sandbox}/locked/nowhere")
+            .arrange(|root| lock(root, "locked")),
         doctor()
             .env("APICITY_HAR_CAPTURE", "all")
             .env("APICITY_HAR_DIR", "f/x")

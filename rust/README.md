@@ -334,7 +334,80 @@ node bench/library.mjs ts                  # estimates and recordings
 node bench/load.mjs                        # the first call of a new process
 ```
 
-## What is not here
+## What stays JavaScript for good
 
-- The repository's tooling: `scripts/`, the HAR viewer, the Telegram report and
-  the vitest suite stay JavaScript and TypeScript.
+TypeScript users need the package declarations and the type definitions
+they come from. JavaScript implements factories, callable namespaces,
+`.schema`, `.example`, error classes, loading WebAssembly, fetch and WebSocket,
+stream iterators, retry and fallback around callers' functions, and the
+pay-gate bin. The generated `Schema` asks Rust to validate a value. The
+migration tracks callers that use a schema as a zod object separately.
+
+Keep checks of the bindings themselves, including type assertions, the
+export report, packed consumers, runtime and README checks, Polly and the
+recordings. The test expectations live in Vitest. The npm pack, release
+and verification scripts, HAR viewer and Telegram report also stay here.
+
+### Measuring the packed packages
+
+From the repository root, use Node 22.17.1 and run `pnpm install --frozen-lockfile`
+and `pnpm run build` first. The Rust workflow's **Select the TypeScript oracle
+for the committed spec** step selects the packages, lockfile, tests and
+recordings before that build. A follow measures its own commit. Other Rust
+changes use the last follow's TypeScript. The commands below consume that
+checkout directly. They never select a second base.
+
+```bash
+pnpm run rust:parity --check    # recompute everything and check the baselines
+pnpm run rust:parity            # regenerate face/*.tsv and parity.tsv for review
+```
+
+For individual measurements, run these in order after the build.
+
+```bash
+pnpm run rust:pack
+pnpm run rust:face --check
+pnpm run rust:callers
+pnpm run rust:packed
+pnpm run rust:packed --without-source
+node --test rust/suite/parity.test.mjs
+```
+
+`rust:pack` replaces only `rust/target/parity/`. It stages private copies of
+the built packages in `packages/` and their generated counterparts in
+`generated/` under that directory. The latter depend on a single private
+`@apicity/core` at the exact bindings version. The CLI stays TypeScript.
+Each side has `stage/`, npm `tarballs/` and a consumer `node_modules/`
+installed from those archives with external dependencies linked from the
+frozen install. All manifests set `private: true`. A `prepublishOnly` check
+enforces it even for npm versions that otherwise accept a dry run.
+
+`rust:face` writes the reference in `rust/suite/face/`. With `--check` it
+requires an exact match. Each file lists the export subpath, name or
+client path, kind, runtime type and declaration or call signatures. The
+generated report is in the scratch `face/` and `diff.tsv` records both
+directions of assignment. For client calls it compares arguments and
+results independently of properties like `.schema`. The declaration counts
+follow TypeScript value symbols, including targets of type-only re-exports.
+The runtime counts come from importing both sets of modules, including
+default exports. For example, Telegram's type-only schema re-exports count
+as symbols but cannot be imported as JavaScript values on either side.
+
+`rust:callers` runs the tests project's compiler on the packed declarations.
+See scratch `tsc.txt` for all errors and `schema-errors.txt` for the estimate
+based on diagnostic codes and first-line messages.
+
+Both packed runs resolve public imports through Node's export maps. Relative
+imports use the existing adapters where the generated packages provide the
+requested functionality. The second run disables source fallback and blocks
+loading provider and CLI source. For a file that cannot be collected, count
+each runnable test from the first run once. Inspect `with-source.json` and
+`without-source.json` in scratch for individual results. `schema-tests.tsv`
+lists likely zod failures by test name and error message. Linux uses a
+loopback-only network namespace. On other platforms disconnect external
+network interfaces first.
+
+Review changes to the reference and the counts together. Positive counts
+measure outstanding work. A rising count, an unmeasured row, a new count
+without a baseline or an incomplete run fails the check. Run the scripts
+directly with Node if the selected checkout predates the root script names.

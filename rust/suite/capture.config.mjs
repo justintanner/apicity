@@ -2,6 +2,7 @@
 import "../migrate/lib/clean-env.mjs";
 import fs from "node:fs";
 import path from "node:path";
+import { scanTimeout } from "./scan-timeout.mjs";
 import base from "./vitest.config.mjs";
 
 const work = process.env.APICITY_SPEC_OUT;
@@ -10,25 +11,6 @@ if (!work) throw new Error("Run node rust/suite/capture.mjs");
 const strict = process.env.APICITY_SUITE_STRICT === "1";
 const moduleFile = path.join(base.root, "rust/bindings/js/runtime/module.js");
 const coreFile = path.join(base.root, "rust/bindings/js/runtime/core.js");
-
-// These CLI tests each scan the entire HAR corpus through the bindings.
-// Their explicit two-minute limits override testTimeout even when running
-// alone. Give the instrumented scans more time, keeping the package run
-// and the test bodies unchanged.
-const scans = new Set(
-  ["cli-har-report-smoke", "har-capture", "har-cost-evidence"].map((name) =>
-    path.join(base.root, "tests/unit", name + ".test.ts")
-  )
-);
-const scanTimeout = {
-  name: "apicity-capture-timeout",
-  enforce: "pre",
-  transform(source, id) {
-    if (scans.has(id.split("?")[0])) {
-      return source.replace(/}, 120_?000\);/g, "}, 600000);");
-    }
-  },
-};
 
 // Save the answer from take *before* JSON.parse loses spelling, key order
 // and precision. Fail closed if the generated bridge changes.

@@ -1,0 +1,233 @@
+entry	name	kind	runtime	type
+.	ApicitySafeParseResult	type	-	export type ApicitySafeParseResult<T> = { success: true; data: T; } | { success: false; error: ApicitySchemaError; };
+.	ApicitySchema	type	-	export interface ApicitySchema<T = unknown> { parse(data: unknown): T; safeParse(data: unknown): ApicitySafeParseResult<T>; description?: string; }
+.	ApicitySchemaError	type	-	export interface ApicitySchemaError { issues: readonly ApicitySchemaIssue[]; }
+.	ApicitySchemaIssue	type	-	export interface ApicitySchemaIssue { path: readonly PropertyKey[]; message: string; code?: string; }
+.	DoltHubApiNamespace	type	-	export interface DoltHubApiNamespace { v2: DoltHubV2Namespace; }
+.	DoltHubBranch	type	-	export interface DoltHubBranch { name: string; hash: string; }
+.	DoltHubBranchCreateParsedRequest	type	-	export type DoltHubBranchCreateParsedRequest = z.output<typeof DoltHubBranchCreateRequestSchema>;
+.	DoltHubBranchCreateRequest	type	-	export interface DoltHubBranchCreateRequest { owner: string; database: string; revisionType: "branch" | "ref" | "commit"; revisionName: string; newBranchName: string; }
+.	DoltHubBranchCreateRequestInput	type	-	export type DoltHubBranchCreateRequestInput = DoltHubBranchCreateRequest;
+.	DoltHubBranchCreateRequestSchema	schema	object	DoltHubBranchCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; revisionType: z.ZodEnum<{ ref: "ref"; branch: "branch"; commit: "commit"; }>; revisionName: z.ZodString; newBranchName: z.ZodString; }, z.core.$strip>
+.	DoltHubBranchCreateResponse	type	-	export interface DoltHubBranchCreateResponse { name: string; hash: string; }
+.	DoltHubBranchesListParsedRequest	type	-	export type DoltHubBranchesListParsedRequest = z.output<typeof DoltHubBranchesListRequestSchema>;
+.	DoltHubBranchesListRequest	type	-	export interface DoltHubBranchesListRequest { owner: string; database: string; }
+.	DoltHubBranchesListRequestInput	type	-	export type DoltHubBranchesListRequestInput = DoltHubBranchesListRequest;
+.	DoltHubBranchesListRequestSchema	schema	object	DoltHubBranchesListRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; }, z.core.$strip>
+.	DoltHubBranchesListResponse	type	-	export interface DoltHubBranchesListResponse { branches: DoltHubBranch[]; }
+.	DoltHubBranchesNamespace	type	-	export interface DoltHubBranchesNamespace { list: DoltHubBranchesListMethod; create: DoltHubBranchCreateMethod; }
+.	DoltHubDatabaseCreateParsedRequest	type	-	export type DoltHubDatabaseCreateParsedRequest = z.output<typeof DoltHubDatabaseCreateRequestSchema>;
+.	DoltHubDatabaseCreateRequest	type	-	export interface DoltHubDatabaseCreateRequest { description?: string; ownerName?: string; repoName?: string; visibility?: "public" | "private"; }
+.	DoltHubDatabaseCreateRequestInput	type	-	export type DoltHubDatabaseCreateRequestInput = DoltHubDatabaseCreateRequest;
+.	DoltHubDatabaseCreateRequestSchema	schema	object	DoltHubDatabaseCreateRequestSchema: z.ZodObject<{ description: z.ZodOptional<z.ZodString>; ownerName: z.ZodOptional<z.ZodString>; repoName: z.ZodOptional<z.ZodString>; visibility: z.ZodOptional<z.ZodEnum<{ public: "public"; private: "private"; }>>; }, z.core.$strip>
+.	DoltHubDatabaseCreateResponse	type	-	export interface DoltHubDatabaseCreateResponse { ownerName: string; repoName: string; }
+.	DoltHubError	class	function	export declare class DoltHubError extends Error { status: number; body: unknown; code?: string; title?: string; detail?: string; constructor(message: string, status: number, body?: unknown, details?: { code?: string; title?: string; detail?: string; }); }
+.	DoltHubForkCreateParsedRequest	type	-	export type DoltHubForkCreateParsedRequest = z.output<typeof DoltHubForkCreateRequestSchema>;
+.	DoltHubForkCreateRequest	type	-	export interface DoltHubForkCreateRequest { owner: string; database: string; newOwner: string; }
+.	DoltHubForkCreateRequestInput	type	-	export type DoltHubForkCreateRequestInput = DoltHubForkCreateRequest;
+.	DoltHubForkCreateRequestSchema	schema	object	DoltHubForkCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; newOwner: z.ZodString; }, z.core.$strip>
+.	DoltHubForkCreateResponse	type	-	export type DoltHubForkCreateResponse = DoltHubOperationRef;
+.	DoltHubOperation	type	-	export interface DoltHubOperation { id: string; type: DoltHubOperationType; status: DoltHubOperationStatus; created_at: string; cancelable: boolean; error?: DoltHubOperationError; result?: Record<string, unknown>; }
+.	DoltHubOperationError	type	-	export interface DoltHubOperationError { status: number; code: string; title: string; detail?: string; }
+.	DoltHubOperationRef	type	-	export interface DoltHubOperationRef { id: string; href: string; }
+.	DoltHubOperationStatus	type	-	export type DoltHubOperationStatus = "queued" | "running" | "succeeded" | "failed";
+.	DoltHubOperationType	type	-	export type DoltHubOperationType = "import" | "merge" | "sql_write" | "fork" | "dolt_ci";
+.	DoltHubOperationsGetRequest	type	-	export interface DoltHubOperationsGetRequest { id: string; }
+.	DoltHubOperationsGetResponse	type	-	export type DoltHubOperationsGetResponse = DoltHubOperation;
+.	DoltHubOptions	type	-	export type DoltHubOptions = z.infer<typeof DoltHubOptionsSchema>;
+.	DoltHubOptionsSchema	schema	object	DoltHubOptionsSchema: z.ZodObject<{ baseURL: z.ZodOptional<z.ZodString>; apiToken: z.ZodOptional<z.ZodString>; timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<typeof fetch, typeof fetch>>; }, z.core.$strip>
+.	DoltHubProvider	type	-	export interface DoltHubProvider { v1alpha1: { sql: { read: DoltHubSqlReadMethod; write: DoltHubSqlWriteMethod; writePoll: DoltHubWritePollMethod; }; database: { create: DoltHubDatabaseCreateMethod; }; branches: DoltHubBranchesNamespace; pulls: DoltHubPullsNamespace; user: { get: DoltHubUserGetMethod; }; }; api: DoltHubApiNamespace; }
+.	DoltHubPullCreateParsedRequest	type	-	export type DoltHubPullCreateParsedRequest = z.output<typeof DoltHubPullCreateRequestSchema>;
+.	DoltHubPullCreateRequest	type	-	export interface DoltHubPullCreateRequest { owner: string; database: string; title?: string; description?: string; fromBranchOwnerName?: string; fromBranchRepoName?: string; fromBranchName?: string; toBranchOwnerName?: string; toBranchRepoName?: string; toBranchName?: string; }
+.	DoltHubPullCreateRequestInput	type	-	export type DoltHubPullCreateRequestInput = DoltHubPullCreateRequest;
+.	DoltHubPullCreateRequestSchema	schema	object	DoltHubPullCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; title: z.ZodOptional<z.ZodString>; description: z.ZodOptional<z.ZodString>; fromBranchOwnerName: z.ZodOptional<z.ZodString>; fromBranchRepoName: z.ZodOptional<z.ZodString>; fromBranchName: z.ZodOptional<z.ZodString>; toBranchOwnerName: z.ZodOptional<z.ZodString>; toBranchRepoName: z.ZodOptional<z.ZodString>; toBranchName: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	DoltHubPullCreateResponse	type	-	export type DoltHubPullCreateResponse = DoltHubPullRequest;
+.	DoltHubPullGetParsedRequest	type	-	export type DoltHubPullGetParsedRequest = z.output<typeof DoltHubPullGetRequestSchema>;
+.	DoltHubPullGetRequest	type	-	export interface DoltHubPullGetRequest { owner: string; database: string; pullId: string; }
+.	DoltHubPullGetRequestInput	type	-	export type DoltHubPullGetRequestInput = DoltHubPullGetRequest;
+.	DoltHubPullGetRequestSchema	schema	object	DoltHubPullGetRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pullId: z.ZodString; }, z.core.$strip>
+.	DoltHubPullGetResponse	type	-	export type DoltHubPullGetResponse = DoltHubPullRequest;
+.	DoltHubPullMergeParsedRequest	type	-	export type DoltHubPullMergeParsedRequest = z.output<typeof DoltHubPullMergeRequestSchema>;
+.	DoltHubPullMergeRequest	type	-	export interface DoltHubPullMergeRequest { owner: string; database: string; pullId: string; }
+.	DoltHubPullMergeRequestInput	type	-	export type DoltHubPullMergeRequestInput = DoltHubPullMergeRequest;
+.	DoltHubPullMergeRequestSchema	schema	object	DoltHubPullMergeRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pullId: z.ZodString; }, z.core.$strip>
+.	DoltHubPullMergeResponse	type	-	export interface DoltHubPullMergeResponse { operationName: string; }
+.	DoltHubPullRequest	type	-	export interface DoltHubPullRequest { pullId: string; title: string; description?: string; state: string; fromBranchOwnerName: string; fromBranchRepoName: string; fromBranchName: string; toBranchOwnerName: string; toBranchRepoName: string; toBranchName: string; }
+.	DoltHubPullsListParsedRequest	type	-	export type DoltHubPullsListParsedRequest = z.output<typeof DoltHubPullsListRequestSchema>;
+.	DoltHubPullsListRequest	type	-	export interface DoltHubPullsListRequest { owner: string; database: string; pageToken?: string; filterByState?: "Open" | "Closed" | "Merged"; filterByReviewStatus?: "Approved" | "AssignedReviewer" | "Rejected" | "Reviewed"; query?: string; }
+.	DoltHubPullsListRequestInput	type	-	export type DoltHubPullsListRequestInput = DoltHubPullsListRequest;
+.	DoltHubPullsListRequestSchema	schema	object	DoltHubPullsListRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pageToken: z.ZodOptional<z.ZodString>; filterByState: z.ZodOptional<z.ZodEnum<{ Open: "Open"; Closed: "Closed"; Merged: "Merged"; }>>; filterByReviewStatus: z.ZodOptional<z.ZodEnum<{ Approved: "Approved"; AssignedReviewer: "AssignedReviewer"; Rejected: "Rejected"; Reviewed: "Reviewed"; }>>; query: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	DoltHubPullsListResponse	type	-	export interface DoltHubPullsListResponse { pulls: DoltHubPullRequest[]; nextPageToken?: string; }
+.	DoltHubPullsNamespace	type	-	export interface DoltHubPullsNamespace { list: DoltHubPullsListMethod; create: DoltHubPullCreateMethod; get: DoltHubPullGetMethod; merge: DoltHubPullMergeMethod; }
+.	DoltHubSchemaColumn	type	-	export interface DoltHubSchemaColumn { columnName: string; columnType: string; }
+.	DoltHubSqlReadParsedRequest	type	-	export type DoltHubSqlReadParsedRequest = z.output<typeof DoltHubSqlReadRequestSchema>;
+.	DoltHubSqlReadRequest	type	-	export interface DoltHubSqlReadRequest { owner: string; database: string; ref?: string; query: string; }
+.	DoltHubSqlReadRequestInput	type	-	export type DoltHubSqlReadRequestInput = DoltHubSqlReadRequest;
+.	DoltHubSqlReadRequestSchema	schema	object	DoltHubSqlReadRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; ref: z.ZodOptional<z.ZodString>; query: z.ZodString; }, z.core.$strip>
+.	DoltHubSqlReadResponse	type	-	export interface DoltHubSqlReadResponse { query_execution_status: string; query_execution_message: string; repository_owner: string; repository_name: string; commit_ref: string; sql_query: string; schema: DoltHubSchemaColumn[]; rows: DoltHubSqlRow[]; }
+.	DoltHubSqlRow	type	-	export interface DoltHubSqlRow { [key: string]: string | number | null; }
+.	DoltHubSqlWriteParsedRequest	type	-	export type DoltHubSqlWriteParsedRequest = z.output<typeof DoltHubSqlWriteRequestSchema>;
+.	DoltHubSqlWriteRequest	type	-	export interface DoltHubSqlWriteRequest { owner: string; database: string; fromBranch: string; toBranch: string; query?: string; }
+.	DoltHubSqlWriteRequestInput	type	-	export type DoltHubSqlWriteRequestInput = DoltHubSqlWriteRequest;
+.	DoltHubSqlWriteRequestSchema	schema	object	DoltHubSqlWriteRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; fromBranch: z.ZodString; toBranch: z.ZodString; query: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	DoltHubSqlWriteResponse	type	-	export interface DoltHubSqlWriteResponse { query_execution_status: string; query_execution_message: string; repository_owner: string; repository_name: string; to_branch_name: string; from_branch_name: string; query: string; operation_name: string; }
+.	DoltHubUser	type	-	export interface DoltHubUser { username: string; displayName: string; profilePictureUrl?: string; emailAddresses?: string[]; }
+.	DoltHubUserGetResponse	type	-	export type DoltHubUserGetResponse = DoltHubUser;
+.	DoltHubV2Branch	type	-	export interface DoltHubV2Branch { name: string; head_commit_sha: string; last_updated_at: string; }
+.	DoltHubV2BranchCreateMethod	type	-	export interface DoltHubV2BranchCreateMethod { (req: DoltHubV2BranchCreateRequest, signal?: AbortSignal): Promise<DoltHubV2BranchCreateResponse>; schema: ApicitySchema<DoltHubV2BranchCreateRequest>; }
+.	DoltHubV2BranchCreateParsedRequest	type	-	export type DoltHubV2BranchCreateParsedRequest = z.output<typeof DoltHubV2BranchCreateRequestSchema>;
+.	DoltHubV2BranchCreateRequest	type	-	export interface DoltHubV2BranchCreateRequest { owner: string; database: string; name: string; from: DoltHubV2BranchFrom; }
+.	DoltHubV2BranchCreateRequestInput	type	-	export type DoltHubV2BranchCreateRequestInput = DoltHubV2BranchCreateRequest;
+.	DoltHubV2BranchCreateRequestSchema	schema	object	DoltHubV2BranchCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; name: z.ZodString; from: z.ZodUnion<readonly [ z.ZodObject<{ branch: z.ZodString; }, z.core.$strip>, z.ZodObject<{ commit: z.ZodString; }, z.core.$strip> ]>; }, z.core.$strip>
+.	DoltHubV2BranchCreateResponse	type	-	export type DoltHubV2BranchCreateResponse = DoltHubV2Envelope<DoltHubV2Branch>;
+.	DoltHubV2BranchFrom	type	-	export type DoltHubV2BranchFrom = { branch: string; } | { commit: string; };
+.	DoltHubV2BranchesListMethod	type	-	export interface DoltHubV2BranchesListMethod { (req: DoltHubV2BranchesListRequest, signal?: AbortSignal): Promise<DoltHubV2BranchesListResponse>; }
+.	DoltHubV2BranchesListRequest	type	-	export interface DoltHubV2BranchesListRequest { owner: string; database: string; pageToken?: string; }
+.	DoltHubV2BranchesListResponse	type	-	export type DoltHubV2BranchesListResponse = DoltHubV2Envelope<DoltHubV2Branch[]>;
+.	DoltHubV2BranchesNamespace	type	-	export interface DoltHubV2BranchesNamespace { list: DoltHubV2BranchesListMethod; create: DoltHubV2BranchCreateMethod; }
+.	DoltHubV2Database	type	-	export interface DoltHubV2Database { owner: string; name: string; description?: string; visibility: string; fork_network_count: number; star_count: number; size_bytes: number; last_write_at?: string; parent?: DoltHubV2DatabaseRef; network_root?: DoltHubV2DatabaseRef; }
+.	DoltHubV2DatabaseCreateMethod	type	-	export interface DoltHubV2DatabaseCreateMethod { (req: DoltHubV2DatabaseCreateRequest, signal?: AbortSignal): Promise<DoltHubV2DatabaseCreateResponse>; schema: ApicitySchema<DoltHubV2DatabaseCreateRequest>; }
+.	DoltHubV2DatabaseCreateParsedRequest	type	-	export type DoltHubV2DatabaseCreateParsedRequest = z.output<typeof DoltHubV2DatabaseCreateRequestSchema>;
+.	DoltHubV2DatabaseCreateRequest	type	-	export interface DoltHubV2DatabaseCreateRequest { owner: string; name: string; visibility: "public" | "private"; description?: string; }
+.	DoltHubV2DatabaseCreateRequestInput	type	-	export type DoltHubV2DatabaseCreateRequestInput = DoltHubV2DatabaseCreateRequest;
+.	DoltHubV2DatabaseCreateRequestSchema	schema	object	DoltHubV2DatabaseCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; name: z.ZodString; visibility: z.ZodEnum<{ public: "public"; private: "private"; }>; description: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	DoltHubV2DatabaseCreateResponse	type	-	export type DoltHubV2DatabaseCreateResponse = DoltHubV2Envelope<DoltHubV2Database>;
+.	DoltHubV2DatabaseRef	type	-	export interface DoltHubV2DatabaseRef { owner: string; name: string; }
+.	DoltHubV2DatabasesNamespace	type	-	export interface DoltHubV2DatabasesNamespace { create: DoltHubV2DatabaseCreateMethod; branches: DoltHubV2BranchesNamespace; pulls: DoltHubV2PullsNamespace; forks: DoltHubV2ForksNamespace; sql: DoltHubV2SqlNamespace; }
+.	DoltHubV2Envelope	type	-	export interface DoltHubV2Envelope<TData, TMeta = DoltHubV2Meta> { data: TData; meta?: TMeta; }
+.	DoltHubV2ForksNamespace	type	-	export interface DoltHubV2ForksNamespace { create: DoltHubForkCreateMethod; }
+.	DoltHubV2Meta	type	-	export interface DoltHubV2Meta { next_page_token?: string; }
+.	DoltHubV2Namespace	type	-	export interface DoltHubV2Namespace { databases: DoltHubV2DatabasesNamespace; operations: DoltHubV2OperationsNamespace; user: DoltHubV2UserNamespace; }
+.	DoltHubV2OperationsNamespace	type	-	export interface DoltHubV2OperationsNamespace { get: DoltHubOperationsGetMethod; }
+.	DoltHubV2Pull	type	-	export interface DoltHubV2Pull { pull_number: number; title: string; description?: string; state: string; created_at: string; creator: string; }
+.	DoltHubV2PullBranchRef	type	-	export interface DoltHubV2PullBranchRef { database: DoltHubV2DatabaseRef; branch_name: string; }
+.	DoltHubV2PullCreateMethod	type	-	export interface DoltHubV2PullCreateMethod { (req: DoltHubV2PullCreateRequest, signal?: AbortSignal): Promise<DoltHubV2PullCreateResponse>; schema: ApicitySchema<DoltHubV2PullCreateRequest>; }
+.	DoltHubV2PullCreateParsedRequest	type	-	export type DoltHubV2PullCreateParsedRequest = z.output<typeof DoltHubV2PullCreateRequestSchema>;
+.	DoltHubV2PullCreateRequest	type	-	export interface DoltHubV2PullCreateRequest { owner: string; database: string; title: string; description?: string; from_branch: DoltHubV2PullBranchRef; to_branch: DoltHubV2PullBranchRef; }
+.	DoltHubV2PullCreateRequestInput	type	-	export type DoltHubV2PullCreateRequestInput = DoltHubV2PullCreateRequest;
+.	DoltHubV2PullCreateRequestSchema	schema	object	DoltHubV2PullCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; title: z.ZodString; description: z.ZodOptional<z.ZodString>; from_branch: z.ZodObject<{ database: z.ZodObject<{ owner: z.ZodString; name: z.ZodString; }, z.core.$strip>; branch_name: z.ZodString; }, z.core.$strip>; to_branch: z.ZodObject<{ database: z.ZodObject<{ owner: z.ZodString; name: z.ZodString; }, z.core.$strip>; branch_name: z.ZodString; }, z.core.$strip>; }, z.core.$strip>
+.	DoltHubV2PullCreateResponse	type	-	export type DoltHubV2PullCreateResponse = DoltHubV2Envelope<DoltHubV2PullDetail>;
+.	DoltHubV2PullDetail	type	-	export interface DoltHubV2PullDetail { pull_number: number; title: string; description?: string; state: string; from_branch: DoltHubV2PullBranchRef; to_branch: DoltHubV2PullBranchRef; created_at: string; creator: string; }
+.	DoltHubV2PullGetMethod	type	-	export interface DoltHubV2PullGetMethod { (req: DoltHubV2PullGetRequest, signal?: AbortSignal): Promise<DoltHubV2PullGetResponse>; }
+.	DoltHubV2PullGetRequest	type	-	export interface DoltHubV2PullGetRequest { owner: string; database: string; pull_number: number; }
+.	DoltHubV2PullGetResponse	type	-	export type DoltHubV2PullGetResponse = DoltHubV2Envelope<DoltHubV2PullDetail>;
+.	DoltHubV2PullMergeMethod	type	-	export interface DoltHubV2PullMergeMethod { (req: DoltHubV2PullMergeRequest, signal?: AbortSignal): Promise<DoltHubV2PullMergeResponse>; schema: ApicitySchema<DoltHubV2PullMergeRequest>; }
+.	DoltHubV2PullMergeParsedRequest	type	-	export type DoltHubV2PullMergeParsedRequest = z.output<typeof DoltHubV2PullMergeRequestSchema>;
+.	DoltHubV2PullMergeRequest	type	-	export interface DoltHubV2PullMergeRequest { owner: string; database: string; pullNumber: number; }
+.	DoltHubV2PullMergeRequestInput	type	-	export type DoltHubV2PullMergeRequestInput = DoltHubV2PullMergeRequest;
+.	DoltHubV2PullMergeRequestSchema	schema	object	DoltHubV2PullMergeRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pullNumber: z.ZodNumber; }, z.core.$strip>
+.	DoltHubV2PullMergeResponse	type	-	export type DoltHubV2PullMergeResponse = DoltHubOperationRef;
+.	DoltHubV2PullsListMethod	type	-	export interface DoltHubV2PullsListMethod { (req: DoltHubV2PullsListRequest, signal?: AbortSignal): Promise<DoltHubV2PullsListResponse>; }
+.	DoltHubV2PullsListRequest	type	-	export interface DoltHubV2PullsListRequest { owner: string; database: string; pageToken?: string; }
+.	DoltHubV2PullsListResponse	type	-	export type DoltHubV2PullsListResponse = DoltHubV2Envelope<DoltHubV2Pull[]>;
+.	DoltHubV2PullsNamespace	type	-	export interface DoltHubV2PullsNamespace { list: DoltHubV2PullsListMethod; create: DoltHubV2PullCreateMethod; get: DoltHubV2PullGetMethod; merge: DoltHubV2PullMergeMethod; }
+.	DoltHubV2SqlNamespace	type	-	export interface DoltHubV2SqlNamespace { read: DoltHubV2SqlReadMethod; write: DoltHubV2SqlWriteMethod; }
+.	DoltHubV2SqlReadColumn	type	-	export interface DoltHubV2SqlReadColumn { name: string; type: string; is_primary_key: boolean; source_table: string; }
+.	DoltHubV2SqlReadRequest	type	-	export interface DoltHubV2SqlReadRequest { owner: string; database: string; ref?: string; query: string; }
+.	DoltHubV2SqlReadResponse	type	-	export interface DoltHubV2SqlReadResponse { columns: DoltHubV2SqlReadColumn[]; rows: DoltHubV2SqlRow[]; status: string; warnings?: string[]; }
+.	DoltHubV2SqlRow	type	-	export type DoltHubV2SqlRow = (string | null)[];
+.	DoltHubV2SqlWriteMethod	type	-	export interface DoltHubV2SqlWriteMethod { (req: DoltHubV2SqlWriteRequest, signal?: AbortSignal): Promise<DoltHubV2SqlWriteResponse>; schema: ApicitySchema<DoltHubV2SqlWriteRequest>; }
+.	DoltHubV2SqlWriteParsedRequest	type	-	export type DoltHubV2SqlWriteParsedRequest = z.output<typeof DoltHubV2SqlWriteRequestSchema>;
+.	DoltHubV2SqlWriteRequest	type	-	export interface DoltHubV2SqlWriteRequest { owner: string; database: string; fromBranch: string; toBranch: string; query: string; }
+.	DoltHubV2SqlWriteRequestInput	type	-	export type DoltHubV2SqlWriteRequestInput = DoltHubV2SqlWriteRequest;
+.	DoltHubV2SqlWriteRequestSchema	schema	object	DoltHubV2SqlWriteRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; fromBranch: z.ZodString; toBranch: z.ZodString; query: z.ZodString; }, z.core.$strip>
+.	DoltHubV2SqlWriteResponse	type	-	export type DoltHubV2SqlWriteResponse = DoltHubOperationRef;
+.	DoltHubV2User	type	-	export interface DoltHubV2User { username: string; display_name: string; bio?: string; location?: string; website_url?: string; profile_pic_url?: string; email_addresses: DoltHubV2UserEmail[]; }
+.	DoltHubV2UserEmail	type	-	export interface DoltHubV2UserEmail { address: string; is_primary: boolean; is_verified: boolean; }
+.	DoltHubV2UserGetResponse	type	-	export type DoltHubV2UserGetResponse = DoltHubV2User;
+.	DoltHubV2UserNamespace	type	-	export interface DoltHubV2UserNamespace { get: DoltHubV2UserGetMethod; }
+.	DoltHubWritePollParsedRequest	type	-	export type DoltHubWritePollParsedRequest = z.output<typeof DoltHubWritePollRequestSchema>;
+.	DoltHubWritePollRequest	type	-	export interface DoltHubWritePollRequest { owner: string; database: string; operationName: string; }
+.	DoltHubWritePollRequestInput	type	-	export type DoltHubWritePollRequestInput = DoltHubWritePollRequest;
+.	DoltHubWritePollRequestSchema	schema	object	DoltHubWritePollRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; operationName: z.ZodString; }, z.core.$strip>
+.	DoltHubWritePollResponse	type	-	export interface DoltHubWritePollResponse { _id: string; done: boolean; res_details?: DoltHubWritePollDetails; }
+.	createDoltHub	function	function	export declare function createDoltHub(opts?: DoltHubOptions): DoltHubProvider;
+.	createDoltHub().api.v2.databases.branches.create	call	-	(req: DoltHubV2BranchCreateRequest, signal?: AbortSignal): Promise<DoltHubV2BranchCreateResponse>
+.	createDoltHub().api.v2.databases.branches.list	call	-	(req: DoltHubV2BranchesListRequest, signal?: AbortSignal): Promise<DoltHubV2BranchesListResponse>
+.	createDoltHub().api.v2.databases.create	call	-	(req: DoltHubV2DatabaseCreateRequest, signal?: AbortSignal): Promise<DoltHubV2DatabaseCreateResponse>
+.	createDoltHub().api.v2.databases.forks.create	call	-	(req: DoltHubForkCreateRequest, signal?: AbortSignal): Promise<DoltHubForkCreateResponse>
+.	createDoltHub().api.v2.databases.pulls.create	call	-	(req: DoltHubV2PullCreateRequest, signal?: AbortSignal): Promise<DoltHubV2PullCreateResponse>
+.	createDoltHub().api.v2.databases.pulls.get	call	-	(req: DoltHubV2PullGetRequest, signal?: AbortSignal): Promise<DoltHubV2PullGetResponse>
+.	createDoltHub().api.v2.databases.pulls.list	call	-	(req: DoltHubV2PullsListRequest, signal?: AbortSignal): Promise<DoltHubV2PullsListResponse>
+.	createDoltHub().api.v2.databases.pulls.merge	call	-	(req: DoltHubV2PullMergeRequest, signal?: AbortSignal): Promise<DoltHubV2PullMergeResponse>
+.	createDoltHub().api.v2.databases.sql.read	call	-	(req: DoltHubV2SqlReadRequest, signal?: AbortSignal): Promise<DoltHubV2SqlReadResponse>
+.	createDoltHub().api.v2.databases.sql.write	call	-	(req: DoltHubV2SqlWriteRequest, signal?: AbortSignal): Promise<DoltHubV2SqlWriteResponse>
+.	createDoltHub().api.v2.operations.get	call	-	(req: DoltHubOperationsGetRequest, signal?: AbortSignal): Promise<DoltHubOperationsGetResponse>
+.	createDoltHub().api.v2.user.get	call	-	(signal?: AbortSignal): Promise<DoltHubV2UserGetResponse>
+.	createDoltHub().v1alpha1.branches.create	call	-	(req: DoltHubBranchCreateRequest, signal?: AbortSignal): Promise<DoltHubBranchCreateResponse>
+.	createDoltHub().v1alpha1.branches.list	call	-	(req: DoltHubBranchesListRequest, signal?: AbortSignal): Promise<DoltHubBranchesListResponse>
+.	createDoltHub().v1alpha1.database.create	call	-	(req: DoltHubDatabaseCreateRequest, signal?: AbortSignal): Promise<DoltHubDatabaseCreateResponse>
+.	createDoltHub().v1alpha1.pulls.create	call	-	(req: DoltHubPullCreateRequest, signal?: AbortSignal): Promise<DoltHubPullCreateResponse>
+.	createDoltHub().v1alpha1.pulls.get	call	-	(req: DoltHubPullGetRequest, signal?: AbortSignal): Promise<DoltHubPullGetResponse>
+.	createDoltHub().v1alpha1.pulls.list	call	-	(req: DoltHubPullsListRequest, signal?: AbortSignal): Promise<DoltHubPullsListResponse>
+.	createDoltHub().v1alpha1.pulls.merge	call	-	(req: DoltHubPullMergeRequest, signal?: AbortSignal): Promise<DoltHubPullMergeResponse>
+.	createDoltHub().v1alpha1.sql.read	call	-	(req: DoltHubSqlReadRequest, signal?: AbortSignal): Promise<DoltHubSqlReadResponse>
+.	createDoltHub().v1alpha1.sql.write	call	-	(req: DoltHubSqlWriteRequest, signal?: AbortSignal): Promise<DoltHubSqlWriteResponse>
+.	createDoltHub().v1alpha1.sql.writePoll	call	-	(req: DoltHubWritePollRequest, signal?: AbortSignal): Promise<DoltHubWritePollResponse>
+.	createDoltHub().v1alpha1.user.get	call	-	(signal?: AbortSignal): Promise<DoltHubUserGetResponse>
+./zod	DoltHubBranchCreateParsedRequest	type	-	export type DoltHubBranchCreateParsedRequest = z.output<typeof DoltHubBranchCreateRequestSchema>;
+./zod	DoltHubBranchCreateRequest	type	-	export type DoltHubBranchCreateRequest = z.input<typeof DoltHubBranchCreateRequestSchema>;
+./zod	DoltHubBranchCreateRequestInput	type	-	export type DoltHubBranchCreateRequestInput = DoltHubBranchCreateRequest;
+./zod	DoltHubBranchCreateRequestSchema	schema	object	DoltHubBranchCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; revisionType: z.ZodEnum<{ ref: "ref"; branch: "branch"; commit: "commit"; }>; revisionName: z.ZodString; newBranchName: z.ZodString; }, z.core.$strip>
+./zod	DoltHubBranchesListParsedRequest	type	-	export type DoltHubBranchesListParsedRequest = z.output<typeof DoltHubBranchesListRequestSchema>;
+./zod	DoltHubBranchesListRequest	type	-	export type DoltHubBranchesListRequest = z.input<typeof DoltHubBranchesListRequestSchema>;
+./zod	DoltHubBranchesListRequestInput	type	-	export type DoltHubBranchesListRequestInput = DoltHubBranchesListRequest;
+./zod	DoltHubBranchesListRequestSchema	schema	object	DoltHubBranchesListRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; }, z.core.$strip>
+./zod	DoltHubDatabaseCreateParsedRequest	type	-	export type DoltHubDatabaseCreateParsedRequest = z.output<typeof DoltHubDatabaseCreateRequestSchema>;
+./zod	DoltHubDatabaseCreateRequest	type	-	export type DoltHubDatabaseCreateRequest = z.input<typeof DoltHubDatabaseCreateRequestSchema>;
+./zod	DoltHubDatabaseCreateRequestInput	type	-	export type DoltHubDatabaseCreateRequestInput = DoltHubDatabaseCreateRequest;
+./zod	DoltHubDatabaseCreateRequestSchema	schema	object	DoltHubDatabaseCreateRequestSchema: z.ZodObject<{ description: z.ZodOptional<z.ZodString>; ownerName: z.ZodOptional<z.ZodString>; repoName: z.ZodOptional<z.ZodString>; visibility: z.ZodOptional<z.ZodEnum<{ public: "public"; private: "private"; }>>; }, z.core.$strip>
+./zod	DoltHubForkCreateParsedRequest	type	-	export type DoltHubForkCreateParsedRequest = z.output<typeof DoltHubForkCreateRequestSchema>;
+./zod	DoltHubForkCreateRequest	type	-	export type DoltHubForkCreateRequest = z.input<typeof DoltHubForkCreateRequestSchema>;
+./zod	DoltHubForkCreateRequestInput	type	-	export type DoltHubForkCreateRequestInput = DoltHubForkCreateRequest;
+./zod	DoltHubForkCreateRequestSchema	schema	object	DoltHubForkCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; newOwner: z.ZodString; }, z.core.$strip>
+./zod	DoltHubOptions	type	-	export type DoltHubOptions = z.infer<typeof DoltHubOptionsSchema>;
+./zod	DoltHubOptionsSchema	schema	object	DoltHubOptionsSchema: z.ZodObject<{ baseURL: z.ZodOptional<z.ZodString>; apiToken: z.ZodOptional<z.ZodString>; timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<typeof fetch, typeof fetch>>; }, z.core.$strip>
+./zod	DoltHubPullCreateParsedRequest	type	-	export type DoltHubPullCreateParsedRequest = z.output<typeof DoltHubPullCreateRequestSchema>;
+./zod	DoltHubPullCreateRequest	type	-	export type DoltHubPullCreateRequest = z.input<typeof DoltHubPullCreateRequestSchema>;
+./zod	DoltHubPullCreateRequestInput	type	-	export type DoltHubPullCreateRequestInput = DoltHubPullCreateRequest;
+./zod	DoltHubPullCreateRequestSchema	schema	object	DoltHubPullCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; title: z.ZodOptional<z.ZodString>; description: z.ZodOptional<z.ZodString>; fromBranchOwnerName: z.ZodOptional<z.ZodString>; fromBranchRepoName: z.ZodOptional<z.ZodString>; fromBranchName: z.ZodOptional<z.ZodString>; toBranchOwnerName: z.ZodOptional<z.ZodString>; toBranchRepoName: z.ZodOptional<z.ZodString>; toBranchName: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	DoltHubPullGetParsedRequest	type	-	export type DoltHubPullGetParsedRequest = z.output<typeof DoltHubPullGetRequestSchema>;
+./zod	DoltHubPullGetRequest	type	-	export type DoltHubPullGetRequest = z.input<typeof DoltHubPullGetRequestSchema>;
+./zod	DoltHubPullGetRequestInput	type	-	export type DoltHubPullGetRequestInput = DoltHubPullGetRequest;
+./zod	DoltHubPullGetRequestSchema	schema	object	DoltHubPullGetRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pullId: z.ZodString; }, z.core.$strip>
+./zod	DoltHubPullMergeParsedRequest	type	-	export type DoltHubPullMergeParsedRequest = z.output<typeof DoltHubPullMergeRequestSchema>;
+./zod	DoltHubPullMergeRequest	type	-	export type DoltHubPullMergeRequest = z.input<typeof DoltHubPullMergeRequestSchema>;
+./zod	DoltHubPullMergeRequestInput	type	-	export type DoltHubPullMergeRequestInput = DoltHubPullMergeRequest;
+./zod	DoltHubPullMergeRequestSchema	schema	object	DoltHubPullMergeRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pullId: z.ZodString; }, z.core.$strip>
+./zod	DoltHubPullsListParsedRequest	type	-	export type DoltHubPullsListParsedRequest = z.output<typeof DoltHubPullsListRequestSchema>;
+./zod	DoltHubPullsListRequest	type	-	export type DoltHubPullsListRequest = z.input<typeof DoltHubPullsListRequestSchema>;
+./zod	DoltHubPullsListRequestInput	type	-	export type DoltHubPullsListRequestInput = DoltHubPullsListRequest;
+./zod	DoltHubPullsListRequestSchema	schema	object	DoltHubPullsListRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pageToken: z.ZodOptional<z.ZodString>; filterByState: z.ZodOptional<z.ZodEnum<{ Open: "Open"; Closed: "Closed"; Merged: "Merged"; }>>; filterByReviewStatus: z.ZodOptional<z.ZodEnum<{ Approved: "Approved"; AssignedReviewer: "AssignedReviewer"; Rejected: "Rejected"; Reviewed: "Reviewed"; }>>; query: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	DoltHubSqlReadParsedRequest	type	-	export type DoltHubSqlReadParsedRequest = z.output<typeof DoltHubSqlReadRequestSchema>;
+./zod	DoltHubSqlReadRequest	type	-	export type DoltHubSqlReadRequest = z.input<typeof DoltHubSqlReadRequestSchema>;
+./zod	DoltHubSqlReadRequestInput	type	-	export type DoltHubSqlReadRequestInput = DoltHubSqlReadRequest;
+./zod	DoltHubSqlReadRequestSchema	schema	object	DoltHubSqlReadRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; ref: z.ZodOptional<z.ZodString>; query: z.ZodString; }, z.core.$strip>
+./zod	DoltHubSqlWriteParsedRequest	type	-	export type DoltHubSqlWriteParsedRequest = z.output<typeof DoltHubSqlWriteRequestSchema>;
+./zod	DoltHubSqlWriteRequest	type	-	export type DoltHubSqlWriteRequest = z.input<typeof DoltHubSqlWriteRequestSchema>;
+./zod	DoltHubSqlWriteRequestInput	type	-	export type DoltHubSqlWriteRequestInput = DoltHubSqlWriteRequest;
+./zod	DoltHubSqlWriteRequestSchema	schema	object	DoltHubSqlWriteRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; fromBranch: z.ZodString; toBranch: z.ZodString; query: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	DoltHubV2BranchCreateParsedRequest	type	-	export type DoltHubV2BranchCreateParsedRequest = z.output<typeof DoltHubV2BranchCreateRequestSchema>;
+./zod	DoltHubV2BranchCreateRequest	type	-	export type DoltHubV2BranchCreateRequest = z.input<typeof DoltHubV2BranchCreateRequestSchema>;
+./zod	DoltHubV2BranchCreateRequestInput	type	-	export type DoltHubV2BranchCreateRequestInput = DoltHubV2BranchCreateRequest;
+./zod	DoltHubV2BranchCreateRequestSchema	schema	object	DoltHubV2BranchCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; name: z.ZodString; from: z.ZodUnion<readonly [ z.ZodObject<{ branch: z.ZodString; }, z.core.$strip>, z.ZodObject<{ commit: z.ZodString; }, z.core.$strip> ]>; }, z.core.$strip>
+./zod	DoltHubV2DatabaseCreateParsedRequest	type	-	export type DoltHubV2DatabaseCreateParsedRequest = z.output<typeof DoltHubV2DatabaseCreateRequestSchema>;
+./zod	DoltHubV2DatabaseCreateRequest	type	-	export type DoltHubV2DatabaseCreateRequest = z.input<typeof DoltHubV2DatabaseCreateRequestSchema>;
+./zod	DoltHubV2DatabaseCreateRequestInput	type	-	export type DoltHubV2DatabaseCreateRequestInput = DoltHubV2DatabaseCreateRequest;
+./zod	DoltHubV2DatabaseCreateRequestSchema	schema	object	DoltHubV2DatabaseCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; name: z.ZodString; visibility: z.ZodEnum<{ public: "public"; private: "private"; }>; description: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	DoltHubV2PullCreateParsedRequest	type	-	export type DoltHubV2PullCreateParsedRequest = z.output<typeof DoltHubV2PullCreateRequestSchema>;
+./zod	DoltHubV2PullCreateRequest	type	-	export type DoltHubV2PullCreateRequest = z.input<typeof DoltHubV2PullCreateRequestSchema>;
+./zod	DoltHubV2PullCreateRequestInput	type	-	export type DoltHubV2PullCreateRequestInput = DoltHubV2PullCreateRequest;
+./zod	DoltHubV2PullCreateRequestSchema	schema	object	DoltHubV2PullCreateRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; title: z.ZodString; description: z.ZodOptional<z.ZodString>; from_branch: z.ZodObject<{ database: z.ZodObject<{ owner: z.ZodString; name: z.ZodString; }, z.core.$strip>; branch_name: z.ZodString; }, z.core.$strip>; to_branch: z.ZodObject<{ database: z.ZodObject<{ owner: z.ZodString; name: z.ZodString; }, z.core.$strip>; branch_name: z.ZodString; }, z.core.$strip>; }, z.core.$strip>
+./zod	DoltHubV2PullMergeParsedRequest	type	-	export type DoltHubV2PullMergeParsedRequest = z.output<typeof DoltHubV2PullMergeRequestSchema>;
+./zod	DoltHubV2PullMergeRequest	type	-	export type DoltHubV2PullMergeRequest = z.input<typeof DoltHubV2PullMergeRequestSchema>;
+./zod	DoltHubV2PullMergeRequestInput	type	-	export type DoltHubV2PullMergeRequestInput = DoltHubV2PullMergeRequest;
+./zod	DoltHubV2PullMergeRequestSchema	schema	object	DoltHubV2PullMergeRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; pullNumber: z.ZodNumber; }, z.core.$strip>
+./zod	DoltHubV2SqlWriteParsedRequest	type	-	export type DoltHubV2SqlWriteParsedRequest = z.output<typeof DoltHubV2SqlWriteRequestSchema>;
+./zod	DoltHubV2SqlWriteRequest	type	-	export type DoltHubV2SqlWriteRequest = z.input<typeof DoltHubV2SqlWriteRequestSchema>;
+./zod	DoltHubV2SqlWriteRequestInput	type	-	export type DoltHubV2SqlWriteRequestInput = DoltHubV2SqlWriteRequest;
+./zod	DoltHubV2SqlWriteRequestSchema	schema	object	DoltHubV2SqlWriteRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; fromBranch: z.ZodString; toBranch: z.ZodString; query: z.ZodString; }, z.core.$strip>
+./zod	DoltHubWritePollParsedRequest	type	-	export type DoltHubWritePollParsedRequest = z.output<typeof DoltHubWritePollRequestSchema>;
+./zod	DoltHubWritePollRequest	type	-	export type DoltHubWritePollRequest = z.input<typeof DoltHubWritePollRequestSchema>;
+./zod	DoltHubWritePollRequestInput	type	-	export type DoltHubWritePollRequestInput = DoltHubWritePollRequest;
+./zod	DoltHubWritePollRequestSchema	schema	object	DoltHubWritePollRequestSchema: z.ZodObject<{ owner: z.ZodString; database: z.ZodString; operationName: z.ZodString; }, z.core.$strip>

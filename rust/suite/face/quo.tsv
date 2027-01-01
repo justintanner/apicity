@@ -1,0 +1,23 @@
+entry	name	kind	runtime	type
+.	QuoE164PhoneNumberSchema	schema	object	QuoE164PhoneNumberSchema: z.ZodString
+.	QuoError	class	function	export declare class QuoError extends Error { readonly status: number; readonly body: unknown; readonly code?: string; constructor(message: string, status: number, body?: unknown, code?: string); }
+.	QuoMessage	type	-	export interface QuoMessage { id: string; to: string[]; from: string; text: string; phoneNumberId: string | null; conversationId: string; direction: string; userId: string; status: string; createdAt: string; updatedAt: string; [key: string]: unknown; }
+.	QuoMessagesMethod	type	-	export interface QuoMessagesMethod { (request: QuoSendMessageRequest, signal?: AbortSignal): Promise<QuoSendMessageResponse>; schema: z.ZodType<QuoSendMessageRequest>; }
+.	QuoOptions	type	-	export interface QuoOptions { apiKey?: string; baseURL?: string; timeout?: number; fetch?: typeof fetch; }
+.	QuoPhoneNumberIdSchema	schema	object	QuoPhoneNumberIdSchema: z.ZodString
+.	QuoProvider	type	-	export interface QuoProvider { v1: QuoV1Namespace; }
+.	QuoSendMessageInput	type	-	export type QuoSendMessageInput = z.input<typeof QuoSendMessageRequestSchema>;
+.	QuoSendMessageParsed	type	-	export type QuoSendMessageParsed = z.output<typeof QuoSendMessageRequestSchema>;
+.	QuoSendMessageRequest	type	-	export interface QuoSendMessageRequest { content: string; from: string; to: string[]; phoneNumberId?: string; userId?: string; setInboxStatus?: "done"; }
+.	QuoSendMessageRequestSchema	schema	object	QuoSendMessageRequestSchema: z.ZodObject<{ content: z.ZodString; from: z.ZodUnion<readonly [ z.ZodString, z.ZodString ]>; to: z.ZodArray<z.ZodString>; phoneNumberId: z.ZodOptional<z.ZodString>; userId: z.ZodOptional<z.ZodString>; setInboxStatus: z.ZodOptional<z.ZodLiteral<"done">>; }, z.core.$strip>
+.	QuoSendMessageResponse	type	-	export interface QuoSendMessageResponse { data: QuoMessage; [key: string]: unknown; }
+.	QuoUserIdSchema	schema	object	QuoUserIdSchema: z.ZodString
+.	QuoV1Namespace	type	-	export interface QuoV1Namespace { messages: QuoMessagesMethod; }
+.	createQuo	function	function	export declare function createQuo(options?: QuoOptions): QuoProvider;
+.	createQuo().v1.messages	call	-	(request: QuoSendMessageRequest, signal?: AbortSignal): Promise<QuoSendMessageResponse>
+./zod	QuoE164PhoneNumberSchema	schema	object	QuoE164PhoneNumberSchema: z.ZodString
+./zod	QuoPhoneNumberIdSchema	schema	object	QuoPhoneNumberIdSchema: z.ZodString
+./zod	QuoSendMessageInput	type	-	export type QuoSendMessageInput = z.input<typeof QuoSendMessageRequestSchema>;
+./zod	QuoSendMessageParsed	type	-	export type QuoSendMessageParsed = z.output<typeof QuoSendMessageRequestSchema>;
+./zod	QuoSendMessageRequestSchema	schema	object	QuoSendMessageRequestSchema: z.ZodObject<{ content: z.ZodString; from: z.ZodUnion<readonly [ z.ZodString, z.ZodString ]>; to: z.ZodArray<z.ZodString>; phoneNumberId: z.ZodOptional<z.ZodString>; userId: z.ZodOptional<z.ZodString>; setInboxStatus: z.ZodOptional<z.ZodLiteral<"done">>; }, z.core.$strip>
+./zod	QuoUserIdSchema	schema	object	QuoUserIdSchema: z.ZodString

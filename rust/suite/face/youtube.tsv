@@ -1,0 +1,73 @@
+entry	name	kind	runtime	type
+.	YouTubeChannel	type	-	export interface YouTubeChannel { kind: string; etag: string; id: string; snippet?: YouTubeChannelSnippet; }
+.	YouTubeChannelSnippet	type	-	export interface YouTubeChannelSnippet { title: string; description: string; publishedAt: string; customUrl?: string; thumbnails?: Record<string, { url: string; width?: number; height?: number; }>; }
+.	YouTubeChannelsListParsedRequest	type	-	export type YouTubeChannelsListParsedRequest = z.output<typeof YouTubeChannelsListRequestSchema>;
+.	YouTubeChannelsListRequest	type	-	export type YouTubeChannelsListRequest = z.input<typeof YouTubeChannelsListRequestSchema>;
+.	YouTubeChannelsListRequestInput	type	-	export type YouTubeChannelsListRequestInput = YouTubeChannelsListRequest;
+.	YouTubeChannelsListRequestSchema	schema	object	YouTubeChannelsListRequestSchema: z.ZodObject<{ part: z.ZodString; id: z.ZodOptional<z.ZodString>; mine: z.ZodOptional<z.ZodBoolean>; forUsername: z.ZodOptional<z.ZodString>; maxResults: z.ZodOptional<z.ZodNumber>; pageToken: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	YouTubeChannelsListResponse	type	-	export interface YouTubeChannelsListResponse { kind: string; etag: string; nextPageToken?: string; pageInfo: YouTubePageInfo; items: YouTubeChannel[]; }
+.	YouTubeChannelsNamespace	type	-	export interface YouTubeChannelsNamespace { list: YouTubeChannelsListMethod; }
+.	YouTubeError	class	function	export declare class YouTubeError extends Error { readonly status: number; readonly body: unknown; readonly code?: string; constructor(message: string, status: number, body?: unknown, code?: string); }
+.	YouTubeGetTranscriptMethod	type	-	export interface YouTubeGetTranscriptMethod { (req: import("./zod.js").YouTubeGetTranscriptRequest, signal?: AbortSignal): Promise<YouTubeGetTranscriptResponse>; }
+.	YouTubeGetTranscriptParsedRequest	type	-	export type YouTubeGetTranscriptParsedRequest = z.output<typeof YouTubeGetTranscriptRequestSchema>;
+.	YouTubeGetTranscriptRequest	type	-	export type YouTubeGetTranscriptRequest = z.input<typeof YouTubeGetTranscriptRequestSchema>;
+.	YouTubeGetTranscriptRequestInput	type	-	export type YouTubeGetTranscriptRequestInput = YouTubeGetTranscriptRequest;
+.	YouTubeGetTranscriptRequestSchema	schema	object	YouTubeGetTranscriptRequestSchema: z.ZodObject<{ videoId: z.ZodString; lang: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	YouTubeGetTranscriptResponse	type	-	export interface YouTubeGetTranscriptResponse { segments: YouTubeTranscriptSegment[]; plainText: string; }
+.	YouTubeGetVideoMetadataMethod	type	-	export interface YouTubeGetVideoMetadataMethod { (req: YouTubeGetVideoMetadataRequest, signal?: AbortSignal): Promise<YouTubeGetVideoMetadataResponse>; }
+.	YouTubeGetVideoMetadataParsedRequest	type	-	export type YouTubeGetVideoMetadataParsedRequest = z.output<typeof YouTubeGetVideoMetadataRequestSchema>;
+.	YouTubeGetVideoMetadataRequest	type	-	export type YouTubeGetVideoMetadataRequest = z.input<typeof YouTubeGetVideoMetadataRequestSchema>;
+.	YouTubeGetVideoMetadataRequestInput	type	-	export type YouTubeGetVideoMetadataRequestInput = YouTubeGetVideoMetadataRequest;
+.	YouTubeGetVideoMetadataRequestSchema	schema	object	YouTubeGetVideoMetadataRequestSchema: z.ZodObject<{ videoId: z.ZodString; }, z.core.$strip>
+.	YouTubeGetVideoMetadataResponse	type	-	export interface YouTubeGetVideoMetadataResponse { title: string; authorName: string; authorUrl: string; type: string; html: string; width: number; height: number; thumbnailUrl: string; thumbnailWidth: number; thumbnailHeight: number; providerName: string; providerUrl: string; }
+.	YouTubeLocalizationsInput	type	-	export interface YouTubeLocalizationsInput { [key: string]: { title: string; description?: string; }; }
+.	YouTubeOptions	type	-	export type YouTubeOptions = z.infer<typeof YouTubeOptionsSchema>;
+.	YouTubeOptionsSchema	schema	object	YouTubeOptionsSchema: z.ZodObject<{ accessToken: z.ZodOptional<z.ZodString>; baseURL: z.ZodOptional<z.ZodString>; timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<typeof fetch, typeof fetch>>; }, z.core.$strip>
+.	YouTubePageInfo	type	-	export interface YouTubePageInfo { totalResults: number; resultsPerPage: number; }
+.	YouTubeProvider	type	-	export interface YouTubeProvider { videos: YouTubeVideosNamespace; channels: YouTubeChannelsNamespace; transcripts: YouTubeTranscriptsNamespace; videoMetadata: YouTubeGetVideoMetadataMethod; }
+.	YouTubeRecordingDetailsInput	type	-	export interface YouTubeRecordingDetailsInput { recordingDate?: string; }
+.	YouTubeTranscriptSegment	type	-	export interface YouTubeTranscriptSegment { text: string; start: number; duration: number; }
+.	YouTubeTranscriptsNamespace	type	-	export interface YouTubeTranscriptsNamespace { get: YouTubeGetTranscriptMethod; }
+.	YouTubeVideo	type	-	export interface YouTubeVideo { kind: string; etag: string; id: string; snippet?: YouTubeVideoSnippet; }
+.	YouTubeVideoResource	type	-	export interface YouTubeVideoResource extends YouTubeVideo { status?: YouTubeVideoStatusResponse; contentDetails?: unknown; recordingDetails?: { recordingDate?: string; }; localizations?: Record<string, { title: string; description?: string; }>; }
+.	YouTubeVideoSnippet	type	-	export interface YouTubeVideoSnippet { publishedAt: string; channelId: string; title: string; description: string; channelTitle: string; }
+.	YouTubeVideoSnippetInput	type	-	export interface YouTubeVideoSnippetInput { title: string; description?: string; tags?: string[]; categoryId?: string; defaultLanguage?: string; }
+.	YouTubeVideoStatusInput	type	-	export interface YouTubeVideoStatusInput { embeddable?: boolean; license?: "youtube" | "creativeCommon"; privacyStatus?: "public" | "unlisted" | "private"; publicStatsViewable?: boolean; publishAt?: string; selfDeclaredMadeForKids?: boolean; containsSyntheticMedia?: boolean; }
+.	YouTubeVideoStatusResponse	type	-	export interface YouTubeVideoStatusResponse { uploadStatus?: string; failureReason?: string; rejectionReason?: string; privacyStatus?: string; publishAt?: string; license?: string; embeddable?: boolean; publicStatsViewable?: boolean; madeForKids?: boolean; selfDeclaredMadeForKids?: boolean; containsSyntheticMedia?: boolean; }
+.	YouTubeVideosInsertMethod	type	-	export interface YouTubeVideosInsertMethod { (req: YouTubeVideosInsertRequest, signal?: AbortSignal): Promise<YouTubeVideosInsertResponse>; }
+.	YouTubeVideosInsertParsedRequest	type	-	export type YouTubeVideosInsertParsedRequest = z.output<typeof YouTubeVideosInsertRequestSchema>;
+.	YouTubeVideosInsertRequest	type	-	export type YouTubeVideosInsertRequest = z.input<typeof YouTubeVideosInsertRequestSchema>;
+.	YouTubeVideosInsertRequestInput	type	-	export type YouTubeVideosInsertRequestInput = YouTubeVideosInsertRequest;
+.	YouTubeVideosInsertRequestSchema	schema	object	YouTubeVideosInsertRequestSchema: z.ZodObject<{ snippet: z.ZodOptional<z.ZodObject<{ title: z.ZodString; description: z.ZodOptional<z.ZodString>; tags: z.ZodOptional<z.ZodArray<z.ZodString>>; categoryId: z.ZodOptional<z.ZodString>; defaultLanguage: z.ZodOptional<z.ZodString>; }, z.core.$strip>>; status: z.ZodOptional<z.ZodObject<{ embeddable: z.ZodOptional<z.ZodBoolean>; license: z.ZodOptional<z.ZodEnum<{ youtube: "youtube"; creativeCommon: "creativeCommon"; }>>; privacyStatus: z.ZodOptional<z.ZodEnum<{ unlisted: "unlisted"; public: "public"; private: "private"; }>>; publicStatsViewable: z.ZodOptional<z.ZodBoolean>; publishAt: z.ZodOptional<z.ZodString>; selfDeclaredMadeForKids: z.ZodOptional<z.ZodBoolean>; containsSyntheticMedia: z.ZodOptional<z.ZodBoolean>; }, z.core.$strip>>; recordingDetails: z.ZodOptional<z.ZodObject<{ recordingDate: z.ZodOptional<z.ZodString>; }, z.core.$strip>>; localizations: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodObject<{ title: z.ZodString; description: z.ZodOptional<z.ZodString>; }, z.core.$strip>>>; video: z.ZodInstanceOf<Blob>; notifySubscribers: z.ZodOptional<z.ZodBoolean>; onBehalfOfContentOwner: z.ZodOptional<z.ZodString>; onBehalfOfContentOwnerChannel: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	YouTubeVideosInsertResponse	type	-	export type YouTubeVideosInsertResponse = YouTubeVideoResource;
+.	YouTubeVideosListMethod	type	-	export interface YouTubeVideosListMethod { (req: YouTubeVideosListRequest, signal?: AbortSignal): Promise<YouTubeVideosListResponse>; }
+.	YouTubeVideosListResponse	type	-	export interface YouTubeVideosListResponse { kind: string; etag: string; items: YouTubeVideo[]; pageInfo?: { totalResults: number; resultsPerPage: number; }; }
+.	YouTubeVideosNamespace	type	-	export interface YouTubeVideosNamespace { list: YouTubeVideosListMethod; insert: YouTubeVideosInsertMethod; }
+.	createYouTube	function	function	export declare function createYouTube(opts?: YouTubeOptions): YouTubeProvider;
+.	createYouTube().channels.list	call	-	(req: YouTubeChannelsListRequest, signal?: AbortSignal): Promise<YouTubeChannelsListResponse>
+.	createYouTube().transcripts.get	call	-	(req: import("./zod.js").YouTubeGetTranscriptRequest, signal?: AbortSignal): Promise<YouTubeGetTranscriptResponse>
+.	createYouTube().videoMetadata	call	-	(req: YouTubeGetVideoMetadataRequest, signal?: AbortSignal): Promise<YouTubeGetVideoMetadataResponse>
+.	createYouTube().videos.insert	call	-	(req: YouTubeVideosInsertRequest, signal?: AbortSignal): Promise<YouTubeVideosInsertResponse>
+.	createYouTube().videos.list	call	-	(req: YouTubeVideosListRequest, signal?: AbortSignal): Promise<YouTubeVideosListResponse>
+./zod	YouTubeChannelsListParsedRequest	type	-	export type YouTubeChannelsListParsedRequest = z.output<typeof YouTubeChannelsListRequestSchema>;
+./zod	YouTubeChannelsListRequest	type	-	export type YouTubeChannelsListRequest = z.input<typeof YouTubeChannelsListRequestSchema>;
+./zod	YouTubeChannelsListRequestInput	type	-	export type YouTubeChannelsListRequestInput = YouTubeChannelsListRequest;
+./zod	YouTubeChannelsListRequestSchema	schema	object	YouTubeChannelsListRequestSchema: z.ZodObject<{ part: z.ZodString; id: z.ZodOptional<z.ZodString>; mine: z.ZodOptional<z.ZodBoolean>; forUsername: z.ZodOptional<z.ZodString>; maxResults: z.ZodOptional<z.ZodNumber>; pageToken: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	YouTubeGetTranscriptParsedRequest	type	-	export type YouTubeGetTranscriptParsedRequest = z.output<typeof YouTubeGetTranscriptRequestSchema>;
+./zod	YouTubeGetTranscriptRequest	type	-	export type YouTubeGetTranscriptRequest = z.input<typeof YouTubeGetTranscriptRequestSchema>;
+./zod	YouTubeGetTranscriptRequestInput	type	-	export type YouTubeGetTranscriptRequestInput = YouTubeGetTranscriptRequest;
+./zod	YouTubeGetTranscriptRequestSchema	schema	object	YouTubeGetTranscriptRequestSchema: z.ZodObject<{ videoId: z.ZodString; lang: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	YouTubeGetVideoMetadataParsedRequest	type	-	export type YouTubeGetVideoMetadataParsedRequest = z.output<typeof YouTubeGetVideoMetadataRequestSchema>;
+./zod	YouTubeGetVideoMetadataRequest	type	-	export type YouTubeGetVideoMetadataRequest = z.input<typeof YouTubeGetVideoMetadataRequestSchema>;
+./zod	YouTubeGetVideoMetadataRequestInput	type	-	export type YouTubeGetVideoMetadataRequestInput = YouTubeGetVideoMetadataRequest;
+./zod	YouTubeGetVideoMetadataRequestSchema	schema	object	YouTubeGetVideoMetadataRequestSchema: z.ZodObject<{ videoId: z.ZodString; }, z.core.$strip>
+./zod	YouTubeLocalizationsInputSchema	schema	object	YouTubeLocalizationsInputSchema: z.ZodRecord<z.ZodString, z.ZodObject<{ title: z.ZodString; description: z.ZodOptional<z.ZodString>; }, z.core.$strip>>
+./zod	YouTubeOptions	type	-	export type YouTubeOptions = z.infer<typeof YouTubeOptionsSchema>;
+./zod	YouTubeOptionsSchema	schema	object	YouTubeOptionsSchema: z.ZodObject<{ accessToken: z.ZodOptional<z.ZodString>; baseURL: z.ZodOptional<z.ZodString>; timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<typeof fetch, typeof fetch>>; }, z.core.$strip>
+./zod	YouTubeRecordingDetailsInputSchema	schema	object	YouTubeRecordingDetailsInputSchema: z.ZodObject<{ recordingDate: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	YouTubeVideoSnippetInputSchema	schema	object	YouTubeVideoSnippetInputSchema: z.ZodObject<{ title: z.ZodString; description: z.ZodOptional<z.ZodString>; tags: z.ZodOptional<z.ZodArray<z.ZodString>>; categoryId: z.ZodOptional<z.ZodString>; defaultLanguage: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	YouTubeVideoStatusInputSchema	schema	object	YouTubeVideoStatusInputSchema: z.ZodObject<{ embeddable: z.ZodOptional<z.ZodBoolean>; license: z.ZodOptional<z.ZodEnum<{ youtube: "youtube"; creativeCommon: "creativeCommon"; }>>; privacyStatus: z.ZodOptional<z.ZodEnum<{ unlisted: "unlisted"; public: "public"; private: "private"; }>>; publicStatsViewable: z.ZodOptional<z.ZodBoolean>; publishAt: z.ZodOptional<z.ZodString>; selfDeclaredMadeForKids: z.ZodOptional<z.ZodBoolean>; containsSyntheticMedia: z.ZodOptional<z.ZodBoolean>; }, z.core.$strip>
+./zod	YouTubeVideosInsertParsedRequest	type	-	export type YouTubeVideosInsertParsedRequest = z.output<typeof YouTubeVideosInsertRequestSchema>;
+./zod	YouTubeVideosInsertRequest	type	-	export type YouTubeVideosInsertRequest = z.input<typeof YouTubeVideosInsertRequestSchema>;
+./zod	YouTubeVideosInsertRequestInput	type	-	export type YouTubeVideosInsertRequestInput = YouTubeVideosInsertRequest;
+./zod	YouTubeVideosInsertRequestSchema	schema	object	YouTubeVideosInsertRequestSchema: z.ZodObject<{ snippet: z.ZodOptional<z.ZodObject<{ title: z.ZodString; description: z.ZodOptional<z.ZodString>; tags: z.ZodOptional<z.ZodArray<z.ZodString>>; categoryId: z.ZodOptional<z.ZodString>; defaultLanguage: z.ZodOptional<z.ZodString>; }, z.core.$strip>>; status: z.ZodOptional<z.ZodObject<{ embeddable: z.ZodOptional<z.ZodBoolean>; license: z.ZodOptional<z.ZodEnum<{ youtube: "youtube"; creativeCommon: "creativeCommon"; }>>; privacyStatus: z.ZodOptional<z.ZodEnum<{ unlisted: "unlisted"; public: "public"; private: "private"; }>>; publicStatsViewable: z.ZodOptional<z.ZodBoolean>; publishAt: z.ZodOptional<z.ZodString>; selfDeclaredMadeForKids: z.ZodOptional<z.ZodBoolean>; containsSyntheticMedia: z.ZodOptional<z.ZodBoolean>; }, z.core.$strip>>; recordingDetails: z.ZodOptional<z.ZodObject<{ recordingDate: z.ZodOptional<z.ZodString>; }, z.core.$strip>>; localizations: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodObject<{ title: z.ZodString; description: z.ZodOptional<z.ZodString>; }, z.core.$strip>>>; video: z.ZodInstanceOf<Blob>; notifySubscribers: z.ZodOptional<z.ZodBoolean>; onBehalfOfContentOwner: z.ZodOptional<z.ZodString>; onBehalfOfContentOwnerChannel: z.ZodOptional<z.ZodString>; }, z.core.$strip>

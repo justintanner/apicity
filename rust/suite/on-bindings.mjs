@@ -89,14 +89,22 @@ function standIn({ provider, module }) {
   return module === provider ? "index" : MODULES[module];
 }
 
-function bindingsOf(wanted) {
-  return path.join(BINDINGS, wanted.provider, `${standIn(wanted)}.js`);
+function bindingDir(provider, packed) {
+  if (!packed) return path.join(BINDINGS, provider);
+  return path.dirname(packed.get("@apicity/" + provider));
+}
+
+function bindingsOf(wanted, packed) {
+  return path.join(
+    bindingDir(wanted.provider, packed),
+    `${standIn(wanted)}.js`
+  );
 }
 
 /** Where else the bindings have what a module of a package exports. */
-function besides({ provider }) {
+function besides({ provider }, packed) {
   const file = provider === "har" ? "media.js" : "zod.js";
-  return path.join(BINDINGS, provider, file);
+  return path.join(bindingDir(provider, packed), file);
 }
 
 /** The file of a module, which is written in one of two languages. */
@@ -135,8 +143,10 @@ function reexport(names, file) {
 }
 
 /** The rate table a module exports: the bindings have all of them in one. */
-function ratesText(name) {
-  const index = JSON.stringify(path.join(BINDINGS, "cost/index.js"));
+function ratesText(name, packed) {
+  const index = JSON.stringify(
+    path.join(bindingDir("cost", packed), "index.js")
+  );
   return `import { PRICING } from ${index};\nexport const { ${name} } = PRICING;\n`;
 }
 
@@ -144,15 +154,18 @@ function ratesText(name) {
  * The package's module, with every export the bindings have from them: from
  * the module that stands in for it, or from one beside it.
  */
-async function moduleText(wanted) {
+async function moduleText(wanted, packed) {
   const { provider, module } = wanted;
   const directory = path.join(PACKAGES, provider);
   const built = moduleFile(path.join(directory, "dist/src"), module, "js");
   const source = moduleFile(path.join(directory, "src"), module, "ts");
   const [, table] = (provider === "cost" && RATES.exec(module)) || [];
   let lacking = (await namesOf(built)).filter((name) => name !== table);
-  const lines = table === undefined ? [] : [ratesText(table)];
-  for (const file of new Set([bindingsOf(wanted), besides(wanted)])) {
+  const lines = table === undefined ? [] : [ratesText(table, packed)];
+  for (const file of new Set([
+    bindingsOf(wanted, packed),
+    besides(wanted, packed),
+  ])) {
     const own = await namesOf(file);
     const shared = lacking.filter((name) => own.includes(name));
     lines.push(reexport(shared, file));
@@ -187,20 +200,26 @@ function isPackage(importer) {
 }
 
 /** Whether the bindings stand in for a module that is asked for. */
-function isOurs(wanted, importer) {
+function isOurs(wanted, importer, packed) {
   if (wanted === undefined || standIn(wanted) === undefined) return false;
-  return !isPackage(importer) && fs.existsSync(bindingsOf(wanted));
+  return !isPackage(importer) && fs.existsSync(bindingsOf(wanted, packed));
 }
 
-export function onBindings() {
+export function onBindings(packed) {
   return {
     name: "apicity-on-bindings",
     enforce: "pre",
     resolveId(source, importer) {
+      // Public imports see exactly what Node resolved in the scratch
+      // consumer. Only relative imports of internals need the adapters.
+      if (packed && source.startsWith("@apicity/")) {
+        if (!packed.has(source)) throw new Error("No packed entry " + source);
+        return packed.get(source);
+      }
       if (isConverter(source, importer)) return OUR_CONVERTER;
       const named = fromPackageName(source);
       const wanted = named ?? fromSourcePath(source, importer);
-      if (isOurs(wanted, importer)) {
+      if (isOurs(wanted, importer, packed)) {
         return `${VIRTUAL}${wanted.provider}/${wanted.module}`;
       }
       if (named === undefined) return undefined;
@@ -210,7 +229,7 @@ export function onBindings() {
       if (id === OUR_CONVERTER) return CONVERTER_TEXT;
       if (!id.startsWith(VIRTUAL)) return undefined;
       const [provider, ...module] = id.slice(VIRTUAL.length).split("/");
-      return moduleText({ provider, module: module.join("/") });
+      return moduleText({ provider, module: module.join("/") }, packed);
     },
   };
 }

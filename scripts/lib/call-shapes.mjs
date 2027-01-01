@@ -110,6 +110,10 @@ export const OVERRIDES = {
       param: [{ kind: "field", property: "requestRoute" }, { kind: "derived" }],
     },
   },
+  "alibaba\tWS\tapiWs.v1.live": {
+    why: "{WorkspaceId} is the first label of the workspace host, taken from the factory's baseURL option, not from the caller.",
+    placeholders: { WorkspaceId: { kind: "derived" } },
+  },
 
   // --- placeholders named after a local, not a request property -------------
   "dolthub\tGET\tapi.v2.operations.get": {

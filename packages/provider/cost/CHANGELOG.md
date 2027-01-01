@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Alibaba `qwen-audio-4-live` (`WS apiWs.v1.live`, slug `qwenaudio4live`, display `Qwen Audio 4 Live`, tier `expensive`) per session second at an active and a standby rate: $0.000650 and $0.000325 in International (Singapore), $0.000424 and $0.000212 in China (Beijing) (source `https://www.alibabacloud.com/help/en/model-studio/model-pricing`, read 2027-01-01). Pass `usage.seconds` of `session.closed` as `costHints.durationSeconds` and `usage.paused_seconds` as the new optional `costHints.standbySeconds`; a standby length above the session's fails closed (ac-3idkli).
+
 - Price fal `alibaba/qwen-image-3.5/text-to-image` (`POST alibaba.qwenImage3p5.textToImage`, slug `qwenimg3p5`, display `"Qwen Image 3.5"`, tier `expensive`) from the model card and pricing API ($0.004/unit) read 2026-12-31: $0.012 per output image up to 2,250,000 pixels (1K, including omitted `image_size` defaulting to `square_hd`) or $0.024 above that (2K) across 1–6 outputs ($0.012–$0.144); passing `image_size: null` fails closed because the model selects output dimensions automatically. The `t2i` frontier now lists fal beside WaveSpeed for `Qwen-Image-3.5` at rank 8, and the recorded `portrait_16_9` call billed `x-fal-billable-units: 3`, $0.012 (ac-hcqqdz).
 
 - Price WaveSpeed `alibaba/qwen-audio-4/tts` at $0.035 per 1,000 billable characters of `text`. Each Han character counts twice and every other Unicode code point counts once, up to 20,000 billable characters ($0.70). The text-to-speech frontier lists WaveSpeed alongside Alibaba for `Qwen-Audio-4-TTS` (ac-q0pylt).

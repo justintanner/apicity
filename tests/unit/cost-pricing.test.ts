@@ -1055,6 +1055,75 @@ describe("PRICING data", () => {
     expect(eu.warnings.join(" ")).toContain("EU");
   });
 
+  it("alibaba prices qwen-audio-4-live per active and standby session second in Beijing and Singapore", () => {
+    const model = "qwen-audio-4-live";
+    expect(PRICING.alibaba[model]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.00065 },
+      source: { asOf: "2027-01-01" },
+    });
+    const quote = (
+      region: string,
+      costHints: { durationSeconds?: number; standbySeconds?: number }
+    ) =>
+      computeEstimate({
+        provider: "alibaba",
+        baseURL: `https://llm-abc123.${region}.maas.aliyuncs.com`,
+        payload: { model },
+        costHints,
+      });
+
+    // The captured session's session.closed usage
+    // (tests/fixtures/alibaba-live-qwen-audio-4-live.transcript.json).
+    const captured = quote("cn-beijing", {
+      durationSeconds: 12.023,
+      standbySeconds: 0,
+    });
+    expect(captured.warnings).toEqual([]);
+    expect(captured.usd).toBeCloseTo(0.005097752, 12);
+    expect(quote("cn-beijing", { durationSeconds: 12.023 }).usd).toBe(
+      captured.usd
+    );
+
+    // 40 s active and 20 s standby of a 60 s session.
+    const paused = { durationSeconds: 60, standbySeconds: 20 };
+    const beijing = quote("cn-beijing", paused);
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.usd).toBeCloseTo(40 * 0.000424 + 20 * 0.000212, 12);
+    expect(beijing.breakdown).toMatchObject({
+      units: 40,
+      unit: "seconds",
+      perUnitUsd: 0.000424,
+    });
+    expect(beijing.breakdown.extraUsd).toBeCloseTo(20 * 0.000212, 12);
+    const singapore = quote("ap-southeast-1", paused);
+    expect(singapore.warnings).toEqual([]);
+    expect(singapore.usd).toBeCloseTo(40 * 0.00065 + 20 * 0.000325, 12);
+
+    for (const standbySeconds of [-1, 61, Number.NaN]) {
+      const refused = quote("cn-beijing", {
+        durationSeconds: 60,
+        standbySeconds,
+      });
+      expect(refused.usd).toBe(0);
+      expect(refused.warnings.join(" ")).toContain("costHints.standbySeconds");
+    }
+    expect(quote("cn-beijing", {}).warnings.join(" ")).toContain(
+      "costHints.durationSeconds"
+    );
+    // Frankfurt has no published row.
+    expect(
+      computeEstimate({
+        provider: "alibaba",
+        payload: { model },
+        costHints: { ...paused, alibabaDeploymentScope: "EU" },
+      }).warnings
+    ).toEqual([
+      "alibaba 'qwen-audio-4-live': no bundled media rate for scope 'EU'",
+    ]);
+  });
+
   it("alibaba prices qwen-audio-4-asr per second of input audio in Beijing, Singapore and Frankfurt", () => {
     const model = "qwen-audio-4-asr";
     expect(PRICING.alibaba[model]).toMatchObject({

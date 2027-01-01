@@ -88,7 +88,7 @@ describe("apicity frontier", () => {
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-29\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-31\s+3\/9\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-31\s+4\/9\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-28\s+9\/10\s+elo$/m
@@ -136,7 +136,7 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
-      models: "3/9",
+      models: "4/9",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
@@ -470,6 +470,9 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
+      /^4\s+Qwen Audio 4 Live \(alpha\)\s+88\.9\s+alibaba\s+apiWs\.v1\.live \(websocket\)\s+qwen-audio-4-live\s+0\.00065 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
       /^5\s+GPT-Live-1\.2 \(Astra, high\)\s+88\.3\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\.2\s+0\.0008333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
@@ -486,9 +489,10 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("GPT-Live-1 (Sol, low)");
     expect(table).not.toContain("Gemini 3.8 Live");
     expect(table).toContain(
-      "not yet in apicity: Gemini Live Duplex 1 (Medium), Phonic 1.1 (High), Gemini Live 1 (High), Qwen Audio 4 Live (alpha), Muse Realtime Voice, Realtime1-Mini"
+      "not yet in apicity: Gemini Live Duplex 1 (Medium), Phonic 1.1 (High), Gemini Live 1 (High), Muse Realtime Voice, Realtime1-Mini"
     );
     expect(table).not.toContain("connectAlibabaRealtime");
+    expect(table).toContain("connectAlibabaLive");
     expect(table).toContain("connectXaiRealtime");
     expect(table).toContain("connectElevenLabsRealtime");
     expect(table).toContain("One-shot HTTP turn");
@@ -518,18 +522,30 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(4);
+    expect(envelope.data).toHaveLength(5);
     for (const row of envelope.data) {
       expect(row.metric).toBe("index");
       expect(row).not.toHaveProperty("elo");
     }
     expect(envelope.data.map((row) => [row.rank, row.score])).toEqual([
+      [4, 88.9],
       [5, 88.3],
       [7, 85.5],
       [7, 85.5],
       [9, 80.2],
     ]);
     expect(envelope.data[0]).toMatchObject({
+      rank: 4,
+      model: "Qwen Audio 4 Live (alpha)",
+      score: 88.9,
+      provider: "alibaba",
+      dotPath: "apiWs.v1.live",
+      modelId: "qwen-audio-4-live",
+      transport: "websocket",
+      price: { unit: "seconds", min: 0.00065, max: 0.00065 },
+    });
+    expect(envelope.data[0].note).toContain('session.model "alpha"');
+    expect(envelope.data[1]).toMatchObject({
       rank: 5,
       model: "GPT-Live-1.2 (Astra, high)",
       score: 88.3,
@@ -539,10 +555,10 @@ describe("apicity frontier", () => {
       transport: "websocket",
       price: { unit: "seconds", min: 0.0008333333, max: 0.0008333333 },
     });
-    expect(envelope.data[0].note).toContain(
+    expect(envelope.data[1].note).toContain(
       "Astra Responses backend at high effort"
     );
-    expect(envelope.data[1]).toMatchObject({
+    expect(envelope.data[2]).toMatchObject({
       rank: 7,
       model: "Grok Voice 3.0",
       provider: "xai",
@@ -555,8 +571,8 @@ describe("apicity frontier", () => {
         max: 0.0013333333,
       },
     });
-    expect(envelope.data[1].note).toContain("connectXaiRealtime");
-    expect(envelope.data[2]).toMatchObject({
+    expect(envelope.data[2].note).toContain("connectXaiRealtime");
+    expect(envelope.data[3]).toMatchObject({
       rank: 7,
       model: "Grok Voice 3.0",
       provider: "fal",
@@ -564,9 +580,9 @@ describe("apicity frontier", () => {
       modelId: "-",
       price: { unit: "dynamic" },
     });
-    expect(envelope.data[2]).not.toHaveProperty("transport");
-    expect(envelope.data[2].note).toContain("One-shot HTTP turn");
-    expect(envelope.data[3]).toMatchObject({
+    expect(envelope.data[3]).not.toHaveProperty("transport");
+    expect(envelope.data[3].note).toContain("One-shot HTTP turn");
+    expect(envelope.data[4]).toMatchObject({
       rank: 9,
       model: "Eleven Realtime v1 Max",
       score: 80.2,
@@ -576,7 +592,7 @@ describe("apicity frontier", () => {
       transport: "websocket",
       price: { unit: "seconds", min: 0.0013333333, max: 0.0013333333 },
     });
-    expect(envelope.data[3].note).toContain("connectElevenLabsRealtime");
+    expect(envelope.data[4].note).toContain("connectElevenLabsRealtime");
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {

@@ -629,19 +629,32 @@ first 3 minutes are used); omitting it selects a public voice. Minimum charge is
 [AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),
 captured 2026-12-31. Ranks real-time speech-to-speech models on the Artificial
 Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.
-Prices as of 2026-12-11 and 2026-12-19.
+Prices as of 2026-12-11, 2026-12-19 and 2027-01-01.
 
 | Rank | Model                         | Creator       | Index | Price                       | apicity endpoints                                                                                                                              |
 | ---- | ----------------------------- | ------------- | ----- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | Gemini Live Duplex 1 (Medium) | Google        | 90.9  | -                           | not yet in apicity                                                                                                                             |
 | 2    | Phonic 1.1 (High)             | Phonic        | 90.2  | -                           | not yet in apicity                                                                                                                             |
 | 3    | Gemini Live 1 (High)          | Google        | 89.6  | -                           | not yet in apicity                                                                                                                             |
-| 4    | Qwen Audio 4 Live (alpha)     | Alibaba Cloud | 88.9  | -                           | not yet in apicity                                                                                                                             |
+| 4    | Qwen Audio 4 Live (alpha)     | Alibaba Cloud | 88.9  | 0.00065 USD/s               | [alibaba `qwen-audio-4-live`](../packages/provider/alibaba/README.md#apiws) (WebSocket)                                                        |
 | 5    | GPT-Live-1.2 (Astra, high)    | OpenAI        | 88.3  | 0.0008333333 USD/s          | [openai `gpt-live-1.2`](../packages/provider/openai/README.md#live) (WebSocket)                                                                |
 | 6    | Muse Realtime Voice           | Meta          | 86.6  | -                           | not yet in apicity                                                                                                                             |
 | 7    | Grok Voice 3.0                | SpaceXAI      | 85.5  | 0.0013333333 USD/s, dynamic | [xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket), [fal `xai.grokVoice`](../packages/provider/fal/README.md#xai) |
 | 8    | Realtime1-Mini                | Fish Audio    | 84.9  | -                           | not yet in apicity                                                                                                                             |
 | 9    | Eleven Realtime v1 Max        | ElevenLabs    | 80.2  | 0.0013333333 USD/s          | [elevenlabs `eleven_realtime_v1_max`](../packages/provider/elevenlabs/README.md#convai) (WebSocket)                                            |
+
+Qwen Audio 4 Live (alpha): WebSocket-only, on a Model Studio workspace host:
+open the session with connectAlibabaLive from @apicity/alibaba/realtime (or
+alibaba.ws.apiWs.v1.live) with baseURL
+https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com (Singapore: ap-southeast-1)
+and params { model: "qwen-audio-4-live" }; the shared dashscope hosts do not
+serve it. Send session.update with session.model "alpha", the version the board
+scores (the default is beta), and delegation { type: "none" }, wait for
+session.updated, stream 16 kHz mono PCM with sendAudio, read 24 kHz PCM from
+session.output_audio.delta and text from session.output_transcript.delta, then
+send session.close and read usage.active_seconds from session.closed. The CLI
+describes this row and does not open sessions. Billed per second: $0.000650
+active and $0.000325 standby in Singapore, $0.000424 and $0.000212 in Beijing.
 
 GPT-Live-1.2 (Astra, high): Open the GPT-Live primary WebSocket with
 connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions),

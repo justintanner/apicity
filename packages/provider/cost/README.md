@@ -284,6 +284,7 @@ interface CostHints {
   resources?: number;
   durationSeconds?: number;
   inputDurationSeconds?: number;
+  standbySeconds?: number;
   inputResolution?: "480p" | "720p" | (string & {});
   aspectRatio?:
     | "21:9"
@@ -491,6 +492,11 @@ keeps the source's resolution, at most 720p, and the request has no resolution
 field, so an estimate needs both `inputDurationSeconds` and `inputResolution`
 (`"480p"` or `"720p"`; a larger source declares `"720p"`), and fails closed
 without them.
+
+`qwen-audio-4-live` bills every second of an open session, at an active or a
+lower standby rate. Pass `usage.seconds` of `session.closed` as
+`durationSeconds` and `usage.paused_seconds` as `standbySeconds` (none when
+absent); a standby length above the session's fails closed.
 
 `wan2.7-videoedit` bills its source's seconds beside its output's, at 0.10 USD/s
 (720P) or 0.15 USD/s (1080P, the default). The output keeps the source's length,

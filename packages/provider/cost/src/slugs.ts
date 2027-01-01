@@ -826,6 +826,8 @@ export const MODEL_SLUGS = {
     "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash",
     // Realtime voice chat via the DashScope /api-ws/v1/realtime WebSocket.
     "qwen-audio-3.0-realtime-plus": "qwenaudio3p0realtimeplus",
+    // Full-duplex voice chat via the workspace /api-ws/v1/live WebSocket.
+    "qwen-audio-4-live": "qwenaudio4live",
   },
 
   fireworks: {
@@ -2233,6 +2235,7 @@ export const MODEL_DISPLAY = {
     "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus",
     "qwen-audio-3.1-tts-flash": "Qwen-Audio-3.1-TTS-Flash",
     "qwen-audio-3.0-realtime-plus": "Qwen Audio 3.0 Realtime Plus",
+    "qwen-audio-4-live": "Qwen Audio 4 Live",
   },
 
   fireworks: {

@@ -690,7 +690,12 @@ describe("MODEL_SLUGS", () => {
       "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
       "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash",
       "qwen-audio-3.0-realtime-plus": "qwenaudio3p0realtimeplus",
+      "qwen-audio-4-live": "qwenaudio4live",
     });
+    expect(modelSlug("alibaba", "qwen-audio-4-live")).toBe("qwenaudio4live");
+    expect(modelDisplay("alibaba", "qwen-audio-4-live")).toBe(
+      "Qwen Audio 4 Live"
+    );
     expect(modelSlug("alibaba", "qwen-audio-3.0-realtime-plus")).toBe(
       "qwenaudio3p0realtimeplus"
     );

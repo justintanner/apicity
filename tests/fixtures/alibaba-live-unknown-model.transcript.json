@@ -1,0 +1,28 @@
+{
+  "source": "wss://llm-xxxxxxxxxxxxxxxx.cn-beijing.maas.aliyuncs.com/api-ws/v1/live",
+  "capturedOn": "2027-01-01",
+  "model": "qwen-audio-4-live-bogus",
+  "audio": null,
+  "timeline": [
+    {
+      "error": {
+        "message": "Model not exist.",
+        "status": 400,
+        "code": "InvalidParameter",
+        "body": {
+          "code": "InvalidParameter",
+          "message": "Model not exist.",
+          "request_id": "fc80af69-cd83-91ab-8fd9-789cf5e3c98f"
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "server",
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "scrubbed": ["workspace id"]
+}

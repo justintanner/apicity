@@ -70,6 +70,59 @@ export const ALIBABA_SCOPED_MEDIA_RATES: Readonly<
   "qwen-audio-3.1-tts-plus": { "Chinese mainland": { "": 0.00002 } },
 };
 
+// The seconds a Qwen-Audio-Live session bills: durationSeconds is the whole
+// session (`usage.seconds`) and standbySeconds the part of it in standby
+// (`usage.paused_seconds`, none when absent).
+function liveSeconds(
+  hints?: CostHints
+): { active: number; standby: number } | undefined {
+  const total = hintSeconds(hints);
+  const standby = hints?.standbySeconds ?? 0;
+  if (
+    total === undefined ||
+    typeof standby !== "number" ||
+    !(standby >= 0 && standby <= total)
+  )
+    return undefined;
+  return { active: total - standby, standby };
+}
+
+// Voice chat — Qwen-Audio-Live over the /api-ws/v1/live WebSocket of a
+// workspace host, billed per session second at an active and a standby rate.
+// Silence and a muted microphone stay active. session.closed states both
+// counts in `usage.active_seconds` and `usage.paused_seconds`. In `responses`
+// delegation the backend model's tokens bill beside this, at its own rates.
+function qwenAudioLive(active: number, standby: number): PerUnitPricing {
+  return {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => liveSeconds(hints)?.active,
+    select: [],
+    rates: { "": active },
+    extra: (_p, hints) => {
+      const seconds = liveSeconds(hints);
+      return seconds && seconds.standby * standby;
+    },
+    warn: (_p, hints) =>
+      hintSeconds(hints) !== undefined && liveSeconds(hints) === undefined
+        ? [
+            "alibaba 'qwen-audio-4-live': costHints.standbySeconds is the part of costHints.durationSeconds spent in standby, a number from 0 to that length",
+          ]
+        : [],
+    source: { ...source, asOf: "2027-01-01" },
+  };
+}
+
+// Media ids whose other scopes differ in more than `rates`: each scope has a
+// row of its own. China (Beijing): $0.000424 active, $0.000212 standby.
+export const ALIBABA_SCOPED_MEDIA_ROWS: Readonly<
+  Record<string, Partial<Record<AlibabaScope, PerUnitPricing>>>
+> = {
+  "qwen-audio-4-live": {
+    "Chinese mainland": qwenAudioLive(0.000424, 0.000212),
+  },
+};
+
 // Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
 // /api/v1/services/audio/tts/SpeechSynthesizer bills separately on input and
 // output tokens (`usage.input_tokens`, `usage.output_tokens`), unlike the
@@ -665,6 +718,12 @@ export const alibaba: Record<string, ModelPricing> = {
     ALIBABA_SCOPED_TOKEN_RATES["qwen-audio-3.0-realtime-plus"][
       "Chinese mainland"
     ]!,
+
+  // Voice chat — Qwen-Audio-4-Live, International (Singapore) list rates per
+  // session second: $0.000650 active, $0.000325 standby. See
+  // ALIBABA_SCOPED_MEDIA_ROWS for Beijing. Singapore's 36,000-second free
+  // quota is not modelled.
+  "qwen-audio-4-live": qwenAudioLive(0.00065, 0.000325),
 
   // Speech recognition — Qwen-Audio-ASR-Message over the inference WebSocket,
   // billed per million input and output tokens (`usage.input_tokens`,

@@ -1,0 +1,556 @@
+{
+  "source": "wss://llm-xxxxxxxxxxxxxxxx.cn-beijing.maas.aliyuncs.com/api-ws/v1/live",
+  "capturedOn": "2027-01-01",
+  "model": "qwen-audio-4-live",
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "format": "pcm",
+    "sample_rate": 16000,
+    "bytes": 190466,
+    "chunkBytes": 640
+  },
+  "outputAudio": {
+    "events": 26,
+    "bytes": 199680
+  },
+  "wallSeconds": 16.1,
+  "timeline": [
+    {
+      "receive": {
+        "event_id": "event_XK5DMRohLx9cHGBr7OmUh",
+        "type": "session.created",
+        "session": {
+          "output_audio_format": "pcm16",
+          "id": "sess_VgL8o3aFhJBvN1BDSD4uT",
+          "input_audio_format": "pcm16",
+          "modalities": ["text", "audio"],
+          "model": "qwen-audio-4-live",
+          "object": "realtime.session",
+          "voice": "yunshu",
+          "turn_detection": {
+            "type": "duplex"
+          }
+        }
+      }
+    },
+    {
+      "send": {
+        "type": "session.update",
+        "event_id": "evt_update",
+        "session": {
+          "model": "alpha",
+          "modalities": ["audio", "text"],
+          "instructions": "You are a meeting assistant. When the caller stops speaking, reply at once in one short English sentence.",
+          "input_audio_format": "pcm",
+          "output_audio_format": "pcm",
+          "delegation": {
+            "type": "none"
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "usage": {
+          "seconds": 3,
+          "active_seconds": 3,
+          "paused_seconds": 0
+        },
+        "type": "session.usage.updated",
+        "event_id": "event_e43bc4ef0b004181ae156af19c2c9c61"
+      }
+    },
+    {
+      "receive": {
+        "session": {
+          "id": "sess_VgL8o3aFhJBvN1BDSD4uT",
+          "object": "realtime.session",
+          "instructions": "You are a meeting assistant. When the caller stops speaking, reply at once in one short English sentence.",
+          "voice": "zhixia",
+          "tts": {},
+          "model": "alpha",
+          "modalities": ["audio", "text"],
+          "input_audio_format": "pcm",
+          "output_audio_format": "pcm",
+          "delegation": {
+            "type": "none"
+          },
+          "tools": [],
+          "transport": {
+            "type": "websocket"
+          },
+          "revision": 1
+        },
+        "type": "session.updated",
+        "event_id": "event_19220ef619a240c6a543da14d88df975"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 246,
+        "bytes": 157440
+      }
+    },
+    {
+      "receive": {
+        "usage": {
+          "seconds": 5,
+          "active_seconds": 5,
+          "paused_seconds": 0
+        },
+        "type": "session.usage.updated",
+        "event_id": "event_dfd0b949734b48f48e2fd9537c861df7"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 140,
+        "bytes": 89346
+      }
+    },
+    {
+      "receive": {
+        "delta": "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. ",
+        "start_ms": 254,
+        "end_ms": 7290,
+        "type": "session.input_transcript.delta",
+        "event_id": "event_aebbc0973d85470e969f965a7234caf0"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 24,
+        "bytes": 15360
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 0,
+        "end_ms": 160,
+        "type": "session.output_audio.delta",
+        "event_id": "event_cdb8e96e14e446029026d32199f9d412",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 8,
+        "bytes": 5120
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 160,
+        "end_ms": 320,
+        "type": "session.output_audio.delta",
+        "event_id": "event_9ad03525442844a4abc11731e643a5de",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 640
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 320,
+        "end_ms": 480,
+        "type": "session.output_audio.delta",
+        "event_id": "event_4ca8dcdfcc434a1d8d1850560fc7107b",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 6,
+        "bytes": 3840
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 480,
+        "end_ms": 640,
+        "type": "session.output_audio.delta",
+        "event_id": "event_1e834afe2c1448d0a5ced193bd8fd064",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 640
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 640,
+        "end_ms": 800,
+        "type": "session.output_audio.delta",
+        "event_id": "event_118cd6ce9a14408a9cb4efffee47bc9e",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 7,
+        "bytes": 4480
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 800,
+        "end_ms": 960,
+        "type": "session.output_audio.delta",
+        "event_id": "event_0e9f84b189c7428baba2906e28eb1ad2",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 9,
+        "bytes": 5760
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 960,
+        "end_ms": 1120,
+        "type": "session.output_audio.delta",
+        "event_id": "event_3febafd8e4e640dcabc74812c18b7c41",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 7,
+        "bytes": 4480
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 1120,
+        "end_ms": 1280,
+        "type": "session.output_audio.delta",
+        "event_id": "event_2c0818e5261a40d7a1cf6ecc1d695a52",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 1920
+      }
+    },
+    {
+      "receive": {
+        "delta": "Thanks for the welcome, I'm ready to discuss the timeline and deliverables.",
+        "start_ms": 8279,
+        "end_ms": 9079,
+        "type": "session.output_transcript.delta",
+        "event_id": "event_f5b9a72a7fb44df6aed4fb08cf0c84e9"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 5,
+        "bytes": 3200
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 1280,
+        "end_ms": 1440,
+        "type": "session.output_audio.delta",
+        "event_id": "event_5c3eb33b32224c60b3e05e77c3e54ceb",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 9,
+        "bytes": 5760
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 1440,
+        "end_ms": 1600,
+        "type": "session.output_audio.delta",
+        "event_id": "event_2923ee84b5da493da979b88554ccb268",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 7,
+        "bytes": 4480
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 1600,
+        "end_ms": 1760,
+        "type": "session.output_audio.delta",
+        "event_id": "event_d90a2e049a404e4aa35e92573b7b6e84",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 9,
+        "bytes": 5760
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 1760,
+        "end_ms": 1920,
+        "type": "session.output_audio.delta",
+        "event_id": "event_b234480491284b579320ee647639b5c2",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 8,
+        "bytes": 5120
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 1920,
+        "end_ms": 2080,
+        "type": "session.output_audio.delta",
+        "event_id": "event_06a9100261bc4d9bbbd6d7e7941fd1ad",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 5,
+        "bytes": 3200
+      }
+    },
+    {
+      "receive": {
+        "usage": {
+          "seconds": 10.001,
+          "active_seconds": 10.001,
+          "paused_seconds": 0
+        },
+        "type": "session.usage.updated",
+        "event_id": "event_addd4f960ae84297837779fc184dbe7f"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 1920
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 2080,
+        "end_ms": 2240,
+        "type": "session.output_audio.delta",
+        "event_id": "event_483bb5feb7bc476a86a4df709955b5aa",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 8,
+        "bytes": 5120
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 2240,
+        "end_ms": 2400,
+        "type": "session.output_audio.delta",
+        "event_id": "event_d7afa0c6c36f4372bf7d8add1b9fc76b",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 7,
+        "bytes": 4480
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 2400,
+        "end_ms": 2560,
+        "type": "session.output_audio.delta",
+        "event_id": "event_961b994304ac42728150c638592b7ff6",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 640
+      }
+    },
+    {
+      "send": {
+        "type": "session.close",
+        "event_id": "evt_close"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 2560,
+        "end_ms": 2720,
+        "type": "session.output_audio.delta",
+        "event_id": "event_1b525e208f82468ea9f97353589a5183",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 2720,
+        "end_ms": 2880,
+        "type": "session.output_audio.delta",
+        "event_id": "event_ecccb8baf46e40c99501092230d87f36",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 2880,
+        "end_ms": 3040,
+        "type": "session.output_audio.delta",
+        "event_id": "event_eb1ef2ba1b5d44e6958b618bc4cc0ea7",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 3040,
+        "end_ms": 3200,
+        "type": "session.output_audio.delta",
+        "event_id": "event_8d0660890ccd4841a5104e51b11e08aa",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 3200,
+        "end_ms": 3360,
+        "type": "session.output_audio.delta",
+        "event_id": "event_1b09616588cd4e70a914734ca7a468f9",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 3360,
+        "end_ms": 3520,
+        "type": "session.output_audio.delta",
+        "event_id": "event_1238964365494e348ead13c45f1b61d3",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 3520,
+        "end_ms": 3680,
+        "type": "session.output_audio.delta",
+        "event_id": "event_92f653cfed86472b8f35565778da34f1",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 3680,
+        "end_ms": 3840,
+        "type": "session.output_audio.delta",
+        "event_id": "event_5aae7cad9842460c8b4768e005f2abb9",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 3840,
+        "end_ms": 4000,
+        "type": "session.output_audio.delta",
+        "event_id": "event_b2add61edb7e44c68479ca4b8bb32f57",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "start_ms": 4000,
+        "end_ms": 4160,
+        "type": "session.output_audio.delta",
+        "event_id": "event_a4466ea8ef1e4227937483db101ce7a0",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "reason": "close_requested",
+        "session": {
+          "model": "alpha",
+          "modalities": ["audio", "text"],
+          "instructions": "You are a meeting assistant. When the caller stops speaking, reply at once in one short English sentence.",
+          "input_audio_format": "pcm",
+          "output_audio_format": "pcm",
+          "delegation": {
+            "type": "none"
+          },
+          "debug_stats": {
+            "enabled": false
+          },
+          "audio_processing": {
+            "uplink_buffer": {
+              "enabled": true,
+              "backend": "jitter",
+              "buffer_capacity_ms": 10000,
+              "submit_frames": 16
+            },
+            "downlink": {
+              "first_frame_delay_ms": 0
+            },
+            "prewarm": {
+              "enabled": true,
+              "target_prewarm_ms": 320,
+              "recovery_horizon_ms": 2000,
+              "max_speed": 1.15,
+              "hold_frames": 19,
+              "segment_enabled": true
+            }
+          },
+          "voice": "zhixia",
+          "turn_detection": {
+            "type": "server_vad"
+          },
+          "tools": [],
+          "id": "sess_VgL8o3aFhJBvN1BDSD4uT",
+          "object": "realtime.session",
+          "status": "active"
+        },
+        "usage": {
+          "seconds": 12.023,
+          "active_seconds": 12.023,
+          "paused_seconds": 0
+        },
+        "client_event_id": "evt_close",
+        "type": "session.closed",
+        "event_id": "event_b405ae7c45da4b7495414be76ab21f07"
+      }
+    },
+    {
+      "close": {
+        "by": "client",
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "scrubbed": ["workspace id", "session.output_audio.delta.delta"]
+}

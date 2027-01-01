@@ -1,6 +1,6 @@
 {
   "name": "@apicity/bach",
-  "version": "0.34.9",
+  "version": "0.34.10",
   "description": "Bach (Video Rebirth) video generation API provider.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@apicity/rust-bindings",
-  "version": "0.34.9",
+  "version": "0.34.10",
   "private": true,
   "description": "Apicity provider clients generated from the Rust runtime: one WebAssembly core, one module per provider.",
   "type": "module",

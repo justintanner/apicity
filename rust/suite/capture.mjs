@@ -24,13 +24,28 @@ const out = path.resolve(values.out ?? path.join(REPO, "rust/spec/suite"));
 const work = fs.mkdtempSync(path.join(os.tmpdir(), "apicity-suite-"));
 const home = path.join(work, "home");
 
+// A loopback jail made with unshare -rn reports uid 0. Root can open a
+// chmod 000 file, changing which HAR and grant checks run. Map the owner
+// of the checkout to an unprivileged uid inside the jail, as in CI.
+const [runner, ...prefix] =
+  process.getuid?.() === 0
+    ? [
+        "unshare",
+        "--user",
+        "--map-user=65534",
+        "--map-group=65534",
+        process.execPath,
+      ]
+    : [process.execPath];
+
 function run(strict, filters, retry = false) {
   const report = strict ? "strict" : "fallback";
   const finished = path.join(work, report + ".json");
   fs.rmSync(finished, { force: true });
   const result = spawnSync(
-    process.execPath,
+    runner,
     [
+      ...prefix,
       "node_modules/vitest/vitest.mjs",
       "run",
       "--config",
@@ -50,6 +65,7 @@ function run(strict, filters, retry = false) {
       },
     }
   );
+  if (result.error) throw result.error;
   if (![0, 1].includes(result.status) || !fs.existsSync(finished)) {
     throw new Error(
       `${report} run did not finish (${result.signal ?? result.status})`
@@ -85,13 +101,24 @@ function run(strict, filters, retry = false) {
 }
 
 try {
-  // The tool tests start pnpm offline. Expose Corepack's existing tool cache
-  // in the empty home, without exposing user settings or provider keys.
   fs.mkdirSync(home);
-  const cache = path.join(os.homedir(), ".cache/node/corepack");
-  if (fs.existsSync(cache)) {
-    fs.mkdirSync(path.join(home, ".cache/node"), { recursive: true });
-    fs.symlinkSync(cache, path.join(home, ".cache/node/corepack"), "dir");
+  // The pack-list tests start pnpm offline with HOME unset. Where pnpm
+  // is a Corepack shim, expose the pinned executable directly, as on CI.
+  const { packageManager } = JSON.parse(
+    fs.readFileSync(path.join(REPO, "package.json"), "utf8")
+  );
+  const version = packageManager.split("@")[1].split("+")[0];
+  const pnpm = path.join(
+    os.homedir(),
+    ".cache/node/corepack/v1/pnpm",
+    version,
+    "bin/pnpm.cjs"
+  );
+  if (fs.existsSync(pnpm)) {
+    const bin = path.join(work, "bin");
+    fs.mkdirSync(bin);
+    fs.symlinkSync(pnpm, path.join(bin, "pnpm"));
+    process.env.PATH = bin + path.delimiter + process.env.PATH;
   }
   const before = recordingsFingerprint();
   const strict = run(true);

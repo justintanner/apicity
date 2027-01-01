@@ -8,6 +8,23 @@ import { repoRelative } from "../migrate/trace/lib/paths.mjs";
 
 const { work, strict } = inject("capture");
 const file = repoRelative(expect.getState().testPath);
+// These two files also probe for optional host tools (claude and ffmpeg).
+// Provide just the utilities the portable tests use. The normal package
+// suite still exercises every tool installed on its runner.
+if (
+  file === "tests/unit/cli-plugin.test.ts" ||
+  file === "tests/unit/tiktok-clip-helpers.test.ts"
+) {
+  const bin = fs.mkdtempSync(path.join(work, "bin-"));
+  const dirs = process.env.PATH.split(path.delimiter);
+  for (const name of ["bash", "cat", "dirname", "git"]) {
+    const dir = dirs.find((d) => fs.existsSync(path.join(d, name)));
+    if (!dir) throw new Error(`Missing ${name} for ${file}`);
+    fs.symlinkSync(path.resolve(dir, name), path.join(bin, name));
+  }
+  process.env.PATH = bin;
+}
+
 // S6 compares the programs themselves. Count the calls but never spool the
 // huge catalog walks performed by the TypeScript command line.
 const command =

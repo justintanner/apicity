@@ -22,6 +22,8 @@ import {
   AlibabaInferenceSessionOptions,
   AlibabaRealtimeConnection,
   AlibabaRealtimeSessionOptions,
+  AlibabaLiveConnection,
+  AlibabaLiveSessionOptions,
   AlibabaSpeechSynthesizerRequest,
   AlibabaSpeechSynthesizerResponse,
   AlibabaVoiceEnrollmentRequest,
@@ -34,6 +36,7 @@ import {
   AlibabaMultimodalGenerationEndpointSchema,
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaRealtimeParamsSchema,
+  AlibabaLiveParamsSchema,
   AlibabaSpeechSynthesizerRequestSchema,
   AlibabaVoiceEnrollmentRequestSchema,
 } from "./zod";
@@ -412,6 +415,22 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
         });
       },
       { schema: AlibabaRealtimeParamsSchema }
+    ),
+    // WS wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/live
+    // Docs: https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live-websocket-access
+    live: Object.assign(
+      async (
+        options: AlibabaLiveSessionOptions
+      ): Promise<AlibabaLiveConnection> => {
+        // Loaded on first use so the main entry point never imports `ws`.
+        const { connectAlibabaLive } = await import("./realtime");
+        return connectAlibabaLive({
+          ...options,
+          apiKey: opts.apiKey,
+          baseURL,
+        });
+      },
+      { schema: AlibabaLiveParamsSchema }
     ),
   };
 

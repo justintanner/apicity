@@ -1,4 +1,4 @@
 [
 {"at":123,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
-{"at":649,"billing":{"kind":"free","reason":"Public trend reads; the client sends no key and recordings show no charge field. The product's credit plans bill other features.","source":{"url":"https://endless.app/docs/api/social/public-tiktok-trends","asOf":"2026-11-04"}},"rows":[["GET","social.tiktokTrends.public"],["GET","social.trends.public"]]}
+{"at":650,"billing":{"kind":"free","reason":"Public trend reads; the client sends no key and recordings show no charge field. The product's credit plans bill other features.","source":{"url":"https://endless.app/docs/api/social/public-tiktok-trends","asOf":"2026-11-04"}},"rows":[["GET","social.tiktokTrends.public"],["GET","social.trends.public"]]}
 ]

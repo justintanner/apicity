@@ -177,7 +177,7 @@ fn text_in<'a>(body: &'a Value, path: &[&str]) -> Option<&'a str> {
 fn told_of(kind: &Kind, body: &Value) -> (Option<String>, Option<Value>) {
     let holder: &[&str] = match kind.name {
         "openai-live" => &["error"],
-        "alibaba-realtime" => &[],
+        "alibaba-realtime" | "alibaba-live" => &[],
         _ => return (None, None),
     };
     let named = |key| text_in(body, &[holder, &[key]].concat());
@@ -446,7 +446,7 @@ impl Session {
         let event = match self.kind.audio {
             Audio::None => return Err(self.lacks("takes no audio")),
             Audio::Bytes => None,
-            Audio::Event => Some(json!({ "type": "input_audio_buffer.append", "audio": base64() })),
+            Audio::Event(kind) => Some(json!({ "type": kind, "audio": base64() })),
             Audio::Chunk => Some(self.chunk(base64(), options)),
         };
         self.check_outlet(outlet)?;

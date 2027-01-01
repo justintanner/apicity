@@ -44,6 +44,20 @@ fn row(provider: &str, key: &str) -> Res<Value> {
         .ok_or_else(|| format!("unsupported: {provider} has no pricing row {key}"))
 }
 
+/// A scoped per-unit row `constant[key][scope]` exported beside a provider's
+/// table (e.g. `ALIBABA_SCOPED_MEDIA_ROWS["qwen-audio-4-live"]["Chinese mainland"]`).
+fn scoped_row(provider: &str, constant: &str, key: &str, scope: &str) -> Res<Value> {
+    let table = module::module(&format!("pricing/{provider}"))?.lookup(constant)?;
+    let by_scope = get_property(&table, key)?;
+    let found = get_property(&by_scope, scope)?;
+    if found.is_nullish() {
+        return Err(format!(
+            "unsupported: {provider} {constant} has no pricing row {key} for scope {scope}"
+        ));
+    }
+    Ok(found)
+}
+
 /// The row's function in one slot; `undefined` when the row has none.
 fn slot_function(row: &Value, slot: RowSlot) -> Res<Value> {
     match slot {
@@ -57,14 +71,13 @@ fn slot_function(row: &Value, slot: RowSlot) -> Res<Value> {
     }
 }
 
-fn run_row(
-    provider: &str,
-    key: &str,
+fn run_row_value(
+    row: &Value,
     slot: RowSlot,
     payload: &JsonObject,
     hints: Option<&JsonObject>,
 ) -> Res<JsValue> {
-    let function = slot_function(&row(provider, key)?, slot)?;
+    let function = slot_function(row, slot)?;
     let optional = matches!(slot, RowSlot::Warn | RowSlot::Extra);
     if optional && function.is_nullish() {
         return Ok(JsValue::Undefined);
@@ -74,6 +87,33 @@ fn run_row(
         hints.map_or(Value::Undefined, from_json_object),
     ];
     to_js(&call_value(&function, &args)?)
+}
+
+fn run_row(
+    provider: &str,
+    key: &str,
+    slot: RowSlot,
+    payload: &JsonObject,
+    hints: Option<&JsonObject>,
+) -> Res<JsValue> {
+    run_row_value(&row(provider, key)?, slot, payload, hints)
+}
+
+fn run_scoped_row(
+    provider: &str,
+    constant: &str,
+    key: &str,
+    scope: &str,
+    slot: RowSlot,
+    payload: &JsonObject,
+    hints: Option<&JsonObject>,
+) -> Res<JsValue> {
+    run_row_value(
+        &scoped_row(provider, constant, key, scope)?,
+        slot,
+        payload,
+        hints,
+    )
 }
 
 /// A rule's failure as the error JavaScript throws. No rule throws on its
@@ -98,6 +138,19 @@ pub fn call_row(
     hints: Option<&JsonObject>,
 ) -> Result<JsValue, CostError> {
     run_row(provider, key, slot, payload, hints).map_err(thrown)
+}
+
+/// Call one function of a scoped per-unit row `constant[key][scope]`.
+pub fn call_scoped_row(
+    provider: &str,
+    constant: &str,
+    key: &str,
+    scope: &str,
+    slot: RowSlot,
+    payload: &JsonObject,
+    hints: Option<&JsonObject>,
+) -> Result<JsValue, CostError> {
+    run_scoped_row(provider, constant, key, scope, slot, payload, hints).map_err(thrown)
 }
 
 fn run_function(module: &str, name: &str, args: &[JsValue]) -> Res<JsValue> {

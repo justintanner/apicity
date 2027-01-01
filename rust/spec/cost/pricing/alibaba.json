@@ -95,6 +95,7 @@
 "qwen-audio-3.1-tts-plus":{"kind":"perUnit","unit":"characters","select":[],"rates":{"":0.00003},"source":{"url":"https://www.alibabacloud.com/help/en/model-studio/model-pricing","asOf":"2026-12-11"}},
 "qwen-audio-3.1-tts-flash":{"kind":"tokens","rate":{"input":0.212,"output":1.696},"source":{"url":"https://www.alibabacloud.com/help/en/model-studio/model-pricing","asOf":"2026-12-11"}},
 "qwen-audio-3.0-realtime-plus":{"kind":"tokens","rate":{"input":0.688,"output":5.501},"modalityRates":{"audio":{"input":5.501,"output":20.628}},"source":{"url":"https://www.alibabacloud.com/help/en/model-studio/model-pricing","asOf":"2026-12-11"}},
+"qwen-audio-4-live":{"kind":"perUnit","unit":"seconds","select":[],"rates":{"":0.00065},"warn":true,"extra":true,"source":{"url":"https://www.alibabacloud.com/help/en/model-studio/model-pricing","asOf":"2027-01-01"}},
 "qwen-audio-3.1-asr-flash-message":{"kind":"tokens","rate":{"input":0.848,"output":0.636},"source":{"url":"https://www.alibabacloud.com/help/en/model-studio/model-pricing","asOf":"2026-12-18"}},
 "happyhorse-1.0-video-edit":{"kind":"perUnit","unit":"seconds","select":[{"name":"resolution","required":true}],"rates":{"720P":0.14,"1080P":0.24},"warn":true,"source":{"url":"https://www.alibabacloud.com/help/en/model-studio/model-pricing","asOf":"2026-11-21"}}
 }

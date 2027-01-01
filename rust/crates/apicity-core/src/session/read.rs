@@ -80,10 +80,16 @@ fn live(value: Value) -> Reading {
     })
 }
 
-fn dash_scope(value: Value) -> Reading {
+fn dash_scope(value: Value, has_final: bool) -> Reading {
     let map = object(value)?;
     if is_text(map.get("type")) {
-        return Ok(Read::Event(Value::Object(map)));
+        let is_last = has_final && map["type"] == "session.closed";
+        let event = Value::Object(map);
+        return Ok(if is_last {
+            Read::Final(event)
+        } else {
+            Read::Event(event)
+        });
     }
     let refuses = is_text(map.get("code")) && is_text(map.get("message"));
     if refuses {
@@ -142,7 +148,8 @@ pub(super) fn read(reader: Reader, frame: &Frame) -> Reading {
             with_text(text_value(frame)?, "type").map(|event| Read::Event(Value::Object(event)))
         }
         Reader::Live => live(value_of(frame)?),
-        Reader::DashScope => dash_scope(value_of(frame)?),
+        Reader::DashScope => dash_scope(value_of(frame)?, false),
+        Reader::DashScopeLive => dash_scope(value_of(frame)?, true),
         Reader::Headed => headed(text_value(frame)?),
         Reader::Object => object(value_of(frame)?).map(|map| Read::Event(Value::Object(map))),
         Reader::Message => message(value_of(frame)?),

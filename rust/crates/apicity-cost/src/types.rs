@@ -260,6 +260,11 @@ impl CostHints {
         self.with("inputDurationSeconds", seconds)
     }
 
+    /// The part of `durationSeconds` a Qwen-Audio-Live session spent in standby.
+    pub fn standby_seconds(self, seconds: f64) -> Self {
+        self.with("standbySeconds", seconds)
+    }
+
     /// The source video's resolution, e.g. `720p`.
     pub fn input_resolution(self, resolution: &str) -> Self {
         self.with("inputResolution", resolution)

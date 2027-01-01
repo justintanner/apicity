@@ -7,10 +7,10 @@
 
 use crate::compute::common::failed_with;
 use crate::compute::declared_usage::evaluate_declared_usage;
-use crate::compute::per_unit::{evaluate_per_unit_scoped, PerUnitKey};
+use crate::compute::per_unit::{evaluate_per_unit_scoped, PerUnitKey, PerUnitOverride};
 use crate::deployment::{
-    alibaba_allowed_modalities, alibaba_media_rates, alibaba_scope, alibaba_token_entry,
-    scoped_payload_problem, AlibabaDeployment, AlibabaScope,
+    alibaba_allowed_modalities, alibaba_media_entry, alibaba_scope, alibaba_token_entry,
+    scoped_payload_problem, AlibabaDeployment, AlibabaMediaEntry, AlibabaScope,
 };
 use crate::error::CostError;
 use crate::extract::{as_object, as_string};
@@ -47,8 +47,10 @@ fn media(
     nested: Option<&JsonObject>,
     scope_notes: Vec<String>,
 ) -> Result<CostEstimate, CostError> {
-    let scoped_rates = match alibaba_media_rates(model, scope)? {
-        Ok(rates) => rates,
+    let scoped = match alibaba_media_entry(model, scope)? {
+        Ok(AlibabaMediaEntry::Default) => PerUnitOverride::Default,
+        Ok(AlibabaMediaEntry::Row(row)) => PerUnitOverride::Row(row),
+        Ok(AlibabaMediaEntry::Rates(rates)) => PerUnitOverride::Rates(rates),
         Err(warning) => return Ok(failed_with(CostSource::PerUnitTable, warning)),
     };
     let payload = &request.payload;
@@ -61,7 +63,7 @@ fn media(
         per_unit_payload,
         PerUnitKey::Model,
         request.cost_hints.as_ref(),
-        scoped_rates,
+        scoped,
     )
     .map(|result| with_scope_notes(result, scope_notes))
 }

@@ -88,7 +88,7 @@ fn own_options(kind: &Kind) -> Vec<String> {
     let own: &[&str] = match kind.name {
         "openai-realtime" | "xai-realtime" => &["callId?: string", "model?: string"],
         "xai-stt" => &["params?: SessionEvent"],
-        "alibaba-realtime" | "elevenlabs-stt" => &["params: SessionEvent"],
+        "alibaba-realtime" | "alibaba-live" | "elevenlabs-stt" => &["params: SessionEvent"],
         _ => &[],
     };
     let hears = format!("{}: (event: SessionEvent) => void", kind.listener());
@@ -102,6 +102,7 @@ fn own_options(kind: &Kind) -> Vec<String> {
 /// What only a package's own function takes: who is calling, and where.
 fn target_options(kind: &Kind) -> &'static str {
     match kind.name {
+        "alibaba-live" => "  apiKey: string;\n  baseURL: string;\n",
         "elevenlabs-convai" => "  clientSecret: string;\n  baseURL?: string;\n",
         "google-bidi" => {
             "  location: string;\n  apiKey?: string;\n  oauthToken?: string;\n  baseURL?: string;\n"

@@ -15,6 +15,8 @@ import type {
   AlibabaInferenceSessionOptions,
   AlibabaRealtimeConnection,
   AlibabaRealtimeSessionOptions,
+  AlibabaLiveConnection,
+  AlibabaLiveSessionOptions,
 } from "./realtime.js";
 import type * as zod from "./zod.js";
 import type {
@@ -65,6 +67,10 @@ export {
   AlibabaFunAsrRealtimeRunTaskPayloadSchema,
   AlibabaInferenceContinueTaskRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaLiveParamsSchema,
+  AlibabaLiveSessionConfigSchema,
+  AlibabaLiveSessionUpdateEventSchema,
+  AlibabaLiveVoiceSchema,
   AlibabaQwenAsrMessageInputSchema,
   AlibabaQwenAsrMessageModelSchema,
   AlibabaQwenAsrMessageParametersSchema,
@@ -77,6 +83,7 @@ export {
   AlibabaQwenAudioAsrModelSchema,
   AlibabaQwenAudioAsrParametersSchema,
   AlibabaQwenAudioAsrRequestSchema,
+  AlibabaQwenAudioLiveModelSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -139,6 +146,9 @@ export type WsApiWsV1InferenceRequest = zod.AlibabaInferenceRunTaskRequest;
 
 /** The request of `WS apiWs.v1.realtime`. */
 export type WsApiWsV1RealtimeRequest = zod.AlibabaRealtimeParams;
+
+/** The request of `WS apiWs.v1.live`. */
+export type WsApiWsV1LiveRequest = zod.AlibabaLiveParams;
 
 /** The request of `POST stream.compatibleMode.v1.chat.completions`. */
 export type PostStreamCompatibleModeV1ChatCompletionsRequest = zod.AlibabaChatRequest;
@@ -312,6 +322,15 @@ export type AlibabaProvider = {
           (options: AlibabaRealtimeSessionOptions): Promise<AlibabaRealtimeConnection>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<WsApiWsV1RealtimeRequest>;
+        };
+        /**
+         * `WS wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/live`
+         * @see https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live-websocket-access
+         */
+        live: {
+          (options: AlibabaLiveSessionOptions): Promise<AlibabaLiveConnection>;
+          /** The request schema: what a call takes, and `safeParse`. */
+          readonly schema: RequestSchema<WsApiWsV1LiveRequest>;
         };
       };
     };

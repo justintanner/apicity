@@ -97,6 +97,14 @@ const CONSTANTS = {
   "pricing/s3": ["S3_EXCLUSIONS"],
 };
 
+// Exported constants whose values are nested per-unit pricing rows
+// (`Record<model, Partial<Record<scope, PerUnitPricing>>>`). Their data is
+// exported through `pricingRowData` beside `CONSTANTS`, while their functions
+// stay in `script/`.
+const SCOPED_PER_UNIT_CONSTANTS = {
+  "pricing/alibaba": ["ALIBABA_SCOPED_MEDIA_ROWS"],
+};
+
 // Exports only script code reads; the script tree already carries them.
 const IGNORED_EXPORTS = {
   seedance: ["SEEDANCE_2P0_SIZES", "SEEDANCE_2P5_SIZES", "SEEDANCE_2P6_SIZES"],
@@ -274,6 +282,7 @@ async function exportConstants() {
   for (const module of SCRIPT_MODULES) {
     const exports = await load(module);
     const wanted = CONSTANTS[module] ?? [];
+    const scopedRows = SCOPED_PER_UNIT_CONSTANTS[module] ?? [];
     const ignored = IGNORED_EXPORTS[module] ?? [];
     const provider = path.basename(module);
     for (const [name, value] of Object.entries(exports)) {
@@ -281,6 +290,7 @@ async function exportConstants() {
         typeof value === "function" ||
         name === provider ||
         wanted.includes(name) ||
+        scopedRows.includes(name) ||
         ignored.includes(name);
       if (!known) {
         throw new Error(
@@ -289,11 +299,23 @@ async function exportConstants() {
         );
       }
     }
-    if (wanted.length === 0) continue;
+    if (wanted.length === 0 && scopedRows.length === 0) continue;
     const constants = {};
     for (const name of wanted) {
       if (!(name in exports)) throw new Error(`${module}: no export ${name}`);
       constants[name] = exports[name];
+    }
+    for (const name of scopedRows) {
+      if (!(name in exports)) throw new Error(`${module}: no export ${name}`);
+      const models = {};
+      for (const [model, scopes] of Object.entries(exports[name])) {
+        const entries = {};
+        for (const [scope, row] of Object.entries(scopes)) {
+          entries[scope] = pricingRowData(row, `${name}[${model}][${scope}]`);
+        }
+        models[model] = entries;
+      }
+      constants[name] = models;
     }
     writeJson(`constants/${module.replace("pricing/", "")}.json`, constants);
   }

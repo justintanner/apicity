@@ -184,6 +184,12 @@ export interface CostHints {
   // Cost-only, like the rest of CostHints: never merged into payload, never
   // canonicalHash'd, never signed.
   inputDurationSeconds?: number;
+  // The part of durationSeconds a session spent in standby, for Alibaba
+  // `qwen-audio-4-live`, which bills standby at its own lower rate:
+  // `usage.paused_seconds` of session.closed, where durationSeconds is
+  // `usage.seconds`. Absent means none. A negative value or one above
+  // durationSeconds fails closed. Cost-only, like the rest of CostHints.
+  standbySeconds?: number;
   // The source video's resolution, for fal
   // `xai/grok-imagine-video/extend-video`. The output keeps it, at most 720p,
   // and bills by it, and the request has no resolution field. A larger source

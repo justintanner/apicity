@@ -135,16 +135,15 @@ export const MACHGEN_RECORDED: ReadonlyArray<
   [4, "R2V", undefined, 0.396],
   [5, "I2V", undefined, 0.095],
   // 4 s at 480p. The 2026-10-25 receipts bill the promotional 0.01 USD/s,
-  // the pricebook's discounted_unit_price_micros until 2026-11-01T06:59Z;
-  // a 0.015 USD/s promotion (list 0.02) followed it.
+  // the pricebook's discounted_unit_price_micros until 2026-11-01T06:59Z.
   [6, "I2V", undefined, 0.04],
   [6, "I2V", { frames: "end-frame" }, 0.04],
   [6, "I2V", { frames: "lone-end-frame" }, 0.04],
   [6, "R2V", undefined, 0.04],
   // 4 s read from the reference video plus 4 s out.
   [6, "R2V", { video: {} }, 0.08],
-  // 1 s at 480p, allowed from 2026-11-11: the 0.015 USD/s promotion (25 %
-  // off the 0.02 list rate until 2027-01-01T07:59Z).
+  // 1 s at 480p, allowed from 2026-11-11: the second promotion's 0.015 USD/s
+  // (25 % off the 0.02 list rate), which ended on 2027-01-01T07:59Z.
   [6, "T2V", { durationSecs: 1 }, 0.015],
   [7, "T2V", undefined, 0.09],
   [7, "I2V", undefined, 0.09],
@@ -388,7 +387,7 @@ export async function recordMachgen(
       estimate.usd
     );
     // Seedance 2.5 and 2.0 receipts are the 2026-10-25 bills in
-    // MACHGEN_RECORDED, and MiniMax-H3-Turbo's bill its first promotion.
+    // MACHGEN_RECORDED, and MiniMax-H3-Turbo's bill its two promotions.
     // Replay must not re-record them to match the forward rate.
     const historical = [
       "Seedance-2.5",

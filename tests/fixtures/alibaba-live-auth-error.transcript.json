@@ -1,0 +1,18 @@
+{
+  "source": "wss://llm-xxxxxxxxxxxxxxxx.cn-beijing.maas.aliyuncs.com/api-ws/v1/live",
+  "capturedOn": "2027-01-01",
+  "model": "qwen-audio-4-live",
+  "audio": null,
+  "handshake": {
+    "status": 401,
+    "code": "InvalidApiKey",
+    "message": "Live handshake failed with HTTP 401: Invalid API-key provided.",
+    "body": {
+      "request_id": "4989a138-a70b-9356-9cbf-1c3b0fbe82cb",
+      "code": "InvalidApiKey",
+      "message": "Invalid API-key provided."
+    }
+  },
+  "timeline": [],
+  "scrubbed": ["workspace id"]
+}

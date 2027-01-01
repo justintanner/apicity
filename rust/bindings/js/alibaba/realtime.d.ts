@@ -51,3 +51,26 @@ export declare function connectAlibabaRealtime(
 ): Promise<AlibabaRealtimeConnection>;
 /** Where the socket of the session is. */
 export declare function alibabaRealtimeURL(params?: SessionEvent, baseURL?: string): string;
+
+/** What a client's own function takes for this session. */
+export interface AlibabaLiveSessionOptions extends SessionOptions {
+  params: SessionEvent;
+  onEvent: (event: SessionEvent) => void;
+  onClose?: (code: number, reason: string) => void;
+}
+
+export interface AlibabaLiveConnectOptions extends AlibabaLiveSessionOptions {
+  apiKey: string;
+  baseURL: string;
+}
+
+export interface AlibabaLiveConnection extends SessionConnection {
+  sendAudio(audio: Uint8Array): void;
+}
+
+/** Open the session; resolves once the socket is open. */
+export declare function connectAlibabaLive(
+  options: AlibabaLiveConnectOptions
+): Promise<AlibabaLiveConnection>;
+/** Where the socket of the session is. */
+export declare function alibabaLiveURL(params?: SessionEvent, baseURL?: string): string;

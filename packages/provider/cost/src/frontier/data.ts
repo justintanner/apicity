@@ -2934,7 +2934,15 @@ export const FRONTIER = {
         model: "Qwen Audio 4 Live (alpha)",
         creator: "Alibaba Cloud",
         score: 88.9,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "apiWs.v1.live",
+            modelId: "qwen-audio-4-live",
+            transport: "websocket",
+            note: 'WebSocket-only, on a Model Studio workspace host: open the session with connectAlibabaLive from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.live) with baseURL https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com (Singapore: ap-southeast-1) and params { model: "qwen-audio-4-live" }; the shared dashscope hosts do not serve it. Send session.update with session.model "alpha", the version the board scores (the default is beta), and delegation { type: "none" }, wait for session.updated, stream 16 kHz mono PCM with sendAudio, read 24 kHz PCM from session.output_audio.delta and text from session.output_transcript.delta, then send session.close and read usage.active_seconds from session.closed. The CLI describes this row and does not open sessions. Billed per second: $0.000650 active and $0.000325 standby in Singapore, $0.000424 and $0.000212 in Beijing.',
+          },
+        ],
       },
       {
         rank: 5,

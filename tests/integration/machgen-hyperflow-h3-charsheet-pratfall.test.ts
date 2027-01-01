@@ -16,12 +16,14 @@ import { recordingExists, setupPolly, teardownPolly } from "../harness";
 // check, so R2V takes the adapter at height 768 and 9:16 (the wallet did not
 // move). The web capability contract agrees: the MultiMax r2v mode lists
 // `hyperflow` among its adapters.
-// Public pricebook re-read 2026-11-19: MiniMax-H3-MultiMax (the Turbo wire
-// id) is 15000 micros/s at 480 and 768 with no generation credit, so five
-// seconds is 75000 micros. The silence switch is video_config.audio.
-const RATE_MICROS = 15000;
+// Public pricebook re-read 2027-01-01: MiniMax-H3-MultiMax (the Turbo wire
+// id) is 20000 micros/s at 480 and 768 with no generation credit, so five
+// seconds is 100000 micros. The 2026-11-25 receipt bills the promotion that
+// ended on 2027-01-01T07:59Z: 15000 micros/s, 75000 in all. The silence
+// switch is video_config.audio.
 const SECONDS = 5;
-const QUOTE_MICROS = RATE_MICROS * SECONDS;
+const QUOTE_MICROS = 20000 * SECONDS;
+const RECEIPT_MICROS = 15000 * SECONDS;
 const FLOOR_MICROS = 10_000_000;
 const RECORDING_CEILING_USD = 2;
 
@@ -99,9 +101,9 @@ describe("MachGen Hyperflow H3 charsheet pratfall", () => {
       expect(status.status, status.error_msg ?? "task did not complete").toBe(
         "COMPLETED"
       );
-      expect(billing.generation_cost_micros).toBe(QUOTE_MICROS);
+      expect(billing.generation_cost_micros).toBe(RECEIPT_MICROS);
       expect(billing.generation_credit_micros).toBe(0);
-      expect(billing.net_cost_micros).toBe(QUOTE_MICROS);
+      expect(billing.net_cost_micros).toBe(RECEIPT_MICROS);
       expect(status.task_output?.video).toMatch(/^https:\/\//);
       expect(status.task_output?.video).toContain(taskId);
       if (live) {

@@ -22,7 +22,8 @@ import { request, requestFor } from "./requests.mjs";
 const { PRICING } = await load("pricing/index");
 const { computeEstimate, evaluateDeclaredUsage } = await load("compute");
 const { ALIBABA_CHAT } = await load("pricing/alibaba-chat");
-const { ALIBABA_SCOPED_TOKEN_RATES } = await load("pricing/alibaba");
+const { ALIBABA_SCOPED_MEDIA_ROWS, ALIBABA_SCOPED_TOKEN_RATES } =
+  await load("pricing/alibaba");
 const { FAL_DYNAMIC_PRICING_ENDPOINTS } = await load("pricing/fal");
 const { GOOGLE_MULTI_REGION_MODELS } = await load("pricing/google");
 const { FIREWORKS_EMBEDDING_RATES } = await load("pricing/fireworks");
@@ -944,9 +945,35 @@ function otherRequests() {
   ];
 }
 
+function alibabaScopedMediaRequests() {
+  const models = Object.keys(ALIBABA_SCOPED_MEDIA_ROWS);
+  const hints = [
+    undefined,
+    { durationSeconds: 10 },
+    { durationSeconds: 10, standbySeconds: 0 },
+    { durationSeconds: 10, standbySeconds: 4 },
+    { durationSeconds: 10, standbySeconds: 10 },
+    { durationSeconds: 10, standbySeconds: -1 },
+    { durationSeconds: 10, standbySeconds: 11 },
+    { durationSeconds: 10, standbySeconds: "2" },
+    { standbySeconds: 2 },
+  ];
+  return models.flatMap((model) =>
+    ["International", "Chinese mainland", "EU"].flatMap((scope) =>
+      hints.map((extra) =>
+        request("alibaba", {
+          payload: { model },
+          costHints: { alibabaDeploymentScope: scope, ...extra },
+        })
+      )
+    )
+  );
+}
+
 const ROUTES = {
   "alibaba-chat": alibabaChatRequests,
   "alibaba-scoped": alibabaScopedRequests,
+  "alibaba-scoped-media": alibabaScopedMediaRequests,
   "alibaba-url": alibabaUrlRequests,
   "alibaba-nested": alibabaNestedRequests,
   "alibaba-payload": alibabaScopedPayloadRequests,
@@ -978,6 +1005,7 @@ const HINT_FIELDS = [
   ...COUNT_FIELDS,
   "durationSeconds",
   "inputDurationSeconds",
+  "standbySeconds",
   "outputImages",
   "inputWidth",
   "inputHeight",

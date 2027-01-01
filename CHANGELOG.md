@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **alibaba**: Full-duplex voice chat with `qwen-audio-4-live` at `ws.apiWs.v1.live` (`WS wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/live`, also in Singapore), the first endpoint for `Qwen Audio 4 Live (alpha)` on `s2s` #4 in the frontier registry. Model Studio serves it on your workspace's own host only, so pass that host as `baseURL`; the shared `dashscope` hosts are refused before connecting. `@apicity/cost` prices active and standby seconds: $0.000424 and $0.000212 in Beijing, $0.000650 and $0.000325 in Singapore (ac-3idkli).
+
 - **fal**: Qwen Image 3.5 text-to-image at `run.alibaba.qwenImage3p5.textToImage` (`POST https://fal.run/alibaba/qwen-image-3.5/text-to-image`), the second source after WaveSpeed for `Qwen-Image-3.5` on `t2i` #8 in the frontier registry, adding the `textToImage` leaf to `run.alibaba.qwenImage3p5`. Supply `prompt` (1–5,000 characters), and optionally `image_size` (preset or `{ width, height }` in 512x512–2048x2048, aspect ratio 1:8–8:1; defaults to `square_hd`, or `null` for automatic sizing), `num_images` (1–6), `output_format` (`png` | `jpeg` | `webp`), `background` (`auto` | `transparent`, requiring `png` or `webp`), `enable_prompt_expansion`, `prompt_expansion_mode` (`agent` | `direct`), `enable_thinking`, `seed`, `enable_safety_checker` and `sync_mode`. `@apicity/cost` prices each image at $0.012 (<= 2,250,000 pixels, including omitted `image_size` defaulting to `square_hd`) or $0.024 (> 2,250,000 pixels), failing closed when `image_size` is explicitly `null`. The recorded `portrait_16_9` Apicity sales creative billed `x-fal-billable-units: 3`, $0.012 (ac-hcqqdz).
 
 - **WaveSpeed** now offers `Qwen-Audio-4-TTS` at `api.v3.alibaba.qwenAudio4.tts`, joining Alibaba on the text-to-speech frontier. Choose from 33 preset voices and request WAV or MP3. WaveSpeed charges $0.035 per 1,000 billable characters, counting each Han character twice (ac-q0pylt).
@@ -596,6 +598,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@apicity/cost`: Guard OpenAI Responses `prompt_cache_options.ttl`, per-breakpoint `prompt_cache_breakpoint.ttl`, mixed-retention requests, and response `cache_write_tokens_details.ttl_12h_tokens` so 12-hour cache writes fail closed instead of pricing at the 30-minute write rate (ac-k0mwj9).
 
 ### Changed
+
+- `@apicity/cost` prices MachGen MiniMax H3 Turbo at its list rate of 0.02 USD/s, up from 0.015. MachGen's 25% promotion ended on 2027-01-01T07:59Z, and the public pricebook re-read that day shows no new one. The rate covers text-, image- and reference-to-video at 480p and 768p, so a 4 s clip is now $0.08 (was $0.06). The Hyperflow H3 frontier rows show the new price (ac-2atk8i).
 
 - `@apicity/wavespeed` updates the `enable_prompt_expansion` schema descriptions to state that WaveSpeed's default is now `false` (off by default: the prompt is used as written) on six MiniMax H3 routes: `api.v3.wavespeedAi.minimaxH3.{textToVideo,imageToVideo,referenceToVideo,videoEdit}` and `api.v3.wavespeedAi.minimaxH3Singularity.{imageToVideo,referenceToVideo}`. WaveSpeed flipped the upstream default from `true` to `false`; callers who want the earlier prompt-expansion behaviour must now pass `enable_prompt_expansion: true`. No types, validation rules, prices, recordings, or request payloads changed (ac-17vkzt).
 

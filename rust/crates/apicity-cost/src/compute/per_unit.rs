@@ -245,6 +245,17 @@ fn evaluate_row(
     Ok(priced(row, &units, &rate, extra, warnings))
 }
 
+/// How an Alibaba media call overrides its primary table row.
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum PerUnitOverride<'a> {
+    /// Use the table's own row and rates.
+    Default,
+    /// Evaluate a full scoped per-unit row instead of the table's own row.
+    Row(PerUnitRow),
+    /// Use the table's own row with another scope's rate map.
+    Rates(&'a IndexMap<String, f64>),
+}
+
 /// The generic dispatcher for per-unit providers.
 pub(crate) fn evaluate_per_unit(
     provider: &str,
@@ -252,25 +263,33 @@ pub(crate) fn evaluate_per_unit(
     key: PerUnitKey<'_>,
     hints: Option<&CostHints>,
 ) -> Result<CostEstimate, CostError> {
-    evaluate_per_unit_scoped(provider, payload, key, hints, None)
+    evaluate_per_unit_scoped(provider, payload, key, hints, PerUnitOverride::Default)
 }
 
-/// The per-unit dispatcher with an optional scoped rate table override.
+/// The per-unit dispatcher with an optional scoped row or rate-table override.
 pub(crate) fn evaluate_per_unit_scoped(
     provider: &str,
     payload: &JsonObject,
     key: PerUnitKey<'_>,
     hints: Option<&CostHints>,
-    scoped_rates: Option<&IndexMap<String, f64>>,
+    scoped: PerUnitOverride<'_>,
 ) -> Result<CostEstimate, CostError> {
     let Some(pricing_key) = pricing_key(payload, key) else {
         return Ok(failed_with(SOURCE, missing_key_warning(provider, key)));
     };
     match pricing_lookup(provider, pricing_key) {
         None => Ok(failed_with(SOURCE, model_not_found(provider, pricing_key))),
-        Some(PricingEntry::PerUnit(row)) => {
-            evaluate_row(provider, pricing_key, &row, scoped_rates, payload, hints)
-        }
+        Some(PricingEntry::PerUnit(row)) => match scoped {
+            PerUnitOverride::Default => {
+                evaluate_row(provider, pricing_key, &row, None, payload, hints)
+            }
+            PerUnitOverride::Row(scoped_row) => {
+                evaluate_row(provider, pricing_key, &scoped_row, None, payload, hints)
+            }
+            PerUnitOverride::Rates(rates) => {
+                evaluate_row(provider, pricing_key, &row, Some(rates), payload, hints)
+            }
+        },
         // A token row, or a member every JavaScript object inherits.
         Some(_) => Ok(failed_with(
             SOURCE,

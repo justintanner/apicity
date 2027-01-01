@@ -33,7 +33,9 @@ fn own_options(kind: &Kind) -> &'static [Option_] {
             "params",
             "an object: `model`, `sample_rate`, `keyterm` and so on",
         )],
-        "alibaba-realtime" => &[("params", "an object with the `model`; required")],
+        "alibaba-realtime" | "alibaba-live" => {
+            &[("params", "an object with the `model`; required")]
+        }
         "elevenlabs-stt" => &[(
             "params",
             "an object with the `model_id`, and `audio_format`, `keyterms` and so on; required",
@@ -47,6 +49,10 @@ fn own_options(kind: &Kind) -> &'static [Option_] {
 fn target_options(kind: &Kind) -> &'static [Option_] {
     const BASE: Option_ = ("baseURL", "the provider's own unless given");
     match kind.name {
+        "alibaba-live" => &[
+            ("apiKey", "required"),
+            ("baseURL", "a Model Studio workspace URL; required"),
+        ],
         "elevenlabs-convai" => &[("clientSecret", "required"), BASE],
         "google-bidi" => &[
             ("location", "such as `us` or `us-central1`; required"),

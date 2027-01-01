@@ -22,6 +22,9 @@ url = "2.5"
 # The certificate authorities `ureq` trusts, for the sockets beside it.
 webpki-roots = "0.26"
 
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Networking_WinSock"] }
+
 [dev-dependencies]
 apicity-spec.workspace = true
 indexmap.workspace = true

@@ -4,7 +4,7 @@
 
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::sync::Arc;
+use std::sync::{mpsc, Arc};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
@@ -24,6 +24,22 @@ use ureq::rustls::{ClientConfig, RootCertStore, ServerConfig, ServerConnection, 
 
 /// Longer than anything here takes, even on a busy machine.
 const PATIENCE: Duration = Duration::from_secs(20);
+
+/// Keep the deadline outside the threads being joined. Even unwinding a
+/// thread scope would otherwise wait forever for a stuck receiver.
+fn within_patience(test: fn()) {
+    let (done, finished) = mpsc::channel();
+    let worker = thread::spawn(move || {
+        test();
+        let _ = done.send(());
+    });
+    if let Err(mpsc::RecvTimeoutError::Timeout) = finished.recv_timeout(PATIENCE) {
+        panic!("socket test did not finish within {PATIENCE:?}");
+    }
+    if let Err(panic) = worker.join() {
+        std::panic::resume_unwind(panic);
+    }
+}
 
 fn live() -> &'static Kind {
     kind_of("openai-live").expect("OpenAI has live sessions")
@@ -146,6 +162,10 @@ fn next(connection: &Connection) -> Value {
 
 #[test]
 fn an_encrypted_session_carries_events_of_every_size_both_ways() {
+    within_patience(exchange_encrypted_events);
+}
+
+fn exchange_encrypted_events() {
     let (trusted, config) = certificates();
     let (port, served) = serve_encrypted(config);
     let options = json!({ "apiKey": "key-1", "baseURL": format!("https://localhost:{port}") });
@@ -170,6 +190,10 @@ fn an_encrypted_session_carries_events_of_every_size_both_ways() {
 
 #[test]
 fn a_certificate_nobody_vouches_for_is_a_connection_that_failed() {
+    within_patience(reject_an_untrusted_certificate);
+}
+
+fn reject_an_untrusted_certificate() {
     let (_, config) = certificates();
     let (port, served) = serve_encrypted(config);
     let options = json!({ "apiKey": "key-1", "baseURL": format!("https://localhost:{port}") });
@@ -182,7 +206,11 @@ fn a_certificate_nobody_vouches_for_is_a_connection_that_failed() {
 
 #[test]
 fn a_server_that_takes_nothing_holds_nobody_up() {
-    let (free, freed) = std::sync::mpsc::channel::<()>();
+    within_patience(fill_the_backlog);
+}
+
+fn fill_the_backlog() {
+    let (free, freed) = mpsc::channel::<()>();
     let (port, served) = serve(move |socket| {
         let socket = accept(socket);
         let _ = freed.recv_timeout(PATIENCE);
@@ -211,6 +239,10 @@ fn a_server_that_takes_nothing_holds_nobody_up() {
 
 #[test]
 fn several_threads_can_send_while_another_listens() {
+    within_patience(send_concurrently);
+}
+
+fn send_concurrently() {
     const SENDERS: usize = 8;
     const EVENTS: usize = 200;
     let (port, served) = serve(|socket| echo(accept(socket)));
@@ -240,27 +272,61 @@ fn several_threads_can_send_while_another_listens() {
 
 #[test]
 fn hanging_up_ends_the_wait_of_another_thread() {
-    let (port, served) = serve(|socket| echo(accept(socket)));
+    within_patience(close_while_listening);
+}
+
+fn close_while_listening() {
+    let (release, released) = mpsc::channel();
+    let (port, served) = serve(move |socket| {
+        // Keep the peer's write half open even after it sees EOF. Only
+        // the local close can wake the listener.
+        let echoed = echo(accept(&socket));
+        released
+            .recv_timeout(PATIENCE)
+            .expect("the receiver woke up");
+        echoed
+    });
     let connection = connect(port);
-    let early = connection.receive_within(Duration::from_millis(20));
+    // Silence longer than the Windows reader's 250 ms poll is still silence.
+    let early = connection.receive_within(Duration::from_millis(350));
     assert!(matches!(early, Err(Quiet)), "{early:?}");
+    let (signal, progress) = mpsc::channel();
     thread::scope(|scope| {
-        let listener = scope.spawn(|| connection.receive());
-        thread::sleep(Duration::from_millis(50));
+        let listener = scope.spawn(|| {
+            signal.send(()).expect("a caller");
+            let heard = connection.receive();
+            signal.send(()).expect("a caller");
+            heard
+        });
+        progress.recv().expect("a listener");
+        assert_eq!(
+            progress.recv_timeout(Duration::from_millis(50)),
+            Err(mpsc::RecvTimeoutError::Timeout),
+            "receive returned before close"
+        );
         connection.close();
         assert!(listener.join().expect("no panic").is_none());
     });
     assert_eq!(connection.closed().map(|closed| closed.code), Some(1006));
+    assert!(matches!(
+        connection.receive_within(Duration::ZERO),
+        Ok(None)
+    ));
     let refused = connection.send(&json!({ "type": "late" }));
     assert_eq!(
         refused.expect_err("nobody is there").message,
         "Live connection is closed"
     );
+    release.send(()).expect("the peer is still open");
     assert_eq!(served.join().expect("no panic"), 0);
 }
 
 #[test]
 fn the_loop_over_a_connection_ends_with_it() {
+    within_patience(collect_until_close);
+}
+
+fn collect_until_close() {
     let (port, served) = serve(|socket| {
         let mut socket = accept(socket);
         for number in 0..3 {
@@ -282,5 +348,7 @@ fn the_loop_over_a_connection_ends_with_it() {
         .map(|error| error.message);
     let messages: Vec<String> = messages.collect();
     assert_eq!(messages, ["Live session closed with code 1005"]);
+    connection.close();
+    assert_eq!(connection.closed().map(|closed| closed.code), Some(1005));
     served.join().expect("no panic");
 }

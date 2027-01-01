@@ -10,8 +10,8 @@ mod common;
 use std::sync::Arc;
 use std::time::Instant;
 
-use common::calls::{assert_same_calls, location, run_call, to_server, Call};
-use common::server::{Answer, Pace, Responder, Seen, Server, LINGER, SILENCE};
+use common::calls::{assert_same_calls, location, run_call, to_server, Call, NamedResponder};
+use common::server::{Answer, Pace, Seen, Server, LINGER, SILENCE};
 use common::{case, line, Case, Cli};
 
 /// A provider key no provider ever issued.
@@ -623,14 +623,17 @@ fn a_binary_answer_is_saved_the_same() {
 
 /// Answers `status` with a [`location`] of `place` to the first request, and
 /// JSON to every request that has been sent on.
-fn sends_on(status: u16, place: &'static str) -> Responder {
-    Arc::new(move |seen: &Seen| {
-        if seen.target.contains("sent-on") {
-            return Answer::json(r#"{"id":"arrived"}"#);
-        }
-        Answer::status_json(status, r#"{"error":{"message":"moved"}}"#)
-            .header("location", &location(place, seen))
-    })
+fn sends_on(status: u16, place: &'static str) -> NamedResponder {
+    NamedResponder::new(
+        format!("sends_on:{status}:{place}"),
+        Arc::new(move |seen: &Seen| {
+            if seen.target.contains("sent-on") {
+                return Answer::json(r#"{"id":"arrived"}"#);
+            }
+            Answer::status_json(status, r#"{"error":{"message":"moved"}}"#)
+                .header("location", &location(place, seen))
+        }),
+    )
 }
 
 #[test]

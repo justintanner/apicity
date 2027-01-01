@@ -47,11 +47,30 @@ const CLIENT_HEADERS: &[(&str, &[&str])] = &[
     ("connection", &["keep-alive", "close"]),
 ];
 
+/// A responder paired with a deterministic key describing its behaviour, so
+/// committed oracle entries distinguish calls with identical inputs and
+/// different server responses.
+#[derive(Clone)]
+pub struct NamedResponder {
+    pub key: String,
+    pub respond: Responder,
+}
+
+impl NamedResponder {
+    pub fn new(key: impl Into<String>, respond: Responder) -> Self {
+        Self {
+            key: key.into(),
+            respond,
+        }
+    }
+}
+
 /// One case and the server it talks to.
 #[derive(Clone)]
 pub struct Call {
     pub case: Case,
     pub respond: Responder,
+    pub respond_key: String,
     /// Request headers whose values are not compared, only their presence:
     /// a signature over the current time, for example.
     pub loose_headers: &'static [&'static str],
@@ -59,14 +78,33 @@ pub struct Call {
 
 impl Call {
     pub fn new(case: Case, answer: Answer) -> Self {
-        Self::with(case, always(answer))
-    }
-
-    pub fn with(case: Case, respond: Responder) -> Self {
+        let respond_key = answer.fingerprint();
         Self {
             case,
-            respond,
+            respond: always(answer),
+            respond_key,
             loose_headers: &[],
+        }
+    }
+
+    pub fn with(case: Case, named: NamedResponder) -> Self {
+        Self {
+            case,
+            respond: named.respond,
+            respond_key: named.key,
+            loose_headers: &[],
+        }
+    }
+
+    pub fn server_key(&self) -> String {
+        if self.loose_headers.is_empty() {
+            self.respond_key.clone()
+        } else {
+            format!(
+                "{}|loose={}",
+                self.respond_key,
+                self.loose_headers.join(",")
+            )
         }
     }
 
@@ -99,13 +137,16 @@ pub fn location(place: &str, asked: &Seen) -> String {
 }
 
 /// A responder that serves media below `/media/` and `answer` elsewhere.
-pub fn with_media(answer: Answer, media: fn(&str) -> Answer) -> Responder {
-    Arc::new(
-        move |seen: &Seen| match seen.path().strip_prefix("/media/") {
-            Some(name) => media(name),
-            None => answer.clone(),
-        },
-    )
+pub fn with_media(answer: Answer, media: fn(&str) -> Answer) -> NamedResponder {
+    let key = format!("media:{}", answer.fingerprint());
+    let respond: Responder =
+        Arc::new(
+            move |seen: &Seen| match seen.path().strip_prefix("/media/") {
+                Some(name) => media(name),
+                None => answer.clone(),
+            },
+        );
+    NamedResponder::new(key, respond)
 }
 
 /// Everything one CLI did with one call.
@@ -270,7 +311,7 @@ pub fn endpoint_of(case: &Case) -> Option<EndpointSpec> {
 /// What differs between the two CLIs on one call, or nothing.
 pub fn call_difference(call: &Call) -> Option<String> {
     let server = Server::start(call.respond.clone());
-    let typescript = run_call(Cli::TypeScript, call, &server);
+    let typescript = super::oracle::typescript_call(call, &server);
     let rust = run_call(Cli::Rust, call, &server);
     judge(&call.case, &typescript, &rust)
 }

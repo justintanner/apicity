@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 
 use super::calls::{judge, requests_text, settled, CallOutcome};
-use super::oracle::run_in_one_process;
+use super::oracle::{run_in_one_process, typescript_sweep};
 use super::server::{Answer, Seen, Server};
 use super::{assert_no_reports, require_network_jail, run_in, workers, Case, Cli, Sandbox};
 
@@ -24,6 +24,17 @@ pub struct Swept {
     pub answer: Answer,
     /// Request headers of which only the presence is compared.
     pub loose_headers: &'static [&'static str],
+}
+
+impl Swept {
+    pub fn server_key(&self) -> String {
+        let base = self.answer.fingerprint();
+        if self.loose_headers.is_empty() {
+            base
+        } else {
+            format!("{base}|loose={}", self.loose_headers.join(","))
+        }
+    }
 }
 
 /// The path that tells a sweep's server which case comes next.
@@ -89,7 +100,7 @@ fn typescript_list(calls: &[Swept]) -> Vec<CallOutcome> {
         .collect()
 }
 
-fn typescript_outcomes(calls: &[Swept]) -> Vec<CallOutcome> {
+pub fn run_live_typescript_sweep(calls: &[Swept]) -> Vec<CallOutcome> {
     let size = calls.len().div_ceil(workers()).max(1);
     thread::scope(|scope| {
         let handles: Vec<_> = calls
@@ -143,7 +154,7 @@ fn differences(calls: &[Swept], expected: &[CallOutcome]) -> Vec<(usize, String)
 pub fn swept_differences(calls: &[Swept]) -> Vec<(usize, String)> {
     assert!(!calls.is_empty(), "a sweep needs calls");
     require_network_jail();
-    differences(calls, &typescript_outcomes(calls))
+    differences(calls, &typescript_sweep(calls))
 }
 
 /// Both CLIs must do the same with every call.

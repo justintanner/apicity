@@ -15,6 +15,7 @@ use std::time::Duration;
 
 use flate2::write::GzEncoder;
 use flate2::Compression;
+use sha2::{Digest, Sha256};
 
 /// One request, as the server received it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -114,6 +115,23 @@ impl Answer {
         self.pace = pace;
         self
     }
+
+    /// Deterministic identifier of this server answer, for oracle keys.
+    pub fn fingerprint(&self) -> String {
+        let mut hasher = Sha256::new();
+        hasher.update(self.status.to_le_bytes());
+        hasher.update([self.pace as u8]);
+        hasher.update((self.headers.len() as u64).to_le_bytes());
+        for (name, value) in &self.headers {
+            hasher.update((name.len() as u64).to_le_bytes());
+            hasher.update(name.as_bytes());
+            hasher.update((value.len() as u64).to_le_bytes());
+            hasher.update(value.as_bytes());
+        }
+        hasher.update((self.body.len() as u64).to_le_bytes());
+        hasher.update(&self.body);
+        format!("answer:{}", hex::encode(hasher.finalize()))
+    }
 }
 
 /// What decides the answer to each request.
@@ -156,6 +174,10 @@ impl Server {
             seen,
             stopped,
         }
+    }
+
+    pub fn port(&self) -> u16 {
+        self.port
     }
 
     pub fn origin(&self) -> String {

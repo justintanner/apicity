@@ -14,6 +14,7 @@ use std::slice::from_ref;
 
 use common::calls::{assert_same_calls, judge, run_call, to_server, Call};
 use common::fake_op::{with_failing_op, with_op};
+use common::oracle::typescript_call;
 use common::server::{Answer, Server};
 use common::sweep::assert_same_sweep;
 use common::vectors::{
@@ -378,7 +379,7 @@ fn a_key_in_an_answer_that_is_no_json_is_not_printed() {
         .env("WAVESPEED_API_KEY", FAKE);
     let call = Call::new(case, no_json());
     let server = Server::start(call.respond.clone());
-    let mut typescript = run_call(Cli::TypeScript, &call, &server);
+    let mut typescript = typescript_call(&call, &server);
     let rust = run_call(Cli::Rust, &call, &server);
     let said = &typescript.outcome.stderr;
     assert!(said.contains(FAKE), "{said}");

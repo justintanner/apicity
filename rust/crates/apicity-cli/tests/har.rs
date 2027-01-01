@@ -15,7 +15,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 
 use base64::Engine;
-use common::calls::{assert_same_calls, to_server, Call};
+use common::calls::{assert_same_calls, to_server, Call, NamedResponder};
 use common::oracle::assert_same_batched;
 use common::server::{Answer, Pace, Seen};
 use common::sweep::{assert_same_sweep, assert_same_sweep_except, Swept};
@@ -338,7 +338,7 @@ fn a_saved_result_and_its_recording_agree() {
         .arg(r#"{"model":"m","prompt":"p"}"#)
         .env("OPENAI_API_KEY", "sk-test")
     };
-    let respond = Arc::new(respond);
+    let respond = NamedResponder::new("saved_result_media", Arc::new(respond));
     assert_same_calls(
         "saved results",
         vec![

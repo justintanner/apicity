@@ -6,7 +6,7 @@ pub struct Dice(u64);
 /// Set to a number, the random tests make other cases than they usually do.
 const ROUND_VARIABLE: &str = "APICITY_TEST_ROUND";
 
-fn round() -> u64 {
+pub fn round() -> u64 {
     let Ok(text) = std::env::var(ROUND_VARIABLE) else {
         return 0;
     };
@@ -17,7 +17,11 @@ fn round() -> u64 {
 impl Dice {
     /// `seed` must not be zero: a zero stays one for ever.
     pub fn new(seed: u64) -> Self {
-        let mixed = seed ^ round().wrapping_mul(0x9E37_79B9_7F4A_7C15);
+        let round = round();
+        if round != 0 {
+            super::oracle::require_node_for_random_round();
+        }
+        let mixed = seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15);
         assert_ne!(mixed, 0, "a zero stays a zero");
         Self(mixed)
     }

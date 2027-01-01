@@ -132,7 +132,9 @@ fn scaled_charges(factor: f64) -> Vec<(String, String)> {
         "openai",
         "anthropic",
     ] {
-        let mut folders = vec![repo_root().join("tests/recordings")];
+        let recordings = repo_root().join("tests/recordings");
+        let mut paths = Vec::new();
+        let mut folders = vec![recordings];
         while let Some(folder) = folders.pop() {
             for entry in fs::read_dir(&folder).expect("a readable folder").flatten() {
                 let path = entry.path();
@@ -141,18 +143,22 @@ fn scaled_charges(factor: f64) -> Vec<(String, String)> {
                     folders.push(path);
                 } else if name.ends_with(".har") && name.contains(&format!("recordings/{provider}"))
                 {
-                    let text = fs::read_to_string(&path).expect("a readable recording");
-                    let charged = ["creditsConsumed", "cost_in_usd_ticks", "credits_consumed"];
-                    if !charged.iter().any(|charge| text.contains(charge)) {
-                        continue;
-                    }
-                    let scaled = charged
-                        .iter()
-                        .fold(text, |text, charge| scale_numbers(&text, charge, factor))
-                        .replace("\"startedDateTime\": \"20", "\"startedDateTime\": \"21");
-                    files.push((format!("work/c/{}.har", files.len()), scaled));
+                    paths.push(path);
                 }
             }
+        }
+        paths.sort();
+        for path in paths {
+            let text = fs::read_to_string(&path).expect("a readable recording");
+            let charged = ["creditsConsumed", "cost_in_usd_ticks", "credits_consumed"];
+            if !charged.iter().any(|charge| text.contains(charge)) {
+                continue;
+            }
+            let scaled = charged
+                .iter()
+                .fold(text, |text, charge| scale_numbers(&text, charge, factor))
+                .replace("\"startedDateTime\": \"20", "\"startedDateTime\": \"21");
+            files.push((format!("work/c/{}.har", files.len()), scaled));
         }
     }
     files

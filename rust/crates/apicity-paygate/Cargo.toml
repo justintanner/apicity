@@ -19,5 +19,10 @@ getrandom.workspace = true
 hex.workspace = true
 serde_json.workspace = true
 
+[target.'cfg(unix)'.dev-dependencies]
+flate2.workspace = true
+libc = "0.2"
+serde.workspace = true
+
 [lints]
 workspace = true

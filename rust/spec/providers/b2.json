@@ -1,0 +1,1920 @@
+{
+ "provider": "b2",
+ "package": "@apicity/b2",
+ "factory": "createB2",
+ "envVar": "B2_ACCESS_KEY_ID",
+ "optionKey": "accessKeyId",
+ "extraEnvVars": [
+  "B2_SECRET_ACCESS_KEY",
+  "B2_REGION"
+ ],
+ "settingsEnvVars": [
+  "B2_ENDPOINT"
+ ],
+ "credentialOptional": false,
+ "driver": "s3",
+ "tree": [
+  {
+   "path": "buckets",
+   "callable": false,
+   "children": 16
+  },
+  {
+   "path": "buckets.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delCors",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delEncryption",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getCors",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getEncryption",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getObjectLockConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getVersioning",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.head",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.location",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putCors",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putEncryption",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putObjectLockConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects",
+   "callable": false,
+   "children": 23
+  },
+  {
+   "path": "objects.abortMultipartUpload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.completeMultipartUpload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.copy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.createMultipartUpload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.delMany",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.get",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getLegalHold",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getRetention",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getStream",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.head",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listLegacy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listMultipartUploads",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listParts",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listVersions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.put",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.putAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.putLegalHold",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.putRetention",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.uploadPart",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.uploadPartCopy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "presign.deleteObject",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign.getObject",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign.headObject",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign.putObject",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "errorProfiles": [],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'bucket')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "S3Error",
+    "message": "S3 request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "S3Error",
+    "message": "S3 request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "S3Error",
+    "body": "",
+    "message": "S3 API error: {status}"
+   },
+   "stopped": {
+    "name": "S3Error",
+    "message": "S3 request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "b2",
+   "dotPath": "buckets.list",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.list",
+   "http": null,
+   "transport": "s3"
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.create",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.create",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "buckets.create",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.del",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.del",
+   "callShape": {
+    "provider": "b2",
+    "method": "DELETE",
+    "dotPath": "buckets.del",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.head",
+   "method": "HEAD",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.head",
+   "callShape": {
+    "provider": "b2",
+    "method": "HEAD",
+    "dotPath": "buckets.head",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.location",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?location",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.location",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "buckets.location",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.getVersioning",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?versioning",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.getVersioning",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "buckets.getVersioning",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.getObjectLockConfiguration",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?object-lock",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.getObjectLockConfiguration",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "buckets.getObjectLockConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.putObjectLockConfiguration",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?object-lock",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.putObjectLockConfiguration",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "buckets.putObjectLockConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.getCors",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?cors",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.getCors",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "buckets.getCors",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.putCors",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?cors",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.putCors",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "buckets.putCors",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.delCors",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?cors",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delCors",
+   "callShape": {
+    "provider": "b2",
+    "method": "DELETE",
+    "dotPath": "buckets.delCors",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.getEncryption",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?encryption",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.getEncryption",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "buckets.getEncryption",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.putEncryption",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?encryption",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.putEncryption",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "buckets.putEncryption",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.delEncryption",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?encryption",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delEncryption",
+   "callShape": {
+    "provider": "b2",
+    "method": "DELETE",
+    "dotPath": "buckets.delEncryption",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.getAcl",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?acl",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.getAcl",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "buckets.getAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "buckets.putAcl",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?acl",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.putAcl",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "buckets.putAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.listLegacy",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.listLegacy",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.listLegacy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.list",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?list-type=2{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.list",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.list",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.listVersions",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?versions{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.listVersions",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.listVersions",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.put",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.put",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "objects.put",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.copy",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.copy",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "objects.copy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.createMultipartUpload",
+   "method": "POST",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}?uploads",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.createMultipartUpload",
+   "callShape": {
+    "provider": "b2",
+    "method": "POST",
+    "dotPath": "objects.createMultipartUpload",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.uploadPart",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.uploadPart",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "objects.uploadPart",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.uploadPartCopy",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.uploadPartCopy",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "objects.uploadPartCopy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.completeMultipartUpload",
+   "method": "POST",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.completeMultipartUpload",
+   "callShape": {
+    "provider": "b2",
+    "method": "POST",
+    "dotPath": "objects.completeMultipartUpload",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.abortMultipartUpload",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.abortMultipartUpload",
+   "callShape": {
+    "provider": "b2",
+    "method": "DELETE",
+    "dotPath": "objects.abortMultipartUpload",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.listParts",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.listParts",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.listParts",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.listMultipartUploads",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?uploads{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.listMultipartUploads",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.listMultipartUploads",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.get",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.get",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.get",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "handsOver": "within",
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.getStream",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.getStream",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.getStream",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "handsOver": "stream",
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.head",
+   "method": "HEAD",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.head",
+   "callShape": {
+    "provider": "b2",
+    "method": "HEAD",
+    "dotPath": "objects.head",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.del",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.del",
+   "callShape": {
+    "provider": "b2",
+    "method": "DELETE",
+    "dotPath": "objects.del",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.delMany",
+   "method": "POST",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}?delete",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.delMany",
+   "callShape": {
+    "provider": "b2",
+    "method": "POST",
+    "dotPath": "objects.delMany",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.getAcl",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}?acl{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.getAcl",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.getAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.putAcl",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}?acl{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.putAcl",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "objects.putAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.getLegalHold",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}?legal-hold{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.getLegalHold",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.getLegalHold",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.putLegalHold",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}?legal-hold{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.putLegalHold",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "objects.putLegalHold",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.getRetention",
+   "method": "GET",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}?retention{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.getRetention",
+   "callShape": {
+    "provider": "b2",
+    "method": "GET",
+    "dotPath": "objects.getRetention",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "b2",
+   "dotPath": "objects.putRetention",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-west-004.backblazeb2.com/{bucket}/{key}?retention{query}",
+   "docsUrl": "https://www.backblaze.com/docs/en/cloud-storage-call-the-s3-compatible-api",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.putRetention",
+   "callShape": {
+    "provider": "b2",
+    "method": "PUT",
+    "dotPath": "objects.putRetention",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  }
+ ],
+ "functions": [
+  {
+   "provider": "b2",
+   "dotPath": "presign.deleteObject",
+   "method": "DELETE",
+   "fullUrl": "https://s3.{region}.backblazeb2.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.deleteObject",
+   "http": null,
+   "transport": "local"
+  },
+  {
+   "provider": "b2",
+   "dotPath": "presign.getObject",
+   "method": "GET",
+   "fullUrl": "https://s3.{region}.backblazeb2.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.getObject",
+   "http": null,
+   "transport": "local"
+  },
+  {
+   "provider": "b2",
+   "dotPath": "presign.headObject",
+   "method": "HEAD",
+   "fullUrl": "https://s3.{region}.backblazeb2.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.headObject",
+   "http": null,
+   "transport": "local"
+  },
+  {
+   "provider": "b2",
+   "dotPath": "presign.putObject",
+   "method": "PUT",
+   "fullUrl": "https://s3.{region}.backblazeb2.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.putObject",
+   "http": null,
+   "transport": "local"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+[
+{"at":126,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
+{"at":1035,"billing":{"kind":"free","reason":"Free file host; no account, no price","source":{"url":"https://catbox.moe/faq.php","asOf":"2026-11-04"}},"rows":[["POST","catbox.upload"],["POST","filebin.upload"],["POST","gofile.upload"],["POST","litterbox.upload"],["POST","tempsh.upload"],["POST","tflink.upload"],["POST","tmpfiles.api.v1.upload"],["POST","uguu.upload"]]}
+]

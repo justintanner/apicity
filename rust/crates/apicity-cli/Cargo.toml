@@ -1,0 +1,49 @@
+[package]
+name = "apicity-cli"
+description = "The apicity command line: every provider endpoint, one binary."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "apicity"
+path = "src/main.rs"
+
+[dependencies]
+apicity-core.workspace = true
+apicity-spec.workspace = true
+apicity-transport.workspace = true
+apicity-har.workspace = true
+apicity-cost.workspace = true
+apicity-node.workspace = true
+apicity-paygate.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+base64.workspace = true
+sha2.workspace = true
+hex.workspace = true
+getrandom.workspace = true
+ureq.workspace = true
+# The certificate authorities `ureq` trusts, to add the ones of
+# `NODE_EXTRA_CA_CERTS` to.
+webpki-roots = "0.26"
+# The URL parser `apicity-har` already brings: recordings name a request by
+# the URL as `fetch` writes it.
+url = "2.5"
+# The host's time zone on Unix, for a `--since` without an offset. The
+# differential tests also use it, to give each CLI a pseudo-terminal.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+# The endpoint sweep takes its inputs from the recorded request vectors, which
+# are gzipped.
+flate2 = "1"
+# To sign the one-time passwords and grants a person would mint.
+hmac.workspace = true
+
+[lints]
+workspace = true

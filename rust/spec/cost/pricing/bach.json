@@ -1,0 +1,5 @@
+{
+"Bach-1.0-Pro":{"kind":"perUnit","unit":"seconds","select":[{"name":"resolution","required":true}],"rates":{"480p":0.03,"1080p":0.12,"4k":0.24},"warn":true,"source":{"url":"https://www.bach.art/api/docs/pricing","asOf":"2026-12-27"}},
+"Bach-1.0-Pro-Ads":{"kind":"perUnit","unit":"seconds","select":[{"name":"resolution","required":true}],"rates":{"480p":0.03,"1080p":0.12,"4k":0.24},"warn":true,"source":{"url":"https://www.bach.art/api/docs/pricing","asOf":"2026-12-27"}},
+"Bach-1.0-Pro-Film":{"kind":"perUnit","unit":"seconds","select":[{"name":"resolution","required":true}],"rates":{"480p":0.03,"1080p":0.12,"4k":0.24},"warn":true,"source":{"url":"https://www.bach.art/api/docs/pricing","asOf":"2026-12-27"}}
+}

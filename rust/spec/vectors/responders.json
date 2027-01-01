@@ -1,0 +1,315 @@
+{
+ "json": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"ok\":true,\"success\":true,\"code\":200,\"status\":\"ok\",\"msg\":\"success\",\"message\":\"success\",\"id\":\"probe-id\",\"object\":\"probe\",\"data\":{\"probe\":\"data\",\"id\":\"probe-id\",\"taskId\":\"probe-task\",\"task_id\":\"probe-task\",\"url\":\"https://probe.example/out.png\"},\"result\":{\"probe\":\"result\",\"id\":\"probe-id\"},\"results\":[{\"probe\":\"results0\"}],\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"probe-content\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":2,\"total_tokens\":3,\"input_tokens\":1,\"output_tokens\":2}}"
+ },
+ "sse": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream"
+  },
+  "text": "data: {\"probe\":\"sse\",\"n\":1}\n\ndata: {\"probe\":\"sse\",\"n\":2}\n\ndata: [DONE]\n\n"
+ },
+ "binary": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/octet-stream"
+  },
+  "base64": "AwgNEhccISYrMDU6P0RJTlNYXWJnbHF2e4CFio+UmZ6jqK2yt7zBxsvQ1drf5Onu8/j9AgcMERYbICUqLzQ5Pg=="
+ },
+ "text": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain"
+  },
+  "text": "probe plain text"
+ },
+ "empty": {
+  "status": 204,
+  "headers": {}
+ },
+ "okEmpty": {
+  "status": 200,
+  "headers": {}
+ },
+ "array": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "[{\"probe\":\"item0\"},{\"probe\":\"item1\"}]"
+ },
+ "err400": {
+  "status": 400,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"type\":\"probe_error_type\",\"code\":\"probe_error_code\"},\"message\":\"probe-top-message\",\"msg\":\"probe-msg\",\"detail\":\"probe-detail\",\"description\":\"probe-description\",\"error_description\":\"probe-error-description\",\"reason\":\"probe-reason\",\"errors\":[{\"message\":\"probe-errors0-message\"}],\"code\":4001}"
+ },
+ "err401": {
+  "status": 401,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"type\":\"probe_error_type\",\"code\":\"probe_error_code\"},\"message\":\"probe-top-message\",\"msg\":\"probe-msg\",\"detail\":\"probe-detail\",\"description\":\"probe-description\",\"error_description\":\"probe-error-description\",\"reason\":\"probe-reason\",\"errors\":[{\"message\":\"probe-errors0-message\"}],\"code\":4001}"
+ },
+ "err403": {
+  "status": 403,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"type\":\"probe_error_type\",\"code\":\"probe_error_code\"},\"message\":\"probe-top-message\",\"msg\":\"probe-msg\",\"detail\":\"probe-detail\",\"description\":\"probe-description\",\"error_description\":\"probe-error-description\",\"reason\":\"probe-reason\",\"errors\":[{\"message\":\"probe-errors0-message\"}],\"code\":4001}"
+ },
+ "err404message": {
+  "status": 404,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"message\":\"probe-only-message\"}"
+ },
+ "err429string": {
+  "status": 429,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":\"probe-error-string\"}"
+ },
+ "err422detailObject": {
+  "status": 422,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"detail\":{\"message\":\"probe-detail-message\",\"status\":\"probe-detail-status\"}}"
+ },
+ "err422detailList": {
+  "status": 422,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"detail\":[{\"msg\":\"probe-detail0-msg\",\"loc\":[\"body\",\"field\"],\"type\":\"probe_type\"}]}"
+ },
+ "err422detailIssues": {
+  "status": 422,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"detail\":[{\"msg\":\"probe-issue0\",\"loc\":[\"body\",\"size\"],\"type\":\"probe_type\"},{\"msg\":\"probe-issue1\",\"loc\":[\"query\",0,\"name\"],\"type\":\"probe_type\"},{\"msg\":\"probe-issue2\",\"type\":\"probe_type\"},\"probe-issue3\"]}"
+ },
+ "err409nested": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"code\":4001,\"type\":\"\",\"status\":\"PROBE_STATUS\"}}"
+ },
+ "err409both": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"code\":\"probe_error_code\",\"status\":\"PROBE_STATUS\"}}"
+ },
+ "err409number": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"code\":4001}}"
+ },
+ "err409blank": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"code\":\"\",\"type\":\"\"}}"
+ },
+ "err409flat": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"code\":\"probe_code\",\"message\":\"probe-top-message\",\"title\":\"probe-title\",\"detail\":\"probe-detail\",\"type\":\"probe_type\"}"
+ },
+ "err409flatNumber": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"code\":4001,\"message\":\"probe-top-message\"}"
+ },
+ "err409data": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"message\":\"probe-top-message\",\"data\":{\"code\":\"probe_reason\"}}"
+ },
+ "err409strings": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":\"probe-error-string\",\"message\":\"probe-top-message\"}"
+ },
+ "err409blanks": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":\"\",\"message\":\"\",\"msg\":\"\",\"detail\":\"\",\"title\":\"\",\"description\":\"\"}"
+ },
+ "err409blankNested": {
+  "status": 409,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"\",\"code\":4001},\"message\":\"probe-top-message\"}"
+ },
+ "err400jsonBlank": {
+  "status": 400,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "\"\""
+ },
+ "err400jsonText": {
+  "status": 400,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "\"probe-json-text\""
+ },
+ "err400jsonNull": {
+  "status": 400,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "null"
+ },
+ "err400list": {
+  "status": 400,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "[{\"error\":{\"message\":\"probe-error-message\",\"code\":4001}}]"
+ },
+ "err502badJson": {
+  "status": 502,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"probe\": "
+ },
+ "jsonUntyped": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain"
+  },
+  "text": "{\"ok\":true,\"success\":true,\"code\":200,\"status\":\"ok\",\"msg\":\"success\",\"message\":\"success\",\"id\":\"probe-id\",\"object\":\"probe\",\"data\":{\"probe\":\"data\",\"id\":\"probe-id\",\"taskId\":\"probe-task\",\"task_id\":\"probe-task\",\"url\":\"https://probe.example/out.png\"},\"result\":{\"probe\":\"result\",\"id\":\"probe-id\"},\"results\":[{\"probe\":\"results0\"}],\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"probe-content\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":2,\"total_tokens\":3,\"input_tokens\":1,\"output_tokens\":2}}"
+ },
+ "jsonNoType": {
+  "status": 200,
+  "headers": {},
+  "base64": "eyJvayI6dHJ1ZSwic3VjY2VzcyI6dHJ1ZSwiY29kZSI6MjAwLCJzdGF0dXMiOiJvayIsIm1zZyI6InN1Y2Nlc3MiLCJtZXNzYWdlIjoic3VjY2VzcyIsImlkIjoicHJvYmUtaWQiLCJvYmplY3QiOiJwcm9iZSIsImRhdGEiOnsicHJvYmUiOiJkYXRhIiwiaWQiOiJwcm9iZS1pZCIsInRhc2tJZCI6InByb2JlLXRhc2siLCJ0YXNrX2lkIjoicHJvYmUtdGFzayIsInVybCI6Imh0dHBzOi8vcHJvYmUuZXhhbXBsZS9vdXQucG5nIn0sInJlc3VsdCI6eyJwcm9iZSI6InJlc3VsdCIsImlkIjoicHJvYmUtaWQifSwicmVzdWx0cyI6W3sicHJvYmUiOiJyZXN1bHRzMCJ9XSwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJwcm9iZS1jb250ZW50In0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxLCJjb21wbGV0aW9uX3Rva2VucyI6MiwidG90YWxfdG9rZW5zIjozLCJpbnB1dF90b2tlbnMiOjEsIm91dHB1dF90b2tlbnMiOjJ9fQ=="
+ },
+ "badJson": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"probe\": "
+ },
+ "jsonText": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "\"probe-json-text\""
+ },
+ "jsonNull": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "null"
+ },
+ "jsonNumber": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "7"
+ },
+ "jsonDataNull": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"data\":null}"
+ },
+ "okcode": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"code\":4001,\"msg\":\"probe-msg\",\"message\":\"probe-top-message\"}"
+ },
+ "okfalse": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"success\":false,\"error\":\"probe-error-string\",\"code\":\"probe_code\"}"
+ },
+ "okerror": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "text": "{\"error\":{\"message\":\"probe-error-message\",\"code\":4001,\"type\":\"probe_error_type\",\"status\":\"PROBE_STATUS\"}}"
+ },
+ "err500text": {
+  "status": 500,
+  "statusText": "Probe Reason Phrase",
+  "headers": {
+   "content-type": "text/plain"
+  },
+  "text": "probe plain failure"
+ },
+ "err503empty": {
+  "status": 503,
+  "statusText": "Probe Reason Phrase",
+  "headers": {}
+ },
+ "err304": {
+  "status": 304,
+  "statusText": "Probe Reason Phrase",
+  "headers": {}
+ }
+}

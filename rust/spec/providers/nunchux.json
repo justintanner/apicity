@@ -1,0 +1,3010 @@
+{
+ "provider": "nunchux",
+ "package": "@apicity/nunchux",
+ "factory": "createNunchux",
+ "envVar": "NUNCHUX_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "hidesKey": "failures",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type"
+ ],
+ "readsEnv": true,
+ "tree": [
+  {
+   "path": "v1",
+   "callable": false,
+   "children": 7
+  },
+  {
+   "path": "v1.alibaba",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.alibaba.services",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.alibaba.services.aigc",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.alibaba.services.aigc.videoGeneration",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.alibaba.tasks",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.bytedance",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.bytedance.contents",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.bytedance.contents.generations",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.bytedance.contents.generations.tasks",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "v1.bytedance.contents.generations.tasks.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.credits",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.google",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.google.v1beta",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.google.v1beta.interactions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.klingai",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "v1.klingai.imageToVideo",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.klingai.imageToVideo.kling4p0",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.klingai.omniVideo",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.klingai.omniVideo.kling4p0",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.klingai.tasks",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.klingai.textToVideo",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.klingai.textToVideo.kling4p0",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.minimax",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.minimax.v2",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.minimax.v2.query",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.minimax.v2.query.videoGeneration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.minimax.v2.videoGeneration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.videos",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.videos.generations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "v2.bytedance",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v2.bytedance.images",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.bytedance.images.generations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.bytedance.contents",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.bytedance.contents.generations",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.bytedance.contents.generations.tasks",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "v2.bytedance.contents.generations.tasks.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.google",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.google.v1beta",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.google.v1beta.interactions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.klingai",
+   "callable": false,
+   "children": 6
+  },
+  {
+   "path": "v2.klingai.imageGeneration",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.klingai.imageGeneration.klingImage4p0",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.klingai.imageTasks",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.klingai.imageToVideo",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.klingai.imageToVideo.kling4p0Flash",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.klingai.omniVideo",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.klingai.omniVideo.kling4p0Flash",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.klingai.tasks",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.klingai.textToVideo",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.klingai.textToVideo.kling4p0Flash",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.openai",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v2.openai.images",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v2.openai.images.generations",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v2.openai.images.edits",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "NunchuxError": [
+      "i",
+      "#1"
+     ],
+     "errorEnvelope": [
+      "i",
+      "#2"
+     ],
+     "orText": [
+      "i",
+      "#5"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ],
+            [
+             "k",
+             "text",
+             [
+              "i",
+              "text"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orText"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ],
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "errorEnvelope"
+           ],
+           [
+            [
+             "i",
+             "body"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "NunchuxError"
+         ],
+         [
+          [
+           "t",
+           "Nunchux API error ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ": "
+            ],
+            [
+             [
+              "??",
+              [
+               "i",
+               "message"
+              ],
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "text"
+                ],
+                "slice"
+               ],
+               [
+                0,
+                200
+               ]
+              ]
+             ],
+             ""
+            ]
+           ]
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "i",
+          "body"
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "NunchuxError"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isNunchuxErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "!",
+         [
+          "()",
+          [
+           "i",
+           "isNunchuxErrorBody"
+          ],
+          [
+           [
+            "i",
+            "body"
+           ]
+          ]
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          []
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "record"
+          ],
+          [
+           "i",
+           "body"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "detail"
+          ],
+          [
+           "??",
+           [
+            "??",
+            [
+             ".",
+             [
+              "i",
+              "record"
+             ],
+             "error"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "record"
+             ],
+             "detail"
+            ]
+           ],
+           [
+            "i",
+            "record"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "===",
+         [
+          "typeof",
+          [
+           "i",
+           "detail"
+          ]
+         ],
+         "string"
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "message",
+            [
+             "i",
+             "detail"
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "envelope"
+          ],
+          [
+           "i",
+           "detail"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "code",
+           [
+            ".",
+            [
+             "i",
+             "envelope"
+            ],
+            "code"
+           ]
+          ],
+          [
+           "p",
+           "message",
+           [
+            ".",
+            [
+             "i",
+             "envelope"
+            ],
+            "message"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isErrorDetail": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "value"
+          ],
+          [
+           "null"
+          ]
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          "object"
+         ]
+        ],
+        [
+         "ret",
+         false
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "error",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "()",
+          [
+           "i",
+           "isErrorDetail"
+          ],
+          [
+           [
+            ".",
+            [
+             "i",
+             "value"
+            ],
+            "error"
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "detail",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "||",
+          [
+           "bin",
+           "===",
+           [
+            "typeof",
+            [
+             ".",
+             [
+              "i",
+              "value"
+             ],
+             "detail"
+            ]
+           ],
+           "string"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "isErrorDetail"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "value"
+             ],
+             "detail"
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "isErrorDetail"
+         ],
+         [
+          [
+           "i",
+           "value"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "&&",
+           [
+            "&&",
+            [
+             "&&",
+             [
+              "bin",
+              "!==",
+              [
+               "i",
+               "value"
+              ],
+              [
+               "null"
+              ]
+             ],
+             [
+              "bin",
+              "===",
+              [
+               "typeof",
+               [
+                "i",
+                "value"
+               ]
+              ],
+              "object"
+             ]
+            ],
+            [
+             "bin",
+             "in",
+             "code",
+             [
+              "i",
+              "value"
+             ]
+            ]
+           ],
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              ".",
+              [
+               "i",
+               "value"
+              ],
+              "code"
+             ]
+            ],
+            "string"
+           ]
+          ],
+          [
+           "bin",
+           "in",
+           "message",
+           [
+            "i",
+            "value"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            ".",
+            [
+             "i",
+             "value"
+            ],
+            "message"
+           ]
+          ],
+          "string"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "i",
+        "text"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isErrorDetail": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "value"
+          ],
+          [
+           "null"
+          ]
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          "object"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            false
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "error",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            [
+             "()",
+             [
+              "i",
+              "isErrorDetail"
+             ],
+             [
+              [
+               ".",
+               [
+                "i",
+                "value"
+               ],
+               "error"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "detail",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            [
+             "||",
+             [
+              "bin",
+              "===",
+              [
+               "typeof",
+               [
+                ".",
+                [
+                 "i",
+                 "value"
+                ],
+                "detail"
+               ]
+              ],
+              "string"
+             ],
+             [
+              "()",
+              [
+               "i",
+               "isErrorDetail"
+              ],
+              [
+               [
+                ".",
+                [
+                 "i",
+                 "value"
+                ],
+                "detail"
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "()",
+            [
+             "i",
+             "isErrorDetail"
+            ],
+            [
+             [
+              "i",
+              "value"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "helpers": [
+  {
+   "name": "isNunchuxErrorBody",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "value",
+     "type": "unknown"
+    }
+   ],
+   "returns": "boolean",
+   "call": 6
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "NunchuxError",
+   "failure": 0,
+   "invalid": {
+    "message": "Nunchux request failed: {parse}",
+    "status": 500
+   },
+   "invalidEmpty": {
+    "message": "Nunchux request failed: {parse}",
+    "status": 500
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "NunchuxError",
+   "message": "Nunchux API key is required. Pass apiKey or set NUNCHUX_API_KEY.",
+   "status": 401
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 60000,
+   "timesBody": true,
+   "lost": {
+    "name": "NunchuxError",
+    "message": "Nunchux request failed: {reason}",
+    "status": 500
+   },
+   "late": {
+    "name": "NunchuxError",
+    "message": "Nunchux request timed out",
+    "status": 408
+   },
+   "stopped": {
+    "name": "NunchuxError",
+    "message": "Nunchux request aborted by caller",
+    "status": 499
+   },
+   "cut": {
+    "name": "NunchuxError",
+    "message": "Nunchux request failed: {reason}",
+    "status": 500
+   }
+  },
+  {
+   "timeoutMs": 120000,
+   "timesBody": true,
+   "lost": {
+    "name": "NunchuxError",
+    "message": "Nunchux request failed: {reason}",
+    "status": 500
+   },
+   "late": {
+    "name": "NunchuxError",
+    "message": "Nunchux request timed out",
+    "status": 408
+   },
+   "stopped": {
+    "name": "NunchuxError",
+    "message": "Nunchux request aborted by caller",
+    "status": 499
+   },
+   "cut": {
+    "name": "NunchuxError",
+    "message": "Nunchux request failed: {reason}",
+    "status": 500
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.credits",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v1/credits",
+   "docsUrl": "https://docs.nunchux.ai/credits-pricing",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.credits",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v1.credits",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v1/credits",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.alibaba.tasks",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v1/alibaba/tasks/{task_id}",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/wan",
+   "pathParams": [
+    "taskId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.alibaba.tasks",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v1.alibaba.tasks",
+    "positional": [
+     {
+      "placeholder": "task_id",
+      "param": "taskId",
+      "optional": false,
+      "alias": "task_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v1/alibaba/tasks/{task_id}",
+    "base": 23,
+    "path": {
+     "task_id": {
+      "from": "positional",
+      "name": "taskId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.bytedance.contents.generations.tasks.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v1/bytedance/contents/generations/tasks/{task_id}",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/seedance",
+   "pathParams": [
+    "taskId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.bytedance.contents.generations.tasks.retrieve",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v1.bytedance.contents.generations.tasks.retrieve",
+    "positional": [
+     {
+      "placeholder": "task_id",
+      "param": "taskId",
+      "optional": false,
+      "alias": "task_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v1/bytedance/contents/generations/tasks/{task_id}",
+    "base": 23,
+    "path": {
+     "task_id": {
+      "from": "positional",
+      "name": "taskId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.bytedance.contents.generations.tasks.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v2/bytedance/contents/generations/tasks/{task_id}",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/seedance",
+   "pathParams": [
+    "taskId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v2.bytedance.contents.generations.tasks.retrieve",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v2.bytedance.contents.generations.tasks.retrieve",
+    "positional": [
+     {
+      "placeholder": "task_id",
+      "param": "taskId",
+      "optional": false,
+      "alias": "task_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v2/bytedance/contents/generations/tasks/{task_id}",
+    "base": 23,
+    "path": {
+     "task_id": {
+      "from": "positional",
+      "name": "taskId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.google.v1beta.interactions",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/google/v1beta/interactions",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/nano-banana",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.google.v1beta.interactions",
+   "example": {
+    "source": "nunchux/nano-banana-2-1-text-to-image",
+    "payload": {
+     "model": "gemini-nano-banana-2.1",
+     "input": [
+      {
+       "type": "text",
+       "text": "A red paper boat on a calm pond at sunrise, soft morning light, photographic."
+      }
+     ],
+     "response_format": {
+      "type": "image",
+      "image_size": "1K",
+      "aspect_ratio": "1:1"
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/google/v1beta/interactions",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.google.v1beta.interactions",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/google/v1beta/interactions",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/nano-banana",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.google.v1beta.interactions",
+   "example": {
+    "source": "nunchux/nano-banana-3-text-to-image",
+    "payload": {
+     "model": "gemini-nano-banana-3",
+     "input": [
+      {
+       "type": "text",
+       "text": "A red paper boat on a calm pond at sunrise, soft morning light, photographic."
+      }
+     ],
+     "response_format": {
+      "type": "image",
+      "image_size": "1K",
+      "aspect_ratio": "1:1"
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/google/v1beta/interactions",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.klingai.imageToVideo.kling4p0",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/klingai/image-to-video/kling-4.0",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.klingai.imageToVideo.kling4p0",
+   "example": {
+    "source": "nunchux/kling-4-image-to-video",
+    "payload": {
+     "contents": [
+      {
+       "type": "prompt",
+       "text": "The cat blinks and looks toward the window."
+      },
+      {
+       "type": "first_frame",
+       "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      }
+     ],
+     "settings": {
+      "resolution": "720p",
+      "duration": 3
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/klingai/image-to-video/kling-4.0",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.klingai.imageGeneration.klingImage4p0",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/klingai/image-generation/kling-image-4.0",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling-image",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.klingai.imageGeneration.klingImage4p0",
+   "example": {
+    "source": "nunchux/kling-image-4-text-to-image",
+    "payload": {
+     "contents": [
+      {
+       "type": "prompt",
+       "text": "A watercolor of a pear."
+      }
+     ]
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/klingai/image-generation/kling-image-4.0",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.klingai.imageToVideo.kling4p0Flash",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/klingai/image-to-video/kling-4.0-flash",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.klingai.imageToVideo.kling4p0Flash",
+   "example": {
+    "source": "nunchux/kling-4-flash-image-to-video",
+    "payload": {
+     "contents": [
+      {
+       "type": "prompt",
+       "text": "The cat blinks and looks toward the window."
+      },
+      {
+       "type": "first_frame",
+       "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      }
+     ],
+     "settings": {
+      "resolution": "720p",
+      "duration": 3
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/klingai/image-to-video/kling-4.0-flash",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.klingai.omniVideo.kling4p0",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/klingai/omni-video/kling-4.0",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.klingai.omniVideo.kling4p0",
+   "example": {
+    "source": "nunchux/kling-4-omni-video",
+    "payload": {
+     "contents": [
+      {
+       "type": "prompt",
+       "text": "The cat from @cat looks toward a sunny window."
+      },
+      {
+       "type": "refer_image",
+       "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+       "id": "cat"
+      }
+     ],
+     "settings": {
+      "resolution": "720p",
+      "duration": 3
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/klingai/omni-video/kling-4.0",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.klingai.omniVideo.kling4p0Flash",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/klingai/omni-video/kling-4.0-flash",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.klingai.omniVideo.kling4p0Flash",
+   "example": {
+    "source": "nunchux/kling-4-flash-omni-video",
+    "payload": {
+     "contents": [
+      {
+       "type": "prompt",
+       "text": "The cat from @cat looks toward a sunny window."
+      },
+      {
+       "type": "refer_image",
+       "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+       "id": "cat"
+      }
+     ],
+     "settings": {
+      "resolution": "720p",
+      "duration": 3
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/klingai/omni-video/kling-4.0-flash",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.klingai.tasks",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v1/klingai/tasks?task_ids={task_ids}",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [
+    "taskIds"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.klingai.tasks",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v1.klingai.tasks",
+    "positional": [
+     {
+      "placeholder": "task_ids",
+      "param": "taskIds",
+      "optional": false,
+      "alias": "task_ids"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "example": {
+    "source": "nunchux/kling-4-image-to-video",
+    "payload": {
+     "task_ids": "recorded-kling-4-image-to-video-task"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v1/klingai/tasks?task_ids={task_ids}",
+    "base": 23,
+    "path": {
+     "task_ids": {
+      "from": "positional",
+      "name": "taskIds",
+      "encode": "component"
+     }
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.klingai.imageTasks",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v2/klingai/image-tasks?task_ids={task_ids}",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling-image",
+   "pathParams": [
+    "taskIds"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v2.klingai.imageTasks",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v2.klingai.imageTasks",
+    "positional": [
+     {
+      "placeholder": "task_ids",
+      "param": "taskIds",
+      "optional": false,
+      "alias": "task_ids"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "example": {
+    "source": "nunchux/kling-image-4-image-to-image",
+    "payload": {
+     "task_ids": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1byI6ImFhZGIxODMyOWFjOWI1ZWUiLCJ2IjoiNGNjNWZmMzktMmNkMS00OTEzLWI2ZWMtNTI5NDQxMjkzMmU2IiwibSI6InYyX3JvdXRlX2pvYiIsImV4cCI6MTc5Njk5NDA5MywiaWF0IjoxNzk2Mzg5MjkzfQ.r1_3Tz1ez9x2S2auQ98Y5kD9jhQzBr_OQtRxiYr4yuE"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v2/klingai/image-tasks?task_ids={task_ids}",
+    "base": 23,
+    "path": {
+     "task_ids": {
+      "from": "positional",
+      "name": "taskIds",
+      "encode": "component"
+     }
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.klingai.tasks",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v2/klingai/tasks?task_ids={task_ids}",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [
+    "taskIds"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v2.klingai.tasks",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v2.klingai.tasks",
+    "positional": [
+     {
+      "placeholder": "task_ids",
+      "param": "taskIds",
+      "optional": false,
+      "alias": "task_ids"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "example": {
+    "source": "nunchux/kling-4-flash-image-to-video",
+    "payload": {
+     "task_ids": "recorded-kling-4-flash-image-to-video-task"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v2/klingai/tasks?task_ids={task_ids}",
+    "base": 23,
+    "path": {
+     "task_ids": {
+      "from": "positional",
+      "name": "taskIds",
+      "encode": "component"
+     }
+    },
+    "queryEncode": "component",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.klingai.textToVideo.kling4p0",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/klingai/text-to-video/kling-4.0",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.klingai.textToVideo.kling4p0",
+   "example": {
+    "source": "nunchux/kling-4-text-to-video",
+    "payload": {
+     "prompt": "A paper boat floats across a still pond, with birdsong in the distance.",
+     "settings": {
+      "resolution": "720p",
+      "duration": 3
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/klingai/text-to-video/kling-4.0",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.klingai.textToVideo.kling4p0Flash",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/klingai/text-to-video/kling-4.0-flash",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/kling",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.klingai.textToVideo.kling4p0Flash",
+   "example": {
+    "source": "nunchux/kling-4-flash-text-to-video",
+    "payload": {
+     "prompt": "A paper boat floats across a still pond, with birdsong in the distance.",
+     "settings": {
+      "resolution": "720p",
+      "duration": 3
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/klingai/text-to-video/kling-4.0-flash",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.minimax.v2.query.videoGeneration",
+   "method": "GET",
+   "fullUrl": "https://api.nunchux.com/v1/minimax/v2/query/video_generation/{task_id}",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/minimax",
+   "pathParams": [
+    "taskId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.minimax.v2.query.videoGeneration",
+   "callShape": {
+    "provider": "nunchux",
+    "method": "GET",
+    "dotPath": "v1.minimax.v2.query.videoGeneration",
+    "positional": [
+     {
+      "placeholder": "task_id",
+      "param": "taskId",
+      "optional": false,
+      "alias": "task_id"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.nunchux.com/v1/minimax/v2/query/video_generation/{task_id}",
+    "base": 23,
+    "path": {
+     "task_id": {
+      "from": "positional",
+      "name": "taskId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/alibaba/services/aigc/video-generation/video-synthesis",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/wan",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+   "example": {
+    "source": "nunchux/wan-3-0-text-to-video",
+    "payload": {
+     "model": "wan3.0-video",
+     "input": {
+      "prompt": "A red paper boat drifts across a calm pond at sunrise."
+     },
+     "parameters": {
+      "resolution": "480P",
+      "duration": 2,
+      "watermark": false
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/alibaba/services/aigc/video-generation/video-synthesis",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.bytedance.contents.generations.tasks",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/bytedance/contents/generations/tasks",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/seedance",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.bytedance.contents.generations.tasks",
+   "example": {
+    "source": "nunchux/seedance-2-5-text-to-video",
+    "payload": {
+     "model": "dreamina-seedance-2-5-260628",
+     "content": [
+      {
+       "type": "text",
+       "text": "A red paper boat drifts across a calm pond at sunrise; slow push-in."
+      }
+     ],
+     "duration": 4,
+     "resolution": "480p",
+     "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/bytedance/contents/generations/tasks",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.bytedance.images.generations",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/bytedance/images/generations",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/seedream",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.bytedance.images.generations",
+   "example": {
+    "source": "nunchux/seedream-5-5-text-to-image",
+    "payload": {
+     "model": "dola-seedream-5-5-261028",
+     "prompt": "A watercolor of a red pear on a white plate.",
+     "size": "1K",
+     "watermark": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/bytedance/images/generations",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   },
+   "silence": [
+    1
+   ]
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.bytedance.contents.generations.tasks",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/bytedance/contents/generations/tasks",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/seedance",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.bytedance.contents.generations.tasks",
+   "example": {
+    "source": "nunchux/seedance-2-5-flash-image-to-video",
+    "payload": {
+     "model": "dreamina-seedance-2-5-flash-261115",
+     "content": [
+      {
+       "type": "text",
+       "text": "The cat turns its head toward the window and blinks slowly; the camera holds still."
+      },
+      {
+       "type": "image_url",
+       "role": "first_frame",
+       "image_url": {
+        "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+       }
+      }
+     ],
+     "duration": 4,
+     "resolution": "480p",
+     "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/bytedance/contents/generations/tasks",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.minimax.v2.videoGeneration",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/minimax/v2/video_generation",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/minimax",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.minimax.v2.videoGeneration",
+   "example": {
+    "source": "nunchux/minimax-h3-text-to-video",
+    "payload": {
+     "model": "MiniMax-H3",
+     "content": [
+      {
+       "type": "text",
+       "text": "A red paper boat drifts across a calm pond at sunrise; slow push-in."
+      }
+     ],
+     "resolution": "768P",
+     "duration": 4,
+     "ratio": "16:9"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/minimax/v2/video_generation",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v1.videos.generations",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v1/videos/generations",
+   "docsUrl": "https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.videos.generations",
+   "example": {
+    "source": "nunchux/minimax-h3-fast-image-to-video",
+    "payload": {
+     "model": "nunchux-minimax-h3-fast-fl2va",
+     "prompt": "The cat blinks and turns toward the window.",
+     "refs": [
+      {
+       "role": "first_frame",
+       "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      }
+     ],
+     "duration": 4,
+     "tier": "radical_value",
+     "extra": {
+      "short_edge": 480
+     },
+     "response_format": "url"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v1/videos/generations",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   },
+   "silence": [
+    1
+   ]
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.openai.images.generations",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/openai/images/generations",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/gpt-image",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.openai.images.generations",
+   "example": {
+    "source": "nunchux/gpt-image-2-text-to-image",
+    "payload": {
+     "model": "gpt-image-2",
+     "prompt": "a red paper lantern",
+     "size": "1024x1024",
+     "quality": "low",
+     "n": 1
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/openai/images/generations",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "nunchux",
+   "dotPath": "v2.openai.images.edits",
+   "method": "POST",
+   "fullUrl": "https://api.nunchux.com/v2/openai/images/edits",
+   "docsUrl": "https://docs.nunchux.ai/partner-models/gpt-image",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v2.openai.images.edits",
+   "example": {
+    "source": "nunchux/gpt-image-2-image-edit",
+    "payload": {
+     "model": "gpt-image-2",
+     "prompt": "add a small red bow tie",
+     "images": [
+      {
+       "image_url": "<inline image/jpeg data URL — replace with a real URL or upload>"
+      }
+     ],
+     "size": "1024x1024",
+     "quality": "low",
+     "n": 1
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.nunchux.com/v2/openai/images/edits",
+    "base": 23,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  }
+ ]
+}

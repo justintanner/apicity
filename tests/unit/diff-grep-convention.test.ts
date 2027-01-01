@@ -18,7 +18,7 @@ const BARE_STAT_GREP =
 // Fixtures are evidence records, not guidance. packages/ is where the
 // provider and cli scopes live, so leaving it out keeps provider-scoped diffs
 // away from this guard's inputs.
-const EXCLUDED_PREFIXES = ["plans/", "tests/fixtures/", "packages/"];
+const EXCLUDED_PREFIXES = ["plans/", "tests/fixtures/", "packages/", "rust/"];
 
 // Regular files only: `-s` prints `<mode> <object> <stage>\t<path>`, and
 // scripts/ also tracks symlinks (mode 120000) into a pack checkout that does

@@ -1,0 +1,4 @@
+[
+{"at":138,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
+{"at":1399,"billing":{"kind":"metered","unit":"segments","reason":"0.01 USD per outgoing US or Canada segment; international adds a country rate; 160 GSM-7 or 70 special characters per segment","source":{"url":"https://www.quo.com/pricing","asOf":"2026-11-04"}},"rows":[["POST","v1.messages"]]}
+]

@@ -1,0 +1,9 @@
+{"imports":{"asNumber":["pricing/helpers","asNumber"],"asString":["pricing/helpers","asString"]},
+"exports":["x"],
+"items":[
+["const","source",["o",[["p","url","https://docs.x.com/x-api/getting-started/pricing.md"],["p","asOf","2026-11-04"]]]],
+["const","URL_IN_TEXT",["re","https?:\\/\\/\\S+|\\bwww\\.\\S+|(?<![\\p{L}\\p{N}_@.-])(?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}-]*[\\p{L}\\p{N}])?\\.)+(?:[\\p{L}]{2,}|xn--[\\p{L}\\p{N}-]+)(?::\\d+)?(?:[/?#][^\\s]*)?","iu"]],
+["const","resourceCount",["f",[["e",["i","_payload"],null],["e",["i","hints"],null]],["blk",[["var",[[["i","count"],["()",["i","asNumber"],[["?.",["i","hints"],"resources"]]]]]],["ret",["?:",["&&",["&&",["bin","!==",["i","count"],["i","undefined"]],["()",[".",["i","Number"],"isSafeInteger"],[["i","count"]]]],["bin",">",["i","count"],0]],["i","count"],["i","undefined"]]]]]]],
+["const","read",["f",[["e",["i","usd"],null]],["e",["o",[["p","kind","perUnit"],["p","unit","resources"],["p","units",["i","resourceCount"]],["p","select",["a",[]]],["p","rates",["o",[["p","",["i","usd"]]]]],["p","source",["i","source"]],["p","warn",["f",[["e",["i","payload"],null],["e",["i","hints"],null]],["e",["?:",["bin","===",["()",["i","resourceCount"],[["i","payload"],["i","hints"]]],["i","undefined"]],["a",["x: pass costHints.resources as a positive integer count of returned resources"]],["a",[]]]]]]]]]]],
+["const","x",["o",[["p","post",["o",[["p","kind","perUnit"],["p","unit","requests"],["p","units",["f",[],["e",1]]],["p","select",["a",[["o",[["p","name","URL in text"],["p","pick",["f",[["e",["i","payload"],null]],["e",["?:",["()",[".",["i","URL_IN_TEXT"],"test"],[["??",["()",["i","asString"],[[".",["i","payload"],"text"]]],""]]],"with-url","plain"]]]]]]]]],["p","rates",["o",[["p","plain",0.015],["p","with-url",0.2]]]],["p","source",["i","source"]]]]],["p","posts-read",["()",["i","read"],[0.005]]],["p","users-read",["()",["i","read"],[0.01]]]]]]
+]}

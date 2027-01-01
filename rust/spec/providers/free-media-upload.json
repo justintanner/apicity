@@ -1,0 +1,1075 @@
+{
+ "provider": "free-media-upload",
+ "package": "@apicity/free-media-upload",
+ "factory": "createFreeMediaUpload",
+ "envVar": "",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": true,
+ "driver": "http",
+ "guardedHeaders": [
+  "Accept"
+ ],
+ "tree": [
+  {
+   "path": "tmpfiles",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "tmpfiles.api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "tmpfiles.api.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "tmpfiles.api.v1.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "uguu",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "uguu.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "catbox",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "catbox.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "litterbox",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "litterbox.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "gofile",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "gofile.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "filebin",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "filebin.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "tempsh",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "tempsh.upload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "tflink",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "tflink.upload",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "FreeMediaUploadError": [
+      "i",
+      "#1"
+     ],
+     "bodyOf": [
+      "i",
+      "#2"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "()",
+       [
+        "i",
+        "FreeMediaUploadError"
+       ],
+       [
+        [
+         "t",
+         "Free API error: ",
+         [
+          [
+           [
+            ".",
+            [
+             "i",
+             "answer"
+            ],
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ],
+        [
+         ".",
+         [
+          "i",
+          "answer"
+         ],
+         "status"
+        ],
+        [
+         "()",
+         [
+          "i",
+          "bodyOf"
+         ],
+         [
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "FreeMediaUploadError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "i",
+       "text"
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "FreeMediaUploadError": [
+      "i",
+      "#1"
+     ],
+     "bodyOf": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "()",
+       [
+        "i",
+        "FreeMediaUploadError"
+       ],
+       [
+        [
+         "t",
+         "Free API error: ",
+         [
+          [
+           [
+            ".",
+            [
+             "i",
+             "answer"
+            ],
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ],
+        [
+         ".",
+         [
+          "i",
+          "answer"
+         ],
+         "status"
+        ],
+        [
+         "()",
+         [
+          "i",
+          "bodyOf"
+         ],
+         [
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "FreeMediaUploadError",
+   "failure": 0
+  },
+  {
+   "name": "FreeMediaUploadError",
+   "failure": 3,
+   "invalid": {
+    "message": "Free request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "Free request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'file')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'file')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Failed to execute 'append' on 'FormData': parameter 2 is not of type 'Blob'"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'bin')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'bin')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'time')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'time')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "FreeMediaUploadError",
+    "message": "Free request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "FreeMediaUploadError",
+    "message": "Free request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "FreeMediaUploadError",
+    "body": null,
+    "message": "Free API error: {status}"
+   },
+   "stopped": {
+    "name": "FreeMediaUploadError",
+    "message": "Free request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "FreeMediaUploadError",
+    "message": "Free request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "free-media-upload",
+   "dotPath": "catbox.upload",
+   "method": "POST",
+   "fullUrl": "https://catbox.moe/user/api.php",
+   "docsUrl": "https://catbox.moe/tools.php",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "catbox.upload",
+   "http": {
+    "method": "POST",
+    "url": "https://catbox.moe/user/api.php",
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "reqtype",
+       "value": "fileupload"
+      },
+      {
+       "name": "fileToUpload",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "upload"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "text",
+    "trim": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "free-media-upload",
+   "dotPath": "filebin.upload",
+   "method": "POST",
+   "fullUrl": "https://filebin.net/{bin}/{filename}",
+   "docsUrl": "https://filebin.net/",
+   "pathParams": [],
+   "requestParams": [
+    "bin",
+    "filename"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "filebin.upload",
+   "callShape": {
+    "provider": "free-media-upload",
+    "method": "POST",
+    "dotPath": "filebin.upload",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bin",
+      "property": "bin"
+     },
+     {
+      "placeholder": "filename",
+      "property": "filename"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://filebin.net/{bin}/{filename}",
+    "path": {
+     "bin": {
+      "from": "field",
+      "path": [
+       "bin"
+      ],
+      "encode": "component",
+      "generate": "filebin-bin"
+     },
+     "filename": {
+      "from": "field",
+      "path": [
+       "filename"
+      ],
+      "encode": "component",
+      "default": "upload"
+     }
+    },
+    "headers": [
+     {
+      "name": "accept",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "text",
+     "from": [
+      "file"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 3
+    },
+    {
+     "cause": "nullRequest",
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "free-media-upload",
+   "dotPath": "gofile.upload",
+   "method": "POST",
+   "fullUrl": "https://upload.gofile.io/uploadfile",
+   "docsUrl": "https://gofile.io/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "gofile.upload",
+   "http": {
+    "method": "POST",
+    "url": "https://upload.gofile.io/uploadfile",
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "upload"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "free-media-upload",
+   "dotPath": "litterbox.upload",
+   "method": "POST",
+   "fullUrl": "https://litterbox.catbox.moe/resources/internals/api.php",
+   "docsUrl": "https://litterbox.catbox.moe/",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "litterbox.upload",
+   "http": {
+    "method": "POST",
+    "url": "https://litterbox.catbox.moe/resources/internals/api.php",
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "reqtype",
+       "value": "fileupload"
+      },
+      {
+       "name": "time",
+       "path": [
+        "time"
+       ],
+       "default": "1h"
+      },
+      {
+       "name": "fileToUpload",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "upload"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 5
+    },
+    {
+     "cause": "nullRequest",
+     "error": 6
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "text",
+    "trim": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "free-media-upload",
+   "dotPath": "tempsh.upload",
+   "method": "POST",
+   "fullUrl": "https://temp.sh/upload",
+   "docsUrl": "https://temp.sh/",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "tempsh.upload",
+   "http": {
+    "method": "POST",
+    "url": "https://temp.sh/upload",
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "upload"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "text",
+    "trim": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "free-media-upload",
+   "dotPath": "tflink.upload",
+   "method": "POST",
+   "fullUrl": "https://tmpfile.link/api/upload",
+   "docsUrl": "https://tmpfile.link/",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "tflink.upload",
+   "http": {
+    "method": "POST",
+    "url": "https://tmpfile.link/api/upload",
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "upload"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "free-media-upload",
+   "dotPath": "tmpfiles.api.v1.upload",
+   "method": "POST",
+   "fullUrl": "https://tmpfiles.org/api/v1/upload",
+   "docsUrl": "https://tmpfiles.org/",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "tmpfiles.api.v1.upload",
+   "http": {
+    "method": "POST",
+    "url": "https://tmpfiles.org/api/v1/upload",
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "upload"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "free-media-upload",
+   "dotPath": "uguu.upload",
+   "method": "POST",
+   "fullUrl": "https://uguu.se/upload",
+   "docsUrl": "https://uguu.se/",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "uguu.upload",
+   "http": {
+    "method": "POST",
+    "url": "https://uguu.se/upload",
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "files[]",
+       "path": [
+        "file"
+       ],
+       "filename": {
+        "path": [
+         "filename"
+        ],
+        "default": "upload"
+       }
+      }
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "file"
+      ]
+     ],
+     "kinds": [
+      "undefined",
+      "null"
+     ],
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 1
+   }
+  }
+ ]
+}

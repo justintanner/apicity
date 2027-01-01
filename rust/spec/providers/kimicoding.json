@@ -1,0 +1,1489 @@
+{
+ "provider": "kimicoding",
+ "package": "@apicity/kimicoding",
+ "factory": "createKimiCoding",
+ "envVar": "KIMI_CODING_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "x-api-key",
+  "Content-Type"
+ ],
+ "tree": [
+  {
+   "path": "post",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.coding",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.coding.v1",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "post.coding.v1.messages",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.coding.v1.embeddings",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.coding.v1.countTokens",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.coding.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.coding.v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.stream",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.coding",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.coding.v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.stream.coding.v1.messages",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.stream.coding.v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.coding.v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.coding",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.coding.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.coding.v1.models",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "KimiCodingError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "STATUS_TEXT_ERROR_RE": [
+      "re",
+      "^error, status code: \\d+",
+      ""
+     ],
+     "isErrorEnvelopeBody": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "text"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "()",
+          [
+           "i",
+           "isErrorEnvelopeBody"
+          ],
+          [
+           [
+            "i",
+            "body"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "?.",
+            [
+             ".",
+             [
+              "i",
+              "body"
+             ],
+             "error"
+            ],
+            "message"
+           ]
+          ],
+          "string"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "message",
+              [
+               "t",
+               "KimiCoding error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "body"
+                   ],
+                   "error"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "trimmed"
+          ],
+          [
+           "()",
+           [
+            ".",
+            [
+             "i",
+             "text"
+            ],
+            "trim"
+           ],
+           []
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "()",
+         [
+          ".",
+          [
+           "i",
+           "STATUS_TEXT_ERROR_RE"
+          ],
+          "test"
+         ],
+         [
+          [
+           "i",
+           "trimmed"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "message",
+              [
+               "t",
+               "KimiCoding error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  "i",
+                  "trimmed"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "message",
+           [
+            "t",
+            "KimiCoding error: ",
+            [
+             [
+              [
+               "i",
+               "status"
+              ],
+              ""
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "x"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "||",
+          [
+           "bin",
+           "!==",
+           [
+            "typeof",
+            [
+             "i",
+             "x"
+            ]
+           ],
+           "object"
+          ],
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "x"
+           ],
+           [
+            "null"
+           ]
+          ]
+         ],
+         [
+          "!",
+          [
+           "bin",
+           "in",
+           "error",
+           [
+            "i",
+            "x"
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           false
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "bin",
+         "===",
+         [
+          "typeof",
+          [
+           ".",
+           [
+            "i",
+            "x"
+           ],
+           "error"
+          ]
+         ],
+         "object"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "data"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "mediaType"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "o",
+            [
+             [
+              "p",
+              "type",
+              "image"
+             ],
+             [
+              "p",
+              "source",
+              [
+               "o",
+               [
+                [
+                 "p",
+                 "type",
+                 "base64"
+                ],
+                [
+                 "p",
+                 "media_type",
+                 [
+                  "i",
+                  "mediaType"
+                 ]
+                ],
+                [
+                 "p",
+                 "data",
+                 [
+                  "i",
+                  "data"
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "url"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "o",
+            [
+             [
+              "p",
+              "type",
+              "image"
+             ],
+             [
+              "p",
+              "source",
+              [
+               "o",
+               [
+                [
+                 "p",
+                 "type",
+                 "url"
+                ],
+                [
+                 "p",
+                 "url",
+                 [
+                  "i",
+                  "url"
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "text"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "o",
+            [
+             [
+              "p",
+              "type",
+              "text"
+             ],
+             [
+              "p",
+              "text",
+              [
+               "i",
+               "text"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "helpers": [
+  {
+   "name": "imageBase64",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "data",
+     "type": "string"
+    },
+    {
+     "name": "mediaType",
+     "type": "\"image/jpeg\" | \"image/png\" | \"image/gif\" | \"image/webp\""
+    }
+   ],
+   "returns": "{ type: \"image\"; source: { type: \"base64\"; media_type: \"image/jpeg\" | \"image/png\" | \"image/gif\" | \"image/webp\"; data: string } | { type: \"url\"; url: string } }",
+   "call": 5
+  },
+  {
+   "name": "imageUrl",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "url",
+     "type": "string"
+    }
+   ],
+   "returns": "{ type: \"image\"; source: { type: \"base64\"; media_type: \"image/jpeg\" | \"image/png\" | \"image/gif\" | \"image/webp\"; data: string } | { type: \"url\"; url: string } }",
+   "call": 6
+  },
+  {
+   "name": "textBlock",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "text",
+     "type": "string"
+    }
+   ],
+   "returns": "{ type: \"text\"; text: string }",
+   "call": 7
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "KimiCodingError",
+   "failure": 0,
+   "invalid": {
+    "message": "KimiCoding request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "KimiCoding request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  },
+  {
+   "name": "KimiCodingError",
+   "failure": 0
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Invalid URL",
+   "extra": {
+    "code": "ERR_INVALID_URL",
+    "input": "{value}"
+   }
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "KimiCodingError",
+    "message": "KimiCoding request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "KimiCodingError",
+    "message": "KimiCoding request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "stopped": {
+    "name": "KimiCodingError",
+    "message": "KimiCoding request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "KimiCodingError",
+    "message": "KimiCoding request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "kimicoding",
+   "dotPath": "coding.v1.chat.completions",
+   "method": "POST",
+   "fullUrl": "https://api.kimi.com/coding/v1/chat/completions",
+   "docsUrl": "https://www.kimi.com/code/docs/en/",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "subscription",
+   "accessPath": "post.coding.v1.chat.completions",
+   "example": {
+    "source": "kimicoding/openai-chat-basic",
+    "payload": {
+     "model": "k3-256k",
+     "messages": [
+      {
+       "role": "user",
+       "content": "What is 17 * 23? Think briefly, then answer with just the number."
+      }
+     ],
+     "reasoning_effort": "low"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.kimi.com/coding/v1/chat/completions",
+    "base": 28,
+    "baseKeepsSlash": true,
+    "baseDrops": "/v1",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "kimicoding",
+   "dotPath": "coding.v1.countTokens",
+   "method": "POST",
+   "fullUrl": "https://api.kimi.com/coding/v1/tokens/count",
+   "docsUrl": "https://platform.moonshot.ai/docs",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.coding.v1.countTokens",
+   "http": {
+    "method": "POST",
+    "url": "https://api.kimi.com/coding/v1/tokens/count",
+    "base": 28,
+    "baseKeepsSlash": true,
+    "baseDrops": "/v1",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "kimicoding",
+   "dotPath": "coding.v1.embeddings",
+   "method": "POST",
+   "fullUrl": "https://api.kimi.com/coding/v1/embeddings",
+   "docsUrl": "https://platform.moonshot.ai/docs",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "subscription",
+   "accessPath": "post.coding.v1.embeddings",
+   "example": {
+    "source": "kimicoding/embeddings-hello",
+    "payload": {
+     "model": "k2p5",
+     "input": "Hello world"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.kimi.com/coding/v1/embeddings",
+    "base": 28,
+    "baseKeepsSlash": true,
+    "baseDrops": "/v1",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "kimicoding",
+   "dotPath": "coding.v1.messages",
+   "method": "POST",
+   "fullUrl": "https://api.kimi.com/coding/v1/messages",
+   "docsUrl": "https://platform.moonshot.ai/docs",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "subscription",
+   "accessPath": "post.coding.v1.messages",
+   "example": {
+    "source": "kimicoding/openai-base-url",
+    "payload": {
+     "model": "k3-256k",
+     "max_tokens": 256,
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say OK."
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.kimi.com/coding/v1/messages",
+    "base": 28,
+    "baseKeepsSlash": true,
+    "baseDrops": "/v1",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "kimicoding",
+   "dotPath": "coding.v1.models",
+   "method": "GET",
+   "fullUrl": "https://api.kimi.com/coding/v1/models",
+   "docsUrl": "https://platform.moonshot.ai/docs",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.coding.v1.models",
+   "callShape": {
+    "provider": "kimicoding",
+    "method": "GET",
+    "dotPath": "coding.v1.models",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.kimi.com/coding/v1/models",
+    "base": 28,
+    "baseKeepsSlash": true,
+    "baseDrops": "/v1",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  }
+ ],
+ "functions": [
+  {
+   "provider": "kimicoding",
+   "dotPath": "stream.coding.v1.messages",
+   "method": "POST",
+   "fullUrl": "https://api.kimi.com/coding/v1/messages",
+   "docsUrl": "https://platform.moonshot.ai/docs",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "subscription",
+   "accessPath": "post.stream.coding.v1.messages",
+   "example": {
+    "source": "kimicoding/openai-base-url",
+    "payload": {
+     "model": "k3-256k",
+     "max_tokens": 256,
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say OK."
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.kimi.com/coding/v1/messages",
+    "base": 28,
+    "baseKeepsSlash": true,
+    "baseDrops": "/v1",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "sse",
+    "stream": {
+     "data": "json",
+     "done": "[DONE]",
+     "stopEvent": "message_stop",
+     "goesOn": true
+    },
+    "errors": 1
+   }
+  },
+  {
+   "provider": "kimicoding",
+   "dotPath": "stream.coding.v1.chat.completions",
+   "method": "POST",
+   "fullUrl": "https://api.kimi.com/coding/v1/chat/completions",
+   "docsUrl": "https://www.kimi.com/code/docs/en/",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "subscription",
+   "accessPath": "post.stream.coding.v1.chat.completions",
+   "example": {
+    "source": "kimicoding/openai-chat-basic",
+    "payload": {
+     "model": "k3-256k",
+     "messages": [
+      {
+       "role": "user",
+       "content": "What is 17 * 23? Think briefly, then answer with just the number."
+      }
+     ],
+     "reasoning_effort": "low"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.kimi.com/coding/v1/chat/completions",
+    "base": 28,
+    "baseKeepsSlash": true,
+    "baseDrops": "/v1",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "own",
+     "post": {
+      "stream": true
+     }
+    }
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badBase",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "sse",
+    "stream": {
+     "data": "json",
+     "done": "[DONE]"
+    },
+    "errors": 1
+   }
+  }
+ ]
+}

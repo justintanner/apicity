@@ -1,0 +1,3345 @@
+{
+ "provider": "anthropic",
+ "package": "@apicity/anthropic",
+ "factory": "createAnthropic",
+ "envVar": "ANTHROPIC_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "anthropic-version",
+  "anthropic-beta",
+  "x-api-key",
+  "Content-Type"
+ ],
+ "tree": [
+  {
+   "path": "post",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.v1",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "post.v1.messages",
+   "callable": true,
+   "children": 2
+  },
+  {
+   "path": "post.v1.messages.countTokens",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.messages.batches",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "post.v1.messages.batches.cancel",
+   "callable": true,
+   "children": 0,
+   "same": "v1.messages.batches.cancel"
+  },
+  {
+   "path": "post.v1.files",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.v1.skills",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.v1.skills.create",
+   "callable": true,
+   "children": 0,
+   "same": "v1.skills.create"
+  },
+  {
+   "path": "post.v1.skills.versions",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1.skills.versions.create",
+   "callable": true,
+   "children": 0,
+   "same": "v1.skills.versions.create"
+  },
+  {
+   "path": "post.stream",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.stream.v1.messages",
+   "callable": true,
+   "children": 0,
+   "same": "v1.messages.stream"
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "get.v1.messages",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.messages.batches",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.v1.messages.batches.list",
+   "callable": true,
+   "children": 0,
+   "same": "v1.messages.batches.list"
+  },
+  {
+   "path": "get.v1.messages.batches.retrieve",
+   "callable": true,
+   "children": 0,
+   "same": "v1.messages.batches.retrieve"
+  },
+  {
+   "path": "get.v1.messages.batches.results",
+   "callable": true,
+   "children": 0,
+   "same": "v1.messages.batches.results"
+  },
+  {
+   "path": "get.v1.models",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.v1.models.list",
+   "callable": true,
+   "children": 0,
+   "same": "v1.models.list"
+  },
+  {
+   "path": "get.v1.models.retrieve",
+   "callable": true,
+   "children": 0,
+   "same": "v1.models.retrieve"
+  },
+  {
+   "path": "get.v1.files",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.v1.files.list",
+   "callable": true,
+   "children": 0,
+   "same": "v1.files.list"
+  },
+  {
+   "path": "get.v1.files.retrieve",
+   "callable": true,
+   "children": 0,
+   "same": "v1.files.retrieve"
+  },
+  {
+   "path": "get.v1.files.content",
+   "callable": true,
+   "children": 0,
+   "same": "v1.files.content"
+  },
+  {
+   "path": "get.v1.skills",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.v1.skills.list",
+   "callable": true,
+   "children": 0,
+   "same": "v1.skills.list"
+  },
+  {
+   "path": "get.v1.skills.retrieve",
+   "callable": true,
+   "children": 0,
+   "same": "v1.skills.retrieve"
+  },
+  {
+   "path": "get.v1.skills.versions",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.skills.versions.list",
+   "callable": true,
+   "children": 0,
+   "same": "v1.skills.versions.list"
+  },
+  {
+   "path": "delete",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "delete.v1.messages",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1.messages.batches",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1.messages.batches.del",
+   "callable": true,
+   "children": 0,
+   "same": "v1.messages.batches.del"
+  },
+  {
+   "path": "delete.v1.files",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1.files.del",
+   "callable": true,
+   "children": 0,
+   "same": "v1.files.del"
+  },
+  {
+   "path": "delete.v1.skills",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "delete.v1.skills.del",
+   "callable": true,
+   "children": 0,
+   "same": "v1.skills.del"
+  },
+  {
+   "path": "delete.v1.skills.versions",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.v1.skills.versions.del",
+   "callable": true,
+   "children": 0,
+   "same": "v1.skills.versions.del"
+  },
+  {
+   "path": "v1",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "v1.messages",
+   "callable": true,
+   "children": 3,
+   "same": "post.v1.messages"
+  },
+  {
+   "path": "v1.messages.stream",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.messages.countTokens",
+   "callable": true,
+   "children": 0,
+   "same": "post.v1.messages.countTokens"
+  },
+  {
+   "path": "v1.messages.batches",
+   "callable": true,
+   "children": 5,
+   "same": "post.v1.messages.batches"
+  },
+  {
+   "path": "v1.messages.batches.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.messages.batches.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.messages.batches.cancel",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.messages.batches.results",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.messages.batches.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.models",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.models.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.models.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.files",
+   "callable": false,
+   "children": 5
+  },
+  {
+   "path": "v1.files.upload",
+   "callable": true,
+   "children": 0,
+   "same": "post.v1.files"
+  },
+  {
+   "path": "v1.files.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.files.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.files.content",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.files.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.skills",
+   "callable": false,
+   "children": 5
+  },
+  {
+   "path": "v1.skills.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.skills.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.skills.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.skills.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.skills.versions",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "v1.skills.versions.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.skills.versions.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.skills.versions.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.oauth",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.oauth.usage",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "errorType"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "AnthropicError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "errorType",
+         [
+          "i",
+          "errorType"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isAnthropicErrorBody": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           "t",
+           "Anthropic API error: ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "code"
+          ],
+          null
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "()",
+           [
+            "i",
+            "isAnthropicErrorBody"
+           ],
+           [
+            [
+             "i",
+             "body"
+            ]
+           ]
+          ],
+          [
+           "bin",
+           "===",
+           [
+            "typeof",
+            [
+             "?.",
+             [
+              ".",
+              [
+               "i",
+               "body"
+              ],
+              "error"
+             ],
+             "message"
+            ]
+           ],
+           "string"
+          ]
+         ],
+         [
+          "bin",
+          ">",
+          [
+           ".",
+           [
+            ".",
+            [
+             ".",
+             [
+              "i",
+              "body"
+             ],
+             "error"
+            ],
+            "message"
+           ],
+           "length"
+          ],
+          0
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "x",
+           [
+            "=",
+            "=",
+            [
+             "i",
+             "message"
+            ],
+            [
+             "t",
+             "Anthropic API error ",
+             [
+              [
+               [
+                "i",
+                "status"
+               ],
+               ": "
+              ],
+              [
+               [
+                ".",
+                [
+                 ".",
+                 [
+                  "i",
+                  "body"
+                 ],
+                 "error"
+                ],
+                "message"
+               ],
+               ""
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "x",
+           [
+            "=",
+            "=",
+            [
+             "i",
+             "code"
+            ],
+            [
+             "?:",
+             [
+              "bin",
+              "===",
+              [
+               "typeof",
+               [
+                ".",
+                [
+                 ".",
+                 [
+                  "i",
+                  "body"
+                 ],
+                 "error"
+                ],
+                "type"
+               ]
+              ],
+              "string"
+             ],
+             [
+              ".",
+              [
+               ".",
+               [
+                "i",
+                "body"
+               ],
+               "error"
+              ],
+              "type"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "?:",
+         [
+          "i",
+          "code"
+         ],
+         [
+          "o",
+          [
+           [
+            "p",
+            "message",
+            [
+             "i",
+             "message"
+            ]
+           ],
+           [
+            "p",
+            "code",
+            [
+             "i",
+             "code"
+            ]
+           ]
+          ]
+         ],
+         [
+          "o",
+          [
+           [
+            "p",
+            "message",
+            [
+             "i",
+             "message"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "x"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "&&",
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              "i",
+              "x"
+             ]
+            ],
+            "object"
+           ],
+           [
+            "bin",
+            "!==",
+            [
+             "i",
+             "x"
+            ],
+            [
+             "null"
+            ]
+           ]
+          ],
+          [
+           "bin",
+           "in",
+           "error",
+           [
+            "i",
+            "x"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            ".",
+            [
+             "i",
+             "x"
+            ],
+            "error"
+           ]
+          ],
+          "object"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "AnthropicError",
+   "failure": 0,
+   "invalid": {
+    "message": "Anthropic request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "Anthropic request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  },
+  {
+   "name": "AnthropicError",
+   "failure": 0
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'data')"
+  },
+  {
+   "name": "TypeError",
+   "message": "files is not iterable"
+  },
+  {
+   "name": "TypeError",
+   "message": "Failed to execute 'append' on 'FormData': parameter 2 is not of type 'Blob'"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "AnthropicError",
+    "message": "Anthropic request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "AnthropicError",
+    "message": "Anthropic request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "stopped": {
+    "name": "AnthropicError",
+    "message": "Anthropic request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "AnthropicError",
+    "message": "Anthropic request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "anthropic",
+   "dotPath": "api.oauth.usage",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/api/oauth/usage",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "api.oauth.usage",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "api.oauth.usage",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/api/oauth/usage",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "oauth-2025-04-20"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.files",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/files",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "dataParams": [
+    "file"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.files",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "POST",
+    "dotPath": "v1.files",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "arguments": [
+     {
+      "param": "file",
+      "index": 0,
+      "optional": false,
+      "type": "file"
+     }
+    ],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/files",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "files-api-2025-04-14"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "file",
+       "path": [
+        "file"
+       ]
+      }
+     ]
+    },
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},files-api-2025-04-14"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.files.content",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/files/{fileId}/content",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.files.content",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "v1.files.content",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/files/{fileId}/content",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "files-api-2025-04-14"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},files-api-2025-04-14"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "bytes",
+    "as": "ArrayBuffer",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.files.del",
+   "method": "DELETE",
+   "fullUrl": "https://api.anthropic.com/v1/files/{fileId}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.files.del",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "DELETE",
+    "dotPath": "v1.files.del",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.anthropic.com/v1/files/{fileId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "files-api-2025-04-14"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},files-api-2025-04-14"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.files.list",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/files",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.files.list",
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/files",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "after_id",
+      "path": [
+       "after_id"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "before_id",
+      "path": [
+       "before_id"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "files-api-2025-04-14"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},files-api-2025-04-14"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.files.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/files/{fileId}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "fileId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.files.retrieve",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "v1.files.retrieve",
+    "positional": [
+     {
+      "placeholder": "fileId",
+      "param": "fileId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/files/{fileId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "fileId": {
+      "from": "positional",
+      "name": "fileId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "files-api-2025-04-14"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},files-api-2025-04-14"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/messages",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.messages",
+   "example": {
+    "source": "anthropic/messages-effort",
+    "payload": {
+     "model": "claude-opus-5-5",
+     "max_tokens": 512,
+     "thinking": {
+      "type": "adaptive"
+     },
+     "output_config": {
+      "effort": "low"
+     },
+     "messages": [
+      {
+       "role": "user",
+       "content": "Reply with exactly one word: ready"
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.batches",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/messages/batches",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "post.v1.messages.batches",
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages/batches",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.batches.cancel",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/messages/batches/{batchId}/cancel",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.messages.batches.cancel",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "POST",
+    "dotPath": "v1.messages.batches.cancel",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages/batches/{batchId}/cancel",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.batches.del",
+   "method": "DELETE",
+   "fullUrl": "https://api.anthropic.com/v1/messages/batches/{batchId}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.messages.batches.del",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "DELETE",
+    "dotPath": "v1.messages.batches.del",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.anthropic.com/v1/messages/batches/{batchId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.batches.list",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/messages/batches",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.messages.batches.list",
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/messages/batches",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "after_id",
+      "path": [
+       "after_id"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "before_id",
+      "path": [
+       "before_id"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.batches.results",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/messages/batches/{batchId}/results",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "v1.messages.batches.results",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "v1.messages.batches.results",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/messages/batches/{batchId}/results",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "text",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.batches.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/messages/batches/{batchId}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "batchId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "v1.messages.batches.retrieve",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "v1.messages.batches.retrieve",
+    "positional": [
+     {
+      "placeholder": "batchId",
+      "param": "batchId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/messages/batches/{batchId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "batchId": {
+      "from": "positional",
+      "name": "batchId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.countTokens",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/messages/count_tokens",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.v1.messages.countTokens",
+   "example": {
+    "source": "anthropic/count-tokens",
+    "payload": {
+     "model": "claude-sonnet-4-6",
+     "messages": [
+      {
+       "role": "user",
+       "content": "How many tokens does this sentence use?"
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages/count_tokens",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.models.list",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/models",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.models.list",
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/models",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "after_id",
+      "path": [
+       "after_id"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "before_id",
+      "path": [
+       "before_id"
+      ],
+      "sendsNull": true,
+      "array": "brackets"
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.models.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/models/{modelId}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "modelId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.models.retrieve",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "v1.models.retrieve",
+    "positional": [
+     {
+      "placeholder": "modelId",
+      "param": "modelId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/models/{modelId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "modelId": {
+      "from": "positional",
+      "name": "modelId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.skills.create",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/skills",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "dataParams": [
+    "displayTitle",
+    "files"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.skills.create",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "POST",
+    "dotPath": "v1.skills.create",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "arguments": [
+     {
+      "param": "displayTitle",
+      "alias": "display_title",
+      "index": 0,
+      "optional": false,
+      "type": "string"
+     },
+     {
+      "param": "files",
+      "index": 1,
+      "optional": false,
+      "type": "json",
+      "files": [
+       "[].data"
+      ]
+     }
+    ],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/skills",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "skills-2025-10-02"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "display_title",
+       "path": [
+        "displayTitle"
+       ],
+       "always": true
+      },
+      {
+       "name": "files[]",
+       "path": [
+        "files"
+       ],
+       "each": true,
+       "iterates": true,
+       "item": [
+        "data"
+       ],
+       "filename": {
+        "item": [
+         "path"
+        ],
+        "sendsNull": true,
+        "default": "undefined"
+       }
+      }
+     ]
+    },
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},skills-2025-10-02"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "files"
+      ]
+     ],
+     "kinds": [
+      "holed"
+     ],
+     "error": 0
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "files"
+      ]
+     ],
+     "kinds": [
+      "object",
+      "scalar"
+     ],
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "files"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "files"
+      ]
+     },
+     "error": 2
+    },
+    {
+     "cause": "noField",
+     "fields": [
+      [
+       "files"
+      ]
+     ],
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.skills.del",
+   "method": "DELETE",
+   "fullUrl": "https://api.anthropic.com/v1/skills/{skillId}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "skillId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.skills.del",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "DELETE",
+    "dotPath": "v1.skills.del",
+    "positional": [
+     {
+      "placeholder": "skillId",
+      "param": "skillId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.anthropic.com/v1/skills/{skillId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "skillId": {
+      "from": "positional",
+      "name": "skillId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "skills-2025-10-02"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},skills-2025-10-02"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.skills.list",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/skills",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.skills.list",
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/skills",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "page",
+      "path": [
+       "page"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "page"
+       ]
+      }
+     },
+     {
+      "name": "source",
+      "path": [
+       "source"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "source"
+       ]
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "skills-2025-10-02"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},skills-2025-10-02"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.skills.retrieve",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/skills/{skillId}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "skillId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.skills.retrieve",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "v1.skills.retrieve",
+    "positional": [
+     {
+      "placeholder": "skillId",
+      "param": "skillId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/skills/{skillId}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "skillId": {
+      "from": "positional",
+      "name": "skillId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "skills-2025-10-02"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},skills-2025-10-02"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.skills.versions.create",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/skills/{skillId}/versions",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "skillId"
+   ],
+   "requestParams": [],
+   "dataParams": [
+    "files"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.skills.versions.create",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "POST",
+    "dotPath": "v1.skills.versions.create",
+    "positional": [
+     {
+      "placeholder": "skillId",
+      "param": "skillId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "arguments": [
+     {
+      "param": "files",
+      "index": 1,
+      "optional": false,
+      "type": "json",
+      "files": [
+       "[].data"
+      ]
+     }
+    ],
+    "body": "none"
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/skills/{skillId}/versions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "skillId": {
+      "from": "positional",
+      "name": "skillId",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "skills-2025-10-02"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "multipart",
+     "parts": [
+      {
+       "name": "files[]",
+       "path": [
+        "files"
+       ],
+       "each": true,
+       "iterates": true,
+       "item": [
+        "data"
+       ],
+       "filename": {
+        "item": [
+         "path"
+        ],
+        "sendsNull": true,
+        "default": "undefined"
+       }
+      }
+     ]
+    },
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},skills-2025-10-02"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "files"
+      ]
+     ],
+     "kinds": [
+      "null",
+      "object",
+      "scalar"
+     ],
+     "error": 1
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "files"
+      ]
+     ],
+     "kinds": [
+      "holed"
+     ],
+     "error": 0
+    },
+    {
+     "cause": "oddField",
+     "fields": [
+      [
+       "files"
+      ]
+     ],
+     "kinds": [
+      "string"
+     ],
+     "when": {
+      "path": [
+       "files"
+      ]
+     },
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.skills.versions.del",
+   "method": "DELETE",
+   "fullUrl": "https://api.anthropic.com/v1/skills/{skillId}/versions/{version}",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "skillId",
+    "version"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.skills.versions.del",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "DELETE",
+    "dotPath": "v1.skills.versions.del",
+    "positional": [
+     {
+      "placeholder": "skillId",
+      "param": "skillId",
+      "optional": false
+     },
+     {
+      "placeholder": "version",
+      "param": "version",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "DELETE",
+    "url": "https://api.anthropic.com/v1/skills/{skillId}/versions/{version}",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "skillId": {
+      "from": "positional",
+      "name": "skillId",
+      "encode": "component"
+     },
+     "version": {
+      "from": "positional",
+      "name": "version",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "skills-2025-10-02"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},skills-2025-10-02"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.skills.versions.list",
+   "method": "GET",
+   "fullUrl": "https://api.anthropic.com/v1/skills/{skillId}/versions",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [
+    "skillId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.skills.versions.list",
+   "callShape": {
+    "provider": "anthropic",
+    "method": "GET",
+    "dotPath": "v1.skills.versions.list",
+    "positional": [
+     {
+      "placeholder": "skillId",
+      "param": "skillId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.anthropic.com/v1/skills/{skillId}/versions",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "path": {
+     "skillId": {
+      "from": "positional",
+      "name": "skillId",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "page",
+      "path": [
+       "page"
+      ],
+      "array": "brackets",
+      "when": {
+       "path": [
+        "page"
+       ]
+      }
+     }
+    ],
+    "headers": [
+     {
+      "name": "anthropic-beta",
+      "value": "skills-2025-10-02"
+     },
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option},skills-2025-10-02"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  }
+ ],
+ "functions": [
+  {
+   "provider": "anthropic",
+   "dotPath": "v1.messages.stream",
+   "method": "POST",
+   "fullUrl": "https://api.anthropic.com/v1/messages",
+   "docsUrl": "https://docs.anthropic.com/en/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.messages.stream",
+   "example": {
+    "source": "anthropic/messages-effort",
+    "payload": {
+     "model": "claude-opus-5-5",
+     "max_tokens": 512,
+     "thinking": {
+      "type": "adaptive"
+     },
+     "output_config": {
+      "effort": "low"
+     },
+     "messages": [
+      {
+       "role": "user",
+       "content": "Reply with exactly one word: ready"
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "base": 25,
+    "baseKeepsSlash": true,
+    "headers": [
+     {
+      "name": "anthropic-version",
+      "value": "2023-06-01"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "own",
+     "post": {
+      "stream": true
+     }
+    },
+    "options": [
+     {
+      "name": "defaultVersion",
+      "headers": [
+       {
+        "name": "anthropic-version",
+        "value": "{option}"
+       }
+      ]
+     },
+     {
+      "name": "defaultBeta",
+      "headers": [
+       {
+        "name": "anthropic-beta",
+        "value": "{option}"
+       }
+      ]
+     }
+    ]
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "response": {
+    "ok": "sse",
+    "stream": {
+     "data": "json",
+     "done": "[DONE]"
+    },
+    "errors": 1
+   }
+  }
+ ]
+}

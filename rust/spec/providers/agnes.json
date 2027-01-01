@@ -1,0 +1,1312 @@
+{
+ "provider": "agnes",
+ "package": "@apicity/agnes",
+ "factory": "createAgnes",
+ "envVar": "AGNES_AI_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "hidesKey": "every",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type"
+ ],
+ "readsEnv": true,
+ "tree": [
+  {
+   "path": "v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.videos",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "agnesapi",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "AgnesError": [
+      "i",
+      "#1"
+     ],
+     "errorFields": [
+      "i",
+      "#2"
+     ],
+     "orText": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ],
+            [
+             "k",
+             "text",
+             [
+              "i",
+              "text"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orText"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ],
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "type",
+             [
+              "i",
+              "type"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "errorFields"
+           ],
+           [
+            [
+             "i",
+             "body"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "AgnesError"
+         ],
+         [
+          [
+           "t",
+           "Agnes API error ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ": "
+            ],
+            [
+             [
+              "??",
+              [
+               "i",
+               "message"
+              ],
+              [
+               "()",
+               [
+                ".",
+                [
+                 "i",
+                 "text"
+                ],
+                "slice"
+               ],
+               [
+                0,
+                200
+               ]
+              ]
+             ],
+             ""
+            ]
+           ]
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ],
+          [
+           "i",
+           "type"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "type"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "i",
+          "body"
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ],
+        [
+         "p",
+         "type",
+         [
+          "i",
+          "type"
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "AgnesError"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isAgnesErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "!",
+         [
+          "()",
+          [
+           "i",
+           "isAgnesErrorBody"
+          ],
+          [
+           [
+            "i",
+            "body"
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "if",
+           [
+            "||",
+            [
+             "bin",
+             "===",
+             [
+              "i",
+              "body"
+             ],
+             [
+              "null"
+             ]
+            ],
+            [
+             "bin",
+             "!==",
+             [
+              "typeof",
+              [
+               "i",
+               "body"
+              ]
+             ],
+             "object"
+            ]
+           ],
+           [
+            "ret",
+            [
+             "o",
+             []
+            ]
+           ],
+           null
+          ],
+          [
+           "var",
+           [
+            [
+             [
+              "po",
+              [
+               [
+                "k",
+                "code",
+                [
+                 "i",
+                 "code"
+                ],
+                null
+               ],
+               [
+                "k",
+                "message",
+                [
+                 "i",
+                 "message"
+                ],
+                null
+               ]
+              ]
+             ],
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            "bin",
+            "!==",
+            [
+             "typeof",
+             [
+              "i",
+              "message"
+             ]
+            ],
+            "string"
+           ],
+           [
+            "ret",
+            [
+             "o",
+             []
+            ]
+           ],
+           null
+          ],
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "code",
+              [
+               "?:",
+               [
+                "&&",
+                [
+                 "bin",
+                 "===",
+                 [
+                  "typeof",
+                  [
+                   "i",
+                   "code"
+                  ]
+                 ],
+                 "string"
+                ],
+                [
+                 "bin",
+                 "!==",
+                 [
+                  "i",
+                  "code"
+                 ],
+                 ""
+                ]
+               ],
+               [
+                "i",
+                "code"
+               ],
+               [
+                "?:",
+                [
+                 "bin",
+                 "===",
+                 [
+                  "typeof",
+                  [
+                   "i",
+                   "code"
+                  ]
+                 ],
+                 "number"
+                ],
+                [
+                 "i",
+                 "code"
+                ],
+                [
+                 "i",
+                 "undefined"
+                ]
+               ]
+              ]
+             ],
+             [
+              "p",
+              "message",
+              [
+               "i",
+               "message"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ],
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "type",
+             [
+              "i",
+              "type"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           ".",
+           [
+            "i",
+            "body"
+           ],
+           "error"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "code",
+           [
+            "?:",
+            [
+             "bin",
+             "===",
+             [
+              "i",
+              "code"
+             ],
+             ""
+            ],
+            [
+             "i",
+             "undefined"
+            ],
+            [
+             "i",
+             "code"
+            ]
+           ]
+          ],
+          [
+           "p",
+           "message",
+           [
+            "i",
+            "message"
+           ]
+          ],
+          [
+           "p",
+           "type",
+           [
+            "?:",
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               "i",
+               "type"
+              ]
+             ],
+             "string"
+            ],
+            [
+             "i",
+             "type"
+            ],
+            [
+             "i",
+             "undefined"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "value"
+          ],
+          [
+           "null"
+          ]
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          "object"
+         ]
+        ],
+        [
+         "ret",
+         false
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "!",
+         [
+          "bin",
+          "in",
+          "error",
+          [
+           "i",
+           "value"
+          ]
+         ]
+        ],
+        [
+         "ret",
+         false
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "detail"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "value"
+           ],
+           "error"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "&&",
+           [
+            "bin",
+            "!==",
+            [
+             "i",
+             "detail"
+            ],
+            [
+             "null"
+            ]
+           ],
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              "i",
+              "detail"
+             ]
+            ],
+            "object"
+           ]
+          ],
+          [
+           "bin",
+           "in",
+           "message",
+           [
+            "i",
+            "detail"
+           ]
+          ]
+         ],
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            ".",
+            [
+             "i",
+             "detail"
+            ],
+            "message"
+           ]
+          ],
+          "string"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "i",
+        "text"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "bin",
+          "===",
+          [
+           "i",
+           "value"
+          ],
+          [
+           "null"
+          ]
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "typeof",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          "object"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            false
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "!",
+         [
+          "bin",
+          "in",
+          "error",
+          [
+           "i",
+           "value"
+          ]
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            false
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "detail"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "value"
+           ],
+           "error"
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "&&",
+            [
+             "&&",
+             [
+              "&&",
+              [
+               "bin",
+               "!==",
+               [
+                "i",
+                "detail"
+               ],
+               [
+                "null"
+               ]
+              ],
+              [
+               "bin",
+               "===",
+               [
+                "typeof",
+                [
+                 "i",
+                 "detail"
+                ]
+               ],
+               "object"
+              ]
+             ],
+             [
+              "bin",
+              "in",
+              "message",
+              [
+               "i",
+               "detail"
+              ]
+             ]
+            ],
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "detail"
+               ],
+               "message"
+              ]
+             ],
+             "string"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "helpers": [
+  {
+   "name": "isAgnesErrorBody",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "value",
+     "type": "unknown"
+    }
+   ],
+   "returns": "boolean",
+   "call": 5
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "AgnesError",
+   "failure": 0,
+   "invalid": {
+    "message": "Agnes API returned invalid JSON",
+    "body": "text"
+   },
+   "invalidEmpty": {
+    "message": "Agnes API returned invalid JSON",
+    "body": "text"
+   },
+   "notObject": {
+    "message": "Agnes API returned invalid JSON",
+    "body": "json"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "AgnesError",
+   "message": "Agnes API key is required. Pass apiKey or set AGNES_AI_API_KEY.",
+   "status": 401
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'video_id')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'video_id')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 180000,
+   "timesBody": true,
+   "lost": {
+    "name": "AgnesError",
+    "message": "Agnes request failed: {reason}",
+    "status": 500
+   },
+   "late": {
+    "name": "AgnesError",
+    "message": "Agnes request timed out",
+    "status": 408
+   },
+   "stopped": {
+    "name": "AgnesError",
+    "message": "Agnes request aborted by caller",
+    "status": 499
+   },
+   "cut": {
+    "name": "AgnesError",
+    "message": "Agnes request failed: {reason}",
+    "status": 500
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "agnes",
+   "dotPath": "v1.videos",
+   "method": "POST",
+   "fullUrl": "https://apihub.agnes-ai.com/v1/videos",
+   "docsUrl": "https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.videos",
+   "example": {
+    "source": "agnes/agnes-video-3-0-preview-text-to-video",
+    "payload": {
+     "model": "agnes-video-3.0-preview",
+     "prompt": "A silver car driving along a coastal road at sunset, smooth tracking shot, warm cinematic lighting.",
+     "mode": "text",
+     "seconds": "5",
+     "size": "1080P",
+     "aspect_ratio": "16:9"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://apihub.agnes-ai.com/v1/videos",
+    "base": 27,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "errors": 0
+   }
+  },
+  {
+   "provider": "agnes",
+   "dotPath": "agnesapi",
+   "method": "GET",
+   "fullUrl": "https://apihub.agnes-ai.com/agnesapi{query}",
+   "docsUrl": "https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "agnesapi",
+   "example": {
+    "source": "agnes/agnes-video-3-0-preview-text-to-video",
+    "payload": {
+     "video_id": "task_7S4hK4Zd5MeOTS1NyouCMxSGHS7E7nBY",
+     "model_name": "agnes-video-3.0-preview"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://apihub.agnes-ai.com/agnesapi",
+    "base": 27,
+    "query": [
+     {
+      "name": "video_id",
+      "path": [
+       "video_id"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "model_name",
+      "path": [
+       "model_name"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    },
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "errors": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+apicity-paygate — Mint OTPs and provider grants for paid @apicity endpoints.
+
+Usage:
+  apicity-paygate otp mint \
+    --secret-file <path> \
+    --dot-path <api.path> \
+    --payload-file <path> | --request-hash <sha256:...> \
+    [--provider <provider>] \
+    [--method <HTTP method>] \
+    [--ttl <duration>]
+
+  apicity-paygate grant mint \
+    --secret-file <path> \
+    --provider <provider> \
+    [--ttl <duration>] \
+    [--grant-dir <dir>]
+
+  apicity-paygate grant list \
+    --secret-file <path> \
+    [--grant-dir <dir>]
+
+  apicity-paygate grant revoke \
+    --provider <provider> \
+    [--grant-dir <dir>]
+
+Options:
+  --secret-file   Path to a file containing the shared HMAC secret
+  --dot-path      API dot-path (e.g. api.v1.jobs.createTask)
+  --payload-file  Path to JSON request payload file
+  --request-hash  Precomputed request hash (sha256:<64 hex chars>)
+  --provider      Provider name (required for grants; optional for OTPs)
+  --method        HTTP method (optional; resolved from the dot-path)
+  --ttl           Time-to-live: e.g. 10m (OTP default), 1h (grant default, 24h max)
+  --grant-dir     Grant directory (default $APICITY_PAYGATE_GRANT_DIR or ~/.config/apicity/paygate-grants)

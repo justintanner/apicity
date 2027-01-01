@@ -1,0 +1,16 @@
+[package]
+name = "apicity-vectors"
+description = "Replays the answers of a TypeScript package against its Rust port. For tests only."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+flate2.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -245,3 +245,9 @@ mise.local.toml
 # `pnpm publish --report-summary` scratch written at the repo root.
 /release-npm/
 /pnpm-publish-summary.json
+
+# Rust rewrite (rust/): cargo's build output, and the raw oracle probes that
+# `node rust/migrate/extract.mjs` regenerates (80 MB; the committed spec and
+# vectors under rust/spec are derived from them).
+/rust/target/
+/rust/spec/raw/

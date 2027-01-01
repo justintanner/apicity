@@ -1,0 +1,7 @@
+{"imports":{},
+"exports":["S3_EXCLUSIONS","s3"],
+"items":[
+["const","S3_EXCLUSIONS","S3 request-only estimate: storage, egress and non-AWS endpoints are excluded."],
+["const","source",["o",[["p","url","https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json"],["p","asOf","2026-11-04"]]]],
+["const","s3",["()",[".",["i","Object"],"fromEntries"],[["()",[".",["()",[".",["i","Object"],"entries"],[["o",[["p","standard-write",0.000005],["p","standard-read",4e-7],["p","express-rename",0.00000113]]]]],"map"],[["f",[["e",["pa",[["e",["i","key"],null],["e",["i","rate"],null]]],null]],["e",["a",[["i","key"],["o",[["p","kind","perUnit"],["p","unit","requests"],["p","units",["f",[],["e",1]]],["p","select",["a",[]]],["p","rates",["o",[["p","",["i","rate"]]]]],["p","source",["i","source"]]]]]]]]]]]]]
+]}

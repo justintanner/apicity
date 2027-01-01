@@ -1,0 +1,5154 @@
+{
+ "provider": "s3",
+ "package": "@apicity/s3",
+ "factory": "createS3",
+ "envVar": "S3_ACCESS_KEY_ID",
+ "optionKey": "accessKeyId",
+ "extraEnvVars": [
+  "S3_SECRET_ACCESS_KEY"
+ ],
+ "settingsEnvVars": [
+  "S3_REGION",
+  "S3_ENDPOINT"
+ ],
+ "credentialOptional": false,
+ "driver": "s3",
+ "tree": [
+  {
+   "path": "buckets",
+   "callable": false,
+   "children": 79
+  },
+  {
+   "path": "buckets.create",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.createMetadataConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.createMetadataTableConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.createSession",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delAnalytics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delCors",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delEncryption",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delIntelligentTiering",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delInventory",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delLifecycle",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delMetadataConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delMetadataTableConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delMetrics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delOwnershipControls",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delPolicy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delPublicAccessBlock",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delReplication",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delTagging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.delWebsite",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getAbac",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getAccelerateConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getAnalytics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getCors",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getEncryption",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getIntelligentTiering",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getInventory",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getLifecycle",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getLifecycleLegacy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getLogging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getMetadataConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getMetadataTableConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getMetrics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getNotification",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getNotificationLegacy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getObjectLockConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getOwnershipControls",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getPolicy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getPolicyStatus",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getPublicAccessBlock",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getReplication",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getRequestPayment",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getTagging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getVersioning",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.getWebsite",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.head",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.listAnalytics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.listDirectory",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.listIntelligentTiering",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.listInventory",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.listMetrics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.location",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putAbac",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putAccelerateConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putAnalytics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putCors",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putEncryption",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putIntelligentTiering",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putInventory",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putLifecycle",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putLifecycleLegacy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putLogging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putMetrics",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putNotification",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putNotificationLegacy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putObjectLockConfiguration",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putOwnershipControls",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putPolicy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putPublicAccessBlock",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putReplication",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putRequestPayment",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putTagging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putVersioning",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.putWebsite",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.updateMetadataInventoryTable",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "buckets.updateMetadataJournalTable",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objectLambda",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "objectLambda.writeGetObjectResponse",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects",
+   "callable": false,
+   "children": 32
+  },
+  {
+   "path": "objects.abortMultipartUpload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.completeMultipartUpload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.copy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.createMultipartUpload",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.del",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.delMany",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.delTagging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.get",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getAttributes",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getLegalHold",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getRetention",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getStream",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getTagging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.getTorrent",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.head",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listMultipartUploads",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listVersions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listLegacy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.listParts",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.put",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.putAcl",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.putLegalHold",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.putRetention",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.putTagging",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.rename",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.restore",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.selectContent",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.updateEncryption",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.uploadPart",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "objects.uploadPartCopy",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "presign.deleteObject",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign.getObject",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign.headObject",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "presign.putObject",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "errorProfiles": [],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'bucket')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'requestRoute')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "S3Error",
+    "message": "S3 request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "S3Error",
+    "message": "S3 request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "S3Error",
+    "body": "",
+    "message": "S3 API error: {status}"
+   },
+   "stopped": {
+    "name": "S3Error",
+    "message": "S3 request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "s3",
+   "dotPath": "buckets.list",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.list",
+   "http": null,
+   "transport": "s3"
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.listDirectory",
+   "method": "GET",
+   "fullUrl": "https://s3express-control.{param}.amazonaws.com/{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListDirectoryBuckets.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.listDirectory",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.listDirectory",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [
+     "param"
+    ]
+   },
+   "http": null,
+   "transport": "s3"
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.create",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.create",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.create",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.createSession",
+   "method": "GET",
+   "fullUrl": "https://s3express-{param}.{param}.amazonaws.com/{bucket}?session",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "buckets.createSession",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.createSession",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": [
+     "param",
+     "param"
+    ]
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.del",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.del",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.del",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.head",
+   "method": "HEAD",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.head",
+   "callShape": {
+    "provider": "s3",
+    "method": "HEAD",
+    "dotPath": "buckets.head",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.location",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?location",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.location",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.location",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getVersioning",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?versioning",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getVersioning",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getVersioning",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putVersioning",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?versioning",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putVersioning",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putVersioning",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getObjectLockConfiguration",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?object-lock",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLockConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getObjectLockConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getObjectLockConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putObjectLockConfiguration",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?object-lock",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLockConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putObjectLockConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putObjectLockConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getCors",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?cors",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketCors.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getCors",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getCors",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putCors",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?cors",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putCors",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putCors",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delCors",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?cors",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketCors.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delCors",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delCors",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getLifecycle",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getLifecycle",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getLifecycle",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putLifecycle",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putLifecycle",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putLifecycle",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getLifecycleLegacy",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getLifecycleLegacy",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getLifecycleLegacy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putLifecycleLegacy",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putLifecycleLegacy",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putLifecycleLegacy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delLifecycle",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delLifecycle",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delLifecycle",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getEncryption",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?encryption",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getEncryption",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getEncryption",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putEncryption",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?encryption",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putEncryption",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putEncryption",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delEncryption",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?encryption",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delEncryption",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delEncryption",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getPolicy",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?policy",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicy.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getPolicy",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getPolicy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putPolicy",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?policy",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putPolicy",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putPolicy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delPolicy",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?policy",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delPolicy",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delPolicy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getPolicyStatus",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?policyStatus",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicyStatus.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getPolicyStatus",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getPolicyStatus",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getTagging",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?tagging",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getTagging",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getTagging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putTagging",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?tagging",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putTagging",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putTagging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delTagging",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?tagging",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delTagging",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delTagging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getPublicAccessBlock",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?publicAccessBlock",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getPublicAccessBlock",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getPublicAccessBlock",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putPublicAccessBlock",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?publicAccessBlock",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putPublicAccessBlock",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putPublicAccessBlock",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delPublicAccessBlock",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?publicAccessBlock",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delPublicAccessBlock",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delPublicAccessBlock",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getOwnershipControls",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?ownershipControls",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketOwnershipControls.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getOwnershipControls",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getOwnershipControls",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putOwnershipControls",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?ownershipControls",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketOwnershipControls.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putOwnershipControls",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putOwnershipControls",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delOwnershipControls",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?ownershipControls",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketOwnershipControls.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delOwnershipControls",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delOwnershipControls",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getWebsite",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?website",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketWebsite.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getWebsite",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getWebsite",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putWebsite",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?website",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketWebsite.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putWebsite",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putWebsite",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delWebsite",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?website",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketWebsite.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delWebsite",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delWebsite",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getLogging",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?logging",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLogging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getLogging",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getLogging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putLogging",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?logging",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLogging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putLogging",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putLogging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getNotification",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?notification",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotificationConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getNotification",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getNotification",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putNotification",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?notification",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotificationConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putNotification",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putNotification",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getNotificationLegacy",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?notification",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketNotification.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getNotificationLegacy",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getNotificationLegacy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putNotificationLegacy",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?notification",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotification.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putNotificationLegacy",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putNotificationLegacy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getReplication",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?replication",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketReplication.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getReplication",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getReplication",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putReplication",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?replication",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putReplication",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putReplication",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delReplication",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?replication",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delReplication",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delReplication",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getRequestPayment",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?requestPayment",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketRequestPayment.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getRequestPayment",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getRequestPayment",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putRequestPayment",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?requestPayment",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketRequestPayment.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putRequestPayment",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putRequestPayment",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getAbac",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?abac",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAbac.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getAbac",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getAbac",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putAbac",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?abac",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAbac.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putAbac",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putAbac",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getAccelerateConfiguration",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?accelerate",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAccelerateConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getAccelerateConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getAccelerateConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putAccelerateConfiguration",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?accelerate",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAccelerateConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putAccelerateConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putAccelerateConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getAcl",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?acl",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAcl.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getAcl",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putAcl",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?acl",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAcl.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putAcl",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.createMetadataConfiguration",
+   "method": "POST",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataConfiguration",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "buckets.createMetadataConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "buckets.createMetadataConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getMetadataConfiguration",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataConfiguration",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getMetadataConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getMetadataConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delMetadataConfiguration",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataConfiguration",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delMetadataConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delMetadataConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.createMetadataTableConfiguration",
+   "method": "POST",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataTable",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataTableConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "buckets.createMetadataTableConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "buckets.createMetadataTableConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getMetadataTableConfiguration",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataTable",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getMetadataTableConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getMetadataTableConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delMetadataTableConfiguration",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataTable",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataTableConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delMetadataTableConfiguration",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delMetadataTableConfiguration",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.updateMetadataInventoryTable",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataInventoryTable",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataInventoryTableConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "buckets.updateMetadataInventoryTable",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.updateMetadataInventoryTable",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.updateMetadataJournalTable",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metadataJournalTable",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataJournalTableConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "buckets.updateMetadataJournalTable",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.updateMetadataJournalTable",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.listIntelligentTiering",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.listIntelligentTiering",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.listIntelligentTiering",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getIntelligentTiering",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getIntelligentTiering",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getIntelligentTiering",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putIntelligentTiering",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putIntelligentTiering",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putIntelligentTiering",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delIntelligentTiering",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketIntelligentTieringConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delIntelligentTiering",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delIntelligentTiering",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.listMetrics",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.listMetrics",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.listMetrics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getMetrics",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetricsConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getMetrics",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getMetrics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putMetrics",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putMetrics",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putMetrics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delMetrics",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetricsConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delMetrics",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delMetrics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.listInventory",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.listInventory",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.listInventory",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getInventory",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketInventoryConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getInventory",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getInventory",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putInventory",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putInventory",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putInventory",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delInventory",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketInventoryConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delInventory",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delInventory",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.listAnalytics",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketAnalyticsConfigurations.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.listAnalytics",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.listAnalytics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.getAnalytics",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketAnalyticsConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.getAnalytics",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "buckets.getAnalytics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.putAnalytics",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "buckets.putAnalytics",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "buckets.putAnalytics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "buckets.delAnalytics",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketAnalyticsConfiguration.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "buckets.delAnalytics",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "buckets.delAnalytics",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.listLegacy",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.listLegacy",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.listLegacy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.list",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?list-type=2{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.list",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.list",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.listVersions",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?versions{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.listVersions",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.listVersions",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.put",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.put",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.put",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.copy",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.copy",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.copy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.rename",
+   "method": "PUT",
+   "fullUrl": "https://s3express-{param}.{param}.amazonaws.com/{bucket}/{key}?renameObject",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.rename",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.rename",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": [
+     "param",
+     "param"
+    ]
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.createMultipartUpload",
+   "method": "POST",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?uploads",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.createMultipartUpload",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "objects.createMultipartUpload",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.uploadPart",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.uploadPart",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.uploadPart",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.uploadPartCopy",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.uploadPartCopy",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.uploadPartCopy",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.completeMultipartUpload",
+   "method": "POST",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.completeMultipartUpload",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "objects.completeMultipartUpload",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.abortMultipartUpload",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.abortMultipartUpload",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "objects.abortMultipartUpload",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.listParts",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.listParts",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.listParts",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.listMultipartUploads",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?uploads{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.listMultipartUploads",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.listMultipartUploads",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.get",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.get",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.get",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "handsOver": "within",
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.getStream",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.getStream",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.getStream",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "handsOver": "stream",
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.head",
+   "method": "HEAD",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.head",
+   "callShape": {
+    "provider": "s3",
+    "method": "HEAD",
+    "dotPath": "objects.head",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.del",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.del",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "objects.del",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.delMany",
+   "method": "POST",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}?delete",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.delMany",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "objects.delMany",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.getTagging",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?tagging{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.getTagging",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.getTagging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.putTagging",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?tagging{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.putTagging",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.putTagging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.delTagging",
+   "method": "DELETE",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?tagging{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "objects.delTagging",
+   "callShape": {
+    "provider": "s3",
+    "method": "DELETE",
+    "dotPath": "objects.delTagging",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.getAcl",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?acl{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.getAcl",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.getAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.putAcl",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?acl{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.putAcl",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.putAcl",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.getAttributes",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?attributes{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.getAttributes",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.getAttributes",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.restore",
+   "method": "POST",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?restore{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "objects.restore",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "objects.restore",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.getLegalHold",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?legal-hold{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.getLegalHold",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.getLegalHold",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.putLegalHold",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?legal-hold{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLegalHold.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.putLegalHold",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.putLegalHold",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.getRetention",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?retention{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.getRetention",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.getRetention",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.putRetention",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?retention{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectRetention.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.putRetention",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.putRetention",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.getTorrent",
+   "method": "GET",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?torrent{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTorrent.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.getTorrent",
+   "callShape": {
+    "provider": "s3",
+    "method": "GET",
+    "dotPath": "objects.getTorrent",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "handsOver": "within",
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.selectContent",
+   "method": "POST",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?select&select-type=2",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "objects.selectContent",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "objects.selectContent",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "handsOver": "within",
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ]
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objects.updateEncryption",
+   "method": "PUT",
+   "fullUrl": "https://s3.us-east-1.amazonaws.com/{bucket}/{key}?encryption{query}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateObjectEncryption.html",
+   "pathParams": [],
+   "requestParams": [
+    "bucket",
+    "key"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "objects.updateEncryption",
+   "callShape": {
+    "provider": "s3",
+    "method": "PUT",
+    "dotPath": "objects.updateEncryption",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "bucket",
+      "property": "bucket"
+     },
+     {
+      "placeholder": "key",
+      "property": "key"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 0
+    }
+   ],
+   "unread": true
+  },
+  {
+   "provider": "s3",
+   "dotPath": "objectLambda.writeGetObjectResponse",
+   "method": "POST",
+   "fullUrl": "https://{param}.s3-object-lambda.{param}.amazonaws.com/WriteGetObjectResponse",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_WriteGetObjectResponse.html",
+   "pathParams": [],
+   "requestParams": [
+    "requestRoute"
+   ],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "unpriced",
+   "accessPath": "objectLambda.writeGetObjectResponse",
+   "callShape": {
+    "provider": "s3",
+    "method": "POST",
+    "dotPath": "objectLambda.writeGetObjectResponse",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "param",
+      "property": "requestRoute"
+     }
+    ],
+    "injected": [],
+    "derived": [
+     "param"
+    ]
+   },
+   "http": null,
+   "transport": "s3",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "unread": true
+  }
+ ],
+ "functions": [
+  {
+   "provider": "s3",
+   "dotPath": "presign.deleteObject",
+   "method": "DELETE",
+   "fullUrl": "https://s3.{region}.amazonaws.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.deleteObject",
+   "http": null,
+   "transport": "local"
+  },
+  {
+   "provider": "s3",
+   "dotPath": "presign.getObject",
+   "method": "GET",
+   "fullUrl": "https://s3.{region}.amazonaws.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.getObject",
+   "http": null,
+   "transport": "local"
+  },
+  {
+   "provider": "s3",
+   "dotPath": "presign.headObject",
+   "method": "HEAD",
+   "fullUrl": "https://s3.{region}.amazonaws.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.headObject",
+   "http": null,
+   "transport": "local"
+  },
+  {
+   "provider": "s3",
+   "dotPath": "presign.putObject",
+   "method": "PUT",
+   "fullUrl": "https://s3.{region}.amazonaws.com/{bucket}/{key}",
+   "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "presign.putObject",
+   "http": null,
+   "transport": "local"
+  }
+ ]
+}

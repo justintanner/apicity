@@ -1,0 +1,4 @@
+[
+{"at":121,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
+{"at":340,"billing":{"kind":"free","reason":"Dropbox plans are flat and bill storage; the API has rate limits and, on business plans, a data transport limit, with no per-call price","source":{"url":"https://www.dropbox.com/developers/reference/data-ingress-guide","asOf":"2026-11-04"}},"rows":[["POST","check.user"],["POST","files.copyV2"],["POST","files.createFolderV2"],["POST","files.deleteV2"],["POST","files.download"],["POST","files.getMetadata"],["POST","files.listFolder"],["POST","files.listFolderContinue"],["POST","files.moveV2"],["POST","files.upload"],["POST","files.uploadSession.appendV2"],["POST","files.uploadSession.finish"],["POST","files.uploadSession.start"],["POST","oauth2.token"],["POST","sharing.createSharedLinkWithSettings"],["POST","sharing.listSharedLinks"],["POST","users.getCurrentAccount"]]}
+]

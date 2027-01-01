@@ -1,0 +1,40 @@
+[package]
+name = "apicity-cost"
+description = "Apicity cost library: local USD estimates, what a call really cost and the frontier registry."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+[features]
+default = ["estimate", "actual", "frontier"]
+# The rate tables and the evaluator that runs the pricing rows' own rules.
+script = []
+# computeEstimate, endpoint estimates, fal and MachGen quotes, slugs.
+estimate = ["script", "dep:url"]
+# What a provider's answer says a call cost.
+actual = ["estimate"]
+# The frontier model registry.
+frontier = ["script"]
+# The tokens of the pay gate, by the names of the TypeScript functions.
+paygate = ["actual", "frontier", "dep:apicity-core", "dep:base64", "dep:hex"]
+
+[dependencies]
+apicity-core = { workspace = true, optional = true }
+apicity-script.workspace = true
+base64 = { workspace = true, optional = true }
+hex = { workspace = true, optional = true }
+serde.workspace = true
+# float_roundtrip: a rate or a recorded charge must parse to the same double
+# Node reads. raw_value: a table is split without parsing its entries.
+serde_json = { workspace = true, features = ["float_roundtrip", "raw_value"] }
+indexmap.workspace = true
+url = { version = "2", optional = true }
+
+[dev-dependencies]
+apicity-vectors.workspace = true
+
+[lints]
+workspace = true

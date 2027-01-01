@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import {
   existsSync,
+  linkSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -339,17 +340,50 @@ const VALIDATE_TITLE = "validates both manifests with claude plugin validate";
 const NO_CLAUDE = "claude is not on PATH";
 const claudeBinary = locate("claude");
 
+// The validator walks the whole plugin root, including ignored directories,
+// three times. Give it the live files through hard links on the same volume.
+// The pathspec omits tracked Rust files and --exclude prunes the untracked
+// walk. Keep the root CLAUDE.md check even though Git normally ignores it.
+async function stagePlugin(root: string) {
+  const files = await run("git", [
+    "ls-files",
+    "-z",
+    "--cached",
+    "--others",
+    "--exclude-standard",
+    "--exclude=/rust/",
+    "--exclude=!/CLAUDE.md",
+    "--",
+    ":(exclude)rust/",
+  ]);
+  expect(files.code, files.stderr).toBe(0);
+  for (const file of files.stdout.split("\0").filter(Boolean)) {
+    const source = join(repoRoot, file);
+    const target = join(root, file);
+    const stat = lstatSync(source, { throwIfNoEntry: false });
+    if (!stat) continue; // Locally deleted.
+    mkdirSync(dirname(target), { recursive: true });
+    if (stat.isSymbolicLink()) symlinkSync(readlinkSync(source), target);
+    else if (stat.isFile()) linkSync(source, target);
+  }
+}
+
 describe("claude plugin validate", () => {
   it.skipIf(claudeBinary === undefined)(
     claudeBinary !== undefined
       ? VALIDATE_TITLE
       : `${VALIDATE_TITLE} [skipped: ${NO_CLAUDE}]`,
-    async () => {
+    async ({ onTestFinished }) => {
+      const root = mkdtempSync(
+        join(repoRoot, "node_modules", ".plugin-check-")
+      );
+      onTestFinished(() => rmSync(root, { recursive: true, force: true }));
+      await stagePlugin(root);
       const report = async (file: string) => {
         const result = await run(claudeBinary as string, [
           "plugin",
           "validate",
-          join(".claude-plugin", file),
+          join(root, ".claude-plugin", file),
           "--strict",
           "--json",
         ]);

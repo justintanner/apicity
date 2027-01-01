@@ -1,0 +1,664 @@
+{
+ "provider": "zaicoding",
+ "package": "@apicity/zaicoding",
+ "factory": "createZaiCoding",
+ "envVar": "ZAI_CODING_PLAN_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "guardedHeaders": [
+  "Authorization"
+ ],
+ "readsEnv": true,
+ "tree": [
+  {
+   "path": "post",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.coding",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.coding.paas",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.coding.paas.v4",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.coding.paas.v4.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.api.coding.paas.v4.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.api",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.api.monitor",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.api.monitor.usage",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.api.monitor.usage.quota",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.api.monitor.usage.quota.limit",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.api.monitor.usage.modelUsage",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.api.monitor.usage.toolUsage",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "ZaiCodingError": [
+      "i",
+      "#1"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "status",
+          [
+           "i",
+           "status"
+          ],
+          null
+         ],
+         [
+          "k",
+          "statusText",
+          [
+           "i",
+           "statusText"
+          ],
+          null
+         ],
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "()",
+       [
+        "i",
+        "ZaiCodingError"
+       ],
+       [
+        [
+         "t",
+         "HTTP ",
+         [
+          [
+           [
+            "i",
+            "status"
+           ],
+           ": "
+          ],
+          [
+           [
+            "?:",
+            [
+             "i",
+             "isJson"
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "JSON"
+              ],
+              "stringify"
+             ],
+             [
+              [
+               "i",
+               "body"
+              ]
+             ]
+            ],
+            [
+             "i",
+             "statusText"
+            ]
+           ],
+           ""
+          ]
+         ]
+        ],
+        [
+         "i",
+         "status"
+        ],
+        [
+         "i",
+         "body"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "i",
+          "body"
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "ZaiCodingError"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "ZaiCodingError",
+   "failure": 0,
+   "invalid": {
+    "message": "{parse}",
+    "bare": true,
+    "name": "SyntaxError"
+   },
+   "invalidEmpty": {
+    "message": "{parse}",
+    "bare": true,
+    "name": "SyntaxError"
+   }
+  },
+  {
+   "name": "ZaiCodingError",
+   "failure": 0,
+   "invalid": {
+    "message": "{parse}",
+    "bare": true,
+    "name": "SyntaxError"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "ZaiCodingError",
+   "message": "ZAI_CODING_PLAN_API_KEY is required"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'stream')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'stream')"
+  },
+  {
+   "name": "ZaiCodingError",
+   "message": "Streaming is not supported by this client; set stream:false or omit it."
+  },
+  {
+   "name": "TypeError",
+   "message": "The request was not sent: its address has a \".\" or \"..\" path segment"
+  },
+  {
+   "name": "TypeError",
+   "message": "Invalid URL",
+   "extra": {
+    "code": "ERR_INVALID_URL",
+    "input": "{path}",
+    "base": "{value}"
+   }
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "zeroIsNone": true,
+   "lost": {
+    "name": "ZaiCodingError",
+    "message": "Failed to reach {url}: {reason}",
+    "body": {}
+   },
+   "late": {
+    "name": "ZaiCodingError",
+    "message": "Failed to reach {url}: {reason}",
+    "body": {}
+   },
+   "failed": {
+    "name": "ZaiCodingError",
+    "message": "HTTP {status}: {statusText}"
+   },
+   "raisedIsBody": true,
+   "wrapsOwn": true,
+   "yields": true,
+   "stopped": {
+    "name": "ZaiCodingError",
+    "message": "Failed to reach {url}: {reason}",
+    "body": {}
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "zaicoding",
+   "dotPath": "api.coding.paas.v4.chat.completions",
+   "method": "POST",
+   "fullUrl": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+   "docsUrl": "https://docs.z.ai/api-reference/llm/chat-completion",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "subscription",
+   "accessPath": "post.api.coding.paas.v4.chat.completions",
+   "example": {
+    "source": "zaicoding/chat-completions",
+    "payload": {
+     "model": "glm-4-flash",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say hello."
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+    "base": 16,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    },
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    },
+    {
+     "cause": "asked",
+     "when": {
+      "path": [
+       "stream"
+      ]
+     },
+     "error": 3
+    },
+    {
+     "cause": "steppedBase",
+     "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "zaicoding",
+   "dotPath": "api.monitor.usage.quota.limit",
+   "method": "GET",
+   "fullUrl": "https://api.z.ai/api/monitor/usage/quota/limit",
+   "docsUrl": "https://docs.z.ai/api-reference/introduction",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.api.monitor.usage.quota.limit",
+   "callShape": {
+    "provider": "zaicoding",
+    "method": "GET",
+    "dotPath": "api.monitor.usage.quota.limit",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.z.ai/api/monitor/usage/quota/limit",
+    "base": 16,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en-US,en"
+     },
+     {
+      "name": "authorization",
+      "value": "{credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    },
+    {
+     "cause": "steppedBase",
+     "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "empty": "object",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "zaicoding",
+   "dotPath": "api.monitor.usage.modelUsage",
+   "method": "GET",
+   "fullUrl": "https://api.z.ai/api/monitor/usage/model-usage",
+   "docsUrl": "https://docs.z.ai/api-reference/introduction",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.api.monitor.usage.modelUsage",
+   "callShape": {
+    "provider": "zaicoding",
+    "method": "GET",
+    "dotPath": "api.monitor.usage.modelUsage",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.z.ai/api/monitor/usage/model-usage",
+    "base": 16,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en-US,en"
+     },
+     {
+      "name": "authorization",
+      "value": "{credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    },
+    {
+     "cause": "steppedBase",
+     "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "empty": "object",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "zaicoding",
+   "dotPath": "api.monitor.usage.toolUsage",
+   "method": "GET",
+   "fullUrl": "https://api.z.ai/api/monitor/usage/tool-usage",
+   "docsUrl": "https://docs.z.ai/api-reference/introduction",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.api.monitor.usage.toolUsage",
+   "callShape": {
+    "provider": "zaicoding",
+    "method": "GET",
+    "dotPath": "api.monitor.usage.toolUsage",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://api.z.ai/api/monitor/usage/tool-usage",
+    "base": 16,
+    "baseMode": "origin",
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en-US,en"
+     },
+     {
+      "name": "authorization",
+      "value": "{credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    },
+    {
+     "cause": "steppedBase",
+     "error": 4
+    },
+    {
+     "cause": "badBase",
+     "error": 5
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "empty": "object",
+    "errors": 1
+   }
+  }
+ ]
+}

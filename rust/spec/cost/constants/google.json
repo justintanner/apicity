@@ -1,0 +1,3 @@
+{
+"GOOGLE_MULTI_REGION_MODELS":{"gemini-transcribe-1":["us","eu"],"gemini-transcribe-live-1":["us","eu"],"gemini-3.5-transcribe-live":["us","eu"],"gemini-3.8-live":["us","eu"]}
+}

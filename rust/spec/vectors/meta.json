@@ -1,0 +1,268 @@
+{
+ "agnes": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "alibaba": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "anthropic": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "b2": {
+  "options": {
+   "accessKeyId": "004probeprobeprobe0000000001",
+   "secretAccessKey": "K004probeSecretAccessKey0123456",
+   "region": "us-west-004"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "bach": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "binance": {
+  "options": {},
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "dolthub": {
+  "options": {
+   "apiToken": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "dropbox": {
+  "options": {
+   "oauthToken": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "elevenlabs": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "endless": {
+  "options": {},
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "fal": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "firecrawl": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "fireworks": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "flow2api": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "free-media-upload": {
+  "options": {},
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "google": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "googleflow": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "kie": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "kimicoding": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "machgen": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "meta": {
+  "options": {
+   "accessToken": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "nunchux": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "omkar": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "openai": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "openf1": {
+  "options": {},
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "openligadb": {
+  "options": {},
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "polymarket": {
+  "options": {
+   "clobApiKey": "00000000-0000-4000-8000-0000000000aa",
+   "clobApiSecret": "cHJvYmUtY2xvYi1zZWNyZXQtcHJvYmUtY2xvYi1zZWM=",
+   "clobApiPassphrase": "probe-passphrase",
+   "clobAddress": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+   "clobPrivateKey": "0x1111111111111111111111111111111111111111111111111111111111111111",
+   "clobFunderAddress": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+   "clobSignatureType": 0
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "quo": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "s3": {
+  "options": {
+   "accessKeyId": "AKIAPROBEPROBEPROBE0",
+   "secretAccessKey": "probeSecretAccessKey0123456789abcdefghij",
+   "region": "us-east-1"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "simplefunctions": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "telegram": {
+  "options": {
+   "botToken": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "thesportsdb": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "tiktok-creative-center": {
+  "options": {},
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "wavespeed": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "x": {
+  "options": {
+   "accessToken": "probe-key",
+   "clientId": "zz_client:id",
+   "clientSecret": "zz secret"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "xai": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "youtube": {
+  "options": {
+   "accessToken": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ },
+ "zaicoding": {
+  "options": {
+   "apiKey": "probe-key"
+  },
+  "nowMs": 1767323045678,
+  "baseOverride": "https://base.probe.example/root"
+ }
+}

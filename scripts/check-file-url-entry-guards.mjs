@@ -99,12 +99,12 @@ function defaultRunGit(args, options) {
   return execFileSync("git", args, options);
 }
 
-/** Discover every tracked JavaScript or TypeScript candidate. */
+/** Discover tracked JavaScript and TypeScript outside the Rust workspace. */
 export function listTrackedCandidates(root, dependencies = {}) {
   const runGit = dependencies.runGit ?? defaultRunGit;
   let result;
   try {
-    result = runGit(["ls-files", "-z"], {
+    result = runGit(["ls-files", "-z", "--", ":(exclude)rust/"], {
       cwd: root,
       maxBuffer: maxGitOutputBytes,
     });

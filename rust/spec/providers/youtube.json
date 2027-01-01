@@ -1,0 +1,1213 @@
+{
+ "provider": "youtube",
+ "package": "@apicity/youtube",
+ "factory": "createYouTube",
+ "envVar": "YOUTUBE_ACCESS_TOKEN",
+ "optionKey": "accessToken",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": true,
+ "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "User-Agent",
+  "Content-Type"
+ ],
+ "tree": [
+  {
+   "path": "videos",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "videos.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "videos.insert",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "channels",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "channels.list",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "transcripts",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "transcripts.get",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "videoMetadata",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "YouTubeError": [
+      "i",
+      "#1"
+     ],
+     "formatErrorMessage": [
+      "i",
+      "#2"
+     ],
+     "orNull": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "formatErrorMessage"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "YouTubeError"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "YouTubeError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "&&",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "i",
+            "body"
+           ]
+          ],
+          "object"
+         ],
+         [
+          "bin",
+          "!==",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "b"
+             ],
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ]
+          ],
+          [
+           "if",
+           [
+            "&&",
+            [
+             "?.",
+             [
+              ".",
+              [
+               "i",
+               "b"
+              ],
+              "error"
+             ],
+             "errors"
+            ],
+            [
+             "bin",
+             ">",
+             [
+              ".",
+              [
+               ".",
+               [
+                ".",
+                [
+                 "i",
+                 "b"
+                ],
+                "error"
+               ],
+               "errors"
+              ],
+              "length"
+             ],
+             0
+            ]
+           ],
+           [
+            "blk",
+            [
+             [
+              "var",
+              [
+               [
+                [
+                 "i",
+                 "first"
+                ],
+                [
+                 "[]",
+                 [
+                  ".",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "b"
+                   ],
+                   "error"
+                  ],
+                  "errors"
+                 ],
+                 0
+                ]
+               ]
+              ]
+             ],
+             [
+              "if",
+              [
+               "?.",
+               [
+                "i",
+                "first"
+               ],
+               "message"
+              ],
+              [
+               "blk",
+               [
+                [
+                 "ret",
+                 [
+                  "t",
+                  "YouTube API error ",
+                  [
+                   [
+                    [
+                     "i",
+                     "status"
+                    ],
+                    ": "
+                   ],
+                   [
+                    [
+                     ".",
+                     [
+                      "i",
+                      "first"
+                     ],
+                     "message"
+                    ],
+                    ""
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              null
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            "?.",
+            [
+             ".",
+             [
+              "i",
+              "b"
+             ],
+             "error"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "YouTube API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "b"
+                   ],
+                   "error"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "t",
+         "YouTube API error: ",
+         [
+          [
+           [
+            "i",
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "YouTubeError": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "()",
+       [
+        "i",
+        "YouTubeError"
+       ],
+       [
+        [
+         "t",
+         "oEmbed request failed: ",
+         [
+          [
+           [
+            ".",
+            [
+             "i",
+             "answer"
+            ],
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ],
+        [
+         ".",
+         [
+          "i",
+          "answer"
+         ],
+         "status"
+        ],
+        [
+         "()",
+         [
+          "i",
+          "orNull"
+         ],
+         [
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "errorProfiles": [
+  {
+   "name": "YouTubeError",
+   "failure": 0,
+   "invalid": {
+    "message": "YouTube request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "YouTube request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'part')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'part')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'videoId')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'snippet')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "YouTubeError",
+    "message": "YouTube request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "YouTubeError",
+    "message": "YouTube request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "YouTubeError",
+    "body": null,
+    "message": "YouTube API error: {status}"
+   },
+   "stopped": {
+    "name": "YouTubeError",
+    "message": "YouTube request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "YouTubeError",
+    "message": "YouTube request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  },
+  {
+   "timeoutMs": 30000,
+   "timesBody": true,
+   "lost": {
+    "name": "YouTubeError",
+    "message": "YouTube watch page request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "YouTubeError",
+    "message": "YouTube watch page request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "YouTubeError",
+    "body": null,
+    "message": "Failed to fetch watch page: {status}"
+   },
+   "stopped": {
+    "name": "YouTubeError",
+    "message": "YouTube watch page request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "YouTubeError",
+    "message": "YouTube watch page request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  },
+  {
+   "timeoutMs": 30000,
+   "timesBody": true,
+   "lost": {
+    "name": "YouTubeError",
+    "message": "YouTube caption request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "YouTubeError",
+    "message": "YouTube caption request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "YouTubeError",
+    "body": null,
+    "message": "Failed to fetch captions: {status}"
+   },
+   "stopped": {
+    "name": "YouTubeError",
+    "message": "YouTube caption request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "YouTubeError",
+    "message": "YouTube caption request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  },
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "YouTubeError",
+    "message": "YouTube metadata request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "YouTubeError",
+    "message": "YouTube metadata request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "YouTubeError",
+    "body": null,
+    "message": "oEmbed request failed: {status}"
+   },
+   "stopped": {
+    "name": "YouTubeError",
+    "message": "YouTube metadata request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "YouTubeError",
+    "message": "YouTube metadata request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "youtube",
+   "dotPath": "channels.list",
+   "method": "GET",
+   "fullUrl": "https://www.googleapis.com/youtube/v3/channels{query}",
+   "docsUrl": "https://developers.google.com/youtube/v3/docs/channels/list",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "channels.list",
+   "example": {
+    "source": "youtube/channels-list",
+    "payload": {
+     "part": "snippet",
+     "mine": true
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.googleapis.com/youtube/v3/channels",
+    "base": 37,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "part",
+      "path": [
+       "part"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "id",
+      "path": [
+       "id"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "mine",
+      "path": [
+       "mine"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "forUsername",
+      "path": [
+       "forUsername"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "maxResults",
+      "path": [
+       "maxResults"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "pageToken",
+      "path": [
+       "pageToken"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "youtube",
+   "dotPath": "transcripts",
+   "method": "GET",
+   "fullUrl": "https://www.youtube.com/watch?v={videoId}",
+   "docsUrl": "https://github.com/jdepoix/youtube-transcript-api",
+   "pathParams": [],
+   "requestParams": [
+    "videoId"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "transcripts.get",
+   "callShape": {
+    "provider": "youtube",
+    "method": "GET",
+    "dotPath": "transcripts",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "videoId",
+      "property": "videoId"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "flow",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "silence": [
+    1,
+    2
+   ],
+   "oneTimer": true
+  },
+  {
+   "provider": "youtube",
+   "dotPath": "videoMetadata",
+   "method": "GET",
+   "fullUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={videoId}&format=json",
+   "docsUrl": "https://developers.google.com/youtube/player_parameters",
+   "pathParams": [],
+   "requestParams": [
+    "videoId"
+   ],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "videoMetadata",
+   "callShape": {
+    "provider": "youtube",
+    "method": "GET",
+    "dotPath": "videoMetadata",
+    "positional": [],
+    "fields": [
+     {
+      "placeholder": "videoId",
+      "property": "videoId"
+     }
+    ],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "youtube/video-metadata-id",
+    "payload": {
+     "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+     "format": "json"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": null,
+   "transport": "flow",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "silence": [
+    3
+   ]
+  },
+  {
+   "provider": "youtube",
+   "dotPath": "videos.insert",
+   "method": "POST",
+   "fullUrl": "https://www.googleapis.com/youtube/v3/videos{query}",
+   "docsUrl": "https://developers.google.com/youtube/v3/docs/videos/insert",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "videos.insert",
+   "example": {
+    "source": "youtube/videos-insert",
+    "payload": {
+     "video": {
+      "_file": true,
+      "filename": "jump.mp4",
+      "contentType": "video/mp4",
+      "size": 1318021
+     },
+     "snippet": {
+      "title": "Apicity jump.mp4 test upload",
+      "description": "Integration test video uploaded via @apicity/youtube",
+      "tags": [
+       "apicity",
+       "test",
+       "integration"
+      ],
+      "categoryId": "22",
+      "defaultLanguage": "en"
+     },
+     "status": {
+      "privacyStatus": "unlisted",
+      "embeddable": true,
+      "license": "youtube",
+      "publicStatsViewable": true,
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": false
+     },
+     "recordingDetails": {
+      "recordingDate": "2026-05-14"
+     },
+     "localizations": {
+      "es": {
+       "title": "Prueba de subida jump.mp4",
+       "description": "Video de prueba de integracion"
+      }
+     }
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": null,
+   "transport": "flow",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ]
+  },
+  {
+   "provider": "youtube",
+   "dotPath": "videos.list",
+   "method": "GET",
+   "fullUrl": "https://www.googleapis.com/youtube/v3/videos{query}",
+   "docsUrl": "https://developers.google.com/youtube/v3/docs/videos/list",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "videos.list",
+   "example": {
+    "source": "youtube/videos-list",
+    "payload": {
+     "part": "snippet",
+     "id": "dQw4w9WgXcQ"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://www.googleapis.com/youtube/v3/videos",
+    "base": 37,
+    "baseKeepsSlash": true,
+    "query": [
+     {
+      "name": "part",
+      "path": [
+       "part"
+      ],
+      "array": "text",
+      "sendsNull": true
+     },
+     {
+      "name": "id",
+      "path": [
+       "id"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "chart",
+      "path": [
+       "chart"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "maxResults",
+      "path": [
+       "maxResults"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "pageToken",
+      "path": [
+       "pageToken"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "keyless": {
+     "drops": [
+      "authorization"
+     ]
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  }
+ ]
+}

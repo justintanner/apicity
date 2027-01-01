@@ -1,0 +1,2612 @@
+{
+ "provider": "google",
+ "package": "@apicity/google",
+ "factory": "createGoogle",
+ "envVar": "GOOGLE_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [],
+ "credentialOptional": false,
+ "driver": "http",
+ "guardedHeaders": [
+  "Authorization",
+  "Content-Type",
+  "Api-Revision",
+  "x-goog-api-key"
+ ],
+ "tree": [
+  {
+   "path": "v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.publishers",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.publishers.google",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.publishers.google.models",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.publishers.google.models.countTokens",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.publishers.google.models.generateContent",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.projects",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.projects.locations",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.projects.locations.global",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.projects.locations.global.publishers",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.projects.locations.global.publishers.google",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.projects.locations.global.publishers.google.models",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.projects.locations.global.publishers.google.models.generateContent",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.projects.locations.global.interactions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.projects.locations.publishers",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.projects.locations.publishers.google",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.projects.locations.publishers.google.models",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "v1.projects.locations.publishers.google.models.generateContent",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.projects.locations.publishers.google.models.predictLongRunning",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.projects.locations.publishers.google.models.fetchPredictOperation",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1internal",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1internal.retrieveUserQuota",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1internal.retrieveUserQuotaSummary",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.v1",
+   "callable": false,
+   "children": 2,
+   "same": "v1"
+  },
+  {
+   "path": "get",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.projects",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.projects.locations",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.projects.locations.global",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.v1.projects.locations.global.interactions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ws",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.google",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.google.cloud",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.google.cloud.aiplatform",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.google.cloud.aiplatform.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.google.cloud.aiplatform.v1.llmBidiService",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "errorClass": [
+      "i",
+      "#1"
+     ],
+     "orNull": [
+      "i",
+      "#2"
+     ],
+     "parseErrorBody": [
+      "i",
+      "#3"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orNull"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "message",
+             [
+              "i",
+              "message"
+             ],
+             null
+            ],
+            [
+             "k",
+             "code",
+             [
+              "i",
+              "code"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "()",
+           [
+            "i",
+            "parseErrorBody"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "status"
+            ],
+            [
+             "i",
+             "body"
+            ],
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "text"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "errorClass"
+         ],
+         [
+          [
+           "i",
+           "message"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "answer"
+           ],
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "i",
+           "code"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "code"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "GoogleError"
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "??",
+          [
+           "i",
+           "body"
+          ],
+          [
+           "null"
+          ]
+         ]
+        ],
+        [
+         "p",
+         "code",
+         [
+          "i",
+          "code"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "null"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "formatErrorMessage": [
+      "i",
+      "#4"
+     ],
+     "isGoogleErrorBody": [
+      "i",
+      "#5"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "code"
+          ],
+          [
+           "?:",
+           [
+            "&&",
+            [
+             "&&",
+             [
+              "()",
+              [
+               "i",
+               "isGoogleErrorBody"
+              ],
+              [
+               [
+                "i",
+                "body"
+               ]
+              ]
+             ],
+             [
+              "bin",
+              "===",
+              [
+               "typeof",
+               [
+                ".",
+                [
+                 "i",
+                 "body"
+                ],
+                "error"
+               ]
+              ],
+              "object"
+             ]
+            ],
+            [
+             "bin",
+             "!==",
+             [
+              ".",
+              [
+               "i",
+               "body"
+              ],
+              "error"
+             ],
+             [
+              "null"
+             ]
+            ]
+           ],
+           [
+            "??",
+            [
+             ".",
+             [
+              ".",
+              [
+               "i",
+               "body"
+              ],
+              "error"
+             ],
+             "status"
+            ],
+            [
+             "?:",
+             [
+              "bin",
+              "===",
+              [
+               "typeof",
+               [
+                ".",
+                [
+                 ".",
+                 [
+                  "i",
+                  "body"
+                 ],
+                 "error"
+                ],
+                "code"
+               ]
+              ],
+              "string"
+             ],
+             [
+              ".",
+              [
+               ".",
+               [
+                "i",
+                "body"
+               ],
+               "error"
+              ],
+              "code"
+             ],
+             [
+              "i",
+              "undefined"
+             ]
+            ]
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "message",
+           [
+            "()",
+            [
+             "i",
+             "formatErrorMessage"
+            ],
+            [
+             [
+              "i",
+              "status"
+             ],
+             [
+              "i",
+              "body"
+             ]
+            ]
+           ]
+          ],
+          [
+           "p",
+           "code",
+           [
+            "i",
+            "code"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isGoogleErrorBody": [
+      "i",
+      "#5"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "()",
+         [
+          "i",
+          "isGoogleErrorBody"
+         ],
+         [
+          [
+           "i",
+           "body"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "if",
+           [
+            "bin",
+            "===",
+            [
+             "typeof",
+             [
+              ".",
+              [
+               "i",
+               "body"
+              ],
+              "error"
+             ]
+            ],
+            "string"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "Google API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   "i",
+                   "body"
+                  ],
+                  "error"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            "?.",
+            [
+             ".",
+             [
+              "i",
+              "body"
+             ],
+             "error"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "Google API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   ".",
+                   [
+                    "i",
+                    "body"
+                   ],
+                   "error"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ],
+          [
+           "if",
+           [
+            ".",
+            [
+             "i",
+             "body"
+            ],
+            "message"
+           ],
+           [
+            "blk",
+            [
+             [
+              "ret",
+              [
+               "t",
+               "Google API error ",
+               [
+                [
+                 [
+                  "i",
+                  "status"
+                 ],
+                 ": "
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   "i",
+                   "body"
+                  ],
+                  "message"
+                 ],
+                 ""
+                ]
+               ]
+              ]
+             ]
+            ]
+           ],
+           null
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "t",
+         "Google API error: ",
+         [
+          [
+           [
+            "i",
+            "status"
+           ],
+           ""
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "ret",
+        [
+         "&&",
+         [
+          "&&",
+          [
+           "bin",
+           "===",
+           [
+            "typeof",
+            [
+             "i",
+             "value"
+            ]
+           ],
+           "object"
+          ],
+          [
+           "bin",
+           "!==",
+           [
+            "i",
+            "value"
+           ],
+           [
+            "null"
+           ]
+          ]
+         ],
+         [
+          "||",
+          [
+           "bin",
+           "in",
+           "error",
+           [
+            "i",
+            "value"
+           ]
+          ],
+          [
+           "bin",
+           "in",
+           "message",
+           [
+            "i",
+            "value"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "GoogleError": [
+      "i",
+      "#1"
+     ],
+     "VERTEX_LOCATION_RE": [
+      "re",
+      "^[a-z0-9-]+$",
+      ""
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "model"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "scope"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "!",
+          [
+           "()",
+           [
+            ".",
+            [
+             "i",
+             "model"
+            ],
+            "trim"
+           ],
+           []
+          ]
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "model"
+           ],
+           "includes"
+          ],
+          [
+           "/"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "error",
+              [
+               "()",
+               [
+                "i",
+                "GoogleError"
+               ],
+               [
+                "Google Live model ID must be a non-empty id such as 'gemini-transcribe-live-1'",
+                400
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "===",
+         [
+          "i",
+          "scope"
+         ],
+         [
+          "i",
+          "undefined"
+         ]
+        ],
+        [
+         "ret",
+         [
+          "o",
+          [
+           [
+            "p",
+            "value",
+            [
+             "t",
+             "publishers/google/models/",
+             [
+              [
+               [
+                "i",
+                "model"
+               ],
+               ""
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "||",
+         [
+          "!",
+          [
+           "()",
+           [
+            ".",
+            [
+             ".",
+             [
+              "i",
+              "scope"
+             ],
+             "project"
+            ],
+            "trim"
+           ],
+           []
+          ]
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            ".",
+            [
+             "i",
+             "scope"
+            ],
+            "project"
+           ],
+           "includes"
+          ],
+          [
+           "/"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "error",
+              [
+               "()",
+               [
+                "i",
+                "GoogleError"
+               ],
+               [
+                "Google Vertex project ID must not be empty",
+                400
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "!",
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "VERTEX_LOCATION_RE"
+           ],
+           "test"
+          ],
+          [
+           [
+            ".",
+            [
+             "i",
+             "scope"
+            ],
+            "location"
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "error",
+              [
+               "()",
+               [
+                "i",
+                "GoogleError"
+               ],
+               [
+                "Google Vertex location must be a non-empty region, multi-region or 'global' (e.g. 'us', 'us-central1')",
+                400
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           [
+            "t",
+            "projects/",
+            [
+             [
+              [
+               ".",
+               [
+                "i",
+                "scope"
+               ],
+               "project"
+              ],
+              "/locations/"
+             ],
+             [
+              [
+               ".",
+               [
+                "i",
+                "scope"
+               ],
+               "location"
+              ],
+              "/publishers/google/models/"
+             ],
+             [
+              [
+               "i",
+               "model"
+              ],
+              ""
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "helpers": [
+  {
+   "name": "googleLiveModelName",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "model",
+     "type": "string"
+    },
+    {
+     "name": "scope",
+     "type": "unknown",
+     "optional": true
+    }
+   ],
+   "returns": "string",
+   "call": 6
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "GoogleError",
+   "failure": 0,
+   "invalid": {
+    "message": "Google request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   },
+   "invalidEmpty": {
+    "message": "Google request failed: SyntaxError: {parse}",
+    "status": 500,
+    "body": "null"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "GoogleError",
+   "message": "Google Vertex project ID must not be empty",
+   "status": 400,
+   "body": null
+  },
+  {
+   "name": "GoogleError",
+   "message": "Google Vertex interaction ID must not be empty",
+   "status": 400,
+   "body": null
+  },
+  {
+   "name": "GoogleError",
+   "message": "Invalid Google request: {issues}",
+   "status": 400,
+   "body": {
+    "issues": "{list}"
+   }
+  },
+  {
+   "name": "GoogleError",
+   "message": "Google Vertex model ID must not be empty",
+   "status": 400,
+   "body": null
+  },
+  {
+   "name": "GoogleError",
+   "message": "{issue}",
+   "status": 400,
+   "body": null
+  },
+  {
+   "name": "GoogleError",
+   "message": "Google Vertex location must be a non-empty region, multi-region or 'global' (e.g. 'us', 'us-central1')",
+   "status": 400,
+   "body": null
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "GoogleError",
+    "message": "Google request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "GoogleError",
+    "message": "Google request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "stopped": {
+    "name": "GoogleError",
+    "message": "Google request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "GoogleError",
+    "message": "Google request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "google",
+   "dotPath": "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+   "method": "WS",
+   "fullUrl": "wss://{location}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent",
+   "docsUrl": "https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session",
+   "pathParams": [
+    "location"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+   "callShape": {
+    "provider": "google",
+    "method": "WS",
+    "dotPath": "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+    "positional": [
+     {
+      "placeholder": "location",
+      "param": "location",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": null,
+   "transport": "websocket",
+   "session": "google-bidi"
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.projects.locations.global.interactions",
+   "method": "GET",
+   "fullUrl": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/interactions/{id}",
+   "docsUrl": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api",
+   "pathParams": [
+    "project",
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "get.v1.projects.locations.global.interactions",
+   "callShape": {
+    "provider": "google",
+    "method": "GET",
+    "dotPath": "v1.projects.locations.global.interactions",
+    "positional": [
+     {
+      "placeholder": "project",
+      "param": "project",
+      "optional": false
+     },
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/interactions/{id}",
+    "base": 36,
+    "path": {
+     "project": {
+      "from": "positional",
+      "name": "project",
+      "encode": "component"
+     },
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ],
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badParameter",
+     "name": "project",
+     "pattern": "\\S",
+     "error": 0
+    },
+    {
+     "cause": "badParameter",
+     "name": "id",
+     "pattern": "\\S",
+     "error": 1
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.projects.locations.global.interactions",
+   "method": "POST",
+   "fullUrl": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/interactions",
+   "docsUrl": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api",
+   "pathParams": [
+    "project"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.projects.locations.global.interactions",
+   "callShape": {
+    "provider": "google",
+    "method": "POST",
+    "dotPath": "v1.projects.locations.global.interactions",
+    "positional": [
+     {
+      "placeholder": "project",
+      "param": "project",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "google/omni-1-2-flash-t2v",
+    "payload": {
+     "model": "gemini-omni-1.2-flash",
+     "input": [
+      {
+       "type": "user_input",
+       "content": [
+        {
+         "type": "text",
+         "text": "A red paper boat drifts slowly across a still pond."
+        }
+       ]
+      }
+     ],
+     "response_format": [
+      {
+       "type": "video",
+       "aspect_ratio": "16:9",
+       "delivery": "inline",
+       "duration": "3s",
+       "resolution": "360p"
+      }
+     ],
+     "store": false
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/interactions",
+    "base": 36,
+    "path": {
+     "project": {
+      "from": "positional",
+      "name": "project",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "api-revision",
+      "value": "2026-05-20",
+      "when": {
+       "path": [
+        "model"
+       ],
+       "prefix": "lyria-"
+      }
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badParameter",
+     "name": "project",
+     "pattern": "\\S",
+     "error": 0
+    },
+    {
+     "cause": "invalid",
+     "parses": true,
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.projects.locations.global.publishers.google.models.generateContent",
+   "method": "POST",
+   "fullUrl": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/google/models/{model}:generateContent",
+   "docsUrl": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent",
+   "pathParams": [
+    "project",
+    "model"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.projects.locations.global.publishers.google.models.generateContent",
+   "callShape": {
+    "provider": "google",
+    "method": "POST",
+    "dotPath": "v1.projects.locations.global.publishers.google.models.generateContent",
+    "positional": [
+     {
+      "placeholder": "project",
+      "param": "project",
+      "optional": false
+     },
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "google/gemini-3-8-flash-tts",
+    "payload": {
+     "contents": [
+      {
+       "role": "user",
+       "parts": [
+        {
+         "text": "Hello."
+        }
+       ]
+      }
+     ],
+     "generationConfig": {
+      "responseModalities": [
+       "AUDIO"
+      ],
+      "speechConfig": {
+       "voiceConfig": {
+        "voice": "Kore"
+       }
+      }
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/google/models/{model}:generateContent",
+    "base": 36,
+    "path": {
+     "project": {
+      "from": "positional",
+      "name": "project",
+      "encode": "component"
+     },
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-goog-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "parses": true,
+     "error": 2
+    },
+    {
+     "cause": "badParameter",
+     "name": "project",
+     "pattern": "\\S",
+     "error": 0
+    },
+    {
+     "cause": "badParameter",
+     "name": "model",
+     "pattern": "\\S",
+     "error": 3
+    },
+    {
+     "cause": "rejected",
+     "check": "assertValidGenerateContentModelRequest",
+     "given": [
+      {
+       "parameter": "model"
+      },
+      {
+       "field": []
+      }
+     ],
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.projects.locations.publishers.google.models.fetchPredictOperation",
+   "method": "POST",
+   "fullUrl": "https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:fetchPredictOperation",
+   "docsUrl": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text",
+   "pathParams": [
+    "project",
+    "location",
+    "model"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "followup",
+   "accessPath": "v1.projects.locations.publishers.google.models.fetchPredictOperation",
+   "callShape": {
+    "provider": "google",
+    "method": "POST",
+    "dotPath": "v1.projects.locations.publishers.google.models.fetchPredictOperation",
+    "positional": [
+     {
+      "placeholder": "project",
+      "param": "project",
+      "optional": false
+     },
+     {
+      "placeholder": "location",
+      "param": "location",
+      "optional": false
+     },
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [
+     "region"
+    ]
+   },
+   "example": {
+    "source": "google/veo-3-1-lite-t2v",
+    "payload": {
+     "operationName": "projects/apicity-youtube/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/5dafdd6e-f002-44c1-8625-213f47181ad3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://{host}/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:fetchPredictOperation",
+    "base": 17,
+    "path": {
+     "host": {
+      "from": "positional",
+      "name": "location",
+      "encode": "raw",
+      "map": {
+       "values": {
+        "global": "aiplatform.googleapis.com",
+        "us": "aiplatform.us.rep.googleapis.com",
+        "eu": "aiplatform.eu.rep.googleapis.com"
+       },
+       "other": "{value}-aiplatform.googleapis.com"
+      }
+     },
+     "project": {
+      "from": "positional",
+      "name": "project",
+      "encode": "component"
+     },
+     "location": {
+      "from": "positional",
+      "name": "location",
+      "encode": "component"
+     },
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-goog-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ],
+      "drops": [
+       "x-goog-api-key"
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badParameter",
+     "name": "project",
+     "pattern": "\\S",
+     "error": 0
+    },
+    {
+     "cause": "badParameter",
+     "name": "location",
+     "pattern": "^[a-z0-9-]+$",
+     "error": 5
+    },
+    {
+     "cause": "badParameter",
+     "name": "model",
+     "pattern": "\\S",
+     "error": 3
+    },
+    {
+     "cause": "invalid",
+     "parses": true,
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.projects.locations.publishers.google.models.generateContent",
+   "method": "POST",
+   "fullUrl": "https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:generateContent",
+   "docsUrl": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent",
+   "pathParams": [
+    "project",
+    "location",
+    "model"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.projects.locations.publishers.google.models.generateContent",
+   "callShape": {
+    "provider": "google",
+    "method": "POST",
+    "dotPath": "v1.projects.locations.publishers.google.models.generateContent",
+    "positional": [
+     {
+      "placeholder": "project",
+      "param": "project",
+      "optional": false
+     },
+     {
+      "placeholder": "location",
+      "param": "location",
+      "optional": false
+     },
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [
+     "region"
+    ]
+   },
+   "example": {
+    "source": "google/gemini-transcribe-1",
+    "payload": {
+     "contents": [
+      {
+       "role": "user",
+       "parts": [
+        {
+         "inlineData": {
+          "mimeType": "audio/wav",
+          "data": "<inline base64 data; 190510 bytes>"
+         }
+        }
+       ]
+      }
+     ],
+     "generationConfig": {
+      "audioTranscriptionConfig": {
+       "mode": "VERBATIM",
+       "wordTimestamp": true
+      }
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://{host}/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:generateContent",
+    "base": 17,
+    "path": {
+     "host": {
+      "from": "positional",
+      "name": "location",
+      "encode": "raw",
+      "map": {
+       "values": {
+        "global": "aiplatform.googleapis.com",
+        "us": "aiplatform.us.rep.googleapis.com",
+        "eu": "aiplatform.eu.rep.googleapis.com"
+       },
+       "other": "{value}-aiplatform.googleapis.com"
+      }
+     },
+     "project": {
+      "from": "positional",
+      "name": "project",
+      "encode": "component"
+     },
+     "location": {
+      "from": "positional",
+      "name": "location",
+      "encode": "component"
+     },
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-goog-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ],
+      "drops": [
+       "x-goog-api-key"
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badParameter",
+     "name": "project",
+     "pattern": "\\S",
+     "error": 0
+    },
+    {
+     "cause": "badParameter",
+     "name": "location",
+     "pattern": "^[a-z0-9-]+$",
+     "error": 5
+    },
+    {
+     "cause": "badParameter",
+     "name": "model",
+     "pattern": "\\S",
+     "error": 3
+    },
+    {
+     "cause": "invalid",
+     "parses": true,
+     "error": 2
+    },
+    {
+     "cause": "rejected",
+     "check": "assertValidGenerateContentModelRequest",
+     "given": [
+      {
+       "parameter": "model"
+      },
+      {
+       "field": []
+      }
+     ],
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.projects.locations.publishers.google.models.predictLongRunning",
+   "method": "POST",
+   "fullUrl": "https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:predictLongRunning",
+   "docsUrl": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text",
+   "pathParams": [
+    "project",
+    "location",
+    "model"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.projects.locations.publishers.google.models.predictLongRunning",
+   "callShape": {
+    "provider": "google",
+    "method": "POST",
+    "dotPath": "v1.projects.locations.publishers.google.models.predictLongRunning",
+    "positional": [
+     {
+      "placeholder": "project",
+      "param": "project",
+      "optional": false
+     },
+     {
+      "placeholder": "location",
+      "param": "location",
+      "optional": false
+     },
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [
+     "region"
+    ]
+   },
+   "example": {
+    "source": "google/veo-3-1-lite-t2v",
+    "payload": {
+     "instances": [
+      {
+       "prompt": "A red paper boat drifts slowly across a still pond."
+      }
+     ],
+     "parameters": {
+      "sampleCount": 1,
+      "durationSeconds": 4,
+      "aspectRatio": "16:9",
+      "resolution": "720p",
+      "generateAudio": false
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://{host}/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:predictLongRunning",
+    "base": 17,
+    "path": {
+     "host": {
+      "from": "positional",
+      "name": "location",
+      "encode": "raw",
+      "map": {
+       "values": {
+        "global": "aiplatform.googleapis.com",
+        "us": "aiplatform.us.rep.googleapis.com",
+        "eu": "aiplatform.eu.rep.googleapis.com"
+       },
+       "other": "{value}-aiplatform.googleapis.com"
+      }
+     },
+     "project": {
+      "from": "positional",
+      "name": "project",
+      "encode": "component"
+     },
+     "location": {
+      "from": "positional",
+      "name": "location",
+      "encode": "component"
+     },
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-goog-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ],
+      "drops": [
+       "x-goog-api-key"
+      ]
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "badParameter",
+     "name": "project",
+     "pattern": "\\S",
+     "error": 0
+    },
+    {
+     "cause": "badParameter",
+     "name": "location",
+     "pattern": "^[a-z0-9-]+$",
+     "error": 5
+    },
+    {
+     "cause": "badParameter",
+     "name": "model",
+     "pattern": "\\S",
+     "error": 3
+    },
+    {
+     "cause": "invalid",
+     "parses": true,
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.publishers.google.models.countTokens",
+   "method": "POST",
+   "fullUrl": "https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:countTokens",
+   "docsUrl": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/express-mode/rest/v1/publishers.models/countTokens",
+   "pathParams": [
+    "model"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.publishers.google.models.countTokens",
+   "callShape": {
+    "provider": "google",
+    "method": "POST",
+    "dotPath": "v1.publishers.google.models.countTokens",
+    "positional": [
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "google/count-tokens",
+    "payload": {
+     "contents": [
+      {
+       "role": "user",
+       "parts": [
+        {
+         "text": "Count the tokens in this short prompt."
+        }
+       ]
+      }
+     ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:countTokens",
+    "base": 36,
+    "path": {
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-goog-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1.publishers.google.models.generateContent",
+   "method": "POST",
+   "fullUrl": "https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:generateContent",
+   "docsUrl": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/express-mode/rest/v1/publishers.models/generateContent",
+   "pathParams": [
+    "model"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.publishers.google.models.generateContent",
+   "callShape": {
+    "provider": "google",
+    "method": "POST",
+    "dotPath": "v1.publishers.google.models.generateContent",
+    "positional": [
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "google/generate-content",
+    "payload": {
+     "contents": [
+      {
+       "role": "user",
+       "parts": [
+        {
+         "text": "Say hello in one short sentence."
+        }
+       ]
+      }
+     ],
+     "generationConfig": {
+      "temperature": 0,
+      "thinkingConfig": {
+       "thinkingBudget": 0
+      },
+      "maxOutputTokens": 32
+     }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:generateContent",
+    "base": 36,
+    "path": {
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     },
+     {
+      "name": "x-goog-api-key",
+      "value": "{credential}"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1internal.retrieveUserQuota",
+   "method": "POST",
+   "fullUrl": "https://cloudcode-pa.googleapis.com/v1internal:retrieveUserQuota",
+   "docsUrl": "https://cloud.google.com/gemini/docs/quotas",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1internal.retrieveUserQuota",
+   "example": {
+    "source": "google/antigravity-usage",
+    "payload": {},
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://cloudcode-pa.googleapis.com/v1internal:retrieveUserQuota",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "cloudCodeBaseURL",
+      "base": 35,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "google",
+   "dotPath": "v1internal.retrieveUserQuotaSummary",
+   "method": "POST",
+   "fullUrl": "https://cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary",
+   "docsUrl": "https://cloud.google.com/gemini/docs/quotas",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1internal.retrieveUserQuotaSummary",
+   "http": {
+    "method": "POST",
+    "url": "https://cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "oauthToken",
+      "headers": [
+       {
+        "name": "authorization",
+        "value": "Bearer {option}"
+       }
+      ]
+     },
+     {
+      "name": "cloudCodeBaseURL",
+      "base": 35,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "invalid",
+     "absentIsEmpty": true,
+     "parses": true,
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  }
+ ]
+}

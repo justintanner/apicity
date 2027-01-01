@@ -400,12 +400,18 @@ function gitEnv() {
 }
 
 function trackedFiles() {
-  // Raw Buffer, not a decoded string, so the NUL framing survives the pipe.
-  const stdout = execFileSync("git", ["ls-files", "-z"], {
-    cwd: root,
-    env: gitEnv(),
-    maxBuffer: 256 * 1024 * 1024,
-  });
+  // The Rust workspace has its own workflow. Keep its files out of both
+  // TypeScript inventories at discovery, including the ESLint config lookup.
+  // Keep the raw buffer so the NUL framing survives the pipe.
+  const stdout = execFileSync(
+    "git",
+    ["ls-files", "-z", "--", ":(exclude)rust/"],
+    {
+      cwd: root,
+      env: gitEnv(),
+      maxBuffer: 256 * 1024 * 1024,
+    }
+  );
   return {
     buffer: stdout,
     list: stdout.toString("utf8").split("\0").filter(Boolean),

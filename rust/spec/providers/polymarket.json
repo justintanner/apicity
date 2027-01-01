@@ -1,0 +1,5568 @@
+{
+ "provider": "polymarket",
+ "package": "@apicity/polymarket",
+ "factory": "createPolymarket",
+ "envVar": "",
+ "optionKey": "apiKey",
+ "extraEnvVars": [
+  "POLYMARKET_CLOB_API_KEY",
+  "POLYMARKET_CLOB_API_SECRET",
+  "POLYMARKET_CLOB_API_PASSPHRASE",
+  "POLYMARKET_ADDRESS",
+  "POLYMARKET_PRIVATE_KEY",
+  "POLYMARKET_FUNDER_ADDRESS"
+ ],
+ "settingsEnvVars": [
+  "POLYMARKET_SIGNATURE_TYPE"
+ ],
+ "credentialOptional": true,
+ "driver": "http",
+ "guardedHeaders": [
+  "POLY_ADDRESS",
+  "POLY_SIGNATURE",
+  "POLY_TIMESTAMP",
+  "POLY_API_KEY",
+  "POLY_PASSPHRASE",
+  "POLY_NONCE",
+  "Content-Type"
+ ],
+ "tree": [
+  {
+   "path": "get",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.clob",
+   "callable": false,
+   "children": 33
+  },
+  {
+   "path": "get.clob.auth",
+   "callable": false,
+   "children": 4
+  },
+  {
+   "path": "get.clob.auth.apiKeys",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.auth.deriveApiKey",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.auth.builderApiKey",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.auth.banStatus",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.clob.auth.banStatus.closedOnly",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.time",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.book",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.price",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.midpoint",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.spread",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.lastTradePrice",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.books",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.prices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.midpoints",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.lastTradesPrices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.tickSize",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.tickSizeByQuery",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.feeRate",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.feeRateByQuery",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.negRisk",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.negRiskByQuery",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.pricesHistory",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.markets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.samplingMarkets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.simplifiedMarkets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.samplingSimplifiedMarkets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.marketsByToken",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.clobMarkets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.marketLiveActivity",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rewards",
+   "callable": false,
+   "children": 5
+  },
+  {
+   "path": "get.clob.rewards.user",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rewards.userTotal",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rewards.userPercentages",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rewards.userMarkets",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rewards.markets",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.clob.rewards.markets.current",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rewards.markets.byCondition",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rewards.markets.multi",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.rebates",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.clob.rebates.current",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.builderTrades",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.data",
+   "callable": false,
+   "children": 3
+  },
+  {
+   "path": "get.clob.data.orders",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.data.order",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.data.trades",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.balanceAllowance",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.clob.balanceAllowance.update",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.notifications",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.orderScoring",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.clob.ordersScoring",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma",
+   "callable": false,
+   "children": 10
+  },
+  {
+   "path": "get.gamma.status",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.events",
+   "callable": true,
+   "children": 3
+  },
+  {
+   "path": "get.gamma.events.keyset",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.events.slug",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.events.tags",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.markets",
+   "callable": true,
+   "children": 3
+  },
+  {
+   "path": "get.gamma.markets.keyset",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.markets.slug",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.markets.tags",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.series",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.tags",
+   "callable": true,
+   "children": 2
+  },
+  {
+   "path": "get.gamma.tags.slug",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.tags.relatedTags",
+   "callable": true,
+   "children": 2
+  },
+  {
+   "path": "get.gamma.tags.relatedTags.slug",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.tags.relatedTags.tags",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.gamma.tags.relatedTags.tags.slug",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.comments",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.gamma.comments.byUser",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.search",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.sports",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.gamma.sports.marketTypes",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.teams",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.gamma.publicProfile",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data",
+   "callable": false,
+   "children": 14
+  },
+  {
+   "path": "get.data.health",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.accounting",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "get.data.accounting.snapshot",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.positions",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.data.positions.combos",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.value",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.holders",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.activity",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "get.data.activity.combos",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.trades",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.traded",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.oi",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.liveVolume",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.closedPositions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.marketPositions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.builders",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "get.data.builders.leaderboard",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.builders.volume",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "get.data.leaderboard",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.clob",
+   "callable": false,
+   "children": 14
+  },
+  {
+   "path": "post.clob.auth",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "post.clob.auth.apiKey",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.auth.builderApiKey",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.order",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.placeOrder",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.orders",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.books",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.prices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.midpoints",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.spreads",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.lastTradesPrices",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.batchPricesHistory",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.marketsLiveActivity",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.heartbeats",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.v1",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "post.clob.v1.heartbeats",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "post.clob.ordersScoring",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "put",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "put.clob",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "put.clob.balanceAllowance",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "delete.clob",
+   "callable": false,
+   "children": 6
+  },
+  {
+   "path": "delete.clob.auth",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "delete.clob.auth.apiKey",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.clob.auth.builderApiKey",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.clob.order",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.clob.orders",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.clob.cancelAll",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.clob.cancelMarketOrders",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "delete.clob.notifications",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "PolymarketError"
+  },
+  {
+   "name": "PolymarketError",
+   "invalid": {
+    "message": "Polymarket /time response was not a finite number: {text}",
+    "body": "text"
+   },
+   "notObject": {
+    "message": "Polymarket /time response was not a finite number: {text}",
+    "body": "text"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "PolymarketError",
+   "message": "Polymarket CLOB L1 headers are required for this endpoint",
+   "status": 401,
+   "body": null
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'token_id')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'token_id')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'token_ids')"
+  },
+  {
+   "name": "TypeError",
+   "message": "signal.addEventListener is not a function"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'ids')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'builder')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'market')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'q')"
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 30000,
+   "lost": {
+    "name": "PolymarketError",
+    "message": "Polymarket request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "late": {
+    "name": "PolymarketError",
+    "message": "Polymarket request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "failed": {
+    "name": "PolymarketError",
+    "body": null,
+    "message": "Polymarket API error: {status}"
+   },
+   "stopped": {
+    "name": "PolymarketError",
+    "message": "Polymarket request failed: {error}",
+    "status": 500,
+    "body": null
+   },
+   "cut": {
+    "name": "PolymarketError",
+    "message": "Polymarket request failed: {error}",
+    "status": 500,
+    "body": null
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.apiKey",
+   "method": "DELETE",
+   "fullUrl": "https://clob.polymarket.com/auth/api-key",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.clob.auth.apiKey",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "DELETE",
+    "dotPath": "clob.auth.apiKey",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.apiKey",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/auth/api-key",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.auth.apiKey",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "its driver also checks the request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.apiKeys",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/auth/api-keys",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.auth.apiKeys",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/auth/api-keys",
+    "headers": [
+     {
+      "name": "poly_address",
+      "path": [
+       "address"
+      ],
+      "always": true
+     },
+     {
+      "name": "poly_nonce",
+      "path": [
+       "nonce"
+      ],
+      "default": "0"
+     },
+     {
+      "name": "poly_signature",
+      "path": [
+       "signature"
+      ],
+      "always": true
+     },
+     {
+      "name": "poly_timestamp",
+      "path": [
+       "timestamp"
+      ],
+      "always": true
+     }
+    ],
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    }
+   ],
+   "nullIsAbsent": true,
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.banStatus.closedOnly",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/auth/ban-status/closed-only",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.auth.banStatus.closedOnly",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.auth.banStatus.closedOnly",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.builderApiKey",
+   "method": "DELETE",
+   "fullUrl": "https://clob.polymarket.com/auth/builder-api-key",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.clob.auth.builderApiKey",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "DELETE",
+    "dotPath": "clob.auth.builderApiKey",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.builderApiKey",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/auth/builder-api-key",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.auth.builderApiKey",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.auth.builderApiKey",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.builderApiKey",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/auth/builder-api-key",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.auth.builderApiKey",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "POST",
+    "dotPath": "clob.auth.builderApiKey",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.auth.deriveApiKey",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/auth/derive-api-key",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.auth.deriveApiKey",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/auth/derive-api-key",
+    "headers": [
+     {
+      "name": "poly_address",
+      "path": [
+       "address"
+      ],
+      "always": true
+     },
+     {
+      "name": "poly_nonce",
+      "path": [
+       "nonce"
+      ],
+      "default": "0"
+     },
+     {
+      "name": "poly_signature",
+      "path": [
+       "signature"
+      ],
+      "always": true
+     },
+     {
+      "name": "poly_timestamp",
+      "path": [
+       "timestamp"
+      ],
+      "always": true
+     }
+    ],
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    }
+   ],
+   "nullIsAbsent": true,
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.balanceAllowance",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/balance-allowance{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.balanceAllowance",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.balanceAllowance",
+   "method": "PUT",
+   "fullUrl": "https://clob.polymarket.com/balance-allowance{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "put.clob.balanceAllowance",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.balanceAllowance.update",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/balance-allowance/update{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.balanceAllowance.update",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.batchPricesHistory",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/batch-prices-history",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-batch-prices-history.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.batchPricesHistory",
+   "example": {
+    "source": "polymarket/clob-batch-prices-history",
+    "payload": {
+     "markets": [
+      "78433024518676680431174478322854148606578065650008220678402966840627347604025",
+      "50346565575310273995396997144874891836871065259829083228393044602519086496922"
+     ],
+     "interval": "1h"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://clob.polymarket.com/batch-prices-history",
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.book",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/book{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-order-book.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.book",
+   "example": {
+    "source": "polymarket/clob-book",
+    "payload": {
+     "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/book",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.books",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/books{query}",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.books",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "its driver also checks the request",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.books",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/books",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-order-books-request-body.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.books",
+   "example": {
+    "source": "polymarket/clob-books-batch",
+    "payload": [
+     {
+      "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+     },
+     {
+      "token_id": "50346565575310273995396997144874891836871065259829083228393044602519086496922"
+     }
+    ],
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://clob.polymarket.com/books",
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.builderTrades",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/builder/trades{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/get-builder-trades.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.builderTrades",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/builder/trades",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.cancelAll",
+   "method": "DELETE",
+   "fullUrl": "https://clob.polymarket.com/cancel-all",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/cancel-all-orders.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.clob.cancelAll",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "DELETE",
+    "dotPath": "clob.cancelAll",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.cancelMarketOrders",
+   "method": "DELETE",
+   "fullUrl": "https://clob.polymarket.com/cancel-market-orders",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/cancel-orders-for-a-market.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.clob.cancelMarketOrders",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.clobMarkets",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/clob-markets/{conditionId}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-clob-market-info.md",
+   "pathParams": [
+    "conditionId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.clobMarkets",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.clobMarkets",
+    "positional": [
+     {
+      "placeholder": "conditionId",
+      "param": "conditionId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/clob-markets/{conditionId}",
+    "path": {
+     "conditionId": {
+      "from": "positional",
+      "name": "conditionId",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.data.order",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/data/order/{orderID}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/get-single-order-by-id.md",
+   "pathParams": [
+    "orderID"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.data.order",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.data.order",
+    "positional": [
+     {
+      "placeholder": "orderID",
+      "param": "orderID",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.data.orders",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/data/orders{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/get-user-orders.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.data.orders",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.data.trades",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/data/trades{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/get-trades.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.data.trades",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.feeRate",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/fee-rate/{tokenId}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-fee-rate-by-path-parameter.md",
+   "pathParams": [
+    "tokenId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.feeRate",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.feeRate",
+    "positional": [
+     {
+      "placeholder": "tokenId",
+      "param": "tokenId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/fee-rate/{tokenId}",
+    "path": {
+     "tokenId": {
+      "from": "positional",
+      "name": "tokenId",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.feeRateByQuery",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/fee-rate{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-fee-rate.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.feeRateByQuery",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/fee-rate",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.heartbeats",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/heartbeats",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/send-heartbeat.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.heartbeats",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "POST",
+    "dotPath": "clob.heartbeats",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.lastTradePrice",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/last-trade-price{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-last-trade-price.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.lastTradePrice",
+   "example": {
+    "source": "polymarket/clob-last-trade-price",
+    "payload": {
+     "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/last-trade-price",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.lastTradesPrices",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/last-trades-prices{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-last-trade-prices-query-parameters.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.lastTradesPrices",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "its driver also checks the request",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.lastTradesPrices",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/last-trades-prices",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-last-trade-prices-request-body.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.lastTradesPrices",
+   "example": {
+    "source": "polymarket/clob-last-trades-prices-batch",
+    "payload": [
+     {
+      "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+     }
+    ],
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://clob.polymarket.com/last-trades-prices",
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.marketLiveActivity",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/markets/live-activity/{conditionId}",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [
+    "conditionId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.marketLiveActivity",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.marketLiveActivity",
+    "positional": [
+     {
+      "placeholder": "conditionId",
+      "param": "conditionId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/markets/live-activity/{conditionId}",
+    "path": {
+     "conditionId": {
+      "from": "positional",
+      "name": "conditionId",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.markets",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/markets{query}",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [
+    "conditionId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.markets",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.markets",
+    "positional": [
+     {
+      "placeholder": "conditionId",
+      "param": "conditionId",
+      "optional": true,
+      "alias": "paramsOrConditionIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/markets",
+    "append": [
+     {
+      "name": "conditionId",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "next_cursor",
+      "path": [
+       "next_cursor"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "next_cursor"
+       ]
+      }
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "strayRequest",
+     "name": "conditionId",
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.marketsByToken",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/markets-by-token/{tokenId}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-market-by-token.md",
+   "pathParams": [
+    "tokenId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.marketsByToken",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.marketsByToken",
+    "positional": [
+     {
+      "placeholder": "tokenId",
+      "param": "tokenId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/markets-by-token/{tokenId}",
+    "path": {
+     "tokenId": {
+      "from": "positional",
+      "name": "tokenId",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.marketsLiveActivity",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/markets/live-activity",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.marketsLiveActivity",
+   "http": {
+    "method": "POST",
+    "url": "https://clob.polymarket.com/markets/live-activity",
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.midpoint",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/midpoint{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/data/get-midpoint-price.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.midpoint",
+   "example": {
+    "source": "polymarket/clob-midpoint",
+    "payload": {
+     "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/midpoint",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.midpoints",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/midpoints{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-midpoint-prices-query-parameters.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.midpoints",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "its driver also checks the request",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.midpoints",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/midpoints",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-midpoint-prices-request-body.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.midpoints",
+   "example": {
+    "source": "polymarket/clob-midpoints-batch",
+    "payload": [
+     {
+      "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+     },
+     {
+      "token_id": "50346565575310273995396997144874891836871065259829083228393044602519086496922"
+     }
+    ],
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://clob.polymarket.com/midpoints",
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.negRisk",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/neg-risk/{tokenId}",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [
+    "tokenId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.negRisk",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.negRisk",
+    "positional": [
+     {
+      "placeholder": "tokenId",
+      "param": "tokenId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/neg-risk/{tokenId}",
+    "path": {
+     "tokenId": {
+      "from": "positional",
+      "name": "tokenId",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.negRiskByQuery",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/neg-risk{query}",
+   "docsUrl": "https://docs.polymarket.com/api-spec/clob-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.negRiskByQuery",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/neg-risk",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.notifications",
+   "method": "DELETE",
+   "fullUrl": "https://clob.polymarket.com/notifications{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.clob.notifications",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 5
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.notifications",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/notifications{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/authentication.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.notifications",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.order",
+   "method": "DELETE",
+   "fullUrl": "https://clob.polymarket.com/order",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/cancel-single-order.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.clob.order",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.order",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/order",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/post-a-new-order.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.order",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.orderScoring",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/order-scoring{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/get-order-scoring-status.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.orderScoring",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.orders",
+   "method": "DELETE",
+   "fullUrl": "https://clob.polymarket.com/orders",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/cancel-multiple-orders.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "delete.clob.orders",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.orders",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/orders",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/post-multiple-orders.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.orders",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.ordersScoring",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/orders-scoring{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/get-order-scoring-status.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.ordersScoring",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.ordersScoring",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/orders-scoring",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/get-order-scoring-status.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.ordersScoring",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.placeOrder",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/order",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/post-a-new-order.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.placeOrder",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "no probe landed",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 6
+    }
+   ]
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.price",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/price{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-market-price.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.price",
+   "example": {
+    "source": "polymarket/clob-price",
+    "payload": {
+     "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025",
+     "side": "BUY"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/price",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     },
+     {
+      "name": "side",
+      "path": [
+       "side"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.prices",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/prices{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-market-prices-query-parameters.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.prices",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "its driver also checks the request",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 3
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.prices",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/prices",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-market-prices-request-body.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.prices",
+   "example": {
+    "source": "polymarket/clob-prices-batch",
+    "payload": [
+     {
+      "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025",
+      "side": "BUY"
+     },
+     {
+      "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025",
+      "side": "SELL"
+     }
+    ],
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://clob.polymarket.com/prices",
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.pricesHistory",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/prices-history{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-prices-history.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.pricesHistory",
+   "example": {
+    "source": "polymarket/clob-prices-history-interval",
+    "payload": {
+     "market": "78433024518676680431174478322854148606578065650008220678402966840627347604025",
+     "interval": "1h"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "its driver also checks the request",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 7
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rebates.current",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rebates/current{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rebates/get-current-rebated-fees-for-a-maker.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rebates.current",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/rebates/current",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rewards.markets.byCondition",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rewards/markets/{conditionId}{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rewards/get-raw-rewards-for-a-specific-market.md",
+   "pathParams": [
+    "conditionId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rewards.markets.byCondition",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.rewards.markets.byCondition",
+    "positional": [
+     {
+      "placeholder": "conditionId",
+      "param": "conditionId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/rewards/markets/{conditionId}",
+    "path": {
+     "conditionId": {
+      "from": "positional",
+      "name": "conditionId",
+      "encode": "component"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rewards.markets.current",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rewards/markets/current{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rewards/get-current-active-rewards-configurations.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rewards.markets.current",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/rewards/markets/current",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rewards.markets.multi",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rewards/markets/multi{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rewards/get-multiple-markets-with-rewards.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rewards.markets.multi",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/rewards/markets/multi",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rewards.user",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rewards/user{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rewards/get-earnings-for-user-by-date.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rewards.user",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rewards.userMarkets",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rewards/user/markets{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rewards/get-user-earnings-and-markets-configuration.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rewards.userMarkets",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rewards.userPercentages",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rewards/user/percentages{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rewards/get-reward-percentages-for-user.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rewards.userPercentages",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.rewards.userTotal",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/rewards/user/total{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/rewards/get-total-earnings-for-user-by-date.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.rewards.userTotal",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "signed or option-dependent request",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.samplingMarkets",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/sampling-markets{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-sampling-markets.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.samplingMarkets",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/sampling-markets",
+    "query": [
+     {
+      "name": "next_cursor",
+      "path": [
+       "next_cursor"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "next_cursor"
+       ]
+      }
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.samplingSimplifiedMarkets",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/sampling-simplified-markets{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-sampling-simplified-markets.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.samplingSimplifiedMarkets",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/sampling-simplified-markets",
+    "query": [
+     {
+      "name": "next_cursor",
+      "path": [
+       "next_cursor"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "next_cursor"
+       ]
+      }
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.simplifiedMarkets",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/simplified-markets{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-simplified-markets.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.simplifiedMarkets",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/simplified-markets",
+    "query": [
+     {
+      "name": "next_cursor",
+      "path": [
+       "next_cursor"
+      ],
+      "array": "text",
+      "when": {
+       "path": [
+        "next_cursor"
+       ]
+      }
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.spread",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/spread{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-spread.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.spread",
+   "example": {
+    "source": "polymarket/clob-spread",
+    "payload": {
+     "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/spread",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.spreads",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/spreads",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-spreads.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.spreads",
+   "example": {
+    "source": "polymarket/clob-spreads-batch",
+    "payload": [
+     {
+      "token_id": "78433024518676680431174478322854148606578065650008220678402966840627347604025"
+     },
+     {
+      "token_id": "50346565575310273995396997144874891836871065259829083228393044602519086496922"
+     }
+    ],
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://clob.polymarket.com/spreads",
+    "headers": [
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.tickSize",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/tick-size/{tokenId}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-tick-size-by-path-parameter.md",
+   "pathParams": [
+    "tokenId"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.tickSize",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.tickSize",
+    "positional": [
+     {
+      "placeholder": "tokenId",
+      "param": "tokenId",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/tick-size/{tokenId}",
+    "path": {
+     "tokenId": {
+      "from": "positional",
+      "name": "tokenId",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.tickSizeByQuery",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/tick-size{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/market-data/get-tick-size.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.tickSizeByQuery",
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/tick-size",
+    "query": [
+     {
+      "name": "token_id",
+      "path": [
+       "token_id"
+      ],
+      "array": "text",
+      "always": true
+     }
+    ],
+    "queryEncode": "component",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 1
+    },
+    {
+     "cause": "nullRequest",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.time",
+   "method": "GET",
+   "fullUrl": "https://clob.polymarket.com/time",
+   "docsUrl": "https://docs.polymarket.com/api-reference/data/get-server-time.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.clob.time",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "clob.time",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://clob.polymarket.com/time",
+    "options": [
+     {
+      "name": "clobBaseURL",
+      "base": 27,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-time",
+    "errors": 1
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "clob.v1.heartbeats",
+   "method": "POST",
+   "fullUrl": "https://clob.polymarket.com/v1/heartbeats",
+   "docsUrl": "https://docs.polymarket.com/api-reference/trade/send-heartbeat.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "post.clob.v1.heartbeats",
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "verification failed",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.accounting.snapshot",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/v1/accounting/snapshot{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/misc/download-an-accounting-snapshot-zip-of-csvs.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.accounting.snapshot",
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/v1/accounting/snapshot",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "bytes",
+    "as": "ArrayBuffer",
+    "reader": "polymarket-bytes",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.activity",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/activity{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-user-activity.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.activity",
+   "example": {
+    "source": "polymarket/data-activity",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e",
+     "limit": 3
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/activity",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.activity.combos",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/v1/activity/combos{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-user-combo-activity.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.activity.combos",
+   "example": {
+    "source": "polymarket/data-combo-activity",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e",
+     "limit": 1
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/v1/activity/combos",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.builders.leaderboard",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/v1/builders/leaderboard{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/builders/get-aggregated-builder-leaderboard.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.builders.leaderboard",
+   "example": {
+    "source": "polymarket/data-builders-leaderboard",
+    "payload": {
+     "timePeriod": "DAY",
+     "limit": 1
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/v1/builders/leaderboard",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.builders.volume",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/v1/builders/volume{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/builders/get-daily-builder-volume-time-series.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.builders.volume",
+   "example": {
+    "source": "polymarket/data-builders-volume",
+    "payload": {
+     "timePeriod": "DAY"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/v1/builders/volume",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.closedPositions",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/closed-positions{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-closed-positions-for-a-user.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.closedPositions",
+   "example": {
+    "source": "polymarket/data-closed-positions",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e",
+     "limit": 1
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/closed-positions",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.health",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/",
+   "docsUrl": "https://docs.polymarket.com/api-spec/data-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.health",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "data.health",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/",
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.holders",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/holders{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-top-holders-for-markets.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.holders",
+   "example": {
+    "source": "polymarket/data-holders",
+    "payload": {
+     "market": "0x384e2707bbb95da4bfa6f330fe7d5ccbec1c0a85e20be900cbf599987588e1a4",
+     "limit": 3
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/holders",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.leaderboard",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/v1/leaderboard{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-trader-leaderboard-rankings.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.leaderboard",
+   "example": {
+    "source": "polymarket/data-leaderboard",
+    "payload": {
+     "timePeriod": "DAY",
+     "limit": 1
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/v1/leaderboard",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.liveVolume",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/live-volume{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/misc/get-live-volume-for-an-event.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.liveVolume",
+   "example": {
+    "source": "polymarket/data-live-volume",
+    "payload": {
+     "id": 16167
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/live-volume",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.marketPositions",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/v1/market-positions{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-positions-for-a-market.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.marketPositions",
+   "example": {
+    "source": "polymarket/data-market-positions",
+    "payload": {
+     "market": "0x384e2707bbb95da4bfa6f330fe7d5ccbec1c0a85e20be900cbf599987588e1a4",
+     "limit": 1
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/v1/market-positions",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.oi",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/oi{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/misc/get-open-interest.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.oi",
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/oi",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.positions",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/positions{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-current-positions-for-a-user.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.positions",
+   "example": {
+    "source": "polymarket/data-positions",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e",
+     "limit": 2
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/positions",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.positions.combos",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/v1/positions/combos{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-user-combo-positions.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.positions.combos",
+   "example": {
+    "source": "polymarket/data-combo-positions",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e",
+     "limit": 1
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/v1/positions/combos",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.traded",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/traded{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/misc/get-total-markets-a-user-has-traded.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.traded",
+   "example": {
+    "source": "polymarket/data-traded",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/traded",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.trades",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/trades{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-trades-for-a-user-or-markets.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.trades",
+   "example": {
+    "source": "polymarket/data-trades",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e",
+     "limit": 3
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/trades",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "data.value",
+   "method": "GET",
+   "fullUrl": "https://data-api.polymarket.com/value{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/core/get-total-value-of-a-users-positions.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.data.value",
+   "example": {
+    "source": "polymarket/data-value",
+    "payload": {
+     "user": "0xf9ac4c4ef54ee6010a28299ec1d616b63bf7806e"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://data-api.polymarket.com/value",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "csv"
+    },
+    "options": [
+     {
+      "name": "dataBaseURL",
+      "base": 31,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.comments",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/comments{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/comments/list-comments.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.comments",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.comments",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "paramsOrIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "polymarket/gamma-comments-list",
+    "payload": {
+     "parent_entity_type": "Event",
+     "parent_entity_id": 16167,
+     "limit": 2
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/comments",
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "parent_entity_type",
+      "path": [
+       "parent_entity_type"
+      ],
+      "array": "text",
+      "always": true,
+      "when": {
+       "path": []
+      }
+     },
+     {
+      "name": "parent_entity_id",
+      "path": [
+       "parent_entity_id"
+      ],
+      "array": "text",
+      "always": true,
+      "when": {
+       "path": []
+      }
+     },
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "offset",
+      "path": [
+       "offset"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "order",
+      "path": [
+       "order"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "ascending",
+      "path": [
+       "ascending"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "get_positions",
+      "path": [
+       "get_positions"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "holders_only",
+      "path": [
+       "holders_only"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "strayRequest",
+     "name": "id",
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.comments.byUser",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/comments/user_address/{address}{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/comments/get-comments-by-user-address.md",
+   "pathParams": [
+    "address"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.comments.byUser",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.comments.byUser",
+    "positional": [
+     {
+      "placeholder": "address",
+      "param": "address",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/comments/user_address/{address}",
+    "path": {
+     "address": {
+      "from": "positional",
+      "name": "address",
+      "encode": "component"
+     }
+    },
+    "query": [
+     {
+      "name": "limit",
+      "path": [
+       "limit"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     },
+     {
+      "name": "offset",
+      "path": [
+       "offset"
+      ],
+      "sendsNull": true,
+      "array": "text"
+     }
+    ],
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.events",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/events{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/events/list-events.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.events",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.events",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "paramsOrIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "polymarket/gamma-events-list",
+    "payload": {
+     "limit": 2,
+     "closed": false
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/events",
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "after_cursor",
+      "path": [
+       "next_cursor"
+      ]
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "id",
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "strayRequest",
+     "name": "id",
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.events.keyset",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/events/keyset{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/events/list-events-keyset-pagination.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.events.keyset",
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/events/keyset",
+    "rename": [
+     {
+      "field": "next_cursor",
+      "to": "after_cursor"
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.events.slug",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/events/slug/{slug}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/events/get-event-by-slug.md",
+   "pathParams": [
+    "slug"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.events.slug",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.events.slug",
+    "positional": [
+     {
+      "placeholder": "slug",
+      "param": "slug",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/events/slug/{slug}",
+    "path": {
+     "slug": {
+      "from": "positional",
+      "name": "slug",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.events.tags",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/events/{id}/tags",
+   "docsUrl": "https://docs.polymarket.com/api-reference/events/get-event-tags.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.events.tags",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.events.tags",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/events/{id}/tags",
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.markets",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/markets{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/list-markets.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.markets",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.markets",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "paramsOrIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "polymarket/gamma-markets-list",
+    "payload": {
+     "limit": 2,
+     "closed": false
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/markets",
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "after_cursor",
+      "path": [
+       "next_cursor"
+      ]
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "id",
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "strayRequest",
+     "name": "id",
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.markets.keyset",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/markets/keyset{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/list-markets-keyset-pagination.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.markets.keyset",
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/markets/keyset",
+    "rename": [
+     {
+      "field": "next_cursor",
+      "to": "after_cursor"
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.markets.slug",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/markets/slug/{slug}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-market-by-slug.md",
+   "pathParams": [
+    "slug"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.markets.slug",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.markets.slug",
+    "positional": [
+     {
+      "placeholder": "slug",
+      "param": "slug",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/markets/slug/{slug}",
+    "path": {
+     "slug": {
+      "from": "positional",
+      "name": "slug",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.markets.tags",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/markets/{id}/tags",
+   "docsUrl": "https://docs.polymarket.com/api-reference/markets/get-market-tags-by-id.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.markets.tags",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.markets.tags",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/markets/{id}/tags",
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.publicProfile",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/public-profile{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/profiles/get-public-profile-by-wallet-address.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.publicProfile",
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/public-profile",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.search",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/public-search{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/search/search-markets-events-and-profiles.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.search",
+   "example": {
+    "source": "polymarket/gamma-search",
+    "payload": {
+     "q": "trump",
+     "limit_per_type": 2
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": null,
+   "transport": "polymarket",
+   "unbound": "its driver also checks the request",
+   "refuses": [
+    {
+     "cause": "nullRequest",
+     "error": 8
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.series",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/series{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/series/list-series.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.series",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.series",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "paramsOrIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "polymarket/gamma-series-list",
+    "payload": {
+     "limit": 1
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/series",
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "after_cursor",
+      "path": [
+       "next_cursor"
+      ]
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "id",
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "strayRequest",
+     "name": "id",
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.sports",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/sports",
+   "docsUrl": "https://docs.polymarket.com/api-reference/sports/get-sports-metadata-information.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.sports",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.sports",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/sports",
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.sports.marketTypes",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/sports/market-types",
+   "docsUrl": "https://docs.polymarket.com/api-reference/sports/get-valid-sports-market-types.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.sports.marketTypes",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.sports.marketTypes",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/sports/market-types",
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.status",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/status",
+   "docsUrl": "https://docs.polymarket.com/api-spec/gamma-openapi.yaml",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.status",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.status",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/status",
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.tags",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/tags{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/tags/list-tags.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.tags",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.tags",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": true,
+      "alias": "paramsOrIdOrSignal"
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "polymarket/gamma-tags-list",
+    "payload": {
+     "limit": 2
+    },
+    "tier": "cheap",
+    "runByDefault": true
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/tags",
+    "append": [
+     {
+      "name": "id",
+      "encode": "component"
+     }
+    ],
+    "query": [
+     {
+      "name": "after_cursor",
+      "path": [
+       "next_cursor"
+      ]
+     }
+    ],
+    "queryRest": {
+     "from": [],
+     "without": "id",
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "strayRequest",
+     "name": "id",
+     "error": 4
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.tags.relatedTags",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/tags/{id}/related-tags{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/tags/get-related-tags-relationships-by-tag-id.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.tags.relatedTags",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.tags.relatedTags",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/tags/{id}/related-tags",
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.tags.relatedTags.slug",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/tags/slug/{slug}/related-tags{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/tags/get-related-tags-relationships-by-tag-slug.md",
+   "pathParams": [
+    "slug"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.tags.relatedTags.slug",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.tags.relatedTags.slug",
+    "positional": [
+     {
+      "placeholder": "slug",
+      "param": "slug",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/tags/slug/{slug}/related-tags",
+    "path": {
+     "slug": {
+      "from": "positional",
+      "name": "slug",
+      "encode": "component"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.tags.relatedTags.tags",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/tags/{id}/related-tags/tags{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/tags/get-tags-related-to-a-tag-id.md",
+   "pathParams": [
+    "id"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.tags.relatedTags.tags",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.tags.relatedTags.tags",
+    "positional": [
+     {
+      "placeholder": "id",
+      "param": "id",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/tags/{id}/related-tags/tags",
+    "path": {
+     "id": {
+      "from": "positional",
+      "name": "id",
+      "encode": "component"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.tags.relatedTags.tags.slug",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/tags/slug/{slug}/related-tags/tags{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/tags/get-tags-related-to-a-tag-slug.md",
+   "pathParams": [
+    "slug"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.tags.relatedTags.tags.slug",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.tags.relatedTags.tags.slug",
+    "positional": [
+     {
+      "placeholder": "slug",
+      "param": "slug",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/tags/slug/{slug}/related-tags/tags",
+    "path": {
+     "slug": {
+      "from": "positional",
+      "name": "slug",
+      "encode": "component"
+     }
+    },
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.tags.slug",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/tags/slug/{slug}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/tags/get-tag-by-slug.md",
+   "pathParams": [
+    "slug"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.tags.slug",
+   "callShape": {
+    "provider": "polymarket",
+    "method": "GET",
+    "dotPath": "gamma.tags.slug",
+    "positional": [
+     {
+      "placeholder": "slug",
+      "param": "slug",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/tags/slug/{slug}",
+    "path": {
+     "slug": {
+      "from": "positional",
+      "name": "slug",
+      "encode": "component"
+     }
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "polymarket",
+   "dotPath": "gamma.teams",
+   "method": "GET",
+   "fullUrl": "https://gamma-api.polymarket.com/teams{query}",
+   "docsUrl": "https://docs.polymarket.com/api-reference/sports/list-teams.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "get.gamma.teams",
+   "http": {
+    "method": "GET",
+    "url": "https://gamma-api.polymarket.com/teams",
+    "queryRest": {
+     "from": [],
+     "position": "start",
+     "array": "repeat"
+    },
+    "options": [
+     {
+      "name": "gammaBaseURL",
+      "base": 32,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "reader": "polymarket-answer",
+    "errors": 0
+   }
+  }
+ ]
+}

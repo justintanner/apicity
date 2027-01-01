@@ -1,0 +1,3254 @@
+{
+ "provider": "flow2api",
+ "package": "@apicity/flow2api",
+ "factory": "createFlow2Api",
+ "envVar": "FLOW2API_API_KEY",
+ "optionKey": "apiKey",
+ "extraEnvVars": [],
+ "settingsEnvVars": [
+  "FLOW2API_BASE_URL"
+ ],
+ "credentialOptional": false,
+ "driver": "http",
+ "hidesKey": "every",
+ "guardedHeaders": [
+  "Authorization",
+  "Accept-Language",
+  "Content-Type"
+ ],
+ "readsEnv": true,
+ "tree": [
+  {
+   "path": "v1",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "v1.models",
+   "callable": true,
+   "children": 1
+  },
+  {
+   "path": "v1.models.aliases",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1.chat",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1.chat.completions",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1beta",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "v1beta.models",
+   "callable": true,
+   "children": 3
+  },
+  {
+   "path": "v1beta.models.retrieve",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1beta.models.generateContent",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "v1beta.models.streamGenerateContent",
+   "callable": true,
+   "children": 0
+  }
+ ],
+ "code": {
+  "functions": [
+   {
+    "names": {
+     "Flow2ApiError": [
+      "i",
+      "#1"
+     ],
+     "choiceOf": [
+      "i",
+      "#2"
+     ],
+     "errorText": [
+      "i",
+      "#3"
+     ],
+     "orText": [
+      "i",
+      "#5"
+     ],
+     "unknownModelKeyHint": [
+      "i",
+      "#6"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ],
+            [
+             "k",
+             "text",
+             [
+              "i",
+              "text"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orText"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "choice"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "choiceOf"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "input"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "Flow2ApiError"
+         ],
+         [
+          [
+           "t",
+           "Flow2API error ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ": "
+            ],
+            [
+             [
+              "()",
+              [
+               "i",
+               "errorText"
+              ],
+              [
+               [
+                "i",
+                "body"
+               ],
+               [
+                "i",
+                "text"
+               ]
+              ]
+             ],
+             ""
+            ]
+           ]
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "?:",
+           [
+            "&&",
+            [
+             "i",
+             "choice"
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "text"
+              ],
+              "includes"
+             ],
+             [
+              "UNKNOWN_MODEL_KEY"
+             ]
+            ]
+           ],
+           [
+            "()",
+            [
+             "i",
+             "unknownModelKeyHint"
+            ],
+            [
+             [
+              "i",
+              "choice"
+             ]
+            ]
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "message"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "status"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "body"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "hint"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "p",
+         "message",
+         [
+          "?:",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "message"
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ],
+          "",
+          [
+           "t",
+           "",
+           [
+            [
+             [
+              "i",
+              "message"
+             ],
+             ""
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "p",
+         "status",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        [
+         "p",
+         "body",
+         [
+          "i",
+          "body"
+         ]
+        ],
+        [
+         "p",
+         "hint",
+         [
+          "i",
+          "hint"
+         ]
+        ],
+        [
+         "p",
+         "name",
+         "Flow2ApiError"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "i",
+       "body"
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "isFlow2ApiErrorBody": [
+      "i",
+      "#4"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "parsed"
+       ],
+       null
+      ],
+      [
+       "e",
+       [
+        "i",
+        "raw"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "!",
+         [
+          "()",
+          [
+           "i",
+           "isFlow2ApiErrorBody"
+          ],
+          [
+           [
+            "i",
+            "parsed"
+           ]
+          ]
+         ]
+        ],
+        [
+         "ret",
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "raw"
+           ],
+           "slice"
+          ],
+          [
+           0,
+           200
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "detail",
+             [
+              "i",
+              "detail"
+             ],
+             null
+            ],
+            [
+             "k",
+             "error",
+             [
+              "i",
+              "error"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "parsed"
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "===",
+         [
+          "typeof",
+          [
+           "i",
+           "detail"
+          ]
+         ],
+         "string"
+        ],
+        [
+         "ret",
+         [
+          "i",
+          "detail"
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "()",
+         [
+          ".",
+          [
+           "i",
+           "Array"
+          ],
+          "isArray"
+         ],
+         [
+          [
+           "i",
+           "detail"
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "()",
+            [
+             ".",
+             [
+              "()",
+              [
+               ".",
+               [
+                "i",
+                "detail"
+               ],
+               "map"
+              ],
+              [
+               [
+                "f",
+                [
+                 [
+                  "e",
+                  [
+                   "i",
+                   "issue"
+                  ],
+                  null
+                 ]
+                ],
+                [
+                 "blk",
+                 [
+                  [
+                   "if",
+                   [
+                    "||",
+                    [
+                     "bin",
+                     "===",
+                     [
+                      "i",
+                      "issue"
+                     ],
+                     [
+                      "null"
+                     ]
+                    ],
+                    [
+                     "bin",
+                     "!==",
+                     [
+                      "typeof",
+                      [
+                       "i",
+                       "issue"
+                      ]
+                     ],
+                     "object"
+                    ]
+                   ],
+                   [
+                    "ret",
+                    [
+                     "()",
+                     [
+                      "i",
+                      "String"
+                     ],
+                     [
+                      [
+                       "i",
+                       "issue"
+                      ]
+                     ]
+                    ]
+                   ],
+                   null
+                  ],
+                  [
+                   "var",
+                   [
+                    [
+                     [
+                      "po",
+                      [
+                       [
+                        "k",
+                        "loc",
+                        [
+                         "i",
+                         "loc"
+                        ],
+                        null
+                       ],
+                       [
+                        "k",
+                        "msg",
+                        [
+                         "i",
+                         "msg"
+                        ],
+                        null
+                       ]
+                      ]
+                     ],
+                     [
+                      "i",
+                      "issue"
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "var",
+                   [
+                    [
+                     [
+                      "i",
+                      "where"
+                     ],
+                     [
+                      "?:",
+                      [
+                       "()",
+                       [
+                        ".",
+                        [
+                         "i",
+                         "Array"
+                        ],
+                        "isArray"
+                       ],
+                       [
+                        [
+                         "i",
+                         "loc"
+                        ]
+                       ]
+                      ],
+                      [
+                       "()",
+                       [
+                        ".",
+                        [
+                         "i",
+                         "loc"
+                        ],
+                        "join"
+                       ],
+                       [
+                        "."
+                       ]
+                      ],
+                      ""
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "ret",
+                   [
+                    "?:",
+                    [
+                     "i",
+                     "where"
+                    ],
+                    [
+                     "t",
+                     "",
+                     [
+                      [
+                       [
+                        "i",
+                        "where"
+                       ],
+                       ": "
+                      ],
+                      [
+                       [
+                        "()",
+                        [
+                         "i",
+                         "String"
+                        ],
+                        [
+                         [
+                          "i",
+                          "msg"
+                         ]
+                        ]
+                       ],
+                       ""
+                      ]
+                     ]
+                    ],
+                    [
+                     "()",
+                     [
+                      "i",
+                      "String"
+                     ],
+                     [
+                      [
+                       "i",
+                       "msg"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ],
+             "join"
+            ],
+            [
+             "; "
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "?:",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "?.",
+            [
+             "i",
+             "error"
+            ],
+            "message"
+           ]
+          ],
+          "string"
+         ],
+         [
+          ".",
+          [
+           "i",
+           "error"
+          ],
+          "message"
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "raw"
+           ],
+           "slice"
+          ],
+          [
+           0,
+           200
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "||",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "value"
+           ],
+           [
+            "null"
+           ]
+          ],
+          [
+           "bin",
+           "!==",
+           [
+            "typeof",
+            [
+             "i",
+             "value"
+            ]
+           ],
+           "object"
+          ]
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "Array"
+           ],
+           "isArray"
+          ],
+          [
+           [
+            "i",
+            "value"
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           false
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "detail",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "||",
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "value"
+               ],
+               "detail"
+              ]
+             ],
+             "string"
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "Array"
+              ],
+              "isArray"
+             ],
+             [
+              [
+               ".",
+               [
+                "i",
+                "value"
+               ],
+               "detail"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "error",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "error"
+             ],
+             [
+              ".",
+              [
+               "i",
+               "value"
+              ],
+              "error"
+             ]
+            ]
+           ]
+          ],
+          [
+           "ret",
+           [
+            "&&",
+            [
+             "&&",
+             [
+              "&&",
+              [
+               "bin",
+               "!==",
+               [
+                "i",
+                "error"
+               ],
+               [
+                "null"
+               ]
+              ],
+              [
+               "bin",
+               "===",
+               [
+                "typeof",
+                [
+                 "i",
+                 "error"
+                ]
+               ],
+               "object"
+              ]
+             ],
+             [
+              "bin",
+              "in",
+              "message",
+              [
+               "i",
+               "error"
+              ]
+             ]
+            ],
+            [
+             "bin",
+             "===",
+             [
+              "typeof",
+              [
+               ".",
+               [
+                "i",
+                "error"
+               ],
+               "message"
+              ]
+             ],
+             "string"
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        false
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "isJson",
+          [
+           "i",
+           "isJson"
+          ],
+          null
+         ],
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "text",
+          [
+           "i",
+           "text"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "i",
+        "isJson"
+       ],
+       [
+        "i",
+        "body"
+       ],
+       [
+        "i",
+        "text"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "model",
+          [
+           "i",
+           "model"
+          ],
+          null
+         ],
+         [
+          "k",
+          "generationConfig",
+          [
+           "i",
+           "config"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "image"
+          ],
+          [
+           "?.",
+           [
+            "i",
+            "config"
+           ],
+           "imageConfig"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "aspectRatio"
+          ],
+          [
+           "??",
+           [
+            "?.",
+            [
+             "i",
+             "image"
+            ],
+            "aspectRatio"
+           ],
+           [
+            "?.",
+            [
+             "i",
+             "config"
+            ],
+            "aspectRatio"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "seconds"
+          ],
+          [
+           "?.",
+           [
+            "?.",
+            [
+             "i",
+             "config"
+            ],
+            "videoConfig"
+           ],
+           "durationSeconds"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "asked"
+          ],
+          [
+           "()",
+           [
+            ".",
+            [
+             "a",
+             [
+              [
+               "t",
+               "model ",
+               [
+                [
+                 [
+                  "i",
+                  "model"
+                 ],
+                 ""
+                ]
+               ]
+              ],
+              [
+               "t",
+               "thinkingLevel ",
+               [
+                [
+                 [
+                  "??",
+                  [
+                   "?.",
+                   [
+                    "?.",
+                    [
+                     "i",
+                     "config"
+                    ],
+                    "thinkingConfig"
+                   ],
+                   "thinkingLevel"
+                  ],
+                  "unset"
+                 ],
+                 ""
+                ]
+               ]
+              ],
+              [
+               "t",
+               "imageSize ",
+               [
+                [
+                 [
+                  "??",
+                  [
+                   "??",
+                   [
+                    "?.",
+                    [
+                     "i",
+                     "image"
+                    ],
+                    "imageSize"
+                   ],
+                   [
+                    "?.",
+                    [
+                     "i",
+                     "config"
+                    ],
+                    "imageSize"
+                   ]
+                  ],
+                  "unset"
+                 ],
+                 ""
+                ]
+               ]
+              ],
+              [
+               "...",
+               [
+                "?:",
+                [
+                 "i",
+                 "aspectRatio"
+                ],
+                [
+                 "a",
+                 [
+                  [
+                   "t",
+                   "aspectRatio ",
+                   [
+                    [
+                     [
+                      "i",
+                      "aspectRatio"
+                     ],
+                     ""
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "a",
+                 []
+                ]
+               ]
+              ],
+              [
+               "...",
+               [
+                "?:",
+                [
+                 "i",
+                 "seconds"
+                ],
+                [
+                 "a",
+                 [
+                  [
+                   "t",
+                   "durationSeconds ",
+                   [
+                    [
+                     [
+                      "i",
+                      "seconds"
+                     ],
+                     ""
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "a",
+                 []
+                ]
+               ]
+              ]
+             ]
+            ],
+            "join"
+           ],
+           [
+            ", "
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "bin",
+         "+",
+         [
+          "bin",
+          "+",
+          [
+           "t",
+           "Google Flow does not know the model key the server picked for ",
+           [
+            [
+             [
+              "i",
+              "asked"
+             ],
+             ". "
+            ]
+           ]
+          ],
+          "Change one of these before trying again (thinkingLevel first, if set): "
+         ],
+         "every try spends a captcha solve."
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "eventStatus": [
+      "i",
+      "#8"
+     ],
+     "isFlow2ApiErrorBody": [
+      "i",
+      "#4"
+     ],
+     "made": [
+      "i",
+      "#0"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "()",
+        [
+         "i",
+         "isFlow2ApiErrorBody"
+        ],
+        [
+         [
+          ".",
+          [
+           "i",
+           "answer"
+          ],
+          "body"
+         ]
+        ]
+       ],
+       [
+        "()",
+        [
+         "i",
+         "made"
+        ],
+        [
+         [
+          "o",
+          [
+           [
+            "s",
+            [
+             "i",
+             "answer"
+            ]
+           ],
+           [
+            "p",
+            "status",
+            [
+             "()",
+             [
+              "i",
+              "eventStatus"
+             ],
+             [
+              [
+               ".",
+               [
+                "i",
+                "answer"
+               ],
+               "body"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "i",
+        "undefined"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "event"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "error"
+          ],
+          [
+           ".",
+           [
+            "i",
+            "event"
+           ],
+           "error"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "status"
+          ],
+          [
+           "?.",
+           [
+            "i",
+            "error"
+           ],
+           "status_code"
+          ]
+         ]
+        ]
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "===",
+         [
+          "typeof",
+          [
+           "i",
+           "status"
+          ]
+         ],
+         "number"
+        ],
+        [
+         "ret",
+         [
+          "i",
+          "status"
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "&&",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "i",
+            "status"
+           ]
+          ],
+          "string"
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "re",
+            "^\\d+$",
+            ""
+           ],
+           "test"
+          ],
+          [
+           [
+            "i",
+            "status"
+           ]
+          ]
+         ]
+        ],
+        [
+         "ret",
+         [
+          "()",
+          [
+           "i",
+           "Number"
+          ],
+          [
+           [
+            "i",
+            "status"
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "?:",
+         [
+          "bin",
+          "===",
+          [
+           "typeof",
+           [
+            "?.",
+            [
+             "i",
+             "error"
+            ],
+            "code"
+           ]
+          ],
+          "number"
+         ],
+         [
+          ".",
+          [
+           "i",
+           "error"
+          ],
+          "code"
+         ],
+         500
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "Flow2ApiError": [
+      "i",
+      "#1"
+     ],
+     "choiceOf": [
+      "i",
+      "#10"
+     ],
+     "errorText": [
+      "i",
+      "#3"
+     ],
+     "orText": [
+      "i",
+      "#5"
+     ],
+     "unknownModelKeyHint": [
+      "i",
+      "#6"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ],
+            [
+             "k",
+             "text",
+             [
+              "i",
+              "text"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orText"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "choice"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "choiceOf"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "input"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "Flow2ApiError"
+         ],
+         [
+          [
+           "t",
+           "Flow2API error ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ": "
+            ],
+            [
+             [
+              "()",
+              [
+               "i",
+               "errorText"
+              ],
+              [
+               [
+                "i",
+                "body"
+               ],
+               [
+                "i",
+                "text"
+               ]
+              ]
+             ],
+             ""
+            ]
+           ]
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "?:",
+           [
+            "&&",
+            [
+             "i",
+             "choice"
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "text"
+              ],
+              "includes"
+             ],
+             [
+              "UNKNOWN_MODEL_KEY"
+             ]
+            ]
+           ],
+           [
+            "()",
+            [
+             "i",
+             "unknownModelKeyHint"
+            ],
+            [
+             [
+              "i",
+              "choice"
+             ]
+            ]
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "po",
+        [
+         [
+          "k",
+          "body",
+          [
+           "i",
+           "body"
+          ],
+          null
+         ],
+         [
+          "k",
+          "positional",
+          [
+           "i",
+           "positional"
+          ],
+          null
+         ]
+        ]
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "o",
+       [
+        [
+         "s",
+         [
+          "i",
+          "body"
+         ]
+        ],
+        [
+         "p",
+         "model",
+         [
+          ".",
+          [
+           "i",
+           "positional"
+          ],
+          "model"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "eventStatus": [
+      "i",
+      "#8"
+     ],
+     "isFlow2ApiErrorBody": [
+      "i",
+      "#4"
+     ],
+     "made": [
+      "i",
+      "#9"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "e",
+      [
+       "?:",
+       [
+        "()",
+        [
+         "i",
+         "isFlow2ApiErrorBody"
+        ],
+        [
+         [
+          ".",
+          [
+           "i",
+           "answer"
+          ],
+          "body"
+         ]
+        ]
+       ],
+       [
+        "()",
+        [
+         "i",
+         "made"
+        ],
+        [
+         [
+          "o",
+          [
+           [
+            "s",
+            [
+             "i",
+             "answer"
+            ]
+           ],
+           [
+            "p",
+            "status",
+            [
+             "()",
+             [
+              "i",
+              "eventStatus"
+             ],
+             [
+              [
+               ".",
+               [
+                "i",
+                "answer"
+               ],
+               "body"
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "i",
+        "undefined"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {
+     "Flow2ApiError": [
+      "i",
+      "#1"
+     ],
+     "choiceOf": [
+      "i",
+      "#13"
+     ],
+     "errorText": [
+      "i",
+      "#3"
+     ],
+     "orText": [
+      "i",
+      "#5"
+     ],
+     "unknownModelKeyHint": [
+      "i",
+      "#6"
+     ]
+    },
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "answer"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "var",
+        [
+         [
+          [
+           "po",
+           [
+            [
+             "k",
+             "status",
+             [
+              "i",
+              "status"
+             ],
+             null
+            ],
+            [
+             "k",
+             "text",
+             [
+              "i",
+              "text"
+             ],
+             null
+            ]
+           ]
+          ],
+          [
+           "i",
+           "answer"
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "body"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "orText"
+           ],
+           [
+            [
+             "i",
+             "answer"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "var",
+        [
+         [
+          [
+           "i",
+           "choice"
+          ],
+          [
+           "()",
+           [
+            "i",
+            "choiceOf"
+           ],
+           [
+            [
+             ".",
+             [
+              "i",
+              "answer"
+             ],
+             "input"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "ret",
+        [
+         "()",
+         [
+          "i",
+          "Flow2ApiError"
+         ],
+         [
+          [
+           "t",
+           "Flow2API error ",
+           [
+            [
+             [
+              "i",
+              "status"
+             ],
+             ": "
+            ],
+            [
+             [
+              "()",
+              [
+               "i",
+               "errorText"
+              ],
+              [
+               [
+                "i",
+                "body"
+               ],
+               [
+                "i",
+                "text"
+               ]
+              ]
+             ],
+             ""
+            ]
+           ]
+          ],
+          [
+           "i",
+           "status"
+          ],
+          [
+           "i",
+           "body"
+          ],
+          [
+           "?:",
+           [
+            "&&",
+            [
+             "i",
+             "choice"
+            ],
+            [
+             "()",
+             [
+              ".",
+              [
+               "i",
+               "text"
+              ],
+              "includes"
+             ],
+             [
+              "UNKNOWN_MODEL_KEY"
+             ]
+            ]
+           ],
+           [
+            "()",
+            [
+             "i",
+             "unknownModelKeyHint"
+            ],
+            [
+             [
+              "i",
+              "choice"
+             ]
+            ]
+           ],
+           [
+            "i",
+            "undefined"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [],
+     [
+      "e",
+      [
+       "i",
+       "undefined"
+      ]
+     ]
+    ]
+   },
+   {
+    "names": {},
+    "code": [
+     "f",
+     [
+      [
+       "e",
+       [
+        "i",
+        "value"
+       ],
+       null
+      ]
+     ],
+     [
+      "blk",
+      [
+       [
+        "if",
+        [
+         "||",
+         [
+          "||",
+          [
+           "bin",
+           "===",
+           [
+            "i",
+            "value"
+           ],
+           [
+            "null"
+           ]
+          ],
+          [
+           "bin",
+           "!==",
+           [
+            "typeof",
+            [
+             "i",
+             "value"
+            ]
+           ],
+           "object"
+          ]
+         ],
+         [
+          "()",
+          [
+           ".",
+           [
+            "i",
+            "Array"
+           ],
+           "isArray"
+          ],
+          [
+           [
+            "i",
+            "value"
+           ]
+          ]
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "value",
+              false
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "detail",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "value",
+              [
+               "||",
+               [
+                "bin",
+                "===",
+                [
+                 "typeof",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "value"
+                  ],
+                  "detail"
+                 ]
+                ],
+                "string"
+               ],
+               [
+                "()",
+                [
+                 ".",
+                 [
+                  "i",
+                  "Array"
+                 ],
+                 "isArray"
+                ],
+                [
+                 [
+                  ".",
+                  [
+                   "i",
+                   "value"
+                  ],
+                  "detail"
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "if",
+        [
+         "bin",
+         "in",
+         "error",
+         [
+          "i",
+          "value"
+         ]
+        ],
+        [
+         "blk",
+         [
+          [
+           "var",
+           [
+            [
+             [
+              "i",
+              "error"
+             ],
+             [
+              ".",
+              [
+               "i",
+               "value"
+              ],
+              "error"
+             ]
+            ]
+           ]
+          ],
+          [
+           "ret",
+           [
+            "o",
+            [
+             [
+              "p",
+              "value",
+              [
+               "&&",
+               [
+                "&&",
+                [
+                 "&&",
+                 [
+                  "bin",
+                  "!==",
+                  [
+                   "i",
+                   "error"
+                  ],
+                  [
+                   "null"
+                  ]
+                 ],
+                 [
+                  "bin",
+                  "===",
+                  [
+                   "typeof",
+                   [
+                    "i",
+                    "error"
+                   ]
+                  ],
+                  "object"
+                 ]
+                ],
+                [
+                 "bin",
+                 "in",
+                 "message",
+                 [
+                  "i",
+                  "error"
+                 ]
+                ]
+               ],
+               [
+                "bin",
+                "===",
+                [
+                 "typeof",
+                 [
+                  ".",
+                  [
+                   "i",
+                   "error"
+                  ],
+                  "message"
+                 ]
+                ],
+                "string"
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        null
+       ],
+       [
+        "ret",
+        [
+         "o",
+         [
+          [
+           "p",
+           "value",
+           false
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "values": []
+ },
+ "helpers": [
+  {
+   "name": "isFlow2ApiErrorBody",
+   "module": "index",
+   "parameters": [
+    {
+     "name": "value",
+     "type": "unknown"
+    }
+   ],
+   "returns": "boolean",
+   "call": 14
+  }
+ ],
+ "errorProfiles": [
+  {
+   "name": "Flow2ApiError",
+   "failure": 0,
+   "invalid": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "text"
+   },
+   "invalidEmpty": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "text"
+   },
+   "notObject": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "json"
+   }
+  },
+  {
+   "name": "Flow2ApiError",
+   "failure": 9,
+   "invalid": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "text"
+   },
+   "invalidEmpty": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "text"
+   },
+   "notObject": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "json"
+   }
+  },
+  {
+   "name": "Flow2ApiError",
+   "failure": 9
+  },
+  {
+   "name": "Flow2ApiError",
+   "failure": 12,
+   "invalid": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "text"
+   },
+   "invalidEmpty": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "text"
+   },
+   "notObject": {
+    "message": "Flow2API returned invalid JSON",
+    "body": "json"
+   }
+  }
+ ],
+ "refusals": [
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of undefined (reading 'stream')"
+  },
+  {
+   "name": "TypeError",
+   "message": "Cannot read properties of null (reading 'stream')"
+  },
+  {
+   "name": "Flow2ApiError",
+   "message": "Flow2API key is required. Pass apiKey or set FLOW2API_API_KEY.",
+   "status": 401
+  }
+ ],
+ "silences": [
+  {
+   "timeoutMs": 1500000,
+   "timesBody": true,
+   "lost": {
+    "name": "Flow2ApiError",
+    "message": "Flow2API request failed: {reason}",
+    "status": 500
+   },
+   "late": {
+    "name": "Flow2ApiError",
+    "message": "Flow2API request timed out",
+    "status": 408
+   },
+   "stopped": {
+    "name": "Flow2ApiError",
+    "message": "Flow2API request aborted by caller",
+    "status": 499
+   },
+   "cut": {
+    "name": "Flow2ApiError",
+    "message": "Flow2API request failed: {reason}",
+    "status": 500
+   }
+  }
+ ],
+ "endpoints": [
+  {
+   "provider": "flow2api",
+   "dotPath": "v1.chat.completions",
+   "method": "POST",
+   "fullUrl": "http://localhost:8000/v1/chat/completions",
+   "docsUrl": "https://github.com/justintanner/flow2api/blob/main/README.md",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1.chat.completions",
+   "example": {
+    "source": "flow2api/chat-completions-text-to-image",
+    "payload": {
+     "model": "nano-banana-3",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Museum-grade 3D isometric diorama, 45° azimuth 35° elevation… <truncated 691 chars>"
+      }
+     ],
+     "generationConfig": {
+      "imageConfig": {
+       "aspectRatio": "16:9",
+       "imageSize": "1K"
+      }
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "http://localhost:8000/v1/chat/completions",
+    "base": 21,
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noRequest",
+     "error": 0
+    },
+    {
+     "cause": "nullRequest",
+     "error": 1
+    },
+    {
+     "cause": "noCredential",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "stream": {
+     "when": [
+      "stream"
+     ],
+     "truthy": true,
+     "data": "json",
+     "done": "[DONE]",
+     "lines": true,
+     "objects": true,
+     "goesOn": true,
+     "fails": 7
+    },
+    "errors": 0
+   },
+   "wrapsCut": true
+  },
+  {
+   "provider": "flow2api",
+   "dotPath": "v1beta.models.generateContent",
+   "method": "POST",
+   "fullUrl": "http://localhost:8000/v1beta/models/{model}:generateContent",
+   "docsUrl": "https://github.com/justintanner/flow2api/blob/main/README.md",
+   "pathParams": [
+    "model"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1beta.models.generateContent",
+   "callShape": {
+    "provider": "flow2api",
+    "method": "POST",
+    "dotPath": "v1beta.models.generateContent",
+    "positional": [
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "flow2api/generate-content-text-to-video",
+    "payload": {
+     "contents": [
+      {
+       "role": "user",
+       "parts": [
+        {
+         "text": "A paper lantern rises slowly over a calm lake at dusk while the camera tilts up to follow it."
+        }
+       ]
+      }
+     ],
+     "generationConfig": {
+      "aspectRatio": "16:9",
+      "videoConfig": {
+       "durationSeconds": 3
+      }
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "http://localhost:8000/v1beta/models/{model}:generateContent",
+    "base": 21,
+    "path": {
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "errors": 1
+   }
+  },
+  {
+   "provider": "flow2api",
+   "dotPath": "v1beta.models.streamGenerateContent",
+   "method": "POST",
+   "fullUrl": "http://localhost:8000/v1beta/models/{model}:streamGenerateContent",
+   "docsUrl": "https://github.com/justintanner/flow2api/blob/main/README.md",
+   "pathParams": [
+    "model"
+   ],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "v1beta.models.streamGenerateContent",
+   "callShape": {
+    "provider": "flow2api",
+    "method": "POST",
+    "dotPath": "v1beta.models.streamGenerateContent",
+    "positional": [
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": []
+   },
+   "example": {
+    "source": "flow2api/stream-generate-content-text-to-image",
+    "payload": {
+     "contents": [
+      {
+       "role": "user",
+       "parts": [
+        {
+         "text": "Museum-quality isometric 3/4 front-left 3D geological cross-… <truncated 770 chars>"
+        }
+       ]
+      }
+     ],
+     "generationConfig": {
+      "responseModalities": [
+       "IMAGE"
+      ],
+      "imageConfig": {
+       "aspectRatio": "16:9",
+       "imageSize": "1K"
+      }
+     }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "http://localhost:8000/v1beta/models/{model}:streamGenerateContent",
+    "base": 21,
+    "path": {
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "sse",
+    "stream": {
+     "data": "json",
+     "done": "[DONE]",
+     "lines": true,
+     "objects": true,
+     "goesOn": true,
+     "fails": 11
+    },
+    "errors": 2
+   },
+   "wrapsCut": true
+  },
+  {
+   "provider": "flow2api",
+   "dotPath": "v1.models",
+   "method": "GET",
+   "fullUrl": "http://localhost:8000/v1/models",
+   "docsUrl": "https://github.com/justintanner/flow2api/blob/main/src/api/routes.py",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.models",
+   "callShape": {
+    "provider": "flow2api",
+    "method": "GET",
+    "dotPath": "v1.models",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "http://localhost:8000/v1/models",
+    "base": 21,
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "errors": 3
+   }
+  },
+  {
+   "provider": "flow2api",
+   "dotPath": "v1.models.aliases",
+   "method": "GET",
+   "fullUrl": "http://localhost:8000/v1/models/aliases",
+   "docsUrl": "https://github.com/justintanner/flow2api/blob/main/src/api/routes.py",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1.models.aliases",
+   "callShape": {
+    "provider": "flow2api",
+    "method": "GET",
+    "dotPath": "v1.models.aliases",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "http://localhost:8000/v1/models/aliases",
+    "base": 21,
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "errors": 3
+   }
+  },
+  {
+   "provider": "flow2api",
+   "dotPath": "v1beta.models",
+   "method": "GET",
+   "fullUrl": "http://localhost:8000/v1beta/models",
+   "docsUrl": "https://github.com/justintanner/flow2api/blob/main/src/api/routes.py",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1beta.models",
+   "callShape": {
+    "provider": "flow2api",
+    "method": "GET",
+    "dotPath": "v1beta.models",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "http://localhost:8000/v1beta/models",
+    "base": 21,
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "errors": 3
+   }
+  },
+  {
+   "provider": "flow2api",
+   "dotPath": "v1beta.models.retrieve",
+   "method": "GET",
+   "fullUrl": "http://localhost:8000/v1beta/models/{model}",
+   "docsUrl": "https://github.com/justintanner/flow2api/blob/main/src/api/routes.py",
+   "pathParams": [
+    "model"
+   ],
+   "requestParams": [],
+   "paid": false,
+   "gated": false,
+   "gate": "none",
+   "billing": "free",
+   "accessPath": "v1beta.models.retrieve",
+   "callShape": {
+    "provider": "flow2api",
+    "method": "GET",
+    "dotPath": "v1beta.models.retrieve",
+    "positional": [
+     {
+      "placeholder": "model",
+      "param": "model",
+      "optional": false
+     }
+    ],
+    "fields": [],
+    "injected": [],
+    "derived": [],
+    "body": "none"
+   },
+   "http": {
+    "method": "GET",
+    "url": "http://localhost:8000/v1beta/models/{model}",
+    "base": 21,
+    "path": {
+     "model": {
+      "from": "positional",
+      "name": "model",
+      "encode": "component"
+     }
+    },
+    "headers": [
+     {
+      "name": "accept-language",
+      "value": "en"
+     },
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     }
+    ]
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 2
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "object": true,
+    "errors": 3
+   }
+  }
+ ]
+}

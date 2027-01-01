@@ -9,6 +9,10 @@ rust-version.workspace = true
 publish = false
 
 [dependencies]
+apicity-abi.workspace = true
+apicity-wasm = { path = "../apicity-wasm", features = ["replay"] }
+apicity-cost-wasm = { path = "../apicity-cost-wasm" }
+apicity-har-wasm = { path = "../apicity-har-wasm" }
 apicity-check.workspace = true
 apicity-core.workspace = true
 apicity-cost.workspace = true

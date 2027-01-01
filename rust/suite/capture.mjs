@@ -1,0 +1,136 @@
+// From the repository root, after building TypeScript and the bindings:
+//   node rust/suite/capture.mjs [--check]
+// Only use a loopback-only network namespace. The normal CI job tests the
+// packages themselves. Here a failed case gets a second chance on the same
+// bindings, with only the missing exports supplied by the packages.
+import "../migrate/lib/clean-env.mjs";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { REPO } from "../migrate/trace/lib/paths.mjs";
+import { recordingsFingerprint } from "../migrate/trace/lib/recordings.mjs";
+import { render } from "./capture-files.mjs";
+
+const { values } = parseArgs({
+  options: {
+    check: { type: "boolean" },
+    out: { type: "string" },
+  },
+});
+if (process.versions.node !== "22.17.1") throw new Error("Use Node 22.17.1");
+const out = path.resolve(values.out ?? path.join(REPO, "rust/spec/suite"));
+const work = fs.mkdtempSync(path.join(os.tmpdir(), "apicity-suite-"));
+const home = path.join(work, "home");
+
+// A loopback jail made with unshare -rn reports uid 0. Root can open a
+// chmod 000 file, changing which HAR and grant checks run. Map the owner
+// of the checkout to an unprivileged uid inside the jail, as in CI.
+const [runner, ...prefix] =
+  process.getuid?.() === 0
+    ? [
+        "unshare",
+        "--user",
+        "--map-user=65534",
+        "--map-group=65534",
+        process.execPath,
+      ]
+    : [process.execPath];
+
+function run(strict, filters, retry = false) {
+  const report = strict ? "strict" : "fallback";
+  const finished = path.join(work, report + ".json");
+  fs.rmSync(finished, { force: true });
+  const result = spawnSync(
+    runner,
+    [
+      ...prefix,
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--config",
+      "rust/suite/capture.config.mjs",
+      ...(retry ? ["--maxWorkers=1"] : []),
+      ...(filters ?? []),
+    ],
+    {
+      cwd: REPO,
+      stdio: "inherit",
+      env: {
+        PATH: process.env.PATH,
+        HOME: home,
+        LANG: "C.UTF-8",
+        APICITY_SPEC_OUT: work,
+        APICITY_SUITE_STRICT: strict ? "1" : "0",
+      },
+    }
+  );
+  if (result.error) throw result.error;
+  if (![0, 1].includes(result.status) || !fs.existsSync(finished)) {
+    throw new Error(
+      `${report} run did not finish (${result.signal ?? result.status})`
+    );
+  }
+  const modules = JSON.parse(fs.readFileSync(finished, "utf8"));
+  const expected =
+    filters ??
+    fs.globSync("tests/{integration,functional,unit}/**/*.test.{ts,tsx}", {
+      cwd: REPO,
+    });
+  const files = new Map(modules.map((row) => [row.file, row.tests]));
+  if (
+    files.size !== expected.length ||
+    expected.some((file) => !files.has(file))
+  ) {
+    throw new Error(
+      `${report}: expected ${expected.length} files, got ${files.size}`
+    );
+  }
+  // A slow worker can time out halfway through a corpus scan. Rerun
+  // only those files, alone, from fresh modules. Never keep a partial run
+  // or label a timeout as a missing export.
+  const slow = modules
+    .filter((row) => row.tests.some((t) => t.timeout))
+    .map((row) => row.file);
+  if (slow.length) {
+    if (retry) throw new Error("Repeated timeout in " + slow.join(", "));
+    console.log("Retrying timed-out files serially", slow);
+    for (const [file, tests] of run(strict, slow, true)) files.set(file, tests);
+  }
+  return files;
+}
+
+try {
+  fs.mkdirSync(home);
+  // The pack-list tests start pnpm offline with HOME unset. Where pnpm
+  // is a Corepack shim, expose the pinned executable directly, as on CI.
+  const { packageManager } = JSON.parse(
+    fs.readFileSync(path.join(REPO, "package.json"), "utf8")
+  );
+  const version = packageManager.split("@")[1].split("+")[0];
+  const pnpm = path.join(
+    os.homedir(),
+    ".cache/node/corepack/v1/pnpm",
+    version,
+    "bin/pnpm.cjs"
+  );
+  if (fs.existsSync(pnpm)) {
+    const bin = path.join(work, "bin");
+    fs.mkdirSync(bin);
+    fs.symlinkSync(pnpm, path.join(bin, "pnpm"));
+    process.env.PATH = bin + path.delimiter + process.env.PATH;
+  }
+  const before = recordingsFingerprint();
+  const strict = run(true);
+  const failed = [...strict.keys()].filter((file) =>
+    strict.get(file).some((test) => test.result === "failed")
+  );
+  console.log(
+    `Strict run finished. Checking missing exports in ${failed.length} files.`
+  );
+  const fallback = failed.length ? run(false, failed) : new Map();
+  if (recordingsFingerprint() !== before) throw new Error("Recordings changed");
+  await render({ work, strict, fallback, out, check: values.check });
+} finally {
+  fs.rmSync(work, { recursive: true, force: true });
+}

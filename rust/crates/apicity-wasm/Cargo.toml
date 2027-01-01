@@ -11,6 +11,10 @@ publish = false
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+# Share immutable spec storage between native test files.
+replay = []
+
 [dependencies]
 apicity-abi.workspace = true
 apicity-core.workspace = true

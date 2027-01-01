@@ -70,7 +70,7 @@ pub unsafe extern "C" fn apicity_load(
     schemas_ptr: *const u8,
     schemas_len: usize,
 ) -> *mut u8 {
-    give_json(load(
+    give_json(load_module(
         bytes_at(spec_ptr, spec_len),
         bytes_at(schemas_ptr, schemas_len),
     ))
@@ -434,3 +434,14 @@ pub extern "C" fn apicity_version() -> *mut u8 {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(not(target_arch = "wasm32"))]
+pub use session::{
+    apicity_feed_control, apicity_feed_open, apicity_session, apicity_session_drop,
+    apicity_session_frame, apicity_session_locate, apicity_session_open,
+};
+
+#[cfg(not(all(feature = "replay", not(target_arch = "wasm32"))))]
+use load as load_module;
+#[cfg(all(feature = "replay", not(target_arch = "wasm32")))]
+use state::load_module;

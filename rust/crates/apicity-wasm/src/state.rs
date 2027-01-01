@@ -105,3 +105,33 @@ thread_local! {
 pub fn with_state<T>(work: impl FnOnce(&mut State) -> T) -> T {
     STATE.with(|state| work(&mut state.borrow_mut()))
 }
+
+/// Provider specs and their lazy schemas live for the lifetime of the
+/// module. During native replay, share that immutable allocation for equal
+/// input bytes instead of leaking another copy for every Vitest file.
+/// The provider numbers, calls, decoders and sessions remain per thread.
+#[cfg(all(feature = "replay", not(target_arch = "wasm32")))]
+pub(super) fn load_module(spec: &[u8], schemas: &[u8]) -> serde_json::Value {
+    use std::sync::{LazyLock, Mutex};
+
+    type Providers = HashMap<Vec<u8>, (Vec<u8>, &'static ProviderSpec)>;
+    static LOADED: LazyLock<Mutex<Providers>> = LazyLock::new(Mutex::default);
+    let mut known = LOADED.lock().unwrap();
+    if let Some((saved, provider)) = known.get(spec) {
+        if saved == schemas {
+            let id = with_state(|state| {
+                state.providers.push(provider);
+                state.providers.len() - 1
+            });
+            return serde_json::json!({ "ok": true, "provider": id });
+        }
+    }
+    let answer = super::load(spec, schemas);
+    if let Some(provider) = answer["provider"]
+        .as_u64()
+        .and_then(|id| with_state(|state| state.provider(id)))
+    {
+        known.insert(spec.to_vec(), (schemas.to_vec(), provider));
+    }
+    answer
+}

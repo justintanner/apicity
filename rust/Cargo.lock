@@ -188,11 +188,15 @@ dependencies = [
 name = "apicity-test"
 version = "0.34.10"
 dependencies = [
+ "apicity-abi",
  "apicity-check",
  "apicity-core",
  "apicity-cost",
+ "apicity-cost-wasm",
  "apicity-har",
+ "apicity-har-wasm",
  "apicity-transport",
+ "apicity-wasm",
  "base64",
  "flate2",
  "hex",

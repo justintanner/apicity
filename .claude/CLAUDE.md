@@ -21,6 +21,27 @@ Apicity is a TypeScript monorepo of standalone API provider packages
 
 `@apicity/cli` (under `packages/cli`, not `packages/provider/`) is the `apicity` CLI and agent skill.
 
+## Rust
+
+`rust/` implements the API clients, libraries and command lines in Rust. The
+TypeScript packages define their behavior. Never edit the generated files in
+`rust/spec/` or `rust/bindings/` by hand.
+
+Endpoint, fix and release PRs leave `rust/` alone and skip the Rust tools.
+After each release the mayor files one daily bead, **rust: follow main**. It
+is the only regular update to `rust/`. Run `pnpm run rust:follow` from the root
+and review the generated changes together with any hand-written fixes.
+
+For reference, the 27-commit update in PR #1316 on the 10-core worker took
+4.6 minutes to build TypeScript, 39.7 to migrate with traces, 1.8 for a cold
+release build without LTO, 0.9 for WebAssembly and under a second for code
+generation. Hand-written fixes took about 12 minutes and PR CI took 24.
+Allow extra time for the command's final reproducibility checks.
+
+A PR that changes `rust/` or `.github/workflows/rust.yml` must pass both
+`rust` and `rust-windows`. Once Rust lands on `main`, Rust PRs target `main`
+and go through the normal merge gate.
+
 ## apicity CLI
 
 apicity is driven through the `apicity` CLI on PATH, never an MCP server. Run

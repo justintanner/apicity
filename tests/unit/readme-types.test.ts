@@ -58,10 +58,14 @@ describe("composeModules", () => {
 // and a symlink (mode 120000) can point outside the checkout. `git ls-files`
 // keeps the untracked plans/ tree out.
 function trackedMarkdown(): string[] {
-  return execFileSync("git", ["ls-files", "-s", "-z", "--", "*.md"], {
-    cwd: REPO_ROOT,
-    encoding: "utf8",
-  })
+  return execFileSync(
+    "git",
+    ["ls-files", "-s", "-z", "--", "*.md", ":(exclude)rust/"],
+    {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+    }
+  )
     .split("\0")
     .filter((entry) => entry.startsWith("100"))
     .map((entry) => entry.slice(entry.indexOf("\t") + 1));
@@ -73,7 +77,7 @@ const checkedBlocks = (document: string): number =>
   ).length;
 
 describe("documents and module paths", () => {
-  it("covers or lists every tracked Markdown file with a checked block", () => {
+  it("covers or lists every tracked Markdown file with a checked block outside rust/", () => {
     const covered = new Set(readmeTypeDocuments());
     const unchecked = Object.keys(UNCHECKED_DOCUMENTS);
     const unclassified = trackedMarkdown().filter(

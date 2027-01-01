@@ -144,24 +144,25 @@ differential tests require a POSIX pseudo-terminal and network jail.
 
 ## Generate it again
 
+After each release the mayor files the daily **rust: follow main** bead.
+From the repository root with dependencies installed, use Node 22.17.1
+(its Unicode tables determine the spec), Rust 1.100.1 via rustup and the
+`wasm32-unknown-unknown` target for that toolchain. Set `CARGO_BUILD_JOBS`
+to limit parallel compilation.
+
 ```bash
-node rust/migrate/all.mjs                  # spec/, from the TypeScript packages
-node rust/migrate/wasm.mjs                 # the core and libraries as WebAssembly
-cd rust
-cargo run --release -p apicity-codegen     # bindings/; --check only compares
+pnpm run rust:follow
 ```
 
-Use Node 22.17.1 for migration to match the Unicode tables used to derive the
-spec. Add `--check` to the first command to fail if regeneration changes,
-removes or adds files under `rust/spec`. CI builds the three WebAssembly modules
-on Linux and tests those builds. Their bytes can differ between hosts, so the
-bindings check compares every other file against the committed tree.
+This builds the TypeScript packages, regenerates the spec with `--traces`,
+updates the workspace version in `Cargo.toml` and `Cargo.lock`, builds the
+release binaries and WebAssembly modules, and generates the bindings.
+It then checks that the spec and bindings reproduce before you commit them.
+Include any necessary hand-written changes in the same PR.
 
-Add `--traces` to the first command when recordings were added, and set the
-version in `Cargo.toml` to that of the packages. An endpoint of a usual kind
-needs nothing else. A fix to something that is written by hand here has to be
-made here too: the tests then compare with the new packages and fail until it
-is.
+CI checks the spec against the commit. It builds and tests the three
+WebAssembly modules on Linux. Their bytes can differ between hosts, so CI
+compares every other binding against the committed tree.
 
 Do not edit `spec/` or `bindings/` by hand. What the scripts cannot learn by
 asking is written down in `migrate/hints.mjs`, `own-checks.mjs`,

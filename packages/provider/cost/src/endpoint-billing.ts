@@ -1515,10 +1515,21 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-11-04",
       },
     },
-    [
-      "POST api.v1.services.aigc.imageGeneration.generation",
-      "POST api.v1.services.aigc.multimodalGeneration.generation",
-    ]
+    ["POST api.v1.services.aigc.imageGeneration.generation"]
+  ),
+  ...rows(
+    "alibaba",
+    {
+      kind: "metered",
+      unit: "images or seconds",
+      reason:
+        "Qwen image models bill output images (usage.image_count). qwen-audio-4-asr bills the seconds of input audio, silence included (usage.duration); context, hot words and output are free",
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST api.v1.services.aigc.multimodalGeneration.generation"]
   ),
   ...rows(
     "alibaba",
@@ -1580,10 +1591,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds or tokens",
       reason:
-        "WebSocket session: Fun-ASR-Realtime bills the seconds of input audio (usage.duration); Qwen-Audio-ASR-Message bills input and output tokens (usage.input_tokens, usage.output_tokens). Each final result and task-finished state them in usage",
+        "Fun-ASR-Realtime and Qwen Audio 4 ASR Streaming bill audio seconds (usage.duration). Qwen-Audio-ASR-Message bills input and output tokens (usage.input_tokens, usage.output_tokens). Read cumulative usage once on task-finished",
       source: {
         url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-        asOf: "2026-12-18",
+        asOf: "2026-12-30",
       },
     },
     ["WS apiWs.v1.inference"]
@@ -3319,6 +3330,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "generations",
+      source: {
+        url: "https://fal.ai/models/google/lyria-4",
+        asOf: "2026-12-30",
+      },
+    },
+    ["POST google.lyria4"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "minutes",
       source: {
         url: "https://api.fal.ai/v1/models/pricing",
@@ -3602,6 +3625,30 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST meshy.v7p1.multiImageTo3d",
       "POST meshy.v7p1.textTo3d",
     ]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://fal.ai/models/alibaba/qwen-image-3.5/edit",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST alibaba.qwenImage3p5.edit"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST alibaba.qwenImage3p5.textToImage"]
   ),
   ...rows(
     "fal",
@@ -6501,6 +6548,42 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "characters",
+      source: {
+        url: "https://wavespeed.ai/models/alibaba/qwen-audio-4/tts",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST api.v3.alibaba.qwenAudio4.tts"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit",
+        asOf: "2026-12-30",
+      },
+    },
+    ["POST api.v3.alibaba.qwenImage3p5.edit"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://wavespeed.ai/models/alibaba/qwen-image-3.5/text-to-image",
+        asOf: "2026-12-31",
+      },
+    },
+    ["POST api.v3.alibaba.qwenImage3p5.textToImage"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/wan-2.7/video-edit",
@@ -8162,6 +8245,30 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       },
     },
     ["POST api.v3.murekaAi.murekaV9p5.promptToSong"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "generations",
+      source: {
+        url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm",
+        asOf: "2026-12-29",
+      },
+    },
+    ["POST api.v3.murekaAi.murekaV9p6.generateBgm"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "generations",
+      source: {
+        url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song",
+        asOf: "2026-12-29",
+      },
+    },
+    ["POST api.v3.murekaAi.murekaV9p6.generateSong"]
   ),
   ...rows(
     "x",

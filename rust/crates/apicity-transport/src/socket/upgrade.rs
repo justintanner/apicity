@@ -76,8 +76,8 @@ fn is_ambiguous(answer: &HttpResponse) -> bool {
     }
 }
 
-/// The head of the answer, and what came behind it. An interim answer, such
-/// as 103, only announces the real one.
+/// The head of the answer, and what came behind it. An interim answer other
+/// than 101 aborts the handshake, matching `ws` 8.23.4's `information` handler.
 fn read_head(dialed: &mut Dialed) -> io::Result<(HttpResponse, Vec<u8>)> {
     let mut came = Vec::new();
     let mut bytes = [0; 4096];
@@ -90,7 +90,7 @@ fn read_head(dialed: &mut Dialed) -> io::Result<(HttpResponse, Vec<u8>)> {
             if answer.status >= 200 || answer.status == 101 {
                 return Ok((answer, came));
             }
-            continue;
+            return Err(garbled());
         }
         if came.len() > HEAD {
             return Err(garbled());

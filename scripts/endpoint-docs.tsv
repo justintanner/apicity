@@ -85,6 +85,9 @@ wavespeed	api.v3.alibaba.happyhorse1p0.videoEdit	POST	https://api.wavespeed.ai/a
 wavespeed	api.v3.bytedance.seedance2p0.videoEdit	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.0/video-edit	https://wavespeed.ai/models/bytedance/seedance-2.0/video-edit
 wavespeed	api.v3.bytedance.seedance2p0.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.0/reference-to-video	https://wavespeed.ai/models/bytedance/seedance-2.0/reference-to-video
 wavespeed	api.v3.alibaba.wan2p7.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-2.7/video-edit	https://wavespeed.ai/models/alibaba/wan-2.7/video-edit
+wavespeed	api.v3.alibaba.qwenAudio4.tts	POST	https://api.wavespeed.ai/api/v3/alibaba/qwen-audio-4/tts	https://wavespeed.ai/models/alibaba/qwen-audio-4/tts
+wavespeed	api.v3.alibaba.qwenImage3p5.edit	POST	https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit	https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit
+wavespeed	api.v3.alibaba.qwenImage3p5.textToImage	POST	https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/text-to-image	https://wavespeed.ai/models/alibaba/qwen-image-3.5/text-to-image
 wavespeed	api.v3.google.geminiOmni1p1Flash.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/google/gemini-omni-1.1-flash/reference-to-video	https://wavespeed.ai/models/google/gemini-omni-1.1-flash/reference-to-video
 wavespeed	api.v3.runwayml.aleph2	POST	https://api.wavespeed.ai/api/v3/runwayml/aleph-2	https://wavespeed.ai/models/runwayml/aleph-2
 wavespeed	api.v3.xAi.grokImagineVideoV1p5.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/x-ai/grok-imagine-video-v1.5/reference-to-video	https://wavespeed.ai/models/x-ai/grok-imagine-video-v1.5/reference-to-video
@@ -162,6 +165,8 @@ wavespeed	api.v3.murekaAi.murekaV9.generateSong	POST	https://api.wavespeed.ai/ap
 wavespeed	api.v3.murekaAi.murekaV9p5.generateBgm	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-bgm	https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm
 wavespeed	api.v3.murekaAi.murekaV9p5.generateSong	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-song	https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song
 wavespeed	api.v3.murekaAi.murekaV9p5.promptToSong	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/prompt-to-song	https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song
+wavespeed	api.v3.murekaAi.murekaV9p6.generateBgm	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm	https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm
+wavespeed	api.v3.murekaAi.murekaV9p6.generateSong	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song	https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song
 wavespeed	api.v3.pixverse.pixverseV7.imageToVideo	POST	https://api.wavespeed.ai/api/v3/pixverse/pixverse-v7/image-to-video	https://wavespeed.ai/models/pixverse/pixverse-v7/image-to-video
 wavespeed	api.v3.pixverse.pixverseV7.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/pixverse/pixverse-v7/reference-to-video	https://wavespeed.ai/models/pixverse/pixverse-v7/reference-to-video
 wavespeed	api.v3.meta.museImage2.textToImage	POST	https://api.wavespeed.ai/api/v3/meta/muse-image-2/text-to-image	https://wavespeed.ai/models/meta/muse-image-2/text-to-image
@@ -989,6 +994,8 @@ elevenlabs	v1.studio.projects.chapters.snapshots.get	GET	https://api.elevenlabs.
 elevenlabs	v1.studio.projects.chapters.snapshots.stream	POST	https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots/{chapterSnapshotId}/stream	https://elevenlabs.io/docs/api-reference/studio/stream-chapter-audio
 fal	alibaba.qwenImage3.edit	POST	https://fal.run/alibaba/qwen-image-3/edit	https://fal.ai/models/alibaba/qwen-image-3/edit/api
 fal	alibaba.qwenImage3.textToImage	POST	https://fal.run/alibaba/qwen-image-3/text-to-image	https://fal.ai/models/alibaba/qwen-image-3/text-to-image/api
+fal	alibaba.qwenImage3p5.edit	POST	https://fal.run/alibaba/qwen-image-3.5/edit	https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+fal	alibaba.qwenImage3p5.textToImage	POST	https://fal.run/alibaba/qwen-image-3.5/text-to-image	https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
 fal	alibaba.wan3p0.textToVideo	POST	https://fal.run/alibaba/wan-3.0/text-to-video	https://fal.ai/models/alibaba/wan-3.0/text-to-video/api
 fal	alibaba.wan3p0.imageToVideo	POST	https://fal.run/alibaba/wan-3.0/image-to-video	https://fal.ai/models/alibaba/wan-3.0/image-to-video/api
 fal	alibaba.wan3p0.referenceToVideo	POST	https://fal.run/alibaba/wan-3.0/reference-to-video	https://fal.ai/models/alibaba/wan-3.0/reference-to-video/api
@@ -1943,6 +1950,7 @@ fal	meshy.v7p1.textTo3d	POST	https://fal.run/meshy/v7.1/text-to-3d	https://fal.a
 fal	meshy.v7p1.imageTo3d	POST	https://fal.run/meshy/v7.1/image-to-3d	https://fal.ai/models/meshy/v7.1/image-to-3d/api
 fal	meshy.v7p1.multiImageTo3d	POST	https://fal.run/meshy/v7.1/multi-image-to-3d	https://fal.ai/models/meshy/v7.1/multi-image-to-3d/api
 fal	google.lyria3p5	POST	https://fal.run/google/lyria-3.5	https://fal.ai/models/google/lyria-3.5/api
+fal	google.lyria4	POST	https://fal.run/google/lyria-4	https://fal.ai/models/google/lyria-4/api
 fal	bria.fiboEdit1p5.virtualTryOn	POST	https://fal.run/bria/fibo-edit-1.5/virtual-try-on	https://fal.ai/models/bria/fibo-edit-1.5/virtual-try-on/api
 fal	bria.fiboEdit1p5.productHolding	POST	https://fal.run/bria/fibo-edit-1.5/product-holding	https://fal.ai/models/bria/fibo-edit-1.5/product-holding/api
 fal	minimax.h3Max.extendVideo	POST	https://fal.run/minimax/h3-max/extend-video	https://fal.ai/models/minimax/h3-max/extend-video/api

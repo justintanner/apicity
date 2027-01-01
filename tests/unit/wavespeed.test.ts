@@ -70,6 +70,8 @@ import {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -93,6 +95,8 @@ import {
   WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequestSchema,
 } from "@apicity/wavespeed/zod";
 import aceMusic from "../fixtures/wavespeed-evidence/ace-music-ace-music-v1-2026-12-28.json";
+import murekaV9p6Bgm from "../fixtures/wavespeed-evidence/mureka-ai-mureka-v9-6-generate-bgm-2026-12-29.json";
+import murekaV9p6Song from "../fixtures/wavespeed-evidence/mureka-ai-mureka-v9-6-generate-song-2026-12-29.json";
 
 interface CapturedRequest {
   url: string;
@@ -1214,8 +1218,10 @@ describe("wavespeed wavespeed-ai/minimax-h3/video-edit", () => {
       type: "boolean",
       default: true,
     });
+    // WaveSpeed flipped the default from true (2026-11-30 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
     expect(shape.enable_prompt_expansion.description).toContain(
-      "WaveSpeed default: true."
+      "WaveSpeed default: false."
     );
     for (const value of [true, false]) {
       expect(
@@ -5175,7 +5181,7 @@ describe("wavespeed heygen/voice", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -5185,6 +5191,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
       "x-order-properties": string[];
       properties: {
         prompt: { type: string; minLength: number; description: string };
+        duration: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          description: string;
+        };
         output_format: { type: string; default: string; enum: string[] };
       };
     };
@@ -5223,6 +5235,11 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
     expect(catalog.properties.prompt.description).toContain(
       "up to 1024 characters"
     );
+    expect(catalog.properties.duration).toMatchObject({
+      type: "integer",
+      minimum: 120,
+      maximum: 300,
+    });
     expect(catalog.properties.output_format).toMatchObject({
       type: "string",
       default: "mp3",
@@ -5248,22 +5265,35 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
       { case: "off-list output_format ogg", status: 200, price: 0.225 },
       { case: "empty prompt", status: 200, price: 0.225 },
       { case: "missing prompt", status: 200, price: 0.225 },
+      { case: "duration 119 (below min)", status: 200, price: 0.225 },
+      { case: "duration 301 (above max)", status: 200, price: 0.225 },
+      { case: "duration 120.5 (non-integer)", status: 200, price: 0.225 },
     ]);
     for (const [label, payload] of [
       ["1025-character prompt", { prompt: "a".repeat(1025) }],
       ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
       ["empty prompt", { prompt: "" }],
       ["missing prompt", {}],
+      ["duration below 120", { ...RECORDED, duration: 119 }],
+      ["duration above 300", { ...RECORDED, duration: 301 }],
+      ["non-integer duration", { ...RECORDED, duration: 120.5 }],
+      ["string duration", { ...RECORDED, duration: "180" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
   });
 
-  it("accepts every output format and a 1,024-character prompt", () => {
+  it("accepts every output format, duration 120-300 s, and a 1,024-character prompt", () => {
     for (const output_format of catalog.properties.output_format.enum) {
       expect(
         schema.safeParse({ ...RECORDED, output_format }).success,
         output_format
+      ).toBe(true);
+    }
+    for (const duration of [120, 240, 300]) {
+      expect(
+        schema.safeParse({ ...RECORDED, duration }).success,
+        String(duration)
       ).toBe(true);
     }
     expect(schema.safeParse({ prompt: "a".repeat(1024) }).success).toBe(true);
@@ -5438,7 +5468,7 @@ describe("wavespeed heygen/voice/turbo", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-song-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-song-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -5449,6 +5479,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       properties: {
         lyrics: { type: string; minLength: number; description: string };
         prompt: { type: string; description: string };
+        duration: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          description: string;
+        };
         gender: { type: string; enum: string[] };
         output_format: { type: string; default: string; enum: string[] };
         reference_id: { type: string };
@@ -5494,6 +5530,20 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
     expect(catalog.properties.prompt.description).toContain(
       "up to 1024 characters"
     );
+    expect(catalog.properties.duration).toMatchObject({
+      type: "integer",
+      minimum: 120,
+      maximum: 300,
+    });
+    // Exclusivity with reference_id/vocal_id/melody_id stays in the field
+    // description (not a refinement) so .pick()/.omit()/.partial() keep
+    // working on the exported schema.
+    expect(schema.shape.duration.description).toContain(
+      "reference_id, vocal_id, or melody_id"
+    );
+    expect(() => schema.pick({ lyrics: true, duration: true })).not.toThrow();
+    expect(() => schema.omit({ melody_id: true })).not.toThrow();
+    expect(() => schema.partial()).not.toThrow();
     expect(catalog.properties.gender).toMatchObject({
       type: "string",
       enum: ["female", "male"],
@@ -5528,6 +5578,9 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       { case: "off-list output_format ogg", status: 200, price: 0.225 },
       { case: "empty lyrics", status: 200, price: 0.225 },
       { case: "missing lyrics", status: 200, price: 0.225 },
+      { case: "duration 119 (below min)", status: 200, price: 0.225 },
+      { case: "duration 301 (above max)", status: 200, price: 0.225 },
+      { case: "duration 120.5 (non-integer)", status: 200, price: 0.225 },
     ]);
     for (const [label, payload] of [
       ["5001-character lyrics", { lyrics: "a".repeat(5001) }],
@@ -5536,12 +5589,16 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
       ["empty lyrics", { lyrics: "" }],
       ["missing lyrics", {}],
+      ["duration below 120", { ...RECORDED, duration: 119 }],
+      ["duration above 300", { ...RECORDED, duration: 301 }],
+      ["non-integer duration", { ...RECORDED, duration: 120.5 }],
+      ["string duration", { ...RECORDED, duration: "180" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
   });
 
-  it("accepts every enum value, optional IDs, and boundary lengths", () => {
+  it("accepts every enum value, duration 120-300 s, optional IDs, and boundary lengths", () => {
     for (const gender of catalog.properties.gender.enum) {
       expect(schema.safeParse({ ...RECORDED, gender }).success, gender).toBe(
         true
@@ -5551,6 +5608,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
       expect(
         schema.safeParse({ ...RECORDED, output_format }).success,
         output_format
+      ).toBe(true);
+    }
+    for (const duration of [120, 240, 300]) {
+      expect(
+        schema.safeParse({ ...RECORDED, duration }).success,
+        String(duration)
       ).toBe(true);
     }
     expect(
@@ -5572,7 +5635,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
 describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-29.json",
       "utf8"
     )
   ) as {
@@ -5586,6 +5649,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
           type: string;
           maxItems: number;
           items: { type: string; enum: string[] };
+        };
+        duration: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          description: string;
         };
         output_format: { type: string; default: string; enum: string[] };
         reference_id: { type: string };
@@ -5633,6 +5702,20 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       catalog.properties.styles.items.enum
     );
     expect(catalog.properties.styles.items.enum).toHaveLength(13);
+    expect(catalog.properties.duration).toMatchObject({
+      type: "integer",
+      minimum: 120,
+      maximum: 300,
+    });
+    // Exclusivity with reference_id/vocal_id stays in the field description
+    // (not a refinement) so .pick()/.omit()/.partial() keep working on the
+    // exported schema.
+    expect(schema.shape.duration.description).toContain(
+      "reference_id or vocal_id"
+    );
+    expect(() => schema.pick({ prompt: true, duration: true })).not.toThrow();
+    expect(() => schema.omit({ vocal_id: true })).not.toThrow();
+    expect(() => schema.partial()).not.toThrow();
     expect(catalog.properties.output_format).toMatchObject({
       type: "string",
       default: "mp3",
@@ -5662,6 +5745,9 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       { case: "off-list output_format ogg", status: 200, price: 0.75 },
       { case: "styles as a string", status: 200, price: 0.75 },
       { case: "unknown field lyrics", status: 200, price: 0.75 },
+      { case: "duration 119 (below min)", status: 200, price: 0.75 },
+      { case: "duration 301 (above max)", status: 200, price: 0.75 },
+      { case: "duration 120.5 (non-integer)", status: 200, price: 0.75 },
     ]);
     const styles = catalog.properties.styles.items.enum;
     for (const [label, payload] of [
@@ -5670,6 +5756,10 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       ["14 styles", { ...RECORDED, styles: [...styles, "pop"] }],
       ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
       ["styles as a string", { ...RECORDED, styles: "pop" }],
+      ["duration below 120", { ...RECORDED, duration: 119 }],
+      ["duration above 300", { ...RECORDED, duration: 301 }],
+      ["non-integer duration", { ...RECORDED, duration: 120.5 }],
+      ["string duration", { ...RECORDED, duration: "180" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
@@ -5677,7 +5767,7 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
     expect(schema.parse({ ...RECORDED, lyrics: "La la la" })).toEqual(RECORDED);
   });
 
-  it("accepts an empty body, every enum value, optional IDs, and boundary lengths", () => {
+  it("accepts an empty body, every enum value, duration 120-300 s, optional IDs, and boundary lengths", () => {
     expect(schema.safeParse({}).success).toBe(true);
     for (const style of catalog.properties.styles.items.enum) {
       expect(
@@ -5691,6 +5781,12 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
         output_format
       ).toBe(true);
     }
+    for (const duration of [120, 240, 300]) {
+      expect(
+        schema.safeParse({ ...RECORDED, duration }).success,
+        String(duration)
+      ).toBe(true);
+    }
     expect(
       schema.safeParse({
         prompt: "a".repeat(2000),
@@ -5702,6 +5798,149 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
     ).toBe(true);
     expect(schema.safeParse({ styles: [] }).success).toBe(true);
     expect(schema.safeParse({ prompt: 42 }).success).toBe(false);
+  });
+});
+
+// The Mureka V9.6 fixtures store a long run of one character as that character
+// plus its length in `repeat`.
+const quotedBody = ({
+  inputs,
+  repeat = {},
+}: {
+  inputs: Record<string, unknown>;
+  repeat?: Record<string, number | undefined>;
+}) => {
+  const full = { ...inputs };
+  for (const [key, count] of Object.entries(repeat))
+    full[key] = String(inputs[key]).repeat(count ?? 1);
+  return full;
+};
+
+describe("wavespeed mureka-ai/mureka-v9.6/generate-bgm", () => {
+  const schema = WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema;
+  const catalog = murekaV9p6Bgm.request_schema;
+  const prompt = "Calm piano";
+
+  it("submits a prompt alone without injecting the optional fields", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const { murekaAi } = createWaveSpeed({ apiKey: "ws-key", fetch }).api.v3;
+    const { generateBgm } = murekaAi.murekaV9p6;
+    expect(generateBgm.schema).toBe(schema);
+
+    await generateBgm(schema.parse({ prompt }));
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual({ prompt });
+  });
+
+  it("matches the catalog fields, formats and duration range", () => {
+    const { properties } = catalog;
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema)).toMatchObject({
+      required: catalog.required,
+      additionalProperties: catalog.additionalProperties,
+      properties: {
+        // The catalog sets no maxLength; the description names Mureka's limit.
+        prompt: { minLength: properties.prompt.minLength, maxLength: 1024 },
+        duration: {
+          type: "integer",
+          minimum: properties.duration.minimum,
+          maximum: properties.duration.maximum,
+        },
+        output_format: { enum: properties.output_format.enum },
+      },
+    });
+    expect(properties.prompt).not.toHaveProperty("maxLength");
+    expect(properties.prompt.description).toContain("up to 1024 characters");
+  });
+
+  it.each(murekaV9p6Bgm.quotes)("accepts the quoted body: $case", (row) => {
+    expect(schema.parse(quotedBody(row))).toEqual(quotedBody(row));
+  });
+
+  // The free quote priced every one of these; the schema still refuses them.
+  it.each(murekaV9p6Bgm.unvalidated)("refuses $case", (row) => {
+    expect(row).toMatchObject({ status: 200, price: 0.225 });
+    expect(schema.safeParse(quotedBody(row)).success).toBe(false);
+  });
+});
+
+describe("wavespeed mureka-ai/mureka-v9.6/generate-song", () => {
+  const schema = WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema;
+  const catalog = murekaV9p6Song.request_schema;
+  const lyrics = "La la la";
+
+  it("submits lyrics alone without injecting the optional fields", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const { murekaAi } = createWaveSpeed({ apiKey: "ws-key", fetch }).api.v3;
+    const { generateSong } = murekaAi.murekaV9p6;
+    expect(generateSong.schema).toBe(schema);
+
+    await generateSong(schema.parse({ lyrics }));
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual({ lyrics });
+  });
+
+  it("matches the catalog fields, enums and duration range", () => {
+    const { properties } = catalog;
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema)).toMatchObject({
+      required: catalog.required,
+      additionalProperties: catalog.additionalProperties,
+      properties: {
+        // The catalog sets no maxLength; descriptions name Mureka's limits.
+        lyrics: { minLength: properties.lyrics.minLength, maxLength: 5000 },
+        prompt: { maxLength: 1024 },
+        duration: {
+          type: "integer",
+          minimum: properties.duration.minimum,
+          maximum: properties.duration.maximum,
+        },
+        gender: { enum: properties.gender.enum },
+        output_format: { enum: properties.output_format.enum },
+      },
+    });
+    expect(properties.lyrics).not.toHaveProperty("maxLength");
+    expect(properties.lyrics.description).toContain("up to 5000 characters");
+    expect(properties.prompt).not.toHaveProperty("maxLength");
+    expect(properties.prompt.description).toContain("up to 1024 characters");
+    expect(properties.duration.description).toContain(
+      "Cannot be combined with reference_id, vocal_id or melody_id."
+    );
+  });
+
+  it.each(murekaV9p6Song.quotes)("accepts the quoted body: $case", (row) => {
+    expect(schema.parse(quotedBody(row))).toEqual(quotedBody(row));
+  });
+
+  // The free quote priced every one of these; the schema still refuses them.
+  it.each(murekaV9p6Song.unvalidated)("refuses $case", (row) => {
+    expect(row).toMatchObject({ status: 200, price: 0.225 });
+    expect(schema.safeParse(quotedBody(row)).success).toBe(false);
+  });
+
+  it("combines the three file IDs, but none of them with duration", () => {
+    const ids = {
+      reference_id: "ref_123",
+      vocal_id: "voc_123",
+      melody_id: "mel_123",
+    };
+    expect(schema.safeParse({ lyrics, ...ids }).success).toBe(true);
+    const refused = schema.safeParse({ lyrics, ...ids, duration: 120 });
+    expect(refused.error?.issues).toMatchObject([
+      {
+        path: ["duration"],
+        message:
+          "duration cannot be combined with reference_id, vocal_id or melody_id.",
+      },
+    ]);
   });
 });
 
@@ -10005,6 +10244,11 @@ describe("WaveSpeed MiniMax H3 Singularity image-to-video", () => {
       default: true,
       type: "boolean",
     });
+    // WaveSpeed flipped the default from true (2026-12-17 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.seed.type).toBe("integer");
   });
 
@@ -10116,6 +10360,11 @@ describe("WaveSpeed open-weights MiniMax H3 image-to-video", () => {
       default: true,
       type: "boolean",
     });
+    // WaveSpeed flipped the default from true (2026-12-17 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.seed.type).toBe("integer");
   });
 
@@ -10482,6 +10731,11 @@ describe("WaveSpeed open-weights MiniMax H3 text-to-video", () => {
       default: true,
       type: "boolean",
     });
+    // WaveSpeed flipped the default from true (2026-12-17 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.seed.type).toBe("integer");
   });
 
@@ -10950,16 +11204,16 @@ describe("WaveSpeed MiniMax H3 Singularity reference-to-video", () => {
         catalog.properties[key].maxItems
       );
     }
-    for (const key of [
-      "duration",
-      "resolution",
-      "aspect_ratio",
-      "enable_prompt_expansion",
-    ] as const) {
+    for (const key of ["duration", "resolution", "aspect_ratio"] as const) {
       expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
         `WaveSpeed default: ${catalog.properties[key].default}`
       );
     }
+    // WaveSpeed flipped enable_prompt_expansion from default true (2026-12-17
+    // snapshot) to default false (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.enable_prompt_expansion.type).toBe("boolean");
     expect(catalog.properties.seed.type).toBe("integer");
   });
@@ -11144,16 +11398,16 @@ describe("WaveSpeed MiniMax H3 Open Weights reference-to-video", () => {
         catalog.properties[key].maxItems
       );
     }
-    for (const key of [
-      "duration",
-      "resolution",
-      "aspect_ratio",
-      "enable_prompt_expansion",
-    ] as const) {
+    for (const key of ["duration", "resolution", "aspect_ratio"] as const) {
       expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
         `WaveSpeed default: ${catalog.properties[key].default}`
       );
     }
+    // WaveSpeed flipped enable_prompt_expansion from default true (2026-12-17
+    // snapshot) to default false (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.enable_prompt_expansion.type).toBe("boolean");
     expect(catalog.properties.seed.type).toBe("integer");
   });

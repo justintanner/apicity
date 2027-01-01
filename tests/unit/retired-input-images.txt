@@ -1,7 +1,6 @@
 tests/integration/alibaba-uploads-policy.test.ts
 tests/integration/alibaba-vision-json.test.ts
 tests/integration/alibaba-wan-i2v.test.ts
-tests/integration/b2-real-asset-e2e.test.ts
 tests/integration/fal-alibaba-happy-horse-image-to-video.test.ts
 tests/integration/fal-alibaba-happy-horse-reference-to-video.test.ts
 tests/integration/fal-alibaba-happy-wan-image-to-video.test.ts
@@ -195,7 +194,6 @@ tests/integration/upload-recordings.test.ts
 tests/integration/xai-imagine-billing.test.ts
 tests/integration/xai-vision-json.test.ts
 tests/recordings/alibaba_1329897167/uploads-policy_611870938/recording.har
-tests/recordings/b2_2402036085/real-asset-e2e_2913189355/recording.har
 tests/recordings/fal_2801268556/alibaba-happy-wan-prime-reference-to-video_2222532231/recording.har
 tests/recordings/fal_2801268556/alibaba-happy-wan-reference-to-video_4049761277/recording.har
 tests/recordings/fal_2801268556/alibaba-happy-wan-us-prime-reference-to-video_3796603348/recording.har

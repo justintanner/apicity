@@ -18,143 +18,141 @@ export const buildQueryString = helper(PROVIDER, "buildQueryString");
 /** The `fal` provider, on the Rust runtime. */
 export function createFal(options = {}) {
   const e = createClient(PROVIDER, options);
-  const f99 = e(99, [], { plain: true });
   const f101 = e(101, [], { plain: true });
-  const f102 = e(102, [], { plain: true });
-  const f105 = e(105, [], { plain: true });
-  const f100 = e(100, [], { plain: true });
   const f103 = e(103, [], { plain: true });
   const f104 = e(104, [], { plain: true });
-  const f108 = e(108, [], { plain: true });
   const f107 = e(107, [], { plain: true });
+  const f102 = e(102, [], { plain: true });
+  const f105 = e(105, [], { plain: true });
   const f106 = e(106, [], { plain: true });
-  const f113 = e(113, [], { stream: true });
   const f110 = e(110, [], { plain: true });
-  const f112 = e(112, [], { plain: true });
-  const f111 = e(111, [], { plain: true });
   const f109 = e(109, [], { plain: true });
-  const f114 = e(114, [], { bare: true });
-  const f115 = e(115, [], { plain: true });
-  const f116 = e(116, [], { plain: true });
+  const f108 = e(108, [], { plain: true });
+  const f115 = e(115, [], { stream: true });
+  const f112 = e(112, [], { plain: true });
+  const f114 = e(114, [], { plain: true });
+  const f113 = e(113, [], { plain: true });
+  const f111 = e(111, [], { plain: true });
+  const f116 = e(116, [], { bare: true });
+  const f117 = e(117, [], { plain: true });
+  const f118 = e(118, [], { plain: true });
+  const f352 = e(352, [], { plain: true });
+  const f353 = e(353, [], { plain: true });
+  const f354 = e(354, [], { plain: true });
+  const f331 = e(331, [], { plain: true });
+  const f337 = e(337, [], { plain: true });
+  const f336 = e(336, [], { plain: true });
+  const f335 = e(335, [], { plain: true });
+  const f348 = e(348, [], { plain: true });
   const f349 = e(349, [], { plain: true });
   const f350 = e(350, [], { plain: true });
   const f351 = e(351, [], { plain: true });
-  const f328 = e(328, [], { plain: true });
-  const f334 = e(334, [], { plain: true });
-  const f333 = e(333, [], { plain: true });
   const f332 = e(332, [], { plain: true });
-  const f345 = e(345, [], { plain: true });
-  const f346 = e(346, [], { plain: true });
-  const f347 = e(347, [], { plain: true });
-  const f348 = e(348, [], { plain: true });
+  const f333 = e(333, [], { plain: true });
+  const f334 = e(334, [], { plain: true });
+  const f339 = e(339, [], { plain: true });
+  const f340 = e(340, [], { plain: true });
+  const f338 = e(338, [], { plain: true });
+  const f341 = e(341, [], { plain: true });
+  const f328 = e(328, [], { plain: true });
   const f329 = e(329, [], { plain: true });
   const f330 = e(330, [], { plain: true });
-  const f331 = e(331, [], { plain: true });
-  const f336 = e(336, [], { plain: true });
-  const f337 = e(337, [], { plain: true });
-  const f335 = e(335, [], { plain: true });
-  const f338 = e(338, [], { plain: true });
-  const f325 = e(325, [], { plain: true });
+  const f342 = e(342, [], { plain: true });
   const f326 = e(326, [], { plain: true });
   const f327 = e(327, [], { plain: true });
-  const f339 = e(339, [], { plain: true });
+  const f325 = e(325, [], { plain: true });
   const f323 = e(323, [], { plain: true });
   const f324 = e(324, [], { plain: true });
   const f322 = e(322, [], { plain: true });
-  const f320 = e(320, [], { plain: true });
-  const f321 = e(321, [], { plain: true });
   const f319 = e(319, [], { plain: true });
+  const f321 = e(321, [], { plain: true });
+  const f320 = e(320, [], { plain: true });
+  const f315 = e(315, [], { plain: true });
   const f316 = e(316, [], { plain: true });
-  const f318 = e(318, [], { plain: true });
-  const f317 = e(317, [], { plain: true });
-  const f312 = e(312, [], { plain: true });
-  const f313 = e(313, [], { plain: true });
-  const f296 = e(296, [], { plain: true });
-  const f297 = e(297, [], { plain: true });
-  const f298 = e(298, [], { plain: true });
   const f299 = e(299, [], { plain: true });
+  const f300 = e(300, [], { plain: true });
+  const f301 = e(301, [], { plain: true });
+  const f302 = e(302, [], { plain: true });
+  const f298 = e(298, [], { plain: true });
+  const f296 = e(296, [], { plain: true });
   const f295 = e(295, [], { plain: true });
-  const f293 = e(293, [], { plain: true });
-  const f292 = e(292, [], { plain: true });
   const f1 = e(1, [], { plain: true });
-  const f244 = e(244, [], { plain: true });
-  const f245 = e(245, [], { plain: true });
+  const f247 = e(247, [], { plain: true });
+  const f248 = e(248, [], { plain: true });
   const f2 = e(2, [], { plain: true });
   const f3 = e(3, [], { plain: true });
-  const f290 = e(290, [], { plain: true });
-  const f289 = e(289, [], { plain: true });
-  const f281 = e(281, [], { plain: true });
-  const f282 = e(282, [], { plain: true });
-  const f283 = e(283, [], { plain: true });
+  const f293 = e(293, [], { plain: true });
+  const f292 = e(292, [], { plain: true });
   const f284 = e(284, [], { plain: true });
   const f285 = e(285, [], { plain: true });
   const f286 = e(286, [], { plain: true });
   const f287 = e(287, [], { plain: true });
   const f288 = e(288, [], { plain: true });
-  const f280 = e(280, [], { plain: true });
-  const f279 = e(279, [], { plain: true });
-  const f273 = e(273, [], { plain: true });
-  const f274 = e(274, [], { plain: true });
-  const f275 = e(275, [], { plain: true });
+  const f289 = e(289, [], { plain: true });
+  const f290 = e(290, [], { plain: true });
+  const f291 = e(291, [], { plain: true });
+  const f283 = e(283, [], { plain: true });
+  const f282 = e(282, [], { plain: true });
   const f276 = e(276, [], { plain: true });
   const f277 = e(277, [], { plain: true });
   const f278 = e(278, [], { plain: true });
-  const f270 = e(270, [], { plain: true });
-  const f271 = e(271, [], { plain: true });
+  const f279 = e(279, [], { plain: true });
+  const f280 = e(280, [], { plain: true });
+  const f281 = e(281, [], { plain: true });
+  const f273 = e(273, [], { plain: true });
+  const f274 = e(274, [], { plain: true });
+  const f275 = e(275, [], { plain: true });
   const f272 = e(272, [], { plain: true });
   const f269 = e(269, [], { plain: true });
+  const f268 = e(268, [], { plain: true });
+  const f267 = e(267, [], { plain: true });
   const f266 = e(266, [], { plain: true });
   const f265 = e(265, [], { plain: true });
-  const f264 = e(264, [], { plain: true });
-  const f263 = e(263, [], { plain: true });
-  const f262 = e(262, [], { plain: true });
-  const f256 = e(256, [], { plain: true });
-  const f257 = e(257, [], { plain: true });
-  const f258 = e(258, [], { plain: true });
   const f259 = e(259, [], { plain: true });
   const f260 = e(260, [], { plain: true });
+  const f261 = e(261, [], { plain: true });
+  const f262 = e(262, [], { plain: true });
+  const f263 = e(263, [], { plain: true });
+  const f255 = e(255, [], { plain: true });
+  const f256 = e(256, [], { plain: true });
+  const f258 = e(258, [], { plain: true });
+  const f257 = e(257, [], { plain: true });
+  const f250 = e(250, [], { plain: true });
+  const f249 = e(249, [], { plain: true });
+  const f251 = e(251, [], { plain: true });
   const f252 = e(252, [], { plain: true });
   const f253 = e(253, [], { plain: true });
-  const f255 = e(255, [], { plain: true });
   const f254 = e(254, [], { plain: true });
-  const f247 = e(247, [], { plain: true });
-  const f246 = e(246, [], { plain: true });
-  const f248 = e(248, [], { plain: true });
-  const f249 = e(249, [], { plain: true });
-  const f250 = e(250, [], { plain: true });
-  const f251 = e(251, [], { plain: true });
-  const f238 = e(238, [], { plain: true });
-  const f237 = e(237, [], { plain: true });
-  const f239 = e(239, [], { plain: true });
-  const f240 = e(240, [], { plain: true });
   const f241 = e(241, [], { plain: true });
+  const f240 = e(240, [], { plain: true });
   const f242 = e(242, [], { plain: true });
   const f243 = e(243, [], { plain: true });
-  const f310 = e(310, [], { plain: true });
-  const f309 = e(309, [], { plain: true });
-  const f268 = e(268, [], { plain: true });
-  const f235 = e(235, [], { plain: true });
-  const f267 = e(267, [], { plain: true });
-  const f234 = e(234, [], { plain: true });
-  const f179 = e(179, [], { plain: true });
-  const f178 = e(178, [], { plain: true });
+  const f244 = e(244, [], { plain: true });
+  const f245 = e(245, [], { plain: true });
+  const f246 = e(246, [], { plain: true });
+  const f313 = e(313, [], { plain: true });
+  const f312 = e(312, [], { plain: true });
+  const f271 = e(271, [], { plain: true });
+  const f238 = e(238, [], { plain: true });
+  const f270 = e(270, [], { plain: true });
+  const f237 = e(237, [], { plain: true });
+  const f182 = e(182, [], { plain: true });
+  const f181 = e(181, [], { plain: true });
+  const f175 = e(175, [], { plain: true });
+  const f174 = e(174, [], { plain: true });
   const f173 = e(173, [], { plain: true });
-  const f172 = e(172, [], { plain: true });
-  const f171 = e(171, [], { plain: true });
-  const f177 = e(177, [], { plain: true });
+  const f179 = e(179, [], { plain: true });
+  const f180 = e(180, [], { plain: true });
+  const f169 = e(169, [], { plain: true });
+  const f168 = e(168, [], { plain: true });
+  const f358 = e(358, [], { plain: true });
+  const f239 = e(239, [], { plain: true });
   const f167 = e(167, [], { plain: true });
   const f166 = e(166, [], { plain: true });
-  const f355 = e(355, [], { plain: true });
-  const f236 = e(236, [], { plain: true });
-  const f165 = e(165, [], { plain: true });
+  const f317 = e(317, [], { plain: true });
+  const f318 = e(318, [], { plain: true });
   const f164 = e(164, [], { plain: true });
-  const f314 = e(314, [], { plain: true });
-  const f315 = e(315, [], { plain: true });
-  const f162 = e(162, [], { plain: true });
-  const f161 = e(161, [], { plain: true });
-  const f216 = e(216, [], { plain: true });
-  const f217 = e(217, [], { plain: true });
-  const f218 = e(218, [], { plain: true });
+  const f163 = e(163, [], { plain: true });
   const f219 = e(219, [], { plain: true });
   const f220 = e(220, [], { plain: true });
   const f221 = e(221, [], { plain: true });
@@ -167,47 +165,50 @@ export function createFal(options = {}) {
   const f228 = e(228, [], { plain: true });
   const f229 = e(229, [], { plain: true });
   const f230 = e(230, [], { plain: true });
-  const f213 = e(213, [], { plain: true });
-  const f212 = e(212, [], { plain: true });
-  const f211 = e(211, [], { plain: true });
-  const f214 = e(214, [], { plain: true });
-  const f215 = e(215, [], { plain: true });
   const f231 = e(231, [], { plain: true });
   const f232 = e(232, [], { plain: true });
-  const f210 = e(210, [], { plain: true });
-  const f352 = e(352, [], { plain: true });
-  const f6 = e(6, [], { plain: true });
-  const f7 = e(7, [], { plain: true });
+  const f233 = e(233, [], { plain: true });
+  const f216 = e(216, [], { plain: true });
+  const f215 = e(215, [], { plain: true });
+  const f214 = e(214, [], { plain: true });
+  const f217 = e(217, [], { plain: true });
+  const f218 = e(218, [], { plain: true });
+  const f234 = e(234, [], { plain: true });
+  const f235 = e(235, [], { plain: true });
+  const f213 = e(213, [], { plain: true });
+  const f355 = e(355, [], { plain: true });
   const f8 = e(8, [], { plain: true });
   const f9 = e(9, [], { plain: true });
   const f10 = e(10, [], { plain: true });
   const f11 = e(11, [], { plain: true });
+  const f12 = e(12, [], { plain: true });
+  const f13 = e(13, [], { plain: true });
   const f5 = e(5, [], { plain: true });
   const f4 = e(4, [], { plain: true });
-  const f156 = e(156, [], { plain: true });
-  const f157 = e(157, [], { plain: true });
+  const f7 = e(7, [], { plain: true });
+  const f6 = e(6, [], { plain: true });
   const f158 = e(158, [], { plain: true });
   const f159 = e(159, [], { plain: true });
-  const f155 = e(155, [], { plain: true });
-  const f152 = e(152, [], { plain: true });
-  const f153 = e(153, [], { plain: true });
+  const f160 = e(160, [], { plain: true });
+  const f161 = e(161, [], { plain: true });
+  const f157 = e(157, [], { plain: true });
   const f154 = e(154, [], { plain: true });
-  const f233 = e(233, [], { plain: true });
-  const f141 = e(141, [], { plain: true });
-  const f140 = e(140, [], { plain: true });
-  const f22 = e(22, [], { plain: true });
-  const f12 = e(12, [], { plain: true });
-  const f16 = e(16, [], { plain: true });
-  const f13 = e(13, [], { plain: true });
-  const f17 = e(17, [], { plain: true });
+  const f155 = e(155, [], { plain: true });
+  const f156 = e(156, [], { plain: true });
+  const f236 = e(236, [], { plain: true });
+  const f143 = e(143, [], { plain: true });
+  const f142 = e(142, [], { plain: true });
+  const f24 = e(24, [], { plain: true });
   const f14 = e(14, [], { plain: true });
+  const f18 = e(18, [], { plain: true });
   const f15 = e(15, [], { plain: true });
   const f19 = e(19, [], { plain: true });
-  const f18 = e(18, [], { plain: true });
-  const f20 = e(20, [], { plain: true });
+  const f16 = e(16, [], { plain: true });
+  const f17 = e(17, [], { plain: true });
   const f21 = e(21, [], { plain: true });
-  const f142 = e(142, [], { plain: true });
-  const f143 = e(143, [], { plain: true });
+  const f20 = e(20, [], { plain: true });
+  const f22 = e(22, [], { plain: true });
+  const f23 = e(23, [], { plain: true });
   const f144 = e(144, [], { plain: true });
   const f145 = e(145, [], { plain: true });
   const f146 = e(146, [], { plain: true });
@@ -216,261 +217,263 @@ export function createFal(options = {}) {
   const f149 = e(149, [], { plain: true });
   const f150 = e(150, [], { plain: true });
   const f151 = e(151, [], { plain: true });
-  const f23 = e(23, [], { plain: true });
-  const f24 = e(24, [], { plain: true });
+  const f152 = e(152, [], { plain: true });
+  const f153 = e(153, [], { plain: true });
   const f25 = e(25, [], { plain: true });
   const f26 = e(26, [], { plain: true });
-  const f300 = e(300, [], { plain: true });
-  const f301 = e(301, [], { plain: true });
-  const f302 = e(302, [], { plain: true });
-  const f33 = e(33, [], { plain: true });
-  const f35 = e(35, [], { plain: true });
-  const f34 = e(34, [], { plain: true });
   const f27 = e(27, [], { plain: true });
-  const f32 = e(32, [], { plain: true });
-  const f31 = e(31, [], { plain: true });
   const f28 = e(28, [], { plain: true });
-  const f29 = e(29, [], { plain: true });
-  const f30 = e(30, [], { plain: true });
   const f303 = e(303, [], { plain: true });
   const f304 = e(304, [], { plain: true });
   const f305 = e(305, [], { plain: true });
-  const f307 = e(307, [], { plain: true });
-  const f306 = e(306, [], { plain: true });
+  const f35 = e(35, [], { plain: true });
   const f37 = e(37, [], { plain: true });
-  const f38 = e(38, [], { plain: true });
-  const f39 = e(39, [], { plain: true });
   const f36 = e(36, [], { plain: true });
+  const f29 = e(29, [], { plain: true });
+  const f34 = e(34, [], { plain: true });
+  const f33 = e(33, [], { plain: true });
+  const f30 = e(30, [], { plain: true });
+  const f31 = e(31, [], { plain: true });
+  const f32 = e(32, [], { plain: true });
+  const f306 = e(306, [], { plain: true });
+  const f307 = e(307, [], { plain: true });
+  const f308 = e(308, [], { plain: true });
+  const f310 = e(310, [], { plain: true });
+  const f309 = e(309, [], { plain: true });
+  const f39 = e(39, [], { plain: true });
   const f40 = e(40, [], { plain: true });
   const f41 = e(41, [], { plain: true });
-  const f45 = e(45, [], { plain: true });
-  const f46 = e(46, [], { plain: true });
-  const f47 = e(47, [], { plain: true });
+  const f38 = e(38, [], { plain: true });
   const f42 = e(42, [], { plain: true });
   const f43 = e(43, [], { plain: true });
-  const f44 = e(44, [], { plain: true });
-  const f56 = e(56, [], { plain: true });
-  const f170 = e(170, [], { plain: true });
-  const f169 = e(169, [], { plain: true });
-  const f168 = e(168, [], { plain: true });
+  const f47 = e(47, [], { plain: true });
   const f48 = e(48, [], { plain: true });
   const f49 = e(49, [], { plain: true });
+  const f44 = e(44, [], { plain: true });
+  const f45 = e(45, [], { plain: true });
+  const f46 = e(46, [], { plain: true });
+  const f58 = e(58, [], { plain: true });
+  const f172 = e(172, [], { plain: true });
+  const f171 = e(171, [], { plain: true });
+  const f170 = e(170, [], { plain: true });
   const f50 = e(50, [], { plain: true });
   const f51 = e(51, [], { plain: true });
   const f52 = e(52, [], { plain: true });
   const f53 = e(53, [], { plain: true });
   const f54 = e(54, [], { plain: true });
   const f55 = e(55, [], { plain: true });
+  const f56 = e(56, [], { plain: true });
+  const f57 = e(57, [], { plain: true });
+  const f189 = e(189, [], { plain: true });
+  const f314 = e(314, [], { plain: true });
+  const f294 = e(294, [], { plain: true });
+  const f188 = e(188, [], { plain: true });
+  const f187 = e(187, [], { plain: true });
   const f186 = e(186, [], { plain: true });
-  const f311 = e(311, [], { plain: true });
-  const f291 = e(291, [], { plain: true });
   const f185 = e(185, [], { plain: true });
   const f184 = e(184, [], { plain: true });
   const f183 = e(183, [], { plain: true });
-  const f182 = e(182, [], { plain: true });
-  const f181 = e(181, [], { plain: true });
-  const f180 = e(180, [], { plain: true });
-  const f163 = e(163, [], { plain: true });
+  const f165 = e(165, [], { plain: true });
+  const f141 = e(141, [], { plain: true });
+  const f191 = e(191, [], { plain: true });
+  const f190 = e(190, [], { plain: true });
   const f139 = e(139, [], { plain: true });
-  const f188 = e(188, [], { plain: true });
-  const f187 = e(187, [], { plain: true });
-  const f137 = e(137, [], { plain: true });
-  const f189 = e(189, [], { plain: true });
-  const f74 = e(74, [], { plain: true });
-  const f75 = e(75, [], { plain: true });
+  const f192 = e(192, [], { plain: true });
   const f76 = e(76, [], { plain: true });
   const f77 = e(77, [], { plain: true });
-  const f79 = e(79, [], { plain: true });
   const f78 = e(78, [], { plain: true });
-  const f83 = e(83, [], { plain: true });
+  const f79 = e(79, [], { plain: true });
   const f81 = e(81, [], { plain: true });
   const f80 = e(80, [], { plain: true });
-  const f82 = e(82, [], { plain: true });
-  const f70 = e(70, [], { plain: true });
-  const f91 = e(91, [], { plain: true });
-  const f90 = e(90, [], { plain: true });
   const f85 = e(85, [], { plain: true });
+  const f83 = e(83, [], { plain: true });
+  const f82 = e(82, [], { plain: true });
   const f84 = e(84, [], { plain: true });
+  const f72 = e(72, [], { plain: true });
+  const f93 = e(93, [], { plain: true });
+  const f92 = e(92, [], { plain: true });
   const f87 = e(87, [], { plain: true });
   const f86 = e(86, [], { plain: true });
   const f89 = e(89, [], { plain: true });
   const f88 = e(88, [], { plain: true });
-  const f119 = e(119, [], { plain: true });
-  const f97 = e(97, [], { plain: true });
-  const f98 = e(98, [], { plain: true });
-  const f58 = e(58, [], { plain: true });
-  const f195 = e(195, [], { plain: true });
-  const f194 = e(194, [], { plain: true });
-  const f193 = e(193, [], { plain: true });
-  const f192 = e(192, [], { plain: true });
-  const f196 = e(196, [], { plain: true });
-  const f197 = e(197, [], { plain: true });
+  const f91 = e(91, [], { plain: true });
+  const f90 = e(90, [], { plain: true });
+  const f121 = e(121, [], { plain: true });
+  const f99 = e(99, [], { plain: true });
+  const f100 = e(100, [], { plain: true });
+  const f60 = e(60, [], { plain: true });
   const f198 = e(198, [], { plain: true });
+  const f197 = e(197, [], { plain: true });
+  const f196 = e(196, [], { plain: true });
+  const f195 = e(195, [], { plain: true });
   const f199 = e(199, [], { plain: true });
   const f200 = e(200, [], { plain: true });
   const f201 = e(201, [], { plain: true });
-  const f59 = e(59, [], { plain: true });
-  const f60 = e(60, [], { plain: true });
+  const f202 = e(202, [], { plain: true });
+  const f203 = e(203, [], { plain: true });
+  const f204 = e(204, [], { plain: true });
   const f61 = e(61, [], { plain: true });
-  const f92 = e(92, [], { plain: true });
-  const f93 = e(93, [], { plain: true });
+  const f62 = e(62, [], { plain: true });
+  const f63 = e(63, [], { plain: true });
+  const f94 = e(94, [], { plain: true });
+  const f95 = e(95, [], { plain: true });
+  const f347 = e(347, [], { plain: true });
+  const f346 = e(346, [], { plain: true });
+  const f345 = e(345, [], { plain: true });
   const f344 = e(344, [], { plain: true });
   const f343 = e(343, [], { plain: true });
-  const f342 = e(342, [], { plain: true });
-  const f341 = e(341, [], { plain: true });
-  const f340 = e(340, [], { plain: true });
   const f0 = e(0, [], { plain: true });
+  const f212 = e(212, [], { plain: true });
+  const f211 = e(211, [], { plain: true });
+  const f210 = e(210, [], { plain: true });
   const f209 = e(209, [], { plain: true });
+  const f68 = e(68, [], { plain: true });
+  const f69 = e(69, [], { plain: true });
+  const f70 = e(70, [], { plain: true });
+  const f71 = e(71, [], { plain: true });
+  const f65 = e(65, [], { plain: true });
+  const f66 = e(66, [], { plain: true });
+  const f67 = e(67, [], { plain: true });
+  const f311 = e(311, [], { plain: true });
+  const f178 = e(178, [], { plain: true });
+  const f177 = e(177, [], { plain: true });
+  const f176 = e(176, [], { plain: true });
+  const f73 = e(73, [], { plain: true });
   const f208 = e(208, [], { plain: true });
   const f207 = e(207, [], { plain: true });
   const f206 = e(206, [], { plain: true });
-  const f66 = e(66, [], { plain: true });
-  const f67 = e(67, [], { plain: true });
-  const f68 = e(68, [], { plain: true });
-  const f69 = e(69, [], { plain: true });
-  const f63 = e(63, [], { plain: true });
-  const f64 = e(64, [], { plain: true });
-  const f65 = e(65, [], { plain: true });
-  const f308 = e(308, [], { plain: true });
-  const f176 = e(176, [], { plain: true });
-  const f175 = e(175, [], { plain: true });
-  const f174 = e(174, [], { plain: true });
-  const f71 = e(71, [], { plain: true });
   const f205 = e(205, [], { plain: true });
-  const f204 = e(204, [], { plain: true });
-  const f203 = e(203, [], { plain: true });
-  const f202 = e(202, [], { plain: true });
-  const f72 = e(72, [], { plain: true });
-  const f73 = e(73, [], { plain: true });
-  const f62 = e(62, [], { plain: true });
-  const f118 = e(118, [], { plain: true });
-  const f117 = e(117, [], { plain: true });
-  const f57 = e(57, [], { plain: true });
-  const f354 = e(354, [], { plain: true });
-  const f353 = e(353, [], { plain: true });
-  const f356 = e(356, [], { plain: true });
-  const f126 = e(126, [], { plain: true });
+  const f74 = e(74, [], { plain: true });
+  const f75 = e(75, [], { plain: true });
+  const f64 = e(64, [], { plain: true });
   const f120 = e(120, [], { plain: true });
-  const f127 = e(127, [], { plain: true });
-  const f122 = e(122, [], { plain: true });
-  const f125 = e(125, [], { plain: true });
-  const f121 = e(121, [], { plain: true });
-  const f124 = e(124, [], { plain: true });
-  const f123 = e(123, [], { plain: true });
-  const f294 = e(294, [], { plain: true });
+  const f119 = e(119, [], { plain: true });
+  const f59 = e(59, [], { plain: true });
+  const f357 = e(357, [], { plain: true });
+  const f356 = e(356, [], { plain: true });
+  const f359 = e(359, [], { plain: true });
   const f128 = e(128, [], { plain: true });
+  const f122 = e(122, [], { plain: true });
   const f129 = e(129, [], { plain: true });
-  const f131 = e(131, [], { plain: true });
+  const f124 = e(124, [], { plain: true });
+  const f127 = e(127, [], { plain: true });
+  const f123 = e(123, [], { plain: true });
+  const f126 = e(126, [], { plain: true });
+  const f125 = e(125, [], { plain: true });
+  const f297 = e(297, [], { plain: true });
   const f130 = e(130, [], { plain: true });
-  const f134 = e(134, [], { plain: true });
-  const f135 = e(135, [], { plain: true });
+  const f131 = e(131, [], { plain: true });
   const f133 = e(133, [], { plain: true });
   const f132 = e(132, [], { plain: true });
-  const f191 = e(191, [], { plain: true });
-  const f190 = e(190, [], { plain: true });
-  const f160 = e(160, [], { plain: true });
-  const f138 = e(138, [], { plain: true });
   const f136 = e(136, [], { plain: true });
-  const f261 = e(261, [], { session: { session: "fal-transcribe", listener: "onEvent", audio: "event", commits: true, packs: true } });
-  const f95 = e(95, [], { plain: true, passesReason: true });
-  const f96 = e(96, [], { plain: true, passesReason: true });
-  const f94 = e(94, [], { random: true, handsOver: "response", passesReason: true });
-  const f99_2 = e(99, [], { plain: true });
+  const f137 = e(137, [], { plain: true });
+  const f135 = e(135, [], { plain: true });
+  const f134 = e(134, [], { plain: true });
+  const f194 = e(194, [], { plain: true });
+  const f193 = e(193, [], { plain: true });
+  const f162 = e(162, [], { plain: true });
+  const f140 = e(140, [], { plain: true });
+  const f138 = e(138, [], { plain: true });
+  const f264 = e(264, [], { session: { session: "fal-transcribe", listener: "onEvent", audio: "event", commits: true, packs: true } });
+  const f97 = e(97, [], { plain: true, passesReason: true });
+  const f98 = e(98, [], { plain: true, passesReason: true });
+  const f96 = e(96, [], { random: true, handsOver: "response", passesReason: true });
   const f101_2 = e(101, [], { plain: true });
-  const f358 = e(358);
-  const f115_2 = e(115, [], { plain: true });
-  const f357 = e(357, [], { stream: true });
+  const f103_2 = e(103, [], { plain: true });
+  const f361 = e(361);
+  const f117_2 = e(117, [], { plain: true });
+  const f360 = e(360, [], { stream: true });
   const n0 = {
     sandAi: {
       magi2: {
-        imageToVideo: f349,
-        referenceToVideo: f350,
-        textToVideo: f351,
+        imageToVideo: f352,
+        referenceToVideo: f353,
+        textToVideo: f354,
       },
     },
     kling: {
       v4: {
-        textToVideo: f328,
+        textToVideo: f331,
         videoToVideo: {
-          edit: f334,
+          edit: f337,
         },
-        referenceToVideo: f333,
-        imageToVideo: f332,
+        referenceToVideo: f336,
+        imageToVideo: f335,
         flash: {
-          imageToVideo: f345,
-          textToVideo: f346,
-          referenceToVideo: f347,
-          videoToVideo: f348,
+          imageToVideo: f348,
+          textToVideo: f349,
+          referenceToVideo: f350,
+          videoToVideo: f351,
         },
-        imageToImage: f329,
-        longImage: f330,
-        textToImage: f331,
+        imageToImage: f332,
+        longImage: f333,
+        textToImage: f334,
       },
       v4p5Preview: {
-        referenceToVideo: f336,
-        textToVideo: f337,
-        imageToVideo: f335,
+        referenceToVideo: f339,
+        textToVideo: f340,
+        imageToVideo: f338,
       },
     },
     heygen: {
       v2: {
-        videoAgent: f338,
+        videoAgent: f341,
         translate: {
-          speed: f325,
-          precision: f326,
+          speed: f328,
+          precision: f329,
         },
       },
       v3: {
-        fillerWordRemoval: f327,
-        videoAgent: f339,
+        fillerWordRemoval: f330,
+        videoAgent: f342,
         lipsync: {
-          speed: f323,
-          precision: f324,
+          speed: f326,
+          precision: f327,
         },
       },
       avatar5: {
-        digitalTwin: f322,
+        digitalTwin: f325,
       },
       avatar4: {
-        digitalTwin: f320,
-        imageToVideo: f321,
+        digitalTwin: f323,
+        imageToVideo: f324,
       },
       avatar3: {
-        digitalTwin: f319,
+        digitalTwin: f322,
       },
       heygenVideo: {
-        textToVideo: f316,
-        referenceToVideo: f318,
-        imageToVideo: f317,
+        textToVideo: f319,
+        referenceToVideo: f321,
+        imageToVideo: f320,
       },
-      heygenVoice: f312,
+      heygenVoice: f315,
     },
     pixverse: {
       musicVideo: {
-        vibemv: f296,
+        vibemv: f299,
       },
       v7: {
-        textToVideo: f297,
-        imageToVideo: f298,
-        referenceToVideo: f299,
+        textToVideo: f300,
+        imageToVideo: f301,
+        referenceToVideo: f302,
       },
     },
     pixelcut: {
-      loopingVideo: f295,
+      loopingVideo: f298,
     },
     openrouter: {
       router: {
-        decisions: f293,
+        decisions: f296,
       },
     },
     veed: {
-      cleanAudio: f292,
+      cleanAudio: f295,
     },
     flux2Flex: f1,
     krea: {
       v3: {
-        edit: f244,
-        textToImage: f245,
+        edit: f247,
+        textToImage: f248,
       },
     },
     kandinsky6Pro: {
@@ -479,426 +482,431 @@ export function createFal(options = {}) {
     },
     vidu: {
       q4: {
-        referenceToVideo: f290,
-        imageToVideo: f289,
+        referenceToVideo: f293,
+        imageToVideo: f292,
       },
     },
     nanoBanana3: {
-      textToImage: f281,
-      edit: f282,
-      upsample: f283,
-      segment: f284,
-      layerDecomposition: f285,
-      svgLayering: f286,
-      densePerception: f287,
-      videoToImage: f288,
+      textToImage: f284,
+      edit: f285,
+      upsample: f286,
+      segment: f287,
+      layerDecomposition: f288,
+      svgLayering: f289,
+      densePerception: f290,
+      videoToImage: f291,
     },
     nanoBanana2p1: {
-      edit: f280,
-      textToImage: f279,
+      edit: f283,
+      textToImage: f282,
     },
     mureka: {
       api: {
         generate: {
-          lyrics: f273,
-          instrumental: f274,
-          song: f275,
-          podcast: f276,
+          lyrics: f276,
+          instrumental: f277,
+          song: f278,
+          podcast: f279,
         },
       },
       v9p6: {
         generate: {
-          song: f277,
-          instrumental: f278,
+          song: f280,
+          instrumental: f281,
         },
       },
     },
     mireloAi: {
       sfx2p0: {
-        textToAudio: f270,
-        videoToAudio: f271,
-        videoToVideo: f272,
+        textToAudio: f273,
+        videoToAudio: f274,
+        videoToVideo: f275,
       },
     },
-    marigoldV2: f269,
+    marigoldV2: f272,
     luma: {
       agent: {
         ray: {
           v3p2: {
-            textToVideo: f266,
-            imageToVideo: f265,
-            videoToVideo: f264,
-            reframe: f263,
+            textToVideo: f269,
+            imageToVideo: f268,
+            videoToVideo: f267,
+            reframe: f266,
           },
         },
       },
     },
     nvidia: {
       cosmos3Super: {
-        imageToVideo: f262,
+        imageToVideo: f265,
       },
     },
     microsoft: {
       maiImage2p7: {
-        edit: f256,
-        textToImage: f257,
+        edit: f259,
+        textToImage: f260,
         flash: {
-          edit: f258,
-          textToImage: f259,
+          edit: f261,
+          textToImage: f262,
         },
       },
       maiTranscribe2: {
-        speechToText: f260,
+        speechToText: f263,
       },
     },
     openai: {
-      gptImage2: f252,
+      gptImage2: f255,
       gptImage2p5: {
         flare: {
-          textToImage: f255,
-          edit: f254,
+          textToImage: f258,
+          edit: f257,
         },
         sunburst: {
-          textToImage: f247,
-          edit: f246,
+          textToImage: f250,
+          edit: f249,
         },
       },
       gptImage2p6: {
         sunburst: {
-          textToImage: f248,
-          edit: f249,
+          textToImage: f251,
+          edit: f252,
         },
         flare: {
-          edit: f250,
-          textToImage: f251,
+          edit: f253,
+          textToImage: f254,
         },
       },
     },
     meta: {
       museImage: {
-        edit: f238,
-        textToImage: f237,
+        edit: f241,
+        textToImage: f240,
       },
       museVideo2: {
-        textToVideo: f239,
-        imageToVideo: f240,
-        referenceToVideo: f241,
-        videoToVideo: f242,
-        continueVideo: f243,
+        textToVideo: f242,
+        imageToVideo: f243,
+        referenceToVideo: f244,
+        videoToVideo: f245,
+        continueVideo: f246,
       },
     },
     bria: {
       fibo2: {
-        edit: f310,
-        generate: f309,
+        edit: f313,
+        generate: f312,
       },
-      guidedRemoveBackground: f268,
+      guidedRemoveBackground: f271,
       fiboGen1p5: {
-        textToImage: f235,
+        textToImage: f238,
       },
       fiboEdit1p5: {
-        expand: f267,
-        edit: f234,
-        productHolding: f179,
-        virtualTryOn: f178,
+        expand: f270,
+        edit: f237,
+        productHolding: f182,
+        virtualTryOn: f181,
       },
     },
     recraft: {
       v4p1: {
         flash: {
-          textToImage: f173,
+          textToImage: f175,
         },
       },
     },
     tripo3d: {
       p2: {
-        imageTo3d: f172,
-        textTo3d: f171,
+        imageTo3d: f174,
+        textTo3d: f173,
       },
     },
     google: {
-      lyria3p5: f177,
-      gemini3p8FlashLiteTts: f167,
-      gemini3p8FlashTts: f166,
+      lyria3p5: f179,
+      lyria4: f180,
+      gemini3p8FlashLiteTts: f169,
+      gemini3p8FlashTts: f168,
     },
     elevenlabs: {
       music: {
-        v2: f355,
-        v2p5: f236,
+        v2: f358,
+        v2p5: f239,
       },
       tts: {
-        elevenV4: f165,
-        elevenV4Turbo: f164,
+        elevenV4: f167,
+        elevenV4Turbo: f166,
       },
     },
     ideogram: {
       vector: {
-        imageToVector: f314,
-        textToVector: f315,
+        imageToVector: f317,
+        textToVector: f318,
       },
-      v4p5: f162,
+      v4p5: f164,
     },
     alibaba: {
       happyWan: {
-        imageToVideo: f216,
-        editVideo: f217,
-        textToVideo: f218,
-        referenceToVideo: f219,
-        extendVideo: f220,
+        imageToVideo: f219,
+        editVideo: f220,
+        textToVideo: f221,
+        referenceToVideo: f222,
+        extendVideo: f223,
         prime: {
-          imageToVideo: f221,
-          editVideo: f222,
-          textToVideo: f223,
-          referenceToVideo: f224,
-          extendVideo: f225,
+          imageToVideo: f224,
+          editVideo: f225,
+          textToVideo: f226,
+          referenceToVideo: f227,
+          extendVideo: f228,
         },
         us: {
           prime: {
-            imageToVideo: f226,
-            editVideo: f227,
-            textToVideo: f228,
-            referenceToVideo: f229,
-            extendVideo: f230,
+            imageToVideo: f229,
+            editVideo: f230,
+            textToVideo: f231,
+            referenceToVideo: f232,
+            extendVideo: f233,
           },
         },
       },
       happyHorse: {
         v1p1: {
-          textToVideo: f213,
-          imageToVideo: f212,
-          referenceToVideo: f211,
+          textToVideo: f216,
+          imageToVideo: f215,
+          referenceToVideo: f214,
         },
-        videoEdit: f214,
-        textToVideo: f215,
-        imageToVideo: f231,
-        referenceToVideo: f232,
+        videoEdit: f217,
+        textToVideo: f218,
+        imageToVideo: f234,
+        referenceToVideo: f235,
       },
-      qwenAudio3Tts: f210,
+      qwenAudio3Tts: f213,
       qwenAudio3p1Tts: {
-        plus: f352,
+        plus: f355,
       },
       wan3p0: {
-        textToVideo: f6,
-        imageToVideo: f7,
-        referenceToVideo: f8,
+        textToVideo: f8,
+        imageToVideo: f9,
+        referenceToVideo: f10,
       },
       wan3p0Prime: {
-        textToVideo: f9,
-        imageToVideo: f10,
-        referenceToVideo: f11,
+        textToVideo: f11,
+        imageToVideo: f12,
+        referenceToVideo: f13,
       },
       qwenImage3: {
         textToImage: f5,
         edit: f4,
       },
+      qwenImage3p5: {
+        textToImage: f7,
+        edit: f6,
+      },
     },
     blackforestlabs: {
       flux3: {
         klein: {
-          editImage: f156,
-          textToImage: f158,
+          editImage: f158,
+          textToImage: f160,
           base: {
             editImage: {
-              lora: f155,
+              lora: f157,
             },
-            trainer: f152,
+            trainer: f154,
             textToImage: {
-              lora: f154,
+              lora: f156,
             },
           },
         },
-        editVideo: f233,
-        textToImage: f141,
-        editImage: f140,
-        draftEnhance: f22,
-        extendVideo: f12,
-        firstLastFrameToVideo: f13,
-        imageToVideo: f14,
-        keyframesToVideo: f19,
-        textToVideo: f20,
+        editVideo: f236,
+        textToImage: f143,
+        editImage: f142,
+        draftEnhance: f24,
+        extendVideo: f14,
+        firstLastFrameToVideo: f15,
+        imageToVideo: f16,
+        keyframesToVideo: f21,
+        textToVideo: f22,
       },
       flux3p1: {
-        editImage: f142,
+        editImage: f144,
         fast: {
-          editImage: f143,
-          imageToVideo: f144,
-          referenceToVideo: f145,
-          textToImage: f146,
-          textToVideo: f147,
+          editImage: f145,
+          imageToVideo: f146,
+          referenceToVideo: f147,
+          textToImage: f148,
+          textToVideo: f149,
         },
-        imageToVideo: f148,
-        referenceToVideo: f149,
-        textToImage: f150,
-        textToVideo: f151,
+        imageToVideo: f150,
+        referenceToVideo: f151,
+        textToImage: f152,
+        textToVideo: f153,
       },
       flux3Max: {
-        imageToVideo: f23,
-        keyframesToVideo: f24,
-        textToVideo: f25,
+        imageToVideo: f25,
+        keyframesToVideo: f26,
+        textToVideo: f27,
       },
-      fluxVideoUpscale: f26,
+      fluxVideoUpscale: f28,
     },
     bytedance: {
       seedance2p0: {
         us: {
-          textToVideo: f300,
-          imageToVideo: f301,
-          referenceToVideo: f302,
+          textToVideo: f303,
+          imageToVideo: f304,
+          referenceToVideo: f305,
         },
-        imageToVideo: f33,
-        textToVideo: f35,
-        referenceToVideo: f34,
+        imageToVideo: f35,
+        textToVideo: f37,
+        referenceToVideo: f36,
         fast: {
-          imageToVideo: f27,
-          textToVideo: f32,
-          referenceToVideo: f31,
+          imageToVideo: f29,
+          textToVideo: f34,
+          referenceToVideo: f33,
         },
         mini: {
-          imageToVideo: f28,
-          referenceToVideo: f29,
-          textToVideo: f30,
+          imageToVideo: f30,
+          referenceToVideo: f31,
+          textToVideo: f32,
         },
       },
       seedance2p5: {
         us: {
-          textToVideo: f303,
-          imageToVideo: f304,
-          referenceToVideo: f305,
+          textToVideo: f306,
+          imageToVideo: f307,
+          referenceToVideo: f308,
           draft: {
-            complete: f307,
+            complete: f310,
           },
         },
         draft: {
-          complete: f306,
+          complete: f309,
         },
         flash: {
-          imageToVideo: f37,
-          referenceToVideo: f38,
-          textToVideo: f39,
+          imageToVideo: f39,
+          referenceToVideo: f40,
+          textToVideo: f41,
         },
-        imageToVideo: f36,
-        referenceToVideo: f40,
-        textToVideo: f41,
+        imageToVideo: f38,
+        referenceToVideo: f42,
+        textToVideo: f43,
       },
       seedance2p6: {
-        imageToVideo: f45,
-        referenceToVideo: f46,
-        textToVideo: f47,
+        imageToVideo: f47,
+        referenceToVideo: f48,
+        textToVideo: f49,
         flash: {
-          imageToVideo: f42,
-          referenceToVideo: f43,
-          textToVideo: f44,
+          imageToVideo: f44,
+          referenceToVideo: f45,
+          textToVideo: f46,
         },
       },
       seedSpeech: {
         tts: {
-          v2: f56,
+          v2: f58,
         },
       },
       seedream: {
         v5: {
           flash: {
-            textToImage: f170,
-            edit: f169,
-            layerize: f168,
+            textToImage: f172,
+            edit: f171,
+            layerize: f170,
           },
           lite: {
-            edit: f48,
-            textToImage: f49,
+            edit: f50,
+            textToImage: f51,
           },
           pro: {
-            layerize: f50,
-            textToImage: f51,
-            edit: f52,
+            layerize: f52,
+            textToImage: f53,
+            edit: f54,
           },
         },
         v5p5: {
-          edit: f53,
-          layerize: f54,
-          textToImage: f55,
+          edit: f55,
+          layerize: f56,
+          textToImage: f57,
         },
       },
     },
     minimax: {
       h3Max: {
         lipSync: {
-          imageToVideo: f186,
+          imageToVideo: f189,
         },
-        reframeVideo: f311,
-        relight: f291,
-        threeDToVideo: f185,
-        referenceToVideo: f184,
-        cameraControls: f183,
-        textToVideo: f182,
-        imageToVideo: f181,
-        extendVideo: f180,
-        insertVideo: f163,
-        recast: f139,
+        reframeVideo: f314,
+        relight: f294,
+        threeDToVideo: f188,
+        referenceToVideo: f187,
+        cameraControls: f186,
+        textToVideo: f185,
+        imageToVideo: f184,
+        extendVideo: f183,
+        insertVideo: f165,
+        recast: f141,
       },
       h3MaxTurbo: {
-        textToVideo: f188,
-        imageToVideo: f187,
-        extendVideo: f137,
-        referenceToVideo: f189,
+        textToVideo: f191,
+        imageToVideo: f190,
+        extendVideo: f139,
+        referenceToVideo: f192,
       },
       h3: {
-        textToVideo: f74,
-        imageToVideo: f76,
-        referenceToVideo: f79,
+        textToVideo: f76,
+        imageToVideo: f78,
+        referenceToVideo: f81,
         t2v: {
-          trainer: f83,
+          trainer: f85,
         },
         i2v: {
-          trainer: f81,
+          trainer: f83,
         },
         flf2v: {
-          trainer: f80,
-        },
-        ref2va: {
           trainer: f82,
         },
+        ref2va: {
+          trainer: f84,
+        },
       },
-      music3: f70,
+      music3: f72,
     },
     nanoBananaPro: {
-      textToImage: f91,
-      edit: f90,
+      textToImage: f93,
+      edit: f92,
     },
     nanoBanana: {
-      textToImage: f85,
-      edit: f84,
-    },
-    nanoBanana2: {
       textToImage: f87,
       edit: f86,
     },
-    nanoBanana2Lite: {
+    nanoBanana2: {
       textToImage: f89,
       edit: f88,
     },
-    virtualTryOn: f119,
+    nanoBanana2Lite: {
+      textToImage: f91,
+      edit: f90,
+    },
+    virtualTryOn: f121,
     topaz: {
       upscale: {
         image: {
-          precision: f97,
+          precision: f99,
         },
         video: {
-          precision: f98,
+          precision: f100,
         },
       },
     },
-    geminiOmniFlash: f58,
-    qwenImage: f92,
+    geminiOmniFlash: f60,
+    qwenImage: f94,
     klingVideo: {
       o3: {
         pro: {
           videoToVideo: {
-            reference: f344,
-            edit: f343,
+            reference: f347,
+            edit: f346,
           },
-          referenceToVideo: f342,
-          imageToVideo: f341,
-          textToVideo: f340,
+          referenceToVideo: f345,
+          imageToVideo: f344,
+          textToVideo: f343,
         },
         standard: {
           imageToVideo: f0,
@@ -907,285 +915,285 @@ export function createFal(options = {}) {
       v3: {
         turbo: {
           pro: {
-            imageToVideo: f209,
-            textToVideo: f208,
+            imageToVideo: f212,
+            textToVideo: f211,
           },
           standard: {
-            imageToVideo: f207,
-            textToVideo: f206,
+            imageToVideo: f210,
+            textToVideo: f209,
           },
         },
         pro: {
-          imageToVideo: f66,
-          textToVideo: f67,
-        },
-        standard: {
           imageToVideo: f68,
           textToVideo: f69,
         },
+        standard: {
+          imageToVideo: f70,
+          textToVideo: f71,
+        },
       },
       o3p4k: {
-        imageToVideo: f63,
-        referenceToVideo: f64,
-        textToVideo: f65,
+        imageToVideo: f65,
+        referenceToVideo: f66,
+        textToVideo: f67,
       },
     },
     meshy: {
       v6Lite: {
-        retexture: f308,
+        retexture: f311,
       },
       v7p1: {
-        multiImageTo3d: f176,
-        imageTo3d: f175,
-        textTo3d: f174,
+        multiImageTo3d: f178,
+        imageTo3d: f177,
+        textTo3d: f176,
       },
       v7: {
-        imageTo3d: f71,
+        imageTo3d: f73,
       },
     },
     lightricks: {
       ltx2p5: {
         audioToVideo: {
-          fast: f205,
-          pro: f204,
+          fast: f208,
+          pro: f207,
         },
         textToVideo: {
-          pro: f203,
-          fast: f202,
+          pro: f206,
+          fast: f205,
         },
         imageToVideo: {
-          pro: f72,
-          fast: f73,
+          pro: f74,
+          fast: f75,
         },
       },
     },
     hunyuan: {
       v3: {
-        instructEdit: f62,
+        instructEdit: f64,
       },
     },
     veo3p1: {
-      textToVideo: f118,
-      imageToVideo: f117,
+      textToVideo: f120,
+      imageToVideo: f119,
     },
     falAi: {
       elevenlabs: {
         speechToText: {
-          scribeV2: f57,
+          scribeV2: f59,
         },
-        music: f354,
+        music: f357,
       },
       lyria3: {
-        pro: f353,
+        pro: f356,
       },
       minimaxMusic: {
-        v2p5: f356,
+        v2p5: f359,
       },
     },
     wan: {
       v2p7: {
-        textToImage: f126,
-        edit: f120,
-        textToVideo: f127,
-        imageToVideo: f122,
-        referenceToVideo: f125,
-        editVideo: f121,
+        textToImage: f128,
+        edit: f122,
+        textToVideo: f129,
+        imageToVideo: f124,
+        referenceToVideo: f127,
+        editVideo: f123,
         pro: {
-          textToImage: f124,
-          edit: f123,
+          textToImage: f126,
+          edit: f125,
         },
       },
     },
     xai: {
-      grokVoice: f294,
-      grokImagineImage: f128,
+      grokVoice: f297,
+      grokImagineImage: f130,
       grokImagineVideo: {
-        imageToVideo: f134,
-        referenceToVideo: f135,
-        extendVideo: f133,
-        editVideo: f132,
+        imageToVideo: f136,
+        referenceToVideo: f137,
+        extendVideo: f135,
+        editVideo: f134,
         v1p5: {
-          imageToVideo: f191,
-          textToVideo: f190,
+          imageToVideo: f194,
+          textToVideo: f193,
           lite: {
-            imageToVideo: f160,
-            textToVideo: f138,
+            imageToVideo: f162,
+            textToVideo: f140,
           },
-          referenceToVideo: f136,
+          referenceToVideo: f138,
         },
       },
     },
   };
-  Object.assign(f99, {
-    pricing: f101,
-    usage: f105,
-    analytics: f100,
+  Object.assign(f101, {
+    pricing: f103,
+    usage: f107,
+    analytics: f102,
     requests: {
-      byEndpoint: f103,
-      payloads: f104,
+      byEndpoint: f105,
+      payloads: f106,
     },
   });
-  Object.assign(f101, {
-    estimate: f102,
+  Object.assign(f103, {
+    estimate: f104,
   });
-  Object.assign(f115, {
-    get: f116,
+  Object.assign(f117, {
+    get: f118,
   });
-  Object.assign(f312, {
-    turbo: f313,
+  Object.assign(f315, {
+    turbo: f316,
   });
-  Object.assign(f252, {
-    edit: f253,
+  Object.assign(f255, {
+    edit: f256,
   });
-  Object.assign(f162, {
-    edit: f161,
-  });
-  Object.assign(f156, {
-    lora: f157,
+  Object.assign(f164, {
+    edit: f163,
   });
   Object.assign(f158, {
     lora: f159,
   });
-  Object.assign(f152, {
-    edit: f153,
+  Object.assign(f160, {
+    lora: f161,
   });
-  Object.assign(f12, {
-    draft: f16,
-  });
-  Object.assign(f13, {
-    draft: f17,
+  Object.assign(f154, {
+    edit: f155,
   });
   Object.assign(f14, {
-    draft: f15,
-  });
-  Object.assign(f19, {
     draft: f18,
   });
-  Object.assign(f20, {
-    draft: f21,
+  Object.assign(f15, {
+    draft: f19,
   });
-  Object.assign(f74, {
-    lora: f75,
+  Object.assign(f16, {
+    draft: f17,
+  });
+  Object.assign(f21, {
+    draft: f20,
+  });
+  Object.assign(f22, {
+    draft: f23,
   });
   Object.assign(f76, {
     lora: f77,
   });
-  Object.assign(f79, {
-    lora: f78,
+  Object.assign(f78, {
+    lora: f79,
   });
-  Object.assign(f58, {
+  Object.assign(f81, {
+    lora: f80,
+  });
+  Object.assign(f60, {
     v1p1: {
-      textToVideo: f195,
-      imageToVideo: f194,
-      referenceToVideo: f193,
-      edit: f192,
+      textToVideo: f198,
+      imageToVideo: f197,
+      referenceToVideo: f196,
+      edit: f195,
     },
     v1p2: {
-      edit: f196,
-      referenceToVideo: f197,
-      textToVideo: f198,
-      imageToVideo: f199,
-      extend: f200,
-      upscale: f201,
+      edit: f199,
+      referenceToVideo: f200,
+      textToVideo: f201,
+      imageToVideo: f202,
+      extend: f203,
+      upscale: f204,
     },
-    edit: f59,
-    imageToVideo: f60,
-    referenceToVideo: f61,
+    edit: f61,
+    imageToVideo: f62,
+    referenceToVideo: f63,
   });
-  Object.assign(f92, {
-    edit: f93,
+  Object.assign(f94, {
+    edit: f95,
   });
-  Object.assign(f128, {
-    edit: f129,
+  Object.assign(f130, {
+    edit: f131,
     v2p0: {
-      textToImage: f131,
-      edit: f130,
+      textToImage: f133,
+      edit: f132,
     },
   });
-  Object.assign(f99_2, {
-    pricing: f101_2,
-    usage: f105,
-    analytics: f100,
+  Object.assign(f101_2, {
+    pricing: f103_2,
+    usage: f107,
+    analytics: f102,
     requests: {
-      byEndpoint: f103,
-      payloads: f358,
+      byEndpoint: f105,
+      payloads: f361,
     },
   });
-  Object.assign(f115_2, {
-    get: f116,
+  Object.assign(f117_2, {
+    get: f118,
   });
   return {
     v1: {
-      models: f99,
+      models: f101,
       queue: {
-        submit: f108,
-        status: f107,
-        result: f106,
+        submit: f110,
+        status: f109,
+        result: f108,
       },
       serverless: {
         logs: {
-          stream: f113,
+          stream: f115,
         },
         files: {
-          list: f110,
-          uploadUrl: f112,
-          uploadLocal: f111,
+          list: f112,
+          uploadUrl: f114,
+          uploadLocal: f113,
         },
         apps: {
-          queue: f109,
+          queue: f111,
         },
-        metrics: f114,
+        metrics: f116,
       },
-      workflows: f115,
+      workflows: f117,
     },
     run: n0,
     ws: {
       microsoft: {
         maiTranscribe2Streaming: {
-          realtime: f261,
+          realtime: f264,
         },
       },
     },
     storage: {
       upload: {
-        initiate: f95,
-        initiateMultipart: f96,
-        completeMultipart: f94,
+        initiate: f97,
+        initiateMultipart: f98,
+        completeMultipart: f96,
       },
     },
     get: {
       v1: {
-        models: f99_2,
+        models: f101_2,
         queue: {
-          status: f107,
-          result: f106,
+          status: f109,
+          result: f108,
         },
         serverless: {
           files: {
-            list: f110,
+            list: f112,
           },
           apps: {
-            queue: f109,
+            queue: f111,
           },
-          metrics: f114,
+          metrics: f116,
         },
-        workflows: f115_2,
+        workflows: f117_2,
       },
     },
     post: {
       v1: {
         models: {
           pricing: {
-            estimate: f102,
+            estimate: f104,
           },
         },
         queue: {
-          submit: f108,
+          submit: f110,
         },
         serverless: {
           files: {
-            uploadUrl: f112,
-            uploadLocal: f111,
+            uploadUrl: f114,
+            uploadLocal: f113,
           },
         },
       },
@@ -1194,7 +1202,7 @@ export function createFal(options = {}) {
         v1: {
           serverless: {
             logs: {
-              stream: f357,
+              stream: f360,
             },
           },
         },
@@ -1204,7 +1212,7 @@ export function createFal(options = {}) {
       v1: {
         models: {
           requests: {
-            payloads: f104,
+            payloads: f106,
           },
         },
       },

@@ -7,9 +7,9 @@
 
 use crate::compute::common::failed_with;
 use crate::compute::declared_usage::evaluate_declared_usage;
-use crate::compute::per_unit::{evaluate_per_unit, PerUnitKey};
+use crate::compute::per_unit::{evaluate_per_unit_scoped, PerUnitKey};
 use crate::deployment::{
-    alibaba_allowed_modalities, alibaba_media_scope, alibaba_scope, alibaba_token_entry,
+    alibaba_allowed_modalities, alibaba_media_rates, alibaba_scope, alibaba_token_entry,
     scoped_payload_problem, AlibabaDeployment, AlibabaScope,
 };
 use crate::error::CostError;
@@ -37,8 +37,9 @@ fn with_scope_notes(mut result: CostEstimate, scope_notes: Vec<String>) -> CostE
     result
 }
 
-/// A media model, priced per unit in the one scope its row quotes. The
-/// request body may be nested one level down, under `payload.payload`.
+/// A media model, priced per unit in the scope its row or scoped media rates
+/// quote. The request body may be nested one level down, under
+/// `payload.payload`.
 fn media(
     model: &str,
     scope: AlibabaScope,
@@ -46,25 +47,21 @@ fn media(
     nested: Option<&JsonObject>,
     scope_notes: Vec<String>,
 ) -> Result<CostEstimate, CostError> {
-    if alibaba_media_scope(model)?.as_deref() != Some(scope.as_str()) {
-        return Ok(failed_with(
-            CostSource::PerUnitTable,
-            format!(
-                "alibaba '{model}': no bundled media rate for scope '{}'",
-                scope.as_str()
-            ),
-        ));
-    }
+    let scoped_rates = match alibaba_media_rates(model, scope)? {
+        Ok(rates) => rates,
+        Err(warning) => return Ok(failed_with(CostSource::PerUnitTable, warning)),
+    };
     let payload = &request.payload;
     let per_unit_payload = match nested {
         Some(nested) if as_string(payload.get("model")).is_none() => nested,
         _ => payload,
     };
-    evaluate_per_unit(
+    evaluate_per_unit_scoped(
         "alibaba",
         per_unit_payload,
         PerUnitKey::Model,
         request.cost_hints.as_ref(),
+        scoped_rates,
     )
     .map(|result| with_scope_notes(result, scope_notes))
 }

@@ -345,6 +345,13 @@ fn slot_parts(slot: &PartSlot, body: Option<&Value>) -> Result<Vec<Part>> {
     if let (Some(separator), Value::Array(items)) = (&slot.join, value) {
         return Ok(vec![text(&js_join(items, separator))]);
     }
+    let is_bracketed_list =
+        slot.each == Some(true) && slot.brackets == Some(true) && value.is_array();
+    let item_name = if is_bracketed_list {
+        format!("{}[]", slot.name)
+    } else {
+        slot.name.clone()
+    };
     let part_of = |item: &Value| {
         let held = given_at(Some(item), slot.item.as_deref()).unwrap_or(item);
         if needs_file && Blob::from_value(held).is_none() {
@@ -352,10 +359,13 @@ fn slot_parts(slot: &PartSlot, body: Option<&Value>) -> Result<Vec<Part>> {
         }
         Ok(match Blob::from_value(held) {
             Some(blob) => Part::File {
-                name: slot.name.clone(),
+                name: item_name.clone(),
                 blob: named(blob, item),
             },
-            None => text(&slot_text(slot, held)),
+            None => Part::Text {
+                name: item_name.clone(),
+                value: slot_text(slot, held),
+            },
         })
     };
     if let Some(characters) = characters(slot, value) {

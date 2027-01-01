@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Declare `ws` `^8.23.4` (was `^8.23.2`). 8.23.4 is the first release that fixes two high advisories: GHSA-8862-65x6-997w (decompression goes on after the payload limit is exceeded) and GHSA-25qv-j4h4-x525 (many tiny buffered chunks block the event loop). If your lockfile holds an older `ws` 8.x, update it to 8.23.4 or later. Exports and types are unchanged. The `ws` client is also stricter while it connects: it now fails on a 1xx answer other than 101 and on an invalid `permessage-deflate` answer (ac-nzpsod).
+
+- Declare `ws` `^8.23.2` (was `^8.23.0`). 8.23.2 is the first release that fixes GHSA-rx28-c24h-x234 (high), a memory exhaustion through fragmented messages. If your lockfile holds an older `ws` 8.x, update it to 8.23.2 or later. Exports, types and behaviour are unchanged (ac-lqj7lj).
+
 - Finished and failed requests now remove their abort listener from the caller's `AbortSignal` in `finally`, and leaving a stream early now closes the connection so the provider stops sending. Before, `attachAbortHandler` registered an anonymous listener that was never detached, so reusing one long-lived `AbortSignal` accumulated one listener and `AbortController` closure per call (ac-nr4d2c).
 
 - Requests whose raw address path contains a `.` or `..` segment (including percent-encoded `%2e` / `%2E` forms) are now refused before `fetch` resolves them, so an id of `.` or `..` cannot move a call onto another resource (ac-pa5rn5).
@@ -18,6 +22,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An error no longer quotes a credential that has a line break or NUL character inside, such as an API key read from a file with two lines. Node's `fetch` quotes such a header value, and this package copied its text. The request is now refused before `fetch` sees it, with an error that names the header only (ac-xe33p6).
 
 ### Added
+
+- Transcribe audio files with `qwen-audio-4-asr` on `api.v1.services.aigc.multimodalGeneration.generation`. The method has a separate signature for the speech request, `AlibabaQwenAudioAsrRequest`, which returns `AlibabaQwenAudioAsrResponse` with `text`, `sentence`, `sentences` and `usage.duration` at the top level. Image calls keep their request type, their response type and `AlibabaMultimodalGenerationRequestSchema`. The method's `.schema` now accepts both families and is still typed as the image request; parse a speech request with `AlibabaQwenAudioAsrRequestSchema`. Streaming output (`X-DashScope-SSE`) is not supported (ac-0wv0ph).
+
+- `AlibabaSpeechSynthesizerInputSchema` adds the optional boolean `enable_llm_tn` (defaults upstream to `true`, using an LLM to read numbers and units in context at higher first-chunk latency; `false` disables LLM-based text normalization). The schema applies no model check or client-side default (ac-pd9nza).
+
+- Stream speech to `qwen-audio-4-asr-streaming` on `ws.apiWs.v1.inference` at the source sample rate. Update context with `continue-task`, request live previews, and read the detected language on final sentences. The server reports cumulative audio seconds in `payload.usage.duration` (ac-lfvdv6).
+
+- `api.v1.services.audio.tts.speechSynthesizer` lists `qwen-audio-4-tts`. Pass a system voice such as `longanhuan_v4`, or a voice cloned with `api.v1.services.audio.tts.customization` and `target_model: "qwen-audio-4-tts"`. `AlibabaSpeechSynthesizerInputSchema` gains four optional fields that apply to this model only: `speaker_timbre` and `speaker_prosody` (cloned voice ids), `speech_mode` (`prosody` or `similarity`, exported as `AlibabaSpeechSynthesizerSpeechMode`) and `duration` (0 to 60 s). The schema does not check them against `model` (ac-m1utoz).
 
 - Support `happywan-prime-us`, the US (Virginia) deployment of `happywan-prime`, on `api.v1.services.aigc.videoGeneration.videoSynthesis` with every `happywan-prime` rule. It needs a `baseURL` of `https://{WorkspaceId}.us-east-1.maas.aliyuncs.com` and a key from that US workspace. Added from Alibaba's published documentation, with no recorded call (ac-0wp8pf).
 

@@ -92,6 +92,9 @@ import {
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaQwenAsrMessageModelSchema,
+  AlibabaQwenAsrStreamingModelSchema,
+  AlibabaQwenAudioAsrModelSchema,
+  AlibabaQwenAudioAsrRequestSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -168,22 +171,22 @@ const T2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [5, "Nano Banana 3", "Google", 1214],
   [6, "MAI-Image-2.7", "Microsoft AI", 1206],
   [7, "GPT Image 2 (high)", "OpenAI", 1200],
-  [8, "Muse Image 2", "Meta", 1186],
-  [9, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1185],
-  [10, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1183],
+  [8, "Qwen-Image-3.5", "Alibaba", 1190],
+  [9, "Muse Image 2", "Meta", 1186],
+  [10, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1185],
 ];
 
 const T2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Kling 4.5 Preview", "KlingAI", 1269],
+  [1, "Kling 4.5 Preview", "KlingAI", 1270],
   [2, "Muse Video 2 (720p)", "Meta", 1262],
-  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1238],
-  [4, "PixVerse V7", "PixVerse", 1208],
-  [5, "HappyWan", "Alibaba", 1197],
-  [6, "Agnes Video 3.0 Preview", "Sapiens AI", 1174],
-  [7, "Utopai X", "Utopai Studios", 1172],
-  [8, "Wan 3.0", "Alibaba", 1168],
-  [9, "MiniMax H3 (768p)", "MiniMax", 1162],
-  [10, "Hyperflow H3", "Video Rebirth", 1157],
+  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1236],
+  [4, "PixVerse V7", "PixVerse", 1207],
+  [5, "HappyWan", "Alibaba", 1195],
+  [6, "Agnes Video 3.0 Preview", "Sapiens AI", 1175],
+  [7, "Utopai X", "Utopai Studios", 1173],
+  [8, "Wan 3.0", "Alibaba", 1169],
+  [9, "MiniMax H3 (768p)", "MiniMax", 1161],
+  [10, "Hyperflow H3", "Video Rebirth", 1155],
 ];
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
@@ -217,30 +220,30 @@ const V2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  * Elos keep source order, the t2v model first.
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Kling 4.5 Preview", "KlingAI", 1269],
+  [1, "Kling 4.5 Preview", "KlingAI", 1270],
   [2, "Muse Video 2 (720p)", "Meta", 1262],
-  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1238],
-  [4, "PixVerse V7", "PixVerse", 1208],
-  [5, "HappyWan", "Alibaba", 1197],
-  [6, "Wan 3.0", "Alibaba", 1168],
-  [7, "MiniMax H3 (768p)", "MiniMax", 1162],
+  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1236],
+  [4, "PixVerse V7", "PixVerse", 1207],
+  [5, "HappyWan", "Alibaba", 1195],
+  [6, "Wan 3.0", "Alibaba", 1169],
+  [7, "MiniMax H3 (768p)", "MiniMax", 1161],
   [8, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [9, "Hyperflow H3", "Video Rebirth", 1157],
-  [10, "MAGI-2", "Sand.ai", 1156],
+  [9, "MAGI-2", "Sand.ai", 1156],
+  [10, "Hyperflow H3", "Video Rebirth", 1155],
 ];
 const I2V_UNMAPPED = ["Utopai X"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1367],
-  [2, "Mistral Voxtral 3.1 TTS", "Mistral", 1349],
-  [3, "Fish Audio S3 Pro", "Fish Audio", 1346],
-  [4, "Eleven v4 Turbo", "ElevenLabs", 1345],
-  [5, "Eleven v4", "ElevenLabs", 1344],
-  [6, "Gradium TTS", "Gradium", 1325],
-  [7, "StepAudio 3 TTS", "StepFun", 1311],
-  [8, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1310],
-  [9, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1303],
-  [10, "Simba 3.5", "SpeechifyAI", 1302],
+  [1, "Qwen-Audio-4-TTS", "Alibaba", 1370],
+  [2, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1366],
+  [3, "Mistral Voxtral 3.1 TTS", "Mistral", 1346],
+  [4, "Fish Audio S3 Pro", "Fish Audio", 1345],
+  [5, "Eleven v4 Turbo", "ElevenLabs", 1344],
+  [6, "Eleven v4", "ElevenLabs", 1343],
+  [7, "Gradium TTS", "Gradium", 1324],
+  [8, "StepAudio 3 TTS", "StepFun", 1309],
+  [9, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1309],
+  [10, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1300],
 ];
 const TTS_UNMAPPED = [
   "Mistral Voxtral 3.1 TTS",
@@ -248,12 +251,11 @@ const TTS_UNMAPPED = [
   "StepAudio 3 TTS",
   "MOSS-TTS-2.0-Pro-Preview",
   "Lightning V3.1 Pro (Oct 2026)",
-  "Simba 3.5",
 ];
 
 const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
   [
-    [1, "QwenAudio4-TTS-Preview", "Alibaba", 1265],
+    [1, "Qwen-Audio-4-TTS", "Alibaba", 1274],
     [2, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1245],
     [3, "Seed TTS 3.0", "ByteDance Seed", 1235],
     [4, "Qwen-Audio-3.1-TTS-Flash", "Alibaba", 1221],
@@ -265,7 +267,6 @@ const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
     [10, "Mistral Voxtral 3.1 TTS", "Mistral", 1164],
   ];
 const TTS_CLONE_UNMAPPED = [
-  "QwenAudio4-TTS-Preview",
   "MOSS-TTS-2.0-Pro-Preview",
   "Seed TTS 3.0",
   "Simba 3.5",
@@ -306,16 +307,16 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
 const MUSIC_INSTRUMENTAL_UNMAPPED: string[] = [];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Seed ASR 2.5", "ByteDance Seed", 1.59],
-  [2, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
-  [3, "Scribe v3", "ElevenLabs", 1.87],
-  [4, "MAI-Transcribe-2.5", "Microsoft AI", 1.88],
-  [5, "Xing Audio ASR", "China Telecom AI", 1.93],
-  [6, "Mistral Voxtral Small Transcribe 3.1", "Mistral", 1.96],
-  [7, "MAI-Transcribe-2", "Microsoft AI", 1.97],
-  [8, "Zoom Scribe V2.1 Pro", "Zoom", 1.98],
-  [9, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
-  [10, "Scribe v2", "ElevenLabs", 2.11],
+  [1, "Qwen-Audio-4-ASR", "Alibaba", 1.58],
+  [2, "Seed ASR 2.5", "ByteDance Seed", 1.59],
+  [3, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
+  [4, "Scribe v3", "ElevenLabs", 1.87],
+  [5, "MAI-Transcribe-2.5", "Microsoft AI", 1.88],
+  [6, "Xing Audio ASR", "China Telecom AI", 1.93],
+  [7, "Mistral Voxtral Small Transcribe 3.1", "Mistral", 1.96],
+  [8, "MAI-Transcribe-2", "Microsoft AI", 1.97],
+  [9, "Zoom Scribe V2.1 Pro", "Zoom", 1.98],
+  [10, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
 ];
 const STT_UNMAPPED = [
   "Seed ASR 2.5",
@@ -344,6 +345,7 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
   ([, model]) => model
 ).filter(
   (model) =>
+    model !== "Qwen-Audio-4-ASR-Streaming-Preview" &&
     model !== "MAI-Transcribe-2-Streaming" &&
     model !== "Gemini Transcribe Live 1" &&
     model !== "Grok Voice Transcribe 2.0 (Streaming)" &&
@@ -355,17 +357,18 @@ const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Gemini Live Duplex 1 (Medium)", "Google", 90.9],
   [2, "Phonic 1.1 (High)", "Phonic", 90.2],
   [3, "Gemini Live 1 (High)", "Google", 89.6],
-  [4, "GPT-Live-1.2 (Astra, high)", "OpenAI", 88.3],
-  [5, "Muse Realtime Voice", "Meta", 86.6],
-  [6, "Grok Voice 3.0", "SpaceXAI", 85.5],
-  [7, "Realtime1-Mini", "Fish Audio", 84.9],
-  [8, "Eleven Realtime v1 Max", "ElevenLabs", 80.2],
-  [9, "Qwen Audio 3.0 Realtime Plus", "Alibaba Cloud", 75.5],
+  [4, "Qwen Audio 4 Live (alpha)", "Alibaba Cloud", 88.9],
+  [5, "GPT-Live-1.2 (Astra, high)", "OpenAI", 88.3],
+  [6, "Muse Realtime Voice", "Meta", 86.6],
+  [7, "Grok Voice 3.0", "SpaceXAI", 85.5],
+  [8, "Realtime1-Mini", "Fish Audio", 84.9],
+  [9, "Eleven Realtime v1 Max", "ElevenLabs", 80.2],
 ];
 const S2S_UNMAPPED = [
   "Gemini Live Duplex 1 (Medium)",
   "Phonic 1.1 (High)",
   "Gemini Live 1 (High)",
+  "Qwen Audio 4 Live (alpha)",
   "Muse Realtime Voice",
   "Realtime1-Mini",
 ];
@@ -399,13 +402,16 @@ const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
   AlibabaFunAsrRealtimeModelSchema.options[0].options
 );
 
-/**
- * Alibaba Qwen-Audio-ASR-Message ids listed by name in the same inference
- * schema. They stream recognition over the socket, so they belong on
- * stt-streaming; the alias hatch is not evidence that DashScope serves an id.
- */
-const ALIBABA_QWEN_ASR_MESSAGE_MODELS = new Set<string>(
-  AlibabaQwenAsrMessageModelSchema.options[0].options
+// Keep only listed Qwen ASR ids. A matching alias alone is insufficient
+// evidence that DashScope serves a streaming model.
+const ALIBABA_QWEN_ASR_MODELS = new Set<string>([
+  ...AlibabaQwenAsrMessageModelSchema.options[0].options,
+  ...AlibabaQwenAsrStreamingModelSchema.options[0].options,
+]);
+
+/** Listed file-transcription ids; the alias hatch is not evidence either. */
+const ALIBABA_QWEN_AUDIO_ASR_MODELS = new Set<string>(
+  AlibabaQwenAudioAsrModelSchema.options[0].options
 );
 
 /**
@@ -1468,6 +1474,31 @@ function liveRegistry() {
       }
       if (
         entry.provider === "alibaba" &&
+        entry.dotPath === "api.v1.services.aigc.multimodalGeneration.generation"
+      ) {
+        return (
+          ALIBABA_QWEN_AUDIO_ASR_MODELS.has(entry.modelId) &&
+          AlibabaQwenAudioAsrRequestSchema.safeParse({
+            model: entry.modelId,
+            input: {
+              messages: [
+                {
+                  role: "user",
+                  content: [
+                    {
+                      type: "input_audio",
+                      input_audio: { data: "https://example.com/speech.wav" },
+                    },
+                  ],
+                },
+              ],
+            },
+            parameters: { format: "wav" },
+          }).success
+        );
+      }
+      if (
+        entry.provider === "alibaba" &&
         entry.dotPath === "apiWs.v1.inference"
       ) {
         return (
@@ -1562,7 +1593,7 @@ function liveRegistry() {
         entry.dotPath === "apiWs.v1.inference"
       ) {
         return (
-          ALIBABA_QWEN_ASR_MESSAGE_MODELS.has(entry.modelId) &&
+          ALIBABA_QWEN_ASR_MODELS.has(entry.modelId) &&
           AlibabaInferenceRunTaskRequestSchema.safeParse({
             header: {
               action: "run-task",
@@ -2092,7 +2123,7 @@ describe("frontier image snapshots", () => {
   it("maps Muse Image 2 to KIE and WaveSpeed alongside MachGen for text-to-image", () => {
     expect(frontier("t2i")).toContainEqual(
       expect.objectContaining({
-        rank: 8,
+        rank: 9,
         model: "Muse Image 2",
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
@@ -2111,13 +2142,90 @@ describe("frontier image snapshots", () => {
     });
   });
 
-  it("maps WaveSpeed FLUX 3.1 Image to both Quality and Fast rows with explicit mode notes", () => {
-    expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toContainEqual({
-      provider: "wavespeed",
-      dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
-      pricingKey: "black-forest-labs/flux-3.1-image/text-to-image",
-      note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
-    });
+  it("maps Qwen-Image-3.5 to fal and WaveSpeed for text-to-image and image editing", () => {
+    expect(frontier("t2i")).toContainEqual(
+      expect.objectContaining({
+        rank: 8,
+        model: "Qwen-Image-3.5",
+        provider: "fal",
+        dotPath: "alibaba.qwenImage3p5.textToImage",
+        price: expect.objectContaining({
+          unit: "images",
+          min: 0.012,
+          max: 0.024,
+        }),
+      })
+    );
+    expect(frontier("t2i")).toContainEqual(
+      expect.objectContaining({
+        rank: 8,
+        model: "Qwen-Image-3.5",
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenImage3p5.textToImage",
+        price: expect.objectContaining({
+          unit: "images",
+          min: 0.012,
+          max: 0.024,
+        }),
+      })
+    );
+    expect(t2i.endpointMap["Qwen-Image-3.5"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "alibaba.qwenImage3p5.textToImage",
+        pricingKey: "alibaba/qwen-image-3.5/text-to-image",
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenImage3p5.textToImage",
+        pricingKey: "alibaba/qwen-image-3.5/text-to-image",
+      },
+    ]);
+    expect(frontier("i2i")).toContainEqual(
+      expect.objectContaining({
+        rank: 5,
+        model: "Qwen-Image-3.5",
+        provider: "fal",
+        dotPath: "alibaba.qwenImage3p5.edit",
+        price: expect.objectContaining({
+          unit: "images",
+          min: 0.012,
+          max: 0.024,
+        }),
+      })
+    );
+    expect(frontier("i2i")).toContainEqual(
+      expect.objectContaining({
+        rank: 5,
+        model: "Qwen-Image-3.5",
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+        price: expect.objectContaining({
+          unit: "images",
+          min: 0.012,
+          max: 0.024,
+        }),
+      })
+    );
+    expect(i2i.endpointMap["Qwen-Image-3.5"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "alibaba.qwenImage3p5.edit",
+        pricingKey: "alibaba/qwen-image-3.5/edit",
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+        pricingKey: "alibaba/qwen-image-3.5/edit",
+      },
+    ]);
+  });
+
+  it("maps WaveSpeed FLUX 3.1 Image on surviving Fast (t2i) and Quality (i2i) rows with explicit mode notes", () => {
+    // On 2026-12-30, Qwen-Image-3.5 entered t2i (#8) and i2i (#5), pushing
+    // FLUX 3.1 Image (Quality) off t2i and FLUX 3.1 Image (Fast) off i2i;
+    // the endpoints for the leaving rows still ship.
+    expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toBeUndefined();
     expect(t2i.endpointMap["FLUX 3.1 Image (Fast)"]).toContainEqual({
       provider: "wavespeed",
       dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
@@ -2130,12 +2238,7 @@ describe("frontier image snapshots", () => {
       pricingKey: "black-forest-labs/flux-3.1-image/edit",
       note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
     });
-    expect(i2i.endpointMap["FLUX 3.1 Image (Fast)"]).toContainEqual({
-      provider: "wavespeed",
-      dotPath: "api.v3.blackForestLabs.flux3p1Image.edit",
-      pricingKey: "black-forest-labs/flux-3.1-image/edit",
-      note: 'WaveSpeed serves Quality and Fast on one endpoint. Pass mode="fast" for Fast; omitting mode selects Quality.',
-    });
+    expect(i2i.endpointMap["FLUX 3.1 Image (Fast)"]).toBeUndefined();
   });
 
   it("lists the Nunchux Kling Image 4.0 endpoint for editing", () => {
@@ -2347,19 +2450,19 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // Hyperflow H3 (1157) ahead of Dreamina Seedance 2.5 (1158).
+    // MAGI-2 (1156) ahead of Dreamina Seedance 2.5 (1158).
     const swapped = [entries[8], entries[7], ...entries.slice(9)];
     expect(
       problemsFor([...entries.slice(0, 7), ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Equal Elos keep source order. No two live models tie, so lower
-    // Hyperflow H3 (1157, t2v) to MAGI-2's 1156 (i2v): the t2v model still
-    // comes first, and MAGI-2 ahead of Hyperflow H3 is refused.
+    // Equal Elos keep source order. No two live models tie, so raise
+    // Hyperflow H3 (1155, t2v) to MAGI-2's 1156 (i2v): the t2v model comes
+    // first when tied, and MAGI-2 ahead of Hyperflow H3 is refused.
     expect(entries.slice(8).map((entry) => entry.model)).toEqual([
-      "Hyperflow H3",
       "MAGI-2",
+      "Hyperflow H3",
     ]);
     const tie = (entry: (typeof entries)[number]) =>
       entry.model === "Hyperflow H3" ? { ...entry, elo: 1156 } : entry;
@@ -2368,16 +2471,22 @@ describe("frontier video snapshots", () => {
       ...source,
       entries: source.entries.map(tie),
     }));
-    expect(tied.slice(8).map((entry) => entry.elo)).toEqual([1156, 1156]);
-    expect(problemsFor(tied, r2v.endpointMap, tiedSources)).toEqual([]);
+    const tiedOrdered = [...tied.slice(0, 8), tied[9], tied[8]].map(
+      (entry, index) => ({ ...entry, rank: index + 1 })
+    );
     expect(
-      problemsFor(
-        [...tied.slice(0, 8), tied[9], tied[8]],
-        r2v.endpointMap,
-        tiedSources
-      ).some((problem) => problem.includes("best Elo down"))
+      tiedOrdered.slice(8).map((entry) => [entry.model, entry.elo])
+    ).toEqual([
+      ["Hyperflow H3", 1156],
+      ["MAGI-2", 1156],
+    ]);
+    expect(problemsFor(tiedOrdered, r2v.endpointMap, tiedSources)).toEqual([]);
+    expect(
+      problemsFor(tied, r2v.endpointMap, tiedSources).some((problem) =>
+        problem.includes("best Elo down")
+      )
     ).toBe(true);
-    // Dreamina Seedance 2.6 scores 1217 on i2v and 1238 on t2v.
+    // Dreamina Seedance 2.6 scores 1217 on i2v and 1236 on t2v.
     expect(
       problemsFor(
         entries.map((entry) =>
@@ -2385,7 +2494,7 @@ describe("frontier video snapshots", () => {
             ? { ...entry, elo: 1217 }
             : entry
         )
-      ).some((problem) => problem.includes("elo must be 1238"))
+      ).some((problem) => problem.includes("elo must be 1236"))
     ).toBe(true);
     // Hyperflow H3 reaches r2v from t2v alone, so a creator that board
     // does not give it (here MiniMax, whose H3 it is built on) is refused.
@@ -2646,8 +2755,8 @@ describe("frontier speech snapshots", () => {
 
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(tts.snapshot.capturedOn).toBe("2026-12-28");
-    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-26");
+    expect(tts.snapshot.capturedOn).toBe("2026-12-31");
+    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-29");
     expect(
       tts.snapshot.entries.map((entry) => [
         entry.rank,
@@ -2894,8 +3003,9 @@ describe("frontier speech snapshots", () => {
     expect(tts.endpointMap["Fish Audio Drama 3"]).toBeUndefined();
     expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toBeUndefined();
     expect(tts.endpointMap["Sonic 3.6"]).toBeUndefined();
-    expect(tts.endpointMap["Gradium TTS"]).toEqual([]);
+    expect(tts.endpointMap["Simba 3.5"]).toBeUndefined();
     expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toEqual([]);
+    expect(tts.endpointMap["Gradium TTS"]).toEqual([]);
 
     expect(ttsClone.endpointMap["HeyGen Voice"]).toEqual([
       {
@@ -2929,6 +3039,29 @@ describe("frontier speech snapshots", () => {
     // elevenlabs v1.textToSpeech endpoints stay on tts.
     expect(ttsClone.endpointMap["Eleven v4"]).toBeUndefined();
     expect(ttsClone.endpointMap["Eleven v4 Turbo"]).toBeUndefined();
+    expect(ttsClone.endpointMap["QwenAudio4-TTS-Preview"]).toBeUndefined();
+    expect(tts.endpointMap["Qwen-Audio-4-TTS"]).toEqual([
+      {
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-4-tts",
+        note: "Pass a qwen-audio-4-tts system voice (e.g. longanhuan_v4) as input.voice; the response returns an audio URL valid for 24 hours. Price is the International (Singapore) list rate ($0.2 per 10,000 characters, a Chinese character counting as 2); China (Beijing) lists $0.197866 per 10,000 characters.",
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.qwenAudio4.tts",
+        pricingKey: "alibaba/qwen-audio-4/tts",
+        note: "On WaveSpeed, choose one of 33 presets or omit voice for longanlingxin_v4. Each Han character counts twice toward the price and the 20,000-character limit.",
+      },
+    ]);
+    expect(ttsClone.endpointMap["Qwen-Audio-4-TTS"]).toEqual([
+      {
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-4-tts",
+        note: "Two-step cloning: create a voice with api.v1.services.audio.tts.customization (model voice-enrollment, action create_voice, target_model qwen-audio-4-tts, a 10-20 s reference recording as audio; free), poll query_voice until status is OK, then pass its voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Set input.speech_mode to similarity to stay closest to the reference recording. Price is the International (Singapore) list rate ($0.2 per 10,000 characters); China (Beijing) lists $0.197866.",
+      },
+    ]);
 
     expect(tts.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([
       {
@@ -3046,15 +3179,39 @@ describe("frontier music snapshots", () => {
     );
   });
 
-  it("maps Mureka V9.6 on the vocal board to fal's own V9.6 route", () => {
+  it("maps Mureka V9.6 on the vocal board to fal and WaveSpeed", () => {
     const song = {
       provider: "fal",
       dotPath: "mureka.v9p6.generate.song",
       pricingKey: "mureka/v9.6/generate/song",
     };
+    const wavespeedSong = {
+      provider: "wavespeed",
+      dotPath: "api.v3.murekaAi.murekaV9p6.generateSong",
+      pricingKey: "mureka-ai/mureka-v9.6/generate-song",
+    };
     expect(vocal.endpointMap["Mureka V9.6"]).toEqual([
       { ...song, note: expect.stringContaining("supply lyrics ($0.15/song)") },
+      {
+        ...wavespeedSong,
+        note: "Lyrics-based song generation; set duration (120-300 seconds) for a target length; one song per request at a flat price.",
+      },
     ]);
+    expect(frontierPrice(wavespeedSong)).toEqual({
+      unit: "generations",
+      min: 0.225,
+      max: 0.225,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song",
+      asOf: "2026-12-29",
+    });
+    // The WaveSpeed leaf requires lyrics, so it stays off music-instrumental.
+    expect(
+      wavespeedLeafComposesMusic(
+        wavespeed,
+        wavespeedSong.dotPath,
+        "music-instrumental"
+      )
+    ).toBe(false);
     expect(frontierPrice(song)).toEqual({
       unit: "generations",
       min: 0.15,
@@ -3067,15 +3224,31 @@ describe("frontier music snapshots", () => {
     );
   });
 
-  it("maps Mureka V9.6 on the instrumental board to fal's own V9.6 route", () => {
+  it("maps Mureka V9.6 on the instrumental board to fal and WaveSpeed", () => {
     const track = {
       provider: "fal",
       dotPath: "mureka.v9p6.generate.instrumental",
       pricingKey: "mureka/v9.6/generate/instrumental",
     };
+    const wavespeedTrack = {
+      provider: "wavespeed",
+      dotPath: "api.v3.murekaAi.murekaV9p6.generateBgm",
+      pricingKey: "mureka-ai/mureka-v9.6/generate-bgm",
+    };
     expect(instrumental.endpointMap["Mureka V9.6"]).toEqual([
       { ...track, note: expect.stringContaining("flat $0.15 per track") },
+      {
+        ...wavespeedTrack,
+        note: "Background music without vocals; set duration (120-300 seconds) for a target length; one track per request at a flat price.",
+      },
     ]);
+    expect(frontierPrice(wavespeedTrack)).toEqual({
+      unit: "generations",
+      min: 0.225,
+      max: 0.225,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm",
+      asOf: "2026-12-29",
+    });
     expect(frontierPrice(track)).toEqual({
       unit: "generations",
       min: 0.15,
@@ -3177,7 +3350,7 @@ describe("frontier music snapshots", () => {
       min: 0.225,
       max: 0.225,
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
     // WaveSpeed's Mureka V9.5 song leaf takes lyrics, so it belongs on
     // music-vocal and stays off music-instrumental.
@@ -3200,7 +3373,7 @@ describe("frontier music snapshots", () => {
       min: 0.225,
       max: 0.225,
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
     // WaveSpeed's Mureka V9.5 prompt-to-song leaf takes a prompt and music
     // styles but no lyrics; it writes a whole song, so it is mapped on
@@ -3217,7 +3390,7 @@ describe("frontier music snapshots", () => {
       min: 0.75,
       max: 0.75,
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song",
-      asOf: "2026-12-11",
+      asOf: "2026-12-29",
     });
     // WaveSpeed's Mureka V9 BGM leaf documents background music and takes no
     // lyrics; it bills $0.07 per generated track (number_of_songs 1-3).
@@ -3500,6 +3673,28 @@ describe("frontier music snapshots", () => {
       },
     ]);
 
+    // fal's Lyria 4 leaf takes a 1-5,000-character prompt and mp3 or wav
+    // output, at a flat $0.10 per track.
+    const falLyria4 = "google.lyria4";
+    expect(
+      Object.keys(
+        (zodToJsonSchema(
+          resolveEndpointFn(fal, "POST", falLyria4)?.schema as ZodType
+        ).properties ?? {}) as JsonSchema
+      )
+    ).toEqual(["prompt", "output_format", "enable_safety_checker"]);
+    const FAL_LYRIA_4 = {
+      provider: "fal",
+      dotPath: falLyria4,
+      pricingKey: "google/lyria-4",
+    };
+    expect(frontierPrice(FAL_LYRIA_4)).toEqual({
+      unit: "generations",
+      min: 0.1,
+      max: 0.1,
+      url: "https://fal.ai/models/google/lyria-4",
+      asOf: "2026-12-30",
+    });
     // WaveSpeed's Lyria 4 leaf takes a 1-20,000-character prompt, an optional
     // reference clip and mp3 or wav output, at a flat $0.125 per run. Lyria 4
     // is on the instrumental board only.
@@ -3527,6 +3722,10 @@ describe("frontier music snapshots", () => {
       asOf: "2026-12-25",
     });
     expect(instrumental.endpointMap["Lyria 4"]).toEqual([
+      {
+        ...FAL_LYRIA_4,
+        note: "No instrumental switch: write 'Instrumental only, no vocals' in the prompt (1-5,000 characters); mp3 or wav output. One track per run at a flat price.",
+      },
       {
         ...WS_LYRIA_4,
         note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
@@ -3704,9 +3903,9 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
 
   it("pins the stt, stt-streaming, and s2s top-10 snapshots, score directions, and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(stt.snapshot.capturedOn).toBe("2026-12-25");
+    expect(stt.snapshot.capturedOn).toBe("2026-12-31");
     expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-23");
-    expect(s2s.snapshot.capturedOn).toBe("2026-12-24");
+    expect(s2s.snapshot.capturedOn).toBe("2026-12-31");
     expect(stt.snapshot.leaderboardId).toBe("AA-WER v2.2");
     expect(sttStreaming.snapshot.leaderboardId).toBe("AA-WER Streaming");
     expect(s2s.snapshot.leaderboardId).toBe("AA-Speech-to-Speech Index v2");
@@ -3848,7 +4047,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ]);
   });
 
-  it("maps Scribe v3 and Scribe v2 on stt and rejects unlisted scribe alias ids", () => {
+  it("maps Scribe v3 on stt, keeps Scribe v2 endpoints resolvable after leaving stt, and rejects unlisted scribe alias ids", () => {
     expect([...ELEVENLABS_STT_MODELS]).toEqual([
       "scribe_v1",
       "scribe_v2",
@@ -3881,18 +4080,51 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       '"Scribe v3"[0] elevenlabs v1.speechToText model scribe_v4 is not in the elevenlabs stt model registry',
     ]);
 
-    expect(stt.endpointMap["Scribe v2"]).toEqual([
-      {
-        provider: "elevenlabs",
-        dotPath: "v1.speechToText",
-        modelId: "scribe_v2",
-      },
-      {
-        provider: "fal",
-        dotPath: "falAi.elevenlabs.speechToText.scribeV2",
-        pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
-      },
-    ]);
+    // Qwen-Audio-4-ASR entered stt at #1 on 2026-12-31, pushing
+    // Scribe v2 off the top 10; Scribe v2's ElevenLabs and fal endpoints and
+    // pricing still ship and remain valid in the stt registry.
+    const [qwenAsr] = stt.endpointMap["Qwen-Audio-4-ASR"];
+    expect(stt.endpointMap["Qwen-Audio-4-ASR"]).toHaveLength(1);
+    expect(qwenAsr).toMatchObject({
+      provider: "alibaba",
+      dotPath: "api.v1.services.aigc.multimodalGeneration.generation",
+      modelId: "qwen-audio-4-asr",
+      note: expect.stringContaining("top-level text"),
+    });
+    // An image model on the same route, and an unlisted alias, stay out.
+    for (const modelId of ["qwen-image-2.0", "qwen-audio-9-asr"]) {
+      expect(
+        resolutionProblems(
+          "stt",
+          { "Qwen-Audio-4-ASR": [{ ...qwenAsr, modelId }] },
+          ctx
+        ),
+        modelId
+      ).toEqual([
+        `"Qwen-Audio-4-ASR"[0] alibaba api.v1.services.aigc.multimodalGeneration.generation model ${modelId} is not in the alibaba stt model registry`,
+      ]);
+    }
+    expect(stt.endpointMap["Scribe v2"]).toBeUndefined();
+    expect(
+      resolutionProblems(
+        "stt",
+        {
+          "Scribe v3": [
+            {
+              provider: "elevenlabs",
+              dotPath: "v1.speechToText",
+              modelId: "scribe_v2",
+            },
+            {
+              provider: "fal",
+              dotPath: "falAi.elevenlabs.speechToText.scribeV2",
+              pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([]);
     expect(stt.endpointMap["Scribe v3"]).toEqual([
       {
         provider: "elevenlabs",
@@ -4193,16 +4425,20 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       '"Gemini 3.8 Live"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-4-live is not in the google s2s model registry',
     ]);
 
-    const [qwenRealtime] = s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"];
-    expect(s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"]).toHaveLength(1);
-    expect(qwenRealtime).toMatchObject({
+    // Qwen Audio 4 Live (alpha) entered s2s at #4 on 2026-12-31 unmapped,
+    // pushing Qwen Audio 3.0 Realtime Plus off the board; its Alibaba
+    // Realtime endpoint and pricing still ship, and the s2s registry still
+    // accepts qwen-audio-3.0-realtime-plus while refusing speech synthesizers
+    // and unlisted ids.
+    expect(s2s.endpointMap["Qwen Audio 4 Live (alpha)"]).toEqual([]);
+    expect(s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"]).toBeUndefined();
+    const qwenRealtime = {
       provider: "alibaba",
       dotPath: "apiWs.v1.realtime",
       modelId: "qwen-audio-3.0-realtime-plus",
       transport: "websocket",
-    });
-    expect(qwenRealtime.note).toContain("connectAlibabaRealtime");
-    expect(qwenRealtime.note).toContain("response.done");
+      note: 'WebSocket-only: open the session with connectAlibabaRealtime from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.realtime) with params { model: "qwen-audio-3.0-realtime-plus" }, and read usage from response.done.',
+    };
     expect(PRICING.alibaba["qwen-audio-3.0-realtime-plus"]).toMatchObject({
       kind: "tokens",
       modalityRates: { audio: { input: 5.501, output: 20.628 } },
@@ -4210,8 +4446,15 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     // A speech synthesizer does not hold a conversation, and an unlisted
     // version in the family grammar is not evidence that DashScope serves it.
     const qwenRealtimeEntry = (modelId: string) => ({
-      "Qwen Audio 3.0 Realtime Plus": [{ ...qwenRealtime, modelId }],
+      "Qwen Audio 4 Live (alpha)": [{ ...qwenRealtime, modelId }],
     });
+    expect(
+      resolutionProblems(
+        "s2s",
+        qwenRealtimeEntry("qwen-audio-3.0-realtime-plus"),
+        ctx
+      )
+    ).toEqual([]);
     for (const modelId of [
       "qwen-audio-3.1-tts-plus",
       "qwen-audio-4.0-realtime-plus",
@@ -4219,7 +4462,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       expect(
         resolutionProblems("s2s", qwenRealtimeEntry(modelId), ctx)
       ).toEqual([
-        `"Qwen Audio 3.0 Realtime Plus"[0] alibaba apiWs.v1.realtime model ${modelId} is not in the alibaba s2s model registry`,
+        `"Qwen Audio 4 Live (alpha)"[0] alibaba apiWs.v1.realtime model ${modelId} is not in the alibaba s2s model registry`,
       ]);
     }
     expect(
@@ -4238,17 +4481,22 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([
       '"Gemini Transcribe Live 1"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-3.8-live is not in the google stt-streaming model registry',
     ]);
-    // Qwen Audio 3.1 ASR Flash Message left stt-streaming on 2026-12-23, when
-    // the board renamed its row Qwen-Audio-4-ASR-Streaming-Preview. Alibaba
-    // lists no Qwen-Audio-4 ASR id, so that row stays unmapped rather than
-    // pointing at the 3.1 model. The 3.1 endpoint and its pricing still ship,
-    // and the stt-streaming registry still accepts its id.
+    // The board still says Preview. DashScope serves the GA model ID.
+    expect(
+      sttStreaming.endpointMap["Qwen-Audio-4-ASR-Streaming-Preview"]
+    ).toMatchObject([
+      {
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "qwen-audio-4-asr-streaming",
+        transport: "websocket",
+        note: expect.stringContaining("payload.usage.duration"),
+      },
+    ]);
+    // Keep ASR Message available even though it left the board.
     expect(
       sttStreaming.endpointMap["Qwen Audio 3.1 ASR Flash Message"]
     ).toBeUndefined();
-    expect(
-      sttStreaming.endpointMap["Qwen-Audio-4-ASR-Streaming-Preview"]
-    ).toEqual([]);
     const qwenAsr = {
       provider: "alibaba",
       dotPath: "apiWs.v1.inference",
@@ -4273,6 +4521,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     for (const modelId of [
       "fun-asr-realtime",
       "qwen-audio-9.9-asr-flash-message",
+      "qwen-audio-9.9-asr-streaming",
     ]) {
       expect(
         resolutionProblems(
@@ -4355,7 +4604,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-24",
+      capturedOn: "2026-12-30",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
@@ -4480,9 +4729,9 @@ describe("frontier generated registry", () => {
     }
     // WER and index boards carry score only, with elo absent.
     const expectedNonEloCapturedOn = {
-      stt: "2026-12-25",
+      stt: "2026-12-31",
       "stt-streaming": "2026-12-23",
-      s2s: "2026-12-24",
+      s2s: "2026-12-31",
     } as const;
     for (const type of ["stt", "stt-streaming", "s2s"] as const) {
       const { snapshot } = frontierFiles(type);
@@ -4497,7 +4746,22 @@ describe("frontier generated registry", () => {
     expect(frontier("stt")).toMatchObject([
       {
         type: "stt",
-        rank: 2,
+        rank: 1,
+        model: "Qwen-Audio-4-ASR",
+        score: 1.58,
+        provider: "alibaba",
+        dotPath: "api.v1.services.aigc.multimodalGeneration.generation",
+        modelId: "qwen-audio-4-asr",
+        price: {
+          unit: "seconds",
+          min: 0.00003,
+          max: 0.00003,
+          asOf: "2026-12-31",
+        },
+      },
+      {
+        type: "stt",
+        rank: 3,
         model: "Fun-Realtime-ASR-preview",
         score: 1.67,
         provider: "alibaba",
@@ -4507,7 +4771,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 3,
+        rank: 4,
         model: "Scribe v3",
         score: 1.87,
         provider: "elevenlabs",
@@ -4516,7 +4780,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 3,
+        rank: 4,
         model: "Scribe v3",
         score: 1.87,
         provider: "wavespeed",
@@ -4524,31 +4788,31 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 7,
+        rank: 8,
         model: "MAI-Transcribe-2",
         score: 1.97,
         provider: "fal",
         dotPath: "microsoft.maiTranscribe2.speechToText",
       },
-      {
-        type: "stt",
-        rank: 10,
-        model: "Scribe v2",
-        score: 2.11,
-        provider: "elevenlabs",
-        dotPath: "v1.speechToText",
-        modelId: "scribe_v2",
-      },
-      {
-        type: "stt",
-        rank: 10,
-        model: "Scribe v2",
-        score: 2.11,
-        provider: "fal",
-        dotPath: "falAi.elevenlabs.speechToText.scribeV2",
-      },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([
+      {
+        type: "stt-streaming",
+        rank: 1,
+        model: "Qwen-Audio-4-ASR-Streaming-Preview",
+        score: 1.87,
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "qwen-audio-4-asr-streaming",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.00005,
+          max: 0.00005,
+          asOf: "2026-12-30",
+          url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        },
+      },
       {
         type: "stt-streaming",
         rank: 3,
@@ -4627,7 +4891,7 @@ describe("frontier generated registry", () => {
     expect(frontier("s2s")).toMatchObject([
       {
         type: "s2s",
-        rank: 4,
+        rank: 5,
         model: "GPT-Live-1.2 (Astra, high)",
         score: 88.3,
         provider: "openai",
@@ -4644,7 +4908,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "s2s",
-        rank: 6,
+        rank: 7,
         model: "Grok Voice 3.0",
         score: 85.5,
         provider: "xai",
@@ -4661,7 +4925,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "s2s",
-        rank: 6,
+        rank: 7,
         model: "Grok Voice 3.0",
         score: 85.5,
         provider: "fal",
@@ -4670,7 +4934,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "s2s",
-        rank: 8,
+        rank: 9,
         model: "Eleven Realtime v1 Max",
         score: 80.2,
         provider: "elevenlabs",
@@ -4684,17 +4948,6 @@ describe("frontier generated registry", () => {
           asOf: "2026-12-11",
           url: "https://elevenlabs.io/pricing/api",
         },
-      },
-      {
-        type: "s2s",
-        rank: 9,
-        model: "Qwen Audio 3.0 Realtime Plus",
-        score: 75.5,
-        provider: "alibaba",
-        dotPath: "apiWs.v1.realtime",
-        modelId: "qwen-audio-3.0-realtime-plus",
-        transport: "websocket",
-        price: null,
       },
     ]);
     expect(frontierType("asr")).toBe("stt");
@@ -4717,9 +4970,9 @@ describe("frontier generated registry", () => {
     );
     expect(doc).toContain("leaderboard\nexists.");
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-24");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-24");
-    expect(doc).toContain("editing),\ncaptured 2026-12-28");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-24");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-30");
+    expect(doc).toContain("editing),\ncaptured 2026-12-31");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-30");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-24");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
@@ -4740,7 +4993,7 @@ describe("frontier generated registry", () => {
       doc.indexOf("## text-to-speech (`tts`)")
     );
     expect(sttSection).toContain(
-      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-25"
+      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-31"
     );
     expect(sttSection).toContain(
       "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),\ncaptured 2026-12-23"
@@ -4749,24 +5002,31 @@ describe("frontier generated registry", () => {
       /\| Rank \| Model +\| Creator +\| WER \(%\) \| Price +\| apicity endpoints +\|/
     );
     expect(sttSection).toMatch(
-      /\| 1 +\| Seed ASR 2\.5 +\| ByteDance Seed +\| 1\.59% +\| - +\| not yet in apicity +\|/
+      /\| 1 +\| Qwen-Audio-4-ASR +\| Alibaba +\| 1\.58% +\| 0\.00003 USD\/s +\| \[alibaba `qwen-audio-4-asr`\]/
+    );
+    expect(sttSection).toMatch(
+      /\| 2 +\| Seed ASR 2\.5 +\| ByteDance Seed +\| 1\.59% +\| - +\| not yet in apicity +\|/
     );
     expect(sttSection).not.toContain("Gemini Transcribe 1");
+    expect(sttSection).not.toContain("Scribe v2");
+    expect(sttSection).not.toContain("2.11%");
     expect(sttSection).toContain("1.67%");
     expect(sttSection).toContain("1.96%");
     expect(sttSection).toContain("1.98%");
-    expect(sttSection).toContain("2.11%");
-    expect(sttSection).toContain("elevenlabs `scribe_v2`");
+    expect(sttSection).not.toContain("elevenlabs `scribe_v2`");
     expect(sttSection).toContain("elevenlabs `scribe_v3`");
     expect(sttSection).toContain("wavespeed `api.v3.elevenlabs.scribeV3`");
-    expect(sttSection).toContain(
+    expect(sttSection).not.toContain(
       "fal `falAi.elevenlabs.speechToText.scribeV2`"
     );
     expect(sttSection).toContain("0.0000555556 USD/s");
     expect(sttSection).toContain("0.0001666667-0.0002 USD/s");
-    expect(sttSection).toContain("0.0001333333-0.0001733333 USD/s");
     expect(sttSection).toContain("1.87%");
     expect(sttSection).toContain("Qwen-Audio-4-ASR-Streaming-Preview");
+    expect(sttSection).toContain("alibaba `qwen-audio-4-asr`");
+    expect(sttSection).toContain("0.00003 USD/s");
+    expect(sttSection).toContain("alibaba `qwen-audio-4-asr-streaming`");
+    expect(sttSection).toContain("0.00005 USD/s");
     expect(sttSection).not.toContain("Qwen Audio 3.1 ASR Flash Message");
     expect(sttSection).toContain("2.20%");
     expect(sttSection).toContain("Zoom Scribe V2.1 Pro Live");
@@ -4776,15 +5036,18 @@ describe("frontier generated registry", () => {
       doc.indexOf("## music-generation-vocal (`music-vocal`)")
     );
     expect(s2sSection).toContain(
-      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-24"
+      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-31"
     );
     expect(s2sSection).toMatch(
       /\| Rank \| Model +\| Creator +\| Index \| Price +\| apicity endpoints +\|/
     );
     expect(s2sSection).toContain("90.9");
+    expect(s2sSection).toContain("88.9");
+    expect(s2sSection).toContain("Qwen Audio 4 Live (alpha)");
     expect(s2sSection).toContain("88.3");
     expect(s2sSection).toContain("85.5");
-    expect(s2sSection).toContain("75.5");
+    expect(s2sSection).not.toContain("75.5");
+    expect(s2sSection).not.toContain("Qwen Audio 3.0 Realtime Plus");
     expect(s2sSection).toContain(
       "[openai `gpt-live-1.2`](../packages/provider/openai/README.md#live) (WebSocket)"
     );
@@ -4799,18 +5062,25 @@ describe("frontier generated registry", () => {
       doc.indexOf("## text-to-speech (`tts`)"),
       doc.indexOf("## speech-to-speech (`s2s`)")
     );
+    const ttsOnlySection = ttsSection.slice(
+      0,
+      ttsSection.indexOf("## text-to-speech-controlled-voice (`tts-clone`)")
+    );
     expect(ttsSection).not.toContain("no data yet");
-    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-28");
-    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-26");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-31");
+    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-29");
+    expect(ttsSection).toContain("Qwen-Audio-4-TTS");
     expect(ttsSection).toContain("Gradium TTS");
     expect(ttsSection).not.toContain("Sonic 3.6");
+    expect(ttsOnlySection).toContain("Lightning V3.1 Pro (Oct 2026)");
+    expect(ttsOnlySection).not.toContain("Simba 3.5");
+    expect(ttsSection).not.toContain("QwenAudio4-TTS-Preview");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4Turbo`");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4`");
-    expect(ttsSection).toContain("Lightning V3.1 Pro (Oct 2026)");
     expect(ttsSection).not.toContain("Gemini 3.8 Flash TTS");
     expect(ttsSection).toContain("fal `heygen.heygenVoice`");
     expect(ttsSection).toContain("wavespeed `api.v3.heygen.voice`");
@@ -4843,6 +5113,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
     expect(musicSection).toContain("fal `mureka.v9p6.generate.instrumental`");
     expect(musicSection).toContain("fal `google.lyria3p5`");
+    expect(musicSection).toContain("fal `google.lyria4`");
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
     expect(musicSection).not.toContain("fal `falAi.minimaxMusic.v2p5`");
     expect(musicSection).toContain("wavespeed `api.v3.aceMusic.aceMusicV1`");
@@ -4866,16 +5137,29 @@ describe("frontier generated registry", () => {
       "wavespeed `api.v3.murekaAi.murekaV9.generateSong`"
     );
     expect(musicSection).toContain(
+      "wavespeed `api.v3.murekaAi.murekaV9p6.generateSong`"
+    );
+    expect(musicSection).toContain(
+      "wavespeed `api.v3.murekaAi.murekaV9p6.generateBgm`"
+    );
+    expect(musicSection).toContain(
       "| 0.03-0.5 USD/generation, 0.07 USD/generation "
     );
     expect(musicSection).toContain('Mureka V9: Set model to "mureka-9"');
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-24. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-30. Derived:"
     );
     expect(doc).toContain("fal `meta.museVideo2.imageToVideo`");
     expect(doc).toContain("kie `pixverse-v7/image-to-video`");
     expect(doc).toContain("fal `geminiOmniFlash.v1p1.edit`");
+    expect(doc).toContain("Qwen-Image-3.5");
+    expect(doc).toContain("fal `alibaba.qwenImage3p5.textToImage`");
+    expect(doc).toContain("fal `alibaba.qwenImage3p5.edit`");
+    expect(doc).toContain(
+      "wavespeed `api.v3.alibaba.qwenImage3p5.textToImage`"
+    );
+    expect(doc).toContain("wavespeed `api.v3.alibaba.qwenImage3p5.edit`");
     expect(doc).toContain("FLUX 3.1 Image (Quality)");
     expect(doc).toContain("machgen `Alibaba-Wan-3.0`");
     expect(doc).toContain("machgen `MiniMax-H3-Turbo adapter=hyperflow`");
@@ -5422,8 +5706,15 @@ describe("frontier metrics, scores and transport", () => {
       ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
       ["music-instrumental", "fal", "mureka.v9p6.generate.instrumental", true],
       ["music-instrumental", "fal", "falAi.lyria3.pro", true],
+      ["music-instrumental", "fal", "google.lyria4", true],
       ["music-instrumental", "fal", "falAi.minimaxMusic.v2p5", true],
       ["music-vocal", "wavespeed", "api.v3.aceMusic.aceMusicV1", true],
+      [
+        "music-vocal",
+        "wavespeed",
+        "api.v3.murekaAi.murekaV9p6.generateSong",
+        true,
+      ],
       ["music-vocal", "wavespeed", "api.v3.google.lyria3Pro.music", true],
       [
         "music-instrumental",

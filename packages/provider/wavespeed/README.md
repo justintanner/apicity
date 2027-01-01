@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-162 endpoints across 21 groups. Each method mirrors an upstream URL path.
+167 endpoints across 21 groups. Each method mirrors an upstream URL path.
 
 ### aceMusic
 
@@ -371,6 +371,57 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.alibaba.happywanPrime.videoExtend({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.alibaba.qwenAudio4.tts</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/alibaba/qwen-audio-4/tts</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/alibaba/qwen-audio-4/tts)
+
+```typescript
+const res = await wavespeed.api.v3.alibaba.qwenAudio4.tts({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.alibaba.qwenImage3p5.edit</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit)
+
+```typescript
+const res = await wavespeed.api.v3.alibaba.qwenImage3p5.edit({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.alibaba.qwenImage3p5.textToImage</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/text-to-image</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/alibaba/qwen-image-3.5/text-to-image)
+
+```typescript
+const res = await wavespeed.api.v3.alibaba.qwenImage3p5.textToImage({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
@@ -2280,6 +2331,40 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.murekaAi.murekaV9p5.promptToSong({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.murekaAi.murekaV9p6.generateBgm</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm)
+
+```typescript
+const res = await wavespeed.api.v3.murekaAi.murekaV9p6.generateBgm({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.murekaAi.murekaV9p6.generateSong</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song)
+
+```typescript
+const res = await wavespeed.api.v3.murekaAi.murekaV9p6.generateSong({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

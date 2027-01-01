@@ -1,4 +1,4 @@
 [
 {"at":133,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
-{"at":1176,"billing":{"kind":"subscription","unit":"calls","reason":"Calls draw a monthly plan quota: Basic is free for 1,000 a month; Pro 16 USD for 20,000, Ultra 48 for 100,000, Mega 148 for 400,000. Only HTTP 200 consumes quota, and the flat plan has zero marginal USD.","source":{"url":"https://www.omkar.cloud/tools/tiktok-scraper","asOf":"2026-11-04"}},"rows":[["GET","feed.explore"],["GET","feed.explore.categories"],["GET","feed.trending"]]}
+{"at":1179,"billing":{"kind":"subscription","unit":"calls","reason":"Calls draw a monthly plan quota: Basic is free for 1,000 a month; Pro 16 USD for 20,000, Ultra 48 for 100,000, Mega 148 for 400,000. Only HTTP 200 consumes quota, and the flat plan has zero marginal USD.","source":{"url":"https://www.omkar.cloud/tools/tiktok-scraper","asOf":"2026-11-04"}},"rows":[["GET","feed.explore"],["GET","feed.explore.categories"],["GET","feed.trending"]]}
 ]

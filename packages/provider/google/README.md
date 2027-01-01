@@ -9,7 +9,7 @@ Google Gemini provider for express-mode generateContent.
 
 Runtime dependencies:
 
-- `ws@^8.23.0` — authenticated server WebSocket transport for the Live API exported from `@apicity/google/realtime`
+- `ws@^8.23.4` — authenticated server WebSocket transport for the Live API exported from `@apicity/google/realtime`
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation

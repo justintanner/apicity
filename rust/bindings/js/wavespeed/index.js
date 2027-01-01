@@ -22,6 +22,9 @@ export {
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
+  WaveSpeedAlibabaQwenAudio4TtsRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5EditRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -137,6 +140,8 @@ export {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema,
   WaveSpeedOpenaiGptImage2EditRequestSchema,
   WaveSpeedOpenaiGptImage2TextToImageRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema,
@@ -190,7 +195,7 @@ export function createWaveSpeed(options = {}) {
   const f20 = e(20, [], { plain: true });
   const f21 = e(21, [], { plain: true });
   const f31 = e(31, [], { plain: true });
-  const f88 = e(88, [], { plain: true });
+  const f91 = e(91, [], { plain: true });
   const f67 = e(67, [], { plain: true });
   const f32 = e(32, [], { plain: true });
   const f33 = e(33, [], { plain: true });
@@ -209,11 +214,14 @@ export function createWaveSpeed(options = {}) {
   const f45 = e(45, [], { plain: true });
   const f47 = e(47, [], { plain: true });
   const f70 = e(70, [], { plain: true });
+  const f71 = e(71, [], { plain: true });
+  const f72 = e(72, [], { plain: true });
+  const f73 = e(73, [], { plain: true });
   const f5 = e(5, [], { plain: true });
   const f4 = e(4, [], { plain: true });
   const f55 = e(55, [], { plain: true });
-  const f141 = e(141, [], { plain: true });
-  const f142 = e(142, [], { plain: true });
+  const f144 = e(144, [], { plain: true });
+  const f145 = e(145, [], { plain: true });
   const f6 = e(6, [], { plain: true });
   const f13 = e(13, [], { plain: true });
   const f57 = e(57, [], { plain: true });
@@ -223,32 +231,32 @@ export function createWaveSpeed(options = {}) {
   const f8 = e(8, [], { plain: true });
   const f15 = e(15, [], { plain: true });
   const f59 = e(59, [], { plain: true });
-  const f126 = e(126, [], { plain: true });
-  const f127 = e(127, [], { plain: true });
-  const f128 = e(128, [], { plain: true });
-  const f132 = e(132, [], { plain: true });
-  const f134 = e(134, [], { plain: true });
   const f129 = e(129, [], { plain: true });
   const f130 = e(130, [], { plain: true });
   const f131 = e(131, [], { plain: true });
-  const f133 = e(133, [], { plain: true });
   const f135 = e(135, [], { plain: true });
+  const f137 = e(137, [], { plain: true });
+  const f132 = e(132, [], { plain: true });
+  const f133 = e(133, [], { plain: true });
+  const f134 = e(134, [], { plain: true });
+  const f136 = e(136, [], { plain: true });
+  const f138 = e(138, [], { plain: true });
   const f9 = e(9, [], { plain: true });
   const f16 = e(16, [], { plain: true });
   const f54 = e(54, [], { plain: true });
   const f66 = e(66, [], { plain: true });
-  const f121 = e(121, [], { plain: true });
-  const f122 = e(122, [], { plain: true });
-  const f123 = e(123, [], { plain: true });
   const f124 = e(124, [], { plain: true });
   const f125 = e(125, [], { plain: true });
+  const f126 = e(126, [], { plain: true });
+  const f127 = e(127, [], { plain: true });
+  const f128 = e(128, [], { plain: true });
   const f11 = e(11, [], { plain: true });
   const f22 = e(22, [], { plain: true });
   const f68 = e(68, [], { plain: true });
   const f69 = e(69, [], { plain: true });
-  const f108 = e(108, [], { plain: true });
-  const f109 = e(109, [], { plain: true });
-  const f110 = e(110, [], { plain: true });
+  const f111 = e(111, [], { plain: true });
+  const f112 = e(112, [], { plain: true });
+  const f113 = e(113, [], { plain: true });
   const f10 = e(10, [], { plain: true });
   const f23 = e(23, [], { plain: true });
   const f24 = e(24, [], { plain: true });
@@ -260,89 +268,91 @@ export function createWaveSpeed(options = {}) {
   const f12 = e(12, [], { plain: true });
   const f17 = e(17, [], { plain: true });
   const f56 = e(56, [], { plain: true });
-  const f71 = e(71, [], { plain: true });
-  const f155 = e(155, [], { plain: true });
-  const f156 = e(156, [], { plain: true });
-  const f157 = e(157, [], { plain: true });
-  const f93 = e(93, [], { plain: true });
-  const f94 = e(94, [], { plain: true });
-  const f95 = e(95, [], { plain: true });
+  const f74 = e(74, [], { plain: true });
+  const f160 = e(160, [], { plain: true });
+  const f161 = e(161, [], { plain: true });
+  const f162 = e(162, [], { plain: true });
   const f96 = e(96, [], { plain: true });
   const f97 = e(97, [], { plain: true });
   const f98 = e(98, [], { plain: true });
   const f99 = e(99, [], { plain: true });
-  const f158 = e(158, [], { plain: true });
-  const f159 = e(159, [], { plain: true });
-  const f160 = e(160, [], { plain: true });
-  const f161 = e(161, [], { plain: true });
+  const f100 = e(100, [], { plain: true });
+  const f101 = e(101, [], { plain: true });
+  const f102 = e(102, [], { plain: true });
+  const f163 = e(163, [], { plain: true });
+  const f164 = e(164, [], { plain: true });
+  const f165 = e(165, [], { plain: true });
+  const f166 = e(166, [], { plain: true });
   const f30 = e(30, [], { plain: true });
-  const f73 = e(73, [], { plain: true });
-  const f107 = e(107, [], { plain: true });
+  const f76 = e(76, [], { plain: true });
+  const f110 = e(110, [], { plain: true });
   const f60 = e(60, [], { plain: true });
   const f61 = e(61, [], { plain: true });
   const f62 = e(62, [], { plain: true });
   const f63 = e(63, [], { plain: true });
   const f64 = e(64, [], { plain: true });
   const f65 = e(65, [], { plain: true });
-  const f72 = e(72, [], { plain: true });
-  const f74 = e(74, [], { plain: true });
-  const f78 = e(78, [], { plain: true });
-  const f77 = e(77, [], { plain: true });
   const f75 = e(75, [], { plain: true });
-  const f76 = e(76, [], { plain: true });
-  const f79 = e(79, [], { plain: true });
-  const f80 = e(80, [], { plain: true });
+  const f77 = e(77, [], { plain: true });
   const f81 = e(81, [], { plain: true });
+  const f80 = e(80, [], { plain: true });
+  const f78 = e(78, [], { plain: true });
+  const f79 = e(79, [], { plain: true });
   const f82 = e(82, [], { plain: true });
   const f83 = e(83, [], { plain: true });
   const f84 = e(84, [], { plain: true });
   const f85 = e(85, [], { plain: true });
   const f86 = e(86, [], { plain: true });
   const f87 = e(87, [], { plain: true });
-  const f91 = e(91, [], { plain: true });
-  const f92 = e(92, [], { plain: true });
+  const f88 = e(88, [], { plain: true });
   const f89 = e(89, [], { plain: true });
   const f90 = e(90, [], { plain: true });
-  const f100 = e(100, [], { plain: true });
-  const f101 = e(101, [], { plain: true });
-  const f102 = e(102, [], { plain: true });
+  const f94 = e(94, [], { plain: true });
+  const f95 = e(95, [], { plain: true });
+  const f92 = e(92, [], { plain: true });
+  const f93 = e(93, [], { plain: true });
   const f103 = e(103, [], { plain: true });
+  const f104 = e(104, [], { plain: true });
   const f105 = e(105, [], { plain: true });
   const f106 = e(106, [], { plain: true });
-  const f104 = e(104, [], { plain: true });
-  const f111 = e(111, [], { plain: true });
-  const f113 = e(113, [], { plain: true });
-  const f112 = e(112, [], { plain: true });
+  const f108 = e(108, [], { plain: true });
+  const f109 = e(109, [], { plain: true });
+  const f107 = e(107, [], { plain: true });
   const f114 = e(114, [], { plain: true });
-  const f115 = e(115, [], { plain: true });
   const f116 = e(116, [], { plain: true });
+  const f115 = e(115, [], { plain: true });
   const f117 = e(117, [], { plain: true });
   const f118 = e(118, [], { plain: true });
   const f119 = e(119, [], { plain: true });
   const f120 = e(120, [], { plain: true });
-  const f136 = e(136, [], { plain: true });
-  const f137 = e(137, [], { plain: true });
-  const f138 = e(138, [], { plain: true });
+  const f121 = e(121, [], { plain: true });
+  const f122 = e(122, [], { plain: true });
+  const f123 = e(123, [], { plain: true });
   const f139 = e(139, [], { plain: true });
   const f140 = e(140, [], { plain: true });
+  const f141 = e(141, [], { plain: true });
+  const f142 = e(142, [], { plain: true });
   const f143 = e(143, [], { plain: true });
-  const f144 = e(144, [], { plain: true });
-  const f145 = e(145, [], { plain: true });
   const f146 = e(146, [], { plain: true });
   const f147 = e(147, [], { plain: true });
   const f148 = e(148, [], { plain: true });
   const f149 = e(149, [], { plain: true });
-  const f154 = e(154, [], { plain: true });
   const f150 = e(150, [], { plain: true });
   const f151 = e(151, [], { plain: true });
   const f152 = e(152, [], { plain: true });
   const f153 = e(153, [], { plain: true });
-  Object.assign(f141, {
-    turbo: f142,
+  const f154 = e(154, [], { plain: true });
+  const f159 = e(159, [], { plain: true });
+  const f155 = e(155, [], { plain: true });
+  const f156 = e(156, [], { plain: true });
+  const f157 = e(157, [], { plain: true });
+  const f158 = e(158, [], { plain: true });
+  Object.assign(f144, {
+    turbo: f145,
   });
-  Object.assign(f108, {
-    edit: f109,
-    layerDecomposition: f110,
+  Object.assign(f111, {
+    edit: f112,
+    layerDecomposition: f113,
   });
   return {
     api: {
@@ -372,7 +382,7 @@ export function createWaveSpeed(options = {}) {
           },
           happyhorse1p1: {
             imageToVideo: f31,
-            referenceToVideo: f88,
+            referenceToVideo: f91,
           },
           happyhorse1p0: {
             videoEdit: f67,
@@ -400,6 +410,13 @@ export function createWaveSpeed(options = {}) {
           wan2p7: {
             videoEdit: f70,
           },
+          qwenAudio4: {
+            tts: f71,
+          },
+          qwenImage3p5: {
+            edit: f72,
+            textToImage: f73,
+          },
         },
         heygen: {
           video1p0: {
@@ -407,7 +424,7 @@ export function createWaveSpeed(options = {}) {
             imageToVideo: f4,
             referenceToVideo: f55,
           },
-          voice: f141,
+          voice: f144,
         },
         minimax: {
           h3: {
@@ -428,18 +445,18 @@ export function createWaveSpeed(options = {}) {
         },
         bytedance: {
           seedance2p6: {
-            imageToVideo: f126,
-            referenceToVideo: f127,
-            videoEdit: f128,
-            videoExtend: f132,
-            textToVideo: f134,
-          },
-          seedance2p6Flash: {
             imageToVideo: f129,
             referenceToVideo: f130,
             videoEdit: f131,
-            videoExtend: f133,
-            textToVideo: f135,
+            videoExtend: f135,
+            textToVideo: f137,
+          },
+          seedance2p6Flash: {
+            imageToVideo: f132,
+            referenceToVideo: f133,
+            videoEdit: f134,
+            videoExtend: f136,
+            textToVideo: f138,
           },
           seedance2p5: {
             textToVideo: f9,
@@ -448,11 +465,11 @@ export function createWaveSpeed(options = {}) {
             referenceToVideo: f66,
           },
           seedance2p5Flash: {
-            imageToVideo: f121,
-            imageToVideoSpicy: f122,
-            imageToVideoTurbo: f123,
-            motionControl: f124,
-            referenceToVideo: f125,
+            imageToVideo: f124,
+            imageToVideoSpicy: f125,
+            imageToVideoTurbo: f126,
+            motionControl: f127,
+            referenceToVideo: f128,
           },
           seedance2p0: {
             textToVideo: f11,
@@ -460,7 +477,7 @@ export function createWaveSpeed(options = {}) {
             videoEdit: f68,
             referenceToVideo: f69,
           },
-          seedreamV5p5: f108,
+          seedreamV5p5: f111,
         },
         blackForestLabs: {
           flux3: {
@@ -483,44 +500,44 @@ export function createWaveSpeed(options = {}) {
             textToVideo: f12,
             imageToVideo: f17,
             videoEdit: f56,
-            referenceToVideo: f71,
+            referenceToVideo: f74,
           },
           geminiOmni1p2Flash: {
-            textToVideo: f155,
-            videoEdit: f156,
-            referenceToVideo: f157,
+            textToVideo: f160,
+            videoEdit: f161,
+            referenceToVideo: f162,
           },
           nanoBanana2p1: {
-            textToImage: f93,
-            edit: f94,
+            textToImage: f96,
+            edit: f97,
           },
           nanoBanana3: {
-            textToImage: f95,
-            edit: f96,
-            textToVector: f97,
-            layerDecomposition: f98,
-            upscale: f99,
+            textToImage: f98,
+            edit: f99,
+            textToVector: f100,
+            layerDecomposition: f101,
+            upscale: f102,
           },
           lyria3Pro: {
-            music: f158,
+            music: f163,
           },
           lyria3p5: {
-            music: f159,
+            music: f164,
           },
           lyria4: {
-            music: f160,
+            music: f165,
           },
           gemini3p8Flash: {
-            textToSpeech: f161,
+            textToSpeech: f166,
           },
         },
         xAi: {
           grokImagineVideoV1p5: {
             imageToVideo: f30,
-            referenceToVideo: f73,
+            referenceToVideo: f76,
           },
           grokImagineImageV2p0: {
-            textToImage: f107,
+            textToImage: f110,
           },
         },
         wavespeedAi: {
@@ -536,116 +553,120 @@ export function createWaveSpeed(options = {}) {
           },
         },
         runwayml: {
-          aleph2: f72,
+          aleph2: f75,
         },
         kwaivgi: {
           klingV4p0: {
-            imageToVideo: f74,
-            videoExtend: f78,
-            videoEdit: f77,
-            referenceToVideo: f75,
-            textToVideo: f76,
+            imageToVideo: f77,
+            videoExtend: f81,
+            videoEdit: f80,
+            referenceToVideo: f78,
+            textToVideo: f79,
           },
           klingV4p0Flash: {
-            imageToVideo: f79,
-            videoEdit: f80,
-            referenceToVideo: f81,
-            textToVideo: f82,
+            imageToVideo: f82,
+            videoEdit: f83,
+            referenceToVideo: f84,
+            textToVideo: f85,
           },
           klingVideoO3Pro: {
-            videoEdit: f83,
+            videoEdit: f86,
           },
           klingImageV4p0: {
-            edit: f84,
-            imageSet: f85,
-            longImage: f86,
-            textToImage: f87,
+            edit: f87,
+            imageSet: f88,
+            longImage: f89,
+            textToImage: f90,
           },
         },
         openai: {
           gptImage2p6Flare: {
-            textToImage: f91,
-            edit: f92,
+            textToImage: f94,
+            edit: f95,
           },
           gptImage2p6Sunburst: {
-            textToImage: f89,
-            edit: f90,
+            textToImage: f92,
+            edit: f93,
           },
           gptImage2p5Sunburst: {
-            textToImage: f100,
-            edit: f101,
+            textToImage: f103,
+            edit: f104,
           },
           gptImage2p5Flare: {
-            textToImage: f102,
-            edit: f103,
-          },
-          gptImage2: {
             textToImage: f105,
             edit: f106,
+          },
+          gptImage2: {
+            textToImage: f108,
+            edit: f109,
           },
         },
         prunaAi: {
           pVideo2Pro: {
-            imageToVideo: f104,
+            imageToVideo: f107,
           },
         },
         sandAi: {
           magi2: {
-            imageToVideo: f111,
-            textToVideo: f113,
-            referenceToVideo: f112,
+            imageToVideo: f114,
+            textToVideo: f116,
+            referenceToVideo: f115,
           },
         },
         skyworkAi: {
           skyreelsV4: {
-            textToVideo: f114,
-            imageToVideo: f115,
-            referenceToVideo: f116,
+            textToVideo: f117,
+            imageToVideo: f118,
+            referenceToVideo: f119,
           },
         },
         microsoft: {
           maiImage2p7: {
-            edit: f117,
-            textToImage: f118,
+            edit: f120,
+            textToImage: f121,
           },
           maiImage2p7Flash: {
-            edit: f119,
-            textToImage: f120,
+            edit: f122,
+            textToImage: f123,
           },
         },
         elevenlabs: {
-          elevenV4: f136,
-          elevenV4Turbo: f137,
-          music: f138,
-          musicV2: f139,
-          scribeV3: f140,
+          elevenV4: f139,
+          elevenV4Turbo: f140,
+          music: f141,
+          musicV2: f142,
+          scribeV3: f143,
         },
         murekaAi: {
           murekaV9: {
-            generateBgm: f143,
-            generateSong: f144,
+            generateBgm: f146,
+            generateSong: f147,
           },
           murekaV9p5: {
-            generateBgm: f145,
-            generateSong: f146,
-            promptToSong: f147,
+            generateBgm: f148,
+            generateSong: f149,
+            promptToSong: f150,
+          },
+          murekaV9p6: {
+            generateBgm: f151,
+            generateSong: f152,
           },
         },
         pixverse: {
           pixverseV7: {
-            imageToVideo: f148,
-            referenceToVideo: f149,
-            textToVideo: f154,
+            imageToVideo: f153,
+            referenceToVideo: f154,
+            textToVideo: f159,
           },
         },
         meta: {
           museImage2: {
-            textToImage: f150,
+            textToImage: f155,
           },
           museVideo2: {
-            textToVideo: f151,
-            referenceToVideo: f152,
-            videoEdit: f153,
+            textToVideo: f156,
+            referenceToVideo: f157,
+            videoEdit: f158,
           },
         },
       },

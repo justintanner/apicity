@@ -378,6 +378,80 @@ export type FalAlibabaQwenImage3TextToImageRequest = {
 };
 export declare const FalAlibabaQwenImage3TextToImageRequestSchema: RequestSchema<FalAlibabaQwenImage3TextToImageRequest>;
 
+export type FalAlibabaQwenImage3p5EditRequest = {
+  /** Text prompt describing the desired edit. Reference input images in order as 'image 1', 'image 2', 'image 3'. Max 5000 characters. */
+  prompt: string;
+  /** The size of the generated image. Total pixels must be between 512x512 and 2048x2048, with an aspect ratio from 1:8 to 8:1. Omit to let the model choose automatically. */
+  image_size?: (("square_hd" | "square" | "portrait_4_3" | "portrait_16_9" | "landscape_4_3" | "landscape_16_9") | {
+    /** The width of the generated image. */
+    width?: number;
+    /** The height of the generated image. */
+    height?: number;
+  }) | null;
+  /** Whether to rewrite the prompt before generation. Enabled when unset. */
+  enable_prompt_expansion?: boolean | null;
+  /** Prompt rewriting mode. Applies only when prompt expansion is enabled. */
+  prompt_expansion_mode?: "direct" | "agent";
+  /** Whether to think while rewriting the prompt, which can improve quality but takes longer. Applies only when prompt expansion is enabled. Enabled when unset. */
+  enable_thinking?: boolean | null;
+  /** Set to `transparent` to generate an image with an alpha channel, and describe the transparent areas in the prompt. Requires `png` or `webp` output. */
+  background?: "auto" | "transparent";
+  /** Optional random seed for reproducibility (0-2147483647). */
+  seed?: number | null;
+  /** Enable content moderation for input and output. Disabling it requires account authorization; unauthorized requests are always checked. */
+  enable_safety_checker?: boolean;
+  /** If `True`, the media will be returned as a data URI and the output data won't be available in the request history. */
+  sync_mode?: boolean;
+  /** The number of images to generate (1-6). */
+  num_images?: number;
+  /** The format of the generated image. */
+  output_format?: "jpeg" | "png" | "webp";
+  /** Reference images for editing (1-10 images required). Order matters: describe each image's role in input order in the prompt. Resolution: 384-2048px per side. Max decoded size: 10 MiB each. */
+  image_urls: Array<string>;
+  /** Preserve the areas outside the requested edit. For step-by-step editing, pass the previous result as the only reference image. Cannot be combined with a transparent background. */
+  consistent_edit?: boolean;
+};
+export declare const FalAlibabaQwenImage3p5EditRequestSchema: RequestSchema<FalAlibabaQwenImage3p5EditRequest>;
+
+export type FalAlibabaQwenImage3p5ImageSize = ("square_hd" | "square" | "portrait_4_3" | "portrait_16_9" | "landscape_4_3" | "landscape_16_9") | {
+  /** The width of the generated image. */
+  width?: number;
+  /** The height of the generated image. */
+  height?: number;
+};
+export declare const FalAlibabaQwenImage3p5ImageSizeSchema: RequestSchema<FalAlibabaQwenImage3p5ImageSize>;
+
+export type FalAlibabaQwenImage3p5TextToImageRequest = {
+  /** Text prompt describing the desired image. Supports Chinese and English. Max 5000 characters. */
+  prompt: string;
+  /** The size of the generated image. Total pixels must be between 512x512 and 2048x2048, with an aspect ratio from 1:8 to 8:1. Set to `null` to let the model choose automatically. */
+  image_size?: (("square_hd" | "square" | "portrait_4_3" | "portrait_16_9" | "landscape_4_3" | "landscape_16_9") | {
+    /** The width of the generated image. */
+    width?: number;
+    /** The height of the generated image. */
+    height?: number;
+  }) | null;
+  /** Whether to rewrite the prompt before generation. Enabled when unset. */
+  enable_prompt_expansion?: boolean | null;
+  /** Prompt rewriting mode. Applies only when prompt expansion is enabled. */
+  prompt_expansion_mode?: "direct" | "agent";
+  /** Whether to think while rewriting the prompt, which can improve quality but takes longer. Applies only when prompt expansion is enabled. Enabled when unset. */
+  enable_thinking?: boolean | null;
+  /** Set to `transparent` to generate an image with an alpha channel, and describe the transparent areas in the prompt. Requires `png` or `webp` output. */
+  background?: "auto" | "transparent";
+  /** Optional random seed for reproducibility (0-2147483647). */
+  seed?: number | null;
+  /** Enable content moderation for input and output. Disabling it requires account authorization; unauthorized requests are always checked. */
+  enable_safety_checker?: boolean;
+  /** If `True`, the media will be returned as a data URI and the output data won't be available in the request history. */
+  sync_mode?: boolean;
+  /** The number of images to generate (1-6). */
+  num_images?: number;
+  /** The format of the generated image. */
+  output_format?: "jpeg" | "png" | "webp";
+};
+export declare const FalAlibabaQwenImage3p5TextToImageRequestSchema: RequestSchema<FalAlibabaQwenImage3p5TextToImageRequest>;
+
 export type FalBlackforestlabsFlux3EditVideoRequest = {
   /** The text prompt describing how to change the input video. The clip is re-rendered preserving motion, timing, and framing. */
   prompt: string;
@@ -2450,6 +2524,16 @@ export type FalGoogleLyria3p5Request = {
   enable_safety_checker?: boolean;
 };
 export declare const FalGoogleLyria3p5RequestSchema: RequestSchema<FalGoogleLyria3p5Request>;
+
+export type FalGoogleLyria4Request = {
+  /** The text prompt describing the music to generate. Include genre, mood, instrumentation, tempo (BPM), vocals, and structure. Guide the length in the prompt (roughly 45 seconds to 5 minutes), use timestamps like '[0:00 - 0:15]' or section tags like '[Verse]' and '[Chorus]', include custom lyrics under section tags, or say 'Instrumental only, no vocals.' */
+  prompt: string;
+  /** Audio format of the generated song: MP3, or uncompressed WAV. */
+  output_format?: "mp3" | "wav";
+  /** Authorized callers may set false to request relaxed screening. */
+  enable_safety_checker?: boolean;
+};
+export declare const FalGoogleLyria4RequestSchema: RequestSchema<FalGoogleLyria4Request>;
 
 export type FalHeygenAvatar3DigitalTwinRequest = {
   /** Character configuration for the video */
@@ -5699,6 +5783,10 @@ export type FalOpenaiGptImage2p6FlareEditRequest = {
   frame_count?: number;
   /** GIF only: milliseconds per frame, rounded to 10 ms. */
   frame_duration_ms?: number;
+  /** Request encrypted_edit_state to preserve details in a later edit. Requires a single PNG, JPEG or WebP output without a mask or markup. Reference images are sent unchanged. */
+  return_edit_state?: boolean;
+  /** To continue an edit, send the latest state unchanged and put its image first in image_urls, followed by at most one reference image. Continued edits use more input tokens and return the next state. */
+  encrypted_edit_state?: string | null;
   /** If `True`, the media will be returned as a data URI and the output data won't be available in the request history. */
   sync_mode?: boolean;
   /** Authorized callers may set false to request relaxed screening. */
@@ -5773,6 +5861,10 @@ export type FalOpenaiGptImage2p6SunburstEditRequest = {
   frame_count?: number;
   /** GIF only: milliseconds per frame, rounded to 10 ms. */
   frame_duration_ms?: number;
+  /** Request encrypted_edit_state to preserve details in a later edit. Requires a single PNG, JPEG or WebP output without a mask or markup. Reference images are sent unchanged. */
+  return_edit_state?: boolean;
+  /** To continue an edit, send the latest state unchanged and put its image first in image_urls, followed by at most one reference image. Continued edits use more input tokens and return the next state. */
+  encrypted_edit_state?: string | null;
   /** If `True`, the media will be returned as a data URI and the output data won't be available in the request history. */
   sync_mode?: boolean;
   /** Authorized callers may set false to request relaxed screening. */
@@ -7162,6 +7254,7 @@ export declare const FAL_ENDPOINT_REQUEST_SCHEMAS: {
   readonly "bria/fibo-edit-1.5/product-holding": RequestSchema<FalBriaFiboEdit1p5ProductHoldingRequest>;
   readonly "bria/fibo-edit-1.5/virtual-try-on": RequestSchema<FalBriaFiboEdit1p5VirtualTryOnRequest>;
   readonly "google/lyria-3.5": RequestSchema<FalGoogleLyria3p5Request>;
+  readonly "google/lyria-4": RequestSchema<FalGoogleLyria4Request>;
   readonly "meshy/v7.1/multi-image-to-3d": RequestSchema<FalMeshyV7p1MultiImageTo3dRequest>;
   readonly "meshy/v7.1/image-to-3d": RequestSchema<FalMeshyV7p1ImageTo3dRequest>;
   readonly "meshy/v7.1/text-to-3d": RequestSchema<FalMeshyV7p1TextTo3dRequest>;
@@ -7260,6 +7353,8 @@ export declare const FAL_ENDPOINT_REQUEST_SCHEMAS: {
   readonly "minimax/music-3": RequestSchema<FalMinimaxMusic3Request>;
   readonly "fal-ai/elevenlabs/speech-to-text/scribe-v2": RequestSchema<FalElevenlabsSpeechToTextScribeV2Request>;
   readonly "alibaba/qwen-image-3/edit": RequestSchema<FalAlibabaQwenImage3EditRequest>;
+  readonly "alibaba/qwen-image-3.5/edit": RequestSchema<FalAlibabaQwenImage3p5EditRequest>;
+  readonly "alibaba/qwen-image-3.5/text-to-image": RequestSchema<FalAlibabaQwenImage3p5TextToImageRequest>;
   readonly "alibaba/wan-3.0/text-to-video": RequestSchema<FalWan3p0TextToVideoRequest>;
   readonly "alibaba/wan-3.0/image-to-video": RequestSchema<FalWan3p0ImageToVideoRequest>;
   readonly "alibaba/wan-3.0/reference-to-video": RequestSchema<FalWan3p0ReferenceToVideoRequest>;

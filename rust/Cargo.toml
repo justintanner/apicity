@@ -22,7 +22,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.34.6"
+version = "0.34.9"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/justintanner/apicity"

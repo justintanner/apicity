@@ -148,14 +148,7 @@ fn call_signatures(
         return vec![session_signature(endpoint, name, request)];
     }
     let answers = &provider.answers;
-    // Loading the provider fails when there is none.
-    let Some(usual) = answers.usual(endpoint) else {
-        return Vec::new();
-    };
     let place = provider.signal_place(endpoint);
-    if place == SignalPlace::Request {
-        return vec![written(&[format!("request: {WITH_SIGNAL}")], usual)];
-    }
     // What only signs a URL has nothing to be stopped in.
     let signal = (!local::is_local(endpoint)).then(|| signal_parameter(place).to_string());
     let call = |lead: &[String], tail: &[String], way: &Way| {
@@ -163,12 +156,32 @@ fn call_signatures(
         written(&parameters.collect::<Vec<String>>(), way)
     };
     let signature = model::signature(endpoint);
-    let tail = tail_parameters(endpoint, &signature, request);
     let all: Vec<String> = signature
         .positional
         .iter()
         .map(|entry| format!("{}: string", entry.param))
         .collect();
+    let Some(usual) = answers.usual(endpoint) else {
+        // Overloads told apart by their request parameter type.
+        let approval =
+            model::is_gated(endpoint).then(|| "approval?: PayGateApproval".to_string());
+        return answers
+            .ways(endpoint)
+            .iter()
+            .filter_map(|way| {
+                let takes = way.takes.as_deref()?;
+                let tail: Vec<String> = [format!("request: {takes}")]
+                    .into_iter()
+                    .chain(approval.clone())
+                    .collect();
+                Some(call(&all, &tail, way))
+            })
+            .collect();
+    };
+    if place == SignalPlace::Request {
+        return vec![written(&[format!("request: {WITH_SIGNAL}")], usual)];
+    }
+    let tail = tail_parameters(endpoint, &signature, request);
     let required: Vec<String> = signature
         .positional
         .iter()

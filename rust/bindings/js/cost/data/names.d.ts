@@ -631,6 +631,9 @@ export interface ModelSlugs {
     readonly "happyhorse-1.0-video-edit": "hh";
     readonly "fun-asr-realtime": "funasrrealtime";
     readonly "qwen-audio-3.1-asr-flash-message": "qwenaudio3p1asrflashmessage";
+    readonly "qwen-audio-4-asr-streaming": "qwenaudio4asrstreaming";
+    readonly "qwen-audio-4-asr": "qwenaudio4asr";
+    readonly "qwen-audio-4-tts": "qwenaudio4tts";
     readonly "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus";
     readonly "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash";
     readonly "qwen-audio-3.0-realtime-plus": "qwenaudio3p0realtimeplus";
@@ -839,6 +842,9 @@ export interface ModelSlugs {
     readonly "bria/fibo-edit-1.5/product-holding": "briafiboedit";
     readonly "bria/fibo-edit-1.5/virtual-try-on": "briafiboedit";
     readonly "google/lyria-3.5": "googlelyria3";
+    readonly "google/lyria-4": "lyria4";
+    readonly "alibaba/qwen-image-3.5/edit": "qwenimg3p5";
+    readonly "alibaba/qwen-image-3.5/text-to-image": "qwenimg3p5";
     readonly "fal-ai/lyria3/pro": "lyria3pro";
     readonly "fal-ai/minimax-music/v2.5": "mmmusic25";
     readonly "fal-ai/elevenlabs/music": "elmusic";
@@ -1148,6 +1154,9 @@ export interface ModelSlugs {
     readonly "bytedance/seedance-2.0/video-edit": "sd2";
     readonly "bytedance/seedance-2.0/reference-to-video": "sd2";
     readonly "alibaba/wan-2.7/video-edit": "wan2p7";
+    readonly "alibaba/qwen-audio-4/tts": "qwenaudio4tts";
+    readonly "alibaba/qwen-image-3.5/edit": "qwenimg3p5";
+    readonly "alibaba/qwen-image-3.5/text-to-image": "qwenimg3p5";
     readonly "google/gemini-omni-1.1-flash/reference-to-video": "geminiomni1p1f";
     readonly "runwayml/aleph-2": "aleph2";
     readonly "x-ai/grok-imagine-video-v1.5/reference-to-video": "grokimgv1p5";
@@ -1219,6 +1228,8 @@ export interface ModelSlugs {
     readonly "mureka-ai/mureka-v9.5/generate-bgm": "mureka";
     readonly "mureka-ai/mureka-v9.5/generate-song": "mureka";
     readonly "mureka-ai/mureka-v9.5/prompt-to-song": "mureka";
+    readonly "mureka-ai/mureka-v9.6/generate-bgm": "mureka";
+    readonly "mureka-ai/mureka-v9.6/generate-song": "mureka";
   };
 }
 
@@ -1853,6 +1864,9 @@ export interface ModelNames {
     readonly "happyhorse-1.0-video-edit": "HappyHorse Edit";
     readonly "fun-asr-realtime": "Fun-ASR-Realtime";
     readonly "qwen-audio-3.1-asr-flash-message": "Qwen Audio 3.1 ASR Flash Message";
+    readonly "qwen-audio-4-asr-streaming": "Qwen Audio 4 ASR Streaming";
+    readonly "qwen-audio-4-asr": "Qwen Audio 4 ASR";
+    readonly "qwen-audio-4-tts": "Qwen-Audio-4-TTS";
     readonly "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus";
     readonly "qwen-audio-3.1-tts-flash": "Qwen-Audio-3.1-TTS-Flash";
     readonly "qwen-audio-3.0-realtime-plus": "Qwen Audio 3.0 Realtime Plus";
@@ -2053,6 +2067,9 @@ export interface ModelNames {
     readonly "bria/fibo-edit-1.5/product-holding": "Bria Fibo Edit 1.5 Product Holding";
     readonly "bria/fibo-edit-1.5/virtual-try-on": "Bria Fibo Edit 1.5 Virtual Try On";
     readonly "google/lyria-3.5": "Google Lyria 3.5";
+    readonly "google/lyria-4": "Lyria 4";
+    readonly "alibaba/qwen-image-3.5/edit": "Qwen Image 3.5 Edit";
+    readonly "alibaba/qwen-image-3.5/text-to-image": "Qwen Image 3.5";
     readonly "fal-ai/lyria3/pro": "Lyria 3 Pro";
     readonly "fal-ai/minimax-music/v2.5": "MiniMax Music 2.5+";
     readonly "fal-ai/elevenlabs/music": "Eleven Music";
@@ -2464,6 +2481,9 @@ export interface ModelNames {
     readonly "bytedance/seedance-2.0/video-edit": "Seedance 2 Edit";
     readonly "bytedance/seedance-2.0/reference-to-video": "Seedance 2";
     readonly "alibaba/wan-2.7/video-edit": "Wan 2.7 Edit";
+    readonly "alibaba/qwen-audio-4/tts": "Qwen-Audio-4-TTS";
+    readonly "alibaba/qwen-image-3.5/edit": "Qwen Image 3.5 Edit";
+    readonly "alibaba/qwen-image-3.5/text-to-image": "Qwen Image 3.5";
     readonly "google/gemini-omni-1.1-flash/reference-to-video": "Gemini Omni 1.1 Flash";
     readonly "runwayml/aleph-2": "Runway Aleph 2";
     readonly "x-ai/grok-imagine-video-v1.5/reference-to-video": "Grok Imagine Video 1.5";
@@ -2535,6 +2555,8 @@ export interface ModelNames {
     readonly "mureka-ai/mureka-v9.5/generate-bgm": "Mureka V9.5 BGM";
     readonly "mureka-ai/mureka-v9.5/generate-song": "Mureka V9.5 Song";
     readonly "mureka-ai/mureka-v9.5/prompt-to-song": "Mureka V9.5 Prompt-to-Song";
+    readonly "mureka-ai/mureka-v9.6/generate-bgm": "Mureka V9.6 BGM";
+    readonly "mureka-ai/mureka-v9.6/generate-song": "Mureka V9.6 Song";
   };
 }
 

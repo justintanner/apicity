@@ -1,13 +1,17 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal FLUX 3 keyframes-to-video draft", () => {
   let ctx: PollyContext;
   beforeEach(() => {
-    ctx = setupPolly("fal/flux3-keyframes-to-video-draft");
+    ctx = setupPollyByStoredBody("fal/flux3-keyframes-to-video-draft");
   });
   afterEach(async () => {
     await teardownPolly(ctx);

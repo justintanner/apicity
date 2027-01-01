@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { createB2 } from "@apicity/b2";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
-import { retiredInputPath } from "../retired-input-helpers";
+import { photoPath, STREET_PHOTOS } from "../street-scene-helpers";
 
 function sha256(bytes: Uint8Array): string {
   return createHash("sha256").update(bytes).digest("hex");
@@ -35,8 +35,8 @@ describe("b2 real asset e2e integration", () => {
 
     const b2 = createProvider();
     const bucket = process.env.B2_BUCKET ?? "apicity";
-    const key = "apicity-tests/real-assets/cat1.jpg";
-    const asset = readFileSync(retiredInputPath("legacy/cat1.jpg"));
+    const key = `apicity-tests/real-assets/${STREET_PHOTOS.floodStreet.file}`;
+    const asset = readFileSync(photoPath("floodStreet"));
     const assetHash = sha256(asset);
     let uploaded = false;
     let versionId: string | undefined;
@@ -48,7 +48,7 @@ describe("b2 real asset e2e integration", () => {
         body: asset,
         contentType: "image/jpeg",
         metadata: {
-          fixture: "cat1",
+          fixture: "floodStreet",
           sha256: assetHash,
           source: "apicity",
         },
@@ -63,14 +63,14 @@ describe("b2 real asset e2e integration", () => {
       expect(sha256(downloaded)).toBe(assetHash);
       expect(get.contentLength).toBe(asset.length);
       expect(get.contentType).toBe("image/jpeg");
-      expect(get.metadata.fixture).toBe("cat1");
+      expect(get.metadata.fixture).toBe("floodStreet");
       expect(get.metadata.sha256).toBe(assetHash);
       expect(get.metadata.source).toBe("apicity");
 
       const head = await b2.objects.head({ bucket, key });
       expect(head.contentLength).toBe(asset.length);
       expect(head.contentType).toBe("image/jpeg");
-      expect(head.metadata.fixture).toBe("cat1");
+      expect(head.metadata.fixture).toBe("floodStreet");
       expect(head.metadata.sha256).toBe(assetHash);
       expect(head.metadata.source).toBe("apicity");
 

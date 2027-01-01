@@ -48,6 +48,23 @@ export {
   summarizeMultipartFormData,
   summarizeMultipartRequestBody,
 } from "@apicity/har";
+
+const DEFAULT_MATCH_REQUESTS_BY = {
+  headers: {
+    exclude: [
+      "authorization",
+      "user-agent",
+      "x-api-key",
+      "xi-api-key",
+      "x-dashscope-ossresourceresolve",
+      "x-goog-api-key",
+      "x-amz-date",
+      "x-amz-security-token",
+      "api-key",
+    ],
+  },
+};
+
 export function setupPolly(recordingName: string): PollyContext {
   return setupPollyWithOptions(recordingName, {});
 }
@@ -105,6 +122,37 @@ export function setupPollyIgnoringBody(recordingName: string): PollyContext {
       body: false,
     },
   });
+}
+
+/**
+ * Looks each request up by the stored form of its body, the one with a
+ * placeholder in place of inline media. The test then no longer needs
+ * the picture or clip it once sent: a stand-in of the same length gives the same
+ * placeholder, while another prompt or parameter still finds no recording.
+ *
+ * Only for a test that asks for a retired input (tests/retired-input-helpers.ts),
+ * whose entry keys were made this way (ac-vldugz). It replays whatever
+ * POLLY_MODE says, because what such a test would send is the stand-in.
+ */
+export function setupPollyByStoredBody(recordingName: string): PollyContext {
+  return setupPollyWithOptions(recordingName, {
+    mode: "replay",
+    matchRequestsBy: { ...DEFAULT_MATCH_REQUESTS_BY, body: storedRequestBody },
+  });
+}
+
+/** What the harness would persist of a request body it is about to look up. */
+function storedRequestBody(
+  body: unknown,
+  req: { getHeader(name: string): string | string[] | null }
+): unknown {
+  if (typeof body !== "string") return body;
+  const mimeType = String(req.getHeader("content-type") ?? "");
+  const postData = { mimeType, text: body };
+  const probe: PersistedHarRecording = { request: { postData } };
+  summarizeJsonRequestBodyMedia(probe);
+  redactPersistedHarSecrets(probe);
+  return postData.text;
 }
 
 export type RawPollyMode =
@@ -257,6 +305,8 @@ export interface RecordingSandbox {
 }
 
 interface PollySetupOptions {
+  /** Overrides POLLY_MODE. */
+  mode?: RawPollyMode;
   matchRequestsBy?: Record<string, unknown>;
   beforePersist?: (recording: PersistedHarRecording) => void;
   sandbox?: RecordingSandbox;
@@ -280,26 +330,10 @@ function setupPollyWithOptions(
   options: PollySetupOptions
 ): PollyContext {
   const { raw, adapter, recordIfMissing } = resolvePollyMode(
-    options.sandbox?.mode
+    options.sandbox?.mode ?? options.mode
   );
   const recordingsDir = options.sandbox?.recordingsDir ?? recordingsRoot();
   const releaseDispatcher = holdRecordingDispatcher(raw);
-
-  const defaultMatchRequestsBy = {
-    headers: {
-      exclude: [
-        "authorization",
-        "user-agent",
-        "x-api-key",
-        "xi-api-key",
-        "x-dashscope-ossresourceresolve",
-        "x-goog-api-key",
-        "x-amz-date",
-        "x-amz-security-token",
-        "api-key",
-      ],
-    },
-  };
 
   const recording = raw === "record" || raw === "record-missing";
   let polly: Polly;
@@ -319,7 +353,7 @@ function setupPollyWithOptions(
       recordIfMissing,
       recordFailedRequests: true,
       timing: Timing.fixed(0),
-      matchRequestsBy: options.matchRequestsBy ?? defaultMatchRequestsBy,
+      matchRequestsBy: options.matchRequestsBy ?? DEFAULT_MATCH_REQUESTS_BY,
     });
   } catch (error) {
     // No context exists to tear down, so give the hold back here.

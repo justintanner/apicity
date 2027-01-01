@@ -28,6 +28,8 @@ import type {
   FalAlibabaQwenAudio3p1TtsPlusResponse,
   FalAlibabaQwenImage3EditResponse,
   FalAlibabaQwenImage3TextToImageResponse,
+  FalAlibabaQwenImage3p5EditResponse,
+  FalAlibabaQwenImage3p5TextToImageResponse,
   FalAnalyticsResponse,
   FalAppsQueueResponse,
   FalBlackforestlabsFlux3EditVideoResponse,
@@ -109,6 +111,7 @@ import type {
   FalGoogleGemini3p8FlashLiteTtsResponse,
   FalGoogleGemini3p8FlashTtsResponse,
   FalGoogleLyria3p5Response,
+  FalGoogleLyria4Response,
   FalHeygenAvatar3DigitalTwinResponse,
   FalHeygenAvatar4DigitalTwinResponse,
   FalHeygenAvatar4ImageToVideoResponse,
@@ -345,6 +348,8 @@ export type {
   FalAlibabaQwenAudio3p1TtsPlusResponse,
   FalAlibabaQwenImage3EditResponse,
   FalAlibabaQwenImage3TextToImageResponse,
+  FalAlibabaQwenImage3p5EditResponse,
+  FalAlibabaQwenImage3p5TextToImageResponse,
   FalAnalyticsBucket,
   FalAnalyticsRecord,
   FalAnalyticsResponse,
@@ -433,6 +438,7 @@ export type {
   FalGoogleGemini3p8FlashLiteTtsResponse,
   FalGoogleGemini3p8FlashTtsResponse,
   FalGoogleLyria3p5Response,
+  FalGoogleLyria4Response,
   FalHeygenAvatar3DigitalTwinResponse,
   FalHeygenAvatar4DigitalTwinResponse,
   FalHeygenAvatar4ImageToVideoResponse,
@@ -746,6 +752,12 @@ export type RunAlibabaQwenImage3EditRequest = zod.FalAlibabaQwenImage3EditReques
 
 /** The request of `POST alibaba.qwenImage3.textToImage`. */
 export type RunAlibabaQwenImage3TextToImageRequest = zod.FalAlibabaQwenImage3TextToImageRequest;
+
+/** The request of `POST alibaba.qwenImage3p5.edit`. */
+export type RunAlibabaQwenImage3p5EditRequest = zod.FalAlibabaQwenImage3p5EditRequest;
+
+/** The request of `POST alibaba.qwenImage3p5.textToImage`. */
+export type RunAlibabaQwenImage3p5TextToImageRequest = zod.FalAlibabaQwenImage3p5TextToImageRequest;
 
 /** The request of `POST alibaba.wan3p0.textToVideo`. */
 export type RunAlibabaWan3p0TextToVideoRequest = zod.FalWan3p0TextToVideoRequest;
@@ -1226,6 +1238,9 @@ export type RunMeshyV7p1MultiImageTo3dRequest = zod.FalMeshyV7p1MultiImageTo3dRe
 
 /** The request of `POST google.lyria3p5`. */
 export type RunGoogleLyria3p5Request = zod.FalGoogleLyria3p5Request;
+
+/** The request of `POST google.lyria4`. */
+export type RunGoogleLyria4Request = zod.FalGoogleLyria4Request;
 
 /** The request of `POST bria.fiboEdit1p5.virtualTryOn`. */
 export type RunBriaFiboEdit1p5VirtualTryOnRequest = zod.FalBriaFiboEdit1p5VirtualTryOnRequest;
@@ -3244,6 +3259,17 @@ export type FalProvider = {
         readonly example: Json;
       };
       /**
+       * `POST https://fal.run/google/lyria-4`
+       * @see https://fal.ai/models/google/lyria-4/api
+       */
+      lyria4: {
+        (request: RunGoogleLyria4Request, signal?: AbortSignal): Promise<FalGoogleLyria4Response>;
+        /** The request schema: what a call takes, and `safeParse`. */
+        readonly schema: RequestSchema<RunGoogleLyria4Request>;
+        /** A recorded example. */
+        readonly example: Json;
+      };
+      /**
        * `POST https://fal.run/google/gemini-3.8-flash-lite-tts`
        * @see https://fal.ai/models/google/gemini-3.8-flash-lite-tts/api
        */
@@ -3734,6 +3760,30 @@ export type FalProvider = {
           (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
           readonly schema: RequestSchema<RunAlibabaQwenImage3EditRequest>;
+          /** A recorded example. */
+          readonly example: Json;
+        };
+      };
+      qwenImage3p5: {
+        /**
+         * `POST https://fal.run/alibaba/qwen-image-3.5/text-to-image`
+         * @see https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+         */
+        textToImage: {
+          (request: RunAlibabaQwenImage3p5TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5TextToImageResponse>;
+          /** The request schema: what a call takes, and `safeParse`. */
+          readonly schema: RequestSchema<RunAlibabaQwenImage3p5TextToImageRequest>;
+          /** A recorded example. */
+          readonly example: Json;
+        };
+        /**
+         * `POST https://fal.run/alibaba/qwen-image-3.5/edit`
+         * @see https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+         */
+        edit: {
+          (request: RunAlibabaQwenImage3p5EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5EditResponse>;
+          /** The request schema: what a call takes, and `safeParse`. */
+          readonly schema: RequestSchema<RunAlibabaQwenImage3p5EditRequest>;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -7487,6 +7537,17 @@ export type FalProvider = {
           readonly example: Json;
         };
         /**
+         * `POST https://fal.run/google/lyria-4`
+         * @see https://fal.ai/models/google/lyria-4/api
+         */
+        lyria4: {
+          (request: RunGoogleLyria4Request, signal?: AbortSignal): Promise<FalGoogleLyria4Response>;
+          /** The request schema: what a call takes, and `safeParse`. */
+          readonly schema: RequestSchema<RunGoogleLyria4Request>;
+          /** A recorded example. */
+          readonly example: Json;
+        };
+        /**
          * `POST https://fal.run/google/gemini-3.8-flash-lite-tts`
          * @see https://fal.ai/models/google/gemini-3.8-flash-lite-tts/api
          */
@@ -7977,6 +8038,30 @@ export type FalProvider = {
             (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<RunAlibabaQwenImage3EditRequest>;
+            /** A recorded example. */
+            readonly example: Json;
+          };
+        };
+        qwenImage3p5: {
+          /**
+           * `POST https://fal.run/alibaba/qwen-image-3.5/text-to-image`
+           * @see https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+           */
+          textToImage: {
+            (request: RunAlibabaQwenImage3p5TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5TextToImageResponse>;
+            /** The request schema: what a call takes, and `safeParse`. */
+            readonly schema: RequestSchema<RunAlibabaQwenImage3p5TextToImageRequest>;
+            /** A recorded example. */
+            readonly example: Json;
+          };
+          /**
+           * `POST https://fal.run/alibaba/qwen-image-3.5/edit`
+           * @see https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+           */
+          edit: {
+            (request: RunAlibabaQwenImage3p5EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5EditResponse>;
+            /** The request schema: what a call takes, and `safeParse`. */
+            readonly schema: RequestSchema<RunAlibabaQwenImage3p5EditRequest>;
             /** A recorded example. */
             readonly example: Json;
           };

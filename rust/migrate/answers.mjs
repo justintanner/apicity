@@ -68,32 +68,53 @@ function either(texts) {
 /** What the calls of one function give, told apart as far as they differ. */
 function waysOf(declared, signatures) {
   const ways = signatures.map((signature) => ({
+    signature,
     first: firstType(declared, signature),
+    generic: declared.parametersOf(signature),
     gives: declared.returned(signature),
   }));
   const kinds = new Set(ways.map(({ gives }) => gives));
-  const generic = signatures.flatMap((one) => declared.parametersOf(one));
-  if (generic.length > 0 && signatures.length > 1) {
-    throw new Error(`several signatures, and ${generic.join(", ")}`);
-  }
   if (kinds.size === 1) {
+    const generic = ways.flatMap((one) => one.generic);
+    if (generic.length > 0 && signatures.length > 1) {
+      throw new Error(`several signatures, and ${generic.join(", ")}`);
+    }
     return [{ ...(generic.length > 0 && { generic }), gives: ways[0].gives }];
   }
-  const isById = ways.some(({ first }) => isText(first));
-  const marked = new Map();
-  for (const { first, gives } of ways) {
-    const mark = isById
-      ? isText(first) && { id: true }
-      : { when: flagIn(declared, first) };
-    const way = { ...mark, gives };
-    const key = JSON.stringify({ ...way, gives: undefined });
-    if ((marked.get(key)?.gives ?? gives) !== gives) {
-      throw new Error(`two answers to ${key}: ${gives}`);
+  const hasGeneric = ways.some(({ generic }) => generic.length > 0);
+  if (!hasGeneric) {
+    const isById = ways.some(({ first }) => isText(first));
+    const marked = new Map();
+    let distinct = true;
+    for (const { first, gives } of ways) {
+      const mark = isById
+        ? isText(first) && { id: true }
+        : { when: flagIn(declared, first) };
+      const way = { ...mark, gives };
+      const key = JSON.stringify({ ...way, gives: undefined });
+      if ((marked.get(key)?.gives ?? gives) !== gives) {
+        distinct = false;
+        break;
+      }
+      marked.set(key, way);
     }
-    marked.set(key, way);
+    if (distinct) {
+      if (!marked.has("{}")) marked.set("{}", { gives: either([...kinds]) });
+      return [...marked.values()];
+    }
   }
-  if (!marked.has("{}")) marked.set("{}", { gives: either([...kinds]) });
-  return [...marked.values()];
+  // Overloads told apart by the request's type rather than a boolean flag or id.
+  return ways.map(({ signature, generic, gives }) => {
+    const takes = declared.parameterType(signature, 0);
+    if (takes === undefined) {
+      throw new Error(`several signatures without a request type: ${gives}`);
+    }
+    return {
+      ...(generic.length > 0 && { generic }),
+      takes,
+      gives,
+    };
+  });
 }
 
 /** The functions of the provider that send a request, or sign one. */

@@ -55,6 +55,9 @@ export {
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
+  WaveSpeedAlibabaQwenAudio4TtsRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5EditRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -170,6 +173,8 @@ export {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema,
   WaveSpeedOpenaiGptImage2EditRequestSchema,
   WaveSpeedOpenaiGptImage2TextToImageRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema,
@@ -423,6 +428,15 @@ export type ApiV3BytedanceSeedance2p0ReferenceToVideoRequest = zod.WaveSpeedByte
 /** The request of `POST api.v3.alibaba.wan2p7.videoEdit`. */
 export type ApiV3AlibabaWan2p7VideoEditRequest = zod.WaveSpeedAlibabaWan2p7VideoEditRequest;
 
+/** The request of `POST api.v3.alibaba.qwenAudio4.tts`. */
+export type ApiV3AlibabaQwenAudio4TtsRequest = zod.WaveSpeedAlibabaQwenAudio4TtsRequest;
+
+/** The request of `POST api.v3.alibaba.qwenImage3p5.edit`. */
+export type ApiV3AlibabaQwenImage3p5EditRequest = zod.WaveSpeedAlibabaQwenImage3p5EditRequest;
+
+/** The request of `POST api.v3.alibaba.qwenImage3p5.textToImage`. */
+export type ApiV3AlibabaQwenImage3p5TextToImageRequest = zod.WaveSpeedAlibabaQwenImage3p5TextToImageRequest;
+
 /** The request of `POST api.v3.google.geminiOmni1p1Flash.referenceToVideo`. */
 export type ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest = zod.WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest;
 
@@ -653,6 +667,12 @@ export type ApiV3MurekaAiMurekaV9p5GenerateSongRequest = zod.WaveSpeedMurekaAiMu
 
 /** The request of `POST api.v3.murekaAi.murekaV9p5.promptToSong`. */
 export type ApiV3MurekaAiMurekaV9p5PromptToSongRequest = zod.WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest;
+
+/** The request of `POST api.v3.murekaAi.murekaV9p6.generateBgm`. */
+export type ApiV3MurekaAiMurekaV9p6GenerateBgmRequest = zod.WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest;
+
+/** The request of `POST api.v3.murekaAi.murekaV9p6.generateSong`. */
+export type ApiV3MurekaAiMurekaV9p6GenerateSongRequest = zod.WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest;
 
 /** The request of `POST api.v3.pixverse.pixverseV7.imageToVideo`. */
 export type ApiV3PixversePixverseV7ImageToVideoRequest = zod.WaveSpeedPixversePixverseV7ImageToVideoRequest;
@@ -1085,6 +1105,43 @@ export type WaveSpeedProvider = {
             (request: ApiV3AlibabaWan2p7VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3AlibabaWan2p7VideoEditRequest>;
+            /** A recorded example. */
+            readonly example: Json;
+          };
+        };
+        qwenAudio4: {
+          /**
+           * `POST https://api.wavespeed.ai/api/v3/alibaba/qwen-audio-4/tts`
+           * @see https://wavespeed.ai/models/alibaba/qwen-audio-4/tts
+           */
+          tts: {
+            (request: ApiV3AlibabaQwenAudio4TtsRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
+            /** The request schema: what a call takes, and `safeParse`. */
+            readonly schema: RequestSchema<ApiV3AlibabaQwenAudio4TtsRequest>;
+            /** A recorded example. */
+            readonly example: Json;
+          };
+        };
+        qwenImage3p5: {
+          /**
+           * `POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit`
+           * @see https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit
+           */
+          edit: {
+            (request: ApiV3AlibabaQwenImage3p5EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
+            /** The request schema: what a call takes, and `safeParse`. */
+            readonly schema: RequestSchema<ApiV3AlibabaQwenImage3p5EditRequest>;
+            /** A recorded example. */
+            readonly example: Json;
+          };
+          /**
+           * `POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/text-to-image`
+           * @see https://wavespeed.ai/models/alibaba/qwen-image-3.5/text-to-image
+           */
+          textToImage: {
+            (request: ApiV3AlibabaQwenImage3p5TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
+            /** The request schema: what a call takes, and `safeParse`. */
+            readonly schema: RequestSchema<ApiV3AlibabaQwenImage3p5TextToImageRequest>;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2530,6 +2587,30 @@ export type WaveSpeedProvider = {
             (request?: ApiV3MurekaAiMurekaV9p5PromptToSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
             readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p5PromptToSongRequest>;
+            /** A recorded example. */
+            readonly example: Json;
+          };
+        };
+        murekaV9p6: {
+          /**
+           * `POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm`
+           * @see https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm
+           */
+          generateBgm: {
+            (request: ApiV3MurekaAiMurekaV9p6GenerateBgmRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
+            /** The request schema: what a call takes, and `safeParse`. */
+            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p6GenerateBgmRequest>;
+            /** A recorded example. */
+            readonly example: Json;
+          };
+          /**
+           * `POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song`
+           * @see https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song
+           */
+          generateSong: {
+            (request: ApiV3MurekaAiMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
+            /** The request schema: what a call takes, and `safeParse`. */
+            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p6GenerateSongRequest>;
             /** A recorded example. */
             readonly example: Json;
           };

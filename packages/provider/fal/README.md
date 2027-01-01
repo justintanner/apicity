@@ -8,7 +8,7 @@ Fal Platform API provider for model management, pricing, usage, and analytics.
 
 Runtime dependencies:
 
-- `ws@^8.23.0`
+- `ws@^8.23.4`
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation
@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-358 endpoints across 52 groups. Each method mirrors an upstream URL path.
+361 endpoints across 52 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -634,6 +634,40 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.alibaba.qwenImage3.textToImage({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.alibaba.qwenImage3p5.edit</code></b></summary>
+
+<code>POST https://fal.run/alibaba/qwen-image-3.5/edit</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://fal.ai/models/alibaba/qwen-image-3.5/edit/api)
+
+```typescript
+const res = await fal.run.alibaba.qwenImage3p5.edit({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.alibaba.qwenImage3p5.textToImage</code></b></summary>
+
+<code>POST https://fal.run/alibaba/qwen-image-3.5/text-to-image</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api)
+
+```typescript
+const res = await fal.run.alibaba.qwenImage3p5.textToImage({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
@@ -2635,6 +2669,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.google.lyria3p5({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.google.lyria4</code></b></summary>
+
+<code>POST https://fal.run/google/lyria-4</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/google/lyria-4/api)
+
+```typescript
+const res = await fal.run.google.lyria4({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

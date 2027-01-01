@@ -274,11 +274,11 @@ is a new still (`tests/fixtures/stills/README.md`).
 `tests/fixtures/legacy/` holds the retired man, charsheet, beach and studio
 images only for recordings whose replay matches on them; do not use it for new
 tests, and move a test to a street scene whenever you re-record it. The cat
-is on its way out (operator, 2026-12-27): a test that read a cat picture or
-clip asks `tests/retired-input-helpers.ts` for it, which replays and refuses
-to be recorded, and no new test may ask. Three cat files stay on disk only
-until the tests whose recordings are keyed to their bytes are recorded again
-(`tests/fixtures/legacy/README.md`); the rest are deleted.
+is gone (operator, 2026-12-27): a test that read a cat picture or clip asks
+`tests/retired-input-helpers.ts` for it and gets a blank stand-in of the same
+length, which replays and refuses to be recorded. No new test may ask, and
+only a test that asks may use `setupPollyByStoredBody`
+(`tests/fixtures/legacy/README.md`).
 
 **Thai TikTok footage for video inputs (operator, 2026-12-25).** Every new
 recording that feeds a video into a generation — video-to-video, a video edit,

@@ -1,5 +1,5 @@
 [
 {"at":148,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
-{"at":2192,"billing":{"kind":"subscription","unit":"tokens","reason":"GLM Coding Plan: flat from 18 USD a month with 5-hour and weekly credit allowances, zero marginal USD. The list rate is for comparison.","source":{"url":"https://docs.z.ai/devpack/overview","asOf":"2026-11-04"}},"rows":[["POST","api.coding.paas.v4.chat.completions"]]},
-{"at":2193,"billing":{"kind":"free","reason":"Plan usage read; no charge","source":{"url":"https://docs.z.ai/devpack/overview","asOf":"2026-11-04"}},"rows":[["GET","api.monitor.usage.modelUsage"],["GET","api.monitor.usage.quota.limit"],["GET","api.monitor.usage.toolUsage"]]}
+{"at":2200,"billing":{"kind":"subscription","unit":"tokens","reason":"GLM Coding Plan: flat from 18 USD a month with 5-hour and weekly credit allowances, zero marginal USD. The list rate is for comparison.","source":{"url":"https://docs.z.ai/devpack/overview","asOf":"2026-11-04"}},"rows":[["POST","api.coding.paas.v4.chat.completions"]]},
+{"at":2201,"billing":{"kind":"free","reason":"Plan usage read; no charge","source":{"url":"https://docs.z.ai/devpack/overview","asOf":"2026-11-04"}},"rows":[["GET","api.monitor.usage.modelUsage"],["GET","api.monitor.usage.quota.limit"],["GET","api.monitor.usage.toolUsage"]]}
 ]

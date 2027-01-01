@@ -492,6 +492,12 @@ const alibaba: Extractor = (exchange) => {
       numberAt(usage, "image_count"),
       "usage.image_count"
     );
+    setNumber(
+      out,
+      "characters",
+      numberAt(usage, "characters"),
+      "usage.characters"
+    );
   }
   const path = pathOf(exchange.url);
   if (/\/api\/v1\/tasks\//.test(path)) {

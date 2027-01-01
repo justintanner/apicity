@@ -365,6 +365,8 @@ import {
   FalBriaFiboEdit1p5VirtualTryOnRequest,
   FalGoogleLyria3p5Response,
   FalGoogleLyria3p5Request,
+  FalGoogleLyria4Response,
+  FalGoogleLyria4Request,
   FalMeshyV7p1MultiImageTo3dResponse,
   FalMeshyV7p1MultiImageTo3dRequest,
   FalMeshyV7p1ImageTo3dResponse,
@@ -569,6 +571,10 @@ import {
   FalAlibabaQwenImage3TextToImageRequest,
   FalAlibabaQwenImage3EditRequest,
   FalAlibabaQwenImage3EditResponse,
+  FalAlibabaQwenImage3p5EditRequest,
+  FalAlibabaQwenImage3p5EditResponse,
+  FalAlibabaQwenImage3p5TextToImageRequest,
+  FalAlibabaQwenImage3p5TextToImageResponse,
   FalWan3p0TextToVideoRequest,
   FalWan3p0TextToVideoResponse,
   FalWan3p0ImageToVideoRequest,
@@ -858,6 +864,7 @@ import {
   FalBriaFiboEdit1p5ProductHoldingRequestSchema,
   FalBriaFiboEdit1p5VirtualTryOnRequestSchema,
   FalGoogleLyria3p5RequestSchema,
+  FalGoogleLyria4RequestSchema,
   FalMeshyV7p1MultiImageTo3dRequestSchema,
   FalMeshyV7p1ImageTo3dRequestSchema,
   FalMeshyV7p1TextTo3dRequestSchema,
@@ -928,6 +935,8 @@ import {
   FalElevenlabsSpeechToTextScribeV2RequestSchema,
   FalAlibabaQwenImage3TextToImageRequestSchema,
   FalAlibabaQwenImage3EditRequestSchema,
+  FalAlibabaQwenImage3p5EditRequestSchema,
+  FalAlibabaQwenImage3p5TextToImageRequestSchema,
   FalWan3p0TextToVideoRequestSchema,
   FalWan3p0ImageToVideoRequestSchema,
   FalWan3p0ReferenceToVideoRequestSchema,
@@ -1574,6 +1583,32 @@ export function createFal(opts: FalOptions): FalProvider {
     {
       base: runBaseURL,
     }
+  );
+
+  // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/alibaba/qwen-image-3.5/edit
+  // Docs: https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+  const alibabaQwenImage3p5Edit = jsonBody<
+    FalAlibabaQwenImage3p5EditRequest,
+    FalAlibabaQwenImage3p5EditResponse
+  >(
+    "POST",
+    "/alibaba/qwen-image-3.5/edit",
+    FalAlibabaQwenImage3p5EditRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/alibaba/qwen-image-3.5/text-to-image
+  // Docs: https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+  const alibabaQwenImage3p5TextToImage = jsonBody<
+    FalAlibabaQwenImage3p5TextToImageRequest,
+    FalAlibabaQwenImage3p5TextToImageResponse
+  >(
+    "POST",
+    "/alibaba/qwen-image-3.5/text-to-image",
+    FalAlibabaQwenImage3p5TextToImageRequestSchema,
+    { base: runBaseURL }
   );
 
   // sig-ok: stylistic dotPath divergence from URL
@@ -3541,6 +3576,15 @@ export function createFal(opts: FalOptions): FalProvider {
     FalGoogleLyria3p5Request,
     FalGoogleLyria3p5Response
   >("POST", "/google/lyria-3.5", FalGoogleLyria3p5RequestSchema, {
+    base: runBaseURL,
+  });
+
+  // POST https://fal.run/google/lyria-4
+  // Docs: https://fal.ai/models/google/lyria-4/api
+  const googleLyria4 = jsonBody<
+    FalGoogleLyria4Request,
+    FalGoogleLyria4Response
+  >("POST", "/google/lyria-4", FalGoogleLyria4RequestSchema, {
     base: runBaseURL,
   });
 
@@ -5975,6 +6019,9 @@ export function createFal(opts: FalOptions): FalProvider {
       // POST https://fal.run/google/lyria-3.5
       // Docs: https://fal.ai/models/google/lyria-3.5/api
       lyria3p5: googleLyria3p5,
+      // POST https://fal.run/google/lyria-4
+      // Docs: https://fal.ai/models/google/lyria-4/api
+      lyria4: googleLyria4,
       // POST https://fal.run/google/gemini-3.8-flash-lite-tts
       // Docs: https://fal.ai/models/google/gemini-3.8-flash-lite-tts/api
       gemini3p8FlashLiteTts: googleGemini3p8FlashLiteTts,
@@ -6238,6 +6285,16 @@ export function createFal(opts: FalOptions): FalProvider {
       qwenImage3: {
         textToImage: alibabaQwenImage3TextToImage,
         edit: alibabaQwenImage3Edit,
+      },
+      qwenImage3p5: {
+        // sig-ok: stylistic dotPath divergence from URL
+        // POST https://fal.run/alibaba/qwen-image-3.5/text-to-image
+        // Docs: https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+        textToImage: alibabaQwenImage3p5TextToImage,
+        // sig-ok: stylistic dotPath divergence from URL
+        // POST https://fal.run/alibaba/qwen-image-3.5/edit
+        // Docs: https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+        edit: alibabaQwenImage3p5Edit,
       },
     },
     blackforestlabs: {

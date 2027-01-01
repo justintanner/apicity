@@ -225,10 +225,6 @@ function extractPrompt(entries: HarEntry[]): string {
 // ---------------------------------------------------------------------------
 
 const SOURCE_FILE_MAP: Array<[RegExp, string | null]> = [
-  [/^xai\/image-edit/, "tests/fixtures/legacy/cat1.jpg"],
-  [/^xai\/video-cat-image/, "tests/fixtures/legacy/cat1.jpg"],
-  [/^xai\/video-image-to-video/, "tests/fixtures/legacy/cat1.jpg"],
-  [/^xai\/video-reference-images/, "tests/fixtures/legacy/cat1.jpg"],
   [/^openai\/vision/, "tests/fixtures/red.png"],
   [/^fal\/nano-banana-pro-edit/, "tests/fixtures/legacy/man.jpg"],
   [/^fal\/bytedance-seedream-v5-lite-edit/, "tests/fixtures/legacy/man.jpg"],

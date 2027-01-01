@@ -184,6 +184,7 @@ impl<'a> PostV1Images<'a> {
     /// Request fields:
     /// - `image`: any, required
     /// - `prompt`: string, required
+    /// - `encrypted_edit_state`: string, optional
     /// - `mask`: any, optional
     /// - `markup`: any, optional
     /// - `model`: string, optional

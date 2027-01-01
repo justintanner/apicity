@@ -997,6 +997,8 @@ export declare const OpenAiImageComplexitySchema: RequestSchema<OpenAiImageCompl
 export type OpenAiImageEditRequest = {
   image: unknown;
   prompt: string;
+  /** Send the latest image first and pass its encrypted_edit_state unchanged. Request one PNG, JPEG or WebP (n = 1) without streaming, partial images, a mask or markup. Keep the same organization, project and region across turns. */
+  encrypted_edit_state?: string;
   mask?: unknown;
   markup?: unknown;
   model?: string;

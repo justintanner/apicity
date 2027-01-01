@@ -1525,3 +1525,8 @@ interface VeoSubmitResponse {
     taskId?: string;
   };
 }
+
+export type {
+  SunoSubmitResponse,
+  VeoSubmitResponse,
+};

@@ -22,18 +22,24 @@ import type {
   AlibabaChatStreamChunk,
   AlibabaImageGenerationSubmitResponse,
   AlibabaModelListResponse,
+  AlibabaMultimodalGenerationRequest,
   AlibabaMultimodalGenerationResponse,
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrResponse,
   AlibabaSpeechSynthesizerResponse,
   AlibabaTaskStatusResponse,
   AlibabaUploadPolicyResponse,
   AlibabaVideoSynthesisSubmitResponse,
   AlibabaVoiceEnrollmentResponse,
+  UntypedModelRequest,
 } from "./answers.js";
 export type {
   AlibabaChatResponse,
   AlibabaChatStreamChunk,
   AlibabaImageGenerationSubmitResponse,
   AlibabaModelListResponse,
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrResponse,
   AlibabaSpeechSynthesizerResponse,
   AlibabaTaskStatusResponse,
   AlibabaUploadPolicyResponse,
@@ -63,6 +69,14 @@ export {
   AlibabaQwenAsrMessageModelSchema,
   AlibabaQwenAsrMessageParametersSchema,
   AlibabaQwenAsrMessageRunTaskPayloadSchema,
+  AlibabaQwenAsrStreamingInputSchema,
+  AlibabaQwenAsrStreamingModelSchema,
+  AlibabaQwenAsrStreamingParametersSchema,
+  AlibabaQwenAsrStreamingRunTaskPayloadSchema,
+  AlibabaQwenAudioAsrInputSchema,
+  AlibabaQwenAudioAsrModelSchema,
+  AlibabaQwenAudioAsrParametersSchema,
+  AlibabaQwenAudioAsrRequestSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -106,7 +120,7 @@ export interface AlibabaOptions extends ClientOptions {
 export type PostApiV1ServicesAigcImageGenerationGenerationRequest = zod.AlibabaImageGenerationRequest;
 
 /** The request of `POST api.v1.services.aigc.multimodalGeneration.generation`. */
-export type PostApiV1ServicesAigcMultimodalGenerationGenerationRequest = zod.AlibabaMultimodalGenerationRequest;
+export type PostApiV1ServicesAigcMultimodalGenerationGenerationRequest = zod.AlibabaMultimodalGenerationEndpoint;
 
 /** The request of `POST api.v1.services.aigc.videoGeneration.videoSynthesis`. */
 export type PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest = zod.AlibabaVideoSynthesisRequest;
@@ -203,7 +217,11 @@ export type AlibabaProvider = {
                * @see https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit
                */
               generation: {
-                (request: PostApiV1ServicesAigcMultimodalGenerationGenerationRequest, signal?: AbortSignal): Promise<AlibabaMultimodalGenerationResponse>;
+                <T extends {
+                  model: unknown;
+                }>(request: UntypedModelRequest<T>, signal?: AbortSignal): Promise<AlibabaMultimodalGenerationResponse>;
+                (request: AlibabaQwenAudioAsrRequest, signal?: AbortSignal): Promise<AlibabaQwenAudioAsrResponse>;
+                (request: AlibabaMultimodalGenerationRequest, signal?: AbortSignal): Promise<AlibabaMultimodalGenerationResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
                 readonly schema: RequestSchema<PostApiV1ServicesAigcMultimodalGenerationGenerationRequest>;
                 /** A recorded example. */

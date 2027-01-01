@@ -2,687 +2,694 @@
 import { schemaAt } from "../runtime/core.js";
 import { PROVIDER } from "./provider.js";
 
-export const FalAlibabaHappyHorseImageToVideoRequestSchema = schemaAt(PROVIDER, 3400);
-export const FalAlibabaHappyHorseReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3427);
-export const FalAlibabaHappyHorseTextToVideoRequestSchema = schemaAt(PROVIDER, 3262);
-export const FalAlibabaHappyHorseV1p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 3193);
-export const FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3165);
-export const FalAlibabaHappyHorseV1p1TextToVideoRequestSchema = schemaAt(PROVIDER, 3220);
-export const FalAlibabaHappyHorseVideoEditRequestSchema = schemaAt(PROVIDER, 3246);
-export const FalAlibabaHappyWanEditVideoRequestSchema = schemaAt(PROVIDER, 3307);
-export const FalAlibabaHappyWanExtendVideoRequestSchema = schemaAt(PROVIDER, 3360);
-export const FalAlibabaHappyWanImageToVideoRequestSchema = schemaAt(PROVIDER, 3288);
-export const FalAlibabaHappyWanPrimeEditVideoRequestSchema = schemaAt(PROVIDER, 3380);
-export const FalAlibabaHappyWanPrimeExtendVideoRequestSchema = schemaAt(PROVIDER, 3395);
-export const FalAlibabaHappyWanPrimeImageToVideoRequestSchema = schemaAt(PROVIDER, 3375);
-export const FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3390);
-export const FalAlibabaHappyWanPrimeTextToVideoRequestSchema = schemaAt(PROVIDER, 3385);
-export const FalAlibabaHappyWanReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3338);
-export const FalAlibabaHappyWanTextToVideoRequestSchema = schemaAt(PROVIDER, 3325);
-export const FalAlibabaQwenAudio3TtsRequestSchema = schemaAt(PROVIDER, 3159);
-export const FalAlibabaQwenAudio3p1TtsPlusRequestSchema = schemaAt(PROVIDER, 6360);
+export const FalAlibabaHappyHorseImageToVideoRequestSchema = schemaAt(PROVIDER, 3467);
+export const FalAlibabaHappyHorseReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3494);
+export const FalAlibabaHappyHorseTextToVideoRequestSchema = schemaAt(PROVIDER, 3329);
+export const FalAlibabaHappyHorseV1p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 3260);
+export const FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3232);
+export const FalAlibabaHappyHorseV1p1TextToVideoRequestSchema = schemaAt(PROVIDER, 3287);
+export const FalAlibabaHappyHorseVideoEditRequestSchema = schemaAt(PROVIDER, 3313);
+export const FalAlibabaHappyWanEditVideoRequestSchema = schemaAt(PROVIDER, 3374);
+export const FalAlibabaHappyWanExtendVideoRequestSchema = schemaAt(PROVIDER, 3427);
+export const FalAlibabaHappyWanImageToVideoRequestSchema = schemaAt(PROVIDER, 3355);
+export const FalAlibabaHappyWanPrimeEditVideoRequestSchema = schemaAt(PROVIDER, 3447);
+export const FalAlibabaHappyWanPrimeExtendVideoRequestSchema = schemaAt(PROVIDER, 3462);
+export const FalAlibabaHappyWanPrimeImageToVideoRequestSchema = schemaAt(PROVIDER, 3442);
+export const FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3457);
+export const FalAlibabaHappyWanPrimeTextToVideoRequestSchema = schemaAt(PROVIDER, 3452);
+export const FalAlibabaHappyWanReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3405);
+export const FalAlibabaHappyWanTextToVideoRequestSchema = schemaAt(PROVIDER, 3392);
+export const FalAlibabaQwenAudio3TtsRequestSchema = schemaAt(PROVIDER, 3226);
+export const FalAlibabaQwenAudio3p1TtsPlusRequestSchema = schemaAt(PROVIDER, 6432);
 export const FalAlibabaQwenImage3EditRequestSchema = schemaAt(PROVIDER, 105);
 export const FalAlibabaQwenImage3TextToImageRequestSchema = schemaAt(PROVIDER, 132);
-export const FalBlackforestlabsFlux3EditVideoRequestSchema = schemaAt(PROVIDER, 3454);
-export const FalBriaFibo2EditRequestSchema = schemaAt(PROVIDER, 5600);
-export const FalBriaFibo2GenerateRequestSchema = schemaAt(PROVIDER, 5417);
-export const FalBriaFiboEdit1p5EditRequestSchema = schemaAt(PROVIDER, 3459);
-export const FalBriaFiboEdit1p5ExpandRequestSchema = schemaAt(PROVIDER, 4455);
-export const FalBriaFiboEdit1p5ProductHoldingRequestSchema = schemaAt(PROVIDER, 2680);
-export const FalBriaFiboEdit1p5VirtualTryOnRequestSchema = schemaAt(PROVIDER, 2666);
-export const FalBriaFiboGen1p5TextToImageRequestSchema = schemaAt(PROVIDER, 3594);
-export const FalBriaGuidedRemoveBackgroundRequestSchema = schemaAt(PROVIDER, 4489);
-export const FalBytedanceSeedance2p0UsImageToVideoRequestSchema = schemaAt(PROVIDER, 5266);
-export const FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5287);
-export const FalBytedanceSeedance2p0UsTextToVideoRequestSchema = schemaAt(PROVIDER, 5249);
-export const FalBytedanceSeedance2p5DraftCompleteRequestSchema = schemaAt(PROVIDER, 5389);
-export const FalBytedanceSeedance2p5FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 484);
-export const FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 511);
-export const FalBytedanceSeedance2p5FlashTextToVideoRequestSchema = schemaAt(PROVIDER, 531);
-export const FalBytedanceSeedance2p5UsDraftCompleteRequestSchema = schemaAt(PROVIDER, 5395);
-export const FalBytedanceSeedance2p5UsImageToVideoRequestSchema = schemaAt(PROVIDER, 5331);
-export const FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5355);
-export const FalBytedanceSeedance2p5UsTextToVideoRequestSchema = schemaAt(PROVIDER, 5313);
-export const FalBytedanceSeedance2p6FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 555);
-export const FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 562);
-export const FalBytedanceSeedance2p6FlashTextToVideoRequestSchema = schemaAt(PROVIDER, 581);
-export const FalBytedanceSeedance2p6ImageToVideoRequestSchema = schemaAt(PROVIDER, 583);
-export const FalBytedanceSeedance2p6ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 586);
-export const FalBytedanceSeedance2p6TextToVideoRequestSchema = schemaAt(PROVIDER, 596);
-export const FalBytedanceSeedreamV5FlashEditRequestSchema = schemaAt(PROVIDER, 2402);
-export const FalBytedanceSeedreamV5FlashLayerizeRequestSchema = schemaAt(PROVIDER, 2392);
-export const FalBytedanceSeedreamV5FlashTextToImageRequestSchema = schemaAt(PROVIDER, 2422);
-export const FalDeletePayloadsRequestSchema = schemaAt(PROVIDER, 1694);
-export const FalElevenlabsMusicRequestSchema = schemaAt(PROVIDER, 6380);
-export const FalElevenlabsMusicV2RequestSchema = schemaAt(PROVIDER, 6412);
-export const FalElevenlabsMusicV2p5RequestSchema = schemaAt(PROVIDER, 3720);
-export const FalElevenlabsSpeechToTextScribeV2RequestSchema = schemaAt(PROVIDER, 737);
-export const FalElevenlabsTtsElevenV4RequestSchema = schemaAt(PROVIDER, 2312);
-export const FalElevenlabsTtsElevenV4TurboRequestSchema = schemaAt(PROVIDER, 2290);
-export const FalFilesUploadLocalRequestSchema = schemaAt(PROVIDER, 1717);
-export const FalFilesUploadUrlRequestSchema = schemaAt(PROVIDER, 1724);
+export const FalAlibabaQwenImage3p5EditRequestSchema = schemaAt(PROVIDER, 154);
+export const FalAlibabaQwenImage3p5ImageSizeSchema = schemaAt(PROVIDER, 158);
+export const FalAlibabaQwenImage3p5TextToImageRequestSchema = schemaAt(PROVIDER, 190);
+export const FalBlackforestlabsFlux3EditVideoRequestSchema = schemaAt(PROVIDER, 3521);
+export const FalBriaFibo2EditRequestSchema = schemaAt(PROVIDER, 5672);
+export const FalBriaFibo2GenerateRequestSchema = schemaAt(PROVIDER, 5489);
+export const FalBriaFiboEdit1p5EditRequestSchema = schemaAt(PROVIDER, 3526);
+export const FalBriaFiboEdit1p5ExpandRequestSchema = schemaAt(PROVIDER, 4527);
+export const FalBriaFiboEdit1p5ProductHoldingRequestSchema = schemaAt(PROVIDER, 2747);
+export const FalBriaFiboEdit1p5VirtualTryOnRequestSchema = schemaAt(PROVIDER, 2733);
+export const FalBriaFiboGen1p5TextToImageRequestSchema = schemaAt(PROVIDER, 3661);
+export const FalBriaGuidedRemoveBackgroundRequestSchema = schemaAt(PROVIDER, 4561);
+export const FalBytedanceSeedance2p0UsImageToVideoRequestSchema = schemaAt(PROVIDER, 5338);
+export const FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5359);
+export const FalBytedanceSeedance2p0UsTextToVideoRequestSchema = schemaAt(PROVIDER, 5321);
+export const FalBytedanceSeedance2p5DraftCompleteRequestSchema = schemaAt(PROVIDER, 5461);
+export const FalBytedanceSeedance2p5FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 545);
+export const FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 572);
+export const FalBytedanceSeedance2p5FlashTextToVideoRequestSchema = schemaAt(PROVIDER, 592);
+export const FalBytedanceSeedance2p5UsDraftCompleteRequestSchema = schemaAt(PROVIDER, 5467);
+export const FalBytedanceSeedance2p5UsImageToVideoRequestSchema = schemaAt(PROVIDER, 5403);
+export const FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5427);
+export const FalBytedanceSeedance2p5UsTextToVideoRequestSchema = schemaAt(PROVIDER, 5385);
+export const FalBytedanceSeedance2p6FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 616);
+export const FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 623);
+export const FalBytedanceSeedance2p6FlashTextToVideoRequestSchema = schemaAt(PROVIDER, 642);
+export const FalBytedanceSeedance2p6ImageToVideoRequestSchema = schemaAt(PROVIDER, 644);
+export const FalBytedanceSeedance2p6ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 647);
+export const FalBytedanceSeedance2p6TextToVideoRequestSchema = schemaAt(PROVIDER, 657);
+export const FalBytedanceSeedreamV5FlashEditRequestSchema = schemaAt(PROVIDER, 2463);
+export const FalBytedanceSeedreamV5FlashLayerizeRequestSchema = schemaAt(PROVIDER, 2453);
+export const FalBytedanceSeedreamV5FlashTextToImageRequestSchema = schemaAt(PROVIDER, 2483);
+export const FalDeletePayloadsRequestSchema = schemaAt(PROVIDER, 1755);
+export const FalElevenlabsMusicRequestSchema = schemaAt(PROVIDER, 6452);
+export const FalElevenlabsMusicV2RequestSchema = schemaAt(PROVIDER, 6484);
+export const FalElevenlabsMusicV2p5RequestSchema = schemaAt(PROVIDER, 3787);
+export const FalElevenlabsSpeechToTextScribeV2RequestSchema = schemaAt(PROVIDER, 798);
+export const FalElevenlabsTtsElevenV4RequestSchema = schemaAt(PROVIDER, 2373);
+export const FalElevenlabsTtsElevenV4TurboRequestSchema = schemaAt(PROVIDER, 2351);
+export const FalFilesUploadLocalRequestSchema = schemaAt(PROVIDER, 1778);
+export const FalFilesUploadUrlRequestSchema = schemaAt(PROVIDER, 1785);
 export const FalFlux2FlexRequestSchema = schemaAt(PROVIDER, 23);
-export const FalFlux3DraftEnhanceRequestSchema = schemaAt(PROVIDER, 247);
-export const FalFlux3EditImageRequestSchema = schemaAt(PROVIDER, 2033);
-export const FalFlux3ExtendVideoDraftRequestSchema = schemaAt(PROVIDER, 231);
-export const FalFlux3ExtendVideoRequestSchema = schemaAt(PROVIDER, 200);
-export const FalFlux3FirstLastFrameToVideoDraftRequestSchema = schemaAt(PROVIDER, 233);
-export const FalFlux3FirstLastFrameToVideoRequestSchema = schemaAt(PROVIDER, 215);
-export const FalFlux3ImageToVideoDraftRequestSchema = schemaAt(PROVIDER, 222);
-export const FalFlux3ImageToVideoRequestSchema = schemaAt(PROVIDER, 220);
-export const FalFlux3KeyframeSchema = schemaAt(PROVIDER, 240);
-export const FalFlux3KeyframesToVideoDraftRequestSchema = schemaAt(PROVIDER, 237);
-export const FalFlux3KeyframesToVideoRequestSchema = schemaAt(PROVIDER, 243);
-export const FalFlux3KleinBoundingBoxSchema = schemaAt(PROVIDER, 2180);
-export const FalFlux3KleinBoxSchema = schemaAt(PROVIDER, 2185);
-export const FalFlux3KleinEditBoundingBoxSchema = schemaAt(PROVIDER, 2197);
-export const FalFlux3KleinEditImageLoraRequestSchema = schemaAt(PROVIDER, 2190);
-export const FalFlux3KleinEditImageRequestSchema = schemaAt(PROVIDER, 2210);
-export const FalFlux3KleinImageSizeSchema = schemaAt(PROVIDER, 2173);
-export const FalFlux3KleinLoraSchema = schemaAt(PROVIDER, 2154);
-export const FalFlux3KleinTextToImageLoraRequestSchema = schemaAt(PROVIDER, 2151);
-export const FalFlux3KleinTextToImageRequestSchema = schemaAt(PROVIDER, 2211);
-export const FalFlux3KleinTrainerRequestSchema = schemaAt(PROVIDER, 2138);
-export const FalFlux3MaxImageToVideoRequestSchema = schemaAt(PROVIDER, 251);
-export const FalFlux3MaxKeyframeSchema = schemaAt(PROVIDER, 272);
-export const FalFlux3MaxKeyframesToVideoRequestSchema = schemaAt(PROVIDER, 270);
-export const FalFlux3MaxTextToVideoRequestSchema = schemaAt(PROVIDER, 275);
-export const FalFlux3TextToImageRequestSchema = schemaAt(PROVIDER, 2051);
-export const FalFlux3TextToVideoDraftRequestSchema = schemaAt(PROVIDER, 246);
-export const FalFlux3TextToVideoRequestSchema = schemaAt(PROVIDER, 245);
-export const FalFlux3p1BoundingBoxSchema = schemaAt(PROVIDER, 2117);
-export const FalFlux3p1BoxSchema = schemaAt(PROVIDER, 2066);
-export const FalFlux3p1EditBoundingBoxSchema = schemaAt(PROVIDER, 2059);
-export const FalFlux3p1EditImageRequestSchema = schemaAt(PROVIDER, 2052);
-export const FalFlux3p1FastEditImageRequestSchema = schemaAt(PROVIDER, 2052);
-export const FalFlux3p1FastImageToVideoRequestSchema = schemaAt(PROVIDER, 2092);
-export const FalFlux3p1FastReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2101);
-export const FalFlux3p1FastTextToImageRequestSchema = schemaAt(PROVIDER, 2112);
-export const FalFlux3p1FastTextToVideoRequestSchema = schemaAt(PROVIDER, 2137);
-export const FalFlux3p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 2092);
-export const FalFlux3p1ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2101);
-export const FalFlux3p1TextToImageRequestSchema = schemaAt(PROVIDER, 2112);
-export const FalFlux3p1TextToVideoRequestSchema = schemaAt(PROVIDER, 2137);
-export const FalFluxVideoUpscaleRequestSchema = schemaAt(PROVIDER, 276);
-export const FalGeminiOmniFlashEditRequestSchema = schemaAt(PROVIDER, 754);
-export const FalGeminiOmniFlashImageToVideoRequestSchema = schemaAt(PROVIDER, 757);
-export const FalGeminiOmniFlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 764);
-export const FalGeminiOmniFlashRequestSchema = schemaAt(PROVIDER, 748);
-export const FalGeminiOmniFlashV1p1EditRequestSchema = schemaAt(PROVIDER, 2936);
-export const FalGeminiOmniFlashV1p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 2955);
-export const FalGeminiOmniFlashV1p1ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2941);
-export const FalGeminiOmniFlashV1p1TextToVideoRequestSchema = schemaAt(PROVIDER, 2967);
-export const FalGeminiOmniFlashV1p2EditRequestSchema = schemaAt(PROVIDER, 2975);
-export const FalGeminiOmniFlashV1p2ExtendRequestSchema = schemaAt(PROVIDER, 3014);
-export const FalGeminiOmniFlashV1p2ImageToVideoRequestSchema = schemaAt(PROVIDER, 3002);
-export const FalGeminiOmniFlashV1p2ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2980);
-export const FalGeminiOmniFlashV1p2TextToVideoRequestSchema = schemaAt(PROVIDER, 2994);
-export const FalGeminiOmniFlashV1p2UpscaleRequestSchema = schemaAt(PROVIDER, 3021);
-export const FalGoogleGemini3p8FlashLiteTtsRequestSchema = schemaAt(PROVIDER, 2363);
-export const FalGoogleGemini3p8FlashTtsRequestSchema = schemaAt(PROVIDER, 2334);
-export const FalGoogleLyria3p5RequestSchema = schemaAt(PROVIDER, 2657);
-export const FalHeygenAvatar3DigitalTwinRequestSchema = schemaAt(PROVIDER, 5771);
-export const FalHeygenAvatar4DigitalTwinRequestSchema = schemaAt(PROVIDER, 5798);
-export const FalHeygenAvatar4ImageToVideoRequestSchema = schemaAt(PROVIDER, 5808);
-export const FalHeygenAvatar5DigitalTwinRequestSchema = schemaAt(PROVIDER, 5837);
-export const FalHeygenHeygenVideoImageToVideoRequestSchema = schemaAt(PROVIDER, 5731);
-export const FalHeygenHeygenVideoReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5746);
-export const FalHeygenHeygenVideoTextToVideoRequestSchema = schemaAt(PROVIDER, 5715);
-export const FalHeygenHeygenVoiceRequestSchema = schemaAt(PROVIDER, 5679);
-export const FalHeygenHeygenVoiceTurboRequestSchema = schemaAt(PROVIDER, 5679);
-export const FalHeygenV2TranslatePrecisionRequestSchema = schemaAt(PROVIDER, 5903);
-export const FalHeygenV2TranslateSpeedRequestSchema = schemaAt(PROVIDER, 5903);
-export const FalHeygenV2VideoAgentRequestSchema = schemaAt(PROVIDER, 6100);
-export const FalHeygenV3FillerWordRemovalRequestSchema = schemaAt(PROVIDER, 5926);
-export const FalHeygenV3LipsyncPrecisionRequestSchema = schemaAt(PROVIDER, 5883);
-export const FalHeygenV3LipsyncSpeedRequestSchema = schemaAt(PROVIDER, 5883);
-export const FalHeygenV3VideoAgentRequestSchema = schemaAt(PROVIDER, 6113);
-export const FalHunyuanImageV3InstructEditRequestSchema = schemaAt(PROVIDER, 772);
-export const FalIdeogramV4p5EditRequestSchema = schemaAt(PROVIDER, 2214);
-export const FalIdeogramV4p5RequestSchema = schemaAt(PROVIDER, 2243);
-export const FalIdeogramVectorImageToVectorRequestSchema = schemaAt(PROVIDER, 5694);
-export const FalIdeogramVectorTextToVectorRequestSchema = schemaAt(PROVIDER, 5699);
+export const FalFlux3DraftEnhanceRequestSchema = schemaAt(PROVIDER, 308);
+export const FalFlux3EditImageRequestSchema = schemaAt(PROVIDER, 2094);
+export const FalFlux3ExtendVideoDraftRequestSchema = schemaAt(PROVIDER, 292);
+export const FalFlux3ExtendVideoRequestSchema = schemaAt(PROVIDER, 261);
+export const FalFlux3FirstLastFrameToVideoDraftRequestSchema = schemaAt(PROVIDER, 294);
+export const FalFlux3FirstLastFrameToVideoRequestSchema = schemaAt(PROVIDER, 276);
+export const FalFlux3ImageToVideoDraftRequestSchema = schemaAt(PROVIDER, 283);
+export const FalFlux3ImageToVideoRequestSchema = schemaAt(PROVIDER, 281);
+export const FalFlux3KeyframeSchema = schemaAt(PROVIDER, 301);
+export const FalFlux3KeyframesToVideoDraftRequestSchema = schemaAt(PROVIDER, 298);
+export const FalFlux3KeyframesToVideoRequestSchema = schemaAt(PROVIDER, 304);
+export const FalFlux3KleinBoundingBoxSchema = schemaAt(PROVIDER, 2241);
+export const FalFlux3KleinBoxSchema = schemaAt(PROVIDER, 2246);
+export const FalFlux3KleinEditBoundingBoxSchema = schemaAt(PROVIDER, 2258);
+export const FalFlux3KleinEditImageLoraRequestSchema = schemaAt(PROVIDER, 2251);
+export const FalFlux3KleinEditImageRequestSchema = schemaAt(PROVIDER, 2271);
+export const FalFlux3KleinImageSizeSchema = schemaAt(PROVIDER, 2234);
+export const FalFlux3KleinLoraSchema = schemaAt(PROVIDER, 2215);
+export const FalFlux3KleinTextToImageLoraRequestSchema = schemaAt(PROVIDER, 2212);
+export const FalFlux3KleinTextToImageRequestSchema = schemaAt(PROVIDER, 2272);
+export const FalFlux3KleinTrainerRequestSchema = schemaAt(PROVIDER, 2199);
+export const FalFlux3MaxImageToVideoRequestSchema = schemaAt(PROVIDER, 312);
+export const FalFlux3MaxKeyframeSchema = schemaAt(PROVIDER, 333);
+export const FalFlux3MaxKeyframesToVideoRequestSchema = schemaAt(PROVIDER, 331);
+export const FalFlux3MaxTextToVideoRequestSchema = schemaAt(PROVIDER, 336);
+export const FalFlux3TextToImageRequestSchema = schemaAt(PROVIDER, 2112);
+export const FalFlux3TextToVideoDraftRequestSchema = schemaAt(PROVIDER, 307);
+export const FalFlux3TextToVideoRequestSchema = schemaAt(PROVIDER, 306);
+export const FalFlux3p1BoundingBoxSchema = schemaAt(PROVIDER, 2178);
+export const FalFlux3p1BoxSchema = schemaAt(PROVIDER, 2127);
+export const FalFlux3p1EditBoundingBoxSchema = schemaAt(PROVIDER, 2120);
+export const FalFlux3p1EditImageRequestSchema = schemaAt(PROVIDER, 2113);
+export const FalFlux3p1FastEditImageRequestSchema = schemaAt(PROVIDER, 2113);
+export const FalFlux3p1FastImageToVideoRequestSchema = schemaAt(PROVIDER, 2153);
+export const FalFlux3p1FastReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2162);
+export const FalFlux3p1FastTextToImageRequestSchema = schemaAt(PROVIDER, 2173);
+export const FalFlux3p1FastTextToVideoRequestSchema = schemaAt(PROVIDER, 2198);
+export const FalFlux3p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 2153);
+export const FalFlux3p1ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2162);
+export const FalFlux3p1TextToImageRequestSchema = schemaAt(PROVIDER, 2173);
+export const FalFlux3p1TextToVideoRequestSchema = schemaAt(PROVIDER, 2198);
+export const FalFluxVideoUpscaleRequestSchema = schemaAt(PROVIDER, 337);
+export const FalGeminiOmniFlashEditRequestSchema = schemaAt(PROVIDER, 815);
+export const FalGeminiOmniFlashImageToVideoRequestSchema = schemaAt(PROVIDER, 818);
+export const FalGeminiOmniFlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 825);
+export const FalGeminiOmniFlashRequestSchema = schemaAt(PROVIDER, 809);
+export const FalGeminiOmniFlashV1p1EditRequestSchema = schemaAt(PROVIDER, 3003);
+export const FalGeminiOmniFlashV1p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 3022);
+export const FalGeminiOmniFlashV1p1ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3008);
+export const FalGeminiOmniFlashV1p1TextToVideoRequestSchema = schemaAt(PROVIDER, 3034);
+export const FalGeminiOmniFlashV1p2EditRequestSchema = schemaAt(PROVIDER, 3042);
+export const FalGeminiOmniFlashV1p2ExtendRequestSchema = schemaAt(PROVIDER, 3081);
+export const FalGeminiOmniFlashV1p2ImageToVideoRequestSchema = schemaAt(PROVIDER, 3069);
+export const FalGeminiOmniFlashV1p2ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3047);
+export const FalGeminiOmniFlashV1p2TextToVideoRequestSchema = schemaAt(PROVIDER, 3061);
+export const FalGeminiOmniFlashV1p2UpscaleRequestSchema = schemaAt(PROVIDER, 3088);
+export const FalGoogleGemini3p8FlashLiteTtsRequestSchema = schemaAt(PROVIDER, 2424);
+export const FalGoogleGemini3p8FlashTtsRequestSchema = schemaAt(PROVIDER, 2395);
+export const FalGoogleLyria3p5RequestSchema = schemaAt(PROVIDER, 2718);
+export const FalGoogleLyria4RequestSchema = schemaAt(PROVIDER, 2727);
+export const FalHeygenAvatar3DigitalTwinRequestSchema = schemaAt(PROVIDER, 5843);
+export const FalHeygenAvatar4DigitalTwinRequestSchema = schemaAt(PROVIDER, 5870);
+export const FalHeygenAvatar4ImageToVideoRequestSchema = schemaAt(PROVIDER, 5880);
+export const FalHeygenAvatar5DigitalTwinRequestSchema = schemaAt(PROVIDER, 5909);
+export const FalHeygenHeygenVideoImageToVideoRequestSchema = schemaAt(PROVIDER, 5803);
+export const FalHeygenHeygenVideoReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5818);
+export const FalHeygenHeygenVideoTextToVideoRequestSchema = schemaAt(PROVIDER, 5787);
+export const FalHeygenHeygenVoiceRequestSchema = schemaAt(PROVIDER, 5751);
+export const FalHeygenHeygenVoiceTurboRequestSchema = schemaAt(PROVIDER, 5751);
+export const FalHeygenV2TranslatePrecisionRequestSchema = schemaAt(PROVIDER, 5975);
+export const FalHeygenV2TranslateSpeedRequestSchema = schemaAt(PROVIDER, 5975);
+export const FalHeygenV2VideoAgentRequestSchema = schemaAt(PROVIDER, 6172);
+export const FalHeygenV3FillerWordRemovalRequestSchema = schemaAt(PROVIDER, 5998);
+export const FalHeygenV3LipsyncPrecisionRequestSchema = schemaAt(PROVIDER, 5955);
+export const FalHeygenV3LipsyncSpeedRequestSchema = schemaAt(PROVIDER, 5955);
+export const FalHeygenV3VideoAgentRequestSchema = schemaAt(PROVIDER, 6185);
+export const FalHunyuanImageV3InstructEditRequestSchema = schemaAt(PROVIDER, 833);
+export const FalIdeogramV4p5EditRequestSchema = schemaAt(PROVIDER, 2275);
+export const FalIdeogramV4p5RequestSchema = schemaAt(PROVIDER, 2304);
+export const FalIdeogramVectorImageToVectorRequestSchema = schemaAt(PROVIDER, 5766);
+export const FalIdeogramVectorTextToVectorRequestSchema = schemaAt(PROVIDER, 5771);
 export const FalKandinsky6ProImageToVideoRequestSchema = schemaAt(PROVIDER, 48);
 export const FalKandinsky6ProTextToVideoRequestSchema = schemaAt(PROVIDER, 77);
-export const FalKlingV4FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 6254);
-export const FalKlingV4FlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6264);
-export const FalKlingV4FlashTextToVideoRequestSchema = schemaAt(PROVIDER, 6262);
-export const FalKlingV4FlashVideoToVideoRequestSchema = schemaAt(PROVIDER, 6284);
-export const FalKlingV4ImageToImageRequestSchema = schemaAt(PROVIDER, 5950);
-export const FalKlingV4ImageToVideoRequestSchema = schemaAt(PROVIDER, 6007);
-export const FalKlingV4LongImageRequestSchema = schemaAt(PROVIDER, 5974);
-export const FalKlingV4ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6023);
-export const FalKlingV4TextToImageRequestSchema = schemaAt(PROVIDER, 5991);
-export const FalKlingV4TextToVideoRequestSchema = schemaAt(PROVIDER, 5931);
-export const FalKlingV4VideoToVideoEditRequestSchema = schemaAt(PROVIDER, 6060);
-export const FalKlingV4p5PreviewImageToVideoRequestSchema = schemaAt(PROVIDER, 6076);
-export const FalKlingV4p5PreviewReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6091);
-export const FalKlingV4p5PreviewTextToVideoRequestSchema = schemaAt(PROVIDER, 6096);
-export const FalKlingVideoO3ProImageToVideoRequestSchema = schemaAt(PROVIDER, 6150);
-export const FalKlingVideoO3ProReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6168);
-export const FalKlingVideoO3ProTextToVideoRequestSchema = schemaAt(PROVIDER, 6133);
-export const FalKlingVideoO3ProVideoToVideoEditRequestSchema = schemaAt(PROVIDER, 6207);
-export const FalKlingVideoO3ProVideoToVideoReferenceRequestSchema = schemaAt(PROVIDER, 6228);
+export const FalKlingV4FlashImageToVideoRequestSchema = schemaAt(PROVIDER, 6326);
+export const FalKlingV4FlashReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6336);
+export const FalKlingV4FlashTextToVideoRequestSchema = schemaAt(PROVIDER, 6334);
+export const FalKlingV4FlashVideoToVideoRequestSchema = schemaAt(PROVIDER, 6356);
+export const FalKlingV4ImageToImageRequestSchema = schemaAt(PROVIDER, 6022);
+export const FalKlingV4ImageToVideoRequestSchema = schemaAt(PROVIDER, 6079);
+export const FalKlingV4LongImageRequestSchema = schemaAt(PROVIDER, 6046);
+export const FalKlingV4ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6095);
+export const FalKlingV4TextToImageRequestSchema = schemaAt(PROVIDER, 6063);
+export const FalKlingV4TextToVideoRequestSchema = schemaAt(PROVIDER, 6003);
+export const FalKlingV4VideoToVideoEditRequestSchema = schemaAt(PROVIDER, 6132);
+export const FalKlingV4p5PreviewImageToVideoRequestSchema = schemaAt(PROVIDER, 6148);
+export const FalKlingV4p5PreviewReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6163);
+export const FalKlingV4p5PreviewTextToVideoRequestSchema = schemaAt(PROVIDER, 6168);
+export const FalKlingVideoO3ProImageToVideoRequestSchema = schemaAt(PROVIDER, 6222);
+export const FalKlingVideoO3ProReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6240);
+export const FalKlingVideoO3ProTextToVideoRequestSchema = schemaAt(PROVIDER, 6205);
+export const FalKlingVideoO3ProVideoToVideoEditRequestSchema = schemaAt(PROVIDER, 6279);
+export const FalKlingVideoO3ProVideoToVideoReferenceRequestSchema = schemaAt(PROVIDER, 6300);
 export const FalKlingVideoO3StandardImageToVideoRequestSchema = schemaAt(PROVIDER, 0);
-export const FalKlingVideoO3p4kImageToVideoRequestSchema = schemaAt(PROVIDER, 794);
-export const FalKlingVideoO3p4kReferenceToVideoRequestSchema = schemaAt(PROVIDER, 812);
-export const FalKlingVideoO3p4kTextToVideoRequestSchema = schemaAt(PROVIDER, 848);
-export const FalKlingVideoV3ProImageToVideoRequestSchema = schemaAt(PROVIDER, 865);
-export const FalKlingVideoV3ProTextToVideoRequestSchema = schemaAt(PROVIDER, 899);
-export const FalKlingVideoV3StandardImageToVideoRequestSchema = schemaAt(PROVIDER, 920);
-export const FalKlingVideoV3StandardTextToVideoRequestSchema = schemaAt(PROVIDER, 954);
-export const FalKlingVideoV3TurboProImageToVideoRequestSchema = schemaAt(PROVIDER, 3145);
-export const FalKlingVideoV3TurboProTextToVideoRequestSchema = schemaAt(PROVIDER, 3130);
-export const FalKlingVideoV3TurboStandardImageToVideoRequestSchema = schemaAt(PROVIDER, 3116);
-export const FalKlingVideoV3TurboStandardTextToVideoRequestSchema = schemaAt(PROVIDER, 3101);
-export const FalKreaV3EditRequestSchema = schemaAt(PROVIDER, 3851);
-export const FalKreaV3TextToImageRequestSchema = schemaAt(PROVIDER, 3895);
-export const FalLightricksLtx2p5AudioToVideoFastRequestSchema = schemaAt(PROVIDER, 3088);
-export const FalLightricksLtx2p5AudioToVideoProRequestSchema = schemaAt(PROVIDER, 3075);
-export const FalLightricksLtx2p5TextToVideoFastRequestSchema = schemaAt(PROVIDER, 3025);
-export const FalLightricksLtx2p5TextToVideoProRequestSchema = schemaAt(PROVIDER, 3053);
-export const FalLogsStreamRequestSchema = schemaAt(PROVIDER, 1727);
-export const FalLtx2p5ImageToVideoFastRequestSchema = schemaAt(PROVIDER, 1049);
-export const FalLtx2p5ImageToVideoProRequestSchema = schemaAt(PROVIDER, 1023);
-export const FalLumaAgentRayV3p2ImageToVideoRequestSchema = schemaAt(PROVIDER, 4413);
-export const FalLumaAgentRayV3p2ReframeRequestSchema = schemaAt(PROVIDER, 4327);
-export const FalLumaAgentRayV3p2TextToVideoRequestSchema = schemaAt(PROVIDER, 4441);
-export const FalLumaAgentRayV3p2VideoToVideoRequestSchema = schemaAt(PROVIDER, 4343);
-export const FalLyria3ProRequestSchema = schemaAt(PROVIDER, 6371);
-export const FalMarigoldV2RequestSchema = schemaAt(PROVIDER, 4498);
-export const FalMeshyV6LiteRetextureRequestSchema = schemaAt(PROVIDER, 5401);
-export const FalMeshyV7ImageTo3dRequestSchema = schemaAt(PROVIDER, 987);
-export const FalMeshyV7p1ImageTo3dRequestSchema = schemaAt(PROVIDER, 2578);
-export const FalMeshyV7p1MultiImageTo3dRequestSchema = schemaAt(PROVIDER, 2619);
-export const FalMeshyV7p1TextTo3dRequestSchema = schemaAt(PROVIDER, 2532);
-export const FalMetaMuseImageEditRequestSchema = schemaAt(PROVIDER, 3775);
-export const FalMetaMuseImageTextToImageRequestSchema = schemaAt(PROVIDER, 3764);
-export const FalMetaMuseVideo2ContinueVideoRequestSchema = schemaAt(PROVIDER, 3835);
-export const FalMetaMuseVideo2ImageToVideoRequestSchema = schemaAt(PROVIDER, 3796);
-export const FalMetaMuseVideo2ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3805);
-export const FalMetaMuseVideo2TextToVideoRequestSchema = schemaAt(PROVIDER, 3788);
-export const FalMetaMuseVideo2VideoToVideoRequestSchema = schemaAt(PROVIDER, 3818);
-export const FalMicrosoftMaiImage2p7EditRequestSchema = schemaAt(PROVIDER, 4201);
-export const FalMicrosoftMaiImage2p7FlashEditRequestSchema = schemaAt(PROVIDER, 4235);
-export const FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema = schemaAt(PROVIDER, 4236);
-export const FalMicrosoftMaiImage2p7TextToImageRequestSchema = schemaAt(PROVIDER, 4222);
-export const FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema = schemaAt(PROVIDER, 4238);
-export const FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema = schemaAt(PROVIDER, 4252);
-export const FalMinimaxH3Flf2vTrainerRequestSchema = schemaAt(PROVIDER, 1231);
-export const FalMinimaxH3I2vTrainerRequestSchema = schemaAt(PROVIDER, 1277);
-export const FalMinimaxH3ImageToVideoLoraRequestSchema = schemaAt(PROVIDER, 1150);
-export const FalMinimaxH3ImageToVideoRequestSchema = schemaAt(PROVIDER, 1128);
-export const FalMinimaxH3MaxCameraControlsRequestSchema = schemaAt(PROVIDER, 2759);
-export const FalMinimaxH3MaxExtendVideoRequestSchema = schemaAt(PROVIDER, 2694);
-export const FalMinimaxH3MaxImageToVideoRequestSchema = schemaAt(PROVIDER, 2715);
-export const FalMinimaxH3MaxInsertVideoRequestSchema = schemaAt(PROVIDER, 2265);
-export const FalMinimaxH3MaxLipSyncImageToVideoRequestSchema = schemaAt(PROVIDER, 2834);
-export const FalMinimaxH3MaxRecastRequestSchema = schemaAt(PROVIDER, 2020);
-export const FalMinimaxH3MaxReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2783);
-export const FalMinimaxH3MaxReframeVideoRequestSchema = schemaAt(PROVIDER, 5665);
-export const FalMinimaxH3MaxRelightRequestSchema = schemaAt(PROVIDER, 4967);
-export const FalMinimaxH3MaxTextToVideoRequestSchema = schemaAt(PROVIDER, 2739);
-export const FalMinimaxH3MaxThreeDToVideoRequestSchema = schemaAt(PROVIDER, 2821);
-export const FalMinimaxH3MaxTurboExtendVideoRequestSchema = schemaAt(PROVIDER, 1991);
-export const FalMinimaxH3MaxTurboImageToVideoRequestSchema = schemaAt(PROVIDER, 2846);
-export const FalMinimaxH3MaxTurboReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2890);
-export const FalMinimaxH3MaxTurboTextToVideoRequestSchema = schemaAt(PROVIDER, 2870);
-export const FalMinimaxH3Ref2vaTrainerRequestSchema = schemaAt(PROVIDER, 1319);
-export const FalMinimaxH3ReferenceToVideoLoraRequestSchema = schemaAt(PROVIDER, 1176);
-export const FalMinimaxH3ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1204);
-export const FalMinimaxH3T2vTrainerRequestSchema = schemaAt(PROVIDER, 1364);
-export const FalMinimaxH3TextToVideoLoraRequestSchema = schemaAt(PROVIDER, 1099);
-export const FalMinimaxH3TextToVideoRequestSchema = schemaAt(PROVIDER, 1081);
-export const FalMinimaxMusic3RequestSchema = schemaAt(PROVIDER, 975);
-export const FalMinimaxMusicV2p5AudioFormatSchema = schemaAt(PROVIDER, 6479);
-export const FalMinimaxMusicV2p5AudioSettingSchema = schemaAt(PROVIDER, 6465);
-export const FalMinimaxMusicV2p5BitrateSchema = schemaAt(PROVIDER, 6473);
-export const FalMinimaxMusicV2p5RequestSchema = schemaAt(PROVIDER, 6456);
-export const FalMinimaxMusicV2p5SampleRateSchema = schemaAt(PROVIDER, 6467);
-export const FalMireloAiSfx2p0TextToAudioRequestSchema = schemaAt(PROVIDER, 4516);
-export const FalMireloAiSfx2p0VideoToAudioRequestSchema = schemaAt(PROVIDER, 4533);
-export const FalMireloAiSfx2p0VideoToVideoRequestSchema = schemaAt(PROVIDER, 4555);
-export const FalMurekaApiGenerateInstrumentalRequestSchema = schemaAt(PROVIDER, 4574);
-export const FalMurekaApiGenerateLyricsRequestSchema = schemaAt(PROVIDER, 4572);
-export const FalMurekaApiGeneratePodcastRequestSchema = schemaAt(PROVIDER, 4629);
-export const FalMurekaApiGenerateSongRequestSchema = schemaAt(PROVIDER, 4594);
-export const FalMurekaV9p6GenerateInstrumentalRequestSchema = schemaAt(PROVIDER, 4645);
-export const FalMurekaV9p6GenerateSongRequestSchema = schemaAt(PROVIDER, 4634);
-export const FalNanoBanana2EditRequestSchema = schemaAt(PROVIDER, 1440);
-export const FalNanoBanana2LiteEditRequestSchema = schemaAt(PROVIDER, 1486);
-export const FalNanoBanana2LiteTextToImageRequestSchema = schemaAt(PROVIDER, 1509);
-export const FalNanoBanana2TextToImageRequestSchema = schemaAt(PROVIDER, 1464);
-export const FalNanoBanana2p1EditRequestSchema = schemaAt(PROVIDER, 4676);
-export const FalNanoBanana2p1TextToImageRequestSchema = schemaAt(PROVIDER, 4649);
-export const FalNanoBanana3DensePerceptionRequestSchema = schemaAt(PROVIDER, 4880);
-export const FalNanoBanana3EditRequestSchema = schemaAt(PROVIDER, 4743);
-export const FalNanoBanana3LayerDecompositionRequestSchema = schemaAt(PROVIDER, 4833);
-export const FalNanoBanana3SegmentRequestSchema = schemaAt(PROVIDER, 4806);
-export const FalNanoBanana3SvgLayeringRequestSchema = schemaAt(PROVIDER, 4858);
-export const FalNanoBanana3TextToImageRequestSchema = schemaAt(PROVIDER, 4712);
-export const FalNanoBanana3UpsampleRequestSchema = schemaAt(PROVIDER, 4795);
-export const FalNanoBanana3VideoToImageRequestSchema = schemaAt(PROVIDER, 4902);
-export const FalNanoBananaEditRequestSchema = schemaAt(PROVIDER, 1406);
-export const FalNanoBananaProEditRequestSchema = schemaAt(PROVIDER, 1510);
-export const FalNanoBananaProTextToImageRequestSchema = schemaAt(PROVIDER, 1532);
-export const FalNanoBananaTextToImageRequestSchema = schemaAt(PROVIDER, 1424);
-export const FalNvidiaCosmos3SuperImageToVideoRequestSchema = schemaAt(PROVIDER, 4289);
-export const FalOpenaiGptImage2EditRequestSchema = schemaAt(PROVIDER, 4143);
-export const FalOpenaiGptImage2RequestSchema = schemaAt(PROVIDER, 4118);
-export const FalOpenaiGptImage2p5FlareEditRequestSchema = schemaAt(PROVIDER, 4150);
-export const FalOpenaiGptImage2p5FlareTextToImageRequestSchema = schemaAt(PROVIDER, 4178);
-export const FalOpenaiGptImage2p5SunburstEditRequestSchema = schemaAt(PROVIDER, 3920);
-export const FalOpenaiGptImage2p5SunburstTextToImageRequestSchema = schemaAt(PROVIDER, 3948);
-export const FalOpenaiGptImage2p6FlareEditRequestSchema = schemaAt(PROVIDER, 4045);
-export const FalOpenaiGptImage2p6FlareTextToImageRequestSchema = schemaAt(PROVIDER, 4084);
-export const FalOpenaiGptImage2p6SunburstEditRequestSchema = schemaAt(PROVIDER, 4006);
-export const FalOpenaiGptImage2p6SunburstTextToImageRequestSchema = schemaAt(PROVIDER, 3971);
-export const FalOpenrouterRouterDecisionsRequestSchema = schemaAt(PROVIDER, 4991);
-export const FalOptionsSchema = schemaAt(PROVIDER, 6482);
-export const FalPixelcutLoopingVideoRequestSchema = schemaAt(PROVIDER, 5174);
-export const FalPixverseMusicVideoVibemvRequestSchema = schemaAt(PROVIDER, 5186);
-export const FalPixverseV7ImageToVideoRequestSchema = schemaAt(PROVIDER, 5225);
-export const FalPixverseV7ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5230);
-export const FalPixverseV7TextToVideoRequestSchema = schemaAt(PROVIDER, 5210);
-export const FalPricingEstimateRequestSchema = schemaAt(PROVIDER, 1689);
-export const FalQueueSubmitRequestSchema = schemaAt(PROVIDER, 1698);
-export const FalQwenImageEditRequestSchema = schemaAt(PROVIDER, 1580);
-export const FalQwenImageRequestSchema = schemaAt(PROVIDER, 1552);
-export const FalRecraftV4p1FlashTextToImageRequestSchema = schemaAt(PROVIDER, 2508);
-export const FalSandAiMagi2ImageToVideoRequestSchema = schemaAt(PROVIDER, 6295);
-export const FalSandAiMagi2ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6317);
-export const FalSandAiMagi2TextToVideoRequestSchema = schemaAt(PROVIDER, 6344);
-export const FalSeedSpeechTtsV2RequestSchema = schemaAt(PROVIDER, 710);
-export const FalSeedance2p0FastImageToVideoRequestSchema = schemaAt(PROVIDER, 289);
-export const FalSeedance2p0FastReferenceToVideoRequestSchema = schemaAt(PROVIDER, 368);
-export const FalSeedance2p0FastTextToVideoRequestSchema = schemaAt(PROVIDER, 390);
-export const FalSeedance2p0ImageToVideoRequestSchema = schemaAt(PROVIDER, 405);
-export const FalSeedance2p0MiniImageToVideoRequestSchema = schemaAt(PROVIDER, 310);
-export const FalSeedance2p0MiniReferenceToVideoRequestSchema = schemaAt(PROVIDER, 329);
-export const FalSeedance2p0MiniTextToVideoRequestSchema = schemaAt(PROVIDER, 353);
-export const FalSeedance2p0ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 424);
-export const FalSeedance2p0TextToVideoRequestSchema = schemaAt(PROVIDER, 446);
-export const FalSeedance2p5ImageToVideoRequestSchema = schemaAt(PROVIDER, 461);
-export const FalSeedance2p5ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 534);
-export const FalSeedance2p5TextToVideoRequestSchema = schemaAt(PROVIDER, 553);
-export const FalSeedreamV55EditRequestSchema = schemaAt(PROVIDER, 669);
-export const FalSeedreamV55LayerizeRequestSchema = schemaAt(PROVIDER, 691);
-export const FalSeedreamV55TextToImageRequestSchema = schemaAt(PROVIDER, 703);
-export const FalSeedreamV5LiteEditRequestSchema = schemaAt(PROVIDER, 597);
-export const FalSeedreamV5LiteTextToImageRequestSchema = schemaAt(PROVIDER, 615);
-export const FalSeedreamV5ProEditRequestSchema = schemaAt(PROVIDER, 656);
-export const FalSeedreamV5ProLayerizeRequestSchema = schemaAt(PROVIDER, 628);
-export const FalSeedreamV5ProTextToImageRequestSchema = schemaAt(PROVIDER, 640);
-export const FalStorageUploadCompleteMultipartRequestSchema = schemaAt(PROVIDER, 1607);
-export const FalStorageUploadInitiateMultipartRequestSchema = schemaAt(PROVIDER, 1623);
-export const FalStorageUploadInitiateRequestSchema = schemaAt(PROVIDER, 1613);
-export const FalTopazUpscaleImagePrecisionRequestSchema = schemaAt(PROVIDER, 1629);
-export const FalTopazUpscaleVideoPrecisionRequestSchema = schemaAt(PROVIDER, 1661);
-export const FalTripo3dP2ImageTo3dRequestSchema = schemaAt(PROVIDER, 2477);
-export const FalTripo3dP2TextTo3dRequestSchema = schemaAt(PROVIDER, 2440);
-export const FalVeedCleanAudioRequestSchema = schemaAt(PROVIDER, 4982);
-export const FalVeo3p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 1749);
-export const FalVeo3p1TextToVideoRequestSchema = schemaAt(PROVIDER, 1768);
-export const FalViduQ4ImageToVideoRequestSchema = schemaAt(PROVIDER, 4933);
-export const FalViduQ4ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 4946);
-export const FalVirtualTryOnRequestSchema = schemaAt(PROVIDER, 1786);
-export const FalWan3p0ImageToVideoRequestSchema = schemaAt(PROVIDER, 174);
-export const FalWan3p0ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 182);
-export const FalWan3p0TextToVideoRequestSchema = schemaAt(PROVIDER, 154);
-export const FalWanV2p7EditRequestSchema = schemaAt(PROVIDER, 1791);
-export const FalWanV2p7EditVideoRequestSchema = schemaAt(PROVIDER, 1811);
-export const FalWanV2p7ImageToVideoRequestSchema = schemaAt(PROVIDER, 1830);
-export const FalWanV2p7ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1861);
-export const FalWanV2p7TextToImageRequestSchema = schemaAt(PROVIDER, 1850);
-export const FalWanV2p7TextToVideoRequestSchema = schemaAt(PROVIDER, 1881);
-export const FalXaiGrokImagineImageEditRequestSchema = schemaAt(PROVIDER, 1909);
-export const FalXaiGrokImagineImageRequestSchema = schemaAt(PROVIDER, 1897);
-export const FalXaiGrokImagineImageV2p0EditRequestSchema = schemaAt(PROVIDER, 1922);
-export const FalXaiGrokImagineImageV2p0TextToImageRequestSchema = schemaAt(PROVIDER, 1938);
-export const FalXaiGrokImagineVideoEditVideoRequestSchema = schemaAt(PROVIDER, 1952);
-export const FalXaiGrokImagineVideoExtendVideoRequestSchema = schemaAt(PROVIDER, 1957);
-export const FalXaiGrokImagineVideoImageToVideoRequestSchema = schemaAt(PROVIDER, 1962);
-export const FalXaiGrokImagineVideoReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1971);
-export const FalXaiGrokImagineVideoV1p5ImageToVideoRequestSchema = schemaAt(PROVIDER, 2929);
-export const FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema = schemaAt(PROVIDER, 2212);
-export const FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema = schemaAt(PROVIDER, 2012);
-export const FalXaiGrokImagineVideoV1p5ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1981);
-export const FalXaiGrokImagineVideoV1p5TextToVideoRequestSchema = schemaAt(PROVIDER, 2921);
-export const FalXaiGrokVoiceRequestSchema = schemaAt(PROVIDER, 5081);
+export const FalKlingVideoO3p4kImageToVideoRequestSchema = schemaAt(PROVIDER, 855);
+export const FalKlingVideoO3p4kReferenceToVideoRequestSchema = schemaAt(PROVIDER, 873);
+export const FalKlingVideoO3p4kTextToVideoRequestSchema = schemaAt(PROVIDER, 909);
+export const FalKlingVideoV3ProImageToVideoRequestSchema = schemaAt(PROVIDER, 926);
+export const FalKlingVideoV3ProTextToVideoRequestSchema = schemaAt(PROVIDER, 960);
+export const FalKlingVideoV3StandardImageToVideoRequestSchema = schemaAt(PROVIDER, 981);
+export const FalKlingVideoV3StandardTextToVideoRequestSchema = schemaAt(PROVIDER, 1015);
+export const FalKlingVideoV3TurboProImageToVideoRequestSchema = schemaAt(PROVIDER, 3212);
+export const FalKlingVideoV3TurboProTextToVideoRequestSchema = schemaAt(PROVIDER, 3197);
+export const FalKlingVideoV3TurboStandardImageToVideoRequestSchema = schemaAt(PROVIDER, 3183);
+export const FalKlingVideoV3TurboStandardTextToVideoRequestSchema = schemaAt(PROVIDER, 3168);
+export const FalKreaV3EditRequestSchema = schemaAt(PROVIDER, 3918);
+export const FalKreaV3TextToImageRequestSchema = schemaAt(PROVIDER, 3962);
+export const FalLightricksLtx2p5AudioToVideoFastRequestSchema = schemaAt(PROVIDER, 3155);
+export const FalLightricksLtx2p5AudioToVideoProRequestSchema = schemaAt(PROVIDER, 3142);
+export const FalLightricksLtx2p5TextToVideoFastRequestSchema = schemaAt(PROVIDER, 3092);
+export const FalLightricksLtx2p5TextToVideoProRequestSchema = schemaAt(PROVIDER, 3120);
+export const FalLogsStreamRequestSchema = schemaAt(PROVIDER, 1788);
+export const FalLtx2p5ImageToVideoFastRequestSchema = schemaAt(PROVIDER, 1110);
+export const FalLtx2p5ImageToVideoProRequestSchema = schemaAt(PROVIDER, 1084);
+export const FalLumaAgentRayV3p2ImageToVideoRequestSchema = schemaAt(PROVIDER, 4485);
+export const FalLumaAgentRayV3p2ReframeRequestSchema = schemaAt(PROVIDER, 4399);
+export const FalLumaAgentRayV3p2TextToVideoRequestSchema = schemaAt(PROVIDER, 4513);
+export const FalLumaAgentRayV3p2VideoToVideoRequestSchema = schemaAt(PROVIDER, 4415);
+export const FalLyria3ProRequestSchema = schemaAt(PROVIDER, 6443);
+export const FalMarigoldV2RequestSchema = schemaAt(PROVIDER, 4570);
+export const FalMeshyV6LiteRetextureRequestSchema = schemaAt(PROVIDER, 5473);
+export const FalMeshyV7ImageTo3dRequestSchema = schemaAt(PROVIDER, 1048);
+export const FalMeshyV7p1ImageTo3dRequestSchema = schemaAt(PROVIDER, 2639);
+export const FalMeshyV7p1MultiImageTo3dRequestSchema = schemaAt(PROVIDER, 2680);
+export const FalMeshyV7p1TextTo3dRequestSchema = schemaAt(PROVIDER, 2593);
+export const FalMetaMuseImageEditRequestSchema = schemaAt(PROVIDER, 3842);
+export const FalMetaMuseImageTextToImageRequestSchema = schemaAt(PROVIDER, 3831);
+export const FalMetaMuseVideo2ContinueVideoRequestSchema = schemaAt(PROVIDER, 3902);
+export const FalMetaMuseVideo2ImageToVideoRequestSchema = schemaAt(PROVIDER, 3863);
+export const FalMetaMuseVideo2ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 3872);
+export const FalMetaMuseVideo2TextToVideoRequestSchema = schemaAt(PROVIDER, 3855);
+export const FalMetaMuseVideo2VideoToVideoRequestSchema = schemaAt(PROVIDER, 3885);
+export const FalMicrosoftMaiImage2p7EditRequestSchema = schemaAt(PROVIDER, 4273);
+export const FalMicrosoftMaiImage2p7FlashEditRequestSchema = schemaAt(PROVIDER, 4307);
+export const FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema = schemaAt(PROVIDER, 4308);
+export const FalMicrosoftMaiImage2p7TextToImageRequestSchema = schemaAt(PROVIDER, 4294);
+export const FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema = schemaAt(PROVIDER, 4310);
+export const FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema = schemaAt(PROVIDER, 4324);
+export const FalMinimaxH3Flf2vTrainerRequestSchema = schemaAt(PROVIDER, 1292);
+export const FalMinimaxH3I2vTrainerRequestSchema = schemaAt(PROVIDER, 1338);
+export const FalMinimaxH3ImageToVideoLoraRequestSchema = schemaAt(PROVIDER, 1211);
+export const FalMinimaxH3ImageToVideoRequestSchema = schemaAt(PROVIDER, 1189);
+export const FalMinimaxH3MaxCameraControlsRequestSchema = schemaAt(PROVIDER, 2826);
+export const FalMinimaxH3MaxExtendVideoRequestSchema = schemaAt(PROVIDER, 2761);
+export const FalMinimaxH3MaxImageToVideoRequestSchema = schemaAt(PROVIDER, 2782);
+export const FalMinimaxH3MaxInsertVideoRequestSchema = schemaAt(PROVIDER, 2326);
+export const FalMinimaxH3MaxLipSyncImageToVideoRequestSchema = schemaAt(PROVIDER, 2901);
+export const FalMinimaxH3MaxRecastRequestSchema = schemaAt(PROVIDER, 2081);
+export const FalMinimaxH3MaxReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2850);
+export const FalMinimaxH3MaxReframeVideoRequestSchema = schemaAt(PROVIDER, 5737);
+export const FalMinimaxH3MaxRelightRequestSchema = schemaAt(PROVIDER, 5039);
+export const FalMinimaxH3MaxTextToVideoRequestSchema = schemaAt(PROVIDER, 2806);
+export const FalMinimaxH3MaxThreeDToVideoRequestSchema = schemaAt(PROVIDER, 2888);
+export const FalMinimaxH3MaxTurboExtendVideoRequestSchema = schemaAt(PROVIDER, 2052);
+export const FalMinimaxH3MaxTurboImageToVideoRequestSchema = schemaAt(PROVIDER, 2913);
+export const FalMinimaxH3MaxTurboReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2957);
+export const FalMinimaxH3MaxTurboTextToVideoRequestSchema = schemaAt(PROVIDER, 2937);
+export const FalMinimaxH3Ref2vaTrainerRequestSchema = schemaAt(PROVIDER, 1380);
+export const FalMinimaxH3ReferenceToVideoLoraRequestSchema = schemaAt(PROVIDER, 1237);
+export const FalMinimaxH3ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1265);
+export const FalMinimaxH3T2vTrainerRequestSchema = schemaAt(PROVIDER, 1425);
+export const FalMinimaxH3TextToVideoLoraRequestSchema = schemaAt(PROVIDER, 1160);
+export const FalMinimaxH3TextToVideoRequestSchema = schemaAt(PROVIDER, 1142);
+export const FalMinimaxMusic3RequestSchema = schemaAt(PROVIDER, 1036);
+export const FalMinimaxMusicV2p5AudioFormatSchema = schemaAt(PROVIDER, 6551);
+export const FalMinimaxMusicV2p5AudioSettingSchema = schemaAt(PROVIDER, 6537);
+export const FalMinimaxMusicV2p5BitrateSchema = schemaAt(PROVIDER, 6545);
+export const FalMinimaxMusicV2p5RequestSchema = schemaAt(PROVIDER, 6528);
+export const FalMinimaxMusicV2p5SampleRateSchema = schemaAt(PROVIDER, 6539);
+export const FalMireloAiSfx2p0TextToAudioRequestSchema = schemaAt(PROVIDER, 4588);
+export const FalMireloAiSfx2p0VideoToAudioRequestSchema = schemaAt(PROVIDER, 4605);
+export const FalMireloAiSfx2p0VideoToVideoRequestSchema = schemaAt(PROVIDER, 4627);
+export const FalMurekaApiGenerateInstrumentalRequestSchema = schemaAt(PROVIDER, 4646);
+export const FalMurekaApiGenerateLyricsRequestSchema = schemaAt(PROVIDER, 4644);
+export const FalMurekaApiGeneratePodcastRequestSchema = schemaAt(PROVIDER, 4701);
+export const FalMurekaApiGenerateSongRequestSchema = schemaAt(PROVIDER, 4666);
+export const FalMurekaV9p6GenerateInstrumentalRequestSchema = schemaAt(PROVIDER, 4717);
+export const FalMurekaV9p6GenerateSongRequestSchema = schemaAt(PROVIDER, 4706);
+export const FalNanoBanana2EditRequestSchema = schemaAt(PROVIDER, 1501);
+export const FalNanoBanana2LiteEditRequestSchema = schemaAt(PROVIDER, 1547);
+export const FalNanoBanana2LiteTextToImageRequestSchema = schemaAt(PROVIDER, 1570);
+export const FalNanoBanana2TextToImageRequestSchema = schemaAt(PROVIDER, 1525);
+export const FalNanoBanana2p1EditRequestSchema = schemaAt(PROVIDER, 4748);
+export const FalNanoBanana2p1TextToImageRequestSchema = schemaAt(PROVIDER, 4721);
+export const FalNanoBanana3DensePerceptionRequestSchema = schemaAt(PROVIDER, 4952);
+export const FalNanoBanana3EditRequestSchema = schemaAt(PROVIDER, 4815);
+export const FalNanoBanana3LayerDecompositionRequestSchema = schemaAt(PROVIDER, 4905);
+export const FalNanoBanana3SegmentRequestSchema = schemaAt(PROVIDER, 4878);
+export const FalNanoBanana3SvgLayeringRequestSchema = schemaAt(PROVIDER, 4930);
+export const FalNanoBanana3TextToImageRequestSchema = schemaAt(PROVIDER, 4784);
+export const FalNanoBanana3UpsampleRequestSchema = schemaAt(PROVIDER, 4867);
+export const FalNanoBanana3VideoToImageRequestSchema = schemaAt(PROVIDER, 4974);
+export const FalNanoBananaEditRequestSchema = schemaAt(PROVIDER, 1467);
+export const FalNanoBananaProEditRequestSchema = schemaAt(PROVIDER, 1571);
+export const FalNanoBananaProTextToImageRequestSchema = schemaAt(PROVIDER, 1593);
+export const FalNanoBananaTextToImageRequestSchema = schemaAt(PROVIDER, 1485);
+export const FalNvidiaCosmos3SuperImageToVideoRequestSchema = schemaAt(PROVIDER, 4361);
+export const FalOpenaiGptImage2EditRequestSchema = schemaAt(PROVIDER, 4215);
+export const FalOpenaiGptImage2RequestSchema = schemaAt(PROVIDER, 4190);
+export const FalOpenaiGptImage2p5FlareEditRequestSchema = schemaAt(PROVIDER, 4222);
+export const FalOpenaiGptImage2p5FlareTextToImageRequestSchema = schemaAt(PROVIDER, 4250);
+export const FalOpenaiGptImage2p5SunburstEditRequestSchema = schemaAt(PROVIDER, 3987);
+export const FalOpenaiGptImage2p5SunburstTextToImageRequestSchema = schemaAt(PROVIDER, 4015);
+export const FalOpenaiGptImage2p6FlareEditRequestSchema = schemaAt(PROVIDER, 4117);
+export const FalOpenaiGptImage2p6FlareTextToImageRequestSchema = schemaAt(PROVIDER, 4156);
+export const FalOpenaiGptImage2p6SunburstEditRequestSchema = schemaAt(PROVIDER, 4073);
+export const FalOpenaiGptImage2p6SunburstTextToImageRequestSchema = schemaAt(PROVIDER, 4038);
+export const FalOpenrouterRouterDecisionsRequestSchema = schemaAt(PROVIDER, 5063);
+export const FalOptionsSchema = schemaAt(PROVIDER, 6554);
+export const FalPixelcutLoopingVideoRequestSchema = schemaAt(PROVIDER, 5246);
+export const FalPixverseMusicVideoVibemvRequestSchema = schemaAt(PROVIDER, 5258);
+export const FalPixverseV7ImageToVideoRequestSchema = schemaAt(PROVIDER, 5297);
+export const FalPixverseV7ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5302);
+export const FalPixverseV7TextToVideoRequestSchema = schemaAt(PROVIDER, 5282);
+export const FalPricingEstimateRequestSchema = schemaAt(PROVIDER, 1750);
+export const FalQueueSubmitRequestSchema = schemaAt(PROVIDER, 1759);
+export const FalQwenImageEditRequestSchema = schemaAt(PROVIDER, 1641);
+export const FalQwenImageRequestSchema = schemaAt(PROVIDER, 1613);
+export const FalRecraftV4p1FlashTextToImageRequestSchema = schemaAt(PROVIDER, 2569);
+export const FalSandAiMagi2ImageToVideoRequestSchema = schemaAt(PROVIDER, 6367);
+export const FalSandAiMagi2ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 6389);
+export const FalSandAiMagi2TextToVideoRequestSchema = schemaAt(PROVIDER, 6416);
+export const FalSeedSpeechTtsV2RequestSchema = schemaAt(PROVIDER, 771);
+export const FalSeedance2p0FastImageToVideoRequestSchema = schemaAt(PROVIDER, 350);
+export const FalSeedance2p0FastReferenceToVideoRequestSchema = schemaAt(PROVIDER, 429);
+export const FalSeedance2p0FastTextToVideoRequestSchema = schemaAt(PROVIDER, 451);
+export const FalSeedance2p0ImageToVideoRequestSchema = schemaAt(PROVIDER, 466);
+export const FalSeedance2p0MiniImageToVideoRequestSchema = schemaAt(PROVIDER, 371);
+export const FalSeedance2p0MiniReferenceToVideoRequestSchema = schemaAt(PROVIDER, 390);
+export const FalSeedance2p0MiniTextToVideoRequestSchema = schemaAt(PROVIDER, 414);
+export const FalSeedance2p0ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 485);
+export const FalSeedance2p0TextToVideoRequestSchema = schemaAt(PROVIDER, 507);
+export const FalSeedance2p5ImageToVideoRequestSchema = schemaAt(PROVIDER, 522);
+export const FalSeedance2p5ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 595);
+export const FalSeedance2p5TextToVideoRequestSchema = schemaAt(PROVIDER, 614);
+export const FalSeedreamV55EditRequestSchema = schemaAt(PROVIDER, 730);
+export const FalSeedreamV55LayerizeRequestSchema = schemaAt(PROVIDER, 752);
+export const FalSeedreamV55TextToImageRequestSchema = schemaAt(PROVIDER, 764);
+export const FalSeedreamV5LiteEditRequestSchema = schemaAt(PROVIDER, 658);
+export const FalSeedreamV5LiteTextToImageRequestSchema = schemaAt(PROVIDER, 676);
+export const FalSeedreamV5ProEditRequestSchema = schemaAt(PROVIDER, 717);
+export const FalSeedreamV5ProLayerizeRequestSchema = schemaAt(PROVIDER, 689);
+export const FalSeedreamV5ProTextToImageRequestSchema = schemaAt(PROVIDER, 701);
+export const FalStorageUploadCompleteMultipartRequestSchema = schemaAt(PROVIDER, 1668);
+export const FalStorageUploadInitiateMultipartRequestSchema = schemaAt(PROVIDER, 1684);
+export const FalStorageUploadInitiateRequestSchema = schemaAt(PROVIDER, 1674);
+export const FalTopazUpscaleImagePrecisionRequestSchema = schemaAt(PROVIDER, 1690);
+export const FalTopazUpscaleVideoPrecisionRequestSchema = schemaAt(PROVIDER, 1722);
+export const FalTripo3dP2ImageTo3dRequestSchema = schemaAt(PROVIDER, 2538);
+export const FalTripo3dP2TextTo3dRequestSchema = schemaAt(PROVIDER, 2501);
+export const FalVeedCleanAudioRequestSchema = schemaAt(PROVIDER, 5054);
+export const FalVeo3p1ImageToVideoRequestSchema = schemaAt(PROVIDER, 1810);
+export const FalVeo3p1TextToVideoRequestSchema = schemaAt(PROVIDER, 1829);
+export const FalViduQ4ImageToVideoRequestSchema = schemaAt(PROVIDER, 5005);
+export const FalViduQ4ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 5018);
+export const FalVirtualTryOnRequestSchema = schemaAt(PROVIDER, 1847);
+export const FalWan3p0ImageToVideoRequestSchema = schemaAt(PROVIDER, 235);
+export const FalWan3p0ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 243);
+export const FalWan3p0TextToVideoRequestSchema = schemaAt(PROVIDER, 215);
+export const FalWanV2p7EditRequestSchema = schemaAt(PROVIDER, 1852);
+export const FalWanV2p7EditVideoRequestSchema = schemaAt(PROVIDER, 1872);
+export const FalWanV2p7ImageToVideoRequestSchema = schemaAt(PROVIDER, 1891);
+export const FalWanV2p7ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 1922);
+export const FalWanV2p7TextToImageRequestSchema = schemaAt(PROVIDER, 1911);
+export const FalWanV2p7TextToVideoRequestSchema = schemaAt(PROVIDER, 1942);
+export const FalXaiGrokImagineImageEditRequestSchema = schemaAt(PROVIDER, 1970);
+export const FalXaiGrokImagineImageRequestSchema = schemaAt(PROVIDER, 1958);
+export const FalXaiGrokImagineImageV2p0EditRequestSchema = schemaAt(PROVIDER, 1983);
+export const FalXaiGrokImagineImageV2p0TextToImageRequestSchema = schemaAt(PROVIDER, 1999);
+export const FalXaiGrokImagineVideoEditVideoRequestSchema = schemaAt(PROVIDER, 2013);
+export const FalXaiGrokImagineVideoExtendVideoRequestSchema = schemaAt(PROVIDER, 2018);
+export const FalXaiGrokImagineVideoImageToVideoRequestSchema = schemaAt(PROVIDER, 2023);
+export const FalXaiGrokImagineVideoReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2032);
+export const FalXaiGrokImagineVideoV1p5ImageToVideoRequestSchema = schemaAt(PROVIDER, 2996);
+export const FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema = schemaAt(PROVIDER, 2273);
+export const FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema = schemaAt(PROVIDER, 2073);
+export const FalXaiGrokImagineVideoV1p5ReferenceToVideoRequestSchema = schemaAt(PROVIDER, 2042);
+export const FalXaiGrokImagineVideoV1p5TextToVideoRequestSchema = schemaAt(PROVIDER, 2988);
+export const FalXaiGrokVoiceRequestSchema = schemaAt(PROVIDER, 5153);
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
-  "alibaba/happy-wan/image-to-video": schemaAt(PROVIDER, 3288),
-  "alibaba/happy-wan/prime/image-to-video": schemaAt(PROVIDER, 3375),
-  "alibaba/happy-wan/us/prime/image-to-video": schemaAt(PROVIDER, 3288),
-  "alibaba/happy-wan/edit-video": schemaAt(PROVIDER, 3307),
-  "alibaba/happy-wan/prime/edit-video": schemaAt(PROVIDER, 3380),
-  "alibaba/happy-wan/us/prime/edit-video": schemaAt(PROVIDER, 3307),
-  "alibaba/happy-wan/text-to-video": schemaAt(PROVIDER, 3325),
-  "alibaba/happy-wan/prime/text-to-video": schemaAt(PROVIDER, 3385),
-  "alibaba/happy-wan/us/prime/text-to-video": schemaAt(PROVIDER, 3325),
-  "alibaba/happy-wan/reference-to-video": schemaAt(PROVIDER, 3338),
-  "alibaba/happy-wan/prime/reference-to-video": schemaAt(PROVIDER, 3390),
-  "alibaba/happy-wan/us/prime/reference-to-video": schemaAt(PROVIDER, 3338),
-  "alibaba/happy-wan/extend-video": schemaAt(PROVIDER, 3360),
-  "alibaba/happy-wan/prime/extend-video": schemaAt(PROVIDER, 3395),
-  "alibaba/happy-wan/us/prime/extend-video": schemaAt(PROVIDER, 3360),
-  "fal-ai/minimax-music/v2.5": schemaAt(PROVIDER, 6456),
-  "elevenlabs/music/v2": schemaAt(PROVIDER, 6412),
-  "fal-ai/elevenlabs/music": schemaAt(PROVIDER, 6380),
-  "fal-ai/lyria3/pro": schemaAt(PROVIDER, 6371),
-  "alibaba/qwen-audio-3.1-tts/plus": schemaAt(PROVIDER, 6360),
-  "sand-ai/magi-2/image-to-video": schemaAt(PROVIDER, 6295),
-  "sand-ai/magi-2/reference-to-video": schemaAt(PROVIDER, 6317),
-  "sand-ai/magi-2/text-to-video": schemaAt(PROVIDER, 6344),
-  "openai/gpt-image-2": schemaAt(PROVIDER, 4118),
-  "openai/gpt-image-2/edit": schemaAt(PROVIDER, 4143),
-  "fal-ai/heygen/v3/video-agent": schemaAt(PROVIDER, 6113),
-  "fal-ai/heygen/v2/video-agent": schemaAt(PROVIDER, 6100),
-  "kling/v4/video-to-video/edit": schemaAt(PROVIDER, 6060),
-  "kling/v4/reference-to-video": schemaAt(PROVIDER, 6023),
-  "kling/v4.5-preview/reference-to-video": schemaAt(PROVIDER, 6091),
-  "kling/v4.5-preview/text-to-video": schemaAt(PROVIDER, 6096),
-  "kling/v4.5-preview/image-to-video": schemaAt(PROVIDER, 6076),
-  "kling/v4/long-image": schemaAt(PROVIDER, 5974),
-  "kling/v4/image-to-image": schemaAt(PROVIDER, 5950),
-  "kling/v4/text-to-image": schemaAt(PROVIDER, 5991),
-  "kling/v4/flash/image-to-video": schemaAt(PROVIDER, 6254),
-  "kling/v4/flash/text-to-video": schemaAt(PROVIDER, 6262),
-  "kling/v4/flash/reference-to-video": schemaAt(PROVIDER, 6264),
-  "kling/v4/flash/video-to-video": schemaAt(PROVIDER, 6284),
-  "kling/v4/image-to-video": schemaAt(PROVIDER, 6007),
-  "kling/v4/text-to-video": schemaAt(PROVIDER, 5931),
-  "fal-ai/heygen/v3/filler-word-removal": schemaAt(PROVIDER, 5926),
-  "fal-ai/heygen/v2/translate/precision": schemaAt(PROVIDER, 5903),
-  "fal-ai/heygen/v2/translate/speed": schemaAt(PROVIDER, 5903),
-  "fal-ai/heygen/v3/lipsync/precision": schemaAt(PROVIDER, 5883),
-  "fal-ai/heygen/v3/lipsync/speed": schemaAt(PROVIDER, 5883),
-  "fal-ai/heygen/avatar5/digital-twin": schemaAt(PROVIDER, 5837),
-  "fal-ai/heygen/avatar4/image-to-video": schemaAt(PROVIDER, 5808),
-  "fal-ai/heygen/avatar4/digital-twin": schemaAt(PROVIDER, 5798),
-  "fal-ai/heygen/avatar3/digital-twin": schemaAt(PROVIDER, 5771),
-  "heygen/heygen-video/reference-to-video": schemaAt(PROVIDER, 5746),
-  "heygen/heygen-video/image-to-video": schemaAt(PROVIDER, 5731),
-  "heygen/heygen-video/text-to-video": schemaAt(PROVIDER, 5715),
-  "ideogram/vector/text-to-vector": schemaAt(PROVIDER, 5699),
-  "ideogram/vector/image-to-vector": schemaAt(PROVIDER, 5694),
-  "heygen/heygen-voice/turbo": schemaAt(PROVIDER, 5679),
-  "heygen/heygen-voice": schemaAt(PROVIDER, 5679),
-  "meshy/v6-lite/retexture": schemaAt(PROVIDER, 5401),
-  "bytedance/seedance-2.5/draft/complete": schemaAt(PROVIDER, 5389),
-  "bytedance/seedance-2.5/us/draft/complete": schemaAt(PROVIDER, 5395),
-  "bytedance/seedance-2.5/us/reference-to-video": schemaAt(PROVIDER, 5355),
-  "bytedance/seedance-2.5/us/image-to-video": schemaAt(PROVIDER, 5331),
-  "bytedance/seedance-2.5/flash/image-to-video": schemaAt(PROVIDER, 484),
-  "bytedance/seedance-2.5/flash/reference-to-video": schemaAt(PROVIDER, 511),
-  "bytedance/seedance-2.5/flash/text-to-video": schemaAt(PROVIDER, 531),
-  "bytedance/seedance-2.6/image-to-video": schemaAt(PROVIDER, 583),
-  "bytedance/seedance-2.6/reference-to-video": schemaAt(PROVIDER, 586),
-  "bytedance/seedance-2.6/text-to-video": schemaAt(PROVIDER, 596),
-  "bytedance/seedance-2.6/flash/image-to-video": schemaAt(PROVIDER, 555),
-  "bytedance/seedance-2.6/flash/reference-to-video": schemaAt(PROVIDER, 562),
-  "bytedance/seedance-2.6/flash/text-to-video": schemaAt(PROVIDER, 581),
-  "bytedance/seedance-2.5/us/text-to-video": schemaAt(PROVIDER, 5313),
-  "bytedance/seedance-2.0/us/reference-to-video": schemaAt(PROVIDER, 5287),
-  "bytedance/seedance-2.0/us/image-to-video": schemaAt(PROVIDER, 5266),
-  "bytedance/seedance-2.0/us/text-to-video": schemaAt(PROVIDER, 5249),
-  "pixverse/music-video/vibemv": schemaAt(PROVIDER, 5186),
-  "pixverse/v7/text-to-video": schemaAt(PROVIDER, 5210),
-  "pixverse/v7/image-to-video": schemaAt(PROVIDER, 5225),
-  "pixverse/v7/reference-to-video": schemaAt(PROVIDER, 5230),
-  "pixelcut/looping-video": schemaAt(PROVIDER, 5174),
-  "xai/grok-voice": schemaAt(PROVIDER, 5081),
-  "openrouter/router/decisions": schemaAt(PROVIDER, 4991),
-  "veed/clean-audio": schemaAt(PROVIDER, 4982),
-  "fal-ai/kling-video/o3/pro/reference-to-video": schemaAt(PROVIDER, 6168),
-  "fal-ai/kling-video/o3/pro/video-to-video/reference": schemaAt(PROVIDER, 6228),
-  "fal-ai/kling-video/o3/pro/video-to-video/edit": schemaAt(PROVIDER, 6207),
-  "fal-ai/kling-video/o3/pro/image-to-video": schemaAt(PROVIDER, 6150),
-  "fal-ai/kling-video/o3/pro/text-to-video": schemaAt(PROVIDER, 6133),
+  "alibaba/happy-wan/image-to-video": schemaAt(PROVIDER, 3355),
+  "alibaba/happy-wan/prime/image-to-video": schemaAt(PROVIDER, 3442),
+  "alibaba/happy-wan/us/prime/image-to-video": schemaAt(PROVIDER, 3355),
+  "alibaba/happy-wan/edit-video": schemaAt(PROVIDER, 3374),
+  "alibaba/happy-wan/prime/edit-video": schemaAt(PROVIDER, 3447),
+  "alibaba/happy-wan/us/prime/edit-video": schemaAt(PROVIDER, 3374),
+  "alibaba/happy-wan/text-to-video": schemaAt(PROVIDER, 3392),
+  "alibaba/happy-wan/prime/text-to-video": schemaAt(PROVIDER, 3452),
+  "alibaba/happy-wan/us/prime/text-to-video": schemaAt(PROVIDER, 3392),
+  "alibaba/happy-wan/reference-to-video": schemaAt(PROVIDER, 3405),
+  "alibaba/happy-wan/prime/reference-to-video": schemaAt(PROVIDER, 3457),
+  "alibaba/happy-wan/us/prime/reference-to-video": schemaAt(PROVIDER, 3405),
+  "alibaba/happy-wan/extend-video": schemaAt(PROVIDER, 3427),
+  "alibaba/happy-wan/prime/extend-video": schemaAt(PROVIDER, 3462),
+  "alibaba/happy-wan/us/prime/extend-video": schemaAt(PROVIDER, 3427),
+  "fal-ai/minimax-music/v2.5": schemaAt(PROVIDER, 6528),
+  "elevenlabs/music/v2": schemaAt(PROVIDER, 6484),
+  "fal-ai/elevenlabs/music": schemaAt(PROVIDER, 6452),
+  "fal-ai/lyria3/pro": schemaAt(PROVIDER, 6443),
+  "alibaba/qwen-audio-3.1-tts/plus": schemaAt(PROVIDER, 6432),
+  "sand-ai/magi-2/image-to-video": schemaAt(PROVIDER, 6367),
+  "sand-ai/magi-2/reference-to-video": schemaAt(PROVIDER, 6389),
+  "sand-ai/magi-2/text-to-video": schemaAt(PROVIDER, 6416),
+  "openai/gpt-image-2": schemaAt(PROVIDER, 4190),
+  "openai/gpt-image-2/edit": schemaAt(PROVIDER, 4215),
+  "fal-ai/heygen/v3/video-agent": schemaAt(PROVIDER, 6185),
+  "fal-ai/heygen/v2/video-agent": schemaAt(PROVIDER, 6172),
+  "kling/v4/video-to-video/edit": schemaAt(PROVIDER, 6132),
+  "kling/v4/reference-to-video": schemaAt(PROVIDER, 6095),
+  "kling/v4.5-preview/reference-to-video": schemaAt(PROVIDER, 6163),
+  "kling/v4.5-preview/text-to-video": schemaAt(PROVIDER, 6168),
+  "kling/v4.5-preview/image-to-video": schemaAt(PROVIDER, 6148),
+  "kling/v4/long-image": schemaAt(PROVIDER, 6046),
+  "kling/v4/image-to-image": schemaAt(PROVIDER, 6022),
+  "kling/v4/text-to-image": schemaAt(PROVIDER, 6063),
+  "kling/v4/flash/image-to-video": schemaAt(PROVIDER, 6326),
+  "kling/v4/flash/text-to-video": schemaAt(PROVIDER, 6334),
+  "kling/v4/flash/reference-to-video": schemaAt(PROVIDER, 6336),
+  "kling/v4/flash/video-to-video": schemaAt(PROVIDER, 6356),
+  "kling/v4/image-to-video": schemaAt(PROVIDER, 6079),
+  "kling/v4/text-to-video": schemaAt(PROVIDER, 6003),
+  "fal-ai/heygen/v3/filler-word-removal": schemaAt(PROVIDER, 5998),
+  "fal-ai/heygen/v2/translate/precision": schemaAt(PROVIDER, 5975),
+  "fal-ai/heygen/v2/translate/speed": schemaAt(PROVIDER, 5975),
+  "fal-ai/heygen/v3/lipsync/precision": schemaAt(PROVIDER, 5955),
+  "fal-ai/heygen/v3/lipsync/speed": schemaAt(PROVIDER, 5955),
+  "fal-ai/heygen/avatar5/digital-twin": schemaAt(PROVIDER, 5909),
+  "fal-ai/heygen/avatar4/image-to-video": schemaAt(PROVIDER, 5880),
+  "fal-ai/heygen/avatar4/digital-twin": schemaAt(PROVIDER, 5870),
+  "fal-ai/heygen/avatar3/digital-twin": schemaAt(PROVIDER, 5843),
+  "heygen/heygen-video/reference-to-video": schemaAt(PROVIDER, 5818),
+  "heygen/heygen-video/image-to-video": schemaAt(PROVIDER, 5803),
+  "heygen/heygen-video/text-to-video": schemaAt(PROVIDER, 5787),
+  "ideogram/vector/text-to-vector": schemaAt(PROVIDER, 5771),
+  "ideogram/vector/image-to-vector": schemaAt(PROVIDER, 5766),
+  "heygen/heygen-voice/turbo": schemaAt(PROVIDER, 5751),
+  "heygen/heygen-voice": schemaAt(PROVIDER, 5751),
+  "meshy/v6-lite/retexture": schemaAt(PROVIDER, 5473),
+  "bytedance/seedance-2.5/draft/complete": schemaAt(PROVIDER, 5461),
+  "bytedance/seedance-2.5/us/draft/complete": schemaAt(PROVIDER, 5467),
+  "bytedance/seedance-2.5/us/reference-to-video": schemaAt(PROVIDER, 5427),
+  "bytedance/seedance-2.5/us/image-to-video": schemaAt(PROVIDER, 5403),
+  "bytedance/seedance-2.5/flash/image-to-video": schemaAt(PROVIDER, 545),
+  "bytedance/seedance-2.5/flash/reference-to-video": schemaAt(PROVIDER, 572),
+  "bytedance/seedance-2.5/flash/text-to-video": schemaAt(PROVIDER, 592),
+  "bytedance/seedance-2.6/image-to-video": schemaAt(PROVIDER, 644),
+  "bytedance/seedance-2.6/reference-to-video": schemaAt(PROVIDER, 647),
+  "bytedance/seedance-2.6/text-to-video": schemaAt(PROVIDER, 657),
+  "bytedance/seedance-2.6/flash/image-to-video": schemaAt(PROVIDER, 616),
+  "bytedance/seedance-2.6/flash/reference-to-video": schemaAt(PROVIDER, 623),
+  "bytedance/seedance-2.6/flash/text-to-video": schemaAt(PROVIDER, 642),
+  "bytedance/seedance-2.5/us/text-to-video": schemaAt(PROVIDER, 5385),
+  "bytedance/seedance-2.0/us/reference-to-video": schemaAt(PROVIDER, 5359),
+  "bytedance/seedance-2.0/us/image-to-video": schemaAt(PROVIDER, 5338),
+  "bytedance/seedance-2.0/us/text-to-video": schemaAt(PROVIDER, 5321),
+  "pixverse/music-video/vibemv": schemaAt(PROVIDER, 5258),
+  "pixverse/v7/text-to-video": schemaAt(PROVIDER, 5282),
+  "pixverse/v7/image-to-video": schemaAt(PROVIDER, 5297),
+  "pixverse/v7/reference-to-video": schemaAt(PROVIDER, 5302),
+  "pixelcut/looping-video": schemaAt(PROVIDER, 5246),
+  "xai/grok-voice": schemaAt(PROVIDER, 5153),
+  "openrouter/router/decisions": schemaAt(PROVIDER, 5063),
+  "veed/clean-audio": schemaAt(PROVIDER, 5054),
+  "fal-ai/kling-video/o3/pro/reference-to-video": schemaAt(PROVIDER, 6240),
+  "fal-ai/kling-video/o3/pro/video-to-video/reference": schemaAt(PROVIDER, 6300),
+  "fal-ai/kling-video/o3/pro/video-to-video/edit": schemaAt(PROVIDER, 6279),
+  "fal-ai/kling-video/o3/pro/image-to-video": schemaAt(PROVIDER, 6222),
+  "fal-ai/kling-video/o3/pro/text-to-video": schemaAt(PROVIDER, 6205),
   "fal-ai/kling-video/o3/standard/image-to-video": schemaAt(PROVIDER, 0),
   "fal-ai/flux-2-flex": schemaAt(PROVIDER, 23),
   "fal-ai/kandinsky6-pro/image-to-video": schemaAt(PROVIDER, 48),
   "fal-ai/kandinsky6-pro/text-to-video": schemaAt(PROVIDER, 77),
-  "minimax/h3-max/reframe-video": schemaAt(PROVIDER, 5665),
-  "minimax/h3-max/relight": schemaAt(PROVIDER, 4967),
-  "fal-ai/vidu/q4/reference-to-video": schemaAt(PROVIDER, 4946),
-  "fal-ai/vidu/q4/image-to-video": schemaAt(PROVIDER, 4933),
-  "google/nano-banana-3": schemaAt(PROVIDER, 4712),
-  "google/nano-banana-3/edit": schemaAt(PROVIDER, 4743),
-  "google/nano-banana-3/upsample": schemaAt(PROVIDER, 4795),
-  "google/nano-banana-3/segment": schemaAt(PROVIDER, 4806),
-  "google/nano-banana-3/layer-decomposition": schemaAt(PROVIDER, 4833),
-  "google/nano-banana-3/svg-layering": schemaAt(PROVIDER, 4858),
-  "google/nano-banana-3/dense-perception": schemaAt(PROVIDER, 4880),
-  "google/nano-banana-3/video-to-image": schemaAt(PROVIDER, 4902),
-  "google/nano-banana-2.1/edit": schemaAt(PROVIDER, 4676),
-  "google/nano-banana-2.1": schemaAt(PROVIDER, 4649),
-  "mureka/api/generate/podcast": schemaAt(PROVIDER, 4629),
-  "mureka/api/generate/song": schemaAt(PROVIDER, 4594),
-  "mureka/api/generate/instrumental": schemaAt(PROVIDER, 4574),
-  "mureka/api/generate/lyrics": schemaAt(PROVIDER, 4572),
-  "mureka/v9.6/generate/song": schemaAt(PROVIDER, 4634),
-  "mureka/v9.6/generate/instrumental": schemaAt(PROVIDER, 4645),
-  "mirelo-ai/sfx2.0/video-to-video": schemaAt(PROVIDER, 4555),
-  "mirelo-ai/sfx2.0/video-to-audio": schemaAt(PROVIDER, 4533),
-  "mirelo-ai/sfx2.0/text-to-audio": schemaAt(PROVIDER, 4516),
-  "fal-ai/marigold-v2": schemaAt(PROVIDER, 4498),
-  "bria/guided-remove-background": schemaAt(PROVIDER, 4489),
-  "bria/fibo-edit-1.5/expand": schemaAt(PROVIDER, 4455),
-  "luma/agent/ray/v3.2/text-to-video": schemaAt(PROVIDER, 4441),
-  "luma/agent/ray/v3.2/image-to-video": schemaAt(PROVIDER, 4413),
-  "luma/agent/ray/v3.2/video-to-video": schemaAt(PROVIDER, 4343),
-  "luma/agent/ray/v3.2/reframe": schemaAt(PROVIDER, 4327),
-  "nvidia/cosmos-3-super/image-to-video": schemaAt(PROVIDER, 4289),
-  "microsoft/mai-image-2.7/edit": schemaAt(PROVIDER, 4201),
-  "microsoft/mai-image-2.7/flash/edit": schemaAt(PROVIDER, 4235),
-  "microsoft/mai-image-2.7/flash/text-to-image": schemaAt(PROVIDER, 4236),
-  "microsoft/mai-image-2.7/text-to-image": schemaAt(PROVIDER, 4222),
-  "microsoft/mai-transcribe-2/speech-to-text": schemaAt(PROVIDER, 4238),
-  "openai/gpt-image-2.5/flare/text-to-image": schemaAt(PROVIDER, 4178),
-  "openai/gpt-image-2.5/flare/edit": schemaAt(PROVIDER, 4150),
-  "openai/gpt-image-2.5/sunburst/text-to-image": schemaAt(PROVIDER, 3948),
-  "openai/gpt-image-2.5/sunburst/edit": schemaAt(PROVIDER, 3920),
-  "openai/gpt-image-2.6/sunburst/text-to-image": schemaAt(PROVIDER, 3971),
-  "openai/gpt-image-2.6/sunburst/edit": schemaAt(PROVIDER, 4006),
-  "openai/gpt-image-2.6/flare/edit": schemaAt(PROVIDER, 4045),
-  "openai/gpt-image-2.6/flare/text-to-image": schemaAt(PROVIDER, 4084),
-  "meta/muse-image/edit": schemaAt(PROVIDER, 3775),
-  "krea/v3/edit": schemaAt(PROVIDER, 3851),
-  "krea/v3/text-to-image": schemaAt(PROVIDER, 3895),
-  "meta/muse-image/text-to-image": schemaAt(PROVIDER, 3764),
-  "meta/muse-video-2/text-to-video": schemaAt(PROVIDER, 3788),
-  "meta/muse-video-2/image-to-video": schemaAt(PROVIDER, 3796),
-  "meta/muse-video-2/reference-to-video": schemaAt(PROVIDER, 3805),
-  "meta/muse-video-2/video-to-video": schemaAt(PROVIDER, 3818),
-  "meta/muse-video-2/continue-video": schemaAt(PROVIDER, 3835),
-  "elevenlabs/music/v2.5": schemaAt(PROVIDER, 3720),
-  "bria/fibo-gen-1.5/text-to-image": schemaAt(PROVIDER, 3594),
-  "bria/fibo-2/edit": schemaAt(PROVIDER, 5600),
-  "bria/fibo-2/generate": schemaAt(PROVIDER, 5417),
-  "bria/fibo-edit-1.5/edit": schemaAt(PROVIDER, 3459),
-  "blackforestlabs/flux-3/edit-video": schemaAt(PROVIDER, 3454),
-  "alibaba/happy-horse/v1.1/text-to-video": schemaAt(PROVIDER, 3220),
-  "alibaba/happy-horse/v1.1/image-to-video": schemaAt(PROVIDER, 3193),
-  "alibaba/happy-horse/v1.1/reference-to-video": schemaAt(PROVIDER, 3165),
-  "alibaba/happy-horse/video-edit": schemaAt(PROVIDER, 3246),
-  "alibaba/happy-horse/text-to-video": schemaAt(PROVIDER, 3262),
-  "alibaba/happy-horse/image-to-video": schemaAt(PROVIDER, 3400),
-  "alibaba/happy-horse/reference-to-video": schemaAt(PROVIDER, 3427),
-  "alibaba/qwen-audio-3-tts": schemaAt(PROVIDER, 3159),
-  "fal-ai/kling-video/v3/turbo/pro/image-to-video": schemaAt(PROVIDER, 3145),
-  "fal-ai/kling-video/v3/turbo/pro/text-to-video": schemaAt(PROVIDER, 3130),
-  "fal-ai/kling-video/v3/turbo/standard/image-to-video": schemaAt(PROVIDER, 3116),
-  "fal-ai/kling-video/v3/turbo/standard/text-to-video": schemaAt(PROVIDER, 3101),
-  "lightricks/ltx-2.5/audio-to-video/fast": schemaAt(PROVIDER, 3088),
-  "lightricks/ltx-2.5/audio-to-video/pro": schemaAt(PROVIDER, 3075),
-  "lightricks/ltx-2.5/text-to-video/pro": schemaAt(PROVIDER, 3053),
-  "lightricks/ltx-2.5/text-to-video/fast": schemaAt(PROVIDER, 3025),
-  "google/gemini-omni-flash/v1.1/text-to-video": schemaAt(PROVIDER, 2967),
-  "google/gemini-omni-flash/v1.1/image-to-video": schemaAt(PROVIDER, 2955),
-  "google/gemini-omni-flash/v1.1/reference-to-video": schemaAt(PROVIDER, 2941),
-  "google/gemini-omni-flash/v1.1/edit": schemaAt(PROVIDER, 2936),
-  "google/gemini-omni-flash/v1.2/edit": schemaAt(PROVIDER, 2975),
-  "google/gemini-omni-flash/v1.2/reference-to-video": schemaAt(PROVIDER, 2980),
-  "google/gemini-omni-flash/v1.2/text-to-video": schemaAt(PROVIDER, 2994),
-  "google/gemini-omni-flash/v1.2/image-to-video": schemaAt(PROVIDER, 3002),
-  "google/gemini-omni-flash/v1.2/extend": schemaAt(PROVIDER, 3014),
-  "google/gemini-omni-flash/v1.2/upscale": schemaAt(PROVIDER, 3021),
-  "xai/grok-imagine-video/v1.5/image-to-video": schemaAt(PROVIDER, 2929),
-  "xai/grok-imagine-video/v1.5/text-to-video": schemaAt(PROVIDER, 2921),
-  "minimax/h3-max-turbo/text-to-video": schemaAt(PROVIDER, 2870),
-  "minimax/h3-max-turbo/image-to-video": schemaAt(PROVIDER, 2846),
-  "minimax/h3-max-turbo/reference-to-video": schemaAt(PROVIDER, 2890),
-  "minimax/h3-max/lip-sync/image-to-video": schemaAt(PROVIDER, 2834),
-  "minimax/h3-max/3d-to-video": schemaAt(PROVIDER, 2821),
-  "minimax/h3-max/reference-to-video": schemaAt(PROVIDER, 2783),
-  "minimax/h3-max/camera-controls": schemaAt(PROVIDER, 2759),
-  "minimax/h3-max/text-to-video": schemaAt(PROVIDER, 2739),
-  "minimax/h3-max/image-to-video": schemaAt(PROVIDER, 2715),
-  "minimax/h3-max/extend-video": schemaAt(PROVIDER, 2694),
-  "bria/fibo-edit-1.5/product-holding": schemaAt(PROVIDER, 2680),
-  "bria/fibo-edit-1.5/virtual-try-on": schemaAt(PROVIDER, 2666),
-  "google/lyria-3.5": schemaAt(PROVIDER, 2657),
-  "meshy/v7.1/multi-image-to-3d": schemaAt(PROVIDER, 2619),
-  "meshy/v7.1/image-to-3d": schemaAt(PROVIDER, 2578),
-  "meshy/v7.1/text-to-3d": schemaAt(PROVIDER, 2532),
-  "recraft/v4.1/flash/text-to-image": schemaAt(PROVIDER, 2508),
-  "tripo3d/p2/image-to-3d": schemaAt(PROVIDER, 2477),
-  "tripo3d/p2/text-to-3d": schemaAt(PROVIDER, 2440),
-  "bytedance/seedream/v5/flash/text-to-image": schemaAt(PROVIDER, 2422),
-  "bytedance/seedream/v5/flash/edit": schemaAt(PROVIDER, 2402),
-  "bytedance/seedream/v5/flash/layerize": schemaAt(PROVIDER, 2392),
-  "google/gemini-3.8-flash-lite-tts": schemaAt(PROVIDER, 2363),
-  "google/gemini-3.8-flash-tts": schemaAt(PROVIDER, 2334),
-  "elevenlabs/tts/eleven-v4": schemaAt(PROVIDER, 2312),
-  "elevenlabs/tts/eleven-v4-turbo": schemaAt(PROVIDER, 2290),
-  "minimax/h3-max/insert-video": schemaAt(PROVIDER, 2265),
-  "ideogram/v4.5": schemaAt(PROVIDER, 2243),
-  "ideogram/v4.5/edit": schemaAt(PROVIDER, 2214),
-  "xai/grok-imagine-video/v1.5/lite/image-to-video": schemaAt(PROVIDER, 2212),
-  "blackforestlabs/flux-3/text-to-image": schemaAt(PROVIDER, 2051),
-  "blackforestlabs/flux-3.1/edit-image": schemaAt(PROVIDER, 2052),
-  "blackforestlabs/flux-3.1/fast/edit-image": schemaAt(PROVIDER, 2052),
-  "blackforestlabs/flux-3.1/fast/image-to-video": schemaAt(PROVIDER, 2092),
-  "blackforestlabs/flux-3.1/fast/reference-to-video": schemaAt(PROVIDER, 2101),
-  "blackforestlabs/flux-3.1/fast/text-to-image": schemaAt(PROVIDER, 2112),
-  "blackforestlabs/flux-3.1/fast/text-to-video": schemaAt(PROVIDER, 2137),
-  "blackforestlabs/flux-3.1/image-to-video": schemaAt(PROVIDER, 2092),
-  "blackforestlabs/flux-3.1/reference-to-video": schemaAt(PROVIDER, 2101),
-  "blackforestlabs/flux-3.1/text-to-image": schemaAt(PROVIDER, 2112),
-  "blackforestlabs/flux-3.1/text-to-video": schemaAt(PROVIDER, 2137),
-  "blackforestlabs/flux-3/klein/base/trainer": schemaAt(PROVIDER, 2138),
-  "blackforestlabs/flux-3/klein/base/trainer/edit": schemaAt(PROVIDER, 2138),
-  "blackforestlabs/flux-3/klein/base/edit-image/lora": schemaAt(PROVIDER, 2190),
-  "blackforestlabs/flux-3/klein/edit-image/lora": schemaAt(PROVIDER, 2190),
-  "blackforestlabs/flux-3/klein/base/text-to-image/lora": schemaAt(PROVIDER, 2151),
-  "blackforestlabs/flux-3/klein/text-to-image/lora": schemaAt(PROVIDER, 2151),
-  "blackforestlabs/flux-3/klein/text-to-image": schemaAt(PROVIDER, 2211),
-  "blackforestlabs/flux-3/klein/edit-image": schemaAt(PROVIDER, 2210),
-  "blackforestlabs/flux-3/edit-image": schemaAt(PROVIDER, 2033),
-  "minimax/h3-max/recast": schemaAt(PROVIDER, 2020),
-  "xai/grok-imagine-video/v1.5/lite/text-to-video": schemaAt(PROVIDER, 2012),
-  "minimax/h3-max-turbo/extend-video": schemaAt(PROVIDER, 1991),
+  "minimax/h3-max/reframe-video": schemaAt(PROVIDER, 5737),
+  "minimax/h3-max/relight": schemaAt(PROVIDER, 5039),
+  "fal-ai/vidu/q4/reference-to-video": schemaAt(PROVIDER, 5018),
+  "fal-ai/vidu/q4/image-to-video": schemaAt(PROVIDER, 5005),
+  "google/nano-banana-3": schemaAt(PROVIDER, 4784),
+  "google/nano-banana-3/edit": schemaAt(PROVIDER, 4815),
+  "google/nano-banana-3/upsample": schemaAt(PROVIDER, 4867),
+  "google/nano-banana-3/segment": schemaAt(PROVIDER, 4878),
+  "google/nano-banana-3/layer-decomposition": schemaAt(PROVIDER, 4905),
+  "google/nano-banana-3/svg-layering": schemaAt(PROVIDER, 4930),
+  "google/nano-banana-3/dense-perception": schemaAt(PROVIDER, 4952),
+  "google/nano-banana-3/video-to-image": schemaAt(PROVIDER, 4974),
+  "google/nano-banana-2.1/edit": schemaAt(PROVIDER, 4748),
+  "google/nano-banana-2.1": schemaAt(PROVIDER, 4721),
+  "mureka/api/generate/podcast": schemaAt(PROVIDER, 4701),
+  "mureka/api/generate/song": schemaAt(PROVIDER, 4666),
+  "mureka/api/generate/instrumental": schemaAt(PROVIDER, 4646),
+  "mureka/api/generate/lyrics": schemaAt(PROVIDER, 4644),
+  "mureka/v9.6/generate/song": schemaAt(PROVIDER, 4706),
+  "mureka/v9.6/generate/instrumental": schemaAt(PROVIDER, 4717),
+  "mirelo-ai/sfx2.0/video-to-video": schemaAt(PROVIDER, 4627),
+  "mirelo-ai/sfx2.0/video-to-audio": schemaAt(PROVIDER, 4605),
+  "mirelo-ai/sfx2.0/text-to-audio": schemaAt(PROVIDER, 4588),
+  "fal-ai/marigold-v2": schemaAt(PROVIDER, 4570),
+  "bria/guided-remove-background": schemaAt(PROVIDER, 4561),
+  "bria/fibo-edit-1.5/expand": schemaAt(PROVIDER, 4527),
+  "luma/agent/ray/v3.2/text-to-video": schemaAt(PROVIDER, 4513),
+  "luma/agent/ray/v3.2/image-to-video": schemaAt(PROVIDER, 4485),
+  "luma/agent/ray/v3.2/video-to-video": schemaAt(PROVIDER, 4415),
+  "luma/agent/ray/v3.2/reframe": schemaAt(PROVIDER, 4399),
+  "nvidia/cosmos-3-super/image-to-video": schemaAt(PROVIDER, 4361),
+  "microsoft/mai-image-2.7/edit": schemaAt(PROVIDER, 4273),
+  "microsoft/mai-image-2.7/flash/edit": schemaAt(PROVIDER, 4307),
+  "microsoft/mai-image-2.7/flash/text-to-image": schemaAt(PROVIDER, 4308),
+  "microsoft/mai-image-2.7/text-to-image": schemaAt(PROVIDER, 4294),
+  "microsoft/mai-transcribe-2/speech-to-text": schemaAt(PROVIDER, 4310),
+  "openai/gpt-image-2.5/flare/text-to-image": schemaAt(PROVIDER, 4250),
+  "openai/gpt-image-2.5/flare/edit": schemaAt(PROVIDER, 4222),
+  "openai/gpt-image-2.5/sunburst/text-to-image": schemaAt(PROVIDER, 4015),
+  "openai/gpt-image-2.5/sunburst/edit": schemaAt(PROVIDER, 3987),
+  "openai/gpt-image-2.6/sunburst/text-to-image": schemaAt(PROVIDER, 4038),
+  "openai/gpt-image-2.6/sunburst/edit": schemaAt(PROVIDER, 4073),
+  "openai/gpt-image-2.6/flare/edit": schemaAt(PROVIDER, 4117),
+  "openai/gpt-image-2.6/flare/text-to-image": schemaAt(PROVIDER, 4156),
+  "meta/muse-image/edit": schemaAt(PROVIDER, 3842),
+  "krea/v3/edit": schemaAt(PROVIDER, 3918),
+  "krea/v3/text-to-image": schemaAt(PROVIDER, 3962),
+  "meta/muse-image/text-to-image": schemaAt(PROVIDER, 3831),
+  "meta/muse-video-2/text-to-video": schemaAt(PROVIDER, 3855),
+  "meta/muse-video-2/image-to-video": schemaAt(PROVIDER, 3863),
+  "meta/muse-video-2/reference-to-video": schemaAt(PROVIDER, 3872),
+  "meta/muse-video-2/video-to-video": schemaAt(PROVIDER, 3885),
+  "meta/muse-video-2/continue-video": schemaAt(PROVIDER, 3902),
+  "elevenlabs/music/v2.5": schemaAt(PROVIDER, 3787),
+  "bria/fibo-gen-1.5/text-to-image": schemaAt(PROVIDER, 3661),
+  "bria/fibo-2/edit": schemaAt(PROVIDER, 5672),
+  "bria/fibo-2/generate": schemaAt(PROVIDER, 5489),
+  "bria/fibo-edit-1.5/edit": schemaAt(PROVIDER, 3526),
+  "blackforestlabs/flux-3/edit-video": schemaAt(PROVIDER, 3521),
+  "alibaba/happy-horse/v1.1/text-to-video": schemaAt(PROVIDER, 3287),
+  "alibaba/happy-horse/v1.1/image-to-video": schemaAt(PROVIDER, 3260),
+  "alibaba/happy-horse/v1.1/reference-to-video": schemaAt(PROVIDER, 3232),
+  "alibaba/happy-horse/video-edit": schemaAt(PROVIDER, 3313),
+  "alibaba/happy-horse/text-to-video": schemaAt(PROVIDER, 3329),
+  "alibaba/happy-horse/image-to-video": schemaAt(PROVIDER, 3467),
+  "alibaba/happy-horse/reference-to-video": schemaAt(PROVIDER, 3494),
+  "alibaba/qwen-audio-3-tts": schemaAt(PROVIDER, 3226),
+  "fal-ai/kling-video/v3/turbo/pro/image-to-video": schemaAt(PROVIDER, 3212),
+  "fal-ai/kling-video/v3/turbo/pro/text-to-video": schemaAt(PROVIDER, 3197),
+  "fal-ai/kling-video/v3/turbo/standard/image-to-video": schemaAt(PROVIDER, 3183),
+  "fal-ai/kling-video/v3/turbo/standard/text-to-video": schemaAt(PROVIDER, 3168),
+  "lightricks/ltx-2.5/audio-to-video/fast": schemaAt(PROVIDER, 3155),
+  "lightricks/ltx-2.5/audio-to-video/pro": schemaAt(PROVIDER, 3142),
+  "lightricks/ltx-2.5/text-to-video/pro": schemaAt(PROVIDER, 3120),
+  "lightricks/ltx-2.5/text-to-video/fast": schemaAt(PROVIDER, 3092),
+  "google/gemini-omni-flash/v1.1/text-to-video": schemaAt(PROVIDER, 3034),
+  "google/gemini-omni-flash/v1.1/image-to-video": schemaAt(PROVIDER, 3022),
+  "google/gemini-omni-flash/v1.1/reference-to-video": schemaAt(PROVIDER, 3008),
+  "google/gemini-omni-flash/v1.1/edit": schemaAt(PROVIDER, 3003),
+  "google/gemini-omni-flash/v1.2/edit": schemaAt(PROVIDER, 3042),
+  "google/gemini-omni-flash/v1.2/reference-to-video": schemaAt(PROVIDER, 3047),
+  "google/gemini-omni-flash/v1.2/text-to-video": schemaAt(PROVIDER, 3061),
+  "google/gemini-omni-flash/v1.2/image-to-video": schemaAt(PROVIDER, 3069),
+  "google/gemini-omni-flash/v1.2/extend": schemaAt(PROVIDER, 3081),
+  "google/gemini-omni-flash/v1.2/upscale": schemaAt(PROVIDER, 3088),
+  "xai/grok-imagine-video/v1.5/image-to-video": schemaAt(PROVIDER, 2996),
+  "xai/grok-imagine-video/v1.5/text-to-video": schemaAt(PROVIDER, 2988),
+  "minimax/h3-max-turbo/text-to-video": schemaAt(PROVIDER, 2937),
+  "minimax/h3-max-turbo/image-to-video": schemaAt(PROVIDER, 2913),
+  "minimax/h3-max-turbo/reference-to-video": schemaAt(PROVIDER, 2957),
+  "minimax/h3-max/lip-sync/image-to-video": schemaAt(PROVIDER, 2901),
+  "minimax/h3-max/3d-to-video": schemaAt(PROVIDER, 2888),
+  "minimax/h3-max/reference-to-video": schemaAt(PROVIDER, 2850),
+  "minimax/h3-max/camera-controls": schemaAt(PROVIDER, 2826),
+  "minimax/h3-max/text-to-video": schemaAt(PROVIDER, 2806),
+  "minimax/h3-max/image-to-video": schemaAt(PROVIDER, 2782),
+  "minimax/h3-max/extend-video": schemaAt(PROVIDER, 2761),
+  "bria/fibo-edit-1.5/product-holding": schemaAt(PROVIDER, 2747),
+  "bria/fibo-edit-1.5/virtual-try-on": schemaAt(PROVIDER, 2733),
+  "google/lyria-3.5": schemaAt(PROVIDER, 2718),
+  "google/lyria-4": schemaAt(PROVIDER, 2727),
+  "meshy/v7.1/multi-image-to-3d": schemaAt(PROVIDER, 2680),
+  "meshy/v7.1/image-to-3d": schemaAt(PROVIDER, 2639),
+  "meshy/v7.1/text-to-3d": schemaAt(PROVIDER, 2593),
+  "recraft/v4.1/flash/text-to-image": schemaAt(PROVIDER, 2569),
+  "tripo3d/p2/image-to-3d": schemaAt(PROVIDER, 2538),
+  "tripo3d/p2/text-to-3d": schemaAt(PROVIDER, 2501),
+  "bytedance/seedream/v5/flash/text-to-image": schemaAt(PROVIDER, 2483),
+  "bytedance/seedream/v5/flash/edit": schemaAt(PROVIDER, 2463),
+  "bytedance/seedream/v5/flash/layerize": schemaAt(PROVIDER, 2453),
+  "google/gemini-3.8-flash-lite-tts": schemaAt(PROVIDER, 2424),
+  "google/gemini-3.8-flash-tts": schemaAt(PROVIDER, 2395),
+  "elevenlabs/tts/eleven-v4": schemaAt(PROVIDER, 2373),
+  "elevenlabs/tts/eleven-v4-turbo": schemaAt(PROVIDER, 2351),
+  "minimax/h3-max/insert-video": schemaAt(PROVIDER, 2326),
+  "ideogram/v4.5": schemaAt(PROVIDER, 2304),
+  "ideogram/v4.5/edit": schemaAt(PROVIDER, 2275),
+  "xai/grok-imagine-video/v1.5/lite/image-to-video": schemaAt(PROVIDER, 2273),
+  "blackforestlabs/flux-3/text-to-image": schemaAt(PROVIDER, 2112),
+  "blackforestlabs/flux-3.1/edit-image": schemaAt(PROVIDER, 2113),
+  "blackforestlabs/flux-3.1/fast/edit-image": schemaAt(PROVIDER, 2113),
+  "blackforestlabs/flux-3.1/fast/image-to-video": schemaAt(PROVIDER, 2153),
+  "blackforestlabs/flux-3.1/fast/reference-to-video": schemaAt(PROVIDER, 2162),
+  "blackforestlabs/flux-3.1/fast/text-to-image": schemaAt(PROVIDER, 2173),
+  "blackforestlabs/flux-3.1/fast/text-to-video": schemaAt(PROVIDER, 2198),
+  "blackforestlabs/flux-3.1/image-to-video": schemaAt(PROVIDER, 2153),
+  "blackforestlabs/flux-3.1/reference-to-video": schemaAt(PROVIDER, 2162),
+  "blackforestlabs/flux-3.1/text-to-image": schemaAt(PROVIDER, 2173),
+  "blackforestlabs/flux-3.1/text-to-video": schemaAt(PROVIDER, 2198),
+  "blackforestlabs/flux-3/klein/base/trainer": schemaAt(PROVIDER, 2199),
+  "blackforestlabs/flux-3/klein/base/trainer/edit": schemaAt(PROVIDER, 2199),
+  "blackforestlabs/flux-3/klein/base/edit-image/lora": schemaAt(PROVIDER, 2251),
+  "blackforestlabs/flux-3/klein/edit-image/lora": schemaAt(PROVIDER, 2251),
+  "blackforestlabs/flux-3/klein/base/text-to-image/lora": schemaAt(PROVIDER, 2212),
+  "blackforestlabs/flux-3/klein/text-to-image/lora": schemaAt(PROVIDER, 2212),
+  "blackforestlabs/flux-3/klein/text-to-image": schemaAt(PROVIDER, 2272),
+  "blackforestlabs/flux-3/klein/edit-image": schemaAt(PROVIDER, 2271),
+  "blackforestlabs/flux-3/edit-image": schemaAt(PROVIDER, 2094),
+  "minimax/h3-max/recast": schemaAt(PROVIDER, 2081),
+  "xai/grok-imagine-video/v1.5/lite/text-to-video": schemaAt(PROVIDER, 2073),
+  "minimax/h3-max-turbo/extend-video": schemaAt(PROVIDER, 2052),
   "alibaba/qwen-image-3/text-to-image": schemaAt(PROVIDER, 132),
-  "blackforestlabs/flux-3/extend-video": schemaAt(PROVIDER, 200),
-  "blackforestlabs/flux-3/first-last-frame-to-video": schemaAt(PROVIDER, 215),
-  "blackforestlabs/flux-3/image-to-video": schemaAt(PROVIDER, 220),
-  "blackforestlabs/flux-3/image-to-video/draft": schemaAt(PROVIDER, 222),
-  "blackforestlabs/flux-3/extend-video/draft": schemaAt(PROVIDER, 231),
-  "blackforestlabs/flux-3/first-last-frame-to-video/draft": schemaAt(PROVIDER, 233),
-  "blackforestlabs/flux-3/keyframes-to-video/draft": schemaAt(PROVIDER, 237),
-  "blackforestlabs/flux-3/keyframes-to-video": schemaAt(PROVIDER, 243),
-  "blackforestlabs/flux-3/text-to-video": schemaAt(PROVIDER, 245),
-  "blackforestlabs/flux-3/text-to-video/draft": schemaAt(PROVIDER, 246),
-  "blackforestlabs/flux-3/draft-enhance": schemaAt(PROVIDER, 247),
-  "blackforestlabs/flux-3-max/image-to-video": schemaAt(PROVIDER, 251),
-  "blackforestlabs/flux-3-max/keyframes-to-video": schemaAt(PROVIDER, 270),
-  "blackforestlabs/flux-3-max/text-to-video": schemaAt(PROVIDER, 275),
-  "blackforestlabs/flux-video-upscale": schemaAt(PROVIDER, 276),
-  "bytedance/seedance-2.0/image-to-video": schemaAt(PROVIDER, 405),
-  "bytedance/seedance-2.0/text-to-video": schemaAt(PROVIDER, 446),
-  "bytedance/seedance-2.0/fast/image-to-video": schemaAt(PROVIDER, 289),
-  "bytedance/seedance-2.0/fast/text-to-video": schemaAt(PROVIDER, 390),
-  "bytedance/seedance-2.0/mini/image-to-video": schemaAt(PROVIDER, 310),
-  "bytedance/seedance-2.0/mini/reference-to-video": schemaAt(PROVIDER, 329),
-  "bytedance/seedance-2.0/mini/text-to-video": schemaAt(PROVIDER, 353),
-  "bytedance/seedance-2.0/reference-to-video": schemaAt(PROVIDER, 424),
-  "bytedance/seedance-2.0/fast/reference-to-video": schemaAt(PROVIDER, 368),
-  "bytedance/seedance-2.5/text-to-video": schemaAt(PROVIDER, 553),
-  "bytedance/seedance-2.5/image-to-video": schemaAt(PROVIDER, 461),
-  "bytedance/seedance-2.5/reference-to-video": schemaAt(PROVIDER, 534),
-  "lightricks/ltx-2.5/image-to-video/pro": schemaAt(PROVIDER, 1023),
-  "lightricks/ltx-2.5/image-to-video/fast": schemaAt(PROVIDER, 1049),
-  "fal-ai/nano-banana-pro/edit": schemaAt(PROVIDER, 1510),
-  "fal-ai/nano-banana-pro": schemaAt(PROVIDER, 1532),
-  "fal-ai/nano-banana": schemaAt(PROVIDER, 1424),
-  "fal-ai/nano-banana/edit": schemaAt(PROVIDER, 1406),
-  "fal-ai/nano-banana-2": schemaAt(PROVIDER, 1464),
-  "fal-ai/nano-banana-2/edit": schemaAt(PROVIDER, 1440),
-  "google/nano-banana-2-lite": schemaAt(PROVIDER, 1509),
-  "google/nano-banana-lite/edit": schemaAt(PROVIDER, 1486),
-  "google/virtual-try-on": schemaAt(PROVIDER, 1786),
-  "topaz/upscale/image/precision": schemaAt(PROVIDER, 1629),
-  "topaz/upscale/video/precision": schemaAt(PROVIDER, 1661),
-  "meshy/v7/image-to-3d": schemaAt(PROVIDER, 987),
-  "google/gemini-omni-flash": schemaAt(PROVIDER, 748),
-  "google/gemini-omni-flash/edit": schemaAt(PROVIDER, 754),
-  "google/gemini-omni-flash/image-to-video": schemaAt(PROVIDER, 757),
-  "google/gemini-omni-flash/reference-to-video": schemaAt(PROVIDER, 764),
-  "fal-ai/bytedance/seedream/v5/lite/edit": schemaAt(PROVIDER, 597),
-  "fal-ai/bytedance/seedream/v5/lite/text-to-image": schemaAt(PROVIDER, 615),
-  "bytedance/seedream/v5/pro/layerize": schemaAt(PROVIDER, 628),
-  "bytedance/seedream/v5/pro/text-to-image": schemaAt(PROVIDER, 640),
-  "bytedance/seedream/v5/pro/edit": schemaAt(PROVIDER, 656),
-  "bytedance/seedream/v5.5/edit": schemaAt(PROVIDER, 669),
-  "bytedance/seedream/v5.5/layerize": schemaAt(PROVIDER, 691),
-  "bytedance/seedream/v5.5/text-to-image": schemaAt(PROVIDER, 703),
-  "fal-ai/bytedance/seed-speech/tts/v2": schemaAt(PROVIDER, 710),
-  "minimax/music-3": schemaAt(PROVIDER, 975),
-  "fal-ai/elevenlabs/speech-to-text/scribe-v2": schemaAt(PROVIDER, 737),
+  "blackforestlabs/flux-3/extend-video": schemaAt(PROVIDER, 261),
+  "blackforestlabs/flux-3/first-last-frame-to-video": schemaAt(PROVIDER, 276),
+  "blackforestlabs/flux-3/image-to-video": schemaAt(PROVIDER, 281),
+  "blackforestlabs/flux-3/image-to-video/draft": schemaAt(PROVIDER, 283),
+  "blackforestlabs/flux-3/extend-video/draft": schemaAt(PROVIDER, 292),
+  "blackforestlabs/flux-3/first-last-frame-to-video/draft": schemaAt(PROVIDER, 294),
+  "blackforestlabs/flux-3/keyframes-to-video/draft": schemaAt(PROVIDER, 298),
+  "blackforestlabs/flux-3/keyframes-to-video": schemaAt(PROVIDER, 304),
+  "blackforestlabs/flux-3/text-to-video": schemaAt(PROVIDER, 306),
+  "blackforestlabs/flux-3/text-to-video/draft": schemaAt(PROVIDER, 307),
+  "blackforestlabs/flux-3/draft-enhance": schemaAt(PROVIDER, 308),
+  "blackforestlabs/flux-3-max/image-to-video": schemaAt(PROVIDER, 312),
+  "blackforestlabs/flux-3-max/keyframes-to-video": schemaAt(PROVIDER, 331),
+  "blackforestlabs/flux-3-max/text-to-video": schemaAt(PROVIDER, 336),
+  "blackforestlabs/flux-video-upscale": schemaAt(PROVIDER, 337),
+  "bytedance/seedance-2.0/image-to-video": schemaAt(PROVIDER, 466),
+  "bytedance/seedance-2.0/text-to-video": schemaAt(PROVIDER, 507),
+  "bytedance/seedance-2.0/fast/image-to-video": schemaAt(PROVIDER, 350),
+  "bytedance/seedance-2.0/fast/text-to-video": schemaAt(PROVIDER, 451),
+  "bytedance/seedance-2.0/mini/image-to-video": schemaAt(PROVIDER, 371),
+  "bytedance/seedance-2.0/mini/reference-to-video": schemaAt(PROVIDER, 390),
+  "bytedance/seedance-2.0/mini/text-to-video": schemaAt(PROVIDER, 414),
+  "bytedance/seedance-2.0/reference-to-video": schemaAt(PROVIDER, 485),
+  "bytedance/seedance-2.0/fast/reference-to-video": schemaAt(PROVIDER, 429),
+  "bytedance/seedance-2.5/text-to-video": schemaAt(PROVIDER, 614),
+  "bytedance/seedance-2.5/image-to-video": schemaAt(PROVIDER, 522),
+  "bytedance/seedance-2.5/reference-to-video": schemaAt(PROVIDER, 595),
+  "lightricks/ltx-2.5/image-to-video/pro": schemaAt(PROVIDER, 1084),
+  "lightricks/ltx-2.5/image-to-video/fast": schemaAt(PROVIDER, 1110),
+  "fal-ai/nano-banana-pro/edit": schemaAt(PROVIDER, 1571),
+  "fal-ai/nano-banana-pro": schemaAt(PROVIDER, 1593),
+  "fal-ai/nano-banana": schemaAt(PROVIDER, 1485),
+  "fal-ai/nano-banana/edit": schemaAt(PROVIDER, 1467),
+  "fal-ai/nano-banana-2": schemaAt(PROVIDER, 1525),
+  "fal-ai/nano-banana-2/edit": schemaAt(PROVIDER, 1501),
+  "google/nano-banana-2-lite": schemaAt(PROVIDER, 1570),
+  "google/nano-banana-lite/edit": schemaAt(PROVIDER, 1547),
+  "google/virtual-try-on": schemaAt(PROVIDER, 1847),
+  "topaz/upscale/image/precision": schemaAt(PROVIDER, 1690),
+  "topaz/upscale/video/precision": schemaAt(PROVIDER, 1722),
+  "meshy/v7/image-to-3d": schemaAt(PROVIDER, 1048),
+  "google/gemini-omni-flash": schemaAt(PROVIDER, 809),
+  "google/gemini-omni-flash/edit": schemaAt(PROVIDER, 815),
+  "google/gemini-omni-flash/image-to-video": schemaAt(PROVIDER, 818),
+  "google/gemini-omni-flash/reference-to-video": schemaAt(PROVIDER, 825),
+  "fal-ai/bytedance/seedream/v5/lite/edit": schemaAt(PROVIDER, 658),
+  "fal-ai/bytedance/seedream/v5/lite/text-to-image": schemaAt(PROVIDER, 676),
+  "bytedance/seedream/v5/pro/layerize": schemaAt(PROVIDER, 689),
+  "bytedance/seedream/v5/pro/text-to-image": schemaAt(PROVIDER, 701),
+  "bytedance/seedream/v5/pro/edit": schemaAt(PROVIDER, 717),
+  "bytedance/seedream/v5.5/edit": schemaAt(PROVIDER, 730),
+  "bytedance/seedream/v5.5/layerize": schemaAt(PROVIDER, 752),
+  "bytedance/seedream/v5.5/text-to-image": schemaAt(PROVIDER, 764),
+  "fal-ai/bytedance/seed-speech/tts/v2": schemaAt(PROVIDER, 771),
+  "minimax/music-3": schemaAt(PROVIDER, 1036),
+  "fal-ai/elevenlabs/speech-to-text/scribe-v2": schemaAt(PROVIDER, 798),
   "alibaba/qwen-image-3/edit": schemaAt(PROVIDER, 105),
-  "alibaba/wan-3.0/text-to-video": schemaAt(PROVIDER, 154),
-  "alibaba/wan-3.0/image-to-video": schemaAt(PROVIDER, 174),
-  "alibaba/wan-3.0/reference-to-video": schemaAt(PROVIDER, 182),
-  "alibaba/wan-3.0-prime/text-to-video": schemaAt(PROVIDER, 154),
-  "alibaba/wan-3.0-prime/image-to-video": schemaAt(PROVIDER, 174),
-  "alibaba/wan-3.0-prime/reference-to-video": schemaAt(PROVIDER, 182),
-  "minimax/h3/text-to-video": schemaAt(PROVIDER, 1081),
-  "minimax/h3/text-to-video/lora": schemaAt(PROVIDER, 1099),
-  "minimax/h3/image-to-video": schemaAt(PROVIDER, 1128),
-  "minimax/h3/image-to-video/lora": schemaAt(PROVIDER, 1150),
-  "minimax/h3/reference-to-video": schemaAt(PROVIDER, 1204),
-  "minimax/h3/reference-to-video/lora": schemaAt(PROVIDER, 1176),
-  "minimax/h3/t2v/trainer": schemaAt(PROVIDER, 1364),
-  "minimax/h3/i2v/trainer": schemaAt(PROVIDER, 1277),
-  "minimax/h3/flf2v/trainer": schemaAt(PROVIDER, 1231),
-  "minimax/h3/ref2va/trainer": schemaAt(PROVIDER, 1319),
-  "fal-ai/wan/v2.7/text-to-image": schemaAt(PROVIDER, 1850),
-  "fal-ai/wan/v2.7/edit": schemaAt(PROVIDER, 1791),
-  "fal-ai/wan/v2.7/pro/text-to-image": schemaAt(PROVIDER, 1850),
-  "fal-ai/wan/v2.7/pro/edit": schemaAt(PROVIDER, 1791),
-  "fal-ai/wan/v2.7/text-to-video": schemaAt(PROVIDER, 1881),
-  "fal-ai/wan/v2.7/image-to-video": schemaAt(PROVIDER, 1830),
-  "fal-ai/wan/v2.7/reference-to-video": schemaAt(PROVIDER, 1861),
-  "fal-ai/wan/v2.7/edit-video": schemaAt(PROVIDER, 1811),
-  "xai/grok-imagine-image/edit": schemaAt(PROVIDER, 1909),
-  "fal-ai/hunyuan-image/v3/instruct/edit": schemaAt(PROVIDER, 772),
-  "fal-ai/kling-video/v3/pro/image-to-video": schemaAt(PROVIDER, 865),
-  "fal-ai/kling-video/v3/pro/text-to-video": schemaAt(PROVIDER, 899),
-  "fal-ai/kling-video/v3/standard/image-to-video": schemaAt(PROVIDER, 920),
-  "fal-ai/kling-video/v3/standard/text-to-video": schemaAt(PROVIDER, 954),
-  "fal-ai/kling-video/o3/4k/image-to-video": schemaAt(PROVIDER, 794),
-  "fal-ai/kling-video/o3/4k/reference-to-video": schemaAt(PROVIDER, 812),
-  "fal-ai/kling-video/o3/4k/text-to-video": schemaAt(PROVIDER, 848),
-  "fal-ai/veo3.1": schemaAt(PROVIDER, 1768),
-  "fal-ai/veo3.1/image-to-video": schemaAt(PROVIDER, 1749),
-  "xai/grok-imagine-video/image-to-video": schemaAt(PROVIDER, 1962),
-  "xai/grok-imagine-video/reference-to-video": schemaAt(PROVIDER, 1971),
-  "xai/grok-imagine-video/v1.5/reference-to-video": schemaAt(PROVIDER, 1981),
-  "xai/grok-imagine-video/extend-video": schemaAt(PROVIDER, 1957),
-  "xai/grok-imagine-video/edit-video": schemaAt(PROVIDER, 1952),
-  "xai/grok-imagine-image": schemaAt(PROVIDER, 1897),
-  "xai/grok-imagine-image/v2.0/edit": schemaAt(PROVIDER, 1922),
-  "xai/grok-imagine-image/v2.0/text-to-image": schemaAt(PROVIDER, 1938),
-  "fal-ai/qwen-image-edit": schemaAt(PROVIDER, 1580),
-  "fal-ai/qwen-image": schemaAt(PROVIDER, 1552),
+  "alibaba/qwen-image-3.5/edit": schemaAt(PROVIDER, 154),
+  "alibaba/qwen-image-3.5/text-to-image": schemaAt(PROVIDER, 190),
+  "alibaba/wan-3.0/text-to-video": schemaAt(PROVIDER, 215),
+  "alibaba/wan-3.0/image-to-video": schemaAt(PROVIDER, 235),
+  "alibaba/wan-3.0/reference-to-video": schemaAt(PROVIDER, 243),
+  "alibaba/wan-3.0-prime/text-to-video": schemaAt(PROVIDER, 215),
+  "alibaba/wan-3.0-prime/image-to-video": schemaAt(PROVIDER, 235),
+  "alibaba/wan-3.0-prime/reference-to-video": schemaAt(PROVIDER, 243),
+  "minimax/h3/text-to-video": schemaAt(PROVIDER, 1142),
+  "minimax/h3/text-to-video/lora": schemaAt(PROVIDER, 1160),
+  "minimax/h3/image-to-video": schemaAt(PROVIDER, 1189),
+  "minimax/h3/image-to-video/lora": schemaAt(PROVIDER, 1211),
+  "minimax/h3/reference-to-video": schemaAt(PROVIDER, 1265),
+  "minimax/h3/reference-to-video/lora": schemaAt(PROVIDER, 1237),
+  "minimax/h3/t2v/trainer": schemaAt(PROVIDER, 1425),
+  "minimax/h3/i2v/trainer": schemaAt(PROVIDER, 1338),
+  "minimax/h3/flf2v/trainer": schemaAt(PROVIDER, 1292),
+  "minimax/h3/ref2va/trainer": schemaAt(PROVIDER, 1380),
+  "fal-ai/wan/v2.7/text-to-image": schemaAt(PROVIDER, 1911),
+  "fal-ai/wan/v2.7/edit": schemaAt(PROVIDER, 1852),
+  "fal-ai/wan/v2.7/pro/text-to-image": schemaAt(PROVIDER, 1911),
+  "fal-ai/wan/v2.7/pro/edit": schemaAt(PROVIDER, 1852),
+  "fal-ai/wan/v2.7/text-to-video": schemaAt(PROVIDER, 1942),
+  "fal-ai/wan/v2.7/image-to-video": schemaAt(PROVIDER, 1891),
+  "fal-ai/wan/v2.7/reference-to-video": schemaAt(PROVIDER, 1922),
+  "fal-ai/wan/v2.7/edit-video": schemaAt(PROVIDER, 1872),
+  "xai/grok-imagine-image/edit": schemaAt(PROVIDER, 1970),
+  "fal-ai/hunyuan-image/v3/instruct/edit": schemaAt(PROVIDER, 833),
+  "fal-ai/kling-video/v3/pro/image-to-video": schemaAt(PROVIDER, 926),
+  "fal-ai/kling-video/v3/pro/text-to-video": schemaAt(PROVIDER, 960),
+  "fal-ai/kling-video/v3/standard/image-to-video": schemaAt(PROVIDER, 981),
+  "fal-ai/kling-video/v3/standard/text-to-video": schemaAt(PROVIDER, 1015),
+  "fal-ai/kling-video/o3/4k/image-to-video": schemaAt(PROVIDER, 855),
+  "fal-ai/kling-video/o3/4k/reference-to-video": schemaAt(PROVIDER, 873),
+  "fal-ai/kling-video/o3/4k/text-to-video": schemaAt(PROVIDER, 909),
+  "fal-ai/veo3.1": schemaAt(PROVIDER, 1829),
+  "fal-ai/veo3.1/image-to-video": schemaAt(PROVIDER, 1810),
+  "xai/grok-imagine-video/image-to-video": schemaAt(PROVIDER, 2023),
+  "xai/grok-imagine-video/reference-to-video": schemaAt(PROVIDER, 2032),
+  "xai/grok-imagine-video/v1.5/reference-to-video": schemaAt(PROVIDER, 2042),
+  "xai/grok-imagine-video/extend-video": schemaAt(PROVIDER, 2018),
+  "xai/grok-imagine-video/edit-video": schemaAt(PROVIDER, 2013),
+  "xai/grok-imagine-image": schemaAt(PROVIDER, 1958),
+  "xai/grok-imagine-image/v2.0/edit": schemaAt(PROVIDER, 1983),
+  "xai/grok-imagine-image/v2.0/text-to-image": schemaAt(PROVIDER, 1999),
+  "fal-ai/qwen-image-edit": schemaAt(PROVIDER, 1641),
+  "fal-ai/qwen-image": schemaAt(PROVIDER, 1613),
 };

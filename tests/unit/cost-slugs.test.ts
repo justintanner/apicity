@@ -200,6 +200,36 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["meta/muse-image-2/text-to-image"]).toBe(
       MODEL_DISPLAY.machgen["Muse-Image-2.0"]
     );
+    expect(MODEL_SLUGS.wavespeed["alibaba/qwen-audio-4/tts"]).toBe(
+      MODEL_SLUGS.alibaba["qwen-audio-4-tts"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["alibaba/qwen-audio-4/tts"]).toBe(
+      MODEL_DISPLAY.alibaba["qwen-audio-4-tts"]
+    );
+    expect(MODEL_SLUGS.wavespeed["alibaba/qwen-image-3.5/edit"]).toBe(
+      "qwenimg3p5"
+    );
+    expect(MODEL_DISPLAY.wavespeed["alibaba/qwen-image-3.5/edit"]).toBe(
+      "Qwen Image 3.5 Edit"
+    );
+    expect(MODEL_SLUGS.fal["alibaba/qwen-image-3.5/edit"]).toBe(
+      MODEL_SLUGS.wavespeed["alibaba/qwen-image-3.5/edit"]
+    );
+    expect(MODEL_DISPLAY.fal["alibaba/qwen-image-3.5/edit"]).toBe(
+      MODEL_DISPLAY.wavespeed["alibaba/qwen-image-3.5/edit"]
+    );
+    expect(MODEL_SLUGS.wavespeed["alibaba/qwen-image-3.5/text-to-image"]).toBe(
+      "qwenimg3p5"
+    );
+    expect(
+      MODEL_DISPLAY.wavespeed["alibaba/qwen-image-3.5/text-to-image"]
+    ).toBe("Qwen Image 3.5");
+    expect(MODEL_SLUGS.fal["alibaba/qwen-image-3.5/text-to-image"]).toBe(
+      MODEL_SLUGS.wavespeed["alibaba/qwen-image-3.5/text-to-image"]
+    );
+    expect(MODEL_DISPLAY.fal["alibaba/qwen-image-3.5/text-to-image"]).toBe(
+      MODEL_DISPLAY.wavespeed["alibaba/qwen-image-3.5/text-to-image"]
+    );
     expect(MODEL_SLUGS.wavespeed["meta/muse-video-2/text-to-video"]).toBe(
       MODEL_SLUGS.fal["meta/muse-video-2/text-to-video"]
     );
@@ -518,6 +548,8 @@ describe("MODEL_SLUGS", () => {
     );
     expect(MODEL_SLUGS.wavespeed["google/lyria-4/music"]).toBe("lyria4");
     expect(MODEL_DISPLAY.wavespeed["google/lyria-4/music"]).toBe("Lyria 4");
+    expect(MODEL_SLUGS.fal["google/lyria-4"]).toBe("lyria4");
+    expect(MODEL_DISPLAY.fal["google/lyria-4"]).toBe("Lyria 4");
     expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.5/generate-bgm"]).toBe(
       MODEL_SLUGS.fal["mureka/api/generate/song"]
     );
@@ -536,6 +568,18 @@ describe("MODEL_SLUGS", () => {
     expect(
       MODEL_DISPLAY.wavespeed["mureka-ai/mureka-v9.5/prompt-to-song"]
     ).toBe("Mureka V9.5 Prompt-to-Song");
+    expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.6/generate-bgm"]).toBe(
+      MODEL_SLUGS.fal["mureka/v9.6/generate/instrumental"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["mureka-ai/mureka-v9.6/generate-bgm"]).toBe(
+      "Mureka V9.6 BGM"
+    );
+    expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.6/generate-song"]).toBe(
+      MODEL_SLUGS.fal["mureka/v9.6/generate/song"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["mureka-ai/mureka-v9.6/generate-song"]).toBe(
+      "Mureka V9.6 Song"
+    );
   });
 
   it("registers a slug for every nunchux pricing entry", () => {
@@ -640,6 +684,9 @@ describe("MODEL_SLUGS", () => {
       "wan2.7-videoedit": "wan2p7",
       "fun-asr-realtime": "funasrrealtime",
       "qwen-audio-3.1-asr-flash-message": "qwenaudio3p1asrflashmessage",
+      "qwen-audio-4-asr-streaming": "qwenaudio4asrstreaming",
+      "qwen-audio-4-asr": "qwenaudio4asr",
+      "qwen-audio-4-tts": "qwenaudio4tts",
       "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
       "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash",
       "qwen-audio-3.0-realtime-plus": "qwenaudio3p0realtimeplus",
@@ -656,9 +703,23 @@ describe("MODEL_SLUGS", () => {
     expect(modelDisplay("alibaba", "qwen-audio-3.1-asr-flash-message")).toBe(
       "Qwen Audio 3.1 ASR Flash Message"
     );
+    expect(modelSlug("alibaba", "qwen-audio-4-asr-streaming")).toBe(
+      "qwenaudio4asrstreaming"
+    );
+    expect(modelDisplay("alibaba", "qwen-audio-4-asr-streaming")).toBe(
+      "Qwen Audio 4 ASR Streaming"
+    );
+    expect(modelSlug("alibaba", "qwen-audio-4-asr")).toBe("qwenaudio4asr");
+    expect(modelDisplay("alibaba", "qwen-audio-4-asr")).toBe(
+      "Qwen Audio 4 ASR"
+    );
     expect(modelSlug("alibaba", "fun-asr-realtime")).toBe("funasrrealtime");
     expect(modelDisplay("alibaba", "fun-asr-realtime")).toBe(
       "Fun-ASR-Realtime"
+    );
+    expect(modelSlug("alibaba", "qwen-audio-4-tts")).toBe("qwenaudio4tts");
+    expect(modelDisplay("alibaba", "qwen-audio-4-tts")).toBe(
+      "Qwen-Audio-4-TTS"
     );
     expect(modelSlug("alibaba", "qwen-audio-3.1-tts-plus")).toBe(
       "qwenaudio3p1ttsplus"

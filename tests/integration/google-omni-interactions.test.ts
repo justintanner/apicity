@@ -4,6 +4,7 @@ import {
   getPollyMode,
   recordingExists,
   setupPolly,
+  setupPollyByStoredBody,
   teardownPolly,
   type PollyContext,
 } from "../harness";
@@ -135,7 +136,7 @@ describe("google Gemini Omni Flash via Vertex Interactions API (global)", () => 
 
   it("edits a 3s 360p video with gemini-omni-1.1-flash-preview", async () => {
     const { oauthToken, project } = await resolveAuth(RECORDING_OMNI_1_1_EDIT);
-    ctx = setupPolly(RECORDING_OMNI_1_1_EDIT);
+    ctx = setupPollyByStoredBody(RECORDING_OMNI_1_1_EDIT);
     const google = createGoogle({ apiKey: "", oauthToken, timeout: 300000 });
     const videoBase64 = fs.readFileSync(FIXTURE_VIDEO).toString("base64");
 

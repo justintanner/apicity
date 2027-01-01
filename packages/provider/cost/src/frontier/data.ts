@@ -14,7 +14,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Image-T2I v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-30",
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
     derived: false,
@@ -30,7 +30,7 @@ export const FRONTIER_TYPES = [
     aliases: ["image-editing"],
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-28",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     derived: false,
@@ -46,7 +46,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Video-T2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-30",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     derived: false,
     metric: {
@@ -92,7 +92,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-30",
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
     derived: true,
@@ -108,7 +108,7 @@ export const FRONTIER_TYPES = [
     aliases: ["asr", "stt-non-streaming"],
     leaderboardId: "AA-WER v2.2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-text/non-streaming",
-    capturedOn: "2026-12-25",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks non-streaming speech-to-text models by word error rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets; lower is better.",
     derived: false,
@@ -143,7 +143,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-28",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -160,7 +160,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-26",
+    capturedOn: "2026-12-29",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -176,7 +176,7 @@ export const FRONTIER_TYPES = [
     aliases: ["realtime-voice", "sts"],
     leaderboardId: "AA-Speech-to-Speech Index v2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-speech",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks real-time speech-to-speech models on the Artificial Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.",
     derived: false,
@@ -224,7 +224,7 @@ export const FRONTIER = {
   t2i: {
     leaderboardId: "AA-Image-T2I v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-30",
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
     metric: {
@@ -495,6 +495,25 @@ export const FRONTIER = {
       },
       {
         rank: 8,
+        model: "Qwen-Image-3.5",
+        creator: "Alibaba",
+        score: 1190,
+        elo: 1190,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "alibaba.qwenImage3p5.textToImage",
+            pricingKey: "alibaba/qwen-image-3.5/text-to-image",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.qwenImage3p5.textToImage",
+            pricingKey: "alibaba/qwen-image-3.5/text-to-image",
+          },
+        ],
+      },
+      {
+        rank: 9,
         model: "Muse Image 2",
         creator: "Meta",
         score: 1186,
@@ -519,7 +538,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
         score: 1185,
@@ -538,32 +557,12 @@ export const FRONTIER = {
           },
         ],
       },
-      {
-        rank: 10,
-        model: "FLUX 3.1 Image (Quality)",
-        creator: "Black Forest Labs",
-        score: 1183,
-        elo: 1183,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "blackforestlabs.flux3p1.textToImage",
-            pricingKey: "blackforestlabs/flux-3.1/text-to-image",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
-            pricingKey: "black-forest-labs/flux-3.1-image/text-to-image",
-            note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
-          },
-        ],
-      },
     ],
   },
   i2i: {
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-28",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     metric: {
@@ -576,8 +575,8 @@ export const FRONTIER = {
         rank: 1,
         model: "MAI-Image-2.7",
         creator: "Microsoft AI",
-        score: 1220,
-        elo: 1220,
+        score: 1219,
+        elo: 1219,
         endpoints: [
           {
             provider: "fal",
@@ -600,8 +599,8 @@ export const FRONTIER = {
         rank: 2,
         model: "GPT Image 2.6 Sunburst (max)",
         creator: "OpenAI",
-        score: 1214,
-        elo: 1214,
+        score: 1215,
+        elo: 1215,
         endpoints: [
           {
             provider: "fal",
@@ -637,6 +636,45 @@ export const FRONTIER = {
       },
       {
         rank: 3,
+        model: "GPT Image 2.5 Sunburst (max)",
+        creator: "OpenAI",
+        score: 1207,
+        elo: 1207,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "openai.gptImage2p5.sunburst.edit",
+            pricingKey: "openai/gpt-image-2.5/sunburst/edit",
+          },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "gpt-image-2-5-sunburst-image-to-image",
+          },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "GPT-Image-2.5-Sunburst",
+          },
+          {
+            provider: "openai",
+            dotPath: "v1.images.edits",
+            modelId: "gpt-image-2.5-sunburst",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.openai.gptImage2p5Sunburst.edit",
+            pricingKey: "openai/gpt-image-2.5-sunburst/edit",
+          },
+          {
+            provider: "nunchux",
+            dotPath: "v2.openai.images.edits",
+            modelId: "gpt-image-2.5-sunburst",
+          },
+        ],
+      },
+      {
+        rank: 4,
         model: "GPT Image 2.6 Flare (max)",
         creator: "OpenAI",
         score: 1207,
@@ -675,50 +713,30 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
-        model: "GPT Image 2.5 Sunburst (max)",
-        creator: "OpenAI",
-        score: 1206,
-        elo: 1206,
+        rank: 5,
+        model: "Qwen-Image-3.5",
+        creator: "Alibaba",
+        score: 1196,
+        elo: 1196,
         endpoints: [
           {
             provider: "fal",
-            dotPath: "openai.gptImage2p5.sunburst.edit",
-            pricingKey: "openai/gpt-image-2.5/sunburst/edit",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "gpt-image-2-5-sunburst-image-to-image",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "GPT-Image-2.5-Sunburst",
-          },
-          {
-            provider: "openai",
-            dotPath: "v1.images.edits",
-            modelId: "gpt-image-2.5-sunburst",
+            dotPath: "alibaba.qwenImage3p5.edit",
+            pricingKey: "alibaba/qwen-image-3.5/edit",
           },
           {
             provider: "wavespeed",
-            dotPath: "api.v3.openai.gptImage2p5Sunburst.edit",
-            pricingKey: "openai/gpt-image-2.5-sunburst/edit",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v2.openai.images.edits",
-            modelId: "gpt-image-2.5-sunburst",
+            dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+            pricingKey: "alibaba/qwen-image-3.5/edit",
           },
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "GPT Image 2.5 Flare (max)",
         creator: "OpenAI",
-        score: 1190,
-        elo: 1190,
+        score: 1191,
+        elo: 1191,
         endpoints: [
           {
             provider: "fal",
@@ -753,11 +771,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Nano Banana 3",
         creator: "Google",
-        score: 1189,
-        elo: 1189,
+        score: 1190,
+        elo: 1190,
         endpoints: [
           {
             provider: "fal",
@@ -793,11 +811,35 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
-        model: "Kling Image 4.0",
-        creator: "KlingAI",
+        rank: 8,
+        model: "MAI-Image-2.7-Flash",
+        creator: "Microsoft AI",
         score: 1181,
         elo: 1181,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "microsoft.maiImage2p7.flash.edit",
+            pricingKey: "microsoft/mai-image-2.7/flash/edit",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.microsoft.maiImage2p7Flash.edit",
+            pricingKey: "microsoft/mai-image-2.7-flash/edit",
+          },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "MAI-Image-2.7-Flash",
+          },
+        ],
+      },
+      {
+        rank: 9,
+        model: "Kling Image 4.0",
+        creator: "KlingAI",
+        score: 1180,
+        elo: 1180,
         endpoints: [
           {
             provider: "fal",
@@ -834,31 +876,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
-        model: "MAI-Image-2.7-Flash",
-        creator: "Microsoft AI",
-        score: 1180,
-        elo: 1180,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "microsoft.maiImage2p7.flash.edit",
-            pricingKey: "microsoft/mai-image-2.7/flash/edit",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.microsoft.maiImage2p7Flash.edit",
-            pricingKey: "microsoft/mai-image-2.7-flash/edit",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "MAI-Image-2.7-Flash",
-          },
-        ],
-      },
-      {
-        rank: 9,
+        rank: 10,
         model: "FLUX 3.1 Image (Quality)",
         creator: "Black Forest Labs",
         score: 1167,
@@ -877,32 +895,12 @@ export const FRONTIER = {
           },
         ],
       },
-      {
-        rank: 10,
-        model: "FLUX 3.1 Image (Fast)",
-        creator: "Black Forest Labs",
-        score: 1163,
-        elo: 1163,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "blackforestlabs.flux3p1.fast.editImage",
-            pricingKey: "blackforestlabs/flux-3.1/fast/edit-image",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.blackForestLabs.flux3p1Image.edit",
-            pricingKey: "black-forest-labs/flux-3.1-image/edit",
-            note: 'WaveSpeed serves Quality and Fast on one endpoint. Pass mode="fast" for Fast; omitting mode selects Quality.',
-          },
-        ],
-      },
     ],
   },
   t2v: {
     leaderboardId: "AA-Video-T2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-30",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     metric: {
       key: "elo",
@@ -914,8 +912,8 @@ export const FRONTIER = {
         rank: 1,
         model: "Kling 4.5 Preview",
         creator: "KlingAI",
-        score: 1269,
-        elo: 1269,
+        score: 1270,
+        elo: 1270,
         endpoints: [
           {
             provider: "fal",
@@ -965,8 +963,8 @@ export const FRONTIER = {
         rank: 3,
         model: "Dreamina Seedance 2.6",
         creator: "ByteDance Seed",
-        score: 1238,
-        elo: 1238,
+        score: 1236,
+        elo: 1236,
         endpoints: [
           {
             provider: "fal",
@@ -999,8 +997,8 @@ export const FRONTIER = {
         rank: 4,
         model: "PixVerse V7",
         creator: "PixVerse",
-        score: 1208,
-        elo: 1208,
+        score: 1207,
+        elo: 1207,
         endpoints: [
           {
             provider: "kie",
@@ -1024,8 +1022,8 @@ export const FRONTIER = {
         rank: 5,
         model: "HappyWan",
         creator: "Alibaba",
-        score: 1197,
-        elo: 1197,
+        score: 1195,
+        elo: 1195,
         endpoints: [
           {
             provider: "kie",
@@ -1090,8 +1088,8 @@ export const FRONTIER = {
         rank: 6,
         model: "Agnes Video 3.0 Preview",
         creator: "Sapiens AI",
-        score: 1174,
-        elo: 1174,
+        score: 1175,
+        elo: 1175,
         endpoints: [
           {
             provider: "agnes",
@@ -1104,16 +1102,16 @@ export const FRONTIER = {
         rank: 7,
         model: "Utopai X",
         creator: "Utopai Studios",
-        score: 1172,
-        elo: 1172,
+        score: 1173,
+        elo: 1173,
         endpoints: [],
       },
       {
         rank: 8,
         model: "Wan 3.0",
         creator: "Alibaba",
-        score: 1168,
-        elo: 1168,
+        score: 1169,
+        elo: 1169,
         endpoints: [
           {
             provider: "fal",
@@ -1177,8 +1175,8 @@ export const FRONTIER = {
         rank: 9,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
-        score: 1162,
-        elo: 1162,
+        score: 1161,
+        elo: 1161,
         endpoints: [
           {
             provider: "fal",
@@ -1235,8 +1233,8 @@ export const FRONTIER = {
         rank: 10,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
-        score: 1157,
-        elo: 1157,
+        score: 1155,
+        elo: 1155,
         endpoints: [
           {
             provider: "machgen",
@@ -1937,7 +1935,7 @@ export const FRONTIER = {
   r2v: {
     leaderboardId: "",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-30",
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
     metric: {
@@ -1950,8 +1948,8 @@ export const FRONTIER = {
         rank: 1,
         model: "Kling 4.5 Preview",
         creator: "KlingAI",
-        score: 1269,
-        elo: 1269,
+        score: 1270,
+        elo: 1270,
         endpoints: [
           {
             provider: "fal",
@@ -1996,8 +1994,8 @@ export const FRONTIER = {
         rank: 3,
         model: "Dreamina Seedance 2.6",
         creator: "ByteDance Seed",
-        score: 1238,
-        elo: 1238,
+        score: 1236,
+        elo: 1236,
         endpoints: [
           {
             provider: "fal",
@@ -2030,8 +2028,8 @@ export const FRONTIER = {
         rank: 4,
         model: "PixVerse V7",
         creator: "PixVerse",
-        score: 1208,
-        elo: 1208,
+        score: 1207,
+        elo: 1207,
         endpoints: [
           {
             provider: "kie",
@@ -2055,8 +2053,8 @@ export const FRONTIER = {
         rank: 5,
         model: "HappyWan",
         creator: "Alibaba",
-        score: 1197,
-        elo: 1197,
+        score: 1195,
+        elo: 1195,
         endpoints: [
           {
             provider: "kie",
@@ -2121,8 +2119,8 @@ export const FRONTIER = {
         rank: 6,
         model: "Wan 3.0",
         creator: "Alibaba",
-        score: 1168,
-        elo: 1168,
+        score: 1169,
+        elo: 1169,
         endpoints: [
           {
             provider: "fal",
@@ -2186,8 +2184,8 @@ export const FRONTIER = {
         rank: 7,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
-        score: 1162,
-        elo: 1162,
+        score: 1161,
+        elo: 1161,
         endpoints: [
           {
             provider: "fal",
@@ -2288,22 +2286,6 @@ export const FRONTIER = {
       },
       {
         rank: 9,
-        model: "Hyperflow H3",
-        creator: "Video Rebirth",
-        score: 1157,
-        elo: 1157,
-        endpoints: [
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "MiniMax-H3-Turbo",
-            adapter: "hyperflow",
-            note: "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference.",
-          },
-        ],
-      },
-      {
-        rank: 10,
         model: "MAGI-2",
         creator: "Sand.ai",
         score: 1156,
@@ -2326,12 +2308,28 @@ export const FRONTIER = {
           },
         ],
       },
+      {
+        rank: 10,
+        model: "Hyperflow H3",
+        creator: "Video Rebirth",
+        score: 1155,
+        elo: 1155,
+        endpoints: [
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "MiniMax-H3-Turbo",
+            adapter: "hyperflow",
+            note: "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference.",
+          },
+        ],
+      },
     ],
   },
   stt: {
     leaderboardId: "AA-WER v2.2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-text/non-streaming",
-    capturedOn: "2026-12-25",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks non-streaming speech-to-text models by word error rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets; lower is better.",
     metric: {
@@ -2343,13 +2341,27 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Qwen-Audio-4-ASR",
+        creator: "Alibaba",
+        score: 1.58,
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.multimodalGeneration.generation",
+            modelId: "qwen-audio-4-asr",
+            note: "Send one file as the input_audio part of the last user message (public URL or Base64 data URI, up to 5 minutes) and name its type in parameters.format. The transcript is in the top-level text, not under output. Pass usage.duration as costHints.durationSeconds. The price shown is International (Singapore) and Germany (Frankfurt), $0.00003/s; China (Beijing), the default host, lists $0.000028/s.",
+          },
+        ],
+      },
+      {
+        rank: 2,
         model: "Seed ASR 2.5",
         creator: "ByteDance Seed",
         score: 1.59,
         endpoints: [],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Fun-Realtime-ASR-preview",
         creator: "Alibaba",
         score: 1.67,
@@ -2364,7 +2376,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "Scribe v3",
         creator: "ElevenLabs",
         score: 1.87,
@@ -2382,28 +2394,28 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "MAI-Transcribe-2.5",
         creator: "Microsoft AI",
         score: 1.88,
         endpoints: [],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Xing Audio ASR",
         creator: "China Telecom AI",
         score: 1.93,
         endpoints: [],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Mistral Voxtral Small Transcribe 3.1",
         creator: "Mistral",
         score: 1.96,
         endpoints: [],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "MAI-Transcribe-2",
         creator: "Microsoft AI",
         score: 1.97,
@@ -2416,36 +2428,18 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Zoom Scribe V2.1 Pro",
         creator: "Zoom",
         score: 1.98,
         endpoints: [],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "Mistral Voxtral Mini Transcribe 3.1",
         creator: "Mistral",
         score: 1.98,
         endpoints: [],
-      },
-      {
-        rank: 10,
-        model: "Scribe v2",
-        creator: "ElevenLabs",
-        score: 2.11,
-        endpoints: [
-          {
-            provider: "elevenlabs",
-            dotPath: "v1.speechToText",
-            modelId: "scribe_v2",
-          },
-          {
-            provider: "fal",
-            dotPath: "falAi.elevenlabs.speechToText.scribeV2",
-            pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
-          },
-        ],
       },
     ],
   },
@@ -2467,7 +2461,15 @@ export const FRONTIER = {
         model: "Qwen-Audio-4-ASR-Streaming-Preview",
         creator: "Alibaba Cloud",
         score: 1.87,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "apiWs.v1.inference",
+            modelId: "qwen-audio-4-asr-streaming",
+            transport: "websocket",
+            note: 'Open alibaba.ws.apiWs.v1.inference (or connectAlibabaInference from @apicity/alibaba/realtime) on the server. For the board’s Preview entry, send run-task with the GA model ID "qwen-audio-4-asr-streaming". Wait for task-started, stream binary audio via sendAudio, then send finish-task. Read payload.output.sentence.text on result-generated. Pass the final task-finished payload.usage.duration once as costHints.durationSeconds. Only audio is billed, at $0.000035/s in Beijing or $0.00005/s in Singapore. The CLI describes the WebSocket session.',
+          },
+        ],
       },
       {
         rank: 2,
@@ -2581,7 +2583,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-28",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2592,10 +2594,31 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Qwen-Audio-4-TTS",
+        creator: "Alibaba",
+        score: 1370,
+        elo: 1370,
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+            modelId: "qwen-audio-4-tts",
+            note: "Pass a qwen-audio-4-tts system voice (e.g. longanhuan_v4) as input.voice; the response returns an audio URL valid for 24 hours. Price is the International (Singapore) list rate ($0.2 per 10,000 characters, a Chinese character counting as 2); China (Beijing) lists $0.197866 per 10,000 characters.",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.qwenAudio4.tts",
+            pricingKey: "alibaba/qwen-audio-4/tts",
+            note: "On WaveSpeed, choose one of 33 presets or omit voice for longanlingxin_v4. Each Han character counts twice toward the price and the 20,000-character limit.",
+          },
+        ],
+      },
+      {
+        rank: 2,
         model: "Qwen-Audio-3.1-TTS-Plus",
         creator: "Alibaba",
-        score: 1367,
-        elo: 1367,
+        score: 1366,
+        elo: 1366,
         endpoints: [
           {
             provider: "alibaba",
@@ -2611,19 +2634,19 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Mistral Voxtral 3.1 TTS",
         creator: "Mistral",
-        score: 1349,
-        elo: 1349,
+        score: 1346,
+        elo: 1346,
         endpoints: [],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "Fish Audio S3 Pro",
         creator: "Fish Audio",
-        score: 1346,
-        elo: 1346,
+        score: 1345,
+        elo: 1345,
         endpoints: [
           {
             provider: "machgen",
@@ -2634,11 +2657,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Eleven v4 Turbo",
         creator: "ElevenLabs",
-        score: 1345,
-        elo: 1345,
+        score: 1344,
+        elo: 1344,
         endpoints: [
           {
             provider: "fal",
@@ -2663,11 +2686,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Eleven v4",
         creator: "ElevenLabs",
-        score: 1344,
-        elo: 1344,
+        score: 1343,
+        elo: 1343,
         endpoints: [
           {
             provider: "fal",
@@ -2698,43 +2721,35 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Gradium TTS",
         creator: "Gradium",
-        score: 1325,
-        elo: 1325,
-        endpoints: [],
-      },
-      {
-        rank: 7,
-        model: "StepAudio 3 TTS",
-        creator: "StepFun",
-        score: 1311,
-        elo: 1311,
+        score: 1324,
+        elo: 1324,
         endpoints: [],
       },
       {
         rank: 8,
-        model: "MOSS-TTS-2.0-Pro-Preview",
-        creator: "MOSS AI",
-        score: 1310,
-        elo: 1310,
+        model: "StepAudio 3 TTS",
+        creator: "StepFun",
+        score: 1309,
+        elo: 1309,
         endpoints: [],
       },
       {
         rank: 9,
-        model: "Lightning V3.1 Pro (Oct 2026)",
-        creator: "Smallest.ai",
-        score: 1303,
-        elo: 1303,
+        model: "MOSS-TTS-2.0-Pro-Preview",
+        creator: "MOSS AI",
+        score: 1309,
+        elo: 1309,
         endpoints: [],
       },
       {
         rank: 10,
-        model: "Simba 3.5",
-        creator: "SpeechifyAI",
-        score: 1302,
-        elo: 1302,
+        model: "Lightning V3.1 Pro (Oct 2026)",
+        creator: "Smallest.ai",
+        score: 1300,
+        elo: 1300,
         endpoints: [],
       },
     ],
@@ -2743,7 +2758,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-26",
+    capturedOn: "2026-12-29",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2754,11 +2769,18 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
-        model: "QwenAudio4-TTS-Preview",
+        model: "Qwen-Audio-4-TTS",
         creator: "Alibaba",
-        score: 1265,
-        elo: 1265,
-        endpoints: [],
+        score: 1274,
+        elo: 1274,
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+            modelId: "qwen-audio-4-tts",
+            note: "Two-step cloning: create a voice with api.v1.services.audio.tts.customization (model voice-enrollment, action create_voice, target_model qwen-audio-4-tts, a 10-20 s reference recording as audio; free), poll query_voice until status is OK, then pass its voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Set input.speech_mode to similarity to stay closest to the reference recording. Price is the International (Singapore) list rate ($0.2 per 10,000 characters); China (Beijing) lists $0.197866.",
+          },
+        ],
       },
       {
         rank: 2,
@@ -2877,7 +2899,7 @@ export const FRONTIER = {
   s2s: {
     leaderboardId: "AA-Speech-to-Speech Index v2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-speech",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-31",
     methodology:
       "Ranks real-time speech-to-speech models on the Artificial Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.",
     metric: {
@@ -2909,6 +2931,13 @@ export const FRONTIER = {
       },
       {
         rank: 4,
+        model: "Qwen Audio 4 Live (alpha)",
+        creator: "Alibaba Cloud",
+        score: 88.9,
+        endpoints: [],
+      },
+      {
+        rank: 5,
         model: "GPT-Live-1.2 (Astra, high)",
         creator: "OpenAI",
         score: 88.3,
@@ -2923,14 +2952,14 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Muse Realtime Voice",
         creator: "Meta",
         score: 86.6,
         endpoints: [],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Grok Voice 3.0",
         creator: "SpaceXAI",
         score: 85.5,
@@ -2951,14 +2980,14 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "Realtime1-Mini",
         creator: "Fish Audio",
         score: 84.9,
         endpoints: [],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Eleven Realtime v1 Max",
         creator: "ElevenLabs",
         score: 80.2,
@@ -2969,21 +2998,6 @@ export const FRONTIER = {
             modelId: "eleven_realtime_v1_max",
             transport: "websocket",
             note: 'Mints an ephemeral client secret for Realtime WebSocket sessions (session.model "eleven_realtime_v1_max"); connect to wss://api.elevenlabs.io/v1/convai/realtime with connectElevenLabsRealtime from @apicity/elevenlabs/realtime.',
-          },
-        ],
-      },
-      {
-        rank: 9,
-        model: "Qwen Audio 3.0 Realtime Plus",
-        creator: "Alibaba Cloud",
-        score: 75.5,
-        endpoints: [
-          {
-            provider: "alibaba",
-            dotPath: "apiWs.v1.realtime",
-            modelId: "qwen-audio-3.0-realtime-plus",
-            transport: "websocket",
-            note: 'WebSocket-only: open the session with connectAlibabaRealtime from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.realtime) with params { model: "qwen-audio-3.0-realtime-plus" } (the socket\'s model query parameter), wait for session.created, send session.update (voice, instructions; turn_detection null for push-to-talk), stream 16 kHz mono PCM with sendAudio (input_audio_buffer.append), then input_audio_buffer.commit and response.create; the reply arrives as 24 kHz PCM in response.audio.delta until response.done, and the CLI describes this row and does not open sessions. Billed per token, priced at the China (Beijing) rates on the default host: $0.688/1M text and $5.501/1M audio input; $5.501/1M text and $20.628/1M audio output (International lists $0.80, $6.40, $6.40 and $24.00), stated in response.done usage.',
           },
         ],
       },
@@ -3013,6 +3027,12 @@ export const FRONTIER = {
             dotPath: "mureka.v9p6.generate.song",
             pricingKey: "mureka/v9.6/generate/song",
             note: "Dedicated Mureka 9.6 vocal song route; supply lyrics ($0.15/song) or prompt only ($0.50/song); num_outputs 1-3 billed per song.",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.murekaAi.murekaV9p6.generateSong",
+            pricingKey: "mureka-ai/mureka-v9.6/generate-song",
+            note: "Lyrics-based song generation; set duration (120-300 seconds) for a target length; one song per request at a flat price.",
           },
         ],
       },
@@ -3225,6 +3245,12 @@ export const FRONTIER = {
             pricingKey: "mureka/v9.6/generate/instrumental",
             note: "Dedicated Mureka 9.6 instrumental route; supply prompt or instrumental_id; flat $0.15 per track (num_outputs 1-3).",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.murekaAi.murekaV9p6.generateBgm",
+            pricingKey: "mureka-ai/mureka-v9.6/generate-bgm",
+            note: "Background music without vocals; set duration (120-300 seconds) for a target length; one track per request at a flat price.",
+          },
         ],
       },
       {
@@ -3354,6 +3380,12 @@ export const FRONTIER = {
         score: 1070,
         elo: 1070,
         endpoints: [
+          {
+            provider: "fal",
+            dotPath: "google.lyria4",
+            pricingKey: "google/lyria-4",
+            note: "No instrumental switch: write 'Instrumental only, no vocals' in the prompt (1-5,000 characters); mp3 or wav output. One track per run at a flat price.",
+          },
           {
             provider: "wavespeed",
             dotPath: "api.v3.google.lyria4.music",

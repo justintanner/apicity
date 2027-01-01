@@ -1,6 +1,6 @@
 [
 {"at":130,"billing":{"kind":"unpriced","reason":"No reviewed billing record for this endpoint"},"rows":[[null,null]]},
-{"at":1157,"billing":{"kind":"subscription","unit":"tokens","reason":"Kimi Code plan: flat and quota-limited, zero marginal USD. List rates are for comparison, and the plan's model ids (k3-256k, k2p5) do not match the platform's","source":{"url":"https://www.kimi.com/code/docs/","asOf":"2026-11-04"}},"rows":[["POST","coding.v1.chat.completions"],["POST","coding.v1.messages"]]},
-{"at":1159,"billing":{"kind":"free","reason":"Token count or model list; no charge","source":{"url":"https://www.kimi.com/code/docs/","asOf":"2026-11-04"}},"rows":[["POST","coding.v1.countTokens"],["GET","coding.v1.models"]]},
-{"at":1161,"billing":{"kind":"subscription","unit":"tokens","reason":"Kimi Code plan: flat and quota-limited, zero marginal USD","source":{"url":"https://www.kimi.com/code/docs/","asOf":"2026-11-04"}},"rows":[["POST","coding.v1.embeddings"]]}
+{"at":1160,"billing":{"kind":"subscription","unit":"tokens","reason":"Kimi Code plan: flat and quota-limited, zero marginal USD. List rates are for comparison, and the plan's model ids (k3-256k, k2p5) do not match the platform's","source":{"url":"https://www.kimi.com/code/docs/","asOf":"2026-11-04"}},"rows":[["POST","coding.v1.chat.completions"],["POST","coding.v1.messages"]]},
+{"at":1162,"billing":{"kind":"free","reason":"Token count or model list; no charge","source":{"url":"https://www.kimi.com/code/docs/","asOf":"2026-11-04"}},"rows":[["POST","coding.v1.countTokens"],["GET","coding.v1.models"]]},
+{"at":1164,"billing":{"kind":"subscription","unit":"tokens","reason":"Kimi Code plan: flat and quota-limited, zero marginal USD","source":{"url":"https://www.kimi.com/code/docs/","asOf":"2026-11-04"}},"rows":[["POST","coding.v1.embeddings"]]}
 ]

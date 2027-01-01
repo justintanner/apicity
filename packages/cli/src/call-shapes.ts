@@ -1027,6 +1027,15 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     derived: [],
     body: "none",
   },
+  "alibaba\tWS\tapiWs.v1.live": {
+    provider: "alibaba",
+    method: "WS",
+    dotPath: "apiWs.v1.live",
+    positional: [],
+    fields: [],
+    injected: [],
+    derived: ["WorkspaceId"],
+  },
   "binance\tGET\tapi.v3.ping": {
     provider: "binance",
     method: "GET",

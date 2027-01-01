@@ -44,14 +44,14 @@ interface PricebookRow {
   uses_adapter?: boolean | null;
   task_type?: string | null;
 }
-// MiniMax-H3-MultiMax, the API's MiniMax-H3-Turbo, re-read once the
-// 2026-10-25 snapshot's promotion had ended.
-const turboPricebook = JSON.parse(
-  readFileSync(
-    "tests/fixtures/machgen-evidence/machgen-turbo-pricebook-2026-11-01.json",
-    "utf8"
-  )
-) as { readAt: string; prices: PricebookRow[] };
+// Dated reads of MiniMax-H3-MultiMax, the API's MiniMax-H3-Turbo.
+const turboPricebook = (asOf: string) =>
+  JSON.parse(
+    readFileSync(
+      `tests/fixtures/machgen-evidence/machgen-turbo-pricebook-${asOf}.json`,
+      "utf8"
+    )
+  ) as { readAt: string; prices: PricebookRow[] };
 const turboRow = (
   prices: PricebookRow[],
   height: number | null,
@@ -70,7 +70,7 @@ const pricebookAsOf: Record<string, string> = {
   "Seedance-2.5": "2026-11-25",
   "Seedance-2.0": "2026-10-29",
   "MiniMax-H3": "2026-12-17",
-  "MiniMax-H3-Turbo": "2026-11-19",
+  "MiniMax-H3-Turbo": "2027-01-01",
   "Gemini-Omni-1.2-Flash": "2026-11-30",
   "Seedance-2.5-Flash": "2026-11-25",
   "Kling-v4": "2026-12-17",
@@ -399,25 +399,43 @@ describe("MachGen pricing", () => {
     expect(upscale.breakdown).not.toHaveProperty("extraUsd");
   });
 
-  it("keeps the 2026-11-19 MiniMax-H3-Turbo re-read on the same promotion", () => {
-    const again = JSON.parse(
-      readFileSync(
-        "tests/fixtures/machgen-evidence/machgen-turbo-pricebook-2026-11-19.json",
-        "utf8"
-      )
-    ) as { asOf: string; prices: PricebookRow[] };
-    expect(again.asOf).toBe("2026-11-19");
+  it("prices MiniMax-H3-Turbo at its list rate once its second promotion ended", () => {
+    const now = turboPricebook("2027-01-01");
     for (const height of [480, 768]) {
       for (const video of [false, true]) {
-        const row = turboRow(again.prices, height, video);
-        const prior = turboRow(turboPricebook.prices, height, video);
-        expect(row.unit_price_micros).toBe(20000);
-        expect(row.discounted_unit_price_micros).toBe(
-          prior.discounted_unit_price_micros
+        const label = `${height}p video=${video}`;
+        const row = turboRow(now.prices, height, video);
+        for (const asOf of ["2026-11-01", "2026-11-19"]) {
+          const promo = turboRow(turboPricebook(asOf).prices, height, video);
+          expect(promo.unit_price_micros, label).toBe(row.unit_price_micros);
+          expect(promo.discounted_unit_price_micros, label).toBe(15000);
+          expect(Date.parse(now.readAt), label).toBeGreaterThan(
+            Date.parse(promo.discount_ends_at!)
+          );
+        }
+        expect(row, label).toMatchObject({
+          unit_price_micros: 20000,
+          discount_percent: 0,
+          discounted_unit_price_micros: null,
+          discount_ends_at: null,
+          generation_credit_percent: 0,
+          uses_adapter: null,
+        });
+        // 4 s out, plus the 4 s read from a reference video.
+        const result = estimate(
+          {
+            model: "MiniMax-H3-Turbo",
+            task_type: video ? "R2V" : "T2V",
+            video_config: { height, duration_secs: 4 },
+            ...(video && { src_video_urls: ["https://example.com/clip.mp4"] }),
+          },
+          video ? { inputDurationSeconds: 4 } : undefined
         );
-        expect(row.discount_ends_at).toBe("2027-01-01T07:59:00+00:00");
-        expect(row.generation_credit_percent).toBe(0);
-        expect(row.uses_adapter).toBeNull();
+        expect(result.warnings, label).toEqual([]);
+        expect(Math.round(result.usd * 1e6), label).toBe(
+          (video ? 8 : 4) * row.unit_price_micros
+        );
+        expect(result.rateAsOf, label).toBe("2027-01-01");
       }
     }
   });

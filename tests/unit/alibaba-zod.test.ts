@@ -8,6 +8,8 @@ import {
   AlibabaChatRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaInferenceContinueTaskRequestSchema,
+  AlibabaLiveParamsSchema,
+  AlibabaLiveSessionUpdateEventSchema,
   AlibabaQwenAsrStreamingModelSchema,
   AlibabaQwenAsrStreamingParametersSchema,
   AlibabaVideoSynthesisModelSchema,
@@ -1976,5 +1978,140 @@ describe("Qwen Audio 4 streaming speech recognition", () => {
         }).success
       ).toBe(turns === context);
     }
+  });
+});
+
+describe("Qwen-Audio-Live session", () => {
+  const issuesOf = (
+    session: Record<string, unknown>,
+    event: Record<string, unknown> = {}
+  ) => {
+    const parsed = AlibabaLiveSessionUpdateEventSchema.safeParse({
+      type: "session.update",
+      event_id: "evt_update",
+      session: { delegation: { type: "none" }, ...session },
+      ...event,
+    });
+    return parsed.success
+      ? []
+      : parsed.error.issues.map((issue) => issue.path.join("."));
+  };
+
+  it("lists qwen-audio-4-live, accepts later Live ids and refuses the other Qwen-Audio families", () => {
+    const accepts = (model: string) =>
+      AlibabaLiveParamsSchema.safeParse({ model }).success;
+    for (const model of [
+      "qwen-audio-4-live",
+      "qwen-audio-4.1-live",
+      "qwen-audio-5-live-flash",
+      "qwen-audio-10-live-2027-06-01",
+    ]) {
+      expect(accepts(model)).toBe(true);
+    }
+    for (const model of [
+      // Shares the socket, with other session fields.
+      "qwen-audio-3.1-live",
+      "qwen-audio-3.0-realtime-plus",
+      "qwen-audio-4-asr",
+      "qwen-audio-4-lives",
+      "alpha",
+      "",
+    ]) {
+      expect(accepts(model)).toBe(false);
+    }
+    expect(JSON.stringify(zodToJsonSchema(AlibabaLiveParamsSchema))).toContain(
+      "qwen-audio-4-live"
+    );
+  });
+
+  it("requires an event_id of up to 128 characters and a delegation type", () => {
+    expect(issuesOf({})).toEqual([]);
+    expect(issuesOf({}, { event_id: "e".repeat(128) })).toEqual([]);
+    for (const event_id of [undefined, "", "e".repeat(129)]) {
+      expect(issuesOf({}, { event_id })).toEqual(["event_id"]);
+    }
+    expect(issuesOf({ delegation: undefined })).toEqual(["session.delegation"]);
+    expect(issuesOf({ delegation: { type: "responses" } })).toEqual([
+      "session.delegation.responses",
+    ]);
+    expect(
+      issuesOf({
+        delegation: {
+          type: "responses",
+          responses: {
+            model: "qwen4-max",
+            tools: [
+              { type: "web_search", search_context_size: "low" },
+              { type: "function", name: "lookup_stock" },
+            ],
+          },
+        },
+      })
+    ).toEqual([]);
+  });
+
+  it("accepts a full first configuration and checks each documented bound", () => {
+    expect(
+      issuesOf({
+        model: "beta",
+        voice: "zhixia",
+        instructions: "",
+        modalities: ["audio", "text"],
+        input: [
+          {
+            type: "message",
+            role: "user",
+            content: [{ type: "input_text", text: "Hi" }],
+          },
+          {
+            type: "message",
+            role: "assistant",
+            content: [{ type: "output_text", text: "Hello" }],
+          },
+        ],
+        wake_policy: { type: "speech", vad_threshold: 0.5 },
+        idle_timeout_s: 10,
+        input_audio_format: "pcm",
+        output_audio_format: "pcm",
+        tools: [
+          {
+            type: "function",
+            name: "lookup_stock",
+            parameters: { type: "object", properties: {} },
+          },
+        ],
+      })
+    ).toEqual([]);
+    const message = (role: string, type: string, text: string) => ({
+      input: [{ type: "message", role, content: [{ type, text }] }],
+    });
+    for (const [session, path] of [
+      [{ model: "gamma" }, "session.model"],
+      [{ model: "alpha", voice: "zhixia" }, "session.voice"],
+      [{ idle_timeout_s: 10 }, "session.wake_policy"],
+      [{ wake_policy: {}, idle_timeout_s: 4 }, "session.idle_timeout_s"],
+      [{ wake_policy: {}, idle_timeout_s: 61 }, "session.idle_timeout_s"],
+      [
+        { wake_policy: { vad_threshold: 1.1 } },
+        "session.wake_policy.vad_threshold",
+      ],
+      [message("user", "output_text", "Hi"), "session.input.0.content.0.type"],
+      [message("user", "input_text", " "), "session.input.0.content.0.text"],
+      [
+        {
+          input: Array.from(
+            { length: 129 },
+            () => message("user", "input_text", "Hi").input[0]
+          ),
+        },
+        "session.input",
+      ],
+      [{ transport: { type: "rtc" } }, "session.transport.sdp"],
+    ] as const) {
+      expect(issuesOf(session)).toEqual([path]);
+    }
+    // The alpha version takes a cloned voice, and the default is beta.
+    expect(issuesOf({ model: "alpha", voice: "my-cloned-voice" })).toEqual([]);
+    expect(issuesOf({ voice: "nanchuan" })).toEqual([]);
   });
 });

@@ -2772,3 +2772,219 @@ export type AlibabaRealtimeSessionConfig = z.infer<
 export type AlibabaRealtimeSessionUpdateEvent = z.infer<
   typeof AlibabaRealtimeSessionUpdateEventSchema
 >;
+
+// ---------------------------------------------------------------------------
+// Qwen-Audio-Live WebSocket:
+// wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/live
+// Full-duplex voice chat (session.* JSON events), workspace hosts only
+// ---------------------------------------------------------------------------
+
+// The socket takes the service model in its `model` query parameter. Ids ship
+// on DashScope's own cadence, so the id stays open to the family grammar from
+// version 4 on. qwen-audio-3.1-live shares the socket but requires other
+// session fields, and does not match.
+export const AlibabaQwenAudioLiveModelAliasSchema = z
+  .string()
+  .regex(
+    /^qwen-audio-(?:[4-9]|[1-9]\d+)(?:\.\d+)?-live(?:-[a-z0-9]+)*$/,
+    "Expected qwen-audio-4-live or a later Qwen-Audio-Live id"
+  );
+
+export const AlibabaQwenAudioLiveModelSchema = z
+  .enum(["qwen-audio-4-live"])
+  .or(AlibabaQwenAudioLiveModelAliasSchema);
+
+// The connection parameters: the URL query of the socket.
+export const AlibabaLiveParamsSchema = z.object({
+  model: AlibabaQwenAudioLiveModelSchema.describe(
+    "Qwen-Audio-Live model id, sent as the socket's `model` query parameter. The `alpha` or `beta` version is `session.model` in session.update."
+  ),
+});
+
+// The built-in voices, served on `session.model: "beta"` only.
+export const AlibabaLiveVoiceSchema = z.enum([
+  "zhixia",
+  "yunshu",
+  "xiaoman",
+  "wanfeng",
+  "qingyou",
+  "poxiao",
+  "maiya",
+  "wulong",
+  "xuesong",
+  "tinglan",
+  "xiyu",
+  "nanchuan",
+]);
+
+export const AlibabaLiveEventIdSchema = z.string().min(1).max(128);
+
+export const AlibabaLiveFunctionToolSchema = z.object({
+  type: z.literal("function"),
+  name: z.string().min(1),
+  description: z.string().optional(),
+  parameters: z.record(z.string(), z.unknown()).optional(),
+});
+
+const liveHistoryText = z
+  .string()
+  .regex(/\S/, "Expected at least one non-whitespace character");
+
+export const AlibabaLiveHistoryMessageSchema = z.discriminatedUnion("role", [
+  z.object({
+    type: z.literal("message"),
+    role: z.literal("user"),
+    content: z
+      .array(z.object({ type: z.literal("input_text"), text: liveHistoryText }))
+      .min(1),
+  }),
+  z.object({
+    type: z.literal("message"),
+    role: z.literal("assistant"),
+    content: z
+      .array(
+        z.object({ type: z.literal("output_text"), text: liveHistoryText })
+      )
+      .min(1),
+  }),
+]);
+
+// `responses` hands tasks to a backend Responses model, whose tokens bill
+// beside the session. Its tools follow the Responses API, so a tool of
+// another type passes through.
+export const AlibabaLiveDelegationSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("none") }),
+  z.object({ type: z.literal("client") }),
+  z.object({
+    type: z.literal("responses"),
+    responses: z.object({
+      model: z
+        .string()
+        .min(1)
+        .describe("Backend Responses model id, such as qwen4-max"),
+      instructions: z.string().optional(),
+      tools: z
+        .array(
+          z.union([
+            AlibabaLiveFunctionToolSchema,
+            z
+              .object({
+                type: z
+                  .string()
+                  .min(1)
+                  .refine((type) => type !== "function", {
+                    message: "A function tool requires a name",
+                  }),
+              })
+              .passthrough(),
+          ])
+        )
+        .optional(),
+    }),
+  }),
+]);
+
+export const AlibabaLiveTransportSchema = z.object({
+  type: z.enum(["websocket", "rtc", "aoq"]).optional(),
+  sdp: z.string().min(1).optional().describe("Offer SDP, required for rtc"),
+  aoq: z.object({ ws_audio: z.boolean().optional() }).optional(),
+});
+
+export const AlibabaLiveSessionConfigSchema = z
+  .object({
+    model: z
+      .enum(["beta", "alpha"])
+      .optional()
+      .describe("Version of qwen-audio-4-live; the default is beta"),
+    instructions: z.string().optional(),
+    modalities: z
+      .array(z.enum(["audio", "text"]))
+      .min(1)
+      .optional(),
+    voice: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "A built-in voice (beta only: zhixia, the default, yunshu, xiaoman, wanfeng, qingyou, poxiao, maiya, wulong, xuesong, tinglan, xiyu, nanchuan) or a cloned voice id"
+      ),
+    // input, wake_policy and idle_timeout_s: the first session.update only.
+    input: z.array(AlibabaLiveHistoryMessageSchema).max(128).optional(),
+    wake_policy: z
+      .object({
+        type: z.literal("speech").optional(),
+        vad_threshold: z.number().min(0).max(1).optional(),
+      })
+      .optional(),
+    idle_timeout_s: z
+      .number()
+      .int()
+      .min(5)
+      .max(60)
+      .optional()
+      .describe("Idle seconds before standby; requires wake_policy"),
+    // Input is 16 kHz 16-bit mono PCM, output 24 kHz 16-bit mono PCM.
+    input_audio_format: z.literal("pcm").optional(),
+    output_audio_format: z.literal("pcm").optional(),
+    tools: z.array(AlibabaLiveFunctionToolSchema).optional(),
+    delegation: AlibabaLiveDelegationSchema,
+    transport: AlibabaLiveTransportSchema.optional(),
+  })
+  .superRefine((session, ctx) => {
+    if (
+      session.idle_timeout_s !== undefined &&
+      session.wake_policy === undefined
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["wake_policy"],
+        message: "idle_timeout_s requires wake_policy",
+      });
+    }
+    if (
+      session.model === "alpha" &&
+      AlibabaLiveVoiceSchema.safeParse(session.voice).success
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["voice"],
+        message: "The built-in voices require session.model beta",
+      });
+    }
+    if (
+      session.transport?.type === "rtc" &&
+      session.transport.sdp === undefined
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["transport", "sdp"],
+        message: "The rtc transport requires an offer SDP",
+      });
+    }
+  });
+
+export const AlibabaLiveSessionUpdateEventSchema = z.object({
+  type: z.literal("session.update"),
+  event_id: AlibabaLiveEventIdSchema,
+  session: AlibabaLiveSessionConfigSchema,
+});
+
+export type AlibabaQwenAudioLiveModel = z.infer<
+  typeof AlibabaQwenAudioLiveModelSchema
+>;
+export type AlibabaLiveParams = z.infer<typeof AlibabaLiveParamsSchema>;
+export type AlibabaLiveVoice = z.infer<typeof AlibabaLiveVoiceSchema>;
+export type AlibabaLiveFunctionTool = z.infer<
+  typeof AlibabaLiveFunctionToolSchema
+>;
+export type AlibabaLiveHistoryMessage = z.infer<
+  typeof AlibabaLiveHistoryMessageSchema
+>;
+export type AlibabaLiveDelegation = z.infer<typeof AlibabaLiveDelegationSchema>;
+export type AlibabaLiveTransport = z.infer<typeof AlibabaLiveTransportSchema>;
+export type AlibabaLiveSessionConfig = z.infer<
+  typeof AlibabaLiveSessionConfigSchema
+>;
+export type AlibabaLiveSessionUpdateEvent = z.infer<
+  typeof AlibabaLiveSessionUpdateEventSchema
+>;

@@ -84,6 +84,7 @@ export const OP_ENV_POLICY = Object.freeze({
   GEMINI_API_KEY: credential(),
   ANTHROPIC_API_KEY: credential(),
   DASHSCOPE_API_KEY: credential(),
+  DASHSCOPE_WORKSPACE_ID: sensitiveMetadata(),
   ELEVENLABS_API_KEY: credential(),
   DROPBOX_OAUTH_TOKEN: credential(),
   MACHGEN_API_KEY: credential(),

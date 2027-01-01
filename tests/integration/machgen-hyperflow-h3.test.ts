@@ -3,11 +3,13 @@ import { computeEstimate } from "@apicity/cost";
 import { createMachGen, type MachGenGenerateRequest } from "@apicity/machgen";
 import { recordingExists, setupPolly, teardownPolly } from "../harness";
 
-// Public pricebook re-read 2026-11-19: MiniMax-H3-MultiMax (the
-// MiniMax-H3-Turbo wire id) is 15000 micros/s at 480p through
-// 2027-01-01T07:59Z. One second is the shortest accepted clip.
-// Recorded receipt the same day, task ad7a09cf: 15000 micros, credit 0.
-const QUOTE_MICROS = 15000;
+// Public pricebook re-read 2027-01-01: MiniMax-H3-MultiMax (the
+// MiniMax-H3-Turbo wire id) is 20000 micros/s at 480p, its list rate. One
+// second is the shortest accepted clip.
+// The 2026-11-19 receipt, task ad7a09cf, bills the promotion that ended on
+// 2027-01-01T07:59Z: 15000 micros, credit 0.
+const QUOTE_MICROS = 20000;
+const RECEIPT_MICROS = 15000;
 const FLOOR_MICROS = 10_000_000;
 // Stop before a call that could land under the floor even if the
 // receipt is several times the published 1 s quote.
@@ -77,7 +79,7 @@ describe("MachGen Hyperflow H3 adapter", () => {
       expect(status.task_output?.video).toMatch(/^https:\/\//);
       expect(billing.generation_credit_micros).toBe(0);
       expect(billing.net_cost_micros).toBe(billing.generation_cost_micros);
-      expect(billing.generation_cost_micros).toBe(QUOTE_MICROS);
+      expect(billing.generation_cost_micros).toBe(RECEIPT_MICROS);
       expect(before).toBeGreaterThan(billing.generation_cost_micros);
     } finally {
       await teardownPolly(ctx);

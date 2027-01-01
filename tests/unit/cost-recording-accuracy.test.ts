@@ -35,8 +35,10 @@ interface Allowed {
   reason: string;
 }
 
-const MINIMAX_PROMOTION =
-  "Promotion: 0.01/s when recorded. The pricebook today is 0.015/s to 2027-01-01, the table's";
+const MINIMAX_FIRST_PROMOTION =
+  "Promotion: billed 0.01/s on 2026-10-25, 50% off. The pricebook today is the 0.02/s list, the table's rate";
+const MINIMAX_SECOND_PROMOTION =
+  "Promotion: billed 0.015/s in November 2026, 25% off until 2027-01-01T07:59Z. The pricebook today is the 0.02/s list, the table's rate";
 const KLING_OMNI_CAPTURE =
   "Old capture (08-20), billed before KIE repriced Kling on 2026-11-05. The feed today prints the table's rate";
 const KLING_JUNE_CAPTURE =
@@ -127,23 +129,38 @@ const ALLOWED: readonly Allowed[] = [
   {
     recording: "machgen_3663587242/minimax-h3-turbo-i2v-end-frame_3059935473",
     model: "MiniMax-H3-Turbo",
-    reason: MINIMAX_PROMOTION,
+    reason: MINIMAX_FIRST_PROMOTION,
   },
   {
     recording:
       "machgen_3663587242/minimax-h3-turbo-i2v-lone-end-frame_566416708",
     model: "MiniMax-H3-Turbo",
-    reason: MINIMAX_PROMOTION,
+    reason: MINIMAX_FIRST_PROMOTION,
   },
   {
     recording: "machgen_3663587242/minimax-h3-turbo-i2v_2997309401",
     model: "MiniMax-H3-Turbo",
-    reason: MINIMAX_PROMOTION,
+    reason: MINIMAX_FIRST_PROMOTION,
   },
   {
     recording: "machgen_3663587242/minimax-h3-turbo-r2v_2672030892",
     model: "MiniMax-H3-Turbo",
-    reason: MINIMAX_PROMOTION,
+    reason: MINIMAX_FIRST_PROMOTION,
+  },
+  {
+    recording: "machgen_3663587242/minimax-h3-turbo-t2v-1s_3263242121",
+    model: "MiniMax-H3-Turbo",
+    reason: MINIMAX_SECOND_PROMOTION,
+  },
+  {
+    recording: "machgen_3663587242/hyperflow-h3-t2v_2673421028",
+    model: "MiniMax-H3-Turbo",
+    reason: MINIMAX_SECOND_PROMOTION,
+  },
+  {
+    recording: "machgen_3663587242/hyperflow-h3-charsheet-pratfall_335413760",
+    model: "MiniMax-H3-Turbo",
+    reason: MINIMAX_SECOND_PROMOTION,
   },
   {
     recording: "machgen_3663587242/seedance-2-5-i2v_2930448892",

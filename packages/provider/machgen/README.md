@@ -266,7 +266,7 @@ while (status.status === "PENDING" || status.status === "RUNNING") {
   status = await machgen.api.v0.tasks(task.task_id);
 }
 const bill = await machgen.api.v0.tasks.billing(task.task_id);
-console.log(bill.generation_cost_micros / 1e6); // 0.06
+console.log(bill.generation_cost_micros / 1e6); // 0.08
 ```
 
 ## API Reference

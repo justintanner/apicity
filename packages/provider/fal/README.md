@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-360 endpoints across 52 groups. Each method mirrors an upstream URL path.
+361 endpoints across 52 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -651,6 +651,23 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await fal.run.alibaba.qwenImage3p5.edit({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.alibaba.qwenImage3p5.textToImage</code></b></summary>
+
+<code>POST https://fal.run/alibaba/qwen-image-3.5/text-to-image</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api)
+
+```typescript
+const res = await fal.run.alibaba.qwenImage3p5.textToImage({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

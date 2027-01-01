@@ -344,6 +344,15 @@
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST alibaba.qwenImage3p5.textToImage": {
+    "source": "fal/alibaba-qwen-image-3-5-text-to-image",
+    "payload": {
+      "prompt": "A vertical 9:16 typographic technical sales poster on a #071… <truncated 1302 chars>",
+      "image_size": "portrait_16_9"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST alibaba.wan3p0.imageToVideo": {
     "source": "fal/wan3p0-image-to-video",
     "payload": {

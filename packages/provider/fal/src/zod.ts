@@ -2023,6 +2023,97 @@ export const FalAlibabaQwenImage3p5EditRequestSchema = z
   });
 
 // ---------------------------------------------------------------------------
+// Alibaba Qwen Image 3.5 text-to-image
+// ---------------------------------------------------------------------------
+
+// Pinned to the live queue OpenAPI read on 2026-12-31
+// (sha256 d9c0e3f49143e10ec4ed26fa802cb2c9ffd17bc3730962f5892667312e9a9e4a).
+// Field order follows x-fal-order-properties. The transparent vs jpeg rule
+// lives in superRefine so JSON Schema stays exact against the live OpenAPI.
+// Docs: https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+export const FalAlibabaQwenImage3p5TextToImageRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(5000)
+      .describe(
+        "Text prompt describing the desired image. Supports Chinese and English. Max 5000 characters."
+      ),
+    image_size: FalAlibabaQwenImage3p5ImageSizeSchema.nullable()
+      .default("square_hd")
+      .describe(
+        "The size of the generated image. Total pixels must be between 512x512 and 2048x2048, with an aspect ratio from 1:8 to 8:1. Set to `null` to let the model choose automatically."
+      ),
+    enable_prompt_expansion: z
+      .boolean()
+      .nullable()
+      .optional()
+      .describe(
+        "Whether to rewrite the prompt before generation. Enabled when unset."
+      ),
+    prompt_expansion_mode: z
+      .enum(["direct", "agent"])
+      .default("agent")
+      .describe(
+        "Prompt rewriting mode. Applies only when prompt expansion is enabled."
+      ),
+    enable_thinking: z
+      .boolean()
+      .nullable()
+      .optional()
+      .describe(
+        "Whether to think while rewriting the prompt, which can improve quality but takes longer. Applies only when prompt expansion is enabled. Enabled when unset."
+      ),
+    background: z
+      .enum(["auto", "transparent"])
+      .default("auto")
+      .describe(
+        "Set to `transparent` to generate an image with an alpha channel, and describe the transparent areas in the prompt. Requires `png` or `webp` output."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(0)
+      .max(2147483647)
+      .nullable()
+      .optional()
+      .describe("Optional random seed for reproducibility (0-2147483647)."),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Enable content moderation for input and output. Disabling it requires account authorization; unauthorized requests are always checked."
+      ),
+    sync_mode: z
+      .boolean()
+      .default(false)
+      .describe(
+        "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+      ),
+    num_images: z
+      .number()
+      .int()
+      .min(1)
+      .max(6)
+      .default(1)
+      .describe("The number of images to generate (1-6)."),
+    output_format: z
+      .enum(["jpeg", "png", "webp"])
+      .default("png")
+      .describe("The format of the generated image."),
+  })
+  .superRefine((value, ctx) => {
+    if (value.background === "transparent" && value.output_format === "jpeg") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["output_format"],
+        message: "Transparent backgrounds require png or webp output.",
+      });
+    }
+  });
+
+// ---------------------------------------------------------------------------
 // Alibaba Wan 3.0 shared vocabularies
 // ---------------------------------------------------------------------------
 
@@ -3985,6 +4076,17 @@ export type FalAlibabaQwenImage3p5EditRequestInput =
   FalAlibabaQwenImage3p5EditRequest;
 export type FalAlibabaQwenImage3p5EditParsedRequest = z.output<
   typeof FalAlibabaQwenImage3p5EditRequestSchema
+>;
+export type FalAlibabaQwenImage3p5TextToImageParams = z.infer<
+  typeof FalAlibabaQwenImage3p5TextToImageRequestSchema
+>;
+export type FalAlibabaQwenImage3p5TextToImageRequest = z.input<
+  typeof FalAlibabaQwenImage3p5TextToImageRequestSchema
+>;
+export type FalAlibabaQwenImage3p5TextToImageRequestInput =
+  FalAlibabaQwenImage3p5TextToImageRequest;
+export type FalAlibabaQwenImage3p5TextToImageParsedRequest = z.output<
+  typeof FalAlibabaQwenImage3p5TextToImageRequestSchema
 >;
 export type FalWan3p0TextToVideoParams = z.infer<
   typeof FalWan3p0TextToVideoRequestSchema
@@ -23529,6 +23631,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalElevenlabsSpeechToTextScribeV2RequestSchema,
   "alibaba/qwen-image-3/edit": FalAlibabaQwenImage3EditRequestSchema,
   "alibaba/qwen-image-3.5/edit": FalAlibabaQwenImage3p5EditRequestSchema,
+  "alibaba/qwen-image-3.5/text-to-image":
+    FalAlibabaQwenImage3p5TextToImageRequestSchema,
   "alibaba/wan-3.0/text-to-video": FalWan3p0TextToVideoRequestSchema,
   "alibaba/wan-3.0/image-to-video": FalWan3p0ImageToVideoRequestSchema,
   "alibaba/wan-3.0/reference-to-video": FalWan3p0ReferenceToVideoRequestSchema,

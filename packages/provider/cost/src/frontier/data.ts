@@ -501,6 +501,11 @@ export const FRONTIER = {
         elo: 1190,
         endpoints: [
           {
+            provider: "fal",
+            dotPath: "alibaba.qwenImage3p5.textToImage",
+            pricingKey: "alibaba/qwen-image-3.5/text-to-image",
+          },
+          {
             provider: "wavespeed",
             dotPath: "api.v3.alibaba.qwenImage3p5.textToImage",
             pricingKey: "alibaba/qwen-image-3.5/text-to-image",

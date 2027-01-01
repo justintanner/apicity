@@ -534,6 +534,7 @@ fal	alibaba.qwenAudio3p1Tts.plus	POST	prohibitive	Media-generation marketplace (
 fal	alibaba.qwenImage3.edit	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.qwenImage3.textToImage	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.qwenImage3p5.edit	POST	expensive	Image editing lists at $0.008 per input image (1–10 images) plus $0.012 (<= 2,250,000 px) or $0.024 (> 2,250,000 px) per output image (1–6 outputs), up to $0.224 per call
+fal	alibaba.qwenImage3p5.textToImage	POST	expensive	Text-to-image lists at $0.012 (<= 2,250,000 px) or $0.024 (> 2,250,000 px) per output image (1–6 outputs), up to $0.144 per call
 fal	alibaba.wan3p0.imageToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.wan3p0.referenceToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.wan3p0.textToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1

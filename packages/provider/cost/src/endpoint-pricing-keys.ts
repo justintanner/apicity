@@ -66,6 +66,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST alibaba.qwenImage3.textToImage":
     "alibaba/qwen-image-3/text-to-image",
   "fal POST alibaba.qwenImage3p5.edit": "alibaba/qwen-image-3.5/edit",
+  "fal POST alibaba.qwenImage3p5.textToImage":
+    "alibaba/qwen-image-3.5/text-to-image",
   "fal POST alibaba.wan3p0.imageToVideo": "alibaba/wan-3.0/image-to-video",
   "fal POST alibaba.wan3p0.referenceToVideo":
     "alibaba/wan-3.0/reference-to-video",

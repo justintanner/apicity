@@ -573,6 +573,8 @@ import {
   FalAlibabaQwenImage3EditResponse,
   FalAlibabaQwenImage3p5EditRequest,
   FalAlibabaQwenImage3p5EditResponse,
+  FalAlibabaQwenImage3p5TextToImageRequest,
+  FalAlibabaQwenImage3p5TextToImageResponse,
   FalWan3p0TextToVideoRequest,
   FalWan3p0TextToVideoResponse,
   FalWan3p0ImageToVideoRequest,
@@ -934,6 +936,7 @@ import {
   FalAlibabaQwenImage3TextToImageRequestSchema,
   FalAlibabaQwenImage3EditRequestSchema,
   FalAlibabaQwenImage3p5EditRequestSchema,
+  FalAlibabaQwenImage3p5TextToImageRequestSchema,
   FalWan3p0TextToVideoRequestSchema,
   FalWan3p0ImageToVideoRequestSchema,
   FalWan3p0ReferenceToVideoRequestSchema,
@@ -1592,6 +1595,19 @@ export function createFal(opts: FalOptions): FalProvider {
     "POST",
     "/alibaba/qwen-image-3.5/edit",
     FalAlibabaQwenImage3p5EditRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/alibaba/qwen-image-3.5/text-to-image
+  // Docs: https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+  const alibabaQwenImage3p5TextToImage = jsonBody<
+    FalAlibabaQwenImage3p5TextToImageRequest,
+    FalAlibabaQwenImage3p5TextToImageResponse
+  >(
+    "POST",
+    "/alibaba/qwen-image-3.5/text-to-image",
+    FalAlibabaQwenImage3p5TextToImageRequestSchema,
     { base: runBaseURL }
   );
 
@@ -6271,6 +6287,10 @@ export function createFal(opts: FalOptions): FalProvider {
         edit: alibabaQwenImage3Edit,
       },
       qwenImage3p5: {
+        // sig-ok: stylistic dotPath divergence from URL
+        // POST https://fal.run/alibaba/qwen-image-3.5/text-to-image
+        // Docs: https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+        textToImage: alibabaQwenImage3p5TextToImage,
         // sig-ok: stylistic dotPath divergence from URL
         // POST https://fal.run/alibaba/qwen-image-3.5/edit
         // Docs: https://fal.ai/models/alibaba/qwen-image-3.5/edit/api

@@ -763,6 +763,7 @@ export type {
   FalAlibabaQwenImage3TextToImageParams,
   FalAlibabaQwenImage3EditParams,
   FalAlibabaQwenImage3p5EditParams,
+  FalAlibabaQwenImage3p5TextToImageParams,
   FalWan3p0TextToVideoParams,
   FalWan3p0ImageToVideoParams,
   FalWan3p0ReferenceToVideoParams,
@@ -952,6 +953,9 @@ export type {
   FalAlibabaQwenImage3p5EditRequest,
   FalAlibabaQwenImage3p5EditRequestInput,
   FalAlibabaQwenImage3p5EditParsedRequest,
+  FalAlibabaQwenImage3p5TextToImageRequest,
+  FalAlibabaQwenImage3p5TextToImageRequestInput,
+  FalAlibabaQwenImage3p5TextToImageParsedRequest,
   FalWan3p0TextToVideoRequest,
   FalWan3p0TextToVideoRequestInput,
   FalWan3p0TextToVideoParsedRequest,
@@ -1402,6 +1406,7 @@ import type {
   FalAlibabaQwenImage3TextToImageRequest,
   FalAlibabaQwenImage3EditRequest,
   FalAlibabaQwenImage3p5EditRequest,
+  FalAlibabaQwenImage3p5TextToImageRequest,
   FalWan3p0TextToVideoRequest,
   FalWan3p0ImageToVideoRequest,
   FalWan3p0ReferenceToVideoRequest,
@@ -2459,6 +2464,21 @@ export interface FalAlibabaQwenImage3EditResponse {
 
 // Alibaba Qwen Image 3.5 edit
 export interface FalAlibabaQwenImage3p5EditResponse {
+  /** Generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The seed used for generation, when provided. */
+  seed?: number | null;
+}
+
+// Alibaba Qwen Image 3.5 text-to-image
+export interface FalAlibabaQwenImage3p5TextToImageResponse {
   /** Generated images. */
   images: {
     url: string;
@@ -3544,7 +3564,15 @@ type FalAlibabaQwenImage3p5EditFn = ((
   schema: ApicitySchema<FalAlibabaQwenImage3p5EditRequest>;
 };
 
+type FalAlibabaQwenImage3p5TextToImageFn = ((
+  params: FalAlibabaQwenImage3p5TextToImageRequest,
+  signal?: AbortSignal
+) => Promise<FalAlibabaQwenImage3p5TextToImageResponse>) & {
+  schema: ApicitySchema<FalAlibabaQwenImage3p5TextToImageRequest>;
+};
+
 export interface FalRunAlibabaQwenImage3p5Namespace {
+  textToImage: FalAlibabaQwenImage3p5TextToImageFn;
   edit: FalAlibabaQwenImage3p5EditFn;
 }
 

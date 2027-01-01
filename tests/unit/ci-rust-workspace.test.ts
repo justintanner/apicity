@@ -1,5 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import yaml from "js-yaml";
@@ -7,12 +14,20 @@ import { describe, expect, it } from "vitest";
 import { gzipText } from "../../rust/migrate/lib/gzip.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
+interface Step {
+  id?: string;
+  run?: string;
+  uses?: string;
+  if?: string;
+  "continue-on-error"?: boolean;
+}
+
 interface Job {
   "runs-on": string;
   if?: string;
   needs?: string | string[];
   "continue-on-error"?: boolean;
-  steps: { run?: string; if?: string; "continue-on-error"?: boolean }[];
+  steps: Step[];
 }
 
 interface Workflow {
@@ -33,6 +48,8 @@ const ci = workflow("ci.yml");
 const workspace = workflow("rust.yml");
 const { rust } = workspace.jobs;
 const commands = rust.steps.flatMap((step) => step.run ?? []);
+const oracle = rust.steps.find((step) => step.id === "oracle");
+const drift = "node rust/migrate/all.mjs --check";
 
 describe("Rust workspace CI", () => {
   it("keeps CI on every branch and independent of the Rust jobs", () => {
@@ -63,10 +80,102 @@ describe("Rust workspace CI", () => {
       expect(job.needs).toBeUndefined();
       expect(job.if).toBeUndefined();
       expect(job["continue-on-error"]).toBeUndefined();
+      const checkout = job.steps.findIndex((step) =>
+        step.uses?.startsWith("actions/checkout@")
+      );
+      expect(job.steps[checkout]).toMatchObject({
+        with: { "fetch-depth": 0, "persist-credentials": false },
+      });
+      expect(job.steps[checkout + 1]).toBe(oracle);
+      expect(job.steps[checkout + 2].uses).toMatch(/^pnpm\/action-setup@/);
       for (const step of job.steps) {
-        expect(step.if).toBeUndefined();
+        if (step.run === drift) {
+          expect(step.if).toBe("steps.oracle.outputs.follow == 'true'");
+        } else {
+          expect(step.if).toBeUndefined();
+        }
         expect(step["continue-on-error"]).toBeUndefined();
       }
+    }
+    expect(oracle).toMatchObject({ shell: "bash", run: expect.any(String) });
+    expect(commands).toContain(drift);
+  });
+
+  it("uses the last follow for hand-written Rust and HEAD for a whole follow PR", ({
+    onTestFinished,
+  }) => {
+    const cwd = mkdtempSync(path.join(tmpdir(), "rust-oracle-"));
+    onTestFinished(() => rmSync(cwd, { recursive: true, force: true }));
+    const git = (...args: string[]) =>
+      execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+    const write = (file: string, value: string) => {
+      mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+      writeFileSync(path.join(cwd, file), value);
+    };
+    const commit = (message: string) => {
+      git("add", ".");
+      git("commit", "-qm", message);
+    };
+    const select = (event: string, branch: string) => {
+      const output = path.join(cwd, ".git", "output");
+      writeFileSync(output, "");
+      execFileSync("bash", ["-eo", "pipefail"], {
+        cwd,
+        input: oracle?.run,
+        env: {
+          ...process.env,
+          GITHUB_EVENT_NAME: event,
+          GITHUB_REF: `refs/heads/${branch}`,
+          GITHUB_OUTPUT: output,
+          PUSH_BEFORE: git("rev-parse", "HEAD^"),
+        },
+      });
+      return readFileSync(output, "utf8").trim();
+    };
+
+    git("init", "-q", "-b", "main");
+    git("config", "user.name", "CI");
+    git("config", "user.email", "ci@example.com");
+    git("config", "commit.gpgsign", "false");
+    write("rust/spec/catalog", "old");
+    write("packages/cli.ts", "old");
+    write("tests/recording.har", "old");
+    commit("follow");
+    write("packages/cli.ts", "new");
+    write("tests/recording.har", "new");
+    commit("TypeScript moved");
+    git("update-ref", "refs/remotes/origin/main", "HEAD");
+    write("rust/crates/lib.rs", "current");
+    commit("hand-written Rust");
+    for (const [event, branch] of [
+      ["push", "topic"],
+      ["push", "main"],
+      ["pull_request", "topic"],
+    ]) {
+      expect(select(event, branch)).toBe("follow=false");
+      expect(git("diff", "--name-only")).toBe(
+        "packages/cli.ts\ntests/recording.har"
+      );
+      expect(readFileSync(path.join(cwd, "packages/cli.ts"), "utf8")).toBe(
+        "old"
+      );
+      expect(readFileSync(path.join(cwd, "tests/recording.har"), "utf8")).toBe(
+        "old"
+      );
+      git("restore", ".");
+    }
+
+    for (const dir of ["spec", "bindings", "migrate"]) {
+      git("switch", "-qc", dir, "origin/main");
+      write(`rust/${dir}/catalog`, "new");
+      commit(dir);
+      write("rust/crates/lib.rs", "fixup");
+      commit("fixup");
+      expect(select("push", dir)).toBe("follow=true");
+      git("switch", "-q", "--detach", "origin/main");
+      git("merge", "-q", "--no-ff", "--no-edit", dir);
+      expect(select("pull_request", dir)).toBe("follow=true");
+      expect(git("diff", "--name-only")).toBe("");
     }
   });
 
@@ -79,7 +188,7 @@ describe("Rust workspace CI", () => {
     let offset = 0;
     for (const command of [
       "pnpm run build",
-      "node rust/migrate/all.mjs --check",
+      drift,
       "cargo build",
       "node rust/migrate/wasm.mjs",
       "apicity-codegen --out",

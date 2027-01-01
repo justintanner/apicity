@@ -1,0 +1,16 @@
+file	test	code	sentence
+tests/integration/captured-failures.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-har-cost.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-har-report-smoke.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-har-report.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-har.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-paygate-coverage.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-paygate-grant.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-paygate-replay.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cli-paygate.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/cost-recording-accuracy.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/fal-queue-catalog.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/har-capture.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/har-cost-evidence.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/har-promote.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.
+tests/unit/har-report-golden.test.ts	*	open	S6c (ac-41rm07): TypeScript command-line test (HAR commands and pay gate) awaiting Rust CLI mapping.

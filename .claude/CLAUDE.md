@@ -27,26 +27,31 @@ Apicity is a TypeScript monorepo of standalone API provider packages
 TypeScript packages define their behavior. Never edit the generated files in
 `rust/spec/` or `rust/bindings/` by hand.
 
-Endpoint, fix and release PRs leave `rust/` alone and skip the Rust tools.
-After each release the mayor files one daily bead, **rust: follow main**. It
-is the only regular update to `rust/`. Run `pnpm run rust:follow` from the root
-and review the generated changes together with any hand-written fixes.
+Endpoint, fix and release PRs owe nothing under `rust/` and skip the Rust
+tools. After each release the mayor files one daily bead, **rust: follow
+main**. It is the only regular update to `rust/`. Run `pnpm run rust:follow`
+from the root and review the generated changes together with any hand-written
+fixes. The daily follow owes a green `apicity-test ledger --check` and
+Node-free run (`rust/suite/pure.sh`), must state the ledger totals and every
+reason row it added in its PR body, and may not grow the excused count without
+an explicit line in its close note.
 
 CI treats a change to `rust/spec/`, `rust/bindings/` or `rust/migrate/` as a
 follow and checks the generated files against the PR's TypeScript. Other Rust
-PRs still build and run the full tests and replays against the committed spec
-and the last follow's TypeScript and fixtures. They need no regeneration when
-`main` moves ahead.
+PRs still build and run the full tests, replays, and ledger check against the
+committed spec and the last follow's TypeScript and fixtures. They need no
+regeneration when `main` moves ahead.
 
 For reference, the 27-commit update in PR #1316 on the 10-core worker took
 4.6 minutes to build TypeScript, 39.7 to migrate with traces, 1.8 for a cold
 release build without LTO, 0.9 for WebAssembly and under a second for code
 generation. Hand-written fixes took about 12 minutes and PR CI took 24.
-Allow extra time for the command's final reproducibility checks.
+Allow extra time for the capture, oracle, ledger, and reproducibility checks.
 
-A PR that changes `rust/` or `.github/workflows/rust.yml` must pass both
-`rust` and `rust-windows`. Once Rust lands on `main`, Rust PRs target `main`
-and go through the normal merge gate.
+A PR that changes `rust/` or `.github/workflows/rust.yml` must pass all four
+Rust workflow jobs (`rust`, `rust-pure`, `rust-capture`, and `rust-windows`).
+Once Rust lands on `main`, Rust PRs target `main` and go through the normal
+merge gate.
 
 ## apicity CLI
 

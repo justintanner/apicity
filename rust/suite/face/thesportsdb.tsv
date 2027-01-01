@@ -1,0 +1,741 @@
+entry	name	kind	runtime	type
+.	TheSportsDBAllCountriesMethod	type	-	export type TheSportsDBAllCountriesMethod = TheSportsDBEndpointMethod<TheSportsDBCountriesResponse>;
+.	TheSportsDBAllLeaguesMethod	type	-	export type TheSportsDBAllLeaguesMethod = TheSportsDBEndpointMethod<TheSportsDBLeaguesResponse>;
+.	TheSportsDBAllSportsMethod	type	-	export type TheSportsDBAllSportsMethod = TheSportsDBEndpointMethod<TheSportsDBSportsResponse>;
+.	TheSportsDBContract	type	-	export interface TheSportsDBContract extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; strSport?: string | null; strPlayer?: string | null; strTeam?: string | null; strBadge?: string | null; strYearStart?: string | null; strYearEnd?: string | null; strWage?: string | null; }
+.	TheSportsDBContractSchema	schema	object	TheSportsDBContractSchema: z.ZodType<TheSportsDBContract>
+.	TheSportsDBCountriesResponse	type	-	export interface TheSportsDBCountriesResponse extends TheSportsDBRecord { countries: TheSportsDBCountry[] | null; }
+.	TheSportsDBCountry	type	-	export interface TheSportsDBCountry extends TheSportsDBRecord { name_en?: string; }
+.	TheSportsDBCountryLookupResponse	type	-	export interface TheSportsDBCountryLookupResponse extends TheSportsDBRecord { all: TheSportsDBCountry[] | null; }
+.	TheSportsDBEndpointMethod	type	-	export interface TheSportsDBEndpointMethod<TResponse> { (signal?: AbortSignal): Promise<TResponse>; schema: undefined; }
+.	TheSportsDBEquipment	type	-	export interface TheSportsDBEquipment extends TheSportsDBRecord { idEquipment?: TheSportsDBField; idTeam?: TheSportsDBField; strTeam?: string | null; strSeason?: string | null; strEquipment?: string | null; strType?: string | null; strUsername?: string | null; }
+.	TheSportsDBEquipmentLookupMethod	type	-	export interface TheSportsDBEquipmentLookupMethod { (req: TheSportsDBEquipmentLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEquipmentLookupResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBEquipmentLookupRequestSchema>>; }
+.	TheSportsDBEquipmentLookupParsedRequest	type	-	export type TheSportsDBEquipmentLookupParsedRequest = z.output<typeof TheSportsDBEquipmentLookupRequestSchema>;
+.	TheSportsDBEquipmentLookupRequest	type	-	export interface TheSportsDBEquipmentLookupRequest { idTeam: TheSportsDBId; }
+.	TheSportsDBEquipmentLookupRequestInput	type	-	export type TheSportsDBEquipmentLookupRequestInput = TheSportsDBEquipmentLookupRequest;
+.	TheSportsDBEquipmentLookupRequestSchema	schema	object	TheSportsDBEquipmentLookupRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBEquipmentLookupResponse	type	-	export interface TheSportsDBEquipmentLookupResponse extends TheSportsDBRecord { equipment: TheSportsDBEquipment[] | null; }
+.	TheSportsDBError	class	function	export declare class TheSportsDBError extends Error { readonly status: number; readonly body: unknown; constructor(message: string, status: number, body?: unknown); }
+.	TheSportsDBEvent	type	-	export interface TheSportsDBEvent extends TheSportsDBRecord { idEvent?: TheSportsDBField; idAPIfootball?: TheSportsDBField; strTimestamp?: string | null; dateEvent?: string | null; dateEventLocal?: string | null; strTime?: string | null; strTimeLocal?: string | null; strEvent?: string | null; strEventAlternate?: string | null; strFilename?: string | null; strSport?: string | null; idLeague?: TheSportsDBField; strLeague?: string | null; strLeagueBadge?: string | null; strSeason?: string | null; strDescriptionEN?: string | null; strHomeTeam?: string | null; strAwayTeam?: string | null; idHomeTeam?: TheSportsDBField; idAwayTeam?: TheSportsDBField; intHomeScore?: TheSportsDBField; intAwayScore?: TheSportsDBField; intRound?: TheSportsDBField; intSpectators?: TheSportsDBField; strVenue?: string | null; strCountry?: string | null; strCity?: string | null; strPoster?: string | null; strSquare?: string | null; strFanart?: string | null; strThumb?: string | null; strBanner?: string | null; strMap?: string | null; strTweet1?: string | null; strVideo?: string | null; strStatus?: string | null; strPostponed?: string | null; strLocked?: string | null; }
+.	TheSportsDBEventFilterResponse	type	-	export interface TheSportsDBEventFilterResponse extends TheSportsDBRecord { filter: TheSportsDBTvEvent[] | null; }
+.	TheSportsDBEventLookupRequest	type	-	export type TheSportsDBEventLookupRequest = z.input<typeof TheSportsDBEventLookupRequestSchema>;
+.	TheSportsDBEventLookupRequestInput	type	-	export type TheSportsDBEventLookupRequestInput = TheSportsDBEventLookupRequest;
+.	TheSportsDBEventLookupRequestSchema	schema	object	TheSportsDBEventLookupRequestSchema: z.ZodObject<{ idEvent: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBEventResponse	type	-	export interface TheSportsDBEventResponse extends TheSportsDBRecord { events: TheSportsDBEvent[] | null; }
+.	TheSportsDBEventResponseSchema	schema	object	TheSportsDBEventResponseSchema: z.ZodType<TheSportsDBEventResponse>
+.	TheSportsDBEventResult	type	-	export interface TheSportsDBEventResult extends TheSportsDBRecord { idResult?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; idEvent?: TheSportsDBField; strEvent?: string | null; strResult?: string | null; intPosition?: TheSportsDBField; intPoints?: TheSportsDBField; strDetail?: string | null; dateEvent?: string | null; strSeason?: string | null; strCountry?: string | null; strSport?: string | null; }
+.	TheSportsDBEventResultSchema	schema	object	TheSportsDBEventResultSchema: z.ZodType<TheSportsDBEventResult>
+.	TheSportsDBEventResultsMethod	type	-	export interface TheSportsDBEventResultsMethod { (req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventResultsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBEventLookupRequestSchema>>; }
+.	TheSportsDBEventResultsResponse	type	-	export interface TheSportsDBEventResultsResponse extends TheSportsDBRecord { results: TheSportsDBEventResult[] | null; }
+.	TheSportsDBEventResultsResponseSchema	schema	object	TheSportsDBEventResultsResponseSchema: z.ZodType<TheSportsDBEventResultsResponse>
+.	TheSportsDBEventSchedule	type	-	export interface TheSportsDBEventSchedule extends TheSportsDBEvent { strOfficial?: string | null; idVenue?: TheSportsDBField; strTweet2?: string | null; strTweet3?: string | null; }
+.	TheSportsDBEventScheduleList	type	-	export interface TheSportsDBEventScheduleList extends TheSportsDBRecord { schedule: TheSportsDBEventSchedule[] | null; }
+.	TheSportsDBEventSchema	schema	object	TheSportsDBEventSchema: z.ZodType<TheSportsDBEvent>
+.	TheSportsDBEventSearchResponse	type	-	export interface TheSportsDBEventSearchResponse extends TheSportsDBRecord { search: TheSportsDBEvent[] | null; }
+.	TheSportsDBEventStat	type	-	export interface TheSportsDBEventStat extends TheSportsDBRecord { idStatistic?: TheSportsDBField; idEvent?: TheSportsDBField; idApiFootball?: TheSportsDBField; strEvent?: string | null; strStat?: string | null; intHome?: TheSportsDBField; intAway?: TheSportsDBField; }
+.	TheSportsDBEventStatSchema	schema	object	TheSportsDBEventStatSchema: z.ZodType<TheSportsDBEventStat>
+.	TheSportsDBEventStatsResponse	type	-	export interface TheSportsDBEventStatsResponse extends TheSportsDBRecord { eventstats: TheSportsDBEventStat[] | null; }
+.	TheSportsDBEventStatsResponseSchema	schema	object	TheSportsDBEventStatsResponseSchema: z.ZodType<TheSportsDBEventStatsResponse>
+.	TheSportsDBEventsDayRequest	type	-	export type TheSportsDBEventsDayRequest = z.input<typeof TheSportsDBEventsDayRequestSchema>;
+.	TheSportsDBEventsDayRequestInput	type	-	export type TheSportsDBEventsDayRequestInput = TheSportsDBEventsDayRequest;
+.	TheSportsDBEventsDayRequestSchema	schema	object	TheSportsDBEventsDayRequestSchema: z.ZodObject<{ date: z.ZodString; sport: z.ZodOptional<z.ZodString>; league: z.ZodOptional<z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>>; }, z.core.$strip>
+.	TheSportsDBEventsHighlightsRequest	type	-	export type TheSportsDBEventsHighlightsRequest = z.input<typeof TheSportsDBEventsHighlightsRequestSchema>;
+.	TheSportsDBEventsHighlightsRequestInput	type	-	export type TheSportsDBEventsHighlightsRequestInput = TheSportsDBEventsHighlightsRequest;
+.	TheSportsDBEventsHighlightsRequestSchema	schema	object	TheSportsDBEventsHighlightsRequestSchema: z.ZodObject<{ date: z.ZodString; idLeague: z.ZodOptional<z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>>; sport: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	TheSportsDBEventsResponse	type	-	export interface TheSportsDBEventsResponse extends TheSportsDBRecord { event?: TheSportsDBEvent[] | null; events?: TheSportsDBEvent[] | null; }
+.	TheSportsDBEventsSeasonRequest	type	-	export type TheSportsDBEventsSeasonRequest = z.input<typeof TheSportsDBEventsSeasonRequestSchema>;
+.	TheSportsDBEventsSeasonRequestInput	type	-	export type TheSportsDBEventsSeasonRequestInput = TheSportsDBEventsSeasonRequest;
+.	TheSportsDBEventsSeasonRequestSchema	schema	object	TheSportsDBEventsSeasonRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; season: z.ZodString; }, z.core.$strip>
+.	TheSportsDBEventsTVRequest	type	-	export type TheSportsDBEventsTVRequest = z.input<typeof TheSportsDBEventsTVRequestSchema>;
+.	TheSportsDBEventsTVRequestInput	type	-	export type TheSportsDBEventsTVRequestInput = TheSportsDBEventsTVRequest;
+.	TheSportsDBEventsTVRequestSchema	schema	object	TheSportsDBEventsTVRequestSchema: z.ZodObject<{ date: z.ZodOptional<z.ZodString>; country: z.ZodOptional<z.ZodString>; sport: z.ZodOptional<z.ZodString>; channel: z.ZodOptional<z.ZodString>; idChannel: z.ZodOptional<z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>>; }, z.core.$strip>
+.	TheSportsDBEventsdayMethod	type	-	export type TheSportsDBEventsdayMethod = TheSportsDBRequestMethod<TheSportsDBEventsDayRequest, TheSportsDBEventsResponse>;
+.	TheSportsDBEventshighlightsMethod	type	-	export type TheSportsDBEventshighlightsMethod = TheSportsDBRequestMethod<TheSportsDBEventsHighlightsRequest, TheSportsDBTVHighlightsResponse>;
+.	TheSportsDBEventslastMethod	type	-	export type TheSportsDBEventslastMethod = TheSportsDBRequestMethod<TheSportsDBTeamEventsRequest, TheSportsDBResultsResponse>;
+.	TheSportsDBEventsnextMethod	type	-	export type TheSportsDBEventsnextMethod = TheSportsDBRequestMethod<TheSportsDBTeamEventsRequest, TheSportsDBEventsResponse>;
+.	TheSportsDBEventsnextleagueMethod	type	-	export type TheSportsDBEventsnextleagueMethod = TheSportsDBRequestMethod<TheSportsDBLeagueEventsRequest, TheSportsDBEventsResponse>;
+.	TheSportsDBEventspastleagueMethod	type	-	export type TheSportsDBEventspastleagueMethod = TheSportsDBRequestMethod<TheSportsDBLeagueEventsRequest, TheSportsDBEventsResponse>;
+.	TheSportsDBEventsseasonMethod	type	-	export type TheSportsDBEventsseasonMethod = TheSportsDBRequestMethod<TheSportsDBEventsSeasonRequest, TheSportsDBEventsResponse>;
+.	TheSportsDBEventstvMethod	type	-	export type TheSportsDBEventstvMethod = TheSportsDBRequestMethod<TheSportsDBEventsTVRequest, TheSportsDBTVEventsResponse>;
+.	TheSportsDBField	type	-	export type TheSportsDBField = string | number | null;
+.	TheSportsDBFilenameSearchResponse	type	-	export interface TheSportsDBFilenameSearchResponse extends TheSportsDBRecord { event: TheSportsDBEvent[] | null; }
+.	TheSportsDBFilterTvChannelIdRequest	type	-	export type TheSportsDBFilterTvChannelIdRequest = z.input<typeof TheSportsDBFilterTvChannelIdRequestSchema>;
+.	TheSportsDBFilterTvChannelIdRequestInput	type	-	export type TheSportsDBFilterTvChannelIdRequestInput = TheSportsDBFilterTvChannelIdRequest;
+.	TheSportsDBFilterTvChannelIdRequestSchema	schema	object	TheSportsDBFilterTvChannelIdRequestSchema: z.ZodObject<{ idChannel: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBFilterTvChannelRequest	type	-	export type TheSportsDBFilterTvChannelRequest = z.input<typeof TheSportsDBFilterTvChannelRequestSchema>;
+.	TheSportsDBFilterTvChannelRequestInput	type	-	export type TheSportsDBFilterTvChannelRequestInput = TheSportsDBFilterTvChannelRequest;
+.	TheSportsDBFilterTvChannelRequestSchema	schema	object	TheSportsDBFilterTvChannelRequestSchema: z.ZodObject<{ channel: z.ZodString; }, z.core.$strip>
+.	TheSportsDBFilterTvCountryRequest	type	-	export type TheSportsDBFilterTvCountryRequest = z.input<typeof TheSportsDBFilterTvCountryRequestSchema>;
+.	TheSportsDBFilterTvCountryRequestInput	type	-	export type TheSportsDBFilterTvCountryRequestInput = TheSportsDBFilterTvCountryRequest;
+.	TheSportsDBFilterTvCountryRequestSchema	schema	object	TheSportsDBFilterTvCountryRequestSchema: z.ZodObject<{ country: z.ZodString; }, z.core.$strip>
+.	TheSportsDBFilterTvDayRequest	type	-	export type TheSportsDBFilterTvDayRequest = z.input<typeof TheSportsDBFilterTvDayRequestSchema>;
+.	TheSportsDBFilterTvDayRequestInput	type	-	export type TheSportsDBFilterTvDayRequestInput = TheSportsDBFilterTvDayRequest;
+.	TheSportsDBFilterTvDayRequestSchema	schema	object	TheSportsDBFilterTvDayRequestSchema: z.ZodObject<{ date: z.ZodString; }, z.core.$strip>
+.	TheSportsDBFilterTvSportRequest	type	-	export type TheSportsDBFilterTvSportRequest = z.input<typeof TheSportsDBFilterTvSportRequestSchema>;
+.	TheSportsDBFilterTvSportRequestInput	type	-	export type TheSportsDBFilterTvSportRequestInput = TheSportsDBFilterTvSportRequest;
+.	TheSportsDBFilterTvSportRequestSchema	schema	object	TheSportsDBFilterTvSportRequestSchema: z.ZodObject<{ sport: z.ZodString; }, z.core.$strip>
+.	TheSportsDBFormerTeam	type	-	export interface TheSportsDBFormerTeam extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; idFormerTeam?: TheSportsDBField; strSport?: string | null; strPlayer?: string | null; strFormerTeam?: string | null; strMoveType?: string | null; strBadge?: string | null; strJoined?: string | null; strDeparted?: string | null; }
+.	TheSportsDBFormerTeamSchema	schema	object	TheSportsDBFormerTeamSchema: z.ZodType<TheSportsDBFormerTeam>
+.	TheSportsDBGetNamespace	type	-	export interface TheSportsDBGetNamespace { v1: TheSportsDBV1Namespace; v2: TheSportsDBV2Namespace; }
+.	TheSportsDBHonour	type	-	export interface TheSportsDBHonour extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; idLeague?: TheSportsDBField; idHonour?: TheSportsDBField; strSport?: string | null; strPlayer?: string | null; strTeam?: string | null; strTeamBadge?: string | null; strHonour?: string | null; strHonourLogo?: string | null; strHonourTrophy?: string | null; strSeason?: string | null; }
+.	TheSportsDBHonourSchema	schema	object	TheSportsDBHonourSchema: z.ZodType<TheSportsDBHonour>
+.	TheSportsDBId	type	-	export type TheSportsDBId = string | number;
+.	TheSportsDBLeague	type	-	export interface TheSportsDBLeague extends TheSportsDBRecord { idLeague?: TheSportsDBField; idAPIfootball?: TheSportsDBField; idAPIfootballv3?: TheSportsDBField; strLeague?: string | null; strSport?: string | null; strLeagueAlternate?: string | null; strCurrentSeason?: string | null; intFormedYear?: TheSportsDBField; dateFirstEvent?: string | null; strGender?: string | null; strCountry?: string | null; strWebsite?: string | null; strBadge?: string | null; strLogo?: string | null; strPoster?: string | null; strTrophy?: string | null; strNaming?: string | null; strDescriptionEN?: string | null; strFanart1?: string | null; strFanart2?: string | null; strFanart3?: string | null; strFanart4?: string | null; }
+.	TheSportsDBLeagueEventsRequest	type	-	export type TheSportsDBLeagueEventsRequest = z.input<typeof TheSportsDBLeagueEventsRequestSchema>;
+.	TheSportsDBLeagueEventsRequestInput	type	-	export type TheSportsDBLeagueEventsRequestInput = TheSportsDBLeagueEventsRequest;
+.	TheSportsDBLeagueEventsRequestSchema	schema	object	TheSportsDBLeagueEventsRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBLeagueIdRequest	type	-	export type TheSportsDBLeagueIdRequest = z.input<typeof TheSportsDBLeagueIdRequestSchema>;
+.	TheSportsDBLeagueIdRequestInput	type	-	export type TheSportsDBLeagueIdRequestInput = TheSportsDBLeagueIdRequest;
+.	TheSportsDBLeagueIdRequestSchema	schema	object	TheSportsDBLeagueIdRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBLeagueListResponse	type	-	export interface TheSportsDBLeagueListResponse extends TheSportsDBRecord { all: TheSportsDBLeague[] | null; }
+.	TheSportsDBLeagueLookupMethod	type	-	export interface TheSportsDBLeagueLookupMethod { (req: TheSportsDBLeagueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueLookupResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBLeagueLookupRequestSchema>>; }
+.	TheSportsDBLeagueLookupParsedRequest	type	-	export type TheSportsDBLeagueLookupParsedRequest = z.output<typeof TheSportsDBLeagueLookupRequestSchema>;
+.	TheSportsDBLeagueLookupRequest	type	-	export interface TheSportsDBLeagueLookupRequest { idLeague: TheSportsDBId; }
+.	TheSportsDBLeagueLookupRequestInput	type	-	export type TheSportsDBLeagueLookupRequestInput = TheSportsDBLeagueLookupRequest;
+.	TheSportsDBLeagueLookupRequestSchema	schema	object	TheSportsDBLeagueLookupRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBLeagueLookupResponse	type	-	export interface TheSportsDBLeagueLookupResponse extends TheSportsDBRecord { leagues: TheSportsDBLeague[] | null; }
+.	TheSportsDBLeagueScheduleMethod	type	-	export interface TheSportsDBLeagueScheduleMethod { (req: TheSportsDBLeagueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>; schema: z.ZodType<z.infer<typeof TheSportsDBLeagueScheduleRequestSchema>>; }
+.	TheSportsDBLeagueScheduleParsedRequest	type	-	export type TheSportsDBLeagueScheduleParsedRequest = z.output<typeof TheSportsDBLeagueScheduleRequestSchema>;
+.	TheSportsDBLeagueScheduleRequest	type	-	export interface TheSportsDBLeagueScheduleRequest { idLeague: TheSportsDBId; }
+.	TheSportsDBLeagueScheduleRequestInput	type	-	export type TheSportsDBLeagueScheduleRequestInput = TheSportsDBLeagueScheduleRequest;
+.	TheSportsDBLeagueScheduleRequestSchema	schema	object	TheSportsDBLeagueScheduleRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBLeagueSearchResponse	type	-	export interface TheSportsDBLeagueSearchResponse extends TheSportsDBRecord { search: TheSportsDBLeague[] | null; }
+.	TheSportsDBLeagueSeasonScheduleMethod	type	-	export interface TheSportsDBLeagueSeasonScheduleMethod { (req: TheSportsDBLeagueSeasonScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>; schema: z.ZodType<z.infer<typeof TheSportsDBLeagueSeasonScheduleRequestSchema>>; }
+.	TheSportsDBLeagueSeasonScheduleParsedRequest	type	-	export type TheSportsDBLeagueSeasonScheduleParsedRequest = z.output<typeof TheSportsDBLeagueSeasonScheduleRequestSchema>;
+.	TheSportsDBLeagueSeasonScheduleRequest	type	-	export interface TheSportsDBLeagueSeasonScheduleRequest { idLeague: TheSportsDBId; season: string; }
+.	TheSportsDBLeagueSeasonScheduleRequestInput	type	-	export type TheSportsDBLeagueSeasonScheduleRequestInput = TheSportsDBLeagueSeasonScheduleRequest;
+.	TheSportsDBLeagueSeasonScheduleRequestSchema	schema	object	TheSportsDBLeagueSeasonScheduleRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; season: z.ZodString; }, z.core.$strip>
+.	TheSportsDBLeaguesResponse	type	-	export interface TheSportsDBLeaguesResponse extends TheSportsDBRecord { leagues: TheSportsDBLeague[] | null; }
+.	TheSportsDBLineup	type	-	export interface TheSportsDBLineup extends TheSportsDBRecord { idLineup?: TheSportsDBField; idEvent?: TheSportsDBField; strPosition?: string | null; strHome?: string | null; strSubstitute?: string | null; intSquadNumber?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; strTeam?: string | null; strCutout?: string | null; strThumb?: string | null; strRender?: string | null; }
+.	TheSportsDBLineupResponse	type	-	export interface TheSportsDBLineupResponse extends TheSportsDBRecord { lineup: TheSportsDBLineup[] | null; }
+.	TheSportsDBLineupResponseSchema	schema	object	TheSportsDBLineupResponseSchema: z.ZodType<TheSportsDBLineupResponse>
+.	TheSportsDBLineupSchema	schema	object	TheSportsDBLineupSchema: z.ZodType<TheSportsDBLineup>
+.	TheSportsDBLiveScore	type	-	export interface TheSportsDBLiveScore extends TheSportsDBRecord { idLiveScore?: TheSportsDBField; idEvent?: TheSportsDBField; strSport?: string | null; idLeague?: TheSportsDBField; strLeague?: string | null; idHomeTeam?: TheSportsDBField; idAwayTeam?: TheSportsDBField; strHomeTeam?: string | null; strAwayTeam?: string | null; strHomeTeamBadge?: string | null; strAwayTeamBadge?: string | null; intHomeScore?: TheSportsDBField; intAwayScore?: TheSportsDBField; intEventScore?: TheSportsDBField; intEventScoreTotal?: TheSportsDBField; strStatus?: string | null; strProgress?: string | null; strEventTime?: string | null; dateEvent?: string | null; updated?: string | null; }
+.	TheSportsDBLiveScoreAllMethod	type	-	export type TheSportsDBLiveScoreAllMethod = TheSportsDBEndpointMethod<TheSportsDBLiveScoreList>;
+.	TheSportsDBLiveScoreLeagueMethod	type	-	export interface TheSportsDBLiveScoreLeagueMethod { (req: TheSportsDBLiveScoreLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>; schema: z.ZodType<z.infer<typeof TheSportsDBLiveScoreLeagueRequestSchema>>; }
+.	TheSportsDBLiveScoreLeagueParsedRequest	type	-	export type TheSportsDBLiveScoreLeagueParsedRequest = z.output<typeof TheSportsDBLiveScoreLeagueRequestSchema>;
+.	TheSportsDBLiveScoreLeagueRequest	type	-	export interface TheSportsDBLiveScoreLeagueRequest { leagueId: TheSportsDBId; }
+.	TheSportsDBLiveScoreLeagueRequestInput	type	-	export type TheSportsDBLiveScoreLeagueRequestInput = TheSportsDBLiveScoreLeagueRequest;
+.	TheSportsDBLiveScoreLeagueRequestSchema	schema	object	TheSportsDBLiveScoreLeagueRequestSchema: z.ZodObject<{ leagueId: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBLiveScoreList	type	-	export interface TheSportsDBLiveScoreList extends TheSportsDBRecord { livescore: TheSportsDBLiveScore[] | null; }
+.	TheSportsDBLiveScoreSportMethod	type	-	export interface TheSportsDBLiveScoreSportMethod { (req: TheSportsDBLiveScoreSportRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>; schema: z.ZodType<z.infer<typeof TheSportsDBLiveScoreSportRequestSchema>>; }
+.	TheSportsDBLiveScoreSportParsedRequest	type	-	export type TheSportsDBLiveScoreSportParsedRequest = z.output<typeof TheSportsDBLiveScoreSportRequestSchema>;
+.	TheSportsDBLiveScoreSportRequest	type	-	export interface TheSportsDBLiveScoreSportRequest { sport: string; }
+.	TheSportsDBLiveScoreSportRequestInput	type	-	export type TheSportsDBLiveScoreSportRequestInput = TheSportsDBLiveScoreSportRequest;
+.	TheSportsDBLiveScoreSportRequestSchema	schema	object	TheSportsDBLiveScoreSportRequestSchema: z.ZodObject<{ sport: z.ZodString; }, z.core.$strip>
+.	TheSportsDBLookupAllPlayersMethod	type	-	export type TheSportsDBLookupAllPlayersMethod = TheSportsDBRequestMethod<TheSportsDBLookupAllPlayersRequest, TheSportsDBPlayersResponse>;
+.	TheSportsDBLookupAllPlayersRequest	type	-	export type TheSportsDBLookupAllPlayersRequest = z.input<typeof TheSportsDBLookupAllPlayersRequestSchema>;
+.	TheSportsDBLookupAllPlayersRequestInput	type	-	export type TheSportsDBLookupAllPlayersRequestInput = TheSportsDBLookupAllPlayersRequest;
+.	TheSportsDBLookupAllPlayersRequestSchema	schema	object	TheSportsDBLookupAllPlayersRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBLookupContractsMethod	type	-	export interface TheSportsDBLookupContractsMethod { (req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupContractsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBPlayerIdRequestSchema>>; }
+.	TheSportsDBLookupContractsResponse	type	-	export interface TheSportsDBLookupContractsResponse extends TheSportsDBRecord { contracts: TheSportsDBContract[] | null; }
+.	TheSportsDBLookupContractsResponseSchema	schema	object	TheSportsDBLookupContractsResponseSchema: z.ZodType<TheSportsDBLookupContractsResponse>
+.	TheSportsDBLookupEventMethod	type	-	export interface TheSportsDBLookupEventMethod { (req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBEventLookupRequestSchema>>; }
+.	TheSportsDBLookupEventStatsMethod	type	-	export interface TheSportsDBLookupEventStatsMethod { (req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventStatsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBEventLookupRequestSchema>>; }
+.	TheSportsDBLookupFormerTeamsMethod	type	-	export interface TheSportsDBLookupFormerTeamsMethod { (req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupFormerTeamsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBPlayerIdRequestSchema>>; }
+.	TheSportsDBLookupFormerTeamsResponse	type	-	export interface TheSportsDBLookupFormerTeamsResponse extends TheSportsDBRecord { formerteams: TheSportsDBFormerTeam[] | null; }
+.	TheSportsDBLookupFormerTeamsResponseSchema	schema	object	TheSportsDBLookupFormerTeamsResponseSchema: z.ZodType<TheSportsDBLookupFormerTeamsResponse>
+.	TheSportsDBLookupHonoursMethod	type	-	export interface TheSportsDBLookupHonoursMethod { (req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupHonoursResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBPlayerIdRequestSchema>>; }
+.	TheSportsDBLookupHonoursResponse	type	-	export interface TheSportsDBLookupHonoursResponse extends TheSportsDBRecord { honours: TheSportsDBHonour[] | null; }
+.	TheSportsDBLookupHonoursResponseSchema	schema	object	TheSportsDBLookupHonoursResponseSchema: z.ZodType<TheSportsDBLookupHonoursResponse>
+.	TheSportsDBLookupLineupMethod	type	-	export interface TheSportsDBLookupLineupMethod { (req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBLineupResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBEventLookupRequestSchema>>; }
+.	TheSportsDBLookupMilestonesMethod	type	-	export interface TheSportsDBLookupMilestonesMethod { (req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupMilestonesResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBPlayerIdRequestSchema>>; }
+.	TheSportsDBLookupMilestonesResponse	type	-	export interface TheSportsDBLookupMilestonesResponse extends TheSportsDBRecord { milestones: TheSportsDBMilestone[] | null; }
+.	TheSportsDBLookupMilestonesResponseSchema	schema	object	TheSportsDBLookupMilestonesResponseSchema: z.ZodType<TheSportsDBLookupMilestonesResponse>
+.	TheSportsDBLookupPlayerMethod	type	-	export interface TheSportsDBLookupPlayerMethod { (req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBPlayerIdRequestSchema>>; }
+.	TheSportsDBLookupPlayerResponse	type	-	export interface TheSportsDBLookupPlayerResponse extends TheSportsDBRecord { players: TheSportsDBPlayer[] | null; }
+.	TheSportsDBLookupPlayerResponseSchema	schema	object	TheSportsDBLookupPlayerResponseSchema: z.ZodType<TheSportsDBLookupPlayerResponse>
+.	TheSportsDBLookupPlayerStatsMethod	type	-	export interface TheSportsDBLookupPlayerStatsMethod { (req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerStatsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBPlayerIdRequestSchema>>; }
+.	TheSportsDBLookupPlayerStatsResponse	type	-	export interface TheSportsDBLookupPlayerStatsResponse extends TheSportsDBRecord { playerstats: TheSportsDBPlayerStat[] | null; }
+.	TheSportsDBLookupPlayerStatsResponseSchema	schema	object	TheSportsDBLookupPlayerStatsResponseSchema: z.ZodType<TheSportsDBLookupPlayerStatsResponse>
+.	TheSportsDBLookupTimelineMethod	type	-	export interface TheSportsDBLookupTimelineMethod { (req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTimelineResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBEventLookupRequestSchema>>; }
+.	TheSportsDBLookupTvMethod	type	-	export interface TheSportsDBLookupTvMethod { (req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTvEventResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBEventLookupRequestSchema>>; }
+.	TheSportsDBMilestone	type	-	export interface TheSportsDBMilestone extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; idMilestone?: TheSportsDBField; strTeam?: string | null; strSport?: string | null; strMilestone?: string | null; strMilestoneLogo?: string | null; dateMilestone?: string | null; }
+.	TheSportsDBMilestoneSchema	schema	object	TheSportsDBMilestoneSchema: z.ZodType<TheSportsDBMilestone>
+.	TheSportsDBOptions	type	-	export type TheSportsDBOptions = z.infer<typeof TheSportsDBOptionsSchema>;
+.	TheSportsDBOptionsSchema	schema	object	TheSportsDBOptionsSchema: z.ZodObject<{ apiKey: z.ZodOptional<z.ZodString>; baseURL: z.ZodOptional<z.ZodString>; v2BaseURL: z.ZodOptional<z.ZodString>; timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<typeof fetch, typeof fetch>>; }, z.core.$strip>
+.	TheSportsDBPlayer	type	-	export interface TheSportsDBPlayer extends TheSportsDBRecord { idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; idTeam2?: TheSportsDBField; idTeamNational?: TheSportsDBField; idAPIfootball?: string | null; idPlayerManager?: TheSportsDBField; idWikidata?: string | null; idTransferMkt?: string | null; idESPN?: string | null; intSoccerXMLTeamID?: TheSportsDBField; intLoved?: TheSportsDBField; strPlayer?: string | null; strPlayerAlternate?: string | null; strTeam?: string | null; strTeam2?: string | null; strSport?: string | null; strThumb?: string | null; strCutout?: string | null; strRender?: string | null; strNationality?: string | null; dateBorn?: string | null; dateDied?: string | null; dateSigned?: string | null; strNumber?: string | null; strStatus?: string | null; strGender?: string | null; strPosition?: string | null; strHeight?: string | null; strWeight?: string | null; strBirthLocation?: string | null; strDeathLocation?: string | null; strEthnicity?: string | null; strDescriptionEN?: string | null; strDescriptionDE?: string | null; strDescriptionFR?: string | null; strDescriptionCN?: string | null; strDescriptionIT?: string | null; strDescriptionJP?: string | null; strDescriptionRU?: string | null; strDescriptionES?: string | null; strDescriptionPT?: string | null; strDescriptionSE?: string | null; strDescriptionNL?: string | null; strDescriptionHU?: string | null; strDescriptionNO?: string | null; strDescriptionIL?: string | null; strDescriptionPL?: string | null; strCollege?: string | null; strWebsite?: string | null; strFacebook?: string | null; strTwitter?: string | null; strInstagram?: string | null; strYoutube?: string | null; strSigning?: string | null; strWage?: string | null; strOutfitter?: string | null; strKit?: string | null; strSide?: string | null; strAgent?: string | null; strPoster?: string | null; strBanner?: string | null; strFanart1?: string | null; strFanart2?: string | null; strFanart3?: string | null; strFanart4?: string | null; strCreativeCommons?: string | null; strLocked?: string | null; relevance?: TheSportsDBField; }
+.	TheSportsDBPlayerIdRequest	type	-	export interface TheSportsDBPlayerIdRequest { idPlayer: number; }
+.	TheSportsDBPlayerIdRequestSchema	schema	object	TheSportsDBPlayerIdRequestSchema: z.ZodType<TheSportsDBPlayerIdRequest>
+.	TheSportsDBPlayerListResponse	type	-	export interface TheSportsDBPlayerListResponse extends TheSportsDBRecord { list: TheSportsDBPlayer[] | null; }
+.	TheSportsDBPlayerResult	type	-	export interface TheSportsDBPlayerResult extends TheSportsDBRecord { idResult?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; idEvent?: TheSportsDBField; strEvent?: string | null; strResult?: string | null; intPosition?: TheSportsDBField; intPoints?: TheSportsDBField; strDetail?: string | null; dateEvent?: string | null; strSeason?: string | null; strCountry?: string | null; strSport?: string | null; }
+.	TheSportsDBPlayerResultSchema	schema	object	TheSportsDBPlayerResultSchema: z.ZodType<TheSportsDBPlayerResult>
+.	TheSportsDBPlayerResultsMethod	type	-	export interface TheSportsDBPlayerResultsMethod { (req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerResultsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBPlayerIdRequestSchema>>; }
+.	TheSportsDBPlayerResultsResponse	type	-	export interface TheSportsDBPlayerResultsResponse extends TheSportsDBRecord { results: TheSportsDBPlayerResult[] | null; }
+.	TheSportsDBPlayerResultsResponseSchema	schema	object	TheSportsDBPlayerResultsResponseSchema: z.ZodType<TheSportsDBPlayerResultsResponse>
+.	TheSportsDBPlayerSchema	schema	object	TheSportsDBPlayerSchema: z.ZodType<TheSportsDBPlayer>
+.	TheSportsDBPlayerSearchResponse	type	-	export interface TheSportsDBPlayerSearchResponse extends TheSportsDBRecord { search: TheSportsDBPlayer[] | null; }
+.	TheSportsDBPlayerStat	type	-	export interface TheSportsDBPlayerStat extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; idLeague?: TheSportsDBField; strSport?: string | null; strPlayer?: string | null; strTeam?: string | null; strTeamBadge?: string | null; strLeague?: string | null; strLeagueBadge?: string | null; strStatistic?: string | null; strValue?: string | null; strSeason?: string | null; }
+.	TheSportsDBPlayerStatSchema	schema	object	TheSportsDBPlayerStatSchema: z.ZodType<TheSportsDBPlayerStat>
+.	TheSportsDBPlayersResponse	type	-	export interface TheSportsDBPlayersResponse extends TheSportsDBRecord { player: TheSportsDBPlayer[] | null; }
+.	TheSportsDBProvider	type	-	export interface TheSportsDBProvider { v1: TheSportsDBV1Namespace; v2: TheSportsDBV2Namespace; get: TheSportsDBGetNamespace; }
+.	TheSportsDBRecord	type	-	export interface TheSportsDBRecord { [key: string]: unknown; }
+.	TheSportsDBRequestMethod	type	-	export interface TheSportsDBRequestMethod<TRequest, TResponse> { (req: TRequest, signal?: AbortSignal): Promise<TResponse>; schema: z.ZodType<TRequest>; }
+.	TheSportsDBResultsResponse	type	-	export interface TheSportsDBResultsResponse extends TheSportsDBRecord { results: TheSportsDBEvent[] | null; }
+.	TheSportsDBSearchAllLeaguesMethod	type	-	export type TheSportsDBSearchAllLeaguesMethod = TheSportsDBRequestMethod<TheSportsDBSearchAllLeaguesRequest, TheSportsDBSearchAllLeaguesResponse>;
+.	TheSportsDBSearchAllLeaguesRequest	type	-	export type TheSportsDBSearchAllLeaguesRequest = z.input<typeof TheSportsDBSearchAllLeaguesRequestSchema>;
+.	TheSportsDBSearchAllLeaguesRequestInput	type	-	export type TheSportsDBSearchAllLeaguesRequestInput = TheSportsDBSearchAllLeaguesRequest;
+.	TheSportsDBSearchAllLeaguesRequestSchema	schema	object	TheSportsDBSearchAllLeaguesRequestSchema: z.ZodObject<{ country: z.ZodString; sport: z.ZodString; }, z.core.$strip>
+.	TheSportsDBSearchAllLeaguesResponse	type	-	export interface TheSportsDBSearchAllLeaguesResponse extends TheSportsDBRecord { countries: TheSportsDBLeague[] | null; }
+.	TheSportsDBSearchAllSeasonsMethod	type	-	export type TheSportsDBSearchAllSeasonsMethod = TheSportsDBRequestMethod<TheSportsDBSearchAllSeasonsRequest, TheSportsDBSeasonsResponse>;
+.	TheSportsDBSearchAllSeasonsRequest	type	-	export type TheSportsDBSearchAllSeasonsRequest = z.input<typeof TheSportsDBSearchAllSeasonsRequestSchema>;
+.	TheSportsDBSearchAllSeasonsRequestInput	type	-	export type TheSportsDBSearchAllSeasonsRequestInput = TheSportsDBSearchAllSeasonsRequest;
+.	TheSportsDBSearchAllSeasonsRequestSchema	schema	object	TheSportsDBSearchAllSeasonsRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; poster: z.ZodOptional<z.ZodUnion<readonly [ z.ZodBoolean, z.ZodLiteral<0>, z.ZodLiteral<1> ]>>; badge: z.ZodOptional<z.ZodUnion<readonly [ z.ZodBoolean, z.ZodLiteral<0>, z.ZodLiteral<1> ]>>; description: z.ZodOptional<z.ZodUnion<readonly [ z.ZodBoolean, z.ZodLiteral<0>, z.ZodLiteral<1> ]>>; }, z.core.$strip>
+.	TheSportsDBSearchAllTeamsMethod	type	-	export type TheSportsDBSearchAllTeamsMethod = TheSportsDBRequestMethod<TheSportsDBSearchAllTeamsRequest, TheSportsDBTeamsResponse>;
+.	TheSportsDBSearchAllTeamsRequest	type	-	export type TheSportsDBSearchAllTeamsRequest = z.input<typeof TheSportsDBSearchAllTeamsRequestSchema>;
+.	TheSportsDBSearchAllTeamsRequestInput	type	-	export type TheSportsDBSearchAllTeamsRequestInput = TheSportsDBSearchAllTeamsRequest;
+.	TheSportsDBSearchAllTeamsRequestSchema	schema	object	TheSportsDBSearchAllTeamsRequestSchema: z.ZodObject<{ league: z.ZodOptional<z.ZodString>; sport: z.ZodOptional<z.ZodString>; country: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	TheSportsDBSearchEventRequest	type	-	export type TheSportsDBSearchEventRequest = z.input<typeof TheSportsDBSearchEventRequestSchema>;
+.	TheSportsDBSearchEventRequestInput	type	-	export type TheSportsDBSearchEventRequestInput = TheSportsDBSearchEventRequest;
+.	TheSportsDBSearchEventRequestSchema	schema	object	TheSportsDBSearchEventRequestSchema: z.ZodObject<{ eventName: z.ZodString; }, z.core.$strip>
+.	TheSportsDBSearchEventsMethod	type	-	export interface TheSportsDBSearchEventsMethod { (req: TheSportsDBSearchEventsRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBSearchEventsRequestSchema>>; }
+.	TheSportsDBSearchEventsRequest	type	-	export interface TheSportsDBSearchEventsRequest { event: string; season?: string; date?: string; filename?: string; }
+.	TheSportsDBSearchEventsRequestSchema	schema	object	TheSportsDBSearchEventsRequestSchema: z.ZodType<TheSportsDBSearchEventsRequest>
+.	TheSportsDBSearchFilenameMethod	type	-	export interface TheSportsDBSearchFilenameMethod { (req: TheSportsDBSearchFilenameRequest, signal?: AbortSignal): Promise<TheSportsDBFilenameSearchResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBSearchFilenameRequestSchema>>; }
+.	TheSportsDBSearchFilenameRequest	type	-	export interface TheSportsDBSearchFilenameRequest { filename: string; season?: string; }
+.	TheSportsDBSearchFilenameRequestSchema	schema	object	TheSportsDBSearchFilenameRequestSchema: z.ZodType<TheSportsDBSearchFilenameRequest>
+.	TheSportsDBSearchLeagueRequest	type	-	export type TheSportsDBSearchLeagueRequest = z.input<typeof TheSportsDBSearchLeagueRequestSchema>;
+.	TheSportsDBSearchLeagueRequestInput	type	-	export type TheSportsDBSearchLeagueRequestInput = TheSportsDBSearchLeagueRequest;
+.	TheSportsDBSearchLeagueRequestSchema	schema	object	TheSportsDBSearchLeagueRequestSchema: z.ZodObject<{ leagueName: z.ZodString; }, z.core.$strip>
+.	TheSportsDBSearchPlayerRequest	type	-	export type TheSportsDBSearchPlayerRequest = z.input<typeof TheSportsDBSearchPlayerRequestSchema>;
+.	TheSportsDBSearchPlayerRequestInput	type	-	export type TheSportsDBSearchPlayerRequestInput = TheSportsDBSearchPlayerRequest;
+.	TheSportsDBSearchPlayerRequestSchema	schema	object	TheSportsDBSearchPlayerRequestSchema: z.ZodObject<{ playerName: z.ZodString; }, z.core.$strip>
+.	TheSportsDBSearchPlayersMethod	type	-	export interface TheSportsDBSearchPlayersMethod { (req: TheSportsDBSearchPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBSearchPlayersRequestSchema>>; }
+.	TheSportsDBSearchPlayersRequest	type	-	export interface TheSportsDBSearchPlayersRequest { player: string; }
+.	TheSportsDBSearchPlayersRequestSchema	schema	object	TheSportsDBSearchPlayersRequestSchema: z.ZodType<TheSportsDBSearchPlayersRequest>
+.	TheSportsDBSearchTeamRequest	type	-	export type TheSportsDBSearchTeamRequest = z.input<typeof TheSportsDBSearchTeamRequestSchema>;
+.	TheSportsDBSearchTeamRequestInput	type	-	export type TheSportsDBSearchTeamRequestInput = TheSportsDBSearchTeamRequest;
+.	TheSportsDBSearchTeamRequestSchema	schema	object	TheSportsDBSearchTeamRequestSchema: z.ZodObject<{ teamName: z.ZodString; }, z.core.$strip>
+.	TheSportsDBSearchTeamsMethod	type	-	export interface TheSportsDBSearchTeamsMethod { (req: TheSportsDBSearchTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBSearchTeamsRequestSchema>>; }
+.	TheSportsDBSearchTeamsRequest	type	-	export interface TheSportsDBSearchTeamsRequest { team: string; }
+.	TheSportsDBSearchTeamsRequestSchema	schema	object	TheSportsDBSearchTeamsRequestSchema: z.ZodType<TheSportsDBSearchTeamsRequest>
+.	TheSportsDBSearchVenueRequest	type	-	export type TheSportsDBSearchVenueRequest = z.input<typeof TheSportsDBSearchVenueRequestSchema>;
+.	TheSportsDBSearchVenueRequestInput	type	-	export type TheSportsDBSearchVenueRequestInput = TheSportsDBSearchVenueRequest;
+.	TheSportsDBSearchVenueRequestSchema	schema	object	TheSportsDBSearchVenueRequestSchema: z.ZodObject<{ venueName: z.ZodString; }, z.core.$strip>
+.	TheSportsDBSearchVenuesMethod	type	-	export interface TheSportsDBSearchVenuesMethod { (req: TheSportsDBSearchVenuesRequest, signal?: AbortSignal): Promise<TheSportsDBVenuesResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBSearchVenuesRequestSchema>>; }
+.	TheSportsDBSearchVenuesRequest	type	-	export interface TheSportsDBSearchVenuesRequest { venue: string; }
+.	TheSportsDBSearchVenuesRequestSchema	schema	object	TheSportsDBSearchVenuesRequestSchema: z.ZodType<TheSportsDBSearchVenuesRequest>
+.	TheSportsDBSeason	type	-	export interface TheSportsDBSeason extends TheSportsDBRecord { strSeason?: string; strBadge?: string | null; strPoster?: string | null; strDescriptionEN?: string | null; }
+.	TheSportsDBSeasonListResponse	type	-	export interface TheSportsDBSeasonListResponse extends TheSportsDBRecord { list: TheSportsDBSeason[] | null; }
+.	TheSportsDBSeasonPoster	type	-	export interface TheSportsDBSeasonPoster extends TheSportsDBRecord { strSeason?: string; strPoster?: string | null; }
+.	TheSportsDBSeasonPosterListResponse	type	-	export interface TheSportsDBSeasonPosterListResponse extends TheSportsDBRecord { list: TheSportsDBSeasonPoster[] | null; }
+.	TheSportsDBSeasonsResponse	type	-	export interface TheSportsDBSeasonsResponse extends TheSportsDBRecord { seasons: TheSportsDBSeason[] | null; }
+.	TheSportsDBSport	type	-	export interface TheSportsDBSport extends TheSportsDBRecord { idSport?: string; strSport?: string; strFormat?: string; strSportThumb?: string; strSportThumbGreen?: string; strSportDescription?: string; }
+.	TheSportsDBSportListResponse	type	-	export interface TheSportsDBSportListResponse extends TheSportsDBRecord { all: TheSportsDBSport[] | null; }
+.	TheSportsDBSportsResponse	type	-	export interface TheSportsDBSportsResponse extends TheSportsDBRecord { sports: TheSportsDBSport[] | null; }
+.	TheSportsDBTVEvent	type	-	export interface TheSportsDBTVEvent extends TheSportsDBRecord { id?: TheSportsDBField; idEvent?: TheSportsDBField; intDivision?: TheSportsDBField; strSport?: string | null; strEvent?: string | null; strEventThumb?: string | null; strEventPoster?: string | null; strEventBanner?: string | null; strEventSquare?: string | null; idChannel?: TheSportsDBField; strChannel?: string | null; strCountry?: string | null; strEventCountry?: string | null; strLogo?: string | null; dateEvent?: string | null; strTime?: string | null; strTimestamp?: string | null; }
+.	TheSportsDBTVEventsResponse	type	-	export interface TheSportsDBTVEventsResponse extends TheSportsDBRecord { tvevents: TheSportsDBTVEvent[] | null; }
+.	TheSportsDBTVHighlight	type	-	export interface TheSportsDBTVHighlight extends TheSportsDBRecord { idEvent?: TheSportsDBField; strEvent?: string | null; strSport?: string | null; idLeague?: TheSportsDBField; strLeague?: string | null; strVideo?: string | null; strPoster?: string | null; strThumb?: string | null; strFanart?: string | null; strSeason?: string | null; dateEvent?: string | null; }
+.	TheSportsDBTVHighlightsResponse	type	-	export interface TheSportsDBTVHighlightsResponse extends TheSportsDBRecord { tvhighlights: TheSportsDBTVHighlight[] | null; }
+.	TheSportsDBTableLookupMethod	type	-	export interface TheSportsDBTableLookupMethod { (req: TheSportsDBTableLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTableLookupResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBTableLookupRequestSchema>>; }
+.	TheSportsDBTableLookupParsedRequest	type	-	export type TheSportsDBTableLookupParsedRequest = z.output<typeof TheSportsDBTableLookupRequestSchema>;
+.	TheSportsDBTableLookupRequest	type	-	export interface TheSportsDBTableLookupRequest { idLeague: TheSportsDBId; season?: string; }
+.	TheSportsDBTableLookupRequestInput	type	-	export type TheSportsDBTableLookupRequestInput = TheSportsDBTableLookupRequest;
+.	TheSportsDBTableLookupRequestSchema	schema	object	TheSportsDBTableLookupRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; season: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+.	TheSportsDBTableLookupResponse	type	-	export interface TheSportsDBTableLookupResponse extends TheSportsDBRecord { table: TheSportsDBTableRow[] | null; }
+.	TheSportsDBTableRow	type	-	export interface TheSportsDBTableRow extends TheSportsDBRecord { idStanding?: TheSportsDBField; idTeam?: TheSportsDBField; idLeague?: TheSportsDBField; strTeam?: string | null; strLeague?: string | null; strSeason?: string | null; intRank?: TheSportsDBField; intPlayed?: TheSportsDBField; intWin?: TheSportsDBField; intDraw?: TheSportsDBField; intLoss?: TheSportsDBField; intGoalsFor?: TheSportsDBField; intGoalsAgainst?: TheSportsDBField; intGoalDifference?: TheSportsDBField; intPoints?: TheSportsDBField; strDescription?: string | null; }
+.	TheSportsDBTeam	type	-	export interface TheSportsDBTeam extends TheSportsDBRecord { idTeam?: TheSportsDBField; idESPN?: TheSportsDBField; idAPIfootball?: TheSportsDBField; intLoved?: TheSportsDBField; strTeam?: string | null; strTeamAlternate?: string | null; strTeamShort?: string | null; intFormedYear?: TheSportsDBField; idLeague?: TheSportsDBField; strLeague?: string | null; strLeague2?: string | null; idLeague2?: TheSportsDBField; strLeague3?: string | null; idLeague3?: TheSportsDBField; strLeague4?: string | null; idLeague4?: TheSportsDBField; strLeague5?: string | null; idLeague5?: TheSportsDBField; strLeague6?: string | null; idLeague6?: TheSportsDBField; idVenue?: TheSportsDBField; strVenue?: string | null; strStadium?: string | null; strStadiumThumb?: string | null; strStadiumDescription?: string | null; strStadiumLocation?: string | null; intStadiumCapacity?: TheSportsDBField; strSport?: string | null; strCountry?: string | null; strKeywords?: string | null; strRSS?: string | null; strWebsite?: string | null; strFacebook?: string | null; strTwitter?: string | null; strInstagram?: string | null; strYoutube?: string | null; strDescriptionEN?: string | null; strGender?: string | null; strBadge?: string | null; strLogo?: string | null; strTeamBadge?: string | null; strTeamJersey?: string | null; strTeamLogo?: string | null; strFanart1?: string | null; strFanart2?: string | null; strFanart3?: string | null; strFanart4?: string | null; strTeamFanart1?: string | null; strTeamFanart2?: string | null; strTeamFanart3?: string | null; strTeamFanart4?: string | null; strBanner?: string | null; strTeamBanner?: string | null; strEquipment?: string | null; strLocked?: string | null; }
+.	TheSportsDBTeamEventsRequest	type	-	export type TheSportsDBTeamEventsRequest = z.input<typeof TheSportsDBTeamEventsRequestSchema>;
+.	TheSportsDBTeamEventsRequestInput	type	-	export type TheSportsDBTeamEventsRequestInput = TheSportsDBTeamEventsRequest;
+.	TheSportsDBTeamEventsRequestSchema	schema	object	TheSportsDBTeamEventsRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBTeamIdRequest	type	-	export type TheSportsDBTeamIdRequest = z.input<typeof TheSportsDBTeamIdRequestSchema>;
+.	TheSportsDBTeamIdRequestInput	type	-	export type TheSportsDBTeamIdRequestInput = TheSportsDBTeamIdRequest;
+.	TheSportsDBTeamIdRequestSchema	schema	object	TheSportsDBTeamIdRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBTeamListResponse	type	-	export interface TheSportsDBTeamListResponse extends TheSportsDBRecord { list: TheSportsDBTeam[] | null; }
+.	TheSportsDBTeamLookupMethod	type	-	export interface TheSportsDBTeamLookupMethod { (req: TheSportsDBTeamLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTeamLookupResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBTeamLookupRequestSchema>>; }
+.	TheSportsDBTeamLookupParsedRequest	type	-	export type TheSportsDBTeamLookupParsedRequest = z.output<typeof TheSportsDBTeamLookupRequestSchema>;
+.	TheSportsDBTeamLookupRequest	type	-	export interface TheSportsDBTeamLookupRequest { idTeam: TheSportsDBId; }
+.	TheSportsDBTeamLookupRequestInput	type	-	export type TheSportsDBTeamLookupRequestInput = TheSportsDBTeamLookupRequest;
+.	TheSportsDBTeamLookupRequestSchema	schema	object	TheSportsDBTeamLookupRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBTeamLookupResponse	type	-	export interface TheSportsDBTeamLookupResponse extends TheSportsDBRecord { teams: TheSportsDBTeam[] | null; }
+.	TheSportsDBTeamScheduleMethod	type	-	export interface TheSportsDBTeamScheduleMethod { (req: TheSportsDBTeamScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>; schema: z.ZodType<z.infer<typeof TheSportsDBTeamScheduleRequestSchema>>; }
+.	TheSportsDBTeamScheduleParsedRequest	type	-	export type TheSportsDBTeamScheduleParsedRequest = z.output<typeof TheSportsDBTeamScheduleRequestSchema>;
+.	TheSportsDBTeamScheduleRequest	type	-	export interface TheSportsDBTeamScheduleRequest { idTeam: TheSportsDBId; }
+.	TheSportsDBTeamScheduleRequestInput	type	-	export type TheSportsDBTeamScheduleRequestInput = TheSportsDBTeamScheduleRequest;
+.	TheSportsDBTeamScheduleRequestSchema	schema	object	TheSportsDBTeamScheduleRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBTeamSearchResponse	type	-	export interface TheSportsDBTeamSearchResponse extends TheSportsDBRecord { search: TheSportsDBTeam[] | null; }
+.	TheSportsDBTeamsResponse	type	-	export interface TheSportsDBTeamsResponse extends TheSportsDBRecord { teams: TheSportsDBTeam[] | null; }
+.	TheSportsDBTimeline	type	-	export interface TheSportsDBTimeline extends TheSportsDBRecord { idTimeline?: TheSportsDBField; idEvent?: TheSportsDBField; strTimeline?: string | null; strTimelineDetail?: string | null; strHome?: string | null; strEvent?: string | null; idPlayer?: TheSportsDBField; strPlayer?: string | null; idAssist?: TheSportsDBField; strAssist?: string | null; intTime?: TheSportsDBField; strPeriod?: string | null; idTeam?: TheSportsDBField; strTeam?: string | null; strComment?: string | null; dateEvent?: string | null; strSeason?: string | null; }
+.	TheSportsDBTimelineResponse	type	-	export interface TheSportsDBTimelineResponse extends TheSportsDBRecord { timeline: TheSportsDBTimeline[] | null; }
+.	TheSportsDBTimelineResponseSchema	schema	object	TheSportsDBTimelineResponseSchema: z.ZodType<TheSportsDBTimelineResponse>
+.	TheSportsDBTimelineSchema	schema	object	TheSportsDBTimelineSchema: z.ZodType<TheSportsDBTimeline>
+.	TheSportsDBTvEvent	type	-	export interface TheSportsDBTvEvent extends TheSportsDBRecord { id?: TheSportsDBField; idEvent?: TheSportsDBField; strSport?: string | null; strEvent?: string | null; strEventThumb?: string | null; strEventPoster?: string | null; strEventBanner?: string | null; strEventSquare?: string | null; idChannel?: TheSportsDBField; strCountry?: string | null; strEventCountry?: string | null; strLogo?: string | null; strChannel?: string | null; strSeason?: string | null; strTime?: string | null; dateEvent?: string | null; strTimeStamp?: string | null; }
+.	TheSportsDBTvEventResponse	type	-	export interface TheSportsDBTvEventResponse extends TheSportsDBRecord { tvevent: TheSportsDBTvEvent[] | null; }
+.	TheSportsDBTvEventResponseSchema	schema	object	TheSportsDBTvEventResponseSchema: z.ZodType<TheSportsDBTvEventResponse>
+.	TheSportsDBTvEventSchema	schema	object	TheSportsDBTvEventSchema: z.ZodType<TheSportsDBTvEvent>
+.	TheSportsDBV1LookupNamespace	type	-	export interface TheSportsDBV1LookupNamespace { league: TheSportsDBLeagueLookupMethod; table: TheSportsDBTableLookupMethod; team: TheSportsDBTeamLookupMethod; equipment: TheSportsDBEquipmentLookupMethod; venue: TheSportsDBVenueLookupMethod; }
+.	TheSportsDBV1Namespace	type	-	export interface TheSportsDBV1Namespace { allSports: TheSportsDBAllSportsMethod; allCountries: TheSportsDBAllCountriesMethod; allLeagues: TheSportsDBAllLeaguesMethod; lookup: TheSportsDBV1LookupNamespace; searchAllLeagues: TheSportsDBSearchAllLeaguesMethod; searchAllSeasons: TheSportsDBSearchAllSeasonsMethod; searchAllTeams: TheSportsDBSearchAllTeamsMethod; lookupAllPlayers: TheSportsDBLookupAllPlayersMethod; searchTeams: TheSportsDBSearchTeamsMethod; searchEvents: TheSportsDBSearchEventsMethod; searchFilename: TheSportsDBSearchFilenameMethod; searchPlayers: TheSportsDBSearchPlayersMethod; searchVenues: TheSportsDBSearchVenuesMethod; eventsnext: TheSportsDBEventsnextMethod; eventslast: TheSportsDBEventslastMethod; eventsnextleague: TheSportsDBEventsnextleagueMethod; eventspastleague: TheSportsDBEventspastleagueMethod; eventsday: TheSportsDBEventsdayMethod; eventsseason: TheSportsDBEventsseasonMethod; eventstv: TheSportsDBEventstvMethod; eventshighlights: TheSportsDBEventshighlightsMethod; lookupplayer: TheSportsDBLookupPlayerMethod; lookuphonours: TheSportsDBLookupHonoursMethod; lookupformerteams: TheSportsDBLookupFormerTeamsMethod; lookupmilestones: TheSportsDBLookupMilestonesMethod; lookupcontracts: TheSportsDBLookupContractsMethod; playerresults: TheSportsDBPlayerResultsMethod; lookupplayerstats: TheSportsDBLookupPlayerStatsMethod; lookupEvent: TheSportsDBLookupEventMethod; eventResults: TheSportsDBEventResultsMethod; lookupLineup: TheSportsDBLookupLineupMethod; lookupTimeline: TheSportsDBLookupTimelineMethod; lookupEventStats: TheSportsDBLookupEventStatsMethod; lookupTv: TheSportsDBLookupTvMethod; }
+.	TheSportsDBV2AllCountriesMethod	type	-	export type TheSportsDBV2AllCountriesMethod = TheSportsDBEndpointMethod<TheSportsDBCountryLookupResponse>;
+.	TheSportsDBV2AllLeaguesMethod	type	-	export type TheSportsDBV2AllLeaguesMethod = TheSportsDBEndpointMethod<TheSportsDBLeagueListResponse>;
+.	TheSportsDBV2AllNamespace	type	-	export interface TheSportsDBV2AllNamespace { countries: TheSportsDBV2AllCountriesMethod; sports: TheSportsDBV2AllSportsMethod; leagues: TheSportsDBV2AllLeaguesMethod; }
+.	TheSportsDBV2AllSportsMethod	type	-	export type TheSportsDBV2AllSportsMethod = TheSportsDBEndpointMethod<TheSportsDBSportListResponse>;
+.	TheSportsDBV2EventBroadcast	type	-	export interface TheSportsDBV2EventBroadcast extends TheSportsDBRecord { id?: TheSportsDBField; idEvent?: TheSportsDBField; strSport?: string | null; strEvent?: string | null; idChannel?: TheSportsDBField; strCountry?: string | null; strLogo?: string | null; strChannel?: string | null; strSeason?: string | null; strTime?: string | null; dateEvent?: string | null; strTimeStamp?: string | null; }
+.	TheSportsDBV2EventBroadcastResponse	type	-	export interface TheSportsDBV2EventBroadcastResponse extends TheSportsDBRecord { lookup: TheSportsDBV2EventBroadcast[] | null; }
+.	TheSportsDBV2EventHighlightsLookupMethod	type	-	export type TheSportsDBV2EventHighlightsLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2EventLookupRequest, TheSportsDBV2EventLookupResponse, typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2EventLineup	type	-	export interface TheSportsDBV2EventLineup extends TheSportsDBRecord { idLineup?: TheSportsDBField; idEvent?: TheSportsDBField; strEvent?: string | null; strPosition?: string | null; strPositionShort?: string | null; strFormation?: string | null; strHome?: string | null; strSubstitute?: string | null; intSquadNumber?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; strTeam?: string | null; strCountry?: string | null; strSeason?: string | null; }
+.	TheSportsDBV2EventLineupLookupMethod	type	-	export type TheSportsDBV2EventLineupLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2EventLookupRequest, TheSportsDBV2EventLineupResponse, typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2EventLineupResponse	type	-	export interface TheSportsDBV2EventLineupResponse extends TheSportsDBRecord { lookup: TheSportsDBV2EventLineup[] | null; }
+.	TheSportsDBV2EventLookup	type	-	export interface TheSportsDBV2EventLookup extends TheSportsDBRecord { idEvent?: TheSportsDBField; idAPIfootball?: TheSportsDBField; strEvent?: string | null; strEventAlternate?: string | null; strFilename?: string | null; strSport?: string | null; idLeague?: TheSportsDBField; strLeague?: string | null; strLeagueBadge?: string | null; strSeason?: string | null; strHomeTeam?: string | null; strAwayTeam?: string | null; intHomeScore?: TheSportsDBField; intRound?: TheSportsDBField; intAwayScore?: TheSportsDBField; strTimestamp?: string | null; dateEvent?: string | null; strTime?: string | null; idVenue?: TheSportsDBField; strVenue?: string | null; strCountry?: string | null; strVideo?: string | null; strStatus?: string | null; }
+.	TheSportsDBV2EventLookupMethod	type	-	export type TheSportsDBV2EventLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2EventLookupRequest, TheSportsDBV2EventLookupResponse, typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2EventLookupParsedRequest	type	-	export type TheSportsDBV2EventLookupParsedRequest = z.output<typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2EventLookupRequest	type	-	export interface TheSportsDBV2EventLookupRequest { idEvent: TheSportsDBId; }
+.	TheSportsDBV2EventLookupRequestInput	type	-	export type TheSportsDBV2EventLookupRequestInput = TheSportsDBV2EventLookupRequest;
+.	TheSportsDBV2EventLookupRequestSchema	schema	object	TheSportsDBV2EventLookupRequestSchema: z.ZodObject<{ idEvent: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBV2EventLookupResponse	type	-	export interface TheSportsDBV2EventLookupResponse extends TheSportsDBRecord { lookup: TheSportsDBV2EventLookup[] | null; }
+.	TheSportsDBV2EventResult	type	-	export interface TheSportsDBV2EventResult extends TheSportsDBRecord { idResult?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; idEvent?: TheSportsDBField; strEvent?: string | null; strResult?: string | null; intPosition?: TheSportsDBField; intPoints?: TheSportsDBField; strDetail?: string | null; dateEvent?: string | null; strSeason?: string | null; strCountry?: string | null; strSport?: string | null; }
+.	TheSportsDBV2EventResultsLookupMethod	type	-	export type TheSportsDBV2EventResultsLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2EventLookupRequest, TheSportsDBV2EventResultsResponse, typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2EventResultsResponse	type	-	export interface TheSportsDBV2EventResultsResponse extends TheSportsDBRecord { lookup: TheSportsDBV2EventResult[] | null; }
+.	TheSportsDBV2EventStatistic	type	-	export interface TheSportsDBV2EventStatistic extends TheSportsDBRecord { idStatistic?: TheSportsDBField; idEvent?: TheSportsDBField; idApiFootball?: TheSportsDBField; strEvent?: string | null; strStat?: string | null; intHome?: TheSportsDBField; intAway?: TheSportsDBField; }
+.	TheSportsDBV2EventStatisticsResponse	type	-	export interface TheSportsDBV2EventStatisticsResponse extends TheSportsDBRecord { lookup: TheSportsDBV2EventStatistic[] | null; }
+.	TheSportsDBV2EventStatsLookupMethod	type	-	export type TheSportsDBV2EventStatsLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2EventLookupRequest, TheSportsDBV2EventStatisticsResponse, typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2EventTimeline	type	-	export interface TheSportsDBV2EventTimeline extends TheSportsDBRecord { idTimeline?: TheSportsDBField; idEvent?: TheSportsDBField; strTimeline?: string | null; strTimelineDetail?: string | null; strHome?: string | null; strEvent?: string | null; idAPIfootball?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idAssist?: TheSportsDBField; strAssist?: string | null; intTime?: TheSportsDBField; idTeam?: TheSportsDBField; strTeam?: string | null; strComment?: string | null; dateEvent?: string | null; strSeason?: string | null; }
+.	TheSportsDBV2EventTimelineLookupMethod	type	-	export type TheSportsDBV2EventTimelineLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2EventLookupRequest, TheSportsDBV2EventTimelineResponse, typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2EventTimelineResponse	type	-	export interface TheSportsDBV2EventTimelineResponse extends TheSportsDBRecord { lookup: TheSportsDBV2EventTimeline[] | null; }
+.	TheSportsDBV2EventTvLookupMethod	type	-	export type TheSportsDBV2EventTvLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2EventLookupRequest, TheSportsDBV2EventBroadcastResponse, typeof TheSportsDBV2EventLookupRequestSchema>;
+.	TheSportsDBV2FilterNamespace	type	-	export interface TheSportsDBV2FilterNamespace { tv: TheSportsDBV2FilterTvNamespace; }
+.	TheSportsDBV2FilterTvChannelIdMethod	type	-	export type TheSportsDBV2FilterTvChannelIdMethod = TheSportsDBRequestMethod<TheSportsDBFilterTvChannelIdRequest, TheSportsDBEventFilterResponse>;
+.	TheSportsDBV2FilterTvChannelMethod	type	-	export type TheSportsDBV2FilterTvChannelMethod = TheSportsDBRequestMethod<TheSportsDBFilterTvChannelRequest, TheSportsDBEventFilterResponse>;
+.	TheSportsDBV2FilterTvCountryMethod	type	-	export type TheSportsDBV2FilterTvCountryMethod = TheSportsDBRequestMethod<TheSportsDBFilterTvCountryRequest, TheSportsDBEventFilterResponse>;
+.	TheSportsDBV2FilterTvDayMethod	type	-	export type TheSportsDBV2FilterTvDayMethod = TheSportsDBRequestMethod<TheSportsDBFilterTvDayRequest, TheSportsDBEventFilterResponse>;
+.	TheSportsDBV2FilterTvNamespace	type	-	export interface TheSportsDBV2FilterTvNamespace { day: TheSportsDBV2FilterTvDayMethod; country: TheSportsDBV2FilterTvCountryMethod; sport: TheSportsDBV2FilterTvSportMethod; channel: TheSportsDBV2FilterTvChannelMethod; channelid: TheSportsDBV2FilterTvChannelIdMethod; }
+.	TheSportsDBV2FilterTvSportMethod	type	-	export type TheSportsDBV2FilterTvSportMethod = TheSportsDBRequestMethod<TheSportsDBFilterTvSportRequest, TheSportsDBEventFilterResponse>;
+.	TheSportsDBV2FormerTeam	type	-	export interface TheSportsDBV2FormerTeam extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; idFormerTeam?: TheSportsDBField; strSport?: string | null; strPlayer?: string | null; strFormerTeam?: string | null; strMoveType?: string | null; strBadge?: string | null; strJoined?: string | null; strDeparted?: string | null; }
+.	TheSportsDBV2FormerTeamsResponse	type	-	export interface TheSportsDBV2FormerTeamsResponse extends TheSportsDBRecord { lookup: TheSportsDBV2FormerTeam[] | null; }
+.	TheSportsDBV2League	type	-	export interface TheSportsDBV2League extends TheSportsDBLeague { idAPIfootball?: TheSportsDBField; strCurrentSeason?: string | null; intFormedYear?: TheSportsDBField; dateFirstEvent?: string | null; strGender?: string | null; strWebsite?: string | null; strDescriptionEN?: string | null; strTvRights?: string | null; strBanner?: string | null; strNaming?: string | null; strComplete?: string | null; strLocked?: string | null; }
+.	TheSportsDBV2LeagueLookupMethod	type	-	export type TheSportsDBV2LeagueLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2LeagueLookupRequest, TheSportsDBV2LeagueLookupResponse, typeof TheSportsDBV2LeagueLookupRequestSchema>;
+.	TheSportsDBV2LeagueLookupParsedRequest	type	-	export type TheSportsDBV2LeagueLookupParsedRequest = z.output<typeof TheSportsDBV2LeagueLookupRequestSchema>;
+.	TheSportsDBV2LeagueLookupRequest	type	-	export interface TheSportsDBV2LeagueLookupRequest { idLeague: TheSportsDBId; }
+.	TheSportsDBV2LeagueLookupRequestInput	type	-	export type TheSportsDBV2LeagueLookupRequestInput = TheSportsDBV2LeagueLookupRequest;
+.	TheSportsDBV2LeagueLookupRequestSchema	schema	object	TheSportsDBV2LeagueLookupRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBV2LeagueLookupResponse	type	-	export interface TheSportsDBV2LeagueLookupResponse extends TheSportsDBRecord { lookup: TheSportsDBV2League[] | null; }
+.	TheSportsDBV2ListNamespace	type	-	export interface TheSportsDBV2ListNamespace { teams: TheSportsDBV2ListTeamsMethod; seasons: TheSportsDBV2ListSeasonsMethod; seasonposters: TheSportsDBV2ListSeasonPostersMethod; players: TheSportsDBV2ListPlayersMethod; }
+.	TheSportsDBV2ListPlayersMethod	type	-	export type TheSportsDBV2ListPlayersMethod = TheSportsDBRequestMethod<TheSportsDBTeamIdRequest, TheSportsDBPlayerListResponse>;
+.	TheSportsDBV2ListSeasonPostersMethod	type	-	export type TheSportsDBV2ListSeasonPostersMethod = TheSportsDBRequestMethod<TheSportsDBLeagueIdRequest, TheSportsDBSeasonPosterListResponse>;
+.	TheSportsDBV2ListSeasonsMethod	type	-	export type TheSportsDBV2ListSeasonsMethod = TheSportsDBRequestMethod<TheSportsDBLeagueIdRequest, TheSportsDBSeasonListResponse>;
+.	TheSportsDBV2ListTeamsMethod	type	-	export type TheSportsDBV2ListTeamsMethod = TheSportsDBRequestMethod<TheSportsDBLeagueIdRequest, TheSportsDBTeamListResponse>;
+.	TheSportsDBV2LiveScoreNamespace	type	-	export interface TheSportsDBV2LiveScoreNamespace { bySport: TheSportsDBLiveScoreSportMethod; byLeague: TheSportsDBLiveScoreLeagueMethod; all: TheSportsDBLiveScoreAllMethod; }
+.	TheSportsDBV2LookupNamespace	type	-	export interface TheSportsDBV2LookupNamespace { league: TheSportsDBV2LeagueLookupMethod; team: TheSportsDBV2TeamLookupMethod; teamEquipment: TheSportsDBV2TeamEquipmentLookupMethod; player: TheSportsDBV2PlayerLookupMethod; playerContracts: TheSportsDBV2PlayerContractsLookupMethod; playerResults: TheSportsDBV2PlayerResultsLookupMethod; playerHonours: TheSportsDBV2PlayerHonoursLookupMethod; playerMilestones: TheSportsDBV2PlayerMilestonesLookupMethod; playerTeams: TheSportsDBV2PlayerTeamsLookupMethod; playerStats: TheSportsDBV2PlayerStatsLookupMethod; event: TheSportsDBV2EventLookupMethod; eventLineup: TheSportsDBV2EventLineupLookupMethod; eventResults: TheSportsDBV2EventResultsLookupMethod; eventStats: TheSportsDBV2EventStatsLookupMethod; eventTimeline: TheSportsDBV2EventTimelineLookupMethod; eventTv: TheSportsDBV2EventTvLookupMethod; eventHighlights: TheSportsDBV2EventHighlightsLookupMethod; venue: TheSportsDBV2VenueLookupMethod; }
+.	TheSportsDBV2LookupResponse	type	-	export interface TheSportsDBV2LookupResponse<TItem extends TheSportsDBRecord> extends TheSportsDBRecord { lookup: TItem[] | null; }
+.	TheSportsDBV2Namespace	type	-	export interface TheSportsDBV2Namespace { lookup: TheSportsDBV2LookupNamespace; schedule: TheSportsDBV2ScheduleNamespace; livescore: TheSportsDBV2LiveScoreNamespace; search: TheSportsDBV2SearchNamespace; all: TheSportsDBV2AllNamespace; list: TheSportsDBV2ListNamespace; filter: TheSportsDBV2FilterNamespace; }
+.	TheSportsDBV2PlayerCareerHistory	type	-	export interface TheSportsDBV2PlayerCareerHistory extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; strSport?: string | null; strPlayer?: string | null; strTeam?: string | null; strBadge?: string | null; strYearStart?: string | null; strYearEnd?: string | null; strWage?: string | null; }
+.	TheSportsDBV2PlayerCareerHistoryResponse	type	-	export interface TheSportsDBV2PlayerCareerHistoryResponse extends TheSportsDBRecord { lookup: TheSportsDBV2PlayerCareerHistory[] | null; }
+.	TheSportsDBV2PlayerContractsLookupMethod	type	-	export type TheSportsDBV2PlayerContractsLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2PlayerLookupRequest, TheSportsDBV2PlayerCareerHistoryResponse, typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2PlayerHonour	type	-	export interface TheSportsDBV2PlayerHonour extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; idLeague?: TheSportsDBField; idHonour?: TheSportsDBField; strSport?: string | null; strPlayer?: string | null; strTeam?: string | null; strTeamBadge?: string | null; strHonour?: string | null; strHonourLogo?: string | null; strHonourTrophy?: string | null; strSeason?: string | null; }
+.	TheSportsDBV2PlayerHonourLookupResponse	type	-	export interface TheSportsDBV2PlayerHonourLookupResponse extends TheSportsDBRecord { lookup: TheSportsDBV2PlayerHonour[] | null; }
+.	TheSportsDBV2PlayerHonoursLookupMethod	type	-	export type TheSportsDBV2PlayerHonoursLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2PlayerLookupRequest, TheSportsDBV2PlayerHonourLookupResponse, typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2PlayerLookup	type	-	export interface TheSportsDBV2PlayerLookup extends TheSportsDBRecord { idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; idTeam2?: TheSportsDBField; idTeamNational?: TheSportsDBField; idAPIfootball?: TheSportsDBField; strNationality?: string | null; strPlayer?: string | null; strPlayerAlternate?: string | null; strTeam?: string | null; strTeam2?: string | null; strSport?: string | null; dateBorn?: string | null; dateDied?: string | null; strNumber?: string | null; strStatus?: string | null; strDescriptionEN?: string | null; strGender?: string | null; strPosition?: string | null; strHeight?: string | null; strWeight?: string | null; strThumb?: string | null; strCutout?: string | null; strRender?: string | null; strLocked?: string | null; }
+.	TheSportsDBV2PlayerLookupMethod	type	-	export type TheSportsDBV2PlayerLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2PlayerLookupRequest, TheSportsDBV2PlayerLookupResponse, typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2PlayerLookupParsedRequest	type	-	export type TheSportsDBV2PlayerLookupParsedRequest = z.output<typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2PlayerLookupRequest	type	-	export interface TheSportsDBV2PlayerLookupRequest { idPlayer: TheSportsDBId; }
+.	TheSportsDBV2PlayerLookupRequestInput	type	-	export type TheSportsDBV2PlayerLookupRequestInput = TheSportsDBV2PlayerLookupRequest;
+.	TheSportsDBV2PlayerLookupRequestSchema	schema	object	TheSportsDBV2PlayerLookupRequestSchema: z.ZodObject<{ idPlayer: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBV2PlayerLookupResponse	type	-	export interface TheSportsDBV2PlayerLookupResponse extends TheSportsDBRecord { lookup: TheSportsDBV2PlayerLookup[] | null; }
+.	TheSportsDBV2PlayerMilestone	type	-	export interface TheSportsDBV2PlayerMilestone extends TheSportsDBRecord { id?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; idMilestone?: TheSportsDBField; strTeam?: string | null; strSport?: string | null; strMilestone?: string | null; strMilestoneLogo?: string | null; dateMilestone?: string | null; }
+.	TheSportsDBV2PlayerMilestonesLookupMethod	type	-	export type TheSportsDBV2PlayerMilestonesLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2PlayerLookupRequest, TheSportsDBV2PlayerMilestonesResponse, typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2PlayerMilestonesResponse	type	-	export interface TheSportsDBV2PlayerMilestonesResponse extends TheSportsDBRecord { lookup: TheSportsDBV2PlayerMilestone[] | null; }
+.	TheSportsDBV2PlayerResult	type	-	export interface TheSportsDBV2PlayerResult extends TheSportsDBRecord { idResult?: TheSportsDBField; idPlayer?: TheSportsDBField; strPlayer?: string | null; idTeam?: TheSportsDBField; idEvent?: TheSportsDBField; strEvent?: string | null; strResult?: string | null; intPosition?: TheSportsDBField; intPoints?: TheSportsDBField; strDetail?: string | null; dateEvent?: string | null; strSeason?: string | null; strCountry?: string | null; strSport?: string | null; }
+.	TheSportsDBV2PlayerResultsLookupMethod	type	-	export type TheSportsDBV2PlayerResultsLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2PlayerLookupRequest, TheSportsDBV2PlayerResultsResponse, typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2PlayerResultsResponse	type	-	export interface TheSportsDBV2PlayerResultsResponse extends TheSportsDBRecord { lookup: TheSportsDBV2PlayerResult[] | null; }
+.	TheSportsDBV2PlayerStatistic	type	-	export interface TheSportsDBV2PlayerStatistic extends TheSportsDBRecord { idStatistic?: TheSportsDBField; idPlayer?: TheSportsDBField; idTeam?: TheSportsDBField; idEvent?: TheSportsDBField; strPlayer?: string | null; strTeam?: string | null; strEvent?: string | null; strStat?: string | null; intValue?: TheSportsDBField; strSeason?: string | null; strSport?: string | null; }
+.	TheSportsDBV2PlayerStatsLookupMethod	type	-	export type TheSportsDBV2PlayerStatsLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2PlayerLookupRequest, TheSportsDBV2PlayerStatsResponse, typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2PlayerStatsResponse	type	-	export interface TheSportsDBV2PlayerStatsResponse extends TheSportsDBRecord { lookup: TheSportsDBV2PlayerStatistic[] | null; }
+.	TheSportsDBV2PlayerTeamsLookupMethod	type	-	export type TheSportsDBV2PlayerTeamsLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2PlayerLookupRequest, TheSportsDBV2FormerTeamsResponse, typeof TheSportsDBV2PlayerLookupRequestSchema>;
+.	TheSportsDBV2ScheduleFullNamespace	type	-	export interface TheSportsDBV2ScheduleFullNamespace { team: TheSportsDBTeamScheduleMethod; }
+.	TheSportsDBV2ScheduleNamespace	type	-	export interface TheSportsDBV2ScheduleNamespace { next: TheSportsDBV2SchedulePeriodNamespace; previous: TheSportsDBV2SchedulePeriodNamespace; full: TheSportsDBV2ScheduleFullNamespace; league: TheSportsDBLeagueSeasonScheduleMethod; }
+.	TheSportsDBV2SchedulePeriodNamespace	type	-	export interface TheSportsDBV2SchedulePeriodNamespace { league: TheSportsDBLeagueScheduleMethod; team: TheSportsDBTeamScheduleMethod; venue: TheSportsDBVenueScheduleMethod; }
+.	TheSportsDBV2SearchEventMethod	type	-	export type TheSportsDBV2SearchEventMethod = TheSportsDBRequestMethod<TheSportsDBSearchEventRequest, TheSportsDBEventSearchResponse>;
+.	TheSportsDBV2SearchLeagueMethod	type	-	export type TheSportsDBV2SearchLeagueMethod = TheSportsDBRequestMethod<TheSportsDBSearchLeagueRequest, TheSportsDBLeagueSearchResponse>;
+.	TheSportsDBV2SearchNamespace	type	-	export interface TheSportsDBV2SearchNamespace { league: TheSportsDBV2SearchLeagueMethod; team: TheSportsDBV2SearchTeamMethod; player: TheSportsDBV2SearchPlayerMethod; event: TheSportsDBV2SearchEventMethod; venue: TheSportsDBV2SearchVenueMethod; }
+.	TheSportsDBV2SearchPlayerMethod	type	-	export type TheSportsDBV2SearchPlayerMethod = TheSportsDBRequestMethod<TheSportsDBSearchPlayerRequest, TheSportsDBPlayerSearchResponse>;
+.	TheSportsDBV2SearchTeamMethod	type	-	export type TheSportsDBV2SearchTeamMethod = TheSportsDBRequestMethod<TheSportsDBSearchTeamRequest, TheSportsDBTeamSearchResponse>;
+.	TheSportsDBV2SearchVenueMethod	type	-	export type TheSportsDBV2SearchVenueMethod = TheSportsDBRequestMethod<TheSportsDBSearchVenueRequest, TheSportsDBVenueSearchResponse>;
+.	TheSportsDBV2TeamEquipment	type	-	export interface TheSportsDBV2TeamEquipment extends TheSportsDBEquipment { date?: string | null; }
+.	TheSportsDBV2TeamEquipmentLookupMethod	type	-	export type TheSportsDBV2TeamEquipmentLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2TeamLookupRequest, TheSportsDBV2TeamEquipmentsResponse, typeof TheSportsDBV2TeamLookupRequestSchema>;
+.	TheSportsDBV2TeamEquipmentsResponse	type	-	export interface TheSportsDBV2TeamEquipmentsResponse extends TheSportsDBRecord { lookup: TheSportsDBV2TeamEquipment[] | null; }
+.	TheSportsDBV2TeamInfo	type	-	export interface TheSportsDBV2TeamInfo extends TheSportsDBTeam { idESPN?: TheSportsDBField; idAPIfootball?: TheSportsDBField; intLoved?: TheSportsDBField; strTeamAlternate?: string | null; strTeamShort?: string | null; intFormedYear?: TheSportsDBField; strLeague2?: string | null; idLeague2?: TheSportsDBField; strDivision?: string | null; strStadium?: string | null; strKeywords?: string | null; strLocation?: string | null; intStadiumCapacity?: TheSportsDBField; strWebsite?: string | null; strDescriptionEN?: string | null; strColour1?: string | null; strColour2?: string | null; strColour3?: string | null; strGender?: string | null; strYoutube?: string | null; strLocked?: string | null; }
+.	TheSportsDBV2TeamInfoResponse	type	-	export interface TheSportsDBV2TeamInfoResponse extends TheSportsDBRecord { lookup: TheSportsDBV2TeamInfo[] | null; }
+.	TheSportsDBV2TeamLookupMethod	type	-	export type TheSportsDBV2TeamLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2TeamLookupRequest, TheSportsDBV2TeamInfoResponse, typeof TheSportsDBV2TeamLookupRequestSchema>;
+.	TheSportsDBV2TeamLookupParsedRequest	type	-	export type TheSportsDBV2TeamLookupParsedRequest = z.output<typeof TheSportsDBV2TeamLookupRequestSchema>;
+.	TheSportsDBV2TeamLookupRequest	type	-	export interface TheSportsDBV2TeamLookupRequest { idTeam: TheSportsDBId; }
+.	TheSportsDBV2TeamLookupRequestInput	type	-	export type TheSportsDBV2TeamLookupRequestInput = TheSportsDBV2TeamLookupRequest;
+.	TheSportsDBV2TeamLookupRequestSchema	schema	object	TheSportsDBV2TeamLookupRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBV2Venue	type	-	export interface TheSportsDBV2Venue extends TheSportsDBVenue { idDupe?: TheSportsDBField; strVenueAlternate?: string | null; strVenueSponsor?: string | null; strDescriptionEN?: string | null; strArchitect?: string | null; intCapacity?: TheSportsDBField; strCost?: string | null; strTimezone?: string | null; intFormedYear?: TheSportsDBField; }
+.	TheSportsDBV2VenueLookupMethod	type	-	export type TheSportsDBV2VenueLookupMethod = TheSportsDBRequestEndpointMethod<TheSportsDBV2VenueLookupRequest, TheSportsDBV2VenueResponse, typeof TheSportsDBV2VenueLookupRequestSchema>;
+.	TheSportsDBV2VenueLookupParsedRequest	type	-	export type TheSportsDBV2VenueLookupParsedRequest = z.output<typeof TheSportsDBV2VenueLookupRequestSchema>;
+.	TheSportsDBV2VenueLookupRequest	type	-	export interface TheSportsDBV2VenueLookupRequest { idVenue: TheSportsDBId; }
+.	TheSportsDBV2VenueLookupRequestInput	type	-	export type TheSportsDBV2VenueLookupRequestInput = TheSportsDBV2VenueLookupRequest;
+.	TheSportsDBV2VenueLookupRequestSchema	schema	object	TheSportsDBV2VenueLookupRequestSchema: z.ZodObject<{ idVenue: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBV2VenueResponse	type	-	export interface TheSportsDBV2VenueResponse extends TheSportsDBRecord { lookup: TheSportsDBV2Venue[] | null; }
+.	TheSportsDBVenue	type	-	export interface TheSportsDBVenue extends TheSportsDBRecord { idVenue?: TheSportsDBField; idDupe?: TheSportsDBField; strVenue?: string | null; intLoved?: TheSportsDBField; strVenueAlternate?: string | null; strVenueSponsor?: string | null; strSport?: string | null; strDescriptionEN?: string | null; strArchitect?: string | null; intCapacity?: TheSportsDBField; strCost?: string | null; strCountry?: string | null; strLocation?: string | null; strTimezone?: string | null; intFormedYear?: TheSportsDBField; strThumb?: string | null; strLogo?: string | null; strMap?: string | null; strWebsite?: string | null; strFacebook?: string | null; strTwitter?: string | null; strInstagram?: string | null; strYoutube?: string | null; strFanart1?: string | null; strFanart2?: string | null; strFanart3?: string | null; strFanart4?: string | null; strLocked?: string | null; }
+.	TheSportsDBVenueLookupMethod	type	-	export interface TheSportsDBVenueLookupMethod { (req: TheSportsDBVenueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBVenueLookupResponse>; schema: z.ZodType<z.infer<typeof TheSportsDBVenueLookupRequestSchema>>; }
+.	TheSportsDBVenueLookupParsedRequest	type	-	export type TheSportsDBVenueLookupParsedRequest = z.output<typeof TheSportsDBVenueLookupRequestSchema>;
+.	TheSportsDBVenueLookupRequest	type	-	export interface TheSportsDBVenueLookupRequest { idVenue: TheSportsDBId; }
+.	TheSportsDBVenueLookupRequestInput	type	-	export type TheSportsDBVenueLookupRequestInput = TheSportsDBVenueLookupRequest;
+.	TheSportsDBVenueLookupRequestSchema	schema	object	TheSportsDBVenueLookupRequestSchema: z.ZodObject<{ idVenue: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBVenueLookupResponse	type	-	export interface TheSportsDBVenueLookupResponse extends TheSportsDBRecord { venues: TheSportsDBVenue[] | null; }
+.	TheSportsDBVenueScheduleMethod	type	-	export interface TheSportsDBVenueScheduleMethod { (req: TheSportsDBVenueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>; schema: z.ZodType<z.infer<typeof TheSportsDBVenueScheduleRequestSchema>>; }
+.	TheSportsDBVenueScheduleParsedRequest	type	-	export type TheSportsDBVenueScheduleParsedRequest = z.output<typeof TheSportsDBVenueScheduleRequestSchema>;
+.	TheSportsDBVenueScheduleRequest	type	-	export interface TheSportsDBVenueScheduleRequest { idVenue: TheSportsDBId; }
+.	TheSportsDBVenueScheduleRequestInput	type	-	export type TheSportsDBVenueScheduleRequestInput = TheSportsDBVenueScheduleRequest;
+.	TheSportsDBVenueScheduleRequestSchema	schema	object	TheSportsDBVenueScheduleRequestSchema: z.ZodObject<{ idVenue: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+.	TheSportsDBVenueSearchResponse	type	-	export interface TheSportsDBVenueSearchResponse extends TheSportsDBRecord { search: TheSportsDBVenue[] | null; }
+.	TheSportsDBVenuesResponse	type	-	export interface TheSportsDBVenuesResponse extends TheSportsDBRecord { venues: TheSportsDBVenue[] | null; }
+.	createTheSportsDB	function	function	export declare function createTheSportsDB(opts?: TheSportsDBOptions): TheSportsDBProvider;
+.	createTheSportsDB().get.v1.allCountries	call	-	(signal?: AbortSignal): Promise<TheSportsDBCountriesResponse>
+.	createTheSportsDB().get.v1.allLeagues	call	-	(signal?: AbortSignal): Promise<TheSportsDBLeaguesResponse>
+.	createTheSportsDB().get.v1.allSports	call	-	(signal?: AbortSignal): Promise<TheSportsDBSportsResponse>
+.	createTheSportsDB().get.v1.eventResults	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventResultsResponse>
+.	createTheSportsDB().get.v1.eventsday	call	-	(req: { date: string; sport?: string | undefined; league?: string | number | undefined; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().get.v1.eventshighlights	call	-	(req: { date: string; idLeague?: string | number | undefined; sport?: string | undefined; }, signal?: AbortSignal): Promise<TheSportsDBTVHighlightsResponse>
+.	createTheSportsDB().get.v1.eventslast	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBResultsResponse>
+.	createTheSportsDB().get.v1.eventsnext	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().get.v1.eventsnextleague	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().get.v1.eventspastleague	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().get.v1.eventsseason	call	-	(req: { idLeague: string | number; season: string; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().get.v1.eventstv	call	-	(req: { date?: string | undefined; country?: string | undefined; sport?: string | undefined; channel?: string | undefined; idChannel?: string | number | undefined; }, signal?: AbortSignal): Promise<TheSportsDBTVEventsResponse>
+.	createTheSportsDB().get.v1.lookup.equipment	call	-	(req: TheSportsDBEquipmentLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEquipmentLookupResponse>
+.	createTheSportsDB().get.v1.lookup.league	call	-	(req: TheSportsDBLeagueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueLookupResponse>
+.	createTheSportsDB().get.v1.lookup.table	call	-	(req: TheSportsDBTableLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTableLookupResponse>
+.	createTheSportsDB().get.v1.lookup.team	call	-	(req: TheSportsDBTeamLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTeamLookupResponse>
+.	createTheSportsDB().get.v1.lookup.venue	call	-	(req: TheSportsDBVenueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBVenueLookupResponse>
+.	createTheSportsDB().get.v1.lookupAllPlayers	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>
+.	createTheSportsDB().get.v1.lookupEvent	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventResponse>
+.	createTheSportsDB().get.v1.lookupEventStats	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventStatsResponse>
+.	createTheSportsDB().get.v1.lookupLineup	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBLineupResponse>
+.	createTheSportsDB().get.v1.lookupTimeline	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTimelineResponse>
+.	createTheSportsDB().get.v1.lookupTv	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTvEventResponse>
+.	createTheSportsDB().get.v1.lookupcontracts	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupContractsResponse>
+.	createTheSportsDB().get.v1.lookupformerteams	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupFormerTeamsResponse>
+.	createTheSportsDB().get.v1.lookuphonours	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupHonoursResponse>
+.	createTheSportsDB().get.v1.lookupmilestones	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupMilestonesResponse>
+.	createTheSportsDB().get.v1.lookupplayer	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerResponse>
+.	createTheSportsDB().get.v1.lookupplayerstats	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerStatsResponse>
+.	createTheSportsDB().get.v1.playerresults	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerResultsResponse>
+.	createTheSportsDB().get.v1.searchAllLeagues	call	-	(req: { country: string; sport: string; }, signal?: AbortSignal): Promise<TheSportsDBSearchAllLeaguesResponse>
+.	createTheSportsDB().get.v1.searchAllSeasons	call	-	(req: { idLeague: string | number; poster?: boolean | 0 | 1 | undefined; badge?: boolean | 0 | 1 | undefined; description?: boolean | 0 | 1 | undefined; }, signal?: AbortSignal): Promise<TheSportsDBSeasonsResponse>
+.	createTheSportsDB().get.v1.searchAllTeams	call	-	(req: { league?: string | undefined; sport?: string | undefined; country?: string | undefined; }, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>
+.	createTheSportsDB().get.v1.searchEvents	call	-	(req: TheSportsDBSearchEventsRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().get.v1.searchFilename	call	-	(req: TheSportsDBSearchFilenameRequest, signal?: AbortSignal): Promise<TheSportsDBFilenameSearchResponse>
+.	createTheSportsDB().get.v1.searchPlayers	call	-	(req: TheSportsDBSearchPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>
+.	createTheSportsDB().get.v1.searchTeams	call	-	(req: TheSportsDBSearchTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>
+.	createTheSportsDB().get.v1.searchVenues	call	-	(req: TheSportsDBSearchVenuesRequest, signal?: AbortSignal): Promise<TheSportsDBVenuesResponse>
+.	createTheSportsDB().get.v2.all.countries	call	-	(signal?: AbortSignal): Promise<TheSportsDBCountryLookupResponse>
+.	createTheSportsDB().get.v2.all.leagues	call	-	(signal?: AbortSignal): Promise<TheSportsDBLeagueListResponse>
+.	createTheSportsDB().get.v2.all.sports	call	-	(signal?: AbortSignal): Promise<TheSportsDBSportListResponse>
+.	createTheSportsDB().get.v2.filter.tv.channel	call	-	(req: { channel: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().get.v2.filter.tv.channelid	call	-	(req: { idChannel: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().get.v2.filter.tv.country	call	-	(req: { country: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().get.v2.filter.tv.day	call	-	(req: { date: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().get.v2.filter.tv.sport	call	-	(req: { sport: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().get.v2.list.players	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBPlayerListResponse>
+.	createTheSportsDB().get.v2.list.seasonposters	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBSeasonPosterListResponse>
+.	createTheSportsDB().get.v2.list.seasons	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBSeasonListResponse>
+.	createTheSportsDB().get.v2.list.teams	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBTeamListResponse>
+.	createTheSportsDB().get.v2.livescore.all	call	-	(signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>
+.	createTheSportsDB().get.v2.livescore.byLeague	call	-	(req: TheSportsDBLiveScoreLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>
+.	createTheSportsDB().get.v2.livescore.bySport	call	-	(req: TheSportsDBLiveScoreSportRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>
+.	createTheSportsDB().get.v2.lookup.event	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>
+.	createTheSportsDB().get.v2.lookup.eventHighlights	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>
+.	createTheSportsDB().get.v2.lookup.eventLineup	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLineupResponse>
+.	createTheSportsDB().get.v2.lookup.eventResults	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventResultsResponse>
+.	createTheSportsDB().get.v2.lookup.eventStats	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventStatisticsResponse>
+.	createTheSportsDB().get.v2.lookup.eventTimeline	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventTimelineResponse>
+.	createTheSportsDB().get.v2.lookup.eventTv	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventBroadcastResponse>
+.	createTheSportsDB().get.v2.lookup.league	call	-	(req: TheSportsDBV2LeagueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2LeagueLookupResponse>
+.	createTheSportsDB().get.v2.lookup.player	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerLookupResponse>
+.	createTheSportsDB().get.v2.lookup.playerContracts	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerCareerHistoryResponse>
+.	createTheSportsDB().get.v2.lookup.playerHonours	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerHonourLookupResponse>
+.	createTheSportsDB().get.v2.lookup.playerMilestones	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerMilestonesResponse>
+.	createTheSportsDB().get.v2.lookup.playerResults	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerResultsResponse>
+.	createTheSportsDB().get.v2.lookup.playerStats	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerStatsResponse>
+.	createTheSportsDB().get.v2.lookup.playerTeams	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2FormerTeamsResponse>
+.	createTheSportsDB().get.v2.lookup.team	call	-	(req: TheSportsDBV2TeamLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamInfoResponse>
+.	createTheSportsDB().get.v2.lookup.teamEquipment	call	-	(req: TheSportsDBV2TeamLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamEquipmentsResponse>
+.	createTheSportsDB().get.v2.lookup.venue	call	-	(req: TheSportsDBV2VenueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2VenueResponse>
+.	createTheSportsDB().get.v2.schedule.full.team	call	-	(req: TheSportsDBTeamScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.schedule.league	call	-	(req: TheSportsDBLeagueSeasonScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.schedule.next.league	call	-	(req: TheSportsDBLeagueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.schedule.next.team	call	-	(req: TheSportsDBTeamScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.schedule.next.venue	call	-	(req: TheSportsDBVenueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.schedule.previous.league	call	-	(req: TheSportsDBLeagueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.schedule.previous.team	call	-	(req: TheSportsDBTeamScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.schedule.previous.venue	call	-	(req: TheSportsDBVenueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().get.v2.search.event	call	-	(req: { eventName: string; }, signal?: AbortSignal): Promise<TheSportsDBEventSearchResponse>
+.	createTheSportsDB().get.v2.search.league	call	-	(req: { leagueName: string; }, signal?: AbortSignal): Promise<TheSportsDBLeagueSearchResponse>
+.	createTheSportsDB().get.v2.search.player	call	-	(req: { playerName: string; }, signal?: AbortSignal): Promise<TheSportsDBPlayerSearchResponse>
+.	createTheSportsDB().get.v2.search.team	call	-	(req: { teamName: string; }, signal?: AbortSignal): Promise<TheSportsDBTeamSearchResponse>
+.	createTheSportsDB().get.v2.search.venue	call	-	(req: { venueName: string; }, signal?: AbortSignal): Promise<TheSportsDBVenueSearchResponse>
+.	createTheSportsDB().v1.allCountries	call	-	(signal?: AbortSignal): Promise<TheSportsDBCountriesResponse>
+.	createTheSportsDB().v1.allLeagues	call	-	(signal?: AbortSignal): Promise<TheSportsDBLeaguesResponse>
+.	createTheSportsDB().v1.allSports	call	-	(signal?: AbortSignal): Promise<TheSportsDBSportsResponse>
+.	createTheSportsDB().v1.eventResults	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventResultsResponse>
+.	createTheSportsDB().v1.eventsday	call	-	(req: { date: string; sport?: string | undefined; league?: string | number | undefined; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().v1.eventshighlights	call	-	(req: { date: string; idLeague?: string | number | undefined; sport?: string | undefined; }, signal?: AbortSignal): Promise<TheSportsDBTVHighlightsResponse>
+.	createTheSportsDB().v1.eventslast	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBResultsResponse>
+.	createTheSportsDB().v1.eventsnext	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().v1.eventsnextleague	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().v1.eventspastleague	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().v1.eventsseason	call	-	(req: { idLeague: string | number; season: string; }, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().v1.eventstv	call	-	(req: { date?: string | undefined; country?: string | undefined; sport?: string | undefined; channel?: string | undefined; idChannel?: string | number | undefined; }, signal?: AbortSignal): Promise<TheSportsDBTVEventsResponse>
+.	createTheSportsDB().v1.lookup.equipment	call	-	(req: TheSportsDBEquipmentLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEquipmentLookupResponse>
+.	createTheSportsDB().v1.lookup.league	call	-	(req: TheSportsDBLeagueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueLookupResponse>
+.	createTheSportsDB().v1.lookup.table	call	-	(req: TheSportsDBTableLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTableLookupResponse>
+.	createTheSportsDB().v1.lookup.team	call	-	(req: TheSportsDBTeamLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTeamLookupResponse>
+.	createTheSportsDB().v1.lookup.venue	call	-	(req: TheSportsDBVenueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBVenueLookupResponse>
+.	createTheSportsDB().v1.lookupAllPlayers	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>
+.	createTheSportsDB().v1.lookupEvent	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventResponse>
+.	createTheSportsDB().v1.lookupEventStats	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBEventStatsResponse>
+.	createTheSportsDB().v1.lookupLineup	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBLineupResponse>
+.	createTheSportsDB().v1.lookupTimeline	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTimelineResponse>
+.	createTheSportsDB().v1.lookupTv	call	-	(req: TheSportsDBEventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBTvEventResponse>
+.	createTheSportsDB().v1.lookupcontracts	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupContractsResponse>
+.	createTheSportsDB().v1.lookupformerteams	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupFormerTeamsResponse>
+.	createTheSportsDB().v1.lookuphonours	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupHonoursResponse>
+.	createTheSportsDB().v1.lookupmilestones	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupMilestonesResponse>
+.	createTheSportsDB().v1.lookupplayer	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerResponse>
+.	createTheSportsDB().v1.lookupplayerstats	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerStatsResponse>
+.	createTheSportsDB().v1.playerresults	call	-	(req: TheSportsDBPlayerIdRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerResultsResponse>
+.	createTheSportsDB().v1.searchAllLeagues	call	-	(req: { country: string; sport: string; }, signal?: AbortSignal): Promise<TheSportsDBSearchAllLeaguesResponse>
+.	createTheSportsDB().v1.searchAllSeasons	call	-	(req: { idLeague: string | number; poster?: boolean | 0 | 1 | undefined; badge?: boolean | 0 | 1 | undefined; description?: boolean | 0 | 1 | undefined; }, signal?: AbortSignal): Promise<TheSportsDBSeasonsResponse>
+.	createTheSportsDB().v1.searchAllTeams	call	-	(req: { league?: string | undefined; sport?: string | undefined; country?: string | undefined; }, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>
+.	createTheSportsDB().v1.searchEvents	call	-	(req: TheSportsDBSearchEventsRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>
+.	createTheSportsDB().v1.searchFilename	call	-	(req: TheSportsDBSearchFilenameRequest, signal?: AbortSignal): Promise<TheSportsDBFilenameSearchResponse>
+.	createTheSportsDB().v1.searchPlayers	call	-	(req: TheSportsDBSearchPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>
+.	createTheSportsDB().v1.searchTeams	call	-	(req: TheSportsDBSearchTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>
+.	createTheSportsDB().v1.searchVenues	call	-	(req: TheSportsDBSearchVenuesRequest, signal?: AbortSignal): Promise<TheSportsDBVenuesResponse>
+.	createTheSportsDB().v2.all.countries	call	-	(signal?: AbortSignal): Promise<TheSportsDBCountryLookupResponse>
+.	createTheSportsDB().v2.all.leagues	call	-	(signal?: AbortSignal): Promise<TheSportsDBLeagueListResponse>
+.	createTheSportsDB().v2.all.sports	call	-	(signal?: AbortSignal): Promise<TheSportsDBSportListResponse>
+.	createTheSportsDB().v2.filter.tv.channel	call	-	(req: { channel: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().v2.filter.tv.channelid	call	-	(req: { idChannel: string | number; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().v2.filter.tv.country	call	-	(req: { country: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().v2.filter.tv.day	call	-	(req: { date: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().v2.filter.tv.sport	call	-	(req: { sport: string; }, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>
+.	createTheSportsDB().v2.list.players	call	-	(req: { idTeam: string | number; }, signal?: AbortSignal): Promise<TheSportsDBPlayerListResponse>
+.	createTheSportsDB().v2.list.seasonposters	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBSeasonPosterListResponse>
+.	createTheSportsDB().v2.list.seasons	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBSeasonListResponse>
+.	createTheSportsDB().v2.list.teams	call	-	(req: { idLeague: string | number; }, signal?: AbortSignal): Promise<TheSportsDBTeamListResponse>
+.	createTheSportsDB().v2.livescore.all	call	-	(signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>
+.	createTheSportsDB().v2.livescore.byLeague	call	-	(req: TheSportsDBLiveScoreLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>
+.	createTheSportsDB().v2.livescore.bySport	call	-	(req: TheSportsDBLiveScoreSportRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>
+.	createTheSportsDB().v2.lookup.event	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>
+.	createTheSportsDB().v2.lookup.eventHighlights	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>
+.	createTheSportsDB().v2.lookup.eventLineup	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLineupResponse>
+.	createTheSportsDB().v2.lookup.eventResults	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventResultsResponse>
+.	createTheSportsDB().v2.lookup.eventStats	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventStatisticsResponse>
+.	createTheSportsDB().v2.lookup.eventTimeline	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventTimelineResponse>
+.	createTheSportsDB().v2.lookup.eventTv	call	-	(req: TheSportsDBV2EventLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventBroadcastResponse>
+.	createTheSportsDB().v2.lookup.league	call	-	(req: TheSportsDBV2LeagueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2LeagueLookupResponse>
+.	createTheSportsDB().v2.lookup.player	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerLookupResponse>
+.	createTheSportsDB().v2.lookup.playerContracts	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerCareerHistoryResponse>
+.	createTheSportsDB().v2.lookup.playerHonours	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerHonourLookupResponse>
+.	createTheSportsDB().v2.lookup.playerMilestones	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerMilestonesResponse>
+.	createTheSportsDB().v2.lookup.playerResults	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerResultsResponse>
+.	createTheSportsDB().v2.lookup.playerStats	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerStatsResponse>
+.	createTheSportsDB().v2.lookup.playerTeams	call	-	(req: TheSportsDBV2PlayerLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2FormerTeamsResponse>
+.	createTheSportsDB().v2.lookup.team	call	-	(req: TheSportsDBV2TeamLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamInfoResponse>
+.	createTheSportsDB().v2.lookup.teamEquipment	call	-	(req: TheSportsDBV2TeamLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamEquipmentsResponse>
+.	createTheSportsDB().v2.lookup.venue	call	-	(req: TheSportsDBV2VenueLookupRequest, signal?: AbortSignal): Promise<TheSportsDBV2VenueResponse>
+.	createTheSportsDB().v2.schedule.full.team	call	-	(req: TheSportsDBTeamScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.schedule.league	call	-	(req: TheSportsDBLeagueSeasonScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.schedule.next.league	call	-	(req: TheSportsDBLeagueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.schedule.next.team	call	-	(req: TheSportsDBTeamScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.schedule.next.venue	call	-	(req: TheSportsDBVenueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.schedule.previous.league	call	-	(req: TheSportsDBLeagueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.schedule.previous.team	call	-	(req: TheSportsDBTeamScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.schedule.previous.venue	call	-	(req: TheSportsDBVenueScheduleRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>
+.	createTheSportsDB().v2.search.event	call	-	(req: { eventName: string; }, signal?: AbortSignal): Promise<TheSportsDBEventSearchResponse>
+.	createTheSportsDB().v2.search.league	call	-	(req: { leagueName: string; }, signal?: AbortSignal): Promise<TheSportsDBLeagueSearchResponse>
+.	createTheSportsDB().v2.search.player	call	-	(req: { playerName: string; }, signal?: AbortSignal): Promise<TheSportsDBPlayerSearchResponse>
+.	createTheSportsDB().v2.search.team	call	-	(req: { teamName: string; }, signal?: AbortSignal): Promise<TheSportsDBTeamSearchResponse>
+.	createTheSportsDB().v2.search.venue	call	-	(req: { venueName: string; }, signal?: AbortSignal): Promise<TheSportsDBVenueSearchResponse>
+./zod	TheSportsDBContractSchema	schema	object	TheSportsDBContractSchema: z.ZodType<TheSportsDBContract>
+./zod	TheSportsDBEquipmentLookupParsedRequest	type	-	export type TheSportsDBEquipmentLookupParsedRequest = z.output<typeof TheSportsDBEquipmentLookupRequestSchema>;
+./zod	TheSportsDBEquipmentLookupRequest	type	-	export type TheSportsDBEquipmentLookupRequest = z.input<typeof TheSportsDBEquipmentLookupRequestSchema>;
+./zod	TheSportsDBEquipmentLookupRequestInput	type	-	export type TheSportsDBEquipmentLookupRequestInput = TheSportsDBEquipmentLookupRequest;
+./zod	TheSportsDBEquipmentLookupRequestSchema	schema	object	TheSportsDBEquipmentLookupRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBEventLookupParsedRequest	type	-	export type TheSportsDBEventLookupParsedRequest = z.output<typeof TheSportsDBEventLookupRequestSchema>;
+./zod	TheSportsDBEventLookupRequest	type	-	export type TheSportsDBEventLookupRequest = z.input<typeof TheSportsDBEventLookupRequestSchema>;
+./zod	TheSportsDBEventLookupRequestInput	type	-	export type TheSportsDBEventLookupRequestInput = TheSportsDBEventLookupRequest;
+./zod	TheSportsDBEventLookupRequestSchema	schema	object	TheSportsDBEventLookupRequestSchema: z.ZodObject<{ idEvent: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBEventResponseSchema	schema	object	TheSportsDBEventResponseSchema: z.ZodType<TheSportsDBEventResponse>
+./zod	TheSportsDBEventResultSchema	schema	object	TheSportsDBEventResultSchema: z.ZodType<TheSportsDBEventResult>
+./zod	TheSportsDBEventResultsResponseSchema	schema	object	TheSportsDBEventResultsResponseSchema: z.ZodType<TheSportsDBEventResultsResponse>
+./zod	TheSportsDBEventSchema	schema	object	TheSportsDBEventSchema: z.ZodType<TheSportsDBEvent>
+./zod	TheSportsDBEventStatSchema	schema	object	TheSportsDBEventStatSchema: z.ZodType<TheSportsDBEventStat>
+./zod	TheSportsDBEventStatsResponseSchema	schema	object	TheSportsDBEventStatsResponseSchema: z.ZodType<TheSportsDBEventStatsResponse>
+./zod	TheSportsDBEventsDayParsedRequest	type	-	export type TheSportsDBEventsDayParsedRequest = z.output<typeof TheSportsDBEventsDayRequestSchema>;
+./zod	TheSportsDBEventsDayRequest	type	-	export type TheSportsDBEventsDayRequest = z.input<typeof TheSportsDBEventsDayRequestSchema>;
+./zod	TheSportsDBEventsDayRequestInput	type	-	export type TheSportsDBEventsDayRequestInput = TheSportsDBEventsDayRequest;
+./zod	TheSportsDBEventsDayRequestSchema	schema	object	TheSportsDBEventsDayRequestSchema: z.ZodObject<{ date: z.ZodString; sport: z.ZodOptional<z.ZodString>; league: z.ZodOptional<z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>>; }, z.core.$strip>
+./zod	TheSportsDBEventsHighlightsParsedRequest	type	-	export type TheSportsDBEventsHighlightsParsedRequest = z.output<typeof TheSportsDBEventsHighlightsRequestSchema>;
+./zod	TheSportsDBEventsHighlightsRequest	type	-	export type TheSportsDBEventsHighlightsRequest = z.input<typeof TheSportsDBEventsHighlightsRequestSchema>;
+./zod	TheSportsDBEventsHighlightsRequestInput	type	-	export type TheSportsDBEventsHighlightsRequestInput = TheSportsDBEventsHighlightsRequest;
+./zod	TheSportsDBEventsHighlightsRequestSchema	schema	object	TheSportsDBEventsHighlightsRequestSchema: z.ZodObject<{ date: z.ZodString; idLeague: z.ZodOptional<z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>>; sport: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	TheSportsDBEventsSeasonParsedRequest	type	-	export type TheSportsDBEventsSeasonParsedRequest = z.output<typeof TheSportsDBEventsSeasonRequestSchema>;
+./zod	TheSportsDBEventsSeasonRequest	type	-	export type TheSportsDBEventsSeasonRequest = z.input<typeof TheSportsDBEventsSeasonRequestSchema>;
+./zod	TheSportsDBEventsSeasonRequestInput	type	-	export type TheSportsDBEventsSeasonRequestInput = TheSportsDBEventsSeasonRequest;
+./zod	TheSportsDBEventsSeasonRequestSchema	schema	object	TheSportsDBEventsSeasonRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; season: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBEventsTVParsedRequest	type	-	export type TheSportsDBEventsTVParsedRequest = z.output<typeof TheSportsDBEventsTVRequestSchema>;
+./zod	TheSportsDBEventsTVRequest	type	-	export type TheSportsDBEventsTVRequest = z.input<typeof TheSportsDBEventsTVRequestSchema>;
+./zod	TheSportsDBEventsTVRequestInput	type	-	export type TheSportsDBEventsTVRequestInput = TheSportsDBEventsTVRequest;
+./zod	TheSportsDBEventsTVRequestSchema	schema	object	TheSportsDBEventsTVRequestSchema: z.ZodObject<{ date: z.ZodOptional<z.ZodString>; country: z.ZodOptional<z.ZodString>; sport: z.ZodOptional<z.ZodString>; channel: z.ZodOptional<z.ZodString>; idChannel: z.ZodOptional<z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>>; }, z.core.$strip>
+./zod	TheSportsDBFilterTvChannelIdParsedRequest	type	-	export type TheSportsDBFilterTvChannelIdParsedRequest = z.output<typeof TheSportsDBFilterTvChannelIdRequestSchema>;
+./zod	TheSportsDBFilterTvChannelIdRequest	type	-	export type TheSportsDBFilterTvChannelIdRequest = z.input<typeof TheSportsDBFilterTvChannelIdRequestSchema>;
+./zod	TheSportsDBFilterTvChannelIdRequestInput	type	-	export type TheSportsDBFilterTvChannelIdRequestInput = TheSportsDBFilterTvChannelIdRequest;
+./zod	TheSportsDBFilterTvChannelIdRequestSchema	schema	object	TheSportsDBFilterTvChannelIdRequestSchema: z.ZodObject<{ idChannel: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBFilterTvChannelParsedRequest	type	-	export type TheSportsDBFilterTvChannelParsedRequest = z.output<typeof TheSportsDBFilterTvChannelRequestSchema>;
+./zod	TheSportsDBFilterTvChannelRequest	type	-	export type TheSportsDBFilterTvChannelRequest = z.input<typeof TheSportsDBFilterTvChannelRequestSchema>;
+./zod	TheSportsDBFilterTvChannelRequestInput	type	-	export type TheSportsDBFilterTvChannelRequestInput = TheSportsDBFilterTvChannelRequest;
+./zod	TheSportsDBFilterTvChannelRequestSchema	schema	object	TheSportsDBFilterTvChannelRequestSchema: z.ZodObject<{ channel: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBFilterTvCountryParsedRequest	type	-	export type TheSportsDBFilterTvCountryParsedRequest = z.output<typeof TheSportsDBFilterTvCountryRequestSchema>;
+./zod	TheSportsDBFilterTvCountryRequest	type	-	export type TheSportsDBFilterTvCountryRequest = z.input<typeof TheSportsDBFilterTvCountryRequestSchema>;
+./zod	TheSportsDBFilterTvCountryRequestInput	type	-	export type TheSportsDBFilterTvCountryRequestInput = TheSportsDBFilterTvCountryRequest;
+./zod	TheSportsDBFilterTvCountryRequestSchema	schema	object	TheSportsDBFilterTvCountryRequestSchema: z.ZodObject<{ country: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBFilterTvDayParsedRequest	type	-	export type TheSportsDBFilterTvDayParsedRequest = z.output<typeof TheSportsDBFilterTvDayRequestSchema>;
+./zod	TheSportsDBFilterTvDayRequest	type	-	export type TheSportsDBFilterTvDayRequest = z.input<typeof TheSportsDBFilterTvDayRequestSchema>;
+./zod	TheSportsDBFilterTvDayRequestInput	type	-	export type TheSportsDBFilterTvDayRequestInput = TheSportsDBFilterTvDayRequest;
+./zod	TheSportsDBFilterTvDayRequestSchema	schema	object	TheSportsDBFilterTvDayRequestSchema: z.ZodObject<{ date: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBFilterTvSportParsedRequest	type	-	export type TheSportsDBFilterTvSportParsedRequest = z.output<typeof TheSportsDBFilterTvSportRequestSchema>;
+./zod	TheSportsDBFilterTvSportRequest	type	-	export type TheSportsDBFilterTvSportRequest = z.input<typeof TheSportsDBFilterTvSportRequestSchema>;
+./zod	TheSportsDBFilterTvSportRequestInput	type	-	export type TheSportsDBFilterTvSportRequestInput = TheSportsDBFilterTvSportRequest;
+./zod	TheSportsDBFilterTvSportRequestSchema	schema	object	TheSportsDBFilterTvSportRequestSchema: z.ZodObject<{ sport: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBFormerTeamSchema	schema	object	TheSportsDBFormerTeamSchema: z.ZodType<TheSportsDBFormerTeam>
+./zod	TheSportsDBHonourSchema	schema	object	TheSportsDBHonourSchema: z.ZodType<TheSportsDBHonour>
+./zod	TheSportsDBLeagueEventsParsedRequest	type	-	export type TheSportsDBLeagueEventsParsedRequest = z.output<typeof TheSportsDBLeagueEventsRequestSchema>;
+./zod	TheSportsDBLeagueEventsRequest	type	-	export type TheSportsDBLeagueEventsRequest = z.input<typeof TheSportsDBLeagueEventsRequestSchema>;
+./zod	TheSportsDBLeagueEventsRequestInput	type	-	export type TheSportsDBLeagueEventsRequestInput = TheSportsDBLeagueEventsRequest;
+./zod	TheSportsDBLeagueEventsRequestSchema	schema	object	TheSportsDBLeagueEventsRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBLeagueIdParsedRequest	type	-	export type TheSportsDBLeagueIdParsedRequest = z.output<typeof TheSportsDBLeagueIdRequestSchema>;
+./zod	TheSportsDBLeagueIdRequest	type	-	export type TheSportsDBLeagueIdRequest = z.input<typeof TheSportsDBLeagueIdRequestSchema>;
+./zod	TheSportsDBLeagueIdRequestInput	type	-	export type TheSportsDBLeagueIdRequestInput = TheSportsDBLeagueIdRequest;
+./zod	TheSportsDBLeagueIdRequestSchema	schema	object	TheSportsDBLeagueIdRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBLeagueLookupParsedRequest	type	-	export type TheSportsDBLeagueLookupParsedRequest = z.output<typeof TheSportsDBLeagueLookupRequestSchema>;
+./zod	TheSportsDBLeagueLookupRequest	type	-	export type TheSportsDBLeagueLookupRequest = z.input<typeof TheSportsDBLeagueLookupRequestSchema>;
+./zod	TheSportsDBLeagueLookupRequestInput	type	-	export type TheSportsDBLeagueLookupRequestInput = TheSportsDBLeagueLookupRequest;
+./zod	TheSportsDBLeagueLookupRequestSchema	schema	object	TheSportsDBLeagueLookupRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBLeagueScheduleParsedRequest	type	-	export type TheSportsDBLeagueScheduleParsedRequest = z.output<typeof TheSportsDBLeagueScheduleRequestSchema>;
+./zod	TheSportsDBLeagueScheduleRequest	type	-	export type TheSportsDBLeagueScheduleRequest = z.input<typeof TheSportsDBLeagueScheduleRequestSchema>;
+./zod	TheSportsDBLeagueScheduleRequestInput	type	-	export type TheSportsDBLeagueScheduleRequestInput = TheSportsDBLeagueScheduleRequest;
+./zod	TheSportsDBLeagueScheduleRequestSchema	schema	object	TheSportsDBLeagueScheduleRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBLeagueSeasonScheduleParsedRequest	type	-	export type TheSportsDBLeagueSeasonScheduleParsedRequest = z.output<typeof TheSportsDBLeagueSeasonScheduleRequestSchema>;
+./zod	TheSportsDBLeagueSeasonScheduleRequest	type	-	export type TheSportsDBLeagueSeasonScheduleRequest = z.input<typeof TheSportsDBLeagueSeasonScheduleRequestSchema>;
+./zod	TheSportsDBLeagueSeasonScheduleRequestInput	type	-	export type TheSportsDBLeagueSeasonScheduleRequestInput = TheSportsDBLeagueSeasonScheduleRequest;
+./zod	TheSportsDBLeagueSeasonScheduleRequestSchema	schema	object	TheSportsDBLeagueSeasonScheduleRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; season: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBLineupResponseSchema	schema	object	TheSportsDBLineupResponseSchema: z.ZodType<TheSportsDBLineupResponse>
+./zod	TheSportsDBLineupSchema	schema	object	TheSportsDBLineupSchema: z.ZodType<TheSportsDBLineup>
+./zod	TheSportsDBLiveScoreLeagueParsedRequest	type	-	export type TheSportsDBLiveScoreLeagueParsedRequest = z.output<typeof TheSportsDBLiveScoreLeagueRequestSchema>;
+./zod	TheSportsDBLiveScoreLeagueRequest	type	-	export type TheSportsDBLiveScoreLeagueRequest = z.input<typeof TheSportsDBLiveScoreLeagueRequestSchema>;
+./zod	TheSportsDBLiveScoreLeagueRequestInput	type	-	export type TheSportsDBLiveScoreLeagueRequestInput = TheSportsDBLiveScoreLeagueRequest;
+./zod	TheSportsDBLiveScoreLeagueRequestSchema	schema	object	TheSportsDBLiveScoreLeagueRequestSchema: z.ZodObject<{ leagueId: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBLiveScoreSportParsedRequest	type	-	export type TheSportsDBLiveScoreSportParsedRequest = z.output<typeof TheSportsDBLiveScoreSportRequestSchema>;
+./zod	TheSportsDBLiveScoreSportRequest	type	-	export type TheSportsDBLiveScoreSportRequest = z.input<typeof TheSportsDBLiveScoreSportRequestSchema>;
+./zod	TheSportsDBLiveScoreSportRequestInput	type	-	export type TheSportsDBLiveScoreSportRequestInput = TheSportsDBLiveScoreSportRequest;
+./zod	TheSportsDBLiveScoreSportRequestSchema	schema	object	TheSportsDBLiveScoreSportRequestSchema: z.ZodObject<{ sport: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBLookupAllPlayersParsedRequest	type	-	export type TheSportsDBLookupAllPlayersParsedRequest = z.output<typeof TheSportsDBLookupAllPlayersRequestSchema>;
+./zod	TheSportsDBLookupAllPlayersRequest	type	-	export type TheSportsDBLookupAllPlayersRequest = z.input<typeof TheSportsDBLookupAllPlayersRequestSchema>;
+./zod	TheSportsDBLookupAllPlayersRequestInput	type	-	export type TheSportsDBLookupAllPlayersRequestInput = TheSportsDBLookupAllPlayersRequest;
+./zod	TheSportsDBLookupAllPlayersRequestSchema	schema	object	TheSportsDBLookupAllPlayersRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBLookupContractsResponseSchema	schema	object	TheSportsDBLookupContractsResponseSchema: z.ZodType<TheSportsDBLookupContractsResponse>
+./zod	TheSportsDBLookupFormerTeamsResponseSchema	schema	object	TheSportsDBLookupFormerTeamsResponseSchema: z.ZodType<TheSportsDBLookupFormerTeamsResponse>
+./zod	TheSportsDBLookupHonoursResponseSchema	schema	object	TheSportsDBLookupHonoursResponseSchema: z.ZodType<TheSportsDBLookupHonoursResponse>
+./zod	TheSportsDBLookupMilestonesResponseSchema	schema	object	TheSportsDBLookupMilestonesResponseSchema: z.ZodType<TheSportsDBLookupMilestonesResponse>
+./zod	TheSportsDBLookupPlayerResponseSchema	schema	object	TheSportsDBLookupPlayerResponseSchema: z.ZodType<TheSportsDBLookupPlayerResponse>
+./zod	TheSportsDBLookupPlayerStatsResponseSchema	schema	object	TheSportsDBLookupPlayerStatsResponseSchema: z.ZodType<TheSportsDBLookupPlayerStatsResponse>
+./zod	TheSportsDBMilestoneSchema	schema	object	TheSportsDBMilestoneSchema: z.ZodType<TheSportsDBMilestone>
+./zod	TheSportsDBOptions	type	-	export type TheSportsDBOptions = z.infer<typeof TheSportsDBOptionsSchema>;
+./zod	TheSportsDBOptionsSchema	schema	object	TheSportsDBOptionsSchema: z.ZodObject<{ apiKey: z.ZodOptional<z.ZodString>; baseURL: z.ZodOptional<z.ZodString>; v2BaseURL: z.ZodOptional<z.ZodString>; timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<typeof fetch, typeof fetch>>; }, z.core.$strip>
+./zod	TheSportsDBPlayerIdRequestSchema	schema	object	TheSportsDBPlayerIdRequestSchema: z.ZodType<TheSportsDBPlayerIdRequest>
+./zod	TheSportsDBPlayerResultSchema	schema	object	TheSportsDBPlayerResultSchema: z.ZodType<TheSportsDBPlayerResult>
+./zod	TheSportsDBPlayerResultsResponseSchema	schema	object	TheSportsDBPlayerResultsResponseSchema: z.ZodType<TheSportsDBPlayerResultsResponse>
+./zod	TheSportsDBPlayerSchema	schema	object	TheSportsDBPlayerSchema: z.ZodType<TheSportsDBPlayer>
+./zod	TheSportsDBPlayerStatSchema	schema	object	TheSportsDBPlayerStatSchema: z.ZodType<TheSportsDBPlayerStat>
+./zod	TheSportsDBSearchAllLeaguesParsedRequest	type	-	export type TheSportsDBSearchAllLeaguesParsedRequest = z.output<typeof TheSportsDBSearchAllLeaguesRequestSchema>;
+./zod	TheSportsDBSearchAllLeaguesRequest	type	-	export type TheSportsDBSearchAllLeaguesRequest = z.input<typeof TheSportsDBSearchAllLeaguesRequestSchema>;
+./zod	TheSportsDBSearchAllLeaguesRequestInput	type	-	export type TheSportsDBSearchAllLeaguesRequestInput = TheSportsDBSearchAllLeaguesRequest;
+./zod	TheSportsDBSearchAllLeaguesRequestSchema	schema	object	TheSportsDBSearchAllLeaguesRequestSchema: z.ZodObject<{ country: z.ZodString; sport: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBSearchAllSeasonsParsedRequest	type	-	export type TheSportsDBSearchAllSeasonsParsedRequest = z.output<typeof TheSportsDBSearchAllSeasonsRequestSchema>;
+./zod	TheSportsDBSearchAllSeasonsRequest	type	-	export type TheSportsDBSearchAllSeasonsRequest = z.input<typeof TheSportsDBSearchAllSeasonsRequestSchema>;
+./zod	TheSportsDBSearchAllSeasonsRequestInput	type	-	export type TheSportsDBSearchAllSeasonsRequestInput = TheSportsDBSearchAllSeasonsRequest;
+./zod	TheSportsDBSearchAllSeasonsRequestSchema	schema	object	TheSportsDBSearchAllSeasonsRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; poster: z.ZodOptional<z.ZodUnion<readonly [ z.ZodBoolean, z.ZodLiteral<0>, z.ZodLiteral<1> ]>>; badge: z.ZodOptional<z.ZodUnion<readonly [ z.ZodBoolean, z.ZodLiteral<0>, z.ZodLiteral<1> ]>>; description: z.ZodOptional<z.ZodUnion<readonly [ z.ZodBoolean, z.ZodLiteral<0>, z.ZodLiteral<1> ]>>; }, z.core.$strip>
+./zod	TheSportsDBSearchAllTeamsParsedRequest	type	-	export type TheSportsDBSearchAllTeamsParsedRequest = z.output<typeof TheSportsDBSearchAllTeamsRequestSchema>;
+./zod	TheSportsDBSearchAllTeamsRequest	type	-	export type TheSportsDBSearchAllTeamsRequest = z.input<typeof TheSportsDBSearchAllTeamsRequestSchema>;
+./zod	TheSportsDBSearchAllTeamsRequestInput	type	-	export type TheSportsDBSearchAllTeamsRequestInput = TheSportsDBSearchAllTeamsRequest;
+./zod	TheSportsDBSearchAllTeamsRequestSchema	schema	object	TheSportsDBSearchAllTeamsRequestSchema: z.ZodObject<{ league: z.ZodOptional<z.ZodString>; sport: z.ZodOptional<z.ZodString>; country: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	TheSportsDBSearchEventParsedRequest	type	-	export type TheSportsDBSearchEventParsedRequest = z.output<typeof TheSportsDBSearchEventRequestSchema>;
+./zod	TheSportsDBSearchEventRequest	type	-	export type TheSportsDBSearchEventRequest = z.input<typeof TheSportsDBSearchEventRequestSchema>;
+./zod	TheSportsDBSearchEventRequestInput	type	-	export type TheSportsDBSearchEventRequestInput = TheSportsDBSearchEventRequest;
+./zod	TheSportsDBSearchEventRequestSchema	schema	object	TheSportsDBSearchEventRequestSchema: z.ZodObject<{ eventName: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBSearchEventsRequestSchema	schema	object	TheSportsDBSearchEventsRequestSchema: z.ZodType<TheSportsDBSearchEventsRequest>
+./zod	TheSportsDBSearchFilenameRequestSchema	schema	object	TheSportsDBSearchFilenameRequestSchema: z.ZodType<TheSportsDBSearchFilenameRequest>
+./zod	TheSportsDBSearchLeagueParsedRequest	type	-	export type TheSportsDBSearchLeagueParsedRequest = z.output<typeof TheSportsDBSearchLeagueRequestSchema>;
+./zod	TheSportsDBSearchLeagueRequest	type	-	export type TheSportsDBSearchLeagueRequest = z.input<typeof TheSportsDBSearchLeagueRequestSchema>;
+./zod	TheSportsDBSearchLeagueRequestInput	type	-	export type TheSportsDBSearchLeagueRequestInput = TheSportsDBSearchLeagueRequest;
+./zod	TheSportsDBSearchLeagueRequestSchema	schema	object	TheSportsDBSearchLeagueRequestSchema: z.ZodObject<{ leagueName: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBSearchPlayerParsedRequest	type	-	export type TheSportsDBSearchPlayerParsedRequest = z.output<typeof TheSportsDBSearchPlayerRequestSchema>;
+./zod	TheSportsDBSearchPlayerRequest	type	-	export type TheSportsDBSearchPlayerRequest = z.input<typeof TheSportsDBSearchPlayerRequestSchema>;
+./zod	TheSportsDBSearchPlayerRequestInput	type	-	export type TheSportsDBSearchPlayerRequestInput = TheSportsDBSearchPlayerRequest;
+./zod	TheSportsDBSearchPlayerRequestSchema	schema	object	TheSportsDBSearchPlayerRequestSchema: z.ZodObject<{ playerName: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBSearchPlayersRequestSchema	schema	object	TheSportsDBSearchPlayersRequestSchema: z.ZodType<TheSportsDBSearchPlayersRequest>
+./zod	TheSportsDBSearchTeamParsedRequest	type	-	export type TheSportsDBSearchTeamParsedRequest = z.output<typeof TheSportsDBSearchTeamRequestSchema>;
+./zod	TheSportsDBSearchTeamRequest	type	-	export type TheSportsDBSearchTeamRequest = z.input<typeof TheSportsDBSearchTeamRequestSchema>;
+./zod	TheSportsDBSearchTeamRequestInput	type	-	export type TheSportsDBSearchTeamRequestInput = TheSportsDBSearchTeamRequest;
+./zod	TheSportsDBSearchTeamRequestSchema	schema	object	TheSportsDBSearchTeamRequestSchema: z.ZodObject<{ teamName: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBSearchTeamsRequestSchema	schema	object	TheSportsDBSearchTeamsRequestSchema: z.ZodType<TheSportsDBSearchTeamsRequest>
+./zod	TheSportsDBSearchVenueParsedRequest	type	-	export type TheSportsDBSearchVenueParsedRequest = z.output<typeof TheSportsDBSearchVenueRequestSchema>;
+./zod	TheSportsDBSearchVenueRequest	type	-	export type TheSportsDBSearchVenueRequest = z.input<typeof TheSportsDBSearchVenueRequestSchema>;
+./zod	TheSportsDBSearchVenueRequestInput	type	-	export type TheSportsDBSearchVenueRequestInput = TheSportsDBSearchVenueRequest;
+./zod	TheSportsDBSearchVenueRequestSchema	schema	object	TheSportsDBSearchVenueRequestSchema: z.ZodObject<{ venueName: z.ZodString; }, z.core.$strip>
+./zod	TheSportsDBSearchVenuesRequestSchema	schema	object	TheSportsDBSearchVenuesRequestSchema: z.ZodType<TheSportsDBSearchVenuesRequest>
+./zod	TheSportsDBTableLookupParsedRequest	type	-	export type TheSportsDBTableLookupParsedRequest = z.output<typeof TheSportsDBTableLookupRequestSchema>;
+./zod	TheSportsDBTableLookupRequest	type	-	export type TheSportsDBTableLookupRequest = z.input<typeof TheSportsDBTableLookupRequestSchema>;
+./zod	TheSportsDBTableLookupRequestInput	type	-	export type TheSportsDBTableLookupRequestInput = TheSportsDBTableLookupRequest;
+./zod	TheSportsDBTableLookupRequestSchema	schema	object	TheSportsDBTableLookupRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; season: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	TheSportsDBTeamEventsParsedRequest	type	-	export type TheSportsDBTeamEventsParsedRequest = z.output<typeof TheSportsDBTeamEventsRequestSchema>;
+./zod	TheSportsDBTeamEventsRequest	type	-	export type TheSportsDBTeamEventsRequest = z.input<typeof TheSportsDBTeamEventsRequestSchema>;
+./zod	TheSportsDBTeamEventsRequestInput	type	-	export type TheSportsDBTeamEventsRequestInput = TheSportsDBTeamEventsRequest;
+./zod	TheSportsDBTeamEventsRequestSchema	schema	object	TheSportsDBTeamEventsRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBTeamIdParsedRequest	type	-	export type TheSportsDBTeamIdParsedRequest = z.output<typeof TheSportsDBTeamIdRequestSchema>;
+./zod	TheSportsDBTeamIdRequest	type	-	export type TheSportsDBTeamIdRequest = z.input<typeof TheSportsDBTeamIdRequestSchema>;
+./zod	TheSportsDBTeamIdRequestInput	type	-	export type TheSportsDBTeamIdRequestInput = TheSportsDBTeamIdRequest;
+./zod	TheSportsDBTeamIdRequestSchema	schema	object	TheSportsDBTeamIdRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBTeamLookupParsedRequest	type	-	export type TheSportsDBTeamLookupParsedRequest = z.output<typeof TheSportsDBTeamLookupRequestSchema>;
+./zod	TheSportsDBTeamLookupRequest	type	-	export type TheSportsDBTeamLookupRequest = z.input<typeof TheSportsDBTeamLookupRequestSchema>;
+./zod	TheSportsDBTeamLookupRequestInput	type	-	export type TheSportsDBTeamLookupRequestInput = TheSportsDBTeamLookupRequest;
+./zod	TheSportsDBTeamLookupRequestSchema	schema	object	TheSportsDBTeamLookupRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBTeamScheduleParsedRequest	type	-	export type TheSportsDBTeamScheduleParsedRequest = z.output<typeof TheSportsDBTeamScheduleRequestSchema>;
+./zod	TheSportsDBTeamScheduleRequest	type	-	export type TheSportsDBTeamScheduleRequest = z.input<typeof TheSportsDBTeamScheduleRequestSchema>;
+./zod	TheSportsDBTeamScheduleRequestInput	type	-	export type TheSportsDBTeamScheduleRequestInput = TheSportsDBTeamScheduleRequest;
+./zod	TheSportsDBTeamScheduleRequestSchema	schema	object	TheSportsDBTeamScheduleRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBTimelineResponseSchema	schema	object	TheSportsDBTimelineResponseSchema: z.ZodType<TheSportsDBTimelineResponse>
+./zod	TheSportsDBTimelineSchema	schema	object	TheSportsDBTimelineSchema: z.ZodType<TheSportsDBTimeline>
+./zod	TheSportsDBTvEventResponseSchema	schema	object	TheSportsDBTvEventResponseSchema: z.ZodType<TheSportsDBTvEventResponse>
+./zod	TheSportsDBTvEventSchema	schema	object	TheSportsDBTvEventSchema: z.ZodType<TheSportsDBTvEvent>
+./zod	TheSportsDBV2EventLookupParsedRequest	type	-	export type TheSportsDBV2EventLookupParsedRequest = z.output<typeof TheSportsDBV2EventLookupRequestSchema>;
+./zod	TheSportsDBV2EventLookupRequest	type	-	export type TheSportsDBV2EventLookupRequest = z.input<typeof TheSportsDBV2EventLookupRequestSchema>;
+./zod	TheSportsDBV2EventLookupRequestInput	type	-	export type TheSportsDBV2EventLookupRequestInput = TheSportsDBV2EventLookupRequest;
+./zod	TheSportsDBV2EventLookupRequestSchema	schema	object	TheSportsDBV2EventLookupRequestSchema: z.ZodObject<{ idEvent: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBV2LeagueLookupParsedRequest	type	-	export type TheSportsDBV2LeagueLookupParsedRequest = z.output<typeof TheSportsDBV2LeagueLookupRequestSchema>;
+./zod	TheSportsDBV2LeagueLookupRequest	type	-	export type TheSportsDBV2LeagueLookupRequest = z.input<typeof TheSportsDBV2LeagueLookupRequestSchema>;
+./zod	TheSportsDBV2LeagueLookupRequestInput	type	-	export type TheSportsDBV2LeagueLookupRequestInput = TheSportsDBV2LeagueLookupRequest;
+./zod	TheSportsDBV2LeagueLookupRequestSchema	schema	object	TheSportsDBV2LeagueLookupRequestSchema: z.ZodObject<{ idLeague: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBV2PlayerLookupParsedRequest	type	-	export type TheSportsDBV2PlayerLookupParsedRequest = z.output<typeof TheSportsDBV2PlayerLookupRequestSchema>;
+./zod	TheSportsDBV2PlayerLookupRequest	type	-	export type TheSportsDBV2PlayerLookupRequest = z.input<typeof TheSportsDBV2PlayerLookupRequestSchema>;
+./zod	TheSportsDBV2PlayerLookupRequestInput	type	-	export type TheSportsDBV2PlayerLookupRequestInput = TheSportsDBV2PlayerLookupRequest;
+./zod	TheSportsDBV2PlayerLookupRequestSchema	schema	object	TheSportsDBV2PlayerLookupRequestSchema: z.ZodObject<{ idPlayer: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBV2TeamLookupParsedRequest	type	-	export type TheSportsDBV2TeamLookupParsedRequest = z.output<typeof TheSportsDBV2TeamLookupRequestSchema>;
+./zod	TheSportsDBV2TeamLookupRequest	type	-	export type TheSportsDBV2TeamLookupRequest = z.input<typeof TheSportsDBV2TeamLookupRequestSchema>;
+./zod	TheSportsDBV2TeamLookupRequestInput	type	-	export type TheSportsDBV2TeamLookupRequestInput = TheSportsDBV2TeamLookupRequest;
+./zod	TheSportsDBV2TeamLookupRequestSchema	schema	object	TheSportsDBV2TeamLookupRequestSchema: z.ZodObject<{ idTeam: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBV2VenueLookupParsedRequest	type	-	export type TheSportsDBV2VenueLookupParsedRequest = z.output<typeof TheSportsDBV2VenueLookupRequestSchema>;
+./zod	TheSportsDBV2VenueLookupRequest	type	-	export type TheSportsDBV2VenueLookupRequest = z.input<typeof TheSportsDBV2VenueLookupRequestSchema>;
+./zod	TheSportsDBV2VenueLookupRequestInput	type	-	export type TheSportsDBV2VenueLookupRequestInput = TheSportsDBV2VenueLookupRequest;
+./zod	TheSportsDBV2VenueLookupRequestSchema	schema	object	TheSportsDBV2VenueLookupRequestSchema: z.ZodObject<{ idVenue: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBVenueLookupParsedRequest	type	-	export type TheSportsDBVenueLookupParsedRequest = z.output<typeof TheSportsDBVenueLookupRequestSchema>;
+./zod	TheSportsDBVenueLookupRequest	type	-	export type TheSportsDBVenueLookupRequest = z.input<typeof TheSportsDBVenueLookupRequestSchema>;
+./zod	TheSportsDBVenueLookupRequestInput	type	-	export type TheSportsDBVenueLookupRequestInput = TheSportsDBVenueLookupRequest;
+./zod	TheSportsDBVenueLookupRequestSchema	schema	object	TheSportsDBVenueLookupRequestSchema: z.ZodObject<{ idVenue: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>
+./zod	TheSportsDBVenueScheduleParsedRequest	type	-	export type TheSportsDBVenueScheduleParsedRequest = z.output<typeof TheSportsDBVenueScheduleRequestSchema>;
+./zod	TheSportsDBVenueScheduleRequest	type	-	export type TheSportsDBVenueScheduleRequest = z.input<typeof TheSportsDBVenueScheduleRequestSchema>;
+./zod	TheSportsDBVenueScheduleRequestInput	type	-	export type TheSportsDBVenueScheduleRequestInput = TheSportsDBVenueScheduleRequest;
+./zod	TheSportsDBVenueScheduleRequestSchema	schema	object	TheSportsDBVenueScheduleRequestSchema: z.ZodObject<{ idVenue: z.ZodUnion<readonly [ z.ZodString, z.ZodNumber ]>; }, z.core.$strip>

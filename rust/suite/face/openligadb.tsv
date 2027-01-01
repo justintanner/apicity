@@ -1,0 +1,188 @@
+entry	name	kind	runtime	type
+.	OpenLigaDBAvailableGroupsMethod	type	-	export type OpenLigaDBAvailableGroupsMethod = OpenLigaDBMethod<OpenLigaDBLeagueSeasonRequest, OpenLigaDBAvailableGroupsResponse>;
+.	OpenLigaDBAvailableGroupsResponse	type	-	export type OpenLigaDBAvailableGroupsResponse = OpenLigaDBGroup[];
+.	OpenLigaDBAvailableLeaguesMethod	type	-	export interface OpenLigaDBAvailableLeaguesMethod extends OpenLigaDBNoRequestMethod<OpenLigaDBAvailableLeaguesResponse> { bySeason: OpenLigaDBMethod<OpenLigaDBSeasonRequest, OpenLigaDBAvailableLeaguesResponse>; }
+.	OpenLigaDBAvailableLeaguesResponse	type	-	export type OpenLigaDBAvailableLeaguesResponse = OpenLigaDBLeague[];
+.	OpenLigaDBAvailableSportsMethod	type	-	export type OpenLigaDBAvailableSportsMethod = OpenLigaDBNoRequestMethod<OpenLigaDBAvailableSportsResponse>;
+.	OpenLigaDBAvailableSportsResponse	type	-	export type OpenLigaDBAvailableSportsResponse = OpenLigaDBSport[];
+.	OpenLigaDBAvailableTeamsMethod	type	-	export type OpenLigaDBAvailableTeamsMethod = OpenLigaDBMethod<OpenLigaDBLeagueSeasonRequest, OpenLigaDBAvailableTeamsResponse>;
+.	OpenLigaDBAvailableTeamsResponse	type	-	export type OpenLigaDBAvailableTeamsResponse = OpenLigaDBTeam[];
+.	OpenLigaDBBlTableMethod	type	-	export type OpenLigaDBBlTableMethod = OpenLigaDBMethod<OpenLigaDBLeagueSeasonRequest, OpenLigaDBBlTableResponse>;
+.	OpenLigaDBBlTableResponse	type	-	export type OpenLigaDBBlTableResponse = OpenLigaDBBlTableTeam[];
+.	OpenLigaDBBlTableResponseSchema	schema	object	OpenLigaDBBlTableResponseSchema: z.ZodType<OpenLigaDBBlTableResponse>
+.	OpenLigaDBBlTableTeam	type	-	export interface OpenLigaDBBlTableTeam { teamInfoId: number; teamName: string | null; shortName: string | null; teamIconUrl: string | null; points: number; opponentGoals: number; goals: number; matches: number; won: number; lost: number; draw: number; goalDiff: number; }
+.	OpenLigaDBBlTableTeamSchema	schema	object	OpenLigaDBBlTableTeamSchema: z.ZodType<OpenLigaDBBlTableTeam>
+.	OpenLigaDBCurrentGroupMethod	type	-	export type OpenLigaDBCurrentGroupMethod = OpenLigaDBMethod<OpenLigaDBCurrentGroupRequest, OpenLigaDBCurrentGroupResponse>;
+.	OpenLigaDBCurrentGroupRequest	type	-	export interface OpenLigaDBCurrentGroupRequest { leagueShortcut: string; }
+.	OpenLigaDBCurrentGroupRequestSchema	schema	object	OpenLigaDBCurrentGroupRequestSchema: z.ZodType<OpenLigaDBCurrentGroupRequest>
+.	OpenLigaDBCurrentGroupResponse	type	-	export type OpenLigaDBCurrentGroupResponse = OpenLigaDBGroup;
+.	OpenLigaDBError	class	function	export declare class OpenLigaDBError extends Error { status: number; body: unknown; constructor(message: string, status: number, body?: unknown); }
+.	OpenLigaDBGetMatchdataNamespace	type	-	export interface OpenLigaDBGetMatchdataNamespace { byId: OpenLigaDBMatchByIdMethod; byLeagueSeason: OpenLigaDBMatchesByLeagueSeasonMethod; byLeagueSeasonGroup: OpenLigaDBMatchesByLeagueSeasonGroupMethod; byLeagueSeasonTeam: OpenLigaDBMatchesByLeagueSeasonTeamMethod; byTeams: OpenLigaDBMatchesByTeamsMethod; }
+.	OpenLigaDBGetNamespace	type	-	export interface OpenLigaDBGetNamespace { getbltable: OpenLigaDBBlTableMethod; getgrouptable: OpenLigaDBBlTableMethod; getgoalgetters: OpenLigaDBGoalGettersMethod; }
+.	OpenLigaDBGlobalResultInfo	type	-	export interface OpenLigaDBGlobalResultInfo { id: number; name: string | null; }
+.	OpenLigaDBGlobalResultInfoSchema	schema	object	OpenLigaDBGlobalResultInfoSchema: z.ZodObject<{ id: z.ZodNumber; name: z.ZodNullable<z.ZodString>; }, z.core.$strip>
+.	OpenLigaDBGoal	type	-	export interface OpenLigaDBGoal { goalID: number; scoreTeam1: number | null; scoreTeam2: number | null; matchMinute: number | null; goalGetterID: number; goalGetterName: string | null; isPenalty: boolean | null; isOwnGoal: boolean | null; isOvertime: boolean | null; comment: string | null; }
+.	OpenLigaDBGoalGetter	type	-	export interface OpenLigaDBGoalGetter { goalGetterId: number; goalGetterName: string | null; goalCount: number; }
+.	OpenLigaDBGoalGetterSchema	schema	object	OpenLigaDBGoalGetterSchema: z.ZodType<OpenLigaDBGoalGetter>
+.	OpenLigaDBGoalGettersMethod	type	-	export type OpenLigaDBGoalGettersMethod = OpenLigaDBMethod<OpenLigaDBLeagueSeasonRequest, OpenLigaDBGoalGettersResponse>;
+.	OpenLigaDBGoalGettersResponse	type	-	export type OpenLigaDBGoalGettersResponse = OpenLigaDBGoalGetter[];
+.	OpenLigaDBGoalGettersResponseSchema	schema	object	OpenLigaDBGoalGettersResponseSchema: z.ZodType<OpenLigaDBGoalGettersResponse>
+.	OpenLigaDBGoalSchema	schema	object	OpenLigaDBGoalSchema: z.ZodType<OpenLigaDBGoal>
+.	OpenLigaDBGroup	type	-	export interface OpenLigaDBGroup { groupName: string | null; groupOrderID: number; groupID: number; }
+.	OpenLigaDBGroupSchema	schema	object	OpenLigaDBGroupSchema: z.ZodType<OpenLigaDBGroup>
+.	OpenLigaDBJsonObject	type	-	export type OpenLigaDBJsonObject = Record<string, unknown>;
+.	OpenLigaDBLastChangeDateMethod	type	-	export type OpenLigaDBLastChangeDateMethod = OpenLigaDBMethod<OpenLigaDBLastChangeDateRequest, OpenLigaDBLastChangeDateResponse>;
+.	OpenLigaDBLastChangeDateRequest	type	-	export interface OpenLigaDBLastChangeDateRequest { leagueShortcut: string; leagueSeason: number; groupOrderId: number; }
+.	OpenLigaDBLastChangeDateRequestSchema	schema	object	OpenLigaDBLastChangeDateRequestSchema: z.ZodType<OpenLigaDBLastChangeDateRequest>
+.	OpenLigaDBLastChangeDateResponse	type	-	export type OpenLigaDBLastChangeDateResponse = string;
+.	OpenLigaDBLastMatchByLeagueShortcutMethod	type	-	export type OpenLigaDBLastMatchByLeagueShortcutMethod = OpenLigaDBMethod<OpenLigaDBLastMatchByLeagueShortcutRequest, OpenLigaDBLastMatchByLeagueShortcutResponse>;
+.	OpenLigaDBLastMatchByLeagueShortcutRequest	type	-	export type OpenLigaDBLastMatchByLeagueShortcutRequest = OpenLigaDBLeagueShortcutRequest;
+.	OpenLigaDBLastMatchByLeagueShortcutRequestSchema	schema	object	OpenLigaDBLastMatchByLeagueShortcutRequestSchema: z.ZodType<OpenLigaDBLastMatchByLeagueShortcutRequest>
+.	OpenLigaDBLastMatchByLeagueShortcutResponse	type	-	export type OpenLigaDBLastMatchByLeagueShortcutResponse = OpenLigaDBMatch;
+.	OpenLigaDBLastMatchByLeagueTeamMethod	type	-	export type OpenLigaDBLastMatchByLeagueTeamMethod = OpenLigaDBMethod<OpenLigaDBLastMatchByLeagueTeamRequest, OpenLigaDBLastMatchByLeagueTeamResponse>;
+.	OpenLigaDBLastMatchByLeagueTeamRequest	type	-	export type OpenLigaDBLastMatchByLeagueTeamRequest = OpenLigaDBLeagueTeamRequest;
+.	OpenLigaDBLastMatchByLeagueTeamRequestSchema	schema	object	OpenLigaDBLastMatchByLeagueTeamRequestSchema: z.ZodType<OpenLigaDBLastMatchByLeagueTeamRequest>
+.	OpenLigaDBLastMatchByLeagueTeamResponse	type	-	export type OpenLigaDBLastMatchByLeagueTeamResponse = OpenLigaDBMatch;
+.	OpenLigaDBLeague	type	-	export interface OpenLigaDBLeague { leagueId: number; leagueName: string | null; leagueShortcut: string | null; leagueSeason: string | null; sport: OpenLigaDBSport | null; }
+.	OpenLigaDBLeagueSchema	schema	object	OpenLigaDBLeagueSchema: z.ZodType<OpenLigaDBLeague>
+.	OpenLigaDBLeagueSeasonRequest	type	-	export interface OpenLigaDBLeagueSeasonRequest { leagueShortcut: string; leagueSeason: number; }
+.	OpenLigaDBLeagueSeasonRequestSchema	schema	object	OpenLigaDBLeagueSeasonRequestSchema: z.ZodType<OpenLigaDBLeagueSeasonRequest>
+.	OpenLigaDBLeagueShortcutRequest	type	-	export interface OpenLigaDBLeagueShortcutRequest { leagueShortcut: string; }
+.	OpenLigaDBLeagueShortcutRequestSchema	schema	object	OpenLigaDBLeagueShortcutRequestSchema: z.ZodType<OpenLigaDBLeagueShortcutRequest>
+.	OpenLigaDBLeagueTeamRequest	type	-	export interface OpenLigaDBLeagueTeamRequest { leagueId: number; teamId: number; }
+.	OpenLigaDBLeagueTeamRequestSchema	schema	object	OpenLigaDBLeagueTeamRequestSchema: z.ZodType<OpenLigaDBLeagueTeamRequest>
+.	OpenLigaDBLocation	type	-	export interface OpenLigaDBLocation { locationID: number; locationCity: string | null; locationStadium: string | null; }
+.	OpenLigaDBLocationSchema	schema	object	OpenLigaDBLocationSchema: z.ZodType<OpenLigaDBLocation>
+.	OpenLigaDBMatch	type	-	export interface OpenLigaDBMatch { matchID: number; matchDateTime: string | null; timeZoneID: string | null; leagueId: number; leagueName: string | null; leagueSeason: number; leagueShortcut: string | null; matchDateTimeUTC: string | null; group: OpenLigaDBGroup | null; team1: OpenLigaDBTeam | null; team2: OpenLigaDBTeam | null; lastUpdateDateTime: string | null; matchIsFinished: boolean; matchResults: OpenLigaDBMatchResult[] | null; goals: OpenLigaDBGoal[] | null; location: OpenLigaDBLocation | null; numberOfViewers: number | null; }
+.	OpenLigaDBMatchByIdMethod	type	-	export type OpenLigaDBMatchByIdMethod = OpenLigaDBMethod<OpenLigaDBMatchByIdRequest, OpenLigaDBMatchByIdResponse>;
+.	OpenLigaDBMatchByIdRequest	type	-	export interface OpenLigaDBMatchByIdRequest { matchId: number; }
+.	OpenLigaDBMatchByIdRequestSchema	schema	object	OpenLigaDBMatchByIdRequestSchema: z.ZodType<OpenLigaDBMatchByIdRequest>
+.	OpenLigaDBMatchByIdResponse	type	-	export type OpenLigaDBMatchByIdResponse = OpenLigaDBMatch;
+.	OpenLigaDBMatchResult	type	-	export interface OpenLigaDBMatchResult { resultID: number; resultName: string | null; pointsTeam1: number | null; pointsTeam2: number | null; resultOrderID: number; resultTypeID: number; resultDescription: string | null; }
+.	OpenLigaDBMatchResultSchema	schema	object	OpenLigaDBMatchResultSchema: z.ZodType<OpenLigaDBMatchResult>
+.	OpenLigaDBMatchSchema	schema	object	OpenLigaDBMatchSchema: z.ZodType<OpenLigaDBMatch>
+.	OpenLigaDBMatchesByLeagueSeasonGroupMethod	type	-	export type OpenLigaDBMatchesByLeagueSeasonGroupMethod = OpenLigaDBMethod<OpenLigaDBMatchesByLeagueSeasonGroupRequest, OpenLigaDBMatchesByLeagueSeasonGroupResponse>;
+.	OpenLigaDBMatchesByLeagueSeasonGroupRequest	type	-	export interface OpenLigaDBMatchesByLeagueSeasonGroupRequest extends OpenLigaDBMatchesByLeagueSeasonRequest { groupOrderId: number; }
+.	OpenLigaDBMatchesByLeagueSeasonGroupRequestSchema	schema	object	OpenLigaDBMatchesByLeagueSeasonGroupRequestSchema: z.ZodType<OpenLigaDBMatchesByLeagueSeasonGroupRequest>
+.	OpenLigaDBMatchesByLeagueSeasonGroupResponse	type	-	export type OpenLigaDBMatchesByLeagueSeasonGroupResponse = OpenLigaDBMatch[];
+.	OpenLigaDBMatchesByLeagueSeasonMethod	type	-	export type OpenLigaDBMatchesByLeagueSeasonMethod = OpenLigaDBMethod<OpenLigaDBMatchesByLeagueSeasonRequest, OpenLigaDBMatchesByLeagueSeasonResponse>;
+.	OpenLigaDBMatchesByLeagueSeasonRequest	type	-	export type OpenLigaDBMatchesByLeagueSeasonRequest = OpenLigaDBLeagueSeasonRequest;
+.	OpenLigaDBMatchesByLeagueSeasonRequestSchema	schema	object	OpenLigaDBMatchesByLeagueSeasonRequestSchema: z.ZodType<OpenLigaDBMatchesByLeagueSeasonRequest>
+.	OpenLigaDBMatchesByLeagueSeasonResponse	type	-	export type OpenLigaDBMatchesByLeagueSeasonResponse = OpenLigaDBMatch[];
+.	OpenLigaDBMatchesByLeagueSeasonTeamMethod	type	-	export type OpenLigaDBMatchesByLeagueSeasonTeamMethod = OpenLigaDBMethod<OpenLigaDBMatchesByLeagueSeasonTeamRequest, OpenLigaDBMatchesByLeagueSeasonTeamResponse>;
+.	OpenLigaDBMatchesByLeagueSeasonTeamRequest	type	-	export interface OpenLigaDBMatchesByLeagueSeasonTeamRequest extends OpenLigaDBMatchesByLeagueSeasonRequest { teamFilterstring: string; }
+.	OpenLigaDBMatchesByLeagueSeasonTeamRequestSchema	schema	object	OpenLigaDBMatchesByLeagueSeasonTeamRequestSchema: z.ZodType<OpenLigaDBMatchesByLeagueSeasonTeamRequest>
+.	OpenLigaDBMatchesByLeagueSeasonTeamResponse	type	-	export type OpenLigaDBMatchesByLeagueSeasonTeamResponse = OpenLigaDBMatch[];
+.	OpenLigaDBMatchesByTeamIdMethod	type	-	export type OpenLigaDBMatchesByTeamIdMethod = OpenLigaDBMethod<OpenLigaDBMatchesByTeamIdRequest, OpenLigaDBMatchesByTeamIdResponse>;
+.	OpenLigaDBMatchesByTeamIdRequest	type	-	export type OpenLigaDBMatchesByTeamIdRequest = OpenLigaDBTeamIdWindowRequest;
+.	OpenLigaDBMatchesByTeamIdRequestSchema	schema	object	OpenLigaDBMatchesByTeamIdRequestSchema: z.ZodType<OpenLigaDBMatchesByTeamIdRequest>
+.	OpenLigaDBMatchesByTeamIdResponse	type	-	export type OpenLigaDBMatchesByTeamIdResponse = OpenLigaDBMatch[];
+.	OpenLigaDBMatchesByTeamMethod	type	-	export type OpenLigaDBMatchesByTeamMethod = OpenLigaDBMethod<OpenLigaDBMatchesByTeamRequest, OpenLigaDBMatchesByTeamResponse>;
+.	OpenLigaDBMatchesByTeamRequest	type	-	export type OpenLigaDBMatchesByTeamRequest = OpenLigaDBTeamWindowRequest;
+.	OpenLigaDBMatchesByTeamRequestSchema	schema	object	OpenLigaDBMatchesByTeamRequestSchema: z.ZodType<OpenLigaDBMatchesByTeamRequest>
+.	OpenLigaDBMatchesByTeamResponse	type	-	export type OpenLigaDBMatchesByTeamResponse = OpenLigaDBMatch[];
+.	OpenLigaDBMatchesByTeamsMethod	type	-	export type OpenLigaDBMatchesByTeamsMethod = OpenLigaDBMethod<OpenLigaDBMatchesByTeamsRequest, OpenLigaDBMatchesByTeamsResponse>;
+.	OpenLigaDBMatchesByTeamsRequest	type	-	export interface OpenLigaDBMatchesByTeamsRequest { teamId1: number; teamId2: number; }
+.	OpenLigaDBMatchesByTeamsRequestSchema	schema	object	OpenLigaDBMatchesByTeamsRequestSchema: z.ZodType<OpenLigaDBMatchesByTeamsRequest>
+.	OpenLigaDBMatchesByTeamsResponse	type	-	export type OpenLigaDBMatchesByTeamsResponse = OpenLigaDBMatch[];
+.	OpenLigaDBMethod	type	-	export interface OpenLigaDBMethod<Request, Response> { (req: Request, signal?: AbortSignal): Promise<Response>; schema: z.ZodType<Request>; }
+.	OpenLigaDBNextMatchByLeagueShortcutMethod	type	-	export type OpenLigaDBNextMatchByLeagueShortcutMethod = OpenLigaDBMethod<OpenLigaDBNextMatchByLeagueShortcutRequest, OpenLigaDBNextMatchByLeagueShortcutResponse>;
+.	OpenLigaDBNextMatchByLeagueShortcutRequest	type	-	export type OpenLigaDBNextMatchByLeagueShortcutRequest = OpenLigaDBLeagueShortcutRequest;
+.	OpenLigaDBNextMatchByLeagueShortcutRequestSchema	schema	object	OpenLigaDBNextMatchByLeagueShortcutRequestSchema: z.ZodType<OpenLigaDBNextMatchByLeagueShortcutRequest>
+.	OpenLigaDBNextMatchByLeagueShortcutResponse	type	-	export type OpenLigaDBNextMatchByLeagueShortcutResponse = OpenLigaDBMatch;
+.	OpenLigaDBNextMatchByLeagueTeamMethod	type	-	export type OpenLigaDBNextMatchByLeagueTeamMethod = OpenLigaDBMethod<OpenLigaDBNextMatchByLeagueTeamRequest, OpenLigaDBNextMatchByLeagueTeamResponse>;
+.	OpenLigaDBNextMatchByLeagueTeamRequest	type	-	export type OpenLigaDBNextMatchByLeagueTeamRequest = OpenLigaDBLeagueTeamRequest;
+.	OpenLigaDBNextMatchByLeagueTeamRequestSchema	schema	object	OpenLigaDBNextMatchByLeagueTeamRequestSchema: z.ZodType<OpenLigaDBNextMatchByLeagueTeamRequest>
+.	OpenLigaDBNextMatchByLeagueTeamResponse	type	-	export type OpenLigaDBNextMatchByLeagueTeamResponse = OpenLigaDBMatch;
+.	OpenLigaDBNoRequestMethod	type	-	export interface OpenLigaDBNoRequestMethod<Response> { (signal?: AbortSignal): Promise<Response>; schema?: undefined; }
+.	OpenLigaDBOptions	type	-	export interface OpenLigaDBOptions { baseURL?: string; timeout?: number; fetch?: typeof fetch; }
+.	OpenLigaDBOptionsSchema	schema	object	OpenLigaDBOptionsSchema: z.ZodType<OpenLigaDBOptions>
+.	OpenLigaDBPathSegment	type	-	export type OpenLigaDBPathSegment = string | number | boolean;
+.	OpenLigaDBProvider	type	-	export interface OpenLigaDBProvider { swagger: OpenLigaDBSwaggerNamespace; getavailablesports: OpenLigaDBAvailableSportsMethod; getavailableleagues: OpenLigaDBAvailableLeaguesMethod; getavailablegroups: OpenLigaDBAvailableGroupsMethod; getcurrentgroup: OpenLigaDBCurrentGroupMethod; getlastchangedate: OpenLigaDBLastChangeDateMethod; getresultinfos: OpenLigaDBResultInfosMethod; getavailableteams: OpenLigaDBAvailableTeamsMethod; getbltable: OpenLigaDBBlTableMethod; getgrouptable: OpenLigaDBBlTableMethod; getgoalgetters: OpenLigaDBGoalGettersMethod; getnextmatchbyleagueteam: OpenLigaDBNextMatchByLeagueTeamMethod; getnextmatchbyleagueshortcut: OpenLigaDBNextMatchByLeagueShortcutMethod; getlastmatchbyleagueshortcut: OpenLigaDBLastMatchByLeagueShortcutMethod; getlastmatchbyleagueteam: OpenLigaDBLastMatchByLeagueTeamMethod; getmatchesbyteam: OpenLigaDBMatchesByTeamMethod; getmatchesbyteamid: OpenLigaDBMatchesByTeamIdMethod; get: OpenLigaDBGetNamespace; getmatchdata: OpenLigaDBGetMatchdataNamespace; }
+.	OpenLigaDBQueryValue	type	-	export type OpenLigaDBQueryValue = string | number | boolean | readonly (string | number | boolean)[] | null | undefined;
+.	OpenLigaDBRequestFunction	type	-	export interface OpenLigaDBRequestFunction { <T = unknown>(options: OpenLigaDBRequestOptions): Promise<T>; }
+.	OpenLigaDBRequestMethod	type	-	export type OpenLigaDBRequestMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH" | "HEAD";
+.	OpenLigaDBRequestOptions	type	-	export interface OpenLigaDBRequestOptions { method?: OpenLigaDBRequestMethod; path: string | readonly OpenLigaDBPathSegment[]; query?: Record<string, OpenLigaDBQueryValue>; body?: unknown; signal?: AbortSignal; emptyResponse?: unknown; }
+.	OpenLigaDBResultInfo	type	-	export interface OpenLigaDBResultInfo { id: number; name: string | null; description: string | null; orderId: number | null; globalResultInfo: OpenLigaDBGlobalResultInfo | null; }
+.	OpenLigaDBResultInfoSchema	schema	object	OpenLigaDBResultInfoSchema: z.ZodType<OpenLigaDBResultInfo>
+.	OpenLigaDBResultInfosMethod	type	-	export type OpenLigaDBResultInfosMethod = OpenLigaDBMethod<OpenLigaDBResultInfosRequest, OpenLigaDBResultInfosResponse>;
+.	OpenLigaDBResultInfosRequest	type	-	export interface OpenLigaDBResultInfosRequest { leagueId: number; }
+.	OpenLigaDBResultInfosRequestSchema	schema	object	OpenLigaDBResultInfosRequestSchema: z.ZodType<OpenLigaDBResultInfosRequest>
+.	OpenLigaDBResultInfosResponse	type	-	export type OpenLigaDBResultInfosResponse = OpenLigaDBResultInfo;
+.	OpenLigaDBSeasonRequest	type	-	export interface OpenLigaDBSeasonRequest { season: number; }
+.	OpenLigaDBSeasonRequestSchema	schema	object	OpenLigaDBSeasonRequestSchema: z.ZodType<OpenLigaDBSeasonRequest>
+.	OpenLigaDBSport	type	-	export interface OpenLigaDBSport { sportId: number; sportName: string | null; }
+.	OpenLigaDBSportSchema	schema	object	OpenLigaDBSportSchema: z.ZodType<OpenLigaDBSport>
+.	OpenLigaDBSwaggerDocument	type	-	export type OpenLigaDBSwaggerDocument = OpenLigaDBJsonObject;
+.	OpenLigaDBSwaggerDocumentSchema	schema	object	OpenLigaDBSwaggerDocumentSchema: z.ZodType<OpenLigaDBSwaggerDocument>
+.	OpenLigaDBSwaggerJsonMethod	type	-	export interface OpenLigaDBSwaggerJsonMethod { (signal?: AbortSignal): Promise<OpenLigaDBSwaggerDocument>; schema?: undefined; }
+.	OpenLigaDBSwaggerNamespace	type	-	export interface OpenLigaDBSwaggerNamespace { v1: OpenLigaDBSwaggerV1Namespace; }
+.	OpenLigaDBSwaggerV1Namespace	type	-	export interface OpenLigaDBSwaggerV1Namespace { swaggerJson: OpenLigaDBSwaggerJsonMethod; }
+.	OpenLigaDBTeam	type	-	export interface OpenLigaDBTeam { teamId: number; teamName: string | null; shortName: string | null; teamIconUrl: string | null; teamGroupName: string | null; }
+.	OpenLigaDBTeamSchema	schema	object	OpenLigaDBTeamSchema: z.ZodType<OpenLigaDBTeam>
+.	buildOpenLigaDBPath	function	function	export declare function buildOpenLigaDBPath(...segments: readonly OpenLigaDBPathSegment[]): string;
+.	buildOpenLigaDBQuery	function	function	export declare function buildOpenLigaDBQuery(params: Record<string, OpenLigaDBQueryValue>): string;
+.	createOpenLigaDB	function	function	export declare function createOpenLigaDB(opts?: OpenLigaDBOptions): OpenLigaDBProvider;
+.	createOpenLigaDB().get.getbltable	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>
+.	createOpenLigaDB().get.getgoalgetters	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBGoalGettersResponse>
+.	createOpenLigaDB().get.getgrouptable	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>
+.	createOpenLigaDB().getavailablegroups	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableGroupsResponse>
+.	createOpenLigaDB().getavailableleagues	call	-	(signal?: AbortSignal): Promise<OpenLigaDBAvailableLeaguesResponse>
+.	createOpenLigaDB().getavailableleagues.bySeason	call	-	(req: OpenLigaDBSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableLeaguesResponse>
+.	createOpenLigaDB().getavailablesports	call	-	(signal?: AbortSignal): Promise<OpenLigaDBAvailableSportsResponse>
+.	createOpenLigaDB().getavailableteams	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableTeamsResponse>
+.	createOpenLigaDB().getbltable	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>
+.	createOpenLigaDB().getcurrentgroup	call	-	(req: OpenLigaDBCurrentGroupRequest, signal?: AbortSignal): Promise<OpenLigaDBGroup>
+.	createOpenLigaDB().getgoalgetters	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBGoalGettersResponse>
+.	createOpenLigaDB().getgrouptable	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>
+.	createOpenLigaDB().getlastchangedate	call	-	(req: OpenLigaDBLastChangeDateRequest, signal?: AbortSignal): Promise<string>
+.	createOpenLigaDB().getlastmatchbyleagueshortcut	call	-	(req: OpenLigaDBLeagueShortcutRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>
+.	createOpenLigaDB().getlastmatchbyleagueteam	call	-	(req: OpenLigaDBLeagueTeamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>
+.	createOpenLigaDB().getmatchdata.byId	call	-	(req: OpenLigaDBMatchByIdRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>
+.	createOpenLigaDB().getmatchdata.byLeagueSeason	call	-	(req: OpenLigaDBLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonResponse>
+.	createOpenLigaDB().getmatchdata.byLeagueSeasonGroup	call	-	(req: OpenLigaDBMatchesByLeagueSeasonGroupRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonGroupResponse>
+.	createOpenLigaDB().getmatchdata.byLeagueSeasonTeam	call	-	(req: OpenLigaDBMatchesByLeagueSeasonTeamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonTeamResponse>
+.	createOpenLigaDB().getmatchdata.byTeams	call	-	(req: OpenLigaDBMatchesByTeamsRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamsResponse>
+.	createOpenLigaDB().getmatchesbyteam	call	-	(req: OpenLigaDBTeamWindowRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamResponse>
+.	createOpenLigaDB().getmatchesbyteamid	call	-	(req: OpenLigaDBTeamIdWindowRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamIdResponse>
+.	createOpenLigaDB().getnextmatchbyleagueshortcut	call	-	(req: OpenLigaDBLeagueShortcutRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>
+.	createOpenLigaDB().getnextmatchbyleagueteam	call	-	(req: OpenLigaDBLeagueTeamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>
+.	createOpenLigaDB().getresultinfos	call	-	(req: OpenLigaDBResultInfosRequest, signal?: AbortSignal): Promise<OpenLigaDBResultInfo>
+.	createOpenLigaDB().swagger.v1.swaggerJson	call	-	(signal?: AbortSignal): Promise<OpenLigaDBSwaggerDocument>
+.	createOpenLigaDBRequest	function	function	export declare function createOpenLigaDBRequest(opts?: OpenLigaDBOptions): OpenLigaDBRequestFunction;
+.	createOpenLigaDBRequest()	call	-	<T = unknown>(options: OpenLigaDBRequestOptions): Promise<T>
+.	encodeOpenLigaDBPathSegment	function	function	export declare function encodeOpenLigaDBPathSegment(segment: OpenLigaDBPathSegment): string;
+./zod	OpenLigaDBBlTableResponseSchema	schema	object	OpenLigaDBBlTableResponseSchema: z.ZodType<OpenLigaDBBlTableResponse>
+./zod	OpenLigaDBBlTableTeamSchema	schema	object	OpenLigaDBBlTableTeamSchema: z.ZodType<OpenLigaDBBlTableTeam>
+./zod	OpenLigaDBCurrentGroupRequestSchema	schema	object	OpenLigaDBCurrentGroupRequestSchema: z.ZodType<OpenLigaDBCurrentGroupRequest>
+./zod	OpenLigaDBGlobalResultInfoSchema	schema	object	OpenLigaDBGlobalResultInfoSchema: z.ZodObject<{ id: z.ZodNumber; name: z.ZodNullable<z.ZodString>; }, z.core.$strip>
+./zod	OpenLigaDBGoalGetterSchema	schema	object	OpenLigaDBGoalGetterSchema: z.ZodType<OpenLigaDBGoalGetter>
+./zod	OpenLigaDBGoalGettersResponseSchema	schema	object	OpenLigaDBGoalGettersResponseSchema: z.ZodType<OpenLigaDBGoalGettersResponse>
+./zod	OpenLigaDBGoalSchema	schema	object	OpenLigaDBGoalSchema: z.ZodType<OpenLigaDBGoal>
+./zod	OpenLigaDBGroupSchema	schema	object	OpenLigaDBGroupSchema: z.ZodType<OpenLigaDBGroup>
+./zod	OpenLigaDBLastChangeDateRequestSchema	schema	object	OpenLigaDBLastChangeDateRequestSchema: z.ZodType<OpenLigaDBLastChangeDateRequest>
+./zod	OpenLigaDBLastMatchByLeagueShortcutRequestSchema	schema	object	OpenLigaDBLastMatchByLeagueShortcutRequestSchema: z.ZodType<OpenLigaDBLastMatchByLeagueShortcutRequest>
+./zod	OpenLigaDBLastMatchByLeagueTeamRequestSchema	schema	object	OpenLigaDBLastMatchByLeagueTeamRequestSchema: z.ZodType<OpenLigaDBLastMatchByLeagueTeamRequest>
+./zod	OpenLigaDBLeagueSchema	schema	object	OpenLigaDBLeagueSchema: z.ZodType<OpenLigaDBLeague>
+./zod	OpenLigaDBLeagueSeasonRequestSchema	schema	object	OpenLigaDBLeagueSeasonRequestSchema: z.ZodType<OpenLigaDBLeagueSeasonRequest>
+./zod	OpenLigaDBLeagueShortcutRequestSchema	schema	object	OpenLigaDBLeagueShortcutRequestSchema: z.ZodType<OpenLigaDBLeagueShortcutRequest>
+./zod	OpenLigaDBLeagueTeamRequestSchema	schema	object	OpenLigaDBLeagueTeamRequestSchema: z.ZodType<OpenLigaDBLeagueTeamRequest>
+./zod	OpenLigaDBLocationSchema	schema	object	OpenLigaDBLocationSchema: z.ZodType<OpenLigaDBLocation>
+./zod	OpenLigaDBMatchByIdRequestSchema	schema	object	OpenLigaDBMatchByIdRequestSchema: z.ZodType<OpenLigaDBMatchByIdRequest>
+./zod	OpenLigaDBMatchResultSchema	schema	object	OpenLigaDBMatchResultSchema: z.ZodType<OpenLigaDBMatchResult>
+./zod	OpenLigaDBMatchSchema	schema	object	OpenLigaDBMatchSchema: z.ZodType<OpenLigaDBMatch>
+./zod	OpenLigaDBMatchesByLeagueSeasonGroupRequestSchema	schema	object	OpenLigaDBMatchesByLeagueSeasonGroupRequestSchema: z.ZodType<OpenLigaDBMatchesByLeagueSeasonGroupRequest>
+./zod	OpenLigaDBMatchesByLeagueSeasonRequestSchema	schema	object	OpenLigaDBMatchesByLeagueSeasonRequestSchema: z.ZodType<OpenLigaDBMatchesByLeagueSeasonRequest>
+./zod	OpenLigaDBMatchesByLeagueSeasonTeamRequestSchema	schema	object	OpenLigaDBMatchesByLeagueSeasonTeamRequestSchema: z.ZodType<OpenLigaDBMatchesByLeagueSeasonTeamRequest>
+./zod	OpenLigaDBMatchesByTeamIdRequestSchema	schema	object	OpenLigaDBMatchesByTeamIdRequestSchema: z.ZodType<OpenLigaDBMatchesByTeamIdRequest>
+./zod	OpenLigaDBMatchesByTeamRequestSchema	schema	object	OpenLigaDBMatchesByTeamRequestSchema: z.ZodType<OpenLigaDBMatchesByTeamRequest>
+./zod	OpenLigaDBMatchesByTeamsRequestSchema	schema	object	OpenLigaDBMatchesByTeamsRequestSchema: z.ZodType<OpenLigaDBMatchesByTeamsRequest>
+./zod	OpenLigaDBNextMatchByLeagueShortcutRequestSchema	schema	object	OpenLigaDBNextMatchByLeagueShortcutRequestSchema: z.ZodType<OpenLigaDBNextMatchByLeagueShortcutRequest>
+./zod	OpenLigaDBNextMatchByLeagueTeamRequestSchema	schema	object	OpenLigaDBNextMatchByLeagueTeamRequestSchema: z.ZodType<OpenLigaDBNextMatchByLeagueTeamRequest>
+./zod	OpenLigaDBOptionsSchema	schema	object	OpenLigaDBOptionsSchema: z.ZodType<OpenLigaDBOptions>
+./zod	OpenLigaDBResultInfoSchema	schema	object	OpenLigaDBResultInfoSchema: z.ZodType<OpenLigaDBResultInfo>
+./zod	OpenLigaDBResultInfosRequestSchema	schema	object	OpenLigaDBResultInfosRequestSchema: z.ZodType<OpenLigaDBResultInfosRequest>
+./zod	OpenLigaDBSeasonRequestSchema	schema	object	OpenLigaDBSeasonRequestSchema: z.ZodType<OpenLigaDBSeasonRequest>
+./zod	OpenLigaDBSportSchema	schema	object	OpenLigaDBSportSchema: z.ZodType<OpenLigaDBSport>
+./zod	OpenLigaDBSwaggerDocumentSchema	schema	object	OpenLigaDBSwaggerDocumentSchema: z.ZodType<OpenLigaDBSwaggerDocument>
+./zod	OpenLigaDBTeamSchema	schema	object	OpenLigaDBTeamSchema: z.ZodType<OpenLigaDBTeam>

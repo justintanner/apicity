@@ -1,0 +1,113 @@
+entry	name	kind	runtime	type
+.	CatboxNamespace	type	-	export interface CatboxNamespace { upload: CatboxUploadMethod; }
+.	CatboxUploadMethod	type	-	export interface CatboxUploadMethod { (req: CatboxUploadRequest, signal?: AbortSignal): Promise<string>; schema: z.ZodType<CatboxUploadRequest>; }
+.	CatboxUploadParsedRequest	type	-	export type CatboxUploadParsedRequest = z.output<typeof CatboxUploadRequestSchema>;
+.	CatboxUploadRequest	type	-	export type CatboxUploadRequest = z.input<typeof CatboxUploadRequestSchema>;
+.	CatboxUploadRequestInput	type	-	export type CatboxUploadRequestInput = CatboxUploadRequest;
+.	FallbackOptions	type	-	export interface FallbackOptions { onFallback?: (error: unknown, index: number) => void; }
+.	FilebinBin	type	-	export interface FilebinBin { id: string; readonly: boolean; bytes: number; bytes_readable: string; files: number; updated_at: string; created_at: string; expired_at: string; }
+.	FilebinFile	type	-	export interface FilebinFile { filename: string; "content-type": string; bytes: number; bytes_readable: string; md5: string; sha256: string; updated_at: string; created_at: string; }
+.	FilebinNamespace	type	-	export interface FilebinNamespace { upload: FilebinUploadMethod; }
+.	FilebinUploadMethod	type	-	export interface FilebinUploadMethod { (req: FilebinUploadRequest, signal?: AbortSignal): Promise<FilebinUploadResponse>; schema: z.ZodType<FilebinUploadRequest>; }
+.	FilebinUploadParsedRequest	type	-	export type FilebinUploadParsedRequest = z.output<typeof FilebinUploadRequestSchema>;
+.	FilebinUploadRequest	type	-	export type FilebinUploadRequest = z.input<typeof FilebinUploadRequestSchema>;
+.	FilebinUploadRequestInput	type	-	export type FilebinUploadRequestInput = FilebinUploadRequest;
+.	FilebinUploadResponse	type	-	export interface FilebinUploadResponse { bin: FilebinBin; file: FilebinFile; }
+.	FreeMediaUploadError	class	function	export declare class FreeMediaUploadError extends Error { readonly status: number; readonly body: unknown; constructor(message: string, status: number, body?: unknown); }
+.	FreeMediaUploadHost	type	-	export type FreeMediaUploadHost = "litterbox" | "uguu" | "tflink";
+.	FreeMediaUploadOptions	type	-	export type FreeMediaUploadOptions = z.infer<typeof FreeOptionsSchema>;
+.	FreeMediaUploadProvider	type	-	export interface FreeMediaUploadProvider { tmpfiles: TmpfilesNamespace; uguu: UguuNamespace; catbox: CatboxNamespace; litterbox: LitterboxNamespace; gofile: GofileNamespace; filebin: FilebinNamespace; tempsh: TempshNamespace; tflink: TflinkNamespace; }
+.	GofileNamespace	type	-	export interface GofileNamespace { upload: GofileUploadMethod; }
+.	GofileUploadData	type	-	export interface GofileUploadData { id: string; name: string; parentFolder: string; parentFolderCode: string; downloadPage: string; md5: string; mimetype: string; size: number; type: string; servers: string[]; createTime: number; modTime: number; guestToken: string; }
+.	GofileUploadMethod	type	-	export interface GofileUploadMethod { (req: GofileUploadRequest, signal?: AbortSignal): Promise<GofileUploadResponse>; schema: z.ZodType<GofileUploadRequest>; }
+.	GofileUploadParsedRequest	type	-	export type GofileUploadParsedRequest = z.output<typeof GofileUploadRequestSchema>;
+.	GofileUploadRequest	type	-	export type GofileUploadRequest = z.input<typeof GofileUploadRequestSchema>;
+.	GofileUploadRequestInput	type	-	export type GofileUploadRequestInput = GofileUploadRequest;
+.	GofileUploadResponse	type	-	export interface GofileUploadResponse { status: string; data: GofileUploadData; }
+.	LitterboxNamespace	type	-	export interface LitterboxNamespace { upload: LitterboxUploadMethod; }
+.	LitterboxUploadMethod	type	-	export interface LitterboxUploadMethod { (req: LitterboxUploadRequest, signal?: AbortSignal): Promise<string>; schema: z.ZodType<LitterboxUploadRequest>; }
+.	LitterboxUploadParsedRequest	type	-	export type LitterboxUploadParsedRequest = z.output<typeof LitterboxUploadRequestSchema>;
+.	LitterboxUploadRequest	type	-	export type LitterboxUploadRequest = z.input<typeof LitterboxUploadRequestSchema>;
+.	LitterboxUploadRequestInput	type	-	export type LitterboxUploadRequestInput = LitterboxUploadRequest;
+.	RateLimitOptions	type	-	export interface RateLimitOptions { maxQueueMs?: number; }
+.	RateLimiter	type	-	export interface RateLimiter { readonly active: number; readonly queued: number; dispose(): void; }
+.	RateLimiterOptions	type	-	export interface RateLimiterOptions { rpm?: number; concurrent?: number; maxQueueMs?: number; }
+.	RetryOptions	type	-	export interface RetryOptions { retries?: number; baseMs?: number; factor?: number; jitter?: boolean; }
+.	TempshNamespace	type	-	export interface TempshNamespace { upload: TempshUploadMethod; }
+.	TempshUploadMethod	type	-	export interface TempshUploadMethod { (req: TempshUploadRequest, signal?: AbortSignal): Promise<string>; schema: z.ZodType<TempshUploadRequest>; }
+.	TempshUploadParsedRequest	type	-	export type TempshUploadParsedRequest = z.output<typeof TempshUploadRequestSchema>;
+.	TempshUploadRequest	type	-	export type TempshUploadRequest = z.input<typeof TempshUploadRequestSchema>;
+.	TempshUploadRequestInput	type	-	export type TempshUploadRequestInput = TempshUploadRequest;
+.	TflinkNamespace	type	-	export interface TflinkNamespace { upload: TflinkUploadMethod; }
+.	TflinkUploadMethod	type	-	export interface TflinkUploadMethod { (req: TflinkUploadRequest, signal?: AbortSignal): Promise<TflinkUploadResponse>; schema: z.ZodType<TflinkUploadRequest>; }
+.	TflinkUploadParsedRequest	type	-	export type TflinkUploadParsedRequest = z.output<typeof TflinkUploadRequestSchema>;
+.	TflinkUploadRequest	type	-	export type TflinkUploadRequest = z.input<typeof TflinkUploadRequestSchema>;
+.	TflinkUploadRequestInput	type	-	export type TflinkUploadRequestInput = TflinkUploadRequest;
+.	TflinkUploadResponse	type	-	export interface TflinkUploadResponse { fileName: string; downloadLink: string; downloadLinkEncoded: string; size: number; type: string; uploadedTo: string; storageBackend?: string; }
+.	TmpfilesApiNamespace	type	-	export interface TmpfilesApiNamespace { v1: TmpfilesApiV1Namespace; }
+.	TmpfilesApiV1Namespace	type	-	export interface TmpfilesApiV1Namespace { upload: TmpfilesUploadMethod; }
+.	TmpfilesNamespace	type	-	export interface TmpfilesNamespace { api: TmpfilesApiNamespace; }
+.	TmpfilesUploadData	type	-	export interface TmpfilesUploadData { url: string; }
+.	TmpfilesUploadMethod	type	-	export interface TmpfilesUploadMethod { (req: TmpfilesUploadRequest, signal?: AbortSignal): Promise<TmpfilesUploadResponse>; schema: z.ZodType<TmpfilesUploadRequest>; }
+.	TmpfilesUploadParsedRequest	type	-	export type TmpfilesUploadParsedRequest = z.output<typeof TmpfilesUploadRequestSchema>;
+.	TmpfilesUploadRequest	type	-	export type TmpfilesUploadRequest = z.input<typeof TmpfilesUploadRequestSchema>;
+.	TmpfilesUploadRequestInput	type	-	export type TmpfilesUploadRequestInput = TmpfilesUploadRequest;
+.	TmpfilesUploadResponse	type	-	export interface TmpfilesUploadResponse { status: string; data: TmpfilesUploadData; }
+.	UguuFileEntry	type	-	export interface UguuFileEntry { hash: string; filename: string; url: string; size: number; dupe: boolean; }
+.	UguuNamespace	type	-	export interface UguuNamespace { upload: UguuUploadMethod; }
+.	UguuUploadMethod	type	-	export interface UguuUploadMethod { (req: UguuUploadRequest, signal?: AbortSignal): Promise<UguuUploadResponse>; schema: z.ZodType<UguuUploadRequest>; }
+.	UguuUploadParsedRequest	type	-	export type UguuUploadParsedRequest = z.output<typeof UguuUploadRequestSchema>;
+.	UguuUploadRequest	type	-	export type UguuUploadRequest = z.input<typeof UguuUploadRequestSchema>;
+.	UguuUploadRequestInput	type	-	export type UguuUploadRequestInput = UguuUploadRequest;
+.	UguuUploadResponse	type	-	export interface UguuUploadResponse { success: boolean; files: UguuFileEntry[]; }
+.	UploadToAnyHostRequest	type	-	export interface UploadToAnyHostRequest { file: Blob; filename: string; hosts: FreeMediaUploadHost[]; time?: "1h" | "12h" | "24h" | "72h"; }
+.	createFreeMediaUpload	function	function	export declare function createFreeMediaUpload(opts?: FreeMediaUploadOptions): FreeMediaUploadProvider;
+.	createFreeMediaUpload().catbox.upload	call	-	(req: CatboxUploadRequest, signal?: AbortSignal): Promise<string>
+.	createFreeMediaUpload().filebin.upload	call	-	(req: FilebinUploadRequest, signal?: AbortSignal): Promise<FilebinUploadResponse>
+.	createFreeMediaUpload().gofile.upload	call	-	(req: GofileUploadRequest, signal?: AbortSignal): Promise<GofileUploadResponse>
+.	createFreeMediaUpload().litterbox.upload	call	-	(req: LitterboxUploadRequest, signal?: AbortSignal): Promise<string>
+.	createFreeMediaUpload().tempsh.upload	call	-	(req: TempshUploadRequest, signal?: AbortSignal): Promise<string>
+.	createFreeMediaUpload().tflink.upload	call	-	(req: TflinkUploadRequest, signal?: AbortSignal): Promise<TflinkUploadResponse>
+.	createFreeMediaUpload().tmpfiles.api.v1.upload	call	-	(req: TmpfilesUploadRequest, signal?: AbortSignal): Promise<TmpfilesUploadResponse>
+.	createFreeMediaUpload().uguu.upload	call	-	(req: UguuUploadRequest, signal?: AbortSignal): Promise<UguuUploadResponse>
+.	createRateLimiter	function	function	export declare function createRateLimiter(opts?: RateLimiterOptions): RateLimiter;
+.	createRateLimiter().dispose	call	-	(): void
+.	sseToIterable	function	function	export declare function sseToIterable(res: Response): AsyncIterable<SSEEvent>;
+.	uploadToAnyHost	function	function	export declare function uploadToAnyHost(provider: FreeMediaUploadProvider, req: UploadToAnyHostRequest, signal?: AbortSignal): Promise<string>;
+.	withFallback	function	function	export declare function withFallback<TReq, TRes>(fns: Array<(req: TReq, signal?: AbortSignal) => Promise<TRes>>, opts?: FallbackOptions): (req: TReq, signal?: AbortSignal) => Promise<TRes>;
+.	withRateLimit	function	function	export declare function withRateLimit<TReq, TRes>(fn: (req: TReq, signal?: AbortSignal) => Promise<TRes>, limiter: RateLimiter, opts?: RateLimitOptions): (req: TReq, signal?: AbortSignal) => Promise<TRes>;
+.	withRetry	function	function	export declare function withRetry<TReq, TRes>(fn: (req: TReq, signal?: AbortSignal) => Promise<TRes>, opts?: RetryOptions): (req: TReq, signal?: AbortSignal) => Promise<TRes>;
+./zod	CatboxUploadParsedRequest	type	-	export type CatboxUploadParsedRequest = z.output<typeof CatboxUploadRequestSchema>;
+./zod	CatboxUploadRequest	type	-	export type CatboxUploadRequest = z.input<typeof CatboxUploadRequestSchema>;
+./zod	CatboxUploadRequestInput	type	-	export type CatboxUploadRequestInput = CatboxUploadRequest;
+./zod	CatboxUploadRequestSchema	schema	object	CatboxUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	FilebinUploadParsedRequest	type	-	export type FilebinUploadParsedRequest = z.output<typeof FilebinUploadRequestSchema>;
+./zod	FilebinUploadRequest	type	-	export type FilebinUploadRequest = z.input<typeof FilebinUploadRequestSchema>;
+./zod	FilebinUploadRequestInput	type	-	export type FilebinUploadRequestInput = FilebinUploadRequest;
+./zod	FilebinUploadRequestSchema	schema	object	FilebinUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; bin: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	FreeMediaUploadOptions	type	-	export type FreeMediaUploadOptions = z.infer<typeof FreeOptionsSchema>;
+./zod	FreeOptionsSchema	schema	object	FreeOptionsSchema: z.ZodObject<{ timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<(input: RequestInfo | URL, init?: RequestInit) => Promise<Response>, (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>>>; }, z.core.$strip>
+./zod	GofileUploadParsedRequest	type	-	export type GofileUploadParsedRequest = z.output<typeof GofileUploadRequestSchema>;
+./zod	GofileUploadRequest	type	-	export type GofileUploadRequest = z.input<typeof GofileUploadRequestSchema>;
+./zod	GofileUploadRequestInput	type	-	export type GofileUploadRequestInput = GofileUploadRequest;
+./zod	GofileUploadRequestSchema	schema	object	GofileUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	LitterboxUploadParsedRequest	type	-	export type LitterboxUploadParsedRequest = z.output<typeof LitterboxUploadRequestSchema>;
+./zod	LitterboxUploadRequest	type	-	export type LitterboxUploadRequest = z.input<typeof LitterboxUploadRequestSchema>;
+./zod	LitterboxUploadRequestInput	type	-	export type LitterboxUploadRequestInput = LitterboxUploadRequest;
+./zod	LitterboxUploadRequestSchema	schema	object	LitterboxUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; time: z.ZodOptional<z.ZodEnum<{ "1h": "1h"; "12h": "12h"; "24h": "24h"; "72h": "72h"; }>>; }, z.core.$strip>
+./zod	TempshUploadParsedRequest	type	-	export type TempshUploadParsedRequest = z.output<typeof TempshUploadRequestSchema>;
+./zod	TempshUploadRequest	type	-	export type TempshUploadRequest = z.input<typeof TempshUploadRequestSchema>;
+./zod	TempshUploadRequestInput	type	-	export type TempshUploadRequestInput = TempshUploadRequest;
+./zod	TempshUploadRequestSchema	schema	object	TempshUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	TflinkUploadParsedRequest	type	-	export type TflinkUploadParsedRequest = z.output<typeof TflinkUploadRequestSchema>;
+./zod	TflinkUploadRequest	type	-	export type TflinkUploadRequest = z.input<typeof TflinkUploadRequestSchema>;
+./zod	TflinkUploadRequestInput	type	-	export type TflinkUploadRequestInput = TflinkUploadRequest;
+./zod	TflinkUploadRequestSchema	schema	object	TflinkUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	TmpfilesUploadParsedRequest	type	-	export type TmpfilesUploadParsedRequest = z.output<typeof TmpfilesUploadRequestSchema>;
+./zod	TmpfilesUploadRequest	type	-	export type TmpfilesUploadRequest = z.input<typeof TmpfilesUploadRequestSchema>;
+./zod	TmpfilesUploadRequestInput	type	-	export type TmpfilesUploadRequestInput = TmpfilesUploadRequest;
+./zod	TmpfilesUploadRequestSchema	schema	object	TmpfilesUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+./zod	UguuUploadParsedRequest	type	-	export type UguuUploadParsedRequest = z.output<typeof UguuUploadRequestSchema>;
+./zod	UguuUploadRequest	type	-	export type UguuUploadRequest = z.input<typeof UguuUploadRequestSchema>;
+./zod	UguuUploadRequestInput	type	-	export type UguuUploadRequestInput = UguuUploadRequest;
+./zod	UguuUploadRequestSchema	schema	object	UguuUploadRequestSchema: z.ZodObject<{ file: z.ZodInstanceOf<Blob>; filename: z.ZodOptional<z.ZodString>; }, z.core.$strip>

@@ -1,0 +1,70 @@
+entry	name	kind	runtime	type
+.	ApicityCallMetadata	type	-	export interface ApicityCallMetadata { callId: string; provider: string; endpoint: string; method?: string; input: unknown; estimate?: HarCallEstimate; outcome: "ok" | "provider_error" | "local_error" | "network_error"; status?: number; error?: { name: string; message: string; code?: string | number; status?: number; }; context?: Record<string, unknown>; apicityVersion: string; runtime: string; startedAt: string; durationMs: number; }
+.	ApicityEntryMetadata	type	-	export interface ApicityEntryMetadata { kind: "http" | "local"; error?: ApicityCallMetadata["error"]; role?: "create" | "poll" | "result" | "upload" | "download" | "other"; pollRepeat?: number; streamed?: boolean; bodyTruncated?: boolean; responseCut?: boolean; streamIncomplete?: boolean; }
+.	ExchangeOptions	type	-	export interface ExchangeOptions { maxBodyBytes?: number; maxSummarizeBytes?: number; sseTailBytes?: number; streamed?: boolean; role?: ApicityEntryMetadata["role"]; }
+.	ExchangeTiming	type	-	export interface ExchangeTiming { startedAt: string | Date; durationMs: number; timings?: Partial<HarTimings>; }
+.	Har	type	-	export interface Har { log: HarLog; }
+.	HarCacheEntry	type	-	export interface HarCacheEntry { expires?: string; lastAccess: string; eTag: string; hitCount: number; comment?: string; }
+.	HarCallEstimate	type	-	export interface HarCallEstimate { usd: number; source?: string; rateAsOf?: string | null; warnings?: string[]; breakdown?: object; status?: string; }
+.	HarCallMeta	type	-	export interface HarCallMeta { provider: string; endpoint: string; method?: string; input: unknown; context?: Record<string, unknown>; estimate?: HarCallEstimate; }
+.	HarCapture	type	-	export interface HarCapture { fetch: typeof globalThis.fetch; call<T>(meta: HarCallMeta, fn: () => T | Promise<T>): Promise<T>; install(host?: HarFetchHost): () => void; flush(): Promise<void>; close(): Promise<void>; }
+.	HarCaptureOptions	type	-	export interface HarCaptureOptions { dir: string; mode: "all" | "failures"; providers?: string[]; maxBodyBytes?: number; maxSummarizeBytes?: number; sseTailBytes?: number; context?: Record<string, unknown>; onError?: (error: unknown) => void; clock?: () => number; idFactory?: () => string; }
+.	HarContent	type	-	export interface HarContent { size: number; compression?: number; mimeType: string; text?: string; encoding?: string; comment?: string; }
+.	HarCookie	type	-	export interface HarCookie extends HarNameValue { [key: string]: unknown; path?: string; domain?: string; expires?: string; httpOnly?: boolean; secure?: boolean; }
+.	HarCookieLike	type	-	export interface HarCookieLike { value?: string; [key: string]: unknown; }
+.	HarEntry	type	-	export interface HarEntry { pageref?: string; startedDateTime: string; time: number; request: HarRequest; response: HarResponse; cache: { beforeRequest?: HarCacheEntry | null; afterRequest?: HarCacheEntry | null; comment?: string; }; timings: HarTimings; serverIPAddress?: string; connection?: string; comment?: string; _apicity?: ApicityEntryMetadata; _id?: string; _order?: number; }
+.	HarFetchHost	type	-	export interface HarFetchHost { fetch: typeof globalThis.fetch; }
+.	HarHeaderLike	type	-	export interface HarHeaderLike { name?: string; value?: string; }
+.	HarLog	type	-	export interface HarLog { version: "1.2"; creator: { name: string; version: string; comment?: string; }; browser?: { name: string; version: string; comment?: string; }; pages?: HarPage[]; entries: HarEntry[]; comment?: string; _apicity?: ApicityCallMetadata; }
+.	HarNameValue	type	-	export interface HarNameValue { name: string; value: string; comment?: string; }
+.	HarPage	type	-	export interface HarPage { startedDateTime: string; id: string; title: string; pageTimings: { onContentLoad?: number; onLoad?: number; comment?: string; }; comment?: string; }
+.	HarPostData	type	-	export interface HarPostData { mimeType: string; text?: string; params?: Array<HarNameValue & { fileName?: string; contentType?: string; }>; comment?: string; }
+.	HarRecordingLike	type	-	export interface HarRecordingLike { request?: HarRequestLike; response?: HarResponseLike; }
+.	HarRequest	type	-	export interface HarRequest { method: string; url: string; httpVersion: string; cookies: HarCookie[]; headers: HarNameValue[]; queryString: HarNameValue[]; postData?: HarPostData; headersSize: number; bodySize: number; comment?: string; }
+.	HarRequestLike	type	-	export interface HarRequestLike { url?: string; bodySize?: number; headers?: HarHeaderLike[]; cookies?: HarCookieLike[]; postData?: { text?: string; mimeType?: string; params?: unknown[]; }; }
+.	HarResponse	type	-	export interface HarResponse { status: number; statusText: string; httpVersion: string; cookies: HarCookie[]; headers: HarNameValue[]; content: HarContent; redirectURL: string; headersSize: number; bodySize: number; comment?: string; }
+.	HarResponseLike	type	-	export interface HarResponseLike { bodySize?: number; headers?: HarHeaderLike[]; cookies?: HarCookieLike[]; content?: { text?: string; size?: number; mimeType?: string; encoding?: string; }; }
+.	HarTimings	type	-	export interface HarTimings { blocked?: number; dns?: number; connect?: number; send: number; wait: number; receive: number; ssl?: number; comment?: string; }
+.	PERSISTED_REQUEST_HEADER_PLACEHOLDERS	value	object	PERSISTED_REQUEST_HEADER_PLACEHOLDERS: Readonly<{ authorization: "Bearer ***"; "x-api-key": "***"; "xi-api-key": "***"; "x-goog-api-key": "***"; "x-amz-security-token": "***"; "api-key": "***"; "x-telegram-bot-api-secret-token": "***"; "poly-api-key": "***"; "poly-passphrase": "***"; "poly-signature": "***"; "poly-address": "***"; "poly-timestamp": "***"; "poly-nonce": "***"; }>
+.	PersistedHarRecording	type	-	export interface PersistedHarRecording { _id?: string; request?: { url?: string; queryString?: PersistedHarHeader[]; bodySize?: number; headers?: PersistedHarHeader[]; cookies?: HarCookieLike[]; postData?: { mimeType?: string; params?: unknown[]; text?: string; }; }; response?: { redirectURL?: string; bodySize?: number; headers?: PersistedHarHeader[]; cookies?: HarCookieLike[]; content?: { mimeType?: string; size?: number; text?: string; }; }; }
+.	PollyIdentityOptions	type	-	export interface PollyIdentityOptions { excludeHeaders?: string[]; headers?: boolean; body?: boolean; }
+.	ProviderExchange	type	-	export interface ProviderExchange { provider: string; dotPath?: string; method: string; url: string; status: number; requestBody: Record<string, unknown> | null; responseHeaders: Record<string, string>; responseBody: unknown; bodyTruncated?: boolean; responseCut?: boolean; streamIncomplete?: boolean; }
+.	REDACTED_HAR_VALUE	value	string	REDACTED_HAR_VALUE = "***"
+.	compileTsvUrlPattern	function	function	export function compileTsvUrlPattern(fullUrl: string, spanning?: string[]): RegExp;
+.	createHarCapture	function	function	export declare function createHarCapture(options: HarCaptureOptions): HarCapture;
+.	createHarCapture().call	call	-	<T>(meta: HarCallMeta, fn: () => T | Promise<T>): Promise<T>
+.	createHarCapture().close	call	-	(): Promise<void>
+.	createHarCapture().fetch	call	-	(input: RequestInfo | URL, init?: RequestInit): Promise<Response> | (input: string | URL | Request, init?: RequestInit): Promise<Response>
+.	createHarCapture().flush	call	-	(): Promise<void>
+.	createHarCapture().install	call	-	(host?: HarFetchHost): () => void
+.	entryToProviderExchange	function	function	export declare function entryToProviderExchange(entry: HarEntry, meta?: { provider?: string; dotPath?: string; }): ProviderExchange;
+.	exchangeSucceeded	function	function	export function exchangeSucceeded(provider: string, entry: { response?: { status?: unknown; content?: { text?: string; encoding?: string; }; }; }): boolean;
+.	exchangeToEntry	function	function	export declare function exchangeToEntry(request: Request, responseOrError: Response | Error, timing: ExchangeTiming, opts?: ExchangeOptions): Promise<HarEntry>;
+.	findLiveFalCheckpoints	function	function	export function findLiveFalCheckpoints(har: unknown): LiveFalCheckpoint[];
+.	findMatchingRow	function	function	export function findMatchingRow<T extends EndpointRow>(entry: RequestEntry, tsvRows: T[], { provider }?: { provider?: string | null; }): T | null;
+.	findUnredactedRequestSecrets	function	function	export function findUnredactedRequestSecrets(har: unknown): UnredactedRequestSecret[];
+.	isSensitiveRequestHeaderName	function	function	export declare function isSensitiveRequestHeaderName(name: string | undefined): boolean;
+.	isSensitiveResponseHeaderName	function	function	export declare function isSensitiveResponseHeaderName(name: string | undefined): boolean;
+.	matchHarEntryLenient	function	function	export function matchHarEntryLenient(entry: RequestEntry, tsvRow: EndpointRow): boolean;
+.	matchHarEntrySpanning	function	function	export function matchHarEntrySpanning(entry: RequestEntry, tsvRow: EndpointRow): boolean;
+.	matchHarEntryStrict	function	function	export function matchHarEntryStrict(entry: RequestEntry, tsvRow: EndpointRow): boolean;
+.	persistSafeTextRequestBody	function	function	export declare function persistSafeTextRequestBody(recording: PersistedHarRecording, body: unknown): void;
+.	persistedRequestHeaderPlaceholder	function	function	export function persistedRequestHeaderPlaceholder(name: string | undefined): string | undefined;
+.	pollyEntryId	function	function	export declare function pollyEntryId(entry: Pick<HarEntry, "request">, options?: PollyIdentityOptions): string;
+.	pollyRecordingDir	function	function	export declare function pollyRecordingDir(name: string): string;
+.	redactFalCheckpoints	function	function	export function redactFalCheckpoints(value: unknown): { value: unknown; redacted: boolean; };
+.	redactPersistedHarSecrets	function	function	export declare function redactPersistedHarSecrets(recording: PersistedHarRecording): void;
+.	redactedRequestId	function	function	export declare function redactedRequestId(req: unknown): string | undefined;
+.	responseObject	function	function	export function responseObject(entry: { response?: { content?: { text?: string; encoding?: string; }; }; }): Record<string, unknown> | null;
+.	scrubEntry	function	function	export declare function scrubEntry<T extends PersistedHarRecording>(entry: T): T;
+.	scrubHar	function	function	export declare function scrubHar<T extends Har>(har: T): T;
+.	scrubPolymarketAuthArtifacts	function	function	export declare function scrubPolymarketAuthArtifacts(recording: HarRecordingLike): void;
+.	scrubRequestCookies	function	function	export declare function scrubRequestCookies(cookies: HarCookieLike[] | undefined): void;
+.	scrubResponseCookies	function	function	export declare function scrubResponseCookies(cookies: HarCookieLike[] | undefined): void;
+.	scrubSensitiveRecording	function	function	export declare function scrubSensitiveRecording(recording: HarRecordingLike): void;
+.	scrubSensitiveRequestHeaders	function	function	export declare function scrubSensitiveRequestHeaders(headers: HarHeaderLike[] | undefined): void;
+.	scrubSensitiveResponse	function	function	export declare function scrubSensitiveResponse(recording: HarRecordingLike): void;
+.	scrubSensitiveResponseHeaders	function	function	export declare function scrubSensitiveResponseHeaders(headers: HarHeaderLike[] | undefined): void;
+.	summarizeJsonRequestBodyMedia	function	function	export declare function summarizeJsonRequestBodyMedia(recording: PersistedHarRecording): void;
+.	summarizeMultipartFormData	function	function	export declare function summarizeMultipartFormData(form: MultipartFormDataLike): Record<string, unknown>;
+.	summarizeMultipartRequestBody	function	function	export declare function summarizeMultipartRequestBody(body: unknown): Record<string, unknown> | null;

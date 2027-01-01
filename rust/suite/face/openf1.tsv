@@ -1,0 +1,344 @@
+entry	name	kind	runtime	type
+.	OpenF1CarData	type	-	export interface OpenF1CarData { brake: number; date: string; driver_number: number; drs: number; meeting_key: number; n_gear: number; rpm: number; session_key: number; speed: number; throttle: number; [key: string]: unknown; }
+.	OpenF1CarDataFilter	type	-	export type OpenF1CarDataFilter = OpenF1ComparisonFilter<OpenF1CarDataFilterField>;
+.	OpenF1CarDataFilterField	type	-	export type OpenF1CarDataFilterField = "brake" | "date" | "driver_number" | "drs" | "meeting_key" | "n_gear" | "rpm" | "session_key" | "speed" | "throttle";
+.	OpenF1CarDataFilterFieldSchema	schema	object	OpenF1CarDataFilterFieldSchema: z.ZodType<OpenF1CarDataFilterField>
+.	OpenF1CarDataFilterSchema	schema	object	OpenF1CarDataFilterSchema: z.ZodType<OpenF1CarDataFilter>
+.	OpenF1CarDataMethod	type	-	export type OpenF1CarDataMethod = OpenF1Method<OpenF1CarDataRequest, OpenF1CarDataResponse>;
+.	OpenF1CarDataRequest	type	-	export interface OpenF1CarDataRequest { brake?: OpenF1FilterValue<number>; date?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; drs?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; n_gear?: OpenF1FilterValue<number>; rpm?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; speed?: OpenF1FilterValue<number>; throttle?: OpenF1FilterValue<number>; filters?: readonly OpenF1CarDataFilter[]; csv?: boolean; }
+.	OpenF1CarDataRequestSchema	schema	object	OpenF1CarDataRequestSchema: z.ZodType<OpenF1CarDataRequest>
+.	OpenF1CarDataResponse	type	-	export type OpenF1CarDataResponse = OpenF1CarData[];
+.	OpenF1CarDataResponseSchema	schema	object	OpenF1CarDataResponseSchema: z.ZodArray<z.ZodType<OpenF1CarData, unknown, z.core.$ZodTypeInternals<OpenF1CarData, unknown>>>
+.	OpenF1CarDataSchema	schema	object	OpenF1CarDataSchema: z.ZodType<OpenF1CarData>
+.	OpenF1ChampionshipDriver	type	-	export interface OpenF1ChampionshipDriver { driver_number: number; meeting_key: number; points_current: number; points_start: number; position_current: number; position_start: number; session_key: number; [key: string]: unknown; }
+.	OpenF1ChampionshipDriverFilter	type	-	export type OpenF1ChampionshipDriverFilter = OpenF1ComparisonFilter<OpenF1ChampionshipDriverFilterField>;
+.	OpenF1ChampionshipDriverFilterField	type	-	export type OpenF1ChampionshipDriverFilterField = "driver_number" | "meeting_key" | "points_current" | "points_start" | "position_current" | "position_start" | "session_key";
+.	OpenF1ChampionshipDriverFilterFieldSchema	schema	object	OpenF1ChampionshipDriverFilterFieldSchema: z.ZodType<OpenF1ChampionshipDriverFilterField>
+.	OpenF1ChampionshipDriverFilterSchema	schema	object	OpenF1ChampionshipDriverFilterSchema: z.ZodType<OpenF1ChampionshipDriverFilter>
+.	OpenF1ChampionshipDriverRequest	type	-	export interface OpenF1ChampionshipDriverRequest { driver_number?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; points_current?: OpenF1FilterValue<number>; points_start?: OpenF1FilterValue<number>; position_current?: OpenF1FilterValue<number>; position_start?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1ChampionshipDriverFilter[]; csv?: boolean; }
+.	OpenF1ChampionshipDriverRequestSchema	schema	object	OpenF1ChampionshipDriverRequestSchema: z.ZodType<OpenF1ChampionshipDriverRequest>
+.	OpenF1ChampionshipDriverResponse	type	-	export type OpenF1ChampionshipDriverResponse = OpenF1ChampionshipDriver[];
+.	OpenF1ChampionshipDriverResponseSchema	schema	object	OpenF1ChampionshipDriverResponseSchema: z.ZodArray<z.ZodType<OpenF1ChampionshipDriver, unknown, z.core.$ZodTypeInternals<OpenF1ChampionshipDriver, unknown>>>
+.	OpenF1ChampionshipDriverSchema	schema	object	OpenF1ChampionshipDriverSchema: z.ZodType<OpenF1ChampionshipDriver>
+.	OpenF1ChampionshipDriversMethod	type	-	export type OpenF1ChampionshipDriversMethod = OpenF1Method<OpenF1ChampionshipDriverRequest, OpenF1ChampionshipDriverResponse>;
+.	OpenF1ChampionshipTeam	type	-	export interface OpenF1ChampionshipTeam { meeting_key: number; points_current: number; points_start: number; position_current: number; position_start: number; session_key: number; team_name: string; [key: string]: unknown; }
+.	OpenF1ChampionshipTeamFilter	type	-	export type OpenF1ChampionshipTeamFilter = OpenF1ComparisonFilter<OpenF1ChampionshipTeamFilterField>;
+.	OpenF1ChampionshipTeamFilterField	type	-	export type OpenF1ChampionshipTeamFilterField = "meeting_key" | "points_current" | "points_start" | "position_current" | "position_start" | "session_key" | "team_name";
+.	OpenF1ChampionshipTeamFilterFieldSchema	schema	object	OpenF1ChampionshipTeamFilterFieldSchema: z.ZodType<OpenF1ChampionshipTeamFilterField>
+.	OpenF1ChampionshipTeamFilterSchema	schema	object	OpenF1ChampionshipTeamFilterSchema: z.ZodType<OpenF1ChampionshipTeamFilter>
+.	OpenF1ChampionshipTeamRequest	type	-	export interface OpenF1ChampionshipTeamRequest { meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; points_current?: OpenF1FilterValue<number>; points_start?: OpenF1FilterValue<number>; position_current?: OpenF1FilterValue<number>; position_start?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; team_name?: OpenF1FilterValue<string>; filters?: readonly OpenF1ChampionshipTeamFilter[]; csv?: boolean; }
+.	OpenF1ChampionshipTeamRequestSchema	schema	object	OpenF1ChampionshipTeamRequestSchema: z.ZodType<OpenF1ChampionshipTeamRequest>
+.	OpenF1ChampionshipTeamResponse	type	-	export type OpenF1ChampionshipTeamResponse = OpenF1ChampionshipTeam[];
+.	OpenF1ChampionshipTeamResponseSchema	schema	object	OpenF1ChampionshipTeamResponseSchema: z.ZodArray<z.ZodType<OpenF1ChampionshipTeam, unknown, z.core.$ZodTypeInternals<OpenF1ChampionshipTeam, unknown>>>
+.	OpenF1ChampionshipTeamSchema	schema	object	OpenF1ChampionshipTeamSchema: z.ZodType<OpenF1ChampionshipTeam>
+.	OpenF1ChampionshipTeamsMethod	type	-	export type OpenF1ChampionshipTeamsMethod = OpenF1Method<OpenF1ChampionshipTeamRequest, OpenF1ChampionshipTeamResponse>;
+.	OpenF1ComparisonFilter	type	-	export interface OpenF1ComparisonFilter<Field extends string = string> { field: Field; op: OpenF1ComparisonOperator; value: OpenF1FilterScalar; }
+.	OpenF1ComparisonFilterSchema	schema	object	OpenF1ComparisonFilterSchema: z.ZodType<OpenF1ComparisonFilter>
+.	OpenF1ComparisonOperator	type	-	export type OpenF1ComparisonOperator = "=" | "<" | "<=" | ">" | ">=";
+.	OpenF1ComparisonOperatorSchema	schema	object	OpenF1ComparisonOperatorSchema: z.ZodType<OpenF1ComparisonOperator>
+.	OpenF1Driver	type	-	export interface OpenF1Driver { broadcast_name: string; country_code?: string; driver_number: number; first_name: string; full_name: string; headshot_url: string; last_name: string; meeting_key: number; name_acronym: string; session_key: number; team_colour: string; team_name: string; [key: string]: unknown; }
+.	OpenF1DriverSchema	schema	object	OpenF1DriverSchema: z.ZodType<OpenF1Driver>
+.	OpenF1DriversFilter	type	-	export type OpenF1DriversFilter = OpenF1ComparisonFilter<OpenF1DriversFilterField>;
+.	OpenF1DriversFilterField	type	-	export type OpenF1DriversFilterField = "broadcast_name" | "country_code" | "driver_number" | "first_name" | "full_name" | "headshot_url" | "last_name" | "meeting_key" | "name_acronym" | "session_key" | "team_colour" | "team_name";
+.	OpenF1DriversFilterFieldSchema	schema	object	OpenF1DriversFilterFieldSchema: z.ZodType<OpenF1DriversFilterField>
+.	OpenF1DriversFilterSchema	schema	object	OpenF1DriversFilterSchema: z.ZodType<OpenF1DriversFilter>
+.	OpenF1DriversMethod	type	-	export type OpenF1DriversMethod = OpenF1Method<OpenF1DriversRequest, OpenF1DriversResponse>;
+.	OpenF1DriversRequest	type	-	export interface OpenF1DriversRequest { broadcast_name?: OpenF1FilterValue<string>; country_code?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; first_name?: OpenF1FilterValue<string>; full_name?: OpenF1FilterValue<string>; headshot_url?: OpenF1FilterValue<string>; last_name?: OpenF1FilterValue<string>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; name_acronym?: OpenF1FilterValue<string>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; team_colour?: OpenF1FilterValue<string>; team_name?: OpenF1FilterValue<string>; filters?: readonly OpenF1DriversFilter[]; csv?: boolean; }
+.	OpenF1DriversRequestSchema	schema	object	OpenF1DriversRequestSchema: z.ZodType<OpenF1DriversRequest>
+.	OpenF1DriversResponse	type	-	export type OpenF1DriversResponse = OpenF1Driver[];
+.	OpenF1DriversResponseSchema	schema	object	OpenF1DriversResponseSchema: z.ZodArray<z.ZodType<OpenF1Driver, unknown, z.core.$ZodTypeInternals<OpenF1Driver, unknown>>>
+.	OpenF1Error	class	function	export declare class OpenF1Error extends Error { readonly status: number; readonly body: unknown; constructor(message: string, status: number, body?: unknown); }
+.	OpenF1FilterScalar	type	-	export type OpenF1FilterScalar = string | number | boolean;
+.	OpenF1FilterScalarSchema	schema	object	OpenF1FilterScalarSchema: z.ZodType<OpenF1FilterScalar>
+.	OpenF1FilterValue	type	-	export type OpenF1FilterValue<T extends OpenF1FilterScalar> = T | readonly T[];
+.	OpenF1Interval	type	-	export interface OpenF1Interval { date: string; driver_number: number; gap_to_leader: OpenF1IntervalGap; interval: OpenF1IntervalGap; meeting_key: number; session_key: number; [key: string]: unknown; }
+.	OpenF1IntervalGap	type	-	export type OpenF1IntervalGap = number | string | null;
+.	OpenF1IntervalGapSchema	schema	object	OpenF1IntervalGapSchema: z.ZodType<OpenF1IntervalGap>
+.	OpenF1IntervalSchema	schema	object	OpenF1IntervalSchema: z.ZodType<OpenF1Interval>
+.	OpenF1IntervalsFilter	type	-	export type OpenF1IntervalsFilter = OpenF1ComparisonFilter<OpenF1IntervalsFilterField>;
+.	OpenF1IntervalsFilterField	type	-	export type OpenF1IntervalsFilterField = "date" | "driver_number" | "gap_to_leader" | "interval" | "meeting_key" | "session_key";
+.	OpenF1IntervalsFilterFieldSchema	schema	object	OpenF1IntervalsFilterFieldSchema: z.ZodType<OpenF1IntervalsFilterField>
+.	OpenF1IntervalsFilterSchema	schema	object	OpenF1IntervalsFilterSchema: z.ZodType<OpenF1IntervalsFilter>
+.	OpenF1IntervalsMethod	type	-	export type OpenF1IntervalsMethod = OpenF1Method<OpenF1IntervalsRequest, OpenF1IntervalsResponse>;
+.	OpenF1IntervalsRequest	type	-	export interface OpenF1IntervalsRequest { date?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; gap_to_leader?: OpenF1FilterValue<number | string>; interval?: OpenF1FilterValue<number | string>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1IntervalsFilter[]; csv?: boolean; }
+.	OpenF1IntervalsRequestSchema	schema	object	OpenF1IntervalsRequestSchema: z.ZodType<OpenF1IntervalsRequest>
+.	OpenF1IntervalsResponse	type	-	export type OpenF1IntervalsResponse = OpenF1Interval[];
+.	OpenF1IntervalsResponseSchema	schema	object	OpenF1IntervalsResponseSchema: z.ZodArray<z.ZodType<OpenF1Interval, unknown, z.core.$ZodTypeInternals<OpenF1Interval, unknown>>>
+.	OpenF1Lap	type	-	export interface OpenF1Lap { date_start: string; driver_number: number; duration_sector_1: number | null; duration_sector_2: number | null; duration_sector_3: number | null; i1_speed: number | null; i2_speed: number | null; is_pit_out_lap: boolean; lap_duration: number | null; lap_number: number; meeting_key: number; segments_sector_1: number[] | null; segments_sector_2: number[] | null; segments_sector_3: number[] | null; session_key: number; st_speed: number | null; [key: string]: unknown; }
+.	OpenF1LapFilter	type	-	export type OpenF1LapFilter = OpenF1ComparisonFilter<OpenF1LapFilterField>;
+.	OpenF1LapFilterField	type	-	export type OpenF1LapFilterField = "date_start" | "driver_number" | "duration_sector_1" | "duration_sector_2" | "duration_sector_3" | "i1_speed" | "i2_speed" | "is_pit_out_lap" | "lap_duration" | "lap_number" | "meeting_key" | "segments_sector_1" | "segments_sector_2" | "segments_sector_3" | "session_key" | "st_speed";
+.	OpenF1LapFilterFieldSchema	schema	object	OpenF1LapFilterFieldSchema: z.ZodType<OpenF1LapFilterField>
+.	OpenF1LapFilterSchema	schema	object	OpenF1LapFilterSchema: z.ZodType<OpenF1LapFilter>
+.	OpenF1LapRequest	type	-	export interface OpenF1LapRequest { date_start?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; duration_sector_1?: OpenF1FilterValue<number>; duration_sector_2?: OpenF1FilterValue<number>; duration_sector_3?: OpenF1FilterValue<number>; i1_speed?: OpenF1FilterValue<number>; i2_speed?: OpenF1FilterValue<number>; is_pit_out_lap?: OpenF1FilterValue<boolean>; lap_duration?: OpenF1FilterValue<number>; lap_number?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; segments_sector_1?: OpenF1FilterValue<number>; segments_sector_2?: OpenF1FilterValue<number>; segments_sector_3?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; st_speed?: OpenF1FilterValue<number>; filters?: readonly OpenF1LapFilter[]; csv?: boolean; }
+.	OpenF1LapRequestSchema	schema	object	OpenF1LapRequestSchema: z.ZodType<OpenF1LapRequest>
+.	OpenF1LapResponse	type	-	export type OpenF1LapResponse = OpenF1Lap[];
+.	OpenF1LapResponseSchema	schema	object	OpenF1LapResponseSchema: z.ZodArray<z.ZodType<OpenF1Lap, unknown, z.core.$ZodTypeInternals<OpenF1Lap, unknown>>>
+.	OpenF1LapSchema	schema	object	OpenF1LapSchema: z.ZodType<OpenF1Lap>
+.	OpenF1LapsMethod	type	-	export type OpenF1LapsMethod = OpenF1Method<OpenF1LapRequest, OpenF1LapResponse>;
+.	OpenF1LatestKey	type	-	export type OpenF1LatestKey = number | "latest";
+.	OpenF1LatestKeySchema	schema	object	OpenF1LatestKeySchema: z.ZodType<OpenF1LatestKey>
+.	OpenF1Location	type	-	export interface OpenF1Location { date: string; driver_number: number; meeting_key: number; session_key: number; x: number; y: number; z: number; [key: string]: unknown; }
+.	OpenF1LocationFilter	type	-	export type OpenF1LocationFilter = OpenF1ComparisonFilter<OpenF1LocationFilterField>;
+.	OpenF1LocationFilterField	type	-	export type OpenF1LocationFilterField = "date" | "driver_number" | "meeting_key" | "session_key" | "x" | "y" | "z";
+.	OpenF1LocationFilterFieldSchema	schema	object	OpenF1LocationFilterFieldSchema: z.ZodType<OpenF1LocationFilterField>
+.	OpenF1LocationFilterSchema	schema	object	OpenF1LocationFilterSchema: z.ZodType<OpenF1LocationFilter>
+.	OpenF1LocationMethod	type	-	export type OpenF1LocationMethod = OpenF1Method<OpenF1LocationRequest, OpenF1LocationResponse>;
+.	OpenF1LocationRequest	type	-	export interface OpenF1LocationRequest { date?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; x?: OpenF1FilterValue<number>; y?: OpenF1FilterValue<number>; z?: OpenF1FilterValue<number>; filters?: readonly OpenF1LocationFilter[]; csv?: boolean; }
+.	OpenF1LocationRequestSchema	schema	object	OpenF1LocationRequestSchema: z.ZodType<OpenF1LocationRequest>
+.	OpenF1LocationResponse	type	-	export type OpenF1LocationResponse = OpenF1Location[];
+.	OpenF1LocationResponseSchema	schema	object	OpenF1LocationResponseSchema: z.ZodArray<z.ZodType<OpenF1Location, unknown, z.core.$ZodTypeInternals<OpenF1Location, unknown>>>
+.	OpenF1LocationSchema	schema	object	OpenF1LocationSchema: z.ZodType<OpenF1Location>
+.	OpenF1Meeting	type	-	export interface OpenF1Meeting { circuit_key: number; circuit_image: string | null; circuit_info_url: string | null; circuit_short_name: string; circuit_type: string | null; country_code: string; country_flag: string | null; country_key: number; country_name: string; date_end: string; date_start: string; gmt_offset: string; is_cancelled: boolean; location: string; meeting_key: number; meeting_name: string; meeting_official_name: string; year: number; [key: string]: unknown; }
+.	OpenF1MeetingSchema	schema	object	OpenF1MeetingSchema: z.ZodType<OpenF1Meeting>
+.	OpenF1MeetingsFilter	type	-	export type OpenF1MeetingsFilter = OpenF1ComparisonFilter<OpenF1MeetingsFilterField>;
+.	OpenF1MeetingsFilterField	type	-	export type OpenF1MeetingsFilterField = "circuit_key" | "circuit_image" | "circuit_info_url" | "circuit_short_name" | "circuit_type" | "country_code" | "country_flag" | "country_key" | "country_name" | "date_end" | "date_start" | "gmt_offset" | "is_cancelled" | "location" | "meeting_key" | "meeting_name" | "meeting_official_name" | "year";
+.	OpenF1MeetingsFilterFieldSchema	schema	object	OpenF1MeetingsFilterFieldSchema: z.ZodType<OpenF1MeetingsFilterField>
+.	OpenF1MeetingsFilterSchema	schema	object	OpenF1MeetingsFilterSchema: z.ZodType<OpenF1MeetingsFilter>
+.	OpenF1MeetingsMethod	type	-	export type OpenF1MeetingsMethod = OpenF1Method<OpenF1MeetingsRequest, OpenF1MeetingsResponse>;
+.	OpenF1MeetingsRequest	type	-	export interface OpenF1MeetingsRequest { circuit_key?: OpenF1FilterValue<number>; circuit_image?: OpenF1FilterValue<string>; circuit_info_url?: OpenF1FilterValue<string>; circuit_short_name?: OpenF1FilterValue<string>; circuit_type?: OpenF1FilterValue<string>; country_code?: OpenF1FilterValue<string>; country_flag?: OpenF1FilterValue<string>; country_key?: OpenF1FilterValue<number>; country_name?: OpenF1FilterValue<string>; date_end?: OpenF1FilterValue<string>; date_start?: OpenF1FilterValue<string>; gmt_offset?: OpenF1FilterValue<string>; is_cancelled?: OpenF1FilterValue<boolean>; location?: OpenF1FilterValue<string>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; meeting_name?: OpenF1FilterValue<string>; meeting_official_name?: OpenF1FilterValue<string>; year?: OpenF1FilterValue<number>; filters?: readonly OpenF1MeetingsFilter[]; csv?: boolean; }
+.	OpenF1MeetingsRequestSchema	schema	object	OpenF1MeetingsRequestSchema: z.ZodType<OpenF1MeetingsRequest>
+.	OpenF1MeetingsResponse	type	-	export type OpenF1MeetingsResponse = OpenF1Meeting[];
+.	OpenF1Method	type	-	export interface OpenF1Method<Request extends { csv?: boolean; }, Response> { (req: Request & { csv: true; }, signal?: AbortSignal): Promise<string>; (req?: Omit<Request, "csv"> & { csv?: false | undefined; }, signal?: AbortSignal): Promise<Response>; schema: z.ZodType<Request>; }
+.	OpenF1Options	type	-	export interface OpenF1Options { baseURL?: string; accessToken?: string; tokenProvider?: OpenF1TokenProvider; timeout?: number; fetch?: typeof fetch; }
+.	OpenF1OptionsSchema	schema	object	OpenF1OptionsSchema: z.ZodType<OpenF1Options>
+.	OpenF1Overtake	type	-	export interface OpenF1Overtake { date: string; meeting_key: number; overtaken_driver_number: number; overtaking_driver_number: number; position: number; session_key: number; [key: string]: unknown; }
+.	OpenF1OvertakeFilter	type	-	export type OpenF1OvertakeFilter = OpenF1ComparisonFilter<OpenF1OvertakeFilterField>;
+.	OpenF1OvertakeFilterField	type	-	export type OpenF1OvertakeFilterField = "date" | "meeting_key" | "overtaken_driver_number" | "overtaking_driver_number" | "position" | "session_key";
+.	OpenF1OvertakeFilterFieldSchema	schema	object	OpenF1OvertakeFilterFieldSchema: z.ZodType<OpenF1OvertakeFilterField>
+.	OpenF1OvertakeFilterSchema	schema	object	OpenF1OvertakeFilterSchema: z.ZodType<OpenF1OvertakeFilter>
+.	OpenF1OvertakeRequest	type	-	export interface OpenF1OvertakeRequest { date?: OpenF1FilterValue<string>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; overtaken_driver_number?: OpenF1FilterValue<number>; overtaking_driver_number?: OpenF1FilterValue<number>; position?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1OvertakeFilter[]; csv?: boolean; }
+.	OpenF1OvertakeRequestSchema	schema	object	OpenF1OvertakeRequestSchema: z.ZodType<OpenF1OvertakeRequest>
+.	OpenF1OvertakeResponse	type	-	export type OpenF1OvertakeResponse = OpenF1Overtake[];
+.	OpenF1OvertakeResponseSchema	schema	object	OpenF1OvertakeResponseSchema: z.ZodArray<z.ZodType<OpenF1Overtake, unknown, z.core.$ZodTypeInternals<OpenF1Overtake, unknown>>>
+.	OpenF1OvertakeSchema	schema	object	OpenF1OvertakeSchema: z.ZodType<OpenF1Overtake>
+.	OpenF1OvertakesMethod	type	-	export type OpenF1OvertakesMethod = OpenF1Method<OpenF1OvertakeRequest, OpenF1OvertakeResponse>;
+.	OpenF1PitStop	type	-	export interface OpenF1PitStop { date: string; driver_number: number; lane_duration: number; lap_number: number; meeting_key: number; pit_duration: number; session_key: number; stop_duration: number | null; [key: string]: unknown; }
+.	OpenF1PitStopFilter	type	-	export type OpenF1PitStopFilter = OpenF1ComparisonFilter<OpenF1PitStopFilterField>;
+.	OpenF1PitStopFilterField	type	-	export type OpenF1PitStopFilterField = "date" | "driver_number" | "lane_duration" | "lap_number" | "meeting_key" | "pit_duration" | "session_key" | "stop_duration";
+.	OpenF1PitStopFilterFieldSchema	schema	object	OpenF1PitStopFilterFieldSchema: z.ZodType<OpenF1PitStopFilterField>
+.	OpenF1PitStopFilterSchema	schema	object	OpenF1PitStopFilterSchema: z.ZodType<OpenF1PitStopFilter>
+.	OpenF1PitStopRequest	type	-	export interface OpenF1PitStopRequest { date?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; lane_duration?: OpenF1FilterValue<number>; lap_number?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; pit_duration?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; stop_duration?: OpenF1FilterValue<number>; filters?: readonly OpenF1PitStopFilter[]; csv?: boolean; }
+.	OpenF1PitStopRequestSchema	schema	object	OpenF1PitStopRequestSchema: z.ZodType<OpenF1PitStopRequest>
+.	OpenF1PitStopResponse	type	-	export type OpenF1PitStopResponse = OpenF1PitStop[];
+.	OpenF1PitStopResponseSchema	schema	object	OpenF1PitStopResponseSchema: z.ZodArray<z.ZodType<OpenF1PitStop, unknown, z.core.$ZodTypeInternals<OpenF1PitStop, unknown>>>
+.	OpenF1PitStopSchema	schema	object	OpenF1PitStopSchema: z.ZodType<OpenF1PitStop>
+.	OpenF1PitStopsMethod	type	-	export type OpenF1PitStopsMethod = OpenF1Method<OpenF1PitStopRequest, OpenF1PitStopResponse>;
+.	OpenF1Position	type	-	export interface OpenF1Position { date: string; driver_number: number; meeting_key: number; position: number; session_key: number; [key: string]: unknown; }
+.	OpenF1PositionFilter	type	-	export type OpenF1PositionFilter = OpenF1ComparisonFilter<OpenF1PositionFilterField>;
+.	OpenF1PositionFilterField	type	-	export type OpenF1PositionFilterField = "date" | "driver_number" | "meeting_key" | "position" | "session_key";
+.	OpenF1PositionFilterFieldSchema	schema	object	OpenF1PositionFilterFieldSchema: z.ZodType<OpenF1PositionFilterField>
+.	OpenF1PositionFilterSchema	schema	object	OpenF1PositionFilterSchema: z.ZodType<OpenF1PositionFilter>
+.	OpenF1PositionMethod	type	-	export type OpenF1PositionMethod = OpenF1Method<OpenF1PositionRequest, OpenF1PositionResponse>;
+.	OpenF1PositionRequest	type	-	export interface OpenF1PositionRequest { date?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; position?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1PositionFilter[]; csv?: boolean; }
+.	OpenF1PositionRequestSchema	schema	object	OpenF1PositionRequestSchema: z.ZodType<OpenF1PositionRequest>
+.	OpenF1PositionResponse	type	-	export type OpenF1PositionResponse = OpenF1Position[];
+.	OpenF1PositionResponseSchema	schema	object	OpenF1PositionResponseSchema: z.ZodArray<z.ZodType<OpenF1Position, unknown, z.core.$ZodTypeInternals<OpenF1Position, unknown>>>
+.	OpenF1PositionSchema	schema	object	OpenF1PositionSchema: z.ZodType<OpenF1Position>
+.	OpenF1Provider	type	-	export interface OpenF1Provider { token: OpenF1TokenMethod; v1: OpenF1V1Namespace; }
+.	OpenF1RaceControlMessage	type	-	export interface OpenF1RaceControlMessage { category: string; date: string; driver_number: number | null; flag: string | null; lap_number: number | null; meeting_key: number; message: string; qualifying_phase: number | null; scope: string | null; sector: number | null; session_key: number; [key: string]: unknown; }
+.	OpenF1RaceControlMessageFilter	type	-	export type OpenF1RaceControlMessageFilter = OpenF1ComparisonFilter<OpenF1RaceControlMessageFilterField>;
+.	OpenF1RaceControlMessageFilterField	type	-	export type OpenF1RaceControlMessageFilterField = "category" | "date" | "driver_number" | "flag" | "lap_number" | "meeting_key" | "message" | "qualifying_phase" | "scope" | "sector" | "session_key";
+.	OpenF1RaceControlMessageFilterFieldSchema	schema	object	OpenF1RaceControlMessageFilterFieldSchema: z.ZodType<OpenF1RaceControlMessageFilterField>
+.	OpenF1RaceControlMessageFilterSchema	schema	object	OpenF1RaceControlMessageFilterSchema: z.ZodType<OpenF1RaceControlMessageFilter>
+.	OpenF1RaceControlMessageRequest	type	-	export interface OpenF1RaceControlMessageRequest { category?: OpenF1FilterValue<string>; date?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; flag?: OpenF1FilterValue<string>; lap_number?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; message?: OpenF1FilterValue<string>; qualifying_phase?: OpenF1FilterValue<number>; scope?: OpenF1FilterValue<string>; sector?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1RaceControlMessageFilter[]; csv?: boolean; }
+.	OpenF1RaceControlMessageRequestSchema	schema	object	OpenF1RaceControlMessageRequestSchema: z.ZodType<OpenF1RaceControlMessageRequest>
+.	OpenF1RaceControlMessageResponse	type	-	export type OpenF1RaceControlMessageResponse = OpenF1RaceControlMessage[];
+.	OpenF1RaceControlMessageResponseSchema	schema	object	OpenF1RaceControlMessageResponseSchema: z.ZodArray<z.ZodType<OpenF1RaceControlMessage, unknown, z.core.$ZodTypeInternals<OpenF1RaceControlMessage, unknown>>>
+.	OpenF1RaceControlMessageSchema	schema	object	OpenF1RaceControlMessageSchema: z.ZodType<OpenF1RaceControlMessage>
+.	OpenF1RaceControlMethod	type	-	export type OpenF1RaceControlMethod = OpenF1Method<OpenF1RaceControlMessageRequest, OpenF1RaceControlMessageResponse>;
+.	OpenF1Session	type	-	export interface OpenF1Session { circuit_key: number; circuit_short_name: string; country_code: string; country_key: number; country_name: string; date_end: string; date_start: string; gmt_offset: string; is_cancelled: boolean; location: string; meeting_key: number; session_key: number; session_name: string; session_type: string; year: number; [key: string]: unknown; }
+.	OpenF1SessionFilter	type	-	export type OpenF1SessionFilter = OpenF1ComparisonFilter<OpenF1SessionFilterField>;
+.	OpenF1SessionFilterField	type	-	export type OpenF1SessionFilterField = "circuit_key" | "circuit_short_name" | "country_code" | "country_key" | "country_name" | "date_end" | "date_start" | "gmt_offset" | "is_cancelled" | "location" | "meeting_key" | "session_key" | "session_name" | "session_type" | "year";
+.	OpenF1SessionFilterFieldSchema	schema	object	OpenF1SessionFilterFieldSchema: z.ZodType<OpenF1SessionFilterField>
+.	OpenF1SessionFilterSchema	schema	object	OpenF1SessionFilterSchema: z.ZodType<OpenF1SessionFilter>
+.	OpenF1SessionRequest	type	-	export interface OpenF1SessionRequest { circuit_key?: OpenF1FilterValue<number>; circuit_short_name?: OpenF1FilterValue<string>; country_code?: OpenF1FilterValue<string>; country_key?: OpenF1FilterValue<number>; country_name?: OpenF1FilterValue<string>; date_end?: OpenF1FilterValue<string>; date_start?: OpenF1FilterValue<string>; gmt_offset?: OpenF1FilterValue<string>; is_cancelled?: OpenF1FilterValue<boolean>; location?: OpenF1FilterValue<string>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; session_name?: OpenF1FilterValue<string>; session_type?: OpenF1FilterValue<string>; year?: OpenF1FilterValue<number>; filters?: readonly OpenF1SessionFilter[]; csv?: boolean; }
+.	OpenF1SessionRequestSchema	schema	object	OpenF1SessionRequestSchema: z.ZodType<OpenF1SessionRequest>
+.	OpenF1SessionResponse	type	-	export type OpenF1SessionResponse = OpenF1Session[];
+.	OpenF1SessionResponseSchema	schema	object	OpenF1SessionResponseSchema: z.ZodArray<z.ZodType<OpenF1Session, unknown, z.core.$ZodTypeInternals<OpenF1Session, unknown>>>
+.	OpenF1SessionResult	type	-	export interface OpenF1SessionResult { dnf: boolean; dns: boolean; dsq: boolean; driver_number: number; duration: OpenF1SessionResultDuration; gap_to_leader: OpenF1SessionResultGapToLeader; number_of_laps: number; meeting_key: number; position: number; session_key: number; [key: string]: unknown; }
+.	OpenF1SessionResultDuration	type	-	export type OpenF1SessionResultDuration = number | null | Array<number | null>;
+.	OpenF1SessionResultDurationSchema	schema	object	OpenF1SessionResultDurationSchema: z.ZodType<OpenF1SessionResultDuration>
+.	OpenF1SessionResultFilter	type	-	export type OpenF1SessionResultFilter = OpenF1ComparisonFilter<OpenF1SessionResultFilterField>;
+.	OpenF1SessionResultFilterField	type	-	export type OpenF1SessionResultFilterField = "dnf" | "dns" | "dsq" | "driver_number" | "duration" | "gap_to_leader" | "number_of_laps" | "meeting_key" | "position" | "session_key";
+.	OpenF1SessionResultFilterFieldSchema	schema	object	OpenF1SessionResultFilterFieldSchema: z.ZodType<OpenF1SessionResultFilterField>
+.	OpenF1SessionResultFilterSchema	schema	object	OpenF1SessionResultFilterSchema: z.ZodType<OpenF1SessionResultFilter>
+.	OpenF1SessionResultGapToLeader	type	-	export type OpenF1SessionResultGapToLeader = number | string | null | Array<number | string | null>;
+.	OpenF1SessionResultGapToLeaderSchema	schema	object	OpenF1SessionResultGapToLeaderSchema: z.ZodType<OpenF1SessionResultGapToLeader>
+.	OpenF1SessionResultMethod	type	-	export type OpenF1SessionResultMethod = OpenF1Method<OpenF1SessionResultRequest, OpenF1SessionResultResponse>;
+.	OpenF1SessionResultRequest	type	-	export interface OpenF1SessionResultRequest { dnf?: OpenF1FilterValue<boolean>; dns?: OpenF1FilterValue<boolean>; dsq?: OpenF1FilterValue<boolean>; driver_number?: OpenF1FilterValue<number>; duration?: OpenF1FilterValue<number | string>; gap_to_leader?: OpenF1FilterValue<number | string>; number_of_laps?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; position?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1SessionResultFilter[]; csv?: boolean; }
+.	OpenF1SessionResultRequestSchema	schema	object	OpenF1SessionResultRequestSchema: z.ZodType<OpenF1SessionResultRequest>
+.	OpenF1SessionResultResponse	type	-	export type OpenF1SessionResultResponse = OpenF1SessionResult[];
+.	OpenF1SessionResultResponseSchema	schema	object	OpenF1SessionResultResponseSchema: z.ZodArray<z.ZodType<OpenF1SessionResult, unknown, z.core.$ZodTypeInternals<OpenF1SessionResult, unknown>>>
+.	OpenF1SessionResultSchema	schema	object	OpenF1SessionResultSchema: z.ZodType<OpenF1SessionResult>
+.	OpenF1SessionSchema	schema	object	OpenF1SessionSchema: z.ZodType<OpenF1Session>
+.	OpenF1SessionsMethod	type	-	export type OpenF1SessionsMethod = OpenF1Method<OpenF1SessionRequest, OpenF1SessionResponse>;
+.	OpenF1StartingGridEntry	type	-	export interface OpenF1StartingGridEntry { driver_number: number; lap_duration: number; meeting_key: number; position: number; session_key: number; [key: string]: unknown; }
+.	OpenF1StartingGridEntryFilter	type	-	export type OpenF1StartingGridEntryFilter = OpenF1ComparisonFilter<OpenF1StartingGridEntryFilterField>;
+.	OpenF1StartingGridEntryFilterField	type	-	export type OpenF1StartingGridEntryFilterField = "driver_number" | "lap_duration" | "meeting_key" | "position" | "session_key";
+.	OpenF1StartingGridEntryFilterFieldSchema	schema	object	OpenF1StartingGridEntryFilterFieldSchema: z.ZodType<OpenF1StartingGridEntryFilterField>
+.	OpenF1StartingGridEntryFilterSchema	schema	object	OpenF1StartingGridEntryFilterSchema: z.ZodType<OpenF1StartingGridEntryFilter>
+.	OpenF1StartingGridEntryRequest	type	-	export interface OpenF1StartingGridEntryRequest { driver_number?: OpenF1FilterValue<number>; lap_duration?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; position?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1StartingGridEntryFilter[]; csv?: boolean; }
+.	OpenF1StartingGridEntryRequestSchema	schema	object	OpenF1StartingGridEntryRequestSchema: z.ZodType<OpenF1StartingGridEntryRequest>
+.	OpenF1StartingGridEntryResponse	type	-	export type OpenF1StartingGridEntryResponse = OpenF1StartingGridEntry[];
+.	OpenF1StartingGridEntryResponseSchema	schema	object	OpenF1StartingGridEntryResponseSchema: z.ZodArray<z.ZodType<OpenF1StartingGridEntry, unknown, z.core.$ZodTypeInternals<OpenF1StartingGridEntry, unknown>>>
+.	OpenF1StartingGridEntrySchema	schema	object	OpenF1StartingGridEntrySchema: z.ZodType<OpenF1StartingGridEntry>
+.	OpenF1StartingGridMethod	type	-	export type OpenF1StartingGridMethod = OpenF1Method<OpenF1StartingGridEntryRequest, OpenF1StartingGridEntryResponse>;
+.	OpenF1Stint	type	-	export interface OpenF1Stint { compound: string; driver_number: number; lap_end: number; lap_start: number; meeting_key: number; session_key: number; stint_number: number; tyre_age_at_start: number; [key: string]: unknown; }
+.	OpenF1StintFilter	type	-	export type OpenF1StintFilter = OpenF1ComparisonFilter<OpenF1StintFilterField>;
+.	OpenF1StintFilterField	type	-	export type OpenF1StintFilterField = "compound" | "driver_number" | "lap_end" | "lap_start" | "meeting_key" | "session_key" | "stint_number" | "tyre_age_at_start";
+.	OpenF1StintFilterFieldSchema	schema	object	OpenF1StintFilterFieldSchema: z.ZodType<OpenF1StintFilterField>
+.	OpenF1StintFilterSchema	schema	object	OpenF1StintFilterSchema: z.ZodType<OpenF1StintFilter>
+.	OpenF1StintRequest	type	-	export interface OpenF1StintRequest { compound?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; lap_end?: OpenF1FilterValue<number>; lap_start?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; stint_number?: OpenF1FilterValue<number>; tyre_age_at_start?: OpenF1FilterValue<number>; filters?: readonly OpenF1StintFilter[]; csv?: boolean; }
+.	OpenF1StintRequestSchema	schema	object	OpenF1StintRequestSchema: z.ZodType<OpenF1StintRequest>
+.	OpenF1StintResponse	type	-	export type OpenF1StintResponse = OpenF1Stint[];
+.	OpenF1StintResponseSchema	schema	object	OpenF1StintResponseSchema: z.ZodArray<z.ZodType<OpenF1Stint, unknown, z.core.$ZodTypeInternals<OpenF1Stint, unknown>>>
+.	OpenF1StintSchema	schema	object	OpenF1StintSchema: z.ZodType<OpenF1Stint>
+.	OpenF1StintsMethod	type	-	export type OpenF1StintsMethod = OpenF1Method<OpenF1StintRequest, OpenF1StintResponse>;
+.	OpenF1TeamRadio	type	-	export interface OpenF1TeamRadio { date: string; driver_number: number; meeting_key: number; recording_url: string; session_key: number; [key: string]: unknown; }
+.	OpenF1TeamRadioFilter	type	-	export type OpenF1TeamRadioFilter = OpenF1ComparisonFilter<OpenF1TeamRadioFilterField>;
+.	OpenF1TeamRadioFilterField	type	-	export type OpenF1TeamRadioFilterField = "date" | "driver_number" | "meeting_key" | "recording_url" | "session_key";
+.	OpenF1TeamRadioFilterFieldSchema	schema	object	OpenF1TeamRadioFilterFieldSchema: z.ZodType<OpenF1TeamRadioFilterField>
+.	OpenF1TeamRadioFilterSchema	schema	object	OpenF1TeamRadioFilterSchema: z.ZodType<OpenF1TeamRadioFilter>
+.	OpenF1TeamRadioMethod	type	-	export type OpenF1TeamRadioMethod = OpenF1Method<OpenF1TeamRadioRequest, OpenF1TeamRadioResponse>;
+.	OpenF1TeamRadioRequest	type	-	export interface OpenF1TeamRadioRequest { date?: OpenF1FilterValue<string>; driver_number?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; recording_url?: OpenF1FilterValue<string>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; filters?: readonly OpenF1TeamRadioFilter[]; csv?: boolean; }
+.	OpenF1TeamRadioRequestSchema	schema	object	OpenF1TeamRadioRequestSchema: z.ZodType<OpenF1TeamRadioRequest>
+.	OpenF1TeamRadioResponse	type	-	export type OpenF1TeamRadioResponse = OpenF1TeamRadio[];
+.	OpenF1TeamRadioResponseSchema	schema	object	OpenF1TeamRadioResponseSchema: z.ZodArray<z.ZodType<OpenF1TeamRadio, unknown, z.core.$ZodTypeInternals<OpenF1TeamRadio, unknown>>>
+.	OpenF1TeamRadioSchema	schema	object	OpenF1TeamRadioSchema: z.ZodType<OpenF1TeamRadio>
+.	OpenF1TokenMethod	type	-	export interface OpenF1TokenMethod { (req: OpenF1TokenRequest, signal?: AbortSignal): Promise<OpenF1TokenResponse>; schema: z.ZodType<OpenF1TokenRequest>; }
+.	OpenF1TokenProvider	type	-	export type OpenF1TokenProvider = () => string | Promise<string>;
+.	OpenF1TokenRequest	type	-	export interface OpenF1TokenRequest { username: string; password: string; }
+.	OpenF1TokenRequestSchema	schema	object	OpenF1TokenRequestSchema: z.ZodType<OpenF1TokenRequest>
+.	OpenF1TokenResponse	type	-	export interface OpenF1TokenResponse { access_token: string; expires_in: number; token_type: string; [key: string]: unknown; }
+.	OpenF1TokenResponseSchema	schema	object	OpenF1TokenResponseSchema: z.ZodType<OpenF1TokenResponse>
+.	OpenF1V1Namespace	type	-	export interface OpenF1V1Namespace { carData: OpenF1CarDataMethod; championshipDrivers: OpenF1ChampionshipDriversMethod; championshipTeams: OpenF1ChampionshipTeamsMethod; drivers: OpenF1DriversMethod; intervals: OpenF1IntervalsMethod; laps: OpenF1LapsMethod; location: OpenF1LocationMethod; meetings: OpenF1MeetingsMethod; overtakes: OpenF1OvertakesMethod; position: OpenF1PositionMethod; pit: OpenF1PitStopsMethod; raceControl: OpenF1RaceControlMethod; sessionResult: OpenF1SessionResultMethod; sessions: OpenF1SessionsMethod; startingGrid: OpenF1StartingGridMethod; stints: OpenF1StintsMethod; teamRadio: OpenF1TeamRadioMethod; weather: OpenF1WeatherMethod; }
+.	OpenF1Weather	type	-	export interface OpenF1Weather { air_temperature: number; date: string; humidity: number; meeting_key: number; pressure: number; rainfall: number; session_key: number; track_temperature: number; wind_direction: number; wind_speed: number; [key: string]: unknown; }
+.	OpenF1WeatherFilter	type	-	export type OpenF1WeatherFilter = OpenF1ComparisonFilter<OpenF1WeatherFilterField>;
+.	OpenF1WeatherFilterField	type	-	export type OpenF1WeatherFilterField = "air_temperature" | "date" | "humidity" | "meeting_key" | "pressure" | "rainfall" | "session_key" | "track_temperature" | "wind_direction" | "wind_speed";
+.	OpenF1WeatherFilterFieldSchema	schema	object	OpenF1WeatherFilterFieldSchema: z.ZodType<OpenF1WeatherFilterField>
+.	OpenF1WeatherFilterSchema	schema	object	OpenF1WeatherFilterSchema: z.ZodType<OpenF1WeatherFilter>
+.	OpenF1WeatherMethod	type	-	export type OpenF1WeatherMethod = OpenF1Method<OpenF1WeatherRequest, OpenF1WeatherResponse>;
+.	OpenF1WeatherRequest	type	-	export interface OpenF1WeatherRequest { air_temperature?: OpenF1FilterValue<number>; date?: OpenF1FilterValue<string>; humidity?: OpenF1FilterValue<number>; meeting_key?: OpenF1FilterValue<OpenF1LatestKey>; pressure?: OpenF1FilterValue<number>; rainfall?: OpenF1FilterValue<number>; session_key?: OpenF1FilterValue<OpenF1LatestKey>; track_temperature?: OpenF1FilterValue<number>; wind_direction?: OpenF1FilterValue<number>; wind_speed?: OpenF1FilterValue<number>; filters?: readonly OpenF1WeatherFilter[]; csv?: boolean; }
+.	OpenF1WeatherRequestSchema	schema	object	OpenF1WeatherRequestSchema: z.ZodType<OpenF1WeatherRequest>
+.	OpenF1WeatherResponse	type	-	export type OpenF1WeatherResponse = OpenF1Weather[];
+.	OpenF1WeatherResponseSchema	schema	object	OpenF1WeatherResponseSchema: z.ZodArray<z.ZodType<OpenF1Weather, unknown, z.core.$ZodTypeInternals<OpenF1Weather, unknown>>>
+.	OpenF1WeatherSchema	schema	object	OpenF1WeatherSchema: z.ZodType<OpenF1Weather>
+.	createOpenF1	function	function	export declare function createOpenF1(opts?: OpenF1Options): OpenF1Provider;
+.	createOpenF1().token	call	-	(req: OpenF1TokenRequest, signal?: AbortSignal): Promise<OpenF1TokenResponse>
+.	createOpenF1().v1.carData	call	-	(req: OpenF1CarDataRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1CarDataRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1CarDataResponse>
+.	createOpenF1().v1.championshipDrivers	call	-	(req: OpenF1ChampionshipDriverRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1ChampionshipDriverRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1ChampionshipDriverResponse>
+.	createOpenF1().v1.championshipTeams	call	-	(req: OpenF1ChampionshipTeamRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1ChampionshipTeamRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1ChampionshipTeamResponse>
+.	createOpenF1().v1.drivers	call	-	(req: OpenF1DriversRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1DriversRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1DriversResponse>
+.	createOpenF1().v1.intervals	call	-	(req: OpenF1IntervalsRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1IntervalsRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1IntervalsResponse>
+.	createOpenF1().v1.laps	call	-	(req: OpenF1LapRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1LapRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1LapResponse>
+.	createOpenF1().v1.location	call	-	(req: OpenF1LocationRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1LocationRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1LocationResponse>
+.	createOpenF1().v1.meetings	call	-	(req: OpenF1MeetingsRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1MeetingsRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1MeetingsResponse>
+.	createOpenF1().v1.overtakes	call	-	(req: OpenF1OvertakeRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1OvertakeRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1OvertakeResponse>
+.	createOpenF1().v1.pit	call	-	(req: OpenF1PitStopRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1PitStopRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1PitStopResponse>
+.	createOpenF1().v1.position	call	-	(req: OpenF1PositionRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1PositionRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1PositionResponse>
+.	createOpenF1().v1.raceControl	call	-	(req: OpenF1RaceControlMessageRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1RaceControlMessageRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1RaceControlMessageResponse>
+.	createOpenF1().v1.sessionResult	call	-	(req: OpenF1SessionResultRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1SessionResultRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1SessionResultResponse>
+.	createOpenF1().v1.sessions	call	-	(req: OpenF1SessionRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1SessionRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1SessionResponse>
+.	createOpenF1().v1.startingGrid	call	-	(req: OpenF1StartingGridEntryRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1StartingGridEntryRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1StartingGridEntryResponse>
+.	createOpenF1().v1.stints	call	-	(req: OpenF1StintRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1StintRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1StintResponse>
+.	createOpenF1().v1.teamRadio	call	-	(req: OpenF1TeamRadioRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1TeamRadioRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1TeamRadioResponse>
+.	createOpenF1().v1.weather	call	-	(req: OpenF1WeatherRequest & { csv: true; }, signal?: AbortSignal): Promise<string> | (req?: (Omit<OpenF1WeatherRequest, "csv"> & { csv?: false | undefined; }) | undefined, signal?: AbortSignal): Promise<OpenF1WeatherResponse>
+./zod	OpenF1CarDataFilterFieldSchema	schema	object	OpenF1CarDataFilterFieldSchema: z.ZodType<OpenF1CarDataFilterField>
+./zod	OpenF1CarDataFilterSchema	schema	object	OpenF1CarDataFilterSchema: z.ZodType<OpenF1CarDataFilter>
+./zod	OpenF1CarDataRequestSchema	schema	object	OpenF1CarDataRequestSchema: z.ZodType<OpenF1CarDataRequest>
+./zod	OpenF1CarDataResponseSchema	schema	object	OpenF1CarDataResponseSchema: z.ZodArray<z.ZodType<OpenF1CarData, unknown, z.core.$ZodTypeInternals<OpenF1CarData, unknown>>>
+./zod	OpenF1CarDataSchema	schema	object	OpenF1CarDataSchema: z.ZodType<OpenF1CarData>
+./zod	OpenF1ChampionshipDriverFilterFieldSchema	schema	object	OpenF1ChampionshipDriverFilterFieldSchema: z.ZodType<OpenF1ChampionshipDriverFilterField>
+./zod	OpenF1ChampionshipDriverFilterSchema	schema	object	OpenF1ChampionshipDriverFilterSchema: z.ZodType<OpenF1ChampionshipDriverFilter>
+./zod	OpenF1ChampionshipDriverRequestSchema	schema	object	OpenF1ChampionshipDriverRequestSchema: z.ZodType<OpenF1ChampionshipDriverRequest>
+./zod	OpenF1ChampionshipDriverResponseSchema	schema	object	OpenF1ChampionshipDriverResponseSchema: z.ZodArray<z.ZodType<OpenF1ChampionshipDriver, unknown, z.core.$ZodTypeInternals<OpenF1ChampionshipDriver, unknown>>>
+./zod	OpenF1ChampionshipDriverSchema	schema	object	OpenF1ChampionshipDriverSchema: z.ZodType<OpenF1ChampionshipDriver>
+./zod	OpenF1ChampionshipTeamFilterFieldSchema	schema	object	OpenF1ChampionshipTeamFilterFieldSchema: z.ZodType<OpenF1ChampionshipTeamFilterField>
+./zod	OpenF1ChampionshipTeamFilterSchema	schema	object	OpenF1ChampionshipTeamFilterSchema: z.ZodType<OpenF1ChampionshipTeamFilter>
+./zod	OpenF1ChampionshipTeamRequestSchema	schema	object	OpenF1ChampionshipTeamRequestSchema: z.ZodType<OpenF1ChampionshipTeamRequest>
+./zod	OpenF1ChampionshipTeamResponseSchema	schema	object	OpenF1ChampionshipTeamResponseSchema: z.ZodArray<z.ZodType<OpenF1ChampionshipTeam, unknown, z.core.$ZodTypeInternals<OpenF1ChampionshipTeam, unknown>>>
+./zod	OpenF1ChampionshipTeamSchema	schema	object	OpenF1ChampionshipTeamSchema: z.ZodType<OpenF1ChampionshipTeam>
+./zod	OpenF1ComparisonFilterSchema	schema	object	OpenF1ComparisonFilterSchema: z.ZodType<OpenF1ComparisonFilter>
+./zod	OpenF1ComparisonOperatorSchema	schema	object	OpenF1ComparisonOperatorSchema: z.ZodType<OpenF1ComparisonOperator>
+./zod	OpenF1DriverSchema	schema	object	OpenF1DriverSchema: z.ZodType<OpenF1Driver>
+./zod	OpenF1DriversFilterFieldSchema	schema	object	OpenF1DriversFilterFieldSchema: z.ZodType<OpenF1DriversFilterField>
+./zod	OpenF1DriversFilterSchema	schema	object	OpenF1DriversFilterSchema: z.ZodType<OpenF1DriversFilter>
+./zod	OpenF1DriversRequestSchema	schema	object	OpenF1DriversRequestSchema: z.ZodType<OpenF1DriversRequest>
+./zod	OpenF1DriversResponseSchema	schema	object	OpenF1DriversResponseSchema: z.ZodArray<z.ZodType<OpenF1Driver, unknown, z.core.$ZodTypeInternals<OpenF1Driver, unknown>>>
+./zod	OpenF1FilterScalarSchema	schema	object	OpenF1FilterScalarSchema: z.ZodType<OpenF1FilterScalar>
+./zod	OpenF1IntervalGapSchema	schema	object	OpenF1IntervalGapSchema: z.ZodType<OpenF1IntervalGap>
+./zod	OpenF1IntervalSchema	schema	object	OpenF1IntervalSchema: z.ZodType<OpenF1Interval>
+./zod	OpenF1IntervalsFilterFieldSchema	schema	object	OpenF1IntervalsFilterFieldSchema: z.ZodType<OpenF1IntervalsFilterField>
+./zod	OpenF1IntervalsFilterSchema	schema	object	OpenF1IntervalsFilterSchema: z.ZodType<OpenF1IntervalsFilter>
+./zod	OpenF1IntervalsRequestSchema	schema	object	OpenF1IntervalsRequestSchema: z.ZodType<OpenF1IntervalsRequest>
+./zod	OpenF1IntervalsResponseSchema	schema	object	OpenF1IntervalsResponseSchema: z.ZodArray<z.ZodType<OpenF1Interval, unknown, z.core.$ZodTypeInternals<OpenF1Interval, unknown>>>
+./zod	OpenF1LapFilterFieldSchema	schema	object	OpenF1LapFilterFieldSchema: z.ZodType<OpenF1LapFilterField>
+./zod	OpenF1LapFilterSchema	schema	object	OpenF1LapFilterSchema: z.ZodType<OpenF1LapFilter>
+./zod	OpenF1LapRequestSchema	schema	object	OpenF1LapRequestSchema: z.ZodType<OpenF1LapRequest>
+./zod	OpenF1LapResponseSchema	schema	object	OpenF1LapResponseSchema: z.ZodArray<z.ZodType<OpenF1Lap, unknown, z.core.$ZodTypeInternals<OpenF1Lap, unknown>>>
+./zod	OpenF1LapSchema	schema	object	OpenF1LapSchema: z.ZodType<OpenF1Lap>
+./zod	OpenF1LatestKeySchema	schema	object	OpenF1LatestKeySchema: z.ZodType<OpenF1LatestKey>
+./zod	OpenF1LocationFilterFieldSchema	schema	object	OpenF1LocationFilterFieldSchema: z.ZodType<OpenF1LocationFilterField>
+./zod	OpenF1LocationFilterSchema	schema	object	OpenF1LocationFilterSchema: z.ZodType<OpenF1LocationFilter>
+./zod	OpenF1LocationRequestSchema	schema	object	OpenF1LocationRequestSchema: z.ZodType<OpenF1LocationRequest>
+./zod	OpenF1LocationResponseSchema	schema	object	OpenF1LocationResponseSchema: z.ZodArray<z.ZodType<OpenF1Location, unknown, z.core.$ZodTypeInternals<OpenF1Location, unknown>>>
+./zod	OpenF1LocationSchema	schema	object	OpenF1LocationSchema: z.ZodType<OpenF1Location>
+./zod	OpenF1MeetingSchema	schema	object	OpenF1MeetingSchema: z.ZodType<OpenF1Meeting>
+./zod	OpenF1MeetingsFilterFieldSchema	schema	object	OpenF1MeetingsFilterFieldSchema: z.ZodType<OpenF1MeetingsFilterField>
+./zod	OpenF1MeetingsFilterSchema	schema	object	OpenF1MeetingsFilterSchema: z.ZodType<OpenF1MeetingsFilter>
+./zod	OpenF1MeetingsRequestSchema	schema	object	OpenF1MeetingsRequestSchema: z.ZodType<OpenF1MeetingsRequest>
+./zod	OpenF1OptionsSchema	schema	object	OpenF1OptionsSchema: z.ZodType<OpenF1Options>
+./zod	OpenF1OvertakeFilterFieldSchema	schema	object	OpenF1OvertakeFilterFieldSchema: z.ZodType<OpenF1OvertakeFilterField>
+./zod	OpenF1OvertakeFilterSchema	schema	object	OpenF1OvertakeFilterSchema: z.ZodType<OpenF1OvertakeFilter>
+./zod	OpenF1OvertakeRequestSchema	schema	object	OpenF1OvertakeRequestSchema: z.ZodType<OpenF1OvertakeRequest>
+./zod	OpenF1OvertakeResponseSchema	schema	object	OpenF1OvertakeResponseSchema: z.ZodArray<z.ZodType<OpenF1Overtake, unknown, z.core.$ZodTypeInternals<OpenF1Overtake, unknown>>>
+./zod	OpenF1OvertakeSchema	schema	object	OpenF1OvertakeSchema: z.ZodType<OpenF1Overtake>
+./zod	OpenF1PitStopFilterFieldSchema	schema	object	OpenF1PitStopFilterFieldSchema: z.ZodType<OpenF1PitStopFilterField>
+./zod	OpenF1PitStopFilterSchema	schema	object	OpenF1PitStopFilterSchema: z.ZodType<OpenF1PitStopFilter>
+./zod	OpenF1PitStopRequestSchema	schema	object	OpenF1PitStopRequestSchema: z.ZodType<OpenF1PitStopRequest>
+./zod	OpenF1PitStopResponseSchema	schema	object	OpenF1PitStopResponseSchema: z.ZodArray<z.ZodType<OpenF1PitStop, unknown, z.core.$ZodTypeInternals<OpenF1PitStop, unknown>>>
+./zod	OpenF1PitStopSchema	schema	object	OpenF1PitStopSchema: z.ZodType<OpenF1PitStop>
+./zod	OpenF1PositionFilterFieldSchema	schema	object	OpenF1PositionFilterFieldSchema: z.ZodType<OpenF1PositionFilterField>
+./zod	OpenF1PositionFilterSchema	schema	object	OpenF1PositionFilterSchema: z.ZodType<OpenF1PositionFilter>
+./zod	OpenF1PositionRequestSchema	schema	object	OpenF1PositionRequestSchema: z.ZodType<OpenF1PositionRequest>
+./zod	OpenF1PositionResponseSchema	schema	object	OpenF1PositionResponseSchema: z.ZodArray<z.ZodType<OpenF1Position, unknown, z.core.$ZodTypeInternals<OpenF1Position, unknown>>>
+./zod	OpenF1PositionSchema	schema	object	OpenF1PositionSchema: z.ZodType<OpenF1Position>
+./zod	OpenF1RaceControlMessageFilterFieldSchema	schema	object	OpenF1RaceControlMessageFilterFieldSchema: z.ZodType<OpenF1RaceControlMessageFilterField>
+./zod	OpenF1RaceControlMessageFilterSchema	schema	object	OpenF1RaceControlMessageFilterSchema: z.ZodType<OpenF1RaceControlMessageFilter>
+./zod	OpenF1RaceControlMessageRequestSchema	schema	object	OpenF1RaceControlMessageRequestSchema: z.ZodType<OpenF1RaceControlMessageRequest>
+./zod	OpenF1RaceControlMessageResponseSchema	schema	object	OpenF1RaceControlMessageResponseSchema: z.ZodArray<z.ZodType<OpenF1RaceControlMessage, unknown, z.core.$ZodTypeInternals<OpenF1RaceControlMessage, unknown>>>
+./zod	OpenF1RaceControlMessageSchema	schema	object	OpenF1RaceControlMessageSchema: z.ZodType<OpenF1RaceControlMessage>
+./zod	OpenF1SessionFilterFieldSchema	schema	object	OpenF1SessionFilterFieldSchema: z.ZodType<OpenF1SessionFilterField>
+./zod	OpenF1SessionFilterSchema	schema	object	OpenF1SessionFilterSchema: z.ZodType<OpenF1SessionFilter>
+./zod	OpenF1SessionRequestSchema	schema	object	OpenF1SessionRequestSchema: z.ZodType<OpenF1SessionRequest>
+./zod	OpenF1SessionResponseSchema	schema	object	OpenF1SessionResponseSchema: z.ZodArray<z.ZodType<OpenF1Session, unknown, z.core.$ZodTypeInternals<OpenF1Session, unknown>>>
+./zod	OpenF1SessionResultDurationSchema	schema	object	OpenF1SessionResultDurationSchema: z.ZodType<OpenF1SessionResultDuration>
+./zod	OpenF1SessionResultFilterFieldSchema	schema	object	OpenF1SessionResultFilterFieldSchema: z.ZodType<OpenF1SessionResultFilterField>
+./zod	OpenF1SessionResultFilterSchema	schema	object	OpenF1SessionResultFilterSchema: z.ZodType<OpenF1SessionResultFilter>
+./zod	OpenF1SessionResultGapToLeaderSchema	schema	object	OpenF1SessionResultGapToLeaderSchema: z.ZodType<OpenF1SessionResultGapToLeader>
+./zod	OpenF1SessionResultRequestSchema	schema	object	OpenF1SessionResultRequestSchema: z.ZodType<OpenF1SessionResultRequest>
+./zod	OpenF1SessionResultResponseSchema	schema	object	OpenF1SessionResultResponseSchema: z.ZodArray<z.ZodType<OpenF1SessionResult, unknown, z.core.$ZodTypeInternals<OpenF1SessionResult, unknown>>>
+./zod	OpenF1SessionResultSchema	schema	object	OpenF1SessionResultSchema: z.ZodType<OpenF1SessionResult>
+./zod	OpenF1SessionSchema	schema	object	OpenF1SessionSchema: z.ZodType<OpenF1Session>
+./zod	OpenF1StartingGridEntryFilterFieldSchema	schema	object	OpenF1StartingGridEntryFilterFieldSchema: z.ZodType<OpenF1StartingGridEntryFilterField>
+./zod	OpenF1StartingGridEntryFilterSchema	schema	object	OpenF1StartingGridEntryFilterSchema: z.ZodType<OpenF1StartingGridEntryFilter>
+./zod	OpenF1StartingGridEntryRequestSchema	schema	object	OpenF1StartingGridEntryRequestSchema: z.ZodType<OpenF1StartingGridEntryRequest>
+./zod	OpenF1StartingGridEntryResponseSchema	schema	object	OpenF1StartingGridEntryResponseSchema: z.ZodArray<z.ZodType<OpenF1StartingGridEntry, unknown, z.core.$ZodTypeInternals<OpenF1StartingGridEntry, unknown>>>
+./zod	OpenF1StartingGridEntrySchema	schema	object	OpenF1StartingGridEntrySchema: z.ZodType<OpenF1StartingGridEntry>
+./zod	OpenF1StintFilterFieldSchema	schema	object	OpenF1StintFilterFieldSchema: z.ZodType<OpenF1StintFilterField>
+./zod	OpenF1StintFilterSchema	schema	object	OpenF1StintFilterSchema: z.ZodType<OpenF1StintFilter>
+./zod	OpenF1StintRequestSchema	schema	object	OpenF1StintRequestSchema: z.ZodType<OpenF1StintRequest>
+./zod	OpenF1StintResponseSchema	schema	object	OpenF1StintResponseSchema: z.ZodArray<z.ZodType<OpenF1Stint, unknown, z.core.$ZodTypeInternals<OpenF1Stint, unknown>>>
+./zod	OpenF1StintSchema	schema	object	OpenF1StintSchema: z.ZodType<OpenF1Stint>
+./zod	OpenF1TeamRadioFilterFieldSchema	schema	object	OpenF1TeamRadioFilterFieldSchema: z.ZodType<OpenF1TeamRadioFilterField>
+./zod	OpenF1TeamRadioFilterSchema	schema	object	OpenF1TeamRadioFilterSchema: z.ZodType<OpenF1TeamRadioFilter>
+./zod	OpenF1TeamRadioRequestSchema	schema	object	OpenF1TeamRadioRequestSchema: z.ZodType<OpenF1TeamRadioRequest>
+./zod	OpenF1TeamRadioResponseSchema	schema	object	OpenF1TeamRadioResponseSchema: z.ZodArray<z.ZodType<OpenF1TeamRadio, unknown, z.core.$ZodTypeInternals<OpenF1TeamRadio, unknown>>>
+./zod	OpenF1TeamRadioSchema	schema	object	OpenF1TeamRadioSchema: z.ZodType<OpenF1TeamRadio>
+./zod	OpenF1TokenRequestSchema	schema	object	OpenF1TokenRequestSchema: z.ZodType<OpenF1TokenRequest>
+./zod	OpenF1TokenResponseSchema	schema	object	OpenF1TokenResponseSchema: z.ZodType<OpenF1TokenResponse>
+./zod	OpenF1WeatherFilterFieldSchema	schema	object	OpenF1WeatherFilterFieldSchema: z.ZodType<OpenF1WeatherFilterField>
+./zod	OpenF1WeatherFilterSchema	schema	object	OpenF1WeatherFilterSchema: z.ZodType<OpenF1WeatherFilter>
+./zod	OpenF1WeatherRequestSchema	schema	object	OpenF1WeatherRequestSchema: z.ZodType<OpenF1WeatherRequest>
+./zod	OpenF1WeatherResponseSchema	schema	object	OpenF1WeatherResponseSchema: z.ZodArray<z.ZodType<OpenF1Weather, unknown, z.core.$ZodTypeInternals<OpenF1Weather, unknown>>>
+./zod	OpenF1WeatherSchema	schema	object	OpenF1WeatherSchema: z.ZodType<OpenF1Weather>

@@ -1,0 +1,37 @@
+entry	name	kind	runtime	type
+.	FallbackOptions	type	-	export interface FallbackOptions { onFallback?: (error: unknown, index: number) => void; }
+.	RateLimitOptions	type	-	export interface RateLimitOptions { maxQueueMs?: number; }
+.	RateLimiter	type	-	export interface RateLimiter { readonly active: number; readonly queued: number; dispose(): void; }
+.	RateLimiterOptions	type	-	export interface RateLimiterOptions { rpm?: number; concurrent?: number; maxQueueMs?: number; }
+.	RetryOptions	type	-	export interface RetryOptions { retries?: number; baseMs?: number; factor?: number; jitter?: boolean; }
+.	ZAICODING_RATE_LIMITS	value	object	ZAICODING_RATE_LIMITS: { readonly free: { readonly rpm: 5; readonly concurrent: 2; }; readonly tier1: { readonly rpm: 60; readonly concurrent: 10; }; readonly tier2: { readonly rpm: 200; readonly concurrent: 25; }; readonly tier3: { readonly rpm: 500; readonly concurrent: 50; }; readonly tier4: { readonly rpm: 1000; readonly concurrent: 100; }; }
+.	ZaiCodingCallOptions	type	-	export interface ZaiCodingCallOptions { signal?: AbortSignal; }
+.	ZaiCodingChatChoice	type	-	export interface ZaiCodingChatChoice { index: number; message: ZaiCodingMessage; finish_reason: string; }
+.	ZaiCodingChatRequest	type	-	export interface ZaiCodingChatRequest { model: string; messages: ZaiCodingMessage[]; temperature?: number; max_tokens?: number; stream?: boolean; }
+.	ZaiCodingChatResponse	type	-	export interface ZaiCodingChatResponse { id: string; object: string; created: number; model: string; choices: ZaiCodingChatChoice[]; usage?: { prompt_tokens: number; completion_tokens: number; total_tokens: number; }; }
+.	ZaiCodingEnvelope	type	-	export interface ZaiCodingEnvelope<T> { code?: number; msg?: string; success?: boolean; data?: T; }
+.	ZaiCodingError	class	function	export declare class ZaiCodingError extends Error { readonly status?: number | undefined; readonly body?: unknown | undefined; constructor(message: string, status?: number | undefined, body?: unknown | undefined); }
+.	ZaiCodingGetEndpoint	type	-	export type ZaiCodingGetEndpoint<Res> = ((options?: ZaiCodingCallOptions) => Promise<Res>) & { example?: unknown; };
+.	ZaiCodingMessage	type	-	export interface ZaiCodingMessage { role: "system" | "user" | "assistant"; content: string; }
+.	ZaiCodingModelUsageData	type	-	export interface ZaiCodingModelUsageData { totalUsage?: { totalTokensUsage?: number; totalModelCallCount?: number; }; modelUsageList?: unknown[]; }
+.	ZaiCodingModelUsageResponse	type	-	export type ZaiCodingModelUsageResponse = ZaiCodingEnvelope<ZaiCodingModelUsageData>;
+.	ZaiCodingOptions	type	-	export interface ZaiCodingOptions { apiKey?: string; baseUrl?: string; timeout?: number; fetch?: typeof fetch; }
+.	ZaiCodingPostEndpoint	type	-	export type ZaiCodingPostEndpoint<Req, Res> = ((params: Req, options?: ZaiCodingCallOptions) => Promise<Res>) & { schema: unknown; example?: unknown; };
+.	ZaiCodingProvider	type	-	export interface ZaiCodingProvider { post: { api: { coding: { paas: { v4: { chat: { completions: ZaiCodingPostEndpoint<ZaiCodingChatRequest, ZaiCodingChatResponse>; }; }; }; }; }; }; get: { api: { monitor: { usage: { quota: { limit: ZaiCodingGetEndpoint<ZaiCodingQuotaLimitResponse>; }; modelUsage: ZaiCodingGetEndpoint<ZaiCodingModelUsageResponse>; toolUsage: ZaiCodingGetEndpoint<ZaiCodingToolUsageResponse>; }; }; }; }; }
+.	ZaiCodingQuotaLimitData	type	-	export interface ZaiCodingQuotaLimitData { level?: string; limits?: ZaiCodingQuotaLimitItem[]; }
+.	ZaiCodingQuotaLimitItem	type	-	export interface ZaiCodingQuotaLimitItem { type?: string; unit?: number | string; number?: number; percentage?: number; currentValue?: number; usage?: number; usageDetails?: unknown; nextResetTime?: number | string; }
+.	ZaiCodingQuotaLimitResponse	type	-	export type ZaiCodingQuotaLimitResponse = ZaiCodingEnvelope<ZaiCodingQuotaLimitData>;
+.	ZaiCodingToolUsageData	type	-	export interface ZaiCodingToolUsageData { totalUsage?: { totalNetworkSearchCount?: number; totalWebReadMcpCount?: number; totalZreadMcpCount?: number; }; toolUsageList?: unknown[]; }
+.	ZaiCodingToolUsageResponse	type	-	export type ZaiCodingToolUsageResponse = ZaiCodingEnvelope<ZaiCodingToolUsageData>;
+.	createRateLimiter	function	function	export declare function createRateLimiter(opts?: RateLimiterOptions): RateLimiter;
+.	createRateLimiter().dispose	call	-	(): void
+.	createZaiCoding	function	function	export declare function createZaiCoding(options?: ZaiCodingOptions): ZaiCodingProvider;
+.	createZaiCoding().get.api.monitor.usage.modelUsage	call	-	(options?: ZaiCodingCallOptions): Promise<ZaiCodingModelUsageResponse>
+.	createZaiCoding().get.api.monitor.usage.quota.limit	call	-	(options?: ZaiCodingCallOptions): Promise<ZaiCodingQuotaLimitResponse>
+.	createZaiCoding().get.api.monitor.usage.toolUsage	call	-	(options?: ZaiCodingCallOptions): Promise<ZaiCodingToolUsageResponse>
+.	createZaiCoding().post.api.coding.paas.v4.chat.completions	call	-	(params: ZaiCodingChatRequest, options?: ZaiCodingCallOptions): Promise<ZaiCodingChatResponse>
+.	withFallback	function	function	export declare function withFallback<TReq, TRes>(fns: Array<(req: TReq, signal?: AbortSignal) => Promise<TRes>>, opts?: FallbackOptions): (req: TReq, signal?: AbortSignal) => Promise<TRes>;
+.	withRateLimit	function	function	export declare function withRateLimit<TReq, TRes>(fn: (req: TReq, signal?: AbortSignal) => Promise<TRes>, limiter: RateLimiter, opts?: RateLimitOptions): (req: TReq, signal?: AbortSignal) => Promise<TRes>;
+.	withRetry	function	function	export declare function withRetry<TReq, TRes>(fn: (req: TReq, signal?: AbortSignal) => Promise<TRes>, opts?: RetryOptions): (req: TReq, signal?: AbortSignal) => Promise<TRes>;
+./zod	ZaiCodingChatRequestSchema	schema	object	ZaiCodingChatRequestSchema: z.ZodObject<{ model: z.ZodString; messages: z.ZodArray<z.ZodObject<{ role: z.ZodEnum<{ user: "user"; system: "system"; assistant: "assistant"; }>; content: z.ZodString; }, z.core.$strip>>; temperature: z.ZodOptional<z.ZodNumber>; max_tokens: z.ZodOptional<z.ZodNumber>; stream: z.ZodOptional<z.ZodBoolean>; }, z.core.$strip>
+./zod	ZaiCodingMessageSchema	schema	object	ZaiCodingMessageSchema: z.ZodObject<{ role: z.ZodEnum<{ user: "user"; system: "system"; assistant: "assistant"; }>; content: z.ZodString; }, z.core.$strip>

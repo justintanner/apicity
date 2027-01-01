@@ -105,6 +105,19 @@ A PR that changes `rust/` or `.github/workflows/rust.yml` must pass both
 `rust` and `rust-windows`. Once Rust lands on `main`, Rust PRs target `main`
 and go through the normal merge gate.
 
+### What stays JavaScript for good
+
+Keep the TypeScript declarations and the JavaScript that callers use. This
+includes factories and callable namespaces, `.schema` and `.example`, error
+classes, the WebAssembly loader, fetch, WebSocket, stream iterators, retry
+and fallback helpers and the pay-gate bin. The generated `Schema` delegates
+validation to Rust. Code that needs a zod object is a separate migration.
+
+Keep the consumer and type tests, export reports, runtime and README checks,
+Polly recordings and npm packing, release and verification scripts. After a
+TypeScript build, `pnpm run rust:parity --check` compares the private tarballs
+and runs both packed suites. See `rust/README.md` before updating the baselines.
+
 ## apicity CLI
 
 apicity is driven through the `apicity` CLI on PATH, never an MCP server. Run

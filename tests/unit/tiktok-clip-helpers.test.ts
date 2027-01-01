@@ -41,10 +41,10 @@ const TEMPORARY_HOSTS =
   /^(litter\.catbox\.moe|d\.tmpfile\.link|[a-z0-9]+\.uguu\.se)$/;
 
 /**
- * The video files that were fixtures before the rule and are still here, and
- * nothing else. `jump.mp4` was deleted with the cat (ac-yvec0c).
+ * The video file that was a fixture before the rule and is still here, and
+ * nothing else. The two cat clips are deleted (ac-yvec0c, ac-vldugz).
  */
-const VIDEO_FIXTURES = ["cat1-kling-o3-3s.mp4", "seedance-ref.mp4"];
+const VIDEO_FIXTURES = ["seedance-ref.mp4"];
 const VIDEO_FILE = /\.(mp4|mov|m4v|webm|mkv|avi|flv)$/i;
 
 /** The first remakes: the recordings the rule tells a new one to copy. */

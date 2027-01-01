@@ -8,6 +8,7 @@ import {
 } from "@apicity/flow2api";
 import {
   setupPollyWithPersistScrubber,
+  setupPollyByStoredBody,
   teardownPolly,
   type PollyContext,
 } from "../harness";
@@ -103,10 +104,7 @@ describe("flow2api v1beta.models.generateContent integration", () => {
   it(
     "edits an input image with nano-banana-3",
     async () => {
-      ctx = setupPollyWithPersistScrubber(
-        "flow2api/generate-content-image-edit",
-        scrubFlow2ApiGeneration
-      );
+      ctx = setupPollyByStoredBody("flow2api/generate-content-image-edit");
       const response = await generate("nano-banana-3", {
         contents: [
           {
@@ -167,10 +165,7 @@ describe("flow2api v1beta.models.generateContent integration", () => {
   it(
     "edits a 3 s source clip with omni-1.2-flash",
     async () => {
-      ctx = setupPollyWithPersistScrubber(
-        "flow2api/generate-content-video-edit",
-        scrubFlow2ApiGeneration
-      );
+      ctx = setupPollyByStoredBody("flow2api/generate-content-video-edit");
       const response = await generate("omni-1.2-flash", {
         contents: [
           {

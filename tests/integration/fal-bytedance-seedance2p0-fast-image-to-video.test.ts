@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "fs";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalSeedance2p0FastImageToVideoRequestSchema } from "@apicity/fal/zod";
 import { retiredInputPath } from "../retired-input-helpers";
@@ -9,7 +13,9 @@ describe("fal bytedance seedance2p0 fast image-to-video integration", () => {
   let ctx: PollyContext;
 
   beforeEach(() => {
-    ctx = setupPolly("fal/bytedance-seedance2p0-fast-image-to-video");
+    ctx = setupPollyByStoredBody(
+      "fal/bytedance-seedance2p0-fast-image-to-video"
+    );
   });
 
   afterEach(async () => {

@@ -77,8 +77,8 @@ The one allowed live probe established the missing numeric image-to-video fact:
   ```
 
   The command is kept as it was run. That `main` URL served the 83,558-byte
-  cat photo on the day; the file is now `tests/fixtures/legacy/cat1.jpg`, so
-  the URL no longer resolves.
+  cat photo on the day; the file has since been deleted, so the URL no longer
+  resolves.
 
 - Result: HTTP 200; envelope `code: 200`, `msg: "success"`, and a task id was
   present. The task id is deliberately not retained here.

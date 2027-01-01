@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 // Weights from the already-billed H3 ref2va trainer recording. No new training.
@@ -11,7 +15,7 @@ const LORA_URL =
 describe("fal MiniMax H3 reference-to-video LoRA", () => {
   let ctx: PollyContext;
   beforeEach(() => {
-    ctx = setupPolly("fal/minimax-h3-reference-to-video-lora");
+    ctx = setupPollyByStoredBody("fal/minimax-h3-reference-to-video-lora");
   });
   afterEach(async () => {
     await teardownPolly(ctx);

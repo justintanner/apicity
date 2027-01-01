@@ -9,8 +9,9 @@
  * response bodies or recorded media URLs) is uploaded inline via
  * sendPhoto/sendVideo/sendAudio after the text.
  *
- * Default mode posts only recordings changed vs --base; pass --all
- * [pattern...] to post any recording on demand.
+ * Default mode posts only recordings changed vs --base, and of those only the
+ * ones with a newly recorded exchange: re-keying a cassette announces nothing.
+ * Pass --all [pattern...] to post any recording on demand.
  */
 
 import fs from "node:fs";
@@ -21,7 +22,7 @@ import {
   type HarEntry,
   extractProvider,
   getBaseBranch,
-  getChangedRecordings,
+  getNewlyRecorded,
   getRequestBodyText,
   parseHarDir,
 } from "./har-data.js";
@@ -2205,7 +2206,7 @@ async function main(): Promise<void> {
   const opts = parseCliOptions(process.argv.slice(2));
   const recordings = opts.all
     ? allRecordings(opts.filters)
-    : getChangedRecordings(opts.baseBranch);
+    : getNewlyRecorded(opts.baseBranch);
   // Dry-run stays fully offline and deterministic (recorded data only). The
   // real send path live-polls any generation whose recorded polls never reached
   // terminal success, so the message reflects the FINAL result.

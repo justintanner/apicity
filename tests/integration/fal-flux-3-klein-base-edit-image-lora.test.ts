@@ -4,7 +4,11 @@ import {
   createFal,
   type FalFlux3KleinEditImageLoraRequest,
 } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 // Owned LoRA from P2 (ac-9uj0pi), request 01a18185-bfa3-7c02-866e-293095f9557b.
@@ -14,7 +18,7 @@ const LORA_URL =
 describe("fal FLUX 3 Klein base edit-image LoRA", () => {
   let ctx: PollyContext;
   beforeEach(() => {
-    ctx = setupPolly("fal/flux-3-klein-base-edit-image-lora");
+    ctx = setupPollyByStoredBody("fal/flux-3-klein-base-edit-image-lora");
   });
   afterEach(async () => {
     await teardownPolly(ctx);

@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
 import { createNunchux } from "@apicity/nunchux";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("nunchux v2.openai.images.edits gpt-image-2", () => {
@@ -13,7 +17,7 @@ describe("nunchux v2.openai.images.edits gpt-image-2", () => {
   });
 
   it("edits one cat photo and prices the recorded usage", async () => {
-    ctx = setupPolly("nunchux/gpt-image-2-image-edit");
+    ctx = setupPollyByStoredBody("nunchux/gpt-image-2-image-edit");
     const client = createNunchux({
       apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
       timeout: 120_000,

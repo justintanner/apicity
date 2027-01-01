@@ -2,24 +2,22 @@ import { mkdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-// The cat is leaving the repository (operator, 2026-12-27, ac-yvec0c): the
-// pictures and clips that older tests sent to a provider. A test that read
-// one asks here for it instead, and that fences the test: outside replay this
-// throws, because a test that is recorded again moves to a street scene first
-// (tests/street-scene-helpers.ts, tests/tiktok-clip-helpers.ts). No new test
-// may ask: tests/unit/retired-input-helpers.test.ts lists the files that do.
+// The cat has left the repository (operator, 2026-12-27, ac-yvec0c and
+// ac-vldugz): the pictures and clips that older tests sent to a provider. A
+// test that read one asks here for it instead, and that fences the test:
+// outside replay this throws, because a test that is recorded again moves to
+// a street scene first (tests/street-scene-helpers.ts,
+// tests/tiktok-clip-helpers.ts). No new test may ask:
+// tests/unit/retired-input-helpers.test.ts lists the files that do.
 //
-// What a test gets depends on how its recording is keyed.
+// What a test gets is a stand-in of the same length, every byte zero. No
+// recording depends on the bytes any more:
 //
-//   A deleted file: a stand-in of the same length, every byte zero.
-//     Its tests upload the file, or replay without matching the body, so no
-//     recording depends on the bytes and a size a test asserts still holds.
-//
-//   A file still on disk: the file itself.
-//     Its tests put the bytes in a JSON body. The harness keys such a
-//     recording to a hash of the whole body and stores a placeholder in place
-//     of the data, so the bytes can be neither replaced nor recovered. The
-//     file is deleted when the tests keyed to it have been recorded again.
+//   - A test that uploads the file, or replays without matching the body,
+//     only needs a size it asserts to hold.
+//   - A test that puts the bytes in a JSON body looks its recording up with
+//     setupPollyByStoredBody (tests/harness.ts). The cassette holds a
+//     placeholder in place of the data, and the stand-in gives the same one.
 
 export interface RetiredInput {
   /** Length of the file, and of its stand-in once it is deleted. */
@@ -28,10 +26,7 @@ export interface RetiredInput {
   readonly sha256: string;
   /** What it shows, for reading a recording that used it. */
   readonly shows: string;
-  /**
-   * False while committed recordings are keyed to these exact bytes: the file
-   * stays under tests/fixtures until their tests are recorded again.
-   */
+  /** False only for a file that a committed recording still needs on disk. */
   readonly deleted: boolean;
 }
 
@@ -41,13 +36,13 @@ export const RETIRED_INPUTS = {
     bytes: 83558,
     sha256: "561dbe5dcd0c931cd3b41705ebe00df9181560967cea8b17128373a06ab911a3",
     shows: "A cat, the first input image until 2026-10-27.",
-    deleted: false,
+    deleted: true,
   },
   "legacy/2026-12/cat1.jpg": {
     bytes: 370463,
     sha256: "7a89a7456b686a39e6668c086da8b0e0fa32fb69a5cbd59efb7784e5d490f66d",
     shows: "A cat, 768x1024, the input image until 2026-12-25.",
-    deleted: false,
+    deleted: true,
   },
   "legacy/2026-12/cat2.jpg": {
     bytes: 370463,
@@ -59,7 +54,7 @@ export const RETIRED_INPUTS = {
     bytes: 215071,
     sha256: "b966e1aedaebffaf39bbfd8a6a6c7d11a14f068c4776838cff986cea8d85357b",
     shows: "The cat of cat1.jpg animated for 3.0 s, the input clip.",
-    deleted: false,
+    deleted: true,
   },
   "jump.mp4": {
     bytes: 1318021,

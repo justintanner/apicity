@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import fs from "fs";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalAlibabaQwenImage3EditRequestSchema } from "@apicity/fal/zod";
 import { retiredInputPath } from "../retired-input-helpers";
@@ -9,7 +13,7 @@ describe("fal alibaba qwen-image-3 edit integration", () => {
   let ctx: PollyContext;
 
   beforeEach(() => {
-    ctx = setupPolly("fal/alibaba-qwen-image-3-edit");
+    ctx = setupPollyByStoredBody("fal/alibaba-qwen-image-3-edit");
   });
 
   afterEach(async () => {

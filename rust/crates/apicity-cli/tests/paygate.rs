@@ -386,18 +386,21 @@ fn a_grant_stands_in_for_a_password_the_same() {
         for_every_target(|target| {
             let good = grant_payload(target.provider, now);
             let token = grant(&good);
-            let call = || with_grant(armed(target), target, &token);
+            let bind_token = |case: Case| case.bind("{grant:valid}", &token);
+            let call = || bind_token(with_grant(armed(target), target, &token));
             vec![
                 call(),
                 call().tty(),
                 call().arg("--verbose"),
-                with_grant(armed(target), target, &format!("\n {token} \n")),
+                bind_token(with_grant(armed(target), target, &format!("\n {token} \n"))),
                 call().file(&format!("{GRANTS}/uses.jsonl"), "{\"earlier\":1}\n"),
-                armed(target)
-                    .file(&format!("work/grants/{}.grant", target.provider), &token)
-                    .env("APICITY_PAYGATE_GRANT_DIR", "grants"),
+                bind_token(
+                    armed(target)
+                        .file(&format!("work/grants/{}.grant", target.provider), &token)
+                        .env("APICITY_PAYGATE_GRANT_DIR", "grants"),
+                ),
                 // A grant says nothing without the secret that signed it.
-                with_grant(unarmed(target), target, &token),
+                bind_token(with_grant(unarmed(target), target, &token)),
                 // A password, even a bad one, is judged instead of the grant.
                 with_otp(call(), &otp(&payload(target))),
                 with_otp(call(), "no-dot"),
@@ -429,24 +432,50 @@ fn a_bad_grant_is_refused_the_same() {
             let token = grant(&good);
             let segments = token.rsplit_once('.').expect("a grant has a signature");
             let mut cases: Vec<Case> = [
-                ("exp", json!(now - 10)),
-                ("exp", json!(now + 86_401)),
-                ("exp", json!(now as f64 + 0.5)),
-                ("exp", json!("later")),
-                ("iat", json!(now + 1000)),
-                ("iat", json!(now + 100)),
-                ("iat", json!(now + 4000)),
-                ("iat", Value::Null),
-                ("v", json!(2)),
-                ("jti", json!("")),
-                ("jti", json!(3)),
-                ("provider", json!("fal")),
-                ("provider", json!("Not A Name")),
-                ("extra", json!(true)),
+                (
+                    "exp-past",
+                    "exp",
+                    json!(now - 10),
+                    Some(("{now-10}", now - 10)),
+                ),
+                ("exp-over-24h", "exp", json!(now + 86_401), None),
+                ("exp-float", "exp", json!(now as f64 + 0.5), None),
+                ("exp-str", "exp", json!("later"), None),
+                (
+                    "iat-1000",
+                    "iat",
+                    json!(now + 1000),
+                    Some(("{now+1000}", now + 1000)),
+                ),
+                (
+                    "iat-100",
+                    "iat",
+                    json!(now + 100),
+                    Some(("{now+100}", now + 100)),
+                ),
+                (
+                    "iat-4000",
+                    "iat",
+                    json!(now + 4000),
+                    Some(("{now+4000}", now + 4000)),
+                ),
+                ("iat-null", "iat", Value::Null, None),
+                ("v-2", "v", json!(2), None),
+                ("jti-empty", "jti", json!(""), None),
+                ("jti-num", "jti", json!(3), None),
+                ("provider-fal", "provider", json!("fal"), None),
+                ("provider-bad", "provider", json!("Not A Name"), None),
+                ("extra", "extra", json!(true), None),
             ]
             .into_iter()
-            .map(|(field, value)| {
-                with_grant(armed(target), target, &grant(&changed(&good, field, value)))
+            .map(|(tag, field, value, time_binding)| {
+                let text = grant(&changed(&good, field, value));
+                let mut case = with_grant(armed(target), target, &text)
+                    .bind(&format!("{{grant:{tag}}}"), &text);
+                if let Some((placeholder, seconds)) = time_binding {
+                    case = case.bind(placeholder, seconds.to_string());
+                }
+                case
             })
             .collect();
             cases.push(with_grant(
@@ -458,17 +487,28 @@ fn a_bad_grant_is_refused_the_same() {
                     json!(1_700_003_600),
                 )),
             ));
+            let dynamic_shapes: [(&str, String); 7] = [
+                ("no-sig", segments.0.to_string()),
+                ("empty-sig", format!("{}.", segments.0)),
+                ("bad-sig", format!("{}.AAAA", segments.0)),
+                ("extra-dot", format!("{token}.more")),
+                ("padding", format!("{token}=")),
+                ("v2-prefix", token.replace("-v1.", "-v2.")),
+                (
+                    "other-secret",
+                    signed_grant("another secret", &good.to_string()),
+                ),
+            ];
+            for (tag, text) in dynamic_shapes {
+                cases.push(
+                    with_grant(armed(target), target, &text)
+                        .bind(&format!("{{grant:{tag}}}"), &text),
+                );
+            }
             cases.extend(
                 [
                     String::new(),
                     "nothing like a grant".to_string(),
-                    segments.0.to_string(),
-                    format!("{}.", segments.0),
-                    format!("{}.AAAA", segments.0),
-                    format!("{token}.more"),
-                    format!("{token}="),
-                    token.replace("-v1.", "-v2."),
-                    signed_grant("another secret", &good.to_string()),
                     signed_grant(SECRET, "not json"),
                     signed_grant(SECRET, "[1]"),
                     signed_grant(SECRET, "null"),
@@ -481,10 +521,19 @@ fn a_bad_grant_is_refused_the_same() {
             cases.push(
                 armed(target).file(&format!("{GRANTS}/{}.grant/inside", target.provider), "x"),
             );
-            cases.push(with_grant(armed(target), target, &token).arrange(hide_grant));
-            cases.push(with_grant(armed(target), target, &token).arrange(lock_grants));
             cases.push(
                 with_grant(armed(target), target, &token)
+                    .bind("{grant:valid}", &token)
+                    .arrange(hide_grant),
+            );
+            cases.push(
+                with_grant(armed(target), target, &token)
+                    .bind("{grant:valid}", &token)
+                    .arrange(lock_grants),
+            );
+            cases.push(
+                with_grant(armed(target), target, &token)
+                    .bind("{grant:valid}", &token)
                     .file(&format!("{GRANTS}/uses.jsonl/inside"), "x"),
             );
             cases

@@ -40,16 +40,81 @@ pub mod sweep;
 pub mod tokens;
 pub mod vectors;
 
+use std::collections::HashMap;
 use std::fs;
 use std::io::Read;
 use std::num::NonZeroUsize;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
-use std::os::unix::fs::{symlink, PermissionsExt};
+use std::os::unix::fs::{symlink, FileTypeExt, MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Condvar, Mutex, OnceLock};
 use std::thread;
+
+use sha2::{Digest, Sha256};
+
+/// Drop `CAP_DAC_OVERRIDE` and `CAP_DAC_READ_SEARCH` on Linux when present
+/// (for example inside `unshare -rn` where UID 0 holds full capabilities), so
+/// `chmod 0o000` / `chmod 0o500` permission tests behave the same as on a
+/// non-root host and match the committed oracle.
+#[cfg(target_os = "linux")]
+pub fn drop_dac_override() {
+    #[repr(C)]
+    struct CapHeader {
+        version: u32,
+        pid: i32,
+    }
+    #[repr(C)]
+    #[derive(Clone, Copy, Default)]
+    struct CapData {
+        effective: u32,
+        permitted: u32,
+        inheritable: u32,
+    }
+    const VERSION_3: u32 = 0x2008_0522;
+    const CAP_DAC_OVERRIDE: u32 = 1;
+    const CAP_DAC_READ_SEARCH: u32 = 2;
+    const MASK: u32 = (1 << CAP_DAC_OVERRIDE) | (1 << CAP_DAC_READ_SEARCH);
+
+    let mut header = CapHeader {
+        version: VERSION_3,
+        pid: 0,
+    };
+    let mut data = [CapData::default(); 2];
+    // SAFETY: `capget` fills `data` for the calling thread (`pid == 0`).
+    if unsafe { libc::syscall(libc::SYS_capget, &mut header, data.as_mut_ptr()) } != 0 {
+        return;
+    }
+    if data[0].effective & MASK == 0 && data[0].permitted & MASK == 0 {
+        return;
+    }
+    // SAFETY: dropping these two capabilities from the calling thread's
+    // bounding and active sets affects only this thread and children it spawns.
+    unsafe {
+        let _ = libc::prctl(
+            libc::PR_CAPBSET_DROP,
+            CAP_DAC_OVERRIDE as libc::c_ulong,
+            0,
+            0,
+            0,
+        );
+        let _ = libc::prctl(
+            libc::PR_CAPBSET_DROP,
+            CAP_DAC_READ_SEARCH as libc::c_ulong,
+            0,
+            0,
+            0,
+        );
+        data[0].effective &= !MASK;
+        data[0].permitted &= !MASK;
+        data[0].inheritable &= !MASK;
+        let _ = libc::syscall(libc::SYS_capset, &mut header, data.as_ptr());
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+pub fn drop_dac_override() {}
 
 /// The macOS sandbox profile both CLIs run under: every outbound connection
 /// is refused except to this machine itself. Name lookups go through a local
@@ -286,6 +351,7 @@ impl Sandbox {
     /// and normalised content, a directory's path ending in `/`. Used to
     /// compare what a command wrote.
     pub fn files(&self) -> Vec<(String, String)> {
+        drop_dac_override();
         let mut out = Vec::new();
         collect_files(&self.root, &self.root, &mut out);
         out.sort();
@@ -295,8 +361,27 @@ impl Sandbox {
     }
 }
 
+fn make_removable(dir: &Path) {
+    let Ok(meta) = fs::symlink_metadata(dir) else {
+        return;
+    };
+    if !meta.file_type().is_dir() {
+        return;
+    }
+    let mode = meta.permissions().mode() & 0o7777;
+    if mode & 0o700 != 0o700 {
+        let _ = fs::set_permissions(dir, fs::Permissions::from_mode(mode | 0o700));
+    }
+    if let Ok(entries) = fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            make_removable(&entry.path());
+        }
+    }
+}
+
 impl Drop for Sandbox {
     fn drop(&mut self) {
+        make_removable(&self.root);
         let _ = fs::remove_dir_all(&self.root);
     }
 }
@@ -361,6 +446,12 @@ pub struct Case {
     /// What plain files cannot express (links, modes, pipes), done after
     /// they are written. It is given the sandbox root.
     pub arrange: Option<fn(&Path)>,
+    /// Per-run `(placeholder, runtime_value)` pairs for inputs that vary
+    /// between runs (a fresh TLS authority PEM or a wall-clock-signed grant
+    /// token). Used only by the committed oracle to key and store answers
+    /// deterministically, and expanded back to `runtime_value` on read so
+    /// comparisons stay exact.
+    pub bindings: Vec<(String, String)>,
 }
 
 /// A case from its arguments.
@@ -421,6 +512,41 @@ impl Case {
         self
     }
 
+    pub fn bind(mut self, placeholder: &str, value: impl Into<String>) -> Self {
+        self.bindings.push((placeholder.to_string(), value.into()));
+        self
+    }
+
+    /// Replace the checkout's path and any per-run runtime bindings with their
+    /// symbolic placeholders, for oracle keys and stored answers.
+    pub fn normalise_case_text(&self, text: &str) -> String {
+        let repo = repo_root().to_string_lossy().into_owned();
+        let mut out = text.replace(&repo, "<REPO>");
+        let mut bindings: Vec<&(String, String)> = self.bindings.iter().collect();
+        bindings.sort_by(|a, b| b.1.len().cmp(&a.1.len()));
+        for (placeholder, value) in bindings {
+            if !value.is_empty() {
+                out = out.replace(value, placeholder);
+            }
+        }
+        out
+    }
+
+    /// The reverse of [`Self::normalise_case_text`]: expand committed oracle
+    /// placeholders back to this run's checkout path and runtime values.
+    pub fn expand_oracle_text(&self, text: &str) -> String {
+        let repo = repo_root().to_string_lossy().into_owned();
+        let mut out = text.replace("<REPO>", &repo);
+        let mut bindings: Vec<&(String, String)> = self.bindings.iter().collect();
+        bindings.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+        for (placeholder, value) in bindings {
+            if !placeholder.is_empty() {
+                out = out.replace(placeholder, value);
+            }
+        }
+        out
+    }
+
     /// The case as one line, for a failure report.
     pub fn label(&self) -> String {
         let env: Vec<String> = self
@@ -476,6 +602,95 @@ fn write_case_files(case: &Case, sandbox: &Sandbox) {
     sandbox.link_tools(&case.tools);
     if let Some(arrange) = case.arrange {
         arrange(&sandbox.root);
+    }
+}
+
+/// Deterministic description of the pre-run sandbox tree after `arrange` runs,
+/// used to key cases whose `arrange` callback creates symlinks, hard links,
+/// FIFOs, sparse files, or non-default modes.
+pub fn pre_run_snapshot(case: &Case) -> String {
+    drop_dac_override();
+    let sandbox = Sandbox::new();
+    write_case_files(case, &sandbox);
+    let mut entries: Vec<(String, String)> = Vec::new();
+    let mut inodes: HashMap<(u64, u64), String> = HashMap::new();
+    collect_pre_run(&sandbox, &sandbox.root, case, &mut inodes, &mut entries);
+    entries.sort();
+    entries
+        .into_iter()
+        .map(|(path, desc)| format!("{path}\t{desc}"))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn collect_pre_run(
+    sandbox: &Sandbox,
+    dir: &Path,
+    case: &Case,
+    inodes: &mut HashMap<(u64, u64), String>,
+    out: &mut Vec<(String, String)>,
+) {
+    let Ok(read) = fs::read_dir(dir) else {
+        return;
+    };
+    let mut paths: Vec<PathBuf> = read.flatten().map(|entry| entry.path()).collect();
+    paths.sort();
+    for path in paths {
+        let Ok(stat) = fs::symlink_metadata(&path) else {
+            continue;
+        };
+        let relative = path
+            .strip_prefix(&sandbox.root)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .into_owned();
+        let kind = stat.file_type();
+        if kind.is_symlink() {
+            let target = fs::read_link(&path)
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned();
+            let norm = case.normalise_case_text(&sandbox.normalise(&target));
+            out.push((relative, format!("symlink->{norm}")));
+            continue;
+        }
+        let mode = stat.permissions().mode() & 0o7777;
+        if kind.is_dir() {
+            out.push((format!("{relative}/"), format!("dir:{mode:o}")));
+            collect_pre_run(sandbox, &path, case, inodes, out);
+            continue;
+        }
+        if kind.is_fifo() {
+            out.push((relative, format!("fifo:{mode:o}")));
+            continue;
+        }
+        if !kind.is_file() {
+            out.push((relative, format!("other:{mode:o}")));
+            continue;
+        }
+        let dev_ino = (stat.dev(), stat.ino());
+        let link_tag = match inodes.get(&dev_ino) {
+            Some(first) => format!(":hardlink={first}"),
+            None => {
+                inodes.insert(dev_ino, relative.clone());
+                String::new()
+            }
+        };
+        let body_desc = if stat.len() > COMPARED_BYTES {
+            format!("len={}", stat.len())
+        } else if mode & 0o400 == 0 {
+            format!("unreadable:len={}", stat.len())
+        } else {
+            let bytes = fs::read(&path).unwrap_or_default();
+            let norm = match std::str::from_utf8(&bytes) {
+                Ok(text) => case
+                    .normalise_case_text(&sandbox.normalise(text))
+                    .into_bytes(),
+                Err(_) => bytes,
+            };
+            format!("sha256={}", hex::encode(Sha256::digest(&norm)))
+        };
+        out.push((relative, format!("file:{mode:o}:{body_desc}{link_tag}")));
     }
 }
 
@@ -674,6 +889,7 @@ fn said(stderr: thread::JoinHandle<Vec<u8>>, sandbox: &Sandbox) -> String {
 
 /// Run one CLI on one case in the given sandbox.
 pub fn run_in(cli: Cli, case: &Case, sandbox: &Sandbox) -> Outcome {
+    drop_dac_override();
     let _turn = take_turn();
     write_case_files(case, sandbox);
     let mut command = command_for(cli, case, sandbox);
@@ -768,7 +984,7 @@ pub fn describe_difference(case: &Case, typescript: &Outcome, rust: &Outcome) ->
 
 /// Run both CLIs on one case and answer what differs, or nothing.
 pub fn difference(case: &Case) -> Option<String> {
-    let typescript = run(Cli::TypeScript, case);
+    let typescript = oracle::typescript_outcome(case);
     let rust = run(Cli::Rust, case);
     describe_difference(case, &typescript, &rust)
 }

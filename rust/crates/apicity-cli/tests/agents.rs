@@ -17,6 +17,7 @@ use std::process::Command;
 use common::calls::{judge, run_call, Call};
 use common::crash::as_reported;
 use common::fake_op::{with_failing_op, with_op};
+use common::oracle::{typescript_call_transformed, uses_node};
 use common::server::{Answer, Server};
 use common::{
     assert_no_reports, both_forms, case, check_all, line, node, require_network_jail, Case, Cli,
@@ -40,9 +41,11 @@ fn quiet(cases: Vec<Case>) -> Vec<Call> {
 
 fn command_difference(call: &Call) -> Option<String> {
     let server = Server::start(call.respond.clone());
-    let mut typescript = run_call(Cli::TypeScript, call, &server);
+    let typescript = typescript_call_transformed("command", call, &server, |mut outcome| {
+        outcome.outcome = as_reported(&call.case, outcome.outcome);
+        outcome
+    });
     let rust = run_call(Cli::Rust, call, &server);
-    typescript.outcome = as_reported(&call.case, typescript.outcome);
     judge(&call.case, &typescript, &rust)
 }
 
@@ -68,12 +71,17 @@ fn with_claude(case: Case, script: &str) -> Case {
 #[test]
 fn both_clis_search_only_the_sandbox_for_helpers() {
     let sandbox = common::Sandbox::new();
+    let clis: &[Cli] = if uses_node() {
+        &[Cli::TypeScript, Cli::Rust]
+    } else {
+        &[Cli::Rust]
+    };
     for case in [
         line("doctor"),
         with_op(line("doctor"), "[]"),
         with_claude(line("setup claude"), ""),
     ] {
-        for cli in [Cli::TypeScript, Cli::Rust] {
+        for &cli in clis {
             let command = common::command_for(cli, &case, &sandbox);
             let path = command
                 .get_envs()
@@ -438,12 +446,14 @@ fn one_password_cases() -> Vec<Case> {
 /// used`, keeping the row so the list keeps its shape.
 fn doctor_difference(call: &Call) -> Option<String> {
     let server = Server::start(call.respond.clone());
-    let mut typescript = run_call(Cli::TypeScript, call, &server);
+    let typescript = typescript_call_transformed("doctor", call, &server, |mut outcome| {
+        outcome.outcome.stdout = outcome
+            .outcome
+            .stdout
+            .replacen(&node_version(), "not used", 1);
+        outcome
+    });
     let rust = run_call(Cli::Rust, call, &server);
-    typescript.outcome.stdout = typescript
-        .outcome
-        .stdout
-        .replacen(&node_version(), "not used", 1);
     judge(&call.case, &typescript, &rust)
 }
 

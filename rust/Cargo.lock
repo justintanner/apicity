@@ -159,8 +159,11 @@ dependencies = [
  "apicity-core",
  "apicity-cost",
  "apicity-node",
+ "flate2",
  "getrandom 0.2.17",
  "hex",
+ "libc",
+ "serde",
  "serde_json",
 ]
 

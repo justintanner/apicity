@@ -8,11 +8,20 @@
 mod common;
 
 use std::fs;
-use std::io::{BufRead, BufReader};
-use std::process::{Child, Command, Stdio};
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::process::Command;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use std::thread;
 
+use common::oracle::{typescript_outcome, typescript_outcome_transformed};
 use common::shapes::stable;
-use common::{line, node, repo_root, require_network_jail, run, Case, Cli, Outcome, Sandbox};
+use common::{line, require_network_jail, run, run_in, Case, Cli, Outcome, Sandbox};
+use ureq::rustls::crypto::ring;
+use ureq::rustls::pki_types::pem::PemObject;
+use ureq::rustls::pki_types::{CertificateDer, PrivateKeyDer};
+use ureq::rustls::{ServerConfig, ServerConnection, StreamOwned};
 
 #[test]
 fn the_jail_checks_every_interface_in_its_own_namespace() {
@@ -55,9 +64,11 @@ openssl x509 -req -in server.csr -CA authority.pem -CAkey authority.key -CAcreat
   -days 2 -extfile openssl.cnf -extensions server -out server.pem
 "#;
 
+const PNG: &[u8] = b"\x89PNG\r\n\x1a\n";
+
 struct HttpsServer {
-    child: Child,
-    port: String,
+    port: u16,
+    stopped: Arc<AtomicBool>,
     /// The certificate of the authority, as a file holds it.
     authority: String,
     _folder: Sandbox,
@@ -79,45 +90,112 @@ fn make_certificates(folder: &Sandbox) {
     );
 }
 
+fn serve_https_connection(socket: TcpStream, config: Arc<ServerConfig>) {
+    let Ok(tls) = ServerConnection::new(config) else {
+        return;
+    };
+    let mut stream = StreamOwned::new(tls, socket);
+    let mut buf = Vec::new();
+    let mut chunk = [0u8; 4096];
+    let header_end = loop {
+        match stream.read(&mut chunk) {
+            Ok(0) | Err(_) => return,
+            Ok(n) => {
+                buf.extend_from_slice(&chunk[..n]);
+                if let Some(pos) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                    break pos;
+                }
+            }
+        }
+    };
+    let head = String::from_utf8_lossy(&buf[..header_end]);
+    let mut lines = head.lines();
+    let Some(first) = lines.next() else {
+        return;
+    };
+    let url = first.split(' ').nth(1).unwrap_or("/");
+    let host = lines
+        .find_map(|line| {
+            let (name, value) = line.split_once(':')?;
+            name.eq_ignore_ascii_case("host").then(|| value.trim())
+        })
+        .unwrap_or("localhost");
+    let is_image = url.starts_with("/media/");
+    let (content_type, body): (&str, Vec<u8>) = if is_image {
+        ("image/png", PNG.to_vec())
+    } else {
+        let link = format!("https://{host}/media/a.png");
+        let payload = serde_json::json!({ "path": url, "url": link }).to_string();
+        ("application/json", payload.into_bytes())
+    };
+    let response = format!(
+        "HTTP/1.1 200 OK\r\ncontent-type: {content_type}\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+        body.len()
+    );
+    let _ = stream.write_all(response.as_bytes());
+    let _ = stream.write_all(&body);
+    let _ = stream.flush();
+}
+
 impl HttpsServer {
     fn start() -> Self {
         let folder = Sandbox::new();
         make_certificates(&folder);
-        let script = repo_root().join("rust/crates/apicity-cli/tests/common/https_server.mjs");
-        let mut child = Command::new(node())
-            .arg(script)
-            .env_clear()
-            .current_dir(folder.work())
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .spawn()
-            .expect("node must start");
-        let mut port = String::new();
-        let stdout = child.stdout.take().expect("stdout is piped");
-        BufReader::new(stdout)
-            .read_line(&mut port)
-            .expect("the server prints its port");
-        let authority = fs::read_to_string(folder.work().join("authority.pem"));
+        let certs: Vec<CertificateDer<'static>> =
+            CertificateDer::pem_file_iter(folder.work().join("server.pem"))
+                .expect("openssl wrote server.pem")
+                .map(|cert| cert.expect("valid PEM certificate"))
+                .collect();
+        let key = PrivateKeyDer::from_pem_file(folder.work().join("server.key"))
+            .expect("openssl wrote server.key");
+        #[allow(deprecated)] // As in `apicity-cli/src/trust.rs`.
+        let provider = ring::default_provider();
+        let config = Arc::new(
+            ServerConfig::builder_with_provider(provider.into())
+                .with_safe_default_protocol_versions()
+                .expect("versions ring speaks")
+                .with_no_client_auth()
+                .with_single_cert(certs, key)
+                .expect("valid certificate and key"),
+        );
+        let listener = TcpListener::bind("127.0.0.1:0").expect("a loopback port must be free");
+        let port = listener.local_addr().expect("a bound address").port();
+        let stopped = Arc::new(AtomicBool::new(false));
+        let stop = stopped.clone();
+        thread::spawn(move || {
+            for stream in listener.incoming().flatten() {
+                if stop.load(Ordering::SeqCst) {
+                    return;
+                }
+                let config = config.clone();
+                thread::spawn(move || serve_https_connection(stream, config));
+            }
+        });
+        let authority =
+            fs::read_to_string(folder.work().join("authority.pem")).expect("openssl wrote it");
         Self {
-            child,
-            port: port.trim().to_string(),
-            authority: authority.expect("openssl wrote it"),
+            port,
+            stopped,
+            authority,
             _folder: folder,
         }
     }
 
+    fn origin(&self) -> String {
+        format!("https://localhost:{}", self.port)
+    }
+
     fn call(&self) -> Case {
-        let base = format!("https://localhost:{}", self.port);
-        line("openai v1.models --method GET --base-url")
-            .arg(&base)
+        line("openai v1.models --method GET --base-url {server}")
             .env("OPENAI_API_KEY", "sk-test")
+            .bind("{authority}", self.authority.clone())
     }
 }
 
 impl Drop for HttpsServer {
     fn drop(&mut self) {
-        let _ = self.child.kill();
-        let _ = self.child.wait();
+        self.stopped.store(true, Ordering::SeqCst);
+        let _ = TcpStream::connect(("127.0.0.1", self.port));
     }
 }
 
@@ -136,8 +214,14 @@ fn without_reason(stderr: &str) -> String {
     stderr.lines().map(shorten).collect::<Vec<_>>().join("\n")
 }
 
-fn assert_both(case: &Case, is_trusted: bool, what: &str) {
-    let (typescript, rust) = (run(Cli::TypeScript, case), run(Cli::Rust, case));
+fn assert_both(server: &HttpsServer, case: &Case, is_trusted: bool, what: &str) {
+    let origin = server.origin();
+    let typescript = typescript_outcome_transformed("https", case, Some(&origin), |mut outcome| {
+        outcome.stdout = stable(&outcome.stdout);
+        outcome
+    });
+    let sandbox = Sandbox::with_server(&origin);
+    let rust = run_in(Cli::Rust, case, &sandbox);
     assert_eq!(
         is_answered(&typescript),
         is_trusted,
@@ -173,20 +257,28 @@ fn an_extra_certificate_authority_is_trusted_the_same() {
     ];
     for (what, content, is_trusted) in files {
         let case = server.call().env("NODE_EXTRA_CA_CERTS", "extra.pem");
-        assert_both(&case.file("work/extra.pem", &content), is_trusted, what);
+        assert_both(
+            &server,
+            &case.file("work/extra.pem", &content),
+            is_trusted,
+            what,
+        );
     }
-    assert_both(&server.call(), false, "no variable");
+    assert_both(&server, &server.call(), false, "no variable");
     assert_both(
+        &server,
         &server.call().env("NODE_EXTRA_CA_CERTS", ""),
         false,
         "an empty variable",
     );
     assert_both(
+        &server,
         &server.call().env("NODE_EXTRA_CA_CERTS", "none.pem"),
         false,
         "no such file",
     );
     assert_both(
+        &server,
         &server.call().env("NODE_EXTRA_CA_CERTS", "."),
         false,
         "a folder",
@@ -205,6 +297,6 @@ fn the_file_is_left_alone_until_it_is_needed() {
             .env("NODE_EXTRA_CA_CERTS", "none.pem");
         let rust = run(Cli::Rust, &case);
         assert!(!rust.stderr.contains("extra certs"), "{}", rust.stderr);
-        assert_eq!(rust.stderr, run(Cli::TypeScript, &case).stderr);
+        assert_eq!(rust.stderr, typescript_outcome(&case).stderr);
     }
 }

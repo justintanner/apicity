@@ -5,8 +5,8 @@
 
 mod common;
 
-use common::oracle::run_typescript_batch;
-use common::{both_forms, case, check_all, describe_difference, line, run, Case, Cli};
+use common::oracle::{run_typescript_batch, typescript_outcome};
+use common::{both_forms, case, check_all, describe_difference, line, Case};
 
 #[test]
 fn a_batch_answers_as_separate_processes_do() {
@@ -40,7 +40,7 @@ fn a_batch_answers_as_separate_processes_do() {
     let batched = run_typescript_batch(&cases);
     let pairs: Vec<_> = cases.iter().zip(&batched).collect();
     let reports = check_all(&pairs, |(case, answer)| {
-        describe_difference(case, &run(Cli::TypeScript, case), answer)
+        describe_difference(case, &typescript_outcome(case), answer)
     });
     assert!(
         reports.is_empty(),

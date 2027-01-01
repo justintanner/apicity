@@ -5,8 +5,6 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -15,13 +13,16 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::thread;
 
-use common::oracle::{typescript_outcome, typescript_outcome_transformed};
+use crate::common;
+use common::oracle::Oracle;
 use common::shapes::stable;
 use common::{line, require_network_jail, run, run_in, Case, Cli, Outcome, Sandbox};
 use ureq::rustls::crypto::ring;
 use ureq::rustls::pki_types::pem::PemObject;
 use ureq::rustls::pki_types::{CertificateDer, PrivateKeyDer};
 use ureq::rustls::{ServerConfig, ServerConnection, StreamOwned};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 #[test]
 fn the_jail_checks_every_interface_in_its_own_namespace() {
@@ -216,10 +217,11 @@ fn without_reason(stderr: &str) -> String {
 
 fn assert_both(server: &HttpsServer, case: &Case, is_trusted: bool, what: &str) {
     let origin = server.origin();
-    let typescript = typescript_outcome_transformed("https", case, Some(&origin), |mut outcome| {
-        outcome.stdout = stable(&outcome.stdout);
-        outcome
-    });
+    let typescript =
+        ORACLE.typescript_outcome_transformed("https", case, Some(&origin), |mut outcome| {
+            outcome.stdout = stable(&outcome.stdout);
+            outcome
+        });
     let sandbox = Sandbox::with_server(&origin);
     let rust = run_in(Cli::Rust, case, &sandbox);
     assert_eq!(
@@ -297,6 +299,6 @@ fn the_file_is_left_alone_until_it_is_needed() {
             .env("NODE_EXTRA_CA_CERTS", "none.pem");
         let rust = run(Cli::Rust, &case);
         assert!(!rust.stderr.contains("extra certs"), "{}", rust.stderr);
-        assert_eq!(rust.stderr, typescript_outcome(&case).stderr);
+        assert_eq!(rust.stderr, ORACLE.typescript_outcome(&case).stderr);
     }
 }

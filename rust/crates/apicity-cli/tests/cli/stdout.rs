@@ -4,8 +4,6 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 use std::io::Read;
 use std::os::fd::OwnedFd;
@@ -15,8 +13,11 @@ use std::process::{Command, Output, Stdio};
 use std::thread;
 use std::time::Duration;
 
-use common::oracle::typescript_full_disk;
+use crate::common;
+use common::oracle::Oracle;
 use common::{command_for, line, run, take_turn, Cli, Outcome, Sandbox};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// Some hundred kilobytes: more than any pipe holds.
 const LONG: &str = "commands --json";
@@ -62,7 +63,7 @@ fn on_a_full_disk(cli: Cli, args: &str, blocks: u32) -> (Output, usize) {
 /// going through the committed oracle by default.
 fn typescript_on_full_disk_code(args: &str, blocks: u32) -> Option<i32> {
     let case = line(args);
-    let outcome = typescript_full_disk(&case, blocks, || {
+    let outcome = ORACLE.typescript_full_disk(&case, blocks, || {
         let (output, _) = on_a_full_disk(Cli::TypeScript, args, blocks);
         Outcome {
             stdout: String::new(),

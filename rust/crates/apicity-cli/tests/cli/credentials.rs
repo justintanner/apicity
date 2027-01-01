@@ -5,23 +5,23 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::slice::from_ref;
 
-use common::calls::{assert_same_calls, judge, run_call, to_server, Call};
+use crate::common;
+use common::calls::{judge, run_call, to_server, Call};
 use common::fake_op::{with_failing_op, with_op};
-use common::oracle::typescript_call;
+use common::oracle::Oracle;
 use common::server::{Answer, Server};
-use common::sweep::assert_same_sweep;
 use common::vectors::{
     calls_from, can_stream, command_with_key, first_of_each_provider, stream_answer, with_stream,
+    Vector,
 };
 use common::{case, line, Case, Cli};
-use serde_json::Value;
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// A provider key no provider ever issued.
 const FAKE: &str = "test-key";
@@ -49,7 +49,7 @@ fn a_literal_is_found_the_same() {
             .arg("--env-file")
             .arg("keys.env")
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a literal credential",
         answered(vec![
             openai(),
@@ -107,7 +107,7 @@ fn an_env_file_that_cannot_be_read_ends_the_same() {
         let path = root.join("home/.config/apicity/.env");
         fs::set_permissions(path, fs::Permissions::from_mode(0o000)).expect("a settable mode");
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "an unreadable env file",
         answered(vec![
             openai().arg("--env-file").arg("missing"),
@@ -140,7 +140,7 @@ fn a_reference_is_resolved_the_same() {
     let process = || openai().env("OPENAI_API_KEY", REFERENCE);
     let s3 = "S3_ACCESS_KEY_ID=op://v/s3/id\nS3_SECRET_ACCESS_KEY=op://v/s3/secret\n\
               S3_REGION=op://v/s3/region\nS3_ENDPOINT={server}\nOTHER=op://v/other/x\n";
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "an op:// reference",
         answered(vec![
             with_op(process(), ITEMS),
@@ -186,7 +186,7 @@ fn a_reference_is_resolved_the_same() {
         .collect(),
     );
     // The key itself, where only the header carries it.
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "the resolved key",
         answered(vec![with_op(process(), ITEMS)]),
     );
@@ -206,7 +206,7 @@ fn the_vault_convention_fills_the_same() {
             .env("APICITY_OP_VAULT", "Env")
             .env("APICITY_OP_SERVICE_TOKEN", "ops_env")
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "the vault convention",
         answered(vec![
             with_op(vault(), ITEMS),
@@ -269,7 +269,7 @@ fn every_form_of_the_token_reads_the_same() {
             ITEMS,
         )
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a form of the token",
         answered(
             [
@@ -348,7 +348,7 @@ fn a_failing_op_is_reported_the_same() {
     };
     cases.push(with_op(vault(), ITEMS).arrange(unusable));
     cases.push(with_op(reference(), ITEMS).arrange(unusable));
-    assert_same_calls("a failing op", answered(cases));
+    ORACLE.assert_same_calls("a failing op", answered(cases));
 }
 
 /// A key of two lines, which no header can carry.
@@ -362,7 +362,7 @@ fn a_key_that_fits_no_header_is_refused_the_same() {
         with_failing_op(case, ITEMS, "inject", script)
     };
     let cases = [vault, reference].map(two_lines);
-    assert_same_calls("a key of two lines", answered(cases.to_vec()));
+    ORACLE.assert_same_calls("a key of two lines", answered(cases.to_vec()));
 }
 
 /// An answer that is no JSON. The error about it quotes it.
@@ -379,7 +379,7 @@ fn a_key_in_an_answer_that_is_no_json_is_not_printed() {
         .env("WAVESPEED_API_KEY", FAKE);
     let call = Call::new(case, no_json());
     let server = Server::start(call.respond.clone());
-    let mut typescript = typescript_call(&call, &server);
+    let mut typescript = ORACLE.typescript_call(&call, &server);
     let rust = run_call(Cli::Rust, &call, &server);
     let said = &typescript.outcome.stderr;
     assert!(said.contains(FAKE), "{said}");
@@ -408,12 +408,12 @@ fn a_key_that_is_sent_back_is_hidden_the_same() {
         // See `a_key_in_an_answer_that_is_no_json_is_not_printed`.
         .filter(|call| call.case.args[0] != "wavespeed");
     let whole = answers.iter().flat_map(first_calls).chain(quoted);
-    let asking = |vector: &Value| command_with_key(&with_stream(vector));
+    let asking = |vector: &Vector| command_with_key(&with_stream(vector));
     let streams = calls_from("min", &[stream_answer(events)], asking);
     let calls = whole
         .chain(streams.into_iter().filter(can_stream))
         .collect();
-    assert_same_sweep("a key that is sent back", calls);
+    ORACLE.assert_same_sweep("a key that is sent back", calls);
 }
 
 /// Quo's package also hides the phone numbers of the request.
@@ -447,5 +447,5 @@ fn phone_numbers_that_are_sent_back_are_hidden_the_same() {
             .clone()
             .map(|answer| Call::new(case.clone(), answer))
     });
-    assert_same_calls("numbers that are sent back", calls.collect());
+    ORACLE.assert_same_calls("numbers that are sent back", calls.collect());
 }

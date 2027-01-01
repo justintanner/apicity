@@ -7,15 +7,15 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::sync::Arc;
 use std::thread;
 
-use common::calls::{assert_same_calls, to_server, Call};
+use crate::common;
+use common::calls::{to_server, Call};
+use common::oracle::Oracle;
 use common::server::{Answer, Server};
 use common::tokens::{
     changed, grant, grant_payload, marker_name, now_seconds, otp, otp_payload, signed_grant,
@@ -23,6 +23,8 @@ use common::tokens::{
 };
 use common::{case, run_in, Case, Cli, Sandbox};
 use serde_json::{json, Value};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 const SECRET_FILE: &str = "work/secret.txt";
 const LEDGER: &str = "home/.config/apicity/paygate-consumed";
@@ -116,7 +118,7 @@ fn arming_the_gate_is_the_same() {
             .file(SECRET_FILE, content)
             .env("APICITY_PAYGATE_SECRET_FILE", "secret.txt")
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "arming the gate",
         for_every_target(|target| {
             let token = otp(&payload(target));
@@ -148,7 +150,7 @@ fn arming_the_gate_is_the_same() {
 
 #[test]
 fn a_good_password_is_spent_the_same() {
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a good password",
         for_every_target(|target| {
             let token = otp(&payload(target));
@@ -194,12 +196,12 @@ fn a_failed_call_spends_the_password_the_same() {
             ]
         })
         .collect();
-    assert_same_calls("a failed call", calls);
+    ORACLE.assert_same_calls("a failed call", calls);
 }
 
 #[test]
 fn a_bad_password_is_refused_the_same() {
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a bad password",
         for_every_target(|target| {
             let good = payload(target);
@@ -294,7 +296,7 @@ fn a_password_is_bound_to_its_request_the_same() {
             canonical,
         )
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a password bound to its request",
         answered(vec![
             with_otp(
@@ -350,7 +352,7 @@ fn lock_ledger(root: &Path) {
 #[test]
 fn the_ledger_behaves_the_same() {
     const JTI: &str = "0123456789abcdef0123456789abcdef";
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "the ledger",
         for_every_target(|target| {
             let token = otp(&payload(target));
@@ -381,7 +383,7 @@ fn the_ledger_behaves_the_same() {
 #[test]
 fn a_grant_stands_in_for_a_password_the_same() {
     let now = now_seconds();
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a grant",
         for_every_target(|target| {
             let good = grant_payload(target.provider, now);
@@ -425,7 +427,7 @@ fn hide_grant(root: &Path) {
 #[test]
 fn a_bad_grant_is_refused_the_same() {
     let now = now_seconds();
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a bad grant",
         for_every_target(|target| {
             let good = grant_payload(target.provider, now);
@@ -546,7 +548,7 @@ fn a_bad_grant_is_refused_the_same() {
 fn a_password_for_a_free_call_is_treated_the_same() {
     let models =
         || to_server(case(&["openai", "v1.models", "--method", "GET"])).env("OPENAI_API_KEY", "k");
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "a free call",
         answered(vec![
             models().arg("--otp").arg("x.y"),

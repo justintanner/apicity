@@ -5,9 +5,11 @@
 
 #![cfg(unix)]
 
-mod common;
+use crate::common;
+use common::oracle::Oracle;
+use common::{both_forms, case, line, Case};
 
-use common::{assert_same, both_forms, case, line, Case};
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 #[test]
 fn usage_help_and_version_print_the_same() {
@@ -33,7 +35,7 @@ fn usage_help_and_version_print_the_same() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same("usage, help and version", both_forms(cases));
+    ORACLE.assert_same("usage, help and version", both_forms(cases));
 }
 
 #[test]
@@ -45,7 +47,7 @@ fn the_help_topics_read_the_same_whatever_is_configured() {
         line("help environment").env("APICITY_ENV_FILE", "{sandbox}/home/none.env"),
         line("help agents").env("CLAUDE_PROJECT_DIR", "{sandbox}/work"),
     ];
-    assert_same("help topics with an environment", both_forms(cases));
+    ORACLE.assert_same("help topics with an environment", both_forms(cases));
 }
 
 #[test]
@@ -68,7 +70,7 @@ fn unknown_words_fail_the_same() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same("unknown commands and topics", both_forms(cases));
+    ORACLE.assert_same("unknown commands and topics", both_forms(cases));
 }
 
 #[test]
@@ -102,7 +104,7 @@ fn a_flag_without_its_value_fails_the_same() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same("a flag without its value", both_forms(cases));
+    ORACLE.assert_same("a flag without its value", both_forms(cases));
 }
 
 #[test]
@@ -132,7 +134,7 @@ fn the_global_flag_table_reads_the_line_the_same() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same("global flags on discovery commands", both_forms(cases));
+    ORACLE.assert_same("global flags on discovery commands", both_forms(cases));
 }
 
 #[test]
@@ -155,7 +157,7 @@ fn capture_har_is_refused_off_the_endpoint_form() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same("--capture-har off the endpoint form", both_forms(cases));
+    ORACLE.assert_same("--capture-har off the endpoint form", both_forms(cases));
 }
 
 #[test]
@@ -179,7 +181,7 @@ fn describe_and_frontier_usage_errors_are_the_same() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same("describe and frontier usage errors", both_forms(cases));
+    ORACLE.assert_same("describe and frontier usage errors", both_forms(cases));
 }
 
 #[test]
@@ -210,5 +212,5 @@ fn words_a_javascript_object_already_has_are_read_the_same() {
             "propertyIsEnumerable",
         ]),
     ];
-    assert_same("inherited property names as words", both_forms(cases));
+    ORACLE.assert_same("inherited property names as words", both_forms(cases));
 }

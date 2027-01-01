@@ -7,13 +7,14 @@
 
 #![cfg(unix)]
 
-mod common;
-
+use crate::common;
 use apicity_core::EndpointSpec;
 use common::dice::Dice;
-use common::oracle::assert_same_batched;
+use common::oracle::Oracle;
 use common::vectors::with_credentials;
 use common::{require_network_jail, Case};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// Words every JavaScript object seems to have a member for, and text that
 /// is hard to split, quote or print.
@@ -159,7 +160,7 @@ fn commands_with_random_words_answer_the_same() {
             ..Case::default()
         });
     }
-    assert_same_batched("random commands", cases);
+    ORACLE.assert_same_batched("random commands", cases);
 }
 
 /// One endpoint of each kind of call shape, whose package checks nothing
@@ -358,5 +359,5 @@ fn calls_with_random_words_answer_the_same() {
             case
         });
     }
-    assert_same_batched("random calls", cases);
+    ORACLE.assert_same_batched("random calls", cases);
 }

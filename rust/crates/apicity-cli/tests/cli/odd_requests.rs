@@ -5,13 +5,15 @@
 
 #![cfg(unix)]
 
-mod common;
-
+use crate::common;
 use common::dice::Dice;
 use common::mutations::{places, with_stand_in};
-use common::sweep::{assert_same_sweep, Swept};
+use common::oracle::Oracle;
+use common::sweep::Swept;
 use common::vectors::{calls_named, ordinary_answer};
 use serde_json::{json, Value};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// How often each endpoint is called.
 const ROUNDS: usize = 2;
@@ -171,5 +173,5 @@ fn a_request_with_several_odd_values_does_the_same() {
         .flat_map(|_| calls_named("full", &[ordinary_answer()]))
         .filter_map(|call| made_odd(call, &mut dice, &values))
         .collect();
-    assert_same_sweep("odd requests", calls);
+    ORACLE.assert_same_sweep("odd requests", calls);
 }

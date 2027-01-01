@@ -1,11 +1,11 @@
-//! The differential test harness: run the TypeScript CLI and the Rust CLI
-//! with the same arguments, environment and stdin, and compare what each
-//! printed and how it exited.
+//! Compare each real Rust CLI process with the TypeScript CLI's answer for
+//! the same arguments, environment and stdin. By default the answers come
+//! from the committed files. See [`oracle`] for the live Node modes.
 //!
 //! Nothing is mocked. The TypeScript CLI is the built
 //! `packages/cli/dist/src/bin.js` under Node; the Rust CLI is the binary
-//! cargo built for this test run. A missing Node or a missing build is a
-//! loud failure, never a skip.
+//! cargo built for this test run. A missing Node or a missing build in a
+//! live mode is a loud failure, never a skip.
 //!
 //! Every run gets a sandbox of its own: an empty `HOME`, an empty working
 //! directory and an empty `TMPDIR`. The environment is cleared. Only the
@@ -49,7 +49,7 @@ use std::os::unix::fs::{symlink, FileTypeExt, MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Condvar, Mutex, OnceLock};
+use std::sync::{Condvar, LazyLock, Mutex, OnceLock};
 use std::thread;
 
 use sha2::{Digest, Sha256};
@@ -235,10 +235,13 @@ pub enum Cli {
 
 /// The repository root, three levels above this crate.
 pub fn repo_root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../..")
-        .canonicalize()
-        .expect("the repository root must exist")
+    static ROOT: LazyLock<PathBuf> = LazyLock::new(|| {
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../..")
+            .canonicalize()
+            .expect("the repository root must exist")
+    });
+    ROOT.clone()
 }
 
 /// The built TypeScript CLI. Its absence fails the test that asked.
@@ -285,17 +288,25 @@ static SANDBOX_COUNTER: AtomicUsize = AtomicUsize::new(0);
 
 impl Sandbox {
     pub fn new() -> Self {
-        let base = std::env::temp_dir()
-            .canonicalize()
-            .expect("the temporary directory must exist");
-        let root = base.join(format!(
-            "apicity-cli-test-{}-{}",
-            std::process::id(),
-            SANDBOX_COUNTER.fetch_add(1, Ordering::SeqCst)
-        ));
-        let _ = fs::remove_dir_all(&root);
+        static BASE: LazyLock<PathBuf> = LazyLock::new(|| {
+            std::env::temp_dir()
+                .canonicalize()
+                .expect("the temporary directory must exist")
+        });
+        let root = loop {
+            let path = BASE.join(format!(
+                "apicity-cli-test-{}-{}",
+                std::process::id(),
+                SANDBOX_COUNTER.fetch_add(1, Ordering::Relaxed)
+            ));
+            match fs::create_dir(&path) {
+                Ok(()) => break path,
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                Err(error) => panic!("cannot create {}: {error}", path.display()),
+            }
+        };
         for name in ["bin", "home", "work", "tmp"] {
-            fs::create_dir_all(root.join(name)).expect("a sandbox directory must be creatable");
+            fs::create_dir(root.join(name)).expect("a sandbox directory must be creatable");
         }
         Self { root, server: None }
     }
@@ -392,8 +403,11 @@ fn make_removable(dir: &Path) {
 
 impl Drop for Sandbox {
     fn drop(&mut self) {
-        make_removable(&self.root);
-        let _ = fs::remove_dir_all(&self.root);
+        // Only permission fixtures need a second walk to repair directory modes.
+        if fs::remove_dir_all(&self.root).is_err() {
+            make_removable(&self.root);
+            let _ = fs::remove_dir_all(&self.root);
+        }
     }
 }
 
@@ -852,14 +866,17 @@ fn read_some(fd: &OwnedFd, out: &mut Vec<u8>) -> bool {
 fn drain_pty(master: &OwnedFd, child: &mut std::process::Child) -> Vec<u8> {
     let mut out = Vec::new();
     loop {
-        if wait_readable(master, 10) {
+        if wait_readable(master, 1) {
             if !read_some(master, &mut out) {
                 break;
             }
             continue;
         }
         let exited = matches!(child.try_wait(), Ok(Some(_)));
-        if exited && !wait_readable(master, 40) {
+        // A final nonblocking poll covers a write between the first poll
+        // and try_wait. The slave is still open, so the bytes cannot be
+        // discarded and after exit the CLI cannot write any more.
+        if exited && !wait_readable(master, 0) {
             break;
         }
     }
@@ -891,13 +908,6 @@ impl Drop for Turn {
     }
 }
 
-/// What a CLI wrote to its standard error.
-fn said(stderr: thread::JoinHandle<Vec<u8>>, sandbox: &Sandbox) -> String {
-    let bytes = stderr.join().unwrap_or_default();
-    let text = String::from_utf8_lossy(&bytes);
-    sandbox.normalise(&shapes::without_node_notes(&text))
-}
-
 /// Run one CLI on one case in the given sandbox.
 pub fn run_in(cli: Cli, case: &Case, sandbox: &Sandbox) -> Outcome {
     drop_dac_override();
@@ -910,31 +920,34 @@ pub fn run_in(cli: Cli, case: &Case, sandbox: &Sandbox) -> Outcome {
         Stdio::null()
     });
     command.stderr(Stdio::piped());
-    if !case.tty {
+    let (stdout, stderr, status) = if case.tty {
+        let (master, slave) = open_pty();
+        // Command holds the slave until after the final drain.
+        command.stdout(Stdio::from(slave));
+        let mut child = command.spawn().expect("the CLI must start");
+        feed_stdin(&mut child, case.stdin.clone());
+        let stderr = read_all(child.stderr.take().expect("stderr is piped"));
+        let stdout = drain_pty(&master, &mut child);
+        let status = child.wait().expect("the CLI must be waitable");
+        (
+            stdout,
+            stderr.join().expect("stderr reader must finish"),
+            status,
+        )
+    } else {
         command.stdout(Stdio::piped());
         let mut child = command.spawn().expect("the CLI must start");
         feed_stdin(&mut child, case.stdin.clone());
-        let stdout = read_all(child.stdout.take().expect("stdout is piped"));
-        let stderr = read_all(child.stderr.take().expect("stderr is piped"));
-        let status = child.wait().expect("the CLI must be waitable");
-        return Outcome {
-            stdout: sandbox.normalise(&String::from_utf8_lossy(&stdout.join().unwrap_or_default())),
-            stderr: said(stderr, sandbox),
-            code: status.code().unwrap_or(-1),
-        };
-    }
-    let (master, slave) = open_pty();
-    let child_end = slave.try_clone().expect("a descriptor must be clonable");
-    command.stdout(Stdio::from(child_end));
-    let mut child = command.spawn().expect("the CLI must start");
-    feed_stdin(&mut child, case.stdin.clone());
-    let stderr = read_all(child.stderr.take().expect("stderr is piped"));
-    let stdout = drain_pty(&master, &mut child);
-    let status = child.wait().expect("the CLI must be waitable");
-    drop(slave);
+        // The standard library drains both pipes concurrently without
+        // starting a pair of reader threads per case on Unix.
+        let output = child.wait_with_output().expect("the CLI must be waitable");
+        (output.stdout, output.stderr, output.status)
+    };
     Outcome {
         stdout: sandbox.normalise(&String::from_utf8_lossy(&stdout)),
-        stderr: said(stderr, sandbox),
+        stderr: sandbox.normalise(&shapes::without_node_notes(&String::from_utf8_lossy(
+            &stderr,
+        ))),
         code: status.code().unwrap_or(-1),
     }
 }
@@ -993,26 +1006,20 @@ pub fn describe_difference(case: &Case, typescript: &Outcome, rust: &Outcome) ->
     Some(report)
 }
 
-/// Run both CLIs on one case and answer what differs, or nothing.
-pub fn difference(case: &Case) -> Option<String> {
-    let typescript = oracle::typescript_outcome(case);
-    let rust = run(Cli::Rust, case);
-    describe_difference(case, &typescript, &rust)
-}
-
 /// How many processes of the two CLIs run at once when this variable holds a
 /// number. Without it: one for each processor.
 const WORKERS_VARIABLE: &str = "APICITY_TEST_WORKERS";
 
 /// How many cases run at once.
 pub fn workers() -> usize {
-    match std::env::var(WORKERS_VARIABLE) {
+    static WORKERS: LazyLock<usize> = LazyLock::new(|| match std::env::var(WORKERS_VARIABLE) {
         Ok(text) => text
             .parse::<NonZeroUsize>()
             .expect("a number of test workers")
             .get(),
         Err(_) => thread::available_parallelism().map_or(4, NonZeroUsize::get),
-    }
+    });
+    *WORKERS
 }
 
 /// Apply `check` to every item on a pool of threads and collect what it
@@ -1072,11 +1079,20 @@ pub fn assert_no_reports(what: &str, count: usize, reports: Vec<String>) {
     );
 }
 
-/// Both CLIs must print the same and exit the same for every case.
-pub fn assert_same(what: &str, cases: Vec<Case>) {
-    assert!(!cases.is_empty(), "{what}: no cases");
-    let reports = check_all(&cases, difference);
-    assert_no_reports(what, cases.len(), reports);
+impl oracle::Oracle {
+    /// Run both CLIs on one case and answer what differs, or nothing.
+    pub fn difference(&self, case: &Case) -> Option<String> {
+        let typescript = self.typescript_outcome(case);
+        let rust = run(Cli::Rust, case);
+        describe_difference(case, &typescript, &rust)
+    }
+
+    /// Both CLIs must print the same and exit the same for every case.
+    pub fn assert_same(&self, what: &str, cases: Vec<Case>) {
+        assert!(!cases.is_empty(), "{what}: no cases");
+        let reports = check_all(&cases, |case| self.difference(case));
+        assert_no_reports(what, cases.len(), reports);
+    }
 }
 
 /// Every case twice: with stdout a pipe and with stdout a terminal.

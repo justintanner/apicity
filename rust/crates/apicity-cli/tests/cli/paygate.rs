@@ -592,12 +592,13 @@ fn a_recorded_use_names_the_end_of_the_grant() {
         true => vec!["-r".to_string(), end],
         false => vec!["-d".to_string(), format!("@{end}")],
     };
-    let expected = std::process::Command::new("/bin/date")
-        .arg("-u")
-        .args(when)
-        .arg("+%Y-%m-%dT%H:%M:%S.000Z")
-        .output()
-        .expect("date answers");
+    let expected = common::output(
+        std::process::Command::new("/bin/date")
+            .arg("-u")
+            .args(when)
+            .arg("+%Y-%m-%dT%H:%M:%S.000Z"),
+    )
+    .expect("date answers");
     assert_eq!(
         record["expires"],
         String::from_utf8_lossy(&expected.stdout).trim()

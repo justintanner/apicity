@@ -77,13 +77,14 @@ struct HttpsServer {
 
 fn make_certificates(folder: &Sandbox) {
     folder.link_tools(&["/bin/cat", "/usr/bin/openssl"]);
-    let output = Command::new("/bin/sh")
-        .args(["-c", MAKE_CERTIFICATES])
-        .env_clear()
-        .env("PATH", folder.search_path())
-        .current_dir(folder.work())
-        .output()
-        .expect("sh must start");
+    let output = common::output(
+        Command::new("/bin/sh")
+            .args(["-c", MAKE_CERTIFICATES])
+            .env_clear()
+            .env("PATH", folder.search_path())
+            .current_dir(folder.work()),
+    )
+    .expect("sh must start");
     assert!(
         output.status.success(),
         "{}",

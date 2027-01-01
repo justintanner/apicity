@@ -464,10 +464,7 @@ fn doctor_difference(call: &Call) -> Option<String> {
 }
 
 fn node_version() -> String {
-    let output = Command::new(node())
-        .arg("--version")
-        .output()
-        .expect("node answers");
+    let output = common::output(Command::new(node()).arg("--version")).expect("node answers");
     String::from_utf8_lossy(&output.stdout).trim().to_string()
 }
 

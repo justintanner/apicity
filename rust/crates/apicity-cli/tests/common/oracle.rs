@@ -17,7 +17,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, Once, OnceLock};
 use std::thread;
@@ -1113,14 +1113,14 @@ pub fn run_in_one_process(
         cases_path.into(),
     ]);
     let _turn = take_turn();
-    let output = Command::new(&words[0])
-        .args(&words[1..])
-        .env_clear()
-        .envs(environment(&Case::default(), &home))
-        .current_dir(home.work())
-        .stdin(Stdio::null())
-        .output()
-        .expect("Node must start");
+    let output = super::output(
+        Command::new(&words[0])
+            .args(&words[1..])
+            .env_clear()
+            .envs(environment(&Case::default(), &home))
+            .current_dir(home.work()),
+    )
+    .expect("Node must start");
     assert!(
         output.status.success(),
         "the batch run of the TypeScript CLI failed: {}",

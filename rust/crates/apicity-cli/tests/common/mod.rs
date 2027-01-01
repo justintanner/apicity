@@ -47,9 +47,9 @@ use std::num::NonZeroUsize;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::os::unix::fs::{symlink, FileTypeExt, MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, Output, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Condvar, LazyLock, Mutex, OnceLock};
+use std::sync::{Condvar, LazyLock, Mutex, OnceLock, RwLock};
 use std::thread;
 
 use sha2::{Digest, Sha256};
@@ -187,22 +187,24 @@ fn jail_refuses_outside_connections() -> bool {
         let Some(prefix) = jail() else {
             return false;
         };
-        let status = Command::new("/usr/bin/env")
-            .args(prefix)
-            .args([
-                "/usr/bin/curl",
-                "-s",
-                "-m",
-                "5",
-                "-o",
-                "/dev/null",
-                "http://192.0.2.1/",
-            ])
-            .env_clear()
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
+        let status = spawn(
+            Command::new("/usr/bin/env")
+                .args(prefix)
+                .args([
+                    "/usr/bin/curl",
+                    "-s",
+                    "-m",
+                    "5",
+                    "-o",
+                    "/dev/null",
+                    "http://192.0.2.1/",
+                ])
+                .env_clear()
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null()),
+        )
+        .and_then(|mut child| child.wait());
         // curl exits 7 when the connection is refused at once, which is what
         // the jail does; 28 would be a timeout, meaning it was let through.
         matches!(status.map(|status| status.code()), Ok(Some(7)))
@@ -609,6 +611,26 @@ pub struct Outcome {
     pub code: i32,
 }
 
+// Even a close-on-exec descriptor is inherited between fork and exec. If a
+// sibling forks while we write bin/op or bin/claude, Linux can still see a
+// writer when the CLI executes the script and return ETXTBSY. Exclude only
+// the write from process creation. Starts can overlap and no child waits
+// under this lock.
+static EXECUTABLES: RwLock<()> = RwLock::new(());
+
+pub fn spawn(command: &mut Command) -> std::io::Result<Child> {
+    let _starting = EXECUTABLES.read().unwrap();
+    command.spawn()
+}
+
+pub fn output(command: &mut Command) -> std::io::Result<Output> {
+    command
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    spawn(command)?.wait_with_output()
+}
+
 fn write_case_files(case: &Case, sandbox: &Sandbox) {
     for (path, content) in &case.files {
         let target = sandbox.root.join(path);
@@ -619,6 +641,10 @@ fn write_case_files(case: &Case, sandbox: &Sandbox) {
             Ok(text) => sandbox.expand(text).into_bytes(),
             Err(_) => content.clone(),
         };
+        let _writing = path
+            .split('/')
+            .any(|part| part == "bin")
+            .then(|| EXECUTABLES.write().unwrap());
         fs::write(&target, expanded).expect("a case file must be writable");
         if path.starts_with("bin/") {
             make_executable(&target);
@@ -924,7 +950,7 @@ pub fn run_in(cli: Cli, case: &Case, sandbox: &Sandbox) -> Outcome {
         let (master, slave) = open_pty();
         // Command holds the slave until after the final drain.
         command.stdout(Stdio::from(slave));
-        let mut child = command.spawn().expect("the CLI must start");
+        let mut child = spawn(&mut command).expect("the CLI must start");
         feed_stdin(&mut child, case.stdin.clone());
         let stderr = read_all(child.stderr.take().expect("stderr is piped"));
         let stdout = drain_pty(&master, &mut child);
@@ -936,7 +962,7 @@ pub fn run_in(cli: Cli, case: &Case, sandbox: &Sandbox) -> Outcome {
         )
     } else {
         command.stdout(Stdio::piped());
-        let mut child = command.spawn().expect("the CLI must start");
+        let mut child = spawn(&mut command).expect("the CLI must start");
         feed_stdin(&mut child, case.stdin.clone());
         // The standard library drains both pipes concurrently without
         // starting a pair of reader threads per case on Unix.

@@ -15,11 +15,13 @@ mod outcome;
 mod recordings;
 mod sessions;
 mod silence;
+mod suite;
 mod vectors;
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::process::ExitCode;
+use std::time::Instant;
 
 /// What one suite found.
 #[derive(Debug, Default)]
@@ -122,7 +124,11 @@ fn parse_options() -> Result<Options, String> {
     Ok(options)
 }
 
-fn report(name: &str, tally: &Tally, max_failures: usize) {
+fn elapsed(start: Instant) -> String {
+    format!("{:.3} s", start.elapsed().as_secs_f64())
+}
+
+fn report(name: &str, tally: &Tally, max_failures: usize, timing: &str) {
     for failure in tally.failures.iter().take(max_failures) {
         eprintln!("FAIL {failure}");
     }
@@ -130,7 +136,7 @@ fn report(name: &str, tally: &Tally, max_failures: usize) {
         eprintln!("… {} more failures", tally.failures.len() - max_failures);
     }
     println!(
-        "{name}: {} passed, {} failed, {} skipped",
+        "{name}: {} passed, {} failed, {} skipped ({timing})",
         tally.passed, tally.failed, tally.skipped
     );
     for (reason, count) in &tally.reasons {
@@ -146,6 +152,7 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
+    let total = Instant::now();
     let catalog = match load::load_catalog(&options.root.join("spec")) {
         Ok(catalog) => catalog,
         Err(message) => {
@@ -175,30 +182,38 @@ fn main() -> ExitCode {
         }
         None => {}
     }
+    let limit = options.max_failures;
     let mut failed = 0;
     if matches!(options.command.as_str(), "vectors" | "all") {
+        let start = Instant::now();
         let tallies = vectors::run(
             &catalog,
             &options.root.join("spec/vectors"),
             &options.providers,
             options.verbose,
         );
-        report("request vectors", &tallies.requests, options.max_failures);
-        report("response vectors", &tallies.responses, options.max_failures);
-        report("refusal vectors", &tallies.refusals, options.max_failures);
-        report("silence vectors", &tallies.silences, options.max_failures);
-        report("pay gate vectors", &tallies.gates, options.max_failures);
+        // The same pass checks both sides of a call and fills all five
+        // tallies. These times overlap completely.
+        let pass = format!("shared vector pass {}", elapsed(start));
+        report("request vectors", &tallies.requests, limit, &pass);
+        report("response vectors", &tallies.responses, limit, &pass);
+        report("refusal vectors", &tallies.refusals, limit, &pass);
+        report("silence vectors", &tallies.silences, limit, &pass);
+        report("pay gate vectors", &tallies.gates, limit, &pass);
         failed += tallies.failed();
+        let start = Instant::now();
         let tally = helpers::run(&catalog, &options.root.join("spec"), &options.providers);
-        report("helper vectors", &tally, options.max_failures);
+        report("helper vectors", &tally, limit, &elapsed(start));
         failed += tally.failed;
     }
     if matches!(options.command.as_str(), "sessions" | "all") {
+        let start = Instant::now();
         let tally = sessions::run(&options.root.join("spec/sessions"), &options.providers);
-        report("WebSocket sessions", &tally, options.max_failures);
+        report("WebSocket sessions", &tally, limit, &elapsed(start));
         failed += tally.failed;
     }
     if matches!(options.command.as_str(), "recordings" | "all") {
+        let start = Instant::now();
         let tallies = recordings::run(
             &catalog,
             &options.root.join("spec/traces"),
@@ -206,13 +221,30 @@ fn main() -> ExitCode {
             &options.providers,
             options.verbose,
         );
-        report("recorded calls", &tallies.calls, options.max_failures);
+        report("recorded calls", &tallies.calls, limit, &elapsed(start));
         println!(
             "  from {} test files, using {} recordings",
             tallies.files.len(),
             tallies.recordings.len()
         );
         failed += tallies.calls.failed;
+    }
+    if matches!(options.command.as_str(), "suite" | "all") {
+        let start = Instant::now();
+        match suite::run(&options.root, &options.providers) {
+            Ok((tally, files)) => {
+                report("Vitest cases", &tally, limit, &elapsed(start));
+                println!("  from {files} test files");
+                failed += tally.failed;
+            }
+            Err(message) => {
+                eprintln!("apicity-test suite: {message}");
+                return ExitCode::from(2);
+            }
+        }
+    }
+    if options.command == "all" {
+        println!("all: {}", elapsed(total));
     }
     if failed > 0 {
         ExitCode::from(1)

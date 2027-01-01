@@ -30,7 +30,7 @@ fn told(answer: Answer) -> Value {
 ///
 /// # Safety
 /// As [`bytes_at`], for both blocks.
-#[no_mangle]
+#[cfg_attr(target_arch = "wasm32", no_mangle)]
 pub unsafe extern "C" fn apicity_call(
     name_ptr: *const u8,
     name_len: usize,

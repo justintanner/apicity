@@ -21,6 +21,21 @@ Apicity is a TypeScript monorepo of standalone API provider packages
 
 `@apicity/cli` (under `packages/cli`, not `packages/provider/`) is the `apicity` CLI and agent skill.
 
+## Rust
+
+`rust/` implements the API clients, libraries and command lines in Rust. The
+TypeScript packages define their behavior. Never edit the generated files in
+`rust/spec/` or `rust/bindings/` by hand.
+
+Endpoint, fix and release PRs leave `rust/` alone and skip the Rust tools.
+After each release the mayor files one daily bead, **rust: follow main**. It
+is the only regular update to `rust/`. Run `pnpm run rust:follow` from the root
+and review the generated changes together with any hand-written fixes.
+
+A PR that changes `rust/` or `.github/workflows/rust.yml` must pass both
+`rust` and `rust-windows`. Once Rust lands on `main`, Rust PRs target `main`
+and go through the normal merge gate.
+
 ## apicity CLI
 
 apicity is driven through the `apicity` CLI on PATH, never an MCP server. Run

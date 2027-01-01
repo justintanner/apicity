@@ -1,7 +1,7 @@
 // Derive everything in `rust/spec` from the TypeScript packages again, in the
 // order in which its parts need each other, and say what changed.
 //
-//   node rust/migrate/all.mjs [--traces] [--check]
+//   node rust/migrate/all.mjs [--traces] [--check [--against-worktree]]
 //
 // Run it after `pnpm run build`. `--traces` also runs the integration suite
 // under the tracer (`trace/run.mjs`), which finds out what every recording is
@@ -10,7 +10,8 @@
 // than before, all of them run once more.
 //
 // Exits 1 when a script fails. With --check, also fail if the regenerated
-// spec differs from HEAD, including new files.
+// spec differs from HEAD, including new files. The daily follow adds
+// --against-worktree to check its fresh output before committing it.
 import "./lib/clean-env.mjs";
 
 import { execFileSync, spawn } from "node:child_process";
@@ -112,12 +113,15 @@ function compareVersions() {
   console.log(`rust/Cargo.toml does not have the packages' version ${version}`);
 }
 
-/** Everything the tracer has written, as one digest. */
-function traced() {
-  const folder = path.join(HERE, "../spec/traces");
+/** Compare generated files by name and content, excluding temporary probes. */
+function digestFiles(folder) {
   const digest = createHash("sha256");
-  for (const name of fs.readdirSync(folder).sort()) {
-    digest.update(name).update(fs.readFileSync(path.join(folder, name)));
+  const files = fs.globSync("**/*", { cwd: folder, exclude: ["raw/**"] });
+  for (const name of files.sort()) {
+    const file = path.join(folder, name);
+    if (!fs.statSync(file).isFile()) continue;
+    const contents = fs.readFileSync(file);
+    digest.update(JSON.stringify([name, contents.length])).update(contents);
   }
   return digest.digest("hex");
 }
@@ -129,12 +133,18 @@ async function takeAll(steps) {
 async function deriveAll(withTraces) {
   await takeAll(STEPS);
   if (!withTraces) return;
-  const before = traced();
+  const traces = path.join(HERE, "../spec/traces");
+  const before = digestFiles(traces);
   await take(TRACES);
-  if (traced() !== before) await takeAll(STEPS);
+  if (digestFiles(traces) !== before) await takeAll(STEPS);
 }
 
 const asked = process.argv.slice(2);
+const spec = path.join(HERE, "../spec");
+const before =
+  asked.includes("--check") && asked.includes("--against-worktree")
+    ? digestFiles(spec)
+    : undefined;
 try {
   await deriveAll(asked.includes("--traces"));
 } catch (error) {
@@ -142,6 +152,11 @@ try {
   process.exit(1);
 }
 compareVersions();
+if (before !== undefined) {
+  if (digestFiles(spec) === before) process.exit(0);
+  console.error("Regenerating rust/spec changed the daily follow's output.");
+  process.exit(1);
+}
 const changed = changedFiles();
 console.log(`${changed.length} files of rust/spec differ from the last commit`);
 for (const line of changed) console.log(line);

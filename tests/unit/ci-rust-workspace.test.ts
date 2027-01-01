@@ -9,26 +9,70 @@ import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
 interface Job {
   "runs-on": string;
+  if?: string;
+  needs?: string | string[];
   "continue-on-error"?: boolean;
-  steps: { run?: string; "continue-on-error"?: boolean }[];
+  steps: { run?: string; if?: string; "continue-on-error"?: boolean }[];
 }
 
-const workflow = readFileSync(
-  path.join(repoRoot, ".github/workflows/ci.yml"),
-  "utf8"
-);
-const { jobs } = yaml.load(workflow, { schema: yaml.CORE_SCHEMA }) as {
+interface Workflow {
+  name: string;
+  on: Record<string, unknown>;
   jobs: Record<string, Job>;
-};
-const { rust } = jobs;
+}
+
+function workflow(file: string): Workflow {
+  const contents = readFileSync(
+    path.join(repoRoot, ".github/workflows", file),
+    "utf8"
+  );
+  return yaml.load(contents, { schema: yaml.CORE_SCHEMA }) as Workflow;
+}
+
+const ci = workflow("ci.yml");
+const workspace = workflow("rust.yml");
+const { rust } = workspace.jobs;
 const commands = rust.steps.flatMap((step) => step.run ?? []);
 
 describe("Rust workspace CI", () => {
+  it("keeps CI on every branch and independent of the Rust jobs", () => {
+    expect(ci.name).toBe("CI");
+    expect(ci.on).toEqual({
+      push: { branches: "**" },
+      pull_request: { branches: "**" },
+    });
+    expect(ci.jobs.test.needs).toBeUndefined();
+    expect(ci.jobs["endpoint-telegram"].needs).toBe("test");
+    expect(ci.jobs).not.toHaveProperty("rust");
+    expect(ci.jobs).not.toHaveProperty("rust-windows");
+  });
+
+  it("runs both jobs for Rust or workflow changes and any manual dispatch", () => {
+    const paths = ["rust/**", ".github/workflows/rust.yml"];
+    expect(workspace.name).toBe("Rust");
+    expect(workspace.on).toEqual({
+      push: { branches: "**", paths },
+      pull_request: { paths },
+      workflow_dispatch: null,
+    });
+    expect(Object.keys(workspace.jobs).sort()).toEqual([
+      "rust",
+      "rust-windows",
+    ]);
+    for (const job of Object.values(workspace.jobs)) {
+      expect(job.needs).toBeUndefined();
+      expect(job.if).toBeUndefined();
+      expect(job["continue-on-error"]).toBeUndefined();
+      for (const step of job.steps) {
+        expect(step.if).toBeUndefined();
+        expect(step["continue-on-error"]).toBeUndefined();
+      }
+    }
+  });
+
   it("builds the TypeScript oracle before checking the spec and bindings", () => {
     expect(rust["runs-on"]).toMatch(/^ubuntu-/);
-    expect(rust["continue-on-error"]).toBeFalsy();
     for (const step of rust.steps) {
-      expect(step["continue-on-error"]).toBeFalsy();
       if (step.run) execFileSync("bash", ["-n"], { input: step.run });
     }
     const script = commands.join("\n");
@@ -58,13 +102,9 @@ describe("Rust workspace CI", () => {
   });
 
   it("builds and tests the Rust workspace on Windows", () => {
-    const windows = jobs["rust-windows"];
+    const windows = workspace.jobs["rust-windows"];
     expect(windows).toBeDefined();
     expect(windows["runs-on"]).toMatch(/^windows-/);
-    expect(windows["continue-on-error"]).toBeFalsy();
-    for (const step of windows.steps) {
-      expect(step["continue-on-error"]).toBeFalsy();
-    }
     const script = windows.steps.flatMap((step) => step.run ?? []).join("\n");
     let offset = 0;
     for (const command of [

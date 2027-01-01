@@ -3,7 +3,7 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { getChangedRecordingsByCommit } from "../har-data";
+import { getChangedRecordingsByCommit, getNewlyRecorded } from "../har-data";
 
 // Run a git command in the temp repo with stdio suppressed. git writes hints
 // ("hint: Using 'master' as the name…") and status lines ("Switched to a new
@@ -65,5 +65,68 @@ describe("getChangedRecordingsByCommit", () => {
 
     const shas = Array.from(changeset.keys());
     expect(changeset.get(shas[0])!.length).toBe(0);
+  });
+
+  describe("getNewlyRecorded", () => {
+    const FILE = path.join(
+      "tests",
+      "recordings",
+      "p_1",
+      "r_2",
+      "recording.har"
+    );
+
+    function commitRecording(
+      id: string,
+      requestText: string,
+      startedDateTime: string,
+      answer: string
+    ): void {
+      const entry = {
+        _id: id,
+        startedDateTime,
+        request: {
+          method: "POST",
+          url: "https://media.invalid/v1/edit",
+          headers: [],
+          postData: { mimeType: "application/json", text: requestText },
+        },
+        response: { status: 200, headers: [], content: { text: answer } },
+      };
+      fs.mkdirSync(path.dirname(FILE), { recursive: true });
+      fs.writeFileSync(
+        FILE,
+        JSON.stringify({ log: { _recordingName: "p/r", entries: [entry] } })
+      );
+      git("add .");
+      git(`commit -m 'recording ${id}'`);
+    }
+
+    it("names a new recording", () => {
+      commitRecording("a", "{}", "2026-06-01T00:00:00.000Z", "{}");
+
+      expect(getNewlyRecorded("main").map((r) => r.recordingName)).toEqual([
+        "p/r",
+      ]);
+    });
+
+    it("leaves out one whose key and request body were rewritten", () => {
+      commitRecording("a", "{}", "2026-06-01T00:00:00.000Z", "{}");
+      git("branch -f main HEAD");
+      commitRecording("b", '{"x":1}', "2026-06-01T00:00:00.000Z", "{}");
+
+      expect(getNewlyRecorded("main")).toEqual([]);
+    });
+
+    it.each([
+      ["a later time", "2026-06-02T00:00:00.000Z", "{}"],
+      ["another answer", "2026-06-01T00:00:00.000Z", '{"y":2}'],
+    ])("names one that was recorded again with %s", (_, started, answer) => {
+      commitRecording("a", "{}", "2026-06-01T00:00:00.000Z", "{}");
+      git("branch -f main HEAD");
+      commitRecording("a", "{}", started, answer);
+
+      expect(getNewlyRecorded("main")).toHaveLength(1);
+    });
   });
 });

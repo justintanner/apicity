@@ -697,6 +697,12 @@ fn alibaba(exchange: &ProviderExchange) -> Extracted {
             found_number(found, "image_count"),
             "usage.image_count",
         );
+        set_number(
+            &mut out,
+            UsageField::Characters,
+            found_number(found, "characters"),
+            "usage.characters",
+        );
     }
     if path_of(&exchange.url).contains("/api/v1/tasks/") {
         let status = as_text(get(body, "output.task_status"));

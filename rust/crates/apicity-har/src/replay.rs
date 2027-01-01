@@ -13,6 +13,7 @@ use crate::error::HarError;
 use crate::js::base64;
 use crate::js::text::{lower, upper};
 use crate::md5;
+use crate::persist::{redact_persisted_har_secrets, summarize_json_request_body_media};
 use crate::polly::{identity_text, PollyIdentityOptions, HARNESS_EXCLUDED_HEADERS};
 use crate::types::{Har, HarEntry, HarNameValue};
 use crate::url_parse::polly_identity_url;
@@ -30,6 +31,9 @@ pub struct MatchConfig {
     pub headers: bool,
     /// False for the harness's upload and body-ignoring recordings.
     pub body: bool,
+    /// True for `setupPollyByStoredBody`: a text body is summarized and
+    /// redacted as `beforePersist` would before its identity is hashed.
+    pub stored_body: bool,
     /// True when a repeated request takes the next entry with the same id.
     pub order: bool,
 }
@@ -42,6 +46,7 @@ impl MatchConfig {
             exclude_headers: HARNESS_EXCLUDED_HEADERS.map(String::from).to_vec(),
             headers: true,
             body: true,
+            stored_body: false,
             order: true,
         }
     }
@@ -51,6 +56,16 @@ impl MatchConfig {
     pub fn harness_ignoring_body() -> MatchConfig {
         MatchConfig {
             body: false,
+            ..MatchConfig::harness()
+        }
+    }
+
+    /// `setupPollyByStoredBody`: the same, with each text request body
+    /// normalized through the harness's media-summary and secret-redaction
+    /// rules before hashing.
+    pub fn harness_stored_body() -> MatchConfig {
+        MatchConfig {
+            stored_body: true,
             ..MatchConfig::harness()
         }
     }
@@ -167,6 +182,43 @@ fn identity_headers(headers: &[(String, String)], exclude: &[String]) -> Vec<(St
     combined
 }
 
+/// The value of `wanted` from `headers` as `Headers.get` returns it, or
+/// empty when absent.
+fn request_header(headers: &[(String, String)], wanted: &str) -> String {
+    let mut joined = String::new();
+    for (name, value) in headers {
+        if !name.eq_ignore_ascii_case(wanted) {
+            continue;
+        }
+        let value = value.trim_matches(is_http_space);
+        if !joined.is_empty() {
+            joined.push_str(", ");
+        }
+        joined.push_str(value);
+    }
+    joined
+}
+
+/// What `tests/harness.ts` (`storedRequestBody`) hashes for a text request
+/// body when a recording uses `setupPollyByStoredBody`.
+pub fn stored_request_body(text: &str, mime_type: &str) -> String {
+    let mut probe = serde_json::json!({
+        "request": {
+            "postData": {
+                "mimeType": mime_type,
+                "text": text,
+            }
+        }
+    });
+    summarize_json_request_body_media(&mut probe);
+    redact_persisted_har_secrets(&mut probe);
+    probe
+        .pointer("/request/postData/text")
+        .and_then(|value| value.as_str())
+        .map(str::to_string)
+        .unwrap_or_else(|| text.to_string())
+}
+
 /// The text Polly hashes for a request: its identifiers with sorted keys.
 /// Printing this next to an entry's stored request is the quickest way to see
 /// why a request does not match.
@@ -185,7 +237,13 @@ pub fn request_identity(
             .collect()
     });
     let body = if config.body {
-        body_identity(&request.body)
+        match (&request.body, body_identity(&request.body)) {
+            (RequestBody::Text(_), Some(text)) if config.stored_body => {
+                let mime_type = request_header(request.headers, "content-type");
+                Some(stored_request_body(&text, &mime_type))
+            }
+            (_, other) => other,
+        }
     } else {
         None
     };
@@ -519,6 +577,34 @@ mod tests {
                 ("content-type".to_string(), "application/json".to_string()),
                 ("x-a".to_string(), "1, 2".to_string()),
             ]
+        );
+    }
+
+    #[test]
+    fn stored_body_matches_inline_media_placeholder() {
+        let headers = vec![("content-type".to_string(), "application/json".to_string())];
+        let raw = r#"{"image_url":"data:image/jpeg;base64,AAAA","prompt":"hi"}"#;
+        let stored = r#"{"image_url":"<inline image/jpeg data URL — replace with a real URL or upload>","prompt":"hi"}"#;
+        let raw_req = PollyRequest {
+            method: "POST",
+            url: "https://fal.run/example",
+            headers: &headers,
+            body: RequestBody::Text(raw),
+        };
+        let stored_req = PollyRequest {
+            method: "POST",
+            url: "https://fal.run/example",
+            headers: &headers,
+            body: RequestBody::Text(stored),
+        };
+        let config = MatchConfig::harness_stored_body();
+        assert_eq!(
+            request_id(&raw_req, &config).unwrap(),
+            request_id(&stored_req, &MatchConfig::harness()).unwrap()
+        );
+        assert_eq!(
+            request_id(&stored_req, &config).unwrap(),
+            request_id(&stored_req, &MatchConfig::harness()).unwrap()
         );
     }
 

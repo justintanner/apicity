@@ -256,13 +256,13 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
     });
   });
 
-  it("replays the captured qwen-audio-3.1-asr-flash-message transcript over alibaba.ws.apiWs.v1.inference", async () => {
+  async function replayQwenSession(model: string) {
     const fixture = loadTranscript(
-      "alibaba-inference-qwen-audio-3-1-asr-flash-message.transcript.json"
+      `alibaba-inference-${model.replaceAll(".", "-")}.transcript.json`
     );
     expect(fixture.scrubbed).toEqual([]);
     expect(JSON.stringify(fixture)).not.toMatch(/\bsk-[a-z0-9]{8,}|Bearer\s/i);
-    expect(fixture.model).toBe("qwen-audio-3.1-asr-flash-message");
+    expect(fixture.model).toBe(model);
     expect(fixture.audio).toMatchObject({ format: "pcm", sample_rate: 16000 });
 
     const runTask = fixture.client[0] as AlibabaInferenceRunTaskRequest;
@@ -270,12 +270,13 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
     expect(
       AlibabaInferenceRunTaskRequestSchema.safeParse(runTask).success
     ).toBe(true);
-    expect(runTask.payload.model).toBe("qwen-audio-3.1-asr-flash-message");
+    expect(runTask.payload.model).toBe(model);
 
     const { socket, httpBaseURL } = await startSocketServer();
     let requestPath = "";
     const receivedControl: unknown[] = [];
     let receivedAudioBytes = 0;
+    let receivedAudioFrames = 0;
 
     socket.once("connection", (peer, request) => {
       requestPath = request.url ?? "";
@@ -285,6 +286,7 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
             ? data
             : Buffer.concat(Array.isArray(data) ? data : [Buffer.from(data)]);
           receivedAudioBytes += buf.byteLength;
+          receivedAudioFrames += 1;
           return;
         }
         const parsed = JSON.parse(data.toString()) as {
@@ -317,14 +319,44 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
       .poll(() => events.some((event) => event.header.event === "task-started"))
       .toBe(true);
 
-    connection.sendAudio(new Uint8Array(3200));
+    // Exercise context replacement locally between audio frames. It does
+    // not require a separate reply from DashScope.
+    const update = AlibabaInferenceContinueTaskRequestSchema.parse({
+      header: { ...runTask.header, action: "continue-task" },
+      payload: {
+        input: {
+          context: [
+            {
+              role: "user",
+              content: [{ type: "input_text", text: "timeline" }],
+            },
+            {
+              role: "assistant",
+              content: [{ type: "text", text: "Project timeline" }],
+            },
+          ],
+        },
+      },
+    });
+    const wav = readFileSync(path.join(FIXTURES_DIR, "dialog-16k-mono.wav"));
+    const data = wav.indexOf("data");
+    expect(data).toBeGreaterThan(0);
+    const pcm = wav.subarray(data + 8, data + 8 + wav.readUInt32LE(data + 4));
+    // Replay the original 100 ms PCM frames without sleeping between them.
+    for (let offset = 0; offset < pcm.length; offset += 3200) {
+      connection.sendAudio(pcm.subarray(offset, offset + 3200));
+      if (offset === 0) connection.send(update);
+    }
     connection.send(finishTask);
 
     await connection.closed;
 
     expect(requestPath).toBe("/api-ws/v1/inference");
-    expect(receivedControl).toEqual([runTask, finishTask]);
-    expect(receivedAudioBytes).toBe(3200);
+    expect(receivedControl).toEqual([runTask, update, finishTask]);
+    expect(receivedAudioBytes).toBe(fixture.audio?.bytes);
+    expect(fixture.client[1]).toEqual({
+      binary: { frames: receivedAudioFrames, bytes: receivedAudioBytes },
+    });
     expect(events).toEqual(fixture.server);
 
     const finalSentenceEvent = events.find(
@@ -332,7 +364,22 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
         event.header.event === "result-generated" &&
         event.payload?.output?.sentence?.sentence_end === true
     );
-    const sentence = finalSentenceEvent?.payload?.output?.sentence;
+    const finishedEvent = events[events.length - 1];
+    expect(finishedEvent?.header.event).toBe("task-finished");
+    expect(finalSentenceEvent?.payload?.usage).toEqual(
+      finishedEvent?.payload?.usage
+    );
+    return {
+      output: finalSentenceEvent?.payload?.output,
+      usage: finishedEvent?.payload?.usage,
+    };
+  }
+
+  it("replays the captured qwen-audio-3.1-asr-flash-message transcript over alibaba.ws.apiWs.v1.inference", async () => {
+    const { output, usage } = await replayQwenSession(
+      "qwen-audio-3.1-asr-flash-message"
+    );
+    const sentence = output?.sentence;
     expect(sentence?.text).toBe(
       "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. "
     );
@@ -340,74 +387,94 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
 
     // The session states billed tokens (and audio seconds) on the final
     // sentence and again on task-finished.
-    const finishedEvent = events[events.length - 1];
-    expect(finishedEvent?.header.event).toBe("task-finished");
-    expect(finishedEvent?.payload?.usage).toEqual({
+    expect(usage).toEqual({
       duration: 6,
       input_tokens: 75,
       output_tokens: 18,
       total_tokens: 93,
     });
-    expect(finalSentenceEvent?.payload?.usage).toEqual(
-      finishedEvent?.payload?.usage
-    );
   });
 
-  it("replays the captured qwen-audio-asr-message refusal for an unknown model", async () => {
-    const fixture = loadTranscript(
-      "alibaba-inference-qwen-asr-message-unknown-model.transcript.json"
+  it("replays qwen-audio-4-asr-streaming with a final language and cumulative audio seconds", async () => {
+    const { output, usage } = await replayQwenSession(
+      "qwen-audio-4-asr-streaming"
     );
-    expect(fixture.scrubbed).toEqual([]);
-    expect(JSON.stringify(fixture)).not.toMatch(/\bsk-[a-z0-9]{8,}|Bearer\s/i);
-    expect(fixture.audio).toBeNull();
+    expect(output?.sentence?.language).toBe("en");
+    expect(output?.sentence?.text).toBe(
+      "Hello, welcome to the meeting. Today, we will discuss the project timeline and deliverables. "
+    );
+    expect(output?.sentence?.end_time).toBe(5950);
+    expect(output?.usage).toEqual(usage);
+    expect(usage).toEqual({
+      duration: 6,
+      input_tokens: 0,
+      output_tokens: 0,
+      total_tokens: 0,
+    });
+  });
 
-    const runTask = fixture.client[0] as AlibabaInferenceRunTaskRequest;
-    const finishTask = fixture.client[1] as AlibabaInferenceClientEvent;
-    // The id fits the family grammar, so local validation passes it; the
-    // server accepts the task and refuses the model only at finish-task.
-    expect(
-      AlibabaInferenceRunTaskRequestSchema.safeParse(runTask).success
-    ).toBe(true);
+  it.each(["message", "streaming"])(
+    "replays the captured qwen-audio-asr-%s refusal for an unknown model",
+    async (family) => {
+      const fixture = loadTranscript(
+        `alibaba-inference-qwen-asr-${family}-unknown-model.transcript.json`
+      );
+      expect(fixture.scrubbed).toEqual([]);
+      expect(JSON.stringify(fixture)).not.toMatch(
+        /\bsk-[a-z0-9]{8,}|Bearer\s/i
+      );
+      expect(fixture.audio).toBeNull();
 
-    const { socket, wsBaseURL } = await startSocketServer();
-    socket.once("connection", (peer) => {
-      peer.on("message", (data, isBinary) => {
-        if (isBinary) return;
-        const parsed = JSON.parse(data.toString()) as {
-          header?: { action?: string };
-        };
-        if (parsed.header?.action === "run-task") {
-          peer.send(JSON.stringify(fixture.server[0]));
-        } else if (parsed.header?.action === "finish-task") {
-          peer.send(JSON.stringify(fixture.server[1]));
-          peer.close(1011, "Model not exist.");
-        }
+      const runTask = fixture.client[0] as AlibabaInferenceRunTaskRequest;
+      const finishTask = fixture.client[1] as AlibabaInferenceClientEvent;
+      // The id fits the family grammar, so local validation passes it; the
+      // server accepts the task and refuses the model only at finish-task.
+      expect(
+        AlibabaInferenceRunTaskRequestSchema.safeParse(runTask).success
+      ).toBe(true);
+
+      const { socket, wsBaseURL } = await startSocketServer();
+      socket.once("connection", (peer) => {
+        peer.on("message", (data, isBinary) => {
+          if (isBinary) return;
+          const parsed = JSON.parse(data.toString()) as {
+            header?: { action?: string };
+          };
+          if (parsed.header?.action === "run-task") {
+            peer.send(JSON.stringify(fixture.server[0]));
+          } else if (parsed.header?.action === "finish-task") {
+            peer.send(JSON.stringify(fixture.server[1]));
+            peer.close(1011, "Model not exist.");
+          }
+        });
       });
-    });
 
-    const events: AlibabaInferenceServerEvent[] = [];
-    const connection = await connectAlibabaInference({
-      apiKey: "sk-fixture",
-      baseURL: wsBaseURL,
-      onEvent: (event) => events.push(event),
-    });
-    connections.push(connection);
+      const events: AlibabaInferenceServerEvent[] = [];
+      const connection = await connectAlibabaInference({
+        apiKey: "sk-fixture",
+        baseURL: wsBaseURL,
+        onEvent: (event) => events.push(event),
+      });
+      connections.push(connection);
 
-    connection.send(runTask);
-    await expect
-      .poll(() => events.some((event) => event.header.event === "task-started"))
-      .toBe(true);
-    connection.send(finishTask);
+      connection.send(runTask);
+      await expect
+        .poll(() =>
+          events.some((event) => event.header.event === "task-started")
+        )
+        .toBe(true);
+      connection.send(finishTask);
 
-    await connection.closed;
+      await connection.closed;
 
-    expect(events).toEqual(fixture.server);
-    expect(events[1]?.header).toMatchObject({
-      event: "task-failed",
-      error_code: "InvalidParameter",
-      error_message: "Model not exist.",
-    });
-  });
+      expect(events).toEqual(fixture.server);
+      expect(events[1]?.header).toMatchObject({
+        event: "task-failed",
+        error_code: "InvalidParameter",
+        error_message: "Model not exist.",
+      });
+    }
+  );
 
   it("preserves rejected handshake HTTP status and parsed JSON body", async () => {
     const http = createServer();

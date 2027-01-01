@@ -1,13 +1,17 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createFal, type FalFlux3KleinEditImageRequest } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal FLUX 3 Klein edit-image", () => {
   let ctx: PollyContext;
   beforeEach(() => {
-    ctx = setupPolly("fal/flux-3-klein-edit-image");
+    ctx = setupPollyByStoredBody("fal/flux-3-klein-edit-image");
   });
   afterEach(async () => {
     await teardownPolly(ctx);

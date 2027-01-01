@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "fs";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalWanV2p7ImageToVideoRequestSchema } from "@apicity/fal/zod";
 import { retiredInputPath } from "../retired-input-helpers";
@@ -9,7 +13,7 @@ describe("fal wan v2.7 image-to-video integration", () => {
   let ctx: PollyContext;
 
   beforeEach(() => {
-    ctx = setupPolly("fal/wan-v2p7-image-to-video");
+    ctx = setupPollyByStoredBody("fal/wan-v2p7-image-to-video");
   });
 
   afterEach(async () => {

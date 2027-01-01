@@ -8,7 +8,7 @@ ElevenLabs provider for sound effect generation, text-to-speech, and audio APIs.
 
 Runtime dependencies:
 
-- `ws@^8.23.0`
+- `ws@^8.23.4`
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation

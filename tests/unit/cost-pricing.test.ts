@@ -988,6 +988,163 @@ describe("PRICING data", () => {
     ]);
   });
 
+  it("prices Qwen Audio 4 streaming ASR by rounded audio seconds in Beijing and Singapore", () => {
+    const model = "qwen-audio-4-asr-streaming";
+    expect(PRICING.alibaba[model]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.00005 },
+      source: { asOf: "2026-12-30" },
+    });
+    const request = {
+      provider: "alibaba",
+      payload: {
+        header: { action: "run-task", task_id: "asr", streaming: "duplex" },
+        payload: {
+          task_group: "audio",
+          task: "asr",
+          function: "recognition",
+          model,
+          parameters: { format: "pcm", sample_rate: 16000 },
+          input: {},
+        },
+      },
+    } as const;
+    // The recorded sentence ended at 5950 ms. Context and output tokens
+    // carry no charge, even if supplied alongside the duration.
+    const costHints = {
+      durationSeconds: 5.95,
+      inputTokens: 300,
+      outputTokens: 20,
+    };
+    const beijing = computeEstimate({ ...request, costHints });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.usd).toBeCloseTo(0.00021, 12);
+    expect(beijing.breakdown).toEqual({
+      units: 6,
+      unit: "seconds",
+      perUnitUsd: 0.000035,
+    });
+    const singapore = computeEstimate({
+      provider: "alibaba",
+      baseURL: "wss://dashscope-intl.aliyuncs.com/api-ws/v1/inference",
+      payload: { model },
+      costHints: { durationSeconds: 6 },
+    });
+    expect(singapore.warnings).toEqual([]);
+    expect(singapore.usd).toBeCloseTo(0.0003, 12);
+    const hinted = computeEstimate({
+      ...request,
+      costHints: {
+        durationSeconds: 6.1,
+        alibabaDeploymentScope: "International",
+      },
+    });
+    expect(hinted.breakdown).toEqual(singapore.breakdown);
+    const missing = computeEstimate({
+      ...request,
+      costHints: { inputTokens: 300 },
+    });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
+    const eu = computeEstimate({
+      ...request,
+      costHints: { ...costHints, alibabaDeploymentScope: "EU" },
+    });
+    expect(eu.usd).toBe(0);
+    expect(eu.warnings.join(" ")).toContain("EU");
+  });
+
+  it("alibaba prices qwen-audio-4-asr per second of input audio in Beijing, Singapore and Frankfurt", () => {
+    const model = "qwen-audio-4-asr";
+    expect(PRICING.alibaba[model]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.00003 },
+      source: { asOf: "2026-12-31" },
+    });
+    const payload = {
+      model,
+      input: {
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "input_audio",
+                input_audio: { data: "https://example.com/meeting.wav" },
+              },
+            ],
+          },
+        ],
+      },
+      parameters: { format: "wav" },
+    };
+    // The default host is Beijing. Context and output tokens are free.
+    const costHints = { durationSeconds: 6, inputTokens: 22, outputTokens: 9 };
+    const beijing = computeEstimate({
+      provider: "alibaba",
+      payload,
+      costHints,
+    });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.usd).toBeCloseTo(0.000168, 12);
+    expect(beijing.breakdown).toEqual({
+      units: 6,
+      unit: "seconds",
+      perUnitUsd: 0.000028,
+    });
+    for (const [baseURL, scope] of [
+      ["https://dashscope-intl.aliyuncs.com/api/v1", "International"],
+      ["https://ws.eu-central-1.maas.aliyuncs.com/api/v1", "EU"],
+    ] as const) {
+      const estimate = computeEstimate({
+        provider: "alibaba",
+        baseURL,
+        payload,
+        costHints: { ...costHints, alibabaDeploymentScope: scope },
+      });
+      expect(estimate.warnings, scope).toEqual([]);
+      expect(estimate.usd, scope).toBeCloseTo(0.00018, 12);
+    }
+    const japan = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://ws.ap-northeast-1.maas.aliyuncs.com/api/v1",
+      payload,
+      costHints: { ...costHints, alibabaDeploymentScope: "Japan" },
+    });
+    expect(japan.usd).toBe(0);
+    expect(japan.warnings.join(" ")).toContain("Japan");
+    // The request does not say how long the audio is.
+    const missing = computeEstimate({ provider: "alibaba", payload });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
+
+    // The recorded answer states usage at its top level.
+    const actual = extractActual({
+      provider: "alibaba",
+      method: "POST",
+      url: "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      status: 200,
+      requestBody: payload,
+      responseHeaders: {},
+      responseBody: {
+        text: "Hello, welcome to the meeting. ",
+        request_id: "req-1",
+        usage: {
+          duration: 6,
+          input_tokens: 0,
+          output_tokens: 0,
+          total_tokens: 0,
+        },
+      },
+    });
+    expect(actual.warnings).toEqual([]);
+    expect(actual.basis).toBe("derived");
+    expect(actual.usage.seconds).toBe(6);
+    expect(actual.derivedUsd).toBeCloseTo(0.000168, 12);
+  });
+
   it("alibaba prices qwen-audio-3.1-asr-flash-message per input and output token across Beijing, International, and Japan scopes", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-asr-flash-message"]).toMatchObject({
       kind: "tokens",
@@ -1071,7 +1228,7 @@ describe("PRICING data", () => {
     expect(missing.warnings).not.toEqual([]);
   });
 
-  it("alibaba prices qwen-audio-3.1-tts-plus per input character at International rates, counting a Chinese character as 2", () => {
+  it("alibaba prices qwen-audio-3.1-tts-plus per input character in the International and Beijing scopes, counting a Chinese character as 2", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-tts-plus"]).toMatchObject({
       kind: "perUnit",
       unit: "characters",
@@ -1080,14 +1237,17 @@ describe("PRICING data", () => {
     });
 
     const intlBase = "https://dashscope-intl.aliyuncs.com/api/v1";
-    const estimate = (input: Record<string, unknown>) =>
+    const estimate = (input: Record<string, unknown>, baseURL?: string) =>
       computeEstimate({
         provider: "alibaba",
-        baseURL: intlBase,
+        ...(baseURL === undefined ? {} : { baseURL }),
         payload: { model: "qwen-audio-3.1-tts-plus", input },
       });
 
-    const hello = estimate({ text: "Hello.", voice: "longanhuan_v3.1" });
+    const hello = estimate(
+      { text: "Hello.", voice: "longanhuan_v3.1" },
+      intlBase
+    );
     expect(hello.usd).toBeCloseTo(0.00018, 10);
     expect(hello.breakdown).toEqual({
       units: 6,
@@ -1096,32 +1256,198 @@ describe("PRICING data", () => {
     });
     expect(hello.warnings).toEqual([]);
 
+    // 21 Latin characters: $0.2 / 10,000 on default host (Beijing) = 0.00042 USD,
+    // $0.3 / 10,000 on Singapore host (International) = 0.00063 USD.
+    const twentyOne = "Hello from Apicity...";
+    expect(twentyOne).toHaveLength(21);
+
+    const beijing = estimate({ text: twentyOne, voice: "longanhuan_v3.1" });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.usd).toBeCloseTo(0.00042, 12);
+    expect(beijing.breakdown).toEqual({
+      units: 21,
+      unit: "characters",
+      perUnitUsd: 0.00002,
+    });
+
+    const singapore = estimate(
+      { text: twentyOne, voice: "longanhuan_v3.1" },
+      intlBase
+    );
+    expect(singapore.warnings).toEqual([]);
+    expect(singapore.usd).toBeCloseTo(0.00063, 12);
+    expect(singapore.breakdown).toEqual({
+      units: 21,
+      unit: "characters",
+      perUnitUsd: 0.00003,
+    });
+
     // The pricing page's own example: two Chinese characters and a period
     // count as 5 characters (2+2+1).
     expect(
+      estimate({ text: "你好。", voice: "longanhuan_v3.1" }, intlBase).breakdown
+    ).toMatchObject({ units: 5, perUnitUsd: 0.00003 });
+    expect(
       estimate({ text: "你好。", voice: "longanhuan_v3.1" }).breakdown
-    ).toMatchObject({ units: 5 });
+    ).toMatchObject({ units: 5, perUnitUsd: 0.00002 });
 
     // SSML tags are not counted when enable_ssml is set.
     expect(
-      estimate({
-        text: '<speak>Hi<break time="1s"/>.</speak>',
-        voice: "longanhuan_v3.1",
-        enable_ssml: true,
-      }).breakdown
+      estimate(
+        {
+          text: '<speak>Hi<break time="1s"/>.</speak>',
+          voice: "longanhuan_v3.1",
+          enable_ssml: true,
+        },
+        intlBase
+      ).breakdown
     ).toMatchObject({ units: 3 });
 
-    const mainland = computeEstimate({
+    // No EU row is published for this model.
+    const eu = computeEstimate({
       provider: "alibaba",
+      baseURL: "https://ws.eu-central-1.maas.aliyuncs.com/api/v1",
       payload: {
         model: "qwen-audio-3.1-tts-plus",
-        input: { text: "Hello.", voice: "longanhuan_v3.1" },
+        input: { text: twentyOne, voice: "longanhuan_v3.1" },
+      },
+      costHints: { alibabaDeploymentScope: "EU" },
+    });
+    expect(eu.usd).toBe(0);
+    expect(eu.warnings).toEqual([
+      "alibaba 'qwen-audio-3.1-tts-plus': no bundled media rate for scope 'EU'",
+    ]);
+
+    // usage.characters on the default Beijing host derives the Beijing charge.
+    const actual = extractActual({
+      provider: "alibaba",
+      method: "POST",
+      url: "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+      status: 200,
+      requestBody: {
+        model: "qwen-audio-3.1-tts-plus",
+        input: { text: twentyOne, voice: "longanhuan_v3.1" },
+      },
+      responseHeaders: {},
+      responseBody: {
+        output: {
+          finish_reason: "stop",
+          audio: { url: "https://example/a.wav" },
+        },
+        usage: {
+          characters: 21,
+          input_tokens: 5,
+          output_tokens: 20,
+          total_tokens: 25,
+        },
+        request_id: "req-1",
       },
     });
-    expect(mainland.usd).toBe(0);
-    expect(mainland.warnings).toEqual([
-      "alibaba 'qwen-audio-3.1-tts-plus': no bundled media rate for scope 'Chinese mainland'",
+    expect(actual.warnings).toEqual([]);
+    expect(actual.basis).toBe("derived");
+    expect(actual.derivedUsd).toBeCloseTo(0.00042, 12);
+
+    // Media models without a bundled Beijing rate still fail closed on the
+    // default host.
+    const unbundledMainland = computeEstimate({
+      provider: "alibaba",
+      payload: {
+        model: "qwen-image-2.0",
+        input: { prompt: "a cat" },
+      },
+    });
+    expect(unbundledMainland.usd).toBe(0);
+    expect(unbundledMainland.warnings).toEqual([
+      "alibaba 'qwen-image-2.0': no bundled media rate for scope 'Chinese mainland'",
     ]);
+  });
+
+  it("alibaba prices qwen-audio-4-tts per input character in the International and Beijing scopes", () => {
+    expect(PRICING.alibaba["qwen-audio-4-tts"]).toMatchObject({
+      kind: "perUnit",
+      unit: "characters",
+      rates: { "": 0.00002 },
+      source: { asOf: "2026-12-30" },
+    });
+
+    const payload = {
+      model: "qwen-audio-4-tts",
+      input: { text: "Hello from Apicity.", voice: "longanhuan_v4" },
+    };
+
+    // International (Singapore): $0.2 per 10,000 characters.
+    const intl = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://dashscope-intl.aliyuncs.com/api/v1",
+      payload,
+    });
+    expect(intl.warnings).toEqual([]);
+    expect(intl.usd).toBeCloseTo(19 * 0.00002, 12);
+    expect(intl.breakdown).toEqual({
+      units: 19,
+      unit: "characters",
+      perUnitUsd: 0.00002,
+    });
+
+    // The provider's default host is China (Beijing): $0.197866 per 10,000.
+    const beijing = computeEstimate({ provider: "alibaba", payload });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.rateAsOf).toBe("2026-12-30");
+    expect(beijing.usd).toBeCloseTo(19 * 0.0000197866, 12);
+    expect(beijing.breakdown).toEqual({
+      units: 19,
+      unit: "characters",
+      perUnitUsd: 0.0000197866,
+    });
+
+    // Two Chinese characters and a period count as 5 characters (2+2+1).
+    expect(
+      computeEstimate({
+        provider: "alibaba",
+        payload: {
+          model: "qwen-audio-4-tts",
+          input: { text: "你好。", voice: "longanhuan_v4" },
+        },
+      }).breakdown
+    ).toMatchObject({ units: 5, perUnitUsd: 0.0000197866 });
+
+    // No EU row is published for this model.
+    const eu = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://ws.eu-central-1.maas.aliyuncs.com/api/v1",
+      payload,
+      costHints: { alibabaDeploymentScope: "EU" },
+    });
+    expect(eu.usd).toBe(0);
+    expect(eu.warnings).toEqual([
+      "alibaba 'qwen-audio-4-tts': no bundled media rate for scope 'EU'",
+    ]);
+
+    // usage.characters on the recorded response derives the Beijing charge.
+    const actual = extractActual({
+      provider: "alibaba",
+      method: "POST",
+      url: "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+      status: 200,
+      requestBody: payload,
+      responseHeaders: {},
+      responseBody: {
+        output: {
+          finish_reason: "stop",
+          audio: { url: "https://example/a.wav" },
+        },
+        usage: {
+          characters: 19,
+          input_tokens: 5,
+          output_tokens: 20,
+          total_tokens: 25,
+        },
+        request_id: "req-1",
+      },
+    });
+    expect(actual.warnings).toEqual([]);
+    expect(actual.basis).toBe("derived");
+    expect(actual.derivedUsd).toBeCloseTo(19 * 0.0000197866, 12);
   });
 
   it("openai prices gpt-live-1 and gpt-live-1.1 per voice second at the active rate", () => {
@@ -2279,10 +2605,8 @@ describe("PRICING data", () => {
 // variant" rather than on units, which would make `warnings: []` unreachable
 // for reasons that have nothing to do with the hint.
 const HINT_ONLY_KIE = [
-  // happyhorse/video-edit bills (input video duration + output video
-  // duration) x rate and the source clip is as long as the declared output
-  // (ac-u8y5xg), so one durationSeconds counts twice: `units` is the billed
-  // seconds where it differs from the hint.
+  // happyhorse/video-edit bills input plus output. These 6 s clips fit
+  // within the 15 s edit limit, so the billed seconds count each clip twice.
   {
     label: "happyhorse/video-edit @720p",
     model: "happyhorse/video-edit",
@@ -6929,9 +7253,8 @@ describe("kie wan 2.2 / 2.5 per-model pricing (REQ-004)", () => {
       }
     );
 
-    // EX-1 to EX-3: happyhorse/video-edit counts the source clip beside the
-    // edit. The declared output length stands in for the input side unless
-    // inputDurationSeconds overrides it; no warning in the default case.
+    // happyhorse/video-edit bills the full input plus up to 15 s of output.
+    // inputDurationSeconds overrides only the input side.
     it.each([
       {
         label: "EX-1 720p, durationSeconds 6",
@@ -6955,6 +7278,46 @@ describe("kie wan 2.2 / 2.5 per-model pricing (REQ-004)", () => {
         costHints: { durationSeconds: 6, inputDurationSeconds: 10 },
         usd: 2.24,
         units: 16,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "720p, 15 s at the edit limit",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 15 },
+        usd: 4.2,
+        units: 30,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "720p, 16 s just above the edit limit",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 16 },
+        usd: 4.34,
+        units: 31,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "720p, 60 s source",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 60 },
+        usd: 10.5,
+        units: 75,
+        perUnitUsd: 0.14,
+      },
+      {
+        label: "1080p, 60 s source",
+        input: { resolution: "1080p" },
+        costHints: { durationSeconds: 60 },
+        usd: 18,
+        units: 75,
+        perUnitUsd: 0.24,
+      },
+      {
+        label: "720p, durationSeconds 60 + inputDurationSeconds 30",
+        input: { resolution: "720p" },
+        costHints: { durationSeconds: 60, inputDurationSeconds: 30 },
+        usd: 6.3,
+        units: 45,
         perUnitUsd: 0.14,
       },
     ])(

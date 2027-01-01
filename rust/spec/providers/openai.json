@@ -3676,6 +3676,7 @@
         "image"
        ],
        "each": true,
+       "brackets": true,
        "always": true
       },
       {
@@ -3685,6 +3686,14 @@
        ],
        "join": ",",
        "always": true
+      },
+      {
+       "name": "encrypted_edit_state",
+       "path": [
+        "encrypted_edit_state"
+       ],
+       "join": ",",
+       "sendsNull": true
       },
       {
        "name": "mask",

@@ -256,6 +256,189 @@ const perWholeMegapixel = (
   source: source(endpointId, on),
 });
 
+// Alibaba Qwen Image 3.5 edit (card and pricing API read 2026-12-31,
+// ac-rz6fea). Card: $0.008 per input image plus $0.012 per output image up to
+// 2,250,000 pixels (1K) or $0.024 above that threshold (2K), counted on output
+// width x height. Pricing API lists $0.004 per unit (2 units per input image;
+// 3 units per 1K output or 6 units per 2K output).
+//
+// Without `image_size` (omitted or null) the model chooses output dimensions
+// automatically, so the 1K vs 2K tier is not known from the request: fail
+// closed (`units` returns `undefined` with a warning) instead of silently
+// quoting 1K and potentially under-quoting a 2K output by 2x. All six named
+// presets are at most 1,048,576 pixels (<= 2,250,000), so every preset
+// resolves to the 1K ($0.012) tier. Explicit `{ width, height }` follows fal's
+// shared ImageSize default of 512 per side when omitted individually and must
+// satisfy 512x512..2048x2048 total pixels and 1:8..8:1 aspect ratio.
+const QWEN_IMAGE_3P5_EDIT = "alibaba/qwen-image-3.5/edit";
+const QWEN_IMAGE_3P5_TEXT_TO_IMAGE = "alibaba/qwen-image-3.5/text-to-image";
+const QWEN_IMAGE_3P5_AS_OF = "2026-12-31";
+const QWEN_IMAGE_3P5_1K_MAX_PIXELS = 2_250_000;
+const QWEN_IMAGE_3P5_MIN_PIXELS = 512 * 512;
+const QWEN_IMAGE_3P5_MAX_PIXELS = 2048 * 2048;
+const QWEN_IMAGE_3P5_INPUT_IMAGE_USD = 0.008;
+const QWEN_IMAGE_3P5_OUTPUT_1K_USD = 0.012;
+const QWEN_IMAGE_3P5_OUTPUT_2K_USD = 0.024;
+
+function qwenImage3p5ReferenceCount(
+  p: Record<string, unknown>
+): number | undefined {
+  if (
+    !Array.isArray(p.image_urls) ||
+    p.image_urls.length < 1 ||
+    p.image_urls.length > 10
+  ) {
+    return undefined;
+  }
+  return p.image_urls.length;
+}
+
+function qwenImage3p5OutputCount(
+  p: Record<string, unknown>
+): number | undefined {
+  if (p.num_images === undefined) return 1;
+  const count = asNumber(p.num_images);
+  return count !== undefined &&
+    Number.isInteger(count) &&
+    count >= 1 &&
+    count <= 6
+    ? count
+    : undefined;
+}
+
+function qwenImage3p5SizeTier(
+  p: Record<string, unknown>,
+  defaultWhenOmitted?: "1K"
+): "1K" | "2K" | undefined {
+  const size = p.image_size;
+  if (size === undefined) return defaultWhenOmitted;
+  if (size === null) return undefined;
+  const preset = asString(size);
+  if (preset !== undefined) {
+    const dims = PRESET_DIMENSIONS[preset];
+    if (!dims) return undefined;
+    return dims[0] * dims[1] <= QWEN_IMAGE_3P5_1K_MAX_PIXELS ? "1K" : "2K";
+  }
+  const explicit = asObject(size);
+  if (!explicit) return undefined;
+  const width = explicit.width === undefined ? 512 : asNumber(explicit.width);
+  const height =
+    explicit.height === undefined ? 512 : asNumber(explicit.height);
+  if (
+    width === undefined ||
+    height === undefined ||
+    !Number.isInteger(width) ||
+    !Number.isInteger(height) ||
+    width < 1 ||
+    height < 1 ||
+    width > 14142 ||
+    height > 14142
+  ) {
+    return undefined;
+  }
+  const area = width * height;
+  if (
+    area < QWEN_IMAGE_3P5_MIN_PIXELS ||
+    area > QWEN_IMAGE_3P5_MAX_PIXELS ||
+    width > 8 * height ||
+    height > 8 * width
+  ) {
+    return undefined;
+  }
+  return area <= QWEN_IMAGE_3P5_1K_MAX_PIXELS ? "1K" : "2K";
+}
+
+const qwenImage3p5Edit = (): ModelPricing => ({
+  kind: "perUnit",
+  unit: "images",
+  units: (p) => {
+    if (qwenImage3p5ReferenceCount(p) === undefined) return undefined;
+    if (qwenImage3p5SizeTier(p) === undefined) return undefined;
+    return qwenImage3p5OutputCount(p);
+  },
+  warn: (p) => {
+    const messages: string[] = [];
+    if (qwenImage3p5ReferenceCount(p) === undefined) {
+      messages.push(
+        `fal '${QWEN_IMAGE_3P5_EDIT}': image_urls must list 1 to 10 reference images`
+      );
+    }
+    if (qwenImage3p5OutputCount(p) === undefined) {
+      messages.push(
+        `fal '${QWEN_IMAGE_3P5_EDIT}': num_images must be an integer from 1 to 6`
+      );
+    }
+    if (qwenImage3p5SizeTier(p) === undefined) {
+      messages.push(
+        `fal '${QWEN_IMAGE_3P5_EDIT}': image_size is omitted, null, or outside the 512x512..2048x2048 (1:8..8:1) range; pass an explicit image_size to select the 1K ($0.012, <= 2,250,000 px) or 2K ($0.024) tier`
+      );
+    }
+    return messages;
+  },
+  extra: (p) => {
+    const refs = qwenImage3p5ReferenceCount(p);
+    if (refs === undefined) return undefined;
+    return refs * QWEN_IMAGE_3P5_INPUT_IMAGE_USD;
+  },
+  select: [
+    {
+      name: "image_size",
+      required: true,
+      pick: (p) => qwenImage3p5SizeTier(p),
+    },
+  ],
+  rates: {
+    "1K": QWEN_IMAGE_3P5_OUTPUT_1K_USD,
+    "2K": QWEN_IMAGE_3P5_OUTPUT_2K_USD,
+  },
+  source: source(QWEN_IMAGE_3P5_EDIT, QWEN_IMAGE_3P5_AS_OF),
+});
+
+// Alibaba Qwen Image 3.5 text-to-image (card and pricing API read 2026-12-31,
+// ac-hcqqdz). Card: $0.012 per output image up to 2,250,000 pixels (1K) or
+// $0.024 above that threshold (2K), counted on output width x height. Pricing
+// API lists $0.004 per unit (3 units per 1K output or 6 units per 2K output).
+//
+// Unlike edit, text-to-image defaults `image_size` to `"square_hd"` (1024x1024
+// = 1,048,576 px <= 2,250,000 px), so an omitted `image_size` resolves to 1K
+// ($0.012). An explicit `null` tells the model to choose dimensions
+// automatically, so it fails closed (`units` returns `undefined` with a
+// warning) rather than under-quoting a 2K output by 2x.
+const qwenImage3p5TextToImage = (): ModelPricing => ({
+  kind: "perUnit",
+  unit: "images",
+  units: (p) => {
+    if (qwenImage3p5SizeTier(p, "1K") === undefined) return undefined;
+    return qwenImage3p5OutputCount(p);
+  },
+  warn: (p) => {
+    const messages: string[] = [];
+    if (qwenImage3p5OutputCount(p) === undefined) {
+      messages.push(
+        `fal '${QWEN_IMAGE_3P5_TEXT_TO_IMAGE}': num_images must be an integer from 1 to 6`
+      );
+    }
+    if (qwenImage3p5SizeTier(p, "1K") === undefined) {
+      messages.push(
+        `fal '${QWEN_IMAGE_3P5_TEXT_TO_IMAGE}': image_size is null or outside the 512x512..2048x2048 (1:8..8:1) range; omit image_size for the default square_hd (1K, $0.012) or pass an explicit image_size to select the 1K ($0.012, <= 2,250,000 px) or 2K ($0.024) tier`
+      );
+    }
+    return messages;
+  },
+  select: [
+    {
+      name: "image_size",
+      required: true,
+      pick: (p) => qwenImage3p5SizeTier(p, "1K"),
+    },
+  ],
+  rates: {
+    "1K": QWEN_IMAGE_3P5_OUTPUT_1K_USD,
+    "2K": QWEN_IMAGE_3P5_OUTPUT_2K_USD,
+  },
+  source: source(QWEN_IMAGE_3P5_TEXT_TO_IMAGE, QWEN_IMAGE_3P5_AS_OF),
+});
+
 // Krea 3 edit and text-to-image, cards re-read 2026-12-18 (fal.ai model page
 // `pricingInfoOverride` and llms.txt; wording carried since 2026-12-11).
 // `GET /v1/models/pricing` and `publicEndpointBilling` still report $0.025 per
@@ -4031,6 +4214,21 @@ export const fal: Record<string, ModelPricing> = {
   // $0.01.
   "meta/muse-image/edit": perImage("meta/muse-image/edit", 0.01, "2026-10-08"),
 
+  // Alibaba Qwen Image 3.5 edit. See qwenImage3p5Edit() for the 2026-12-31
+  // card ($0.008 per input image + $0.012 up to 2,250,000 px or $0.024 above;
+  // pricing API $0.004/unit). Omitted or null image_size fails closed. The
+  // recorded 2-image portrait_4_3 (768x1024) call billed x-fal-billable-units
+  // 7 ($0.028, moving the wallet from 7.216307409 to 7.188307409 USD).
+  "alibaba/qwen-image-3.5/edit": qwenImage3p5Edit(),
+
+  // Alibaba Qwen Image 3.5 text-to-image. See qwenImage3p5TextToImage() for
+  // the 2026-12-31 card ($0.012 up to 2,250,000 px or $0.024 above; pricing
+  // API $0.004/unit). Omitted image_size defaults to square_hd (1K); explicit
+  // null fails closed. The recorded portrait_16_9 (576x1024) call billed
+  // x-fal-billable-units 3 ($0.012, moving the wallet from 7.188307409 to
+  // 7.176307409 USD).
+  "alibaba/qwen-image-3.5/text-to-image": qwenImage3p5TextToImage(),
+
   // Krea 3 edit. See kreaV3Edit() for the 2026-12-18 per-image card ($0.03 at
   // 1K / $0.06 above 1K, +$0.02 / +$0.07 per reference, high +$0.02, ultra
   // +$0.20 + $0.06 output + $0.07 first 4 refs + $0.02 past 4). The 2026-10-29
@@ -4674,6 +4872,20 @@ export const fal: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.1 },
     source: source("google/lyria-3.5", "2026-10-05"),
+  },
+
+  // Google Lyria 4 bills a flat $0.10 per generated track, "regardless of
+  // duration or file format" (card and pricing API read on 2026-12-30, unit
+  // "audios"). One request returns one track. The recorded call billed
+  // x-fal-billable-units 1, $0.10, moving the wallet from 7.316307409 to
+  // 7.216307409 USD.
+  "google/lyria-4": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.1 },
+    source: source("google/lyria-4", "2026-12-30"),
   },
 
   // Google Lyria 3 Pro bills a flat $0.08 per generated audio (card and

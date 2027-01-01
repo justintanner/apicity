@@ -817,7 +817,11 @@ export const MODEL_SLUGS = {
     // Real-time speech recognition via DashScope WebSocket inference.
     "fun-asr-realtime": "funasrrealtime",
     "qwen-audio-3.1-asr-flash-message": "qwenaudio3p1asrflashmessage",
+    "qwen-audio-4-asr-streaming": "qwenaudio4asrstreaming",
+    // Non-real-time speech recognition (multimodal-generation).
+    "qwen-audio-4-asr": "qwenaudio4asr",
     // Non-real-time speech synthesis (SpeechSynthesizer).
+    "qwen-audio-4-tts": "qwenaudio4tts",
     "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
     "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash",
     // Realtime voice chat via the DashScope /api-ws/v1/realtime WebSocket.
@@ -1043,6 +1047,9 @@ export const MODEL_SLUGS = {
     "bria/fibo-edit-1.5/product-holding": "briafiboedit",
     "bria/fibo-edit-1.5/virtual-try-on": "briafiboedit",
     "google/lyria-3.5": "googlelyria3",
+    "google/lyria-4": "lyria4",
+    "alibaba/qwen-image-3.5/edit": "qwenimg3p5",
+    "alibaba/qwen-image-3.5/text-to-image": "qwenimg3p5",
     "fal-ai/lyria3/pro": "lyria3pro",
     "fal-ai/minimax-music/v2.5": "mmmusic25",
     "fal-ai/elevenlabs/music": "elmusic",
@@ -1426,6 +1433,9 @@ export const MODEL_SLUGS = {
     "bytedance/seedance-2.0/video-edit": "sd2",
     "bytedance/seedance-2.0/reference-to-video": "sd2",
     "alibaba/wan-2.7/video-edit": "wan2p7",
+    "alibaba/qwen-audio-4/tts": "qwenaudio4tts",
+    "alibaba/qwen-image-3.5/edit": "qwenimg3p5",
+    "alibaba/qwen-image-3.5/text-to-image": "qwenimg3p5",
     "google/gemini-omni-1.1-flash/reference-to-video": "geminiomni1p1f",
     "runwayml/aleph-2": "aleph2",
     "x-ai/grok-imagine-video-v1.5/reference-to-video": "grokimgv1p5",
@@ -1499,6 +1509,8 @@ export const MODEL_SLUGS = {
     "mureka-ai/mureka-v9.5/generate-bgm": "mureka",
     "mureka-ai/mureka-v9.5/generate-song": "mureka",
     "mureka-ai/mureka-v9.5/prompt-to-song": "mureka",
+    "mureka-ai/mureka-v9.6/generate-bgm": "mureka",
+    "mureka-ai/mureka-v9.6/generate-song": "mureka",
   },
 } as const;
 
@@ -2215,6 +2227,9 @@ export const MODEL_DISPLAY = {
     "happyhorse-1.0-video-edit": "HappyHorse Edit",
     "fun-asr-realtime": "Fun-ASR-Realtime",
     "qwen-audio-3.1-asr-flash-message": "Qwen Audio 3.1 ASR Flash Message",
+    "qwen-audio-4-asr-streaming": "Qwen Audio 4 ASR Streaming",
+    "qwen-audio-4-asr": "Qwen Audio 4 ASR",
+    "qwen-audio-4-tts": "Qwen-Audio-4-TTS",
     "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus",
     "qwen-audio-3.1-tts-flash": "Qwen-Audio-3.1-TTS-Flash",
     "qwen-audio-3.0-realtime-plus": "Qwen Audio 3.0 Realtime Plus",
@@ -2430,6 +2445,9 @@ export const MODEL_DISPLAY = {
     "bria/fibo-edit-1.5/product-holding": "Bria Fibo Edit 1.5 Product Holding",
     "bria/fibo-edit-1.5/virtual-try-on": "Bria Fibo Edit 1.5 Virtual Try On",
     "google/lyria-3.5": "Google Lyria 3.5",
+    "google/lyria-4": "Lyria 4",
+    "alibaba/qwen-image-3.5/edit": "Qwen Image 3.5 Edit",
+    "alibaba/qwen-image-3.5/text-to-image": "Qwen Image 3.5",
     "fal-ai/lyria3/pro": "Lyria 3 Pro",
     "fal-ai/minimax-music/v2.5": "MiniMax Music 2.5+",
     "fal-ai/elevenlabs/music": "Eleven Music",
@@ -2873,6 +2891,9 @@ export const MODEL_DISPLAY = {
     "bytedance/seedance-2.0/video-edit": "Seedance 2 Edit",
     "bytedance/seedance-2.0/reference-to-video": "Seedance 2",
     "alibaba/wan-2.7/video-edit": "Wan 2.7 Edit",
+    "alibaba/qwen-audio-4/tts": "Qwen-Audio-4-TTS",
+    "alibaba/qwen-image-3.5/edit": "Qwen Image 3.5 Edit",
+    "alibaba/qwen-image-3.5/text-to-image": "Qwen Image 3.5",
     "google/gemini-omni-1.1-flash/reference-to-video": "Gemini Omni 1.1 Flash",
     "runwayml/aleph-2": "Runway Aleph 2",
     "x-ai/grok-imagine-video-v1.5/reference-to-video": "Grok Imagine Video 1.5",
@@ -2949,6 +2970,8 @@ export const MODEL_DISPLAY = {
     "mureka-ai/mureka-v9.5/generate-bgm": "Mureka V9.5 BGM",
     "mureka-ai/mureka-v9.5/generate-song": "Mureka V9.5 Song",
     "mureka-ai/mureka-v9.5/prompt-to-song": "Mureka V9.5 Prompt-to-Song",
+    "mureka-ai/mureka-v9.6/generate-bgm": "Mureka V9.6 BGM",
+    "mureka-ai/mureka-v9.6/generate-song": "Mureka V9.6 Song",
   },
 } as const;
 

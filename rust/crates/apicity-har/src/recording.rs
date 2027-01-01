@@ -57,6 +57,18 @@ pub struct MatchEvidence {
     /// Entries that carry a body and whose `_id` does not leave it out: the
     /// body was hashed.
     pub body_hashed: usize,
+    /// Entries whose stored body holds a summarized-media placeholder and
+    /// whose `_id` hashes that stored body: the recording was made by
+    /// `setupPollyByStoredBody`.
+    pub stored_body: usize,
+}
+
+/// True when a stored body holds a placeholder written by
+/// `summarize_json_request_body_media`.
+fn has_summarized_media(text: &str) -> bool {
+    text.contains("<inline ")
+        && (text.contains(" data URL — replace with a real URL or upload>")
+            || text.contains("<inline base64 data; "))
 }
 
 /// The request an entry stores, as a replay request with its body read as
@@ -94,29 +106,43 @@ pub fn stored_headers(entry: &HarEntry) -> Vec<(String, String)> {
 /// text still equals what was sent.
 pub fn match_evidence(har: &Har) -> MatchEvidence {
     let ignoring = MatchConfig::harness_ignoring_body();
+    let hashed = MatchConfig::harness();
     let mut evidence = MatchEvidence::default();
     for entry in &har.log.entries {
-        if entry.request.post_data.is_none() {
+        let Some(post_data) = &entry.request.post_data else {
             continue;
-        }
+        };
         let headers = stored_headers(entry);
-        let Ok(without_body) = request_id(&stored_request(entry, &headers), &ignoring) else {
+        let stored = stored_request(entry, &headers);
+        let Ok(without_body) = request_id(&stored, &ignoring) else {
             continue;
         };
         if entry.id.as_deref() == Some(without_body.as_str()) {
             evidence.body_ignored += 1;
         } else {
             evidence.body_hashed += 1;
+            if post_data.text.as_deref().is_some_and(has_summarized_media) {
+                if let Ok(with_stored_body) = request_id(&stored, &hashed) {
+                    if entry.id.as_deref() == Some(with_stored_body.as_str()) {
+                        evidence.stored_body += 1;
+                    }
+                }
+            }
         }
     }
     evidence
 }
 
 /// The harness configuration a recording was made under, read off its
-/// entries: body ignored when an entry with a body has an id without it.
+/// entries: body ignored when an entry with a body has an id without it,
+/// stored body when an entry with summarized inline media hashes to its
+/// stored text, otherwise the default raw-body match.
 pub fn infer_match_config(har: &Har) -> MatchConfig {
-    if match_evidence(har).body_ignored > 0 {
+    let evidence = match_evidence(har);
+    if evidence.body_ignored > 0 {
         MatchConfig::harness_ignoring_body()
+    } else if evidence.stored_body > 0 {
+        MatchConfig::harness_stored_body()
     } else {
         MatchConfig::harness()
     }

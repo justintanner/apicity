@@ -500,12 +500,14 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
           const form = new FormData();
           if (Array.isArray(req.image)) {
             for (const img of req.image) {
-              form.append("image", img);
+              form.append("image[]", img);
             }
           } else {
             form.append("image", req.image);
           }
           form.append("prompt", req.prompt);
+          if (req.encrypted_edit_state !== undefined)
+            form.append("encrypted_edit_state", req.encrypted_edit_state);
           if (req.mask !== undefined) form.append("mask", req.mask);
           if (req.markup !== undefined) form.append("markup", req.markup);
           if (req.model !== undefined) form.append("model", req.model);

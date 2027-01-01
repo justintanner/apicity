@@ -863,12 +863,19 @@ export function buildRequest(binding, called, given) {
         parts.push({ name: part.name, value: joined(value, part.join) });
         continue;
       }
+      const itemName =
+        part.each && part.brackets && Array.isArray(value)
+          ? `${part.name}[]`
+          : part.name;
       for (const entry of itemsOf(part, value)) {
         const item = (part.item && getPath(entry, part.item)) ?? entry;
         if (isBlobDescription(item)) {
-          parts.push(namedFile(part, item.$blob, body, entry));
+          parts.push({
+            ...namedFile(part, item.$blob, body, entry),
+            name: itemName,
+          });
         } else {
-          parts.push({ name: part.name, value: partText(part, item) });
+          parts.push({ name: itemName, value: partText(part, item) });
         }
       }
     }

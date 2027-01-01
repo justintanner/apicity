@@ -14,6 +14,6 @@ export const PROVIDER = {
   checks: CHECKS,
   errors: ERRORS,
   headings: { names: {"authorization":"Authorization","content-type":"Content-Type","x-dashscope-async":"X-DashScope-Async","x-dashscope-ossresourceresolve":"X-DashScope-OssResourceResolve"}, carrier: "object", bare: "empty" },
-  schemas: [0,44,78,123,161,null,null,218,null,296,386,218],
+  schemas: [0,44,122,167,205,null,null,272,null,350,457,272],
   examples: EXAMPLES,
 };

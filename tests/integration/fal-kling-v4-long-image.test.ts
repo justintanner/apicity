@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kling 4.0 long image", () => {
@@ -12,7 +16,7 @@ describe("fal Kling 4.0 long image", () => {
   });
 
   it("renders a short ecommerce page from one product image", async () => {
-    ctx = setupPolly("fal/kling-v4-long-image");
+    ctx = setupPollyByStoredBody("fal/kling-v4-long-image");
     const provider = createFal({
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,

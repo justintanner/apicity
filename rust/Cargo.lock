@@ -10,7 +10,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "apicity"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-core",
  "apicity-spec",
@@ -24,14 +24,14 @@ dependencies = [
 
 [[package]]
 name = "apicity-abi"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "apicity-check"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-script",
  "flate2",
@@ -43,7 +43,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-cli"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-core",
  "apicity-cost",
@@ -69,7 +69,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-codegen"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-check",
  "apicity-core",
@@ -82,7 +82,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-core"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-check",
  "apicity-script",
@@ -100,7 +100,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-cost"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-core",
  "apicity-script",
@@ -115,7 +115,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-cost-wasm"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-abi",
  "apicity-cost",
@@ -125,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-har"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-vectors",
  "base64",
@@ -138,7 +138,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-har-wasm"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-abi",
  "apicity-har",
@@ -147,14 +147,14 @@ dependencies = [
 
 [[package]]
 name = "apicity-node"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "apicity-paygate"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-core",
  "apicity-cost",
@@ -166,7 +166,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-script"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "indexmap",
  "serde",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-spec"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-check",
  "apicity-core",
@@ -186,7 +186,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-test"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-check",
  "apicity-core",
@@ -207,7 +207,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-transport"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-core",
  "apicity-spec",
@@ -227,7 +227,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-vectors"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "flate2",
  "serde_json",
@@ -235,7 +235,7 @@ dependencies = [
 
 [[package]]
 name = "apicity-wasm"
-version = "0.34.6"
+version = "0.34.9"
 dependencies = [
  "apicity-abi",
  "apicity-core",

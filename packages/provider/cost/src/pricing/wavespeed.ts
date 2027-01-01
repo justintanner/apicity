@@ -895,6 +895,80 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "360p": 0.035, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
     source: source("google/gemini-omni-1.1-flash/image-to-video", "2026-12-05"),
   },
+  // POST /api/v3/model/price (2026-12-31) prorates $0.035 per 1,000
+  // characters of text alone. Han counts twice, every other code point
+  // once. 10,000 Han or 20,000 emoji quote $0.70, one more is refused.
+  "alibaba/qwen-audio-4/tts": {
+    kind: "perUnit",
+    unit: "characters",
+    units: (p) => {
+      const text = asString(p.text);
+      if (!text) return undefined;
+      let count = 0;
+      for (const ch of text) {
+        count += /\p{Script=Han}/u.test(ch) ? 2 : 1;
+        if (count > 20_000) return undefined;
+      }
+      return count;
+    },
+    select: [],
+    rates: { "": 0.000035 },
+    source: source("alibaba/qwen-audio-4/tts", "2026-12-31"),
+  },
+  // base_price 12000 micros, min_price 20000, discount_rate 100 on 2026-12-30
+  // (model page, formula_shape 979b81c789750048, price_inputs: images and
+  // resolution). The page states each input image adds $0.008 including the
+  // first, on top of $0.012 (1k, default) or $0.024 (2k). Free quotes
+  // (POST /api/v3/model/pricing) read 2026-12-30 agree across 1, 2 and 10
+  // images at 1k ($0.020, $0.028, $0.092) and 2k ($0.032, $0.040, $0.104);
+  // aspect_ratio, background, consistent_edit, enable_prompt_expansion and
+  // seed add nothing. One request returns one image.
+  "alibaba/qwen-image-3.5/edit": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.012, "2k": 0.024 },
+    extra: (p) => {
+      if (
+        !Array.isArray(p.images) ||
+        p.images.length < 1 ||
+        p.images.length > 10
+      ) {
+        return undefined;
+      }
+      return 0.008 * p.images.length;
+    },
+    source: source("alibaba/qwen-image-3.5/edit", "2026-12-30"),
+  },
+  // base_price 12000 micros, min_price 12000, discount_rate 100 on 2026-12-31
+  // (model page, formula_shape 83df26a423cf8ece, price_inputs: resolution).
+  // Free quotes (POST /api/v3/model/pricing) read 2026-12-31 agree on
+  // $0.012 (1k, default) and $0.024 (2k); aspect_ratio, background,
+  // enable_prompt_expansion and seed add nothing. One request returns one
+  // image.
+  "alibaba/qwen-image-3.5/text-to-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.012, "2k": 0.024 },
+    source: source("alibaba/qwen-image-3.5/text-to-image", "2026-12-31"),
+  },
   // base_price 100000 micros, discount_rate 95 on 2026-11-02. The formula
   // is the text-to-video one; the input image adds nothing:
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
@@ -3357,19 +3431,20 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("heygen/voice", "2026-12-11"),
   },
   // base_price 225000 micros, min_price 225000, discount_rate 100 on
-  // 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page record
-  // is fixed-price (variable_price false, price_unit "run", no price_inputs),
-  // and llms.txt prices one BGM track at $0.225 with no output_format
-  // surcharge. Free quotes (POST /api/v3/model/price) read 2026-12-12 returned
-  // $0.225 for the recorded prompt, a 1- and a 1,024-character prompt, and
-  // each output_format (mp3, wav, flac). One request returns one track.
+  // 2026-12-11 (survey catalog), 2026-12-12 and 2026-12-29 (model page). The
+  // page record is fixed-price (variable_price false, price_unit "run", no
+  // price_inputs), and llms.txt prices one BGM track at $0.225 with no
+  // duration or output_format surcharge. Free quotes (POST /api/v3/model/price)
+  // read 2026-12-29 returned $0.225 for the recorded prompt, a 1- and a
+  // 1,024-character prompt, each output_format (mp3, wav, flac), and duration
+  // 120 and 300 s. One request returns one track.
   "mureka-ai/mureka-v9.5/generate-bgm": {
     kind: "perUnit",
     unit: "generations",
     units: () => 1,
     select: [],
     rates: { "": 0.225 },
-    source: source("mureka-ai/mureka-v9.5/generate-bgm", "2026-12-11"),
+    source: source("mureka-ai/mureka-v9.5/generate-bgm", "2026-12-29"),
   },
   // base_price 5000 micros ($0.005 per 1,000 characters, $0.005 minimum per
   // request), discount_rate 100 on 2026-12-11 (survey catalog) and 2026-12-12
@@ -3394,38 +3469,70 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("heygen/voice/turbo", "2026-12-11"),
   },
   // base_price 225000 micros, min_price 225000, discount_rate 100 on
-  // 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page record
-  // is fixed-price (variable_price false, price_unit "run", no price_inputs),
-  // and llms.txt prices one song at $0.225 with no charges for gender,
-  // output_format, reference_id, vocal_id, or melody_id. Free quotes
-  // (POST /api/v3/model/price) read 2026-12-12 returned $0.225 for the
-  // recorded lyrics, 1- and 5,000-character lyrics, optional prompt (short
+  // 2026-12-11 (survey catalog), 2026-12-12 and 2026-12-29 (model page). The
+  // page record is fixed-price (variable_price false, price_unit "run", no
+  // price_inputs), and llms.txt prices one song at $0.225 with no charges for
+  // gender, duration, output_format, reference_id, vocal_id, or melody_id.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-29 returned $0.225 for
+  // the recorded lyrics, 1- and 5,000-character lyrics, optional prompt (short
   // and 1,024-character), gender (female, male), each output_format (mp3,
-  // wav, flac), and reference/vocal/melody IDs. One request returns one song.
+  // wav, flac), reference/vocal/melody IDs, and duration 120 and 300 s. One
+  // request returns one song.
   "mureka-ai/mureka-v9.5/generate-song": {
     kind: "perUnit",
     unit: "generations",
     units: () => 1,
     select: [],
     rates: { "": 0.225 },
-    source: source("mureka-ai/mureka-v9.5/generate-song", "2026-12-11"),
+    source: source("mureka-ai/mureka-v9.5/generate-song", "2026-12-29"),
   },
   // base_price 750000 micros, min_price 750000, discount_rate 100 on
-  // 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page record
-  // is fixed-price (variable_price false, price_unit "run", no price_inputs),
-  // and llms.txt prices one song at $0.75 with no charges for output_format,
-  // styles, reference_id, or vocal_id. Free quotes (POST /api/v3/model/price)
-  // read 2026-12-12 returned $0.75 for the recorded prompt, an empty body,
-  // 1- and 2,000-character prompts, one, a styles-only and all 13 styles,
-  // each output_format (mp3, wav, flac), and reference/vocal IDs. One request
-  // returns one song.
+  // 2026-12-11 (survey catalog), 2026-12-12 and 2026-12-29 (model page). The
+  // page record is fixed-price (variable_price false, price_unit "run", no
+  // price_inputs), and llms.txt prices one song at $0.75 with no charges for
+  // duration, output_format, styles, reference_id, or vocal_id. Free quotes
+  // (POST /api/v3/model/price) read 2026-12-29 returned $0.75 for the recorded
+  // prompt, an empty body, 1- and 2,000-character prompts, one, a styles-only
+  // and all 13 styles, each output_format (mp3, wav, flac), reference/vocal
+  // IDs, and duration 120 and 300 s. One request returns one song.
   "mureka-ai/mureka-v9.5/prompt-to-song": {
     kind: "perUnit",
     unit: "generations",
     units: () => 1,
     select: [],
     rates: { "": 0.75 },
-    source: source("mureka-ai/mureka-v9.5/prompt-to-song", "2026-12-11"),
+    source: source("mureka-ai/mureka-v9.5/prompt-to-song", "2026-12-29"),
+  },
+  // base_price 225000 micros, min_price 225000, discount_rate 100 on
+  // 2026-12-29 (model page). The page record is fixed-price (variable_price
+  // false, price_unit "run", no price_inputs), and llms.txt prices one BGM
+  // track at $0.225 whatever the duration and output_format. Free quotes
+  // (POST /api/v3/model/price) read 2026-12-29 returned $0.225 for the
+  // recorded prompt, a 1- and a 1,024-character prompt, 120 and 300 seconds,
+  // and each output_format. One request returns one track.
+  "mureka-ai/mureka-v9.6/generate-bgm": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.225 },
+    source: source("mureka-ai/mureka-v9.6/generate-bgm", "2026-12-29"),
+  },
+  // base_price 225000 micros, min_price 225000, discount_rate 100 on
+  // 2026-12-29 (model page). The page record is fixed-price (variable_price
+  // false, price_unit "run", no price_inputs), and llms.txt prices one song at
+  // $0.225 with no charges for gender, duration, output_format, reference_id,
+  // vocal_id, or melody_id. Free quotes (POST /api/v3/model/price) read
+  // 2026-12-29 returned $0.225 for the recorded lyrics, 1- and
+  // 5,000-character lyrics, a style prompt, 120 and 300 seconds, each gender
+  // and output_format, and each file ID. One request returns one song.
+  "mureka-ai/mureka-v9.6/generate-song": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.225 },
+    source: source("mureka-ai/mureka-v9.6/generate-song", "2026-12-29"),
   },
   // base_price 70000 micros ($0.07 per track), min_price 70000, discount_rate
   // 100 on 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page

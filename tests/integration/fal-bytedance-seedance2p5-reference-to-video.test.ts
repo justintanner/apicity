@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import fs from "fs";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalSeedance2p5ReferenceToVideoRequestSchema } from "@apicity/fal/zod";
 import { fixtureInputPath } from "../retired-input-helpers";
@@ -16,7 +20,9 @@ describe("fal bytedance seedance2p5 reference-to-video integration", () => {
   let ctx: PollyContext;
 
   beforeEach(() => {
-    ctx = setupPolly("fal/bytedance-seedance2p5-reference-to-video");
+    ctx = setupPollyByStoredBody(
+      "fal/bytedance-seedance2p5-reference-to-video"
+    );
   });
 
   afterEach(async () => {

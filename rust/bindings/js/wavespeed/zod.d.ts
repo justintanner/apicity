@@ -319,6 +319,66 @@ export type WaveSpeedAlibabaHappywanVideoExtendRequest = {
 };
 export declare const WaveSpeedAlibabaHappywanVideoExtendRequestSchema: RequestSchema<WaveSpeedAlibabaHappywanVideoExtendRequest>;
 
+export type WaveSpeedAlibabaQwenAudio4TtsRequest = {
+  /** Text to convert to speech, up to 20,000 characters. Each Han character counts twice. */
+  text: string;
+  /** Preset voice. WaveSpeed defaults to longanlingxin_v4. */
+  voice?: "longanlingxin_v4" | "longanlingxi_v4" | "longanfengyue_v4" | "tangxiaoning_v4" | "longanhuan_v4" | "xunanchuan_v4" | "fangqingyue_v4" | "hanjinzhou_v4" | "heyaochen_v4" | "zhouzhiheng_v4" | "chenganhe_v4" | "linyujia_v4" | "qiaoqingyou_v4" | "suyuan_v4" | "fangtinglan_v4" | "chenzhaoyang_v4" | "liangmoheng_v4" | "suhuaining_v4" | "chengshuyan_v4" | "Ethan_v4" | "Claire_v4" | "Beth_v4" | "Cally_v4" | "Abby_v4" | "xuyanchu_v4" | "wenhuaizhi_v4" | "huozhuoshi_v4" | "longxiaoxia_v4" | "yuxiaoyun_v4" | "anmingyuan_v4" | "longling_v4" | "longniuniu_v4" | "longxiu_v4";
+  /** Delivery instructions. The provider may truncate them after 100 characters, counting Han characters twice. */
+  instruction?: string;
+  /** At most one language or dialect code, such as en, zh or zh-sh. */
+  language_hints?: Array<string>;
+  /** Target duration in 0.1-second steps, up to 60 seconds. Omit or set to 0 for natural pacing. */
+  duration?: number;
+  /** Speaking speed multiplier. Defaults to 1. */
+  speed?: number;
+  /** Pitch multiplier. Defaults to 1. */
+  pitch?: number;
+  /** Output volume. Defaults to 50. */
+  volume?: number;
+  /** Audio file format. Defaults to wav. */
+  format?: "wav" | "mp3";
+  /** Sample rate in Hz. Defaults to 48000. */
+  sample_rate?: 48000 | 44100 | 24000 | 22050 | 16000 | 12000 | 8000;
+};
+export declare const WaveSpeedAlibabaQwenAudio4TtsRequestSchema: RequestSchema<WaveSpeedAlibabaQwenAudio4TtsRequest>;
+
+export type WaveSpeedAlibabaQwenImage3p5EditRequest = {
+  /** Text prompt describing the desired edit. */
+  prompt: string;
+  /** Reference images for editing, up to 10. */
+  images: Array<string>;
+  /** The aspect ratio of the generated image. If not specified, it is determined automatically from the input image. */
+  aspect_ratio?: "1:1" | "1:2" | "2:1" | "1:3" | "3:1" | "2:3" | "3:2" | "3:4" | "4:3" | "4:5" | "5:4" | "9:16" | "16:9" | "9:21" | "21:9";
+  /** Output resolution tier used for billing. WaveSpeed defaults to `1k`. */
+  resolution?: "1k" | "2k";
+  /** Background of the output image. `transparent` returns a PNG with an alpha channel; describe the transparent area in the prompt. `auto` leaves the background to the prompt. WaveSpeed defaults to `auto`. */
+  background?: "auto" | "transparent";
+  /** Keep the areas your prompt does not mention unchanged. To edit step by step, pass the previous output as the input image. Cannot be combined with a transparent background. WaveSpeed defaults to false. */
+  consistent_edit?: boolean;
+  /** Whether to enable intelligent prompt expansion. WaveSpeed defaults to false. */
+  enable_prompt_expansion?: boolean;
+  /** Random seed for reproducibility (-1 for random, 0-2147483647 for specific seed). */
+  seed?: number;
+};
+export declare const WaveSpeedAlibabaQwenImage3p5EditRequestSchema: RequestSchema<WaveSpeedAlibabaQwenImage3p5EditRequest>;
+
+export type WaveSpeedAlibabaQwenImage3p5TextToImageRequest = {
+  /** Text prompt describing the desired image. */
+  prompt: string;
+  /** The aspect ratio of the generated image. WaveSpeed defaults to `1:1`. */
+  aspect_ratio?: "1:1" | "1:2" | "2:1" | "1:3" | "3:1" | "2:3" | "3:2" | "3:4" | "4:3" | "4:5" | "5:4" | "9:16" | "16:9" | "9:21" | "21:9";
+  /** Output resolution tier used for billing. WaveSpeed defaults to `1k`. */
+  resolution?: "1k" | "2k";
+  /** Background of the output image. `transparent` returns a PNG with an alpha channel; describe the transparent area in the prompt. `auto` leaves the background to the prompt. WaveSpeed defaults to `auto`. */
+  background?: "auto" | "transparent";
+  /** Whether to enable intelligent prompt expansion. WaveSpeed defaults to false. */
+  enable_prompt_expansion?: boolean;
+  /** Random seed for reproducibility (-1 for random, 0-2147483647 for specific seed). */
+  seed?: number;
+};
+export declare const WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema: RequestSchema<WaveSpeedAlibabaQwenImage3p5TextToImageRequest>;
+
 export type WaveSpeedAlibabaWan2p7VideoEditRequest = {
   /** The positive prompt for the edit. */
   prompt: string;
@@ -2164,6 +2224,8 @@ export declare const WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema: Request
 export type WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest = {
   /** Describe the background music: mood, genre, instruments and use. Mureka's official limit is 1,024 characters. */
   prompt: string;
+  /** Target length of the track in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length. */
+  duration?: number;
   /** Audio format of the track WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`. */
   output_format?: "mp3" | "wav" | "flac";
 };
@@ -2174,6 +2236,8 @@ export type WaveSpeedMurekaAiMurekaV9p5GenerateSongRequest = {
   lyrics: string;
   /** Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters. */
   prompt?: string;
+  /** Target length of the song in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length. Cannot be combined with reference_id, vocal_id, or melody_id. */
+  duration?: number;
   /** Optional vocal gender preference. Leave unset to omit this parameter. */
   gender?: "female" | "male";
   /** Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`. */
@@ -2192,6 +2256,8 @@ export type WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest = {
   prompt?: string;
   /** Optional music styles used to guide generation. */
   styles?: Array<"pop" | "rock" | "jazz" | "r&b" | "edm" | "ambient" | "folk" | "latin" | "k-pop" | "j-pop" | "house" | "gospel" | "lo-fi">;
+  /** Target length of the song in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length. Cannot be combined with reference_id or vocal_id. */
+  duration?: number;
   /** Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`. */
   output_format?: "mp3" | "wav" | "flac";
   /** Optional Mureka uploaded reference file ID. */
@@ -2200,6 +2266,36 @@ export type WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest = {
   vocal_id?: string;
 };
 export declare const WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema: RequestSchema<WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest>;
+
+export type WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest = {
+  /** Describe the background music: mood, genre, instruments and use. Mureka's official limit is 1,024 characters. */
+  prompt: string;
+  /** Target length of the track in seconds, 120-300. The track can run slightly shorter or longer. Leave unset to let the model choose the length. It does not change the price. */
+  duration?: number;
+  /** Audio format of the track WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`. */
+  output_format?: "mp3" | "wav" | "flac";
+};
+export declare const WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema: RequestSchema<WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest>;
+
+export type WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest = {
+  /** Lyrics for the generated song. Mureka's official limit is 5,000 characters. */
+  lyrics: string;
+  /** Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters. */
+  prompt?: string;
+  /** Target length of the song in seconds, 120-300. The song can run slightly shorter or longer. Leave unset to let the model choose the length. Cannot be combined with reference_id, vocal_id or melody_id. It does not change the price. */
+  duration?: number;
+  /** Optional vocal gender preference. Leave unset to omit this parameter. */
+  gender?: "female" | "male";
+  /** Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`. */
+  output_format?: "mp3" | "wav" | "flac";
+  /** Optional Mureka uploaded reference file ID. Cannot be combined with duration. */
+  reference_id?: string;
+  /** Optional Mureka uploaded vocal file ID. Cannot be combined with duration. */
+  vocal_id?: string;
+  /** Optional Mureka uploaded melody file ID. Cannot be combined with duration. */
+  melody_id?: string;
+};
+export declare const WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema: RequestSchema<WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest>;
 
 export type WaveSpeedOpenaiGptImage2EditRequest = {
   /** The positive prompt for the generation. */
@@ -2540,7 +2636,7 @@ export type WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequest = {
   resolution?: "480p" | "540p" | "768p" | "1080p";
   /** Output video duration in seconds, 3-15. WaveSpeed default: 5. */
   duration?: number;
-  /** Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true. */
+  /** Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false. */
   enable_prompt_expansion?: boolean;
   /** The random seed to use for the generation. -1 means a random seed will be used. */
   seed?: number;
@@ -2562,7 +2658,7 @@ export type WaveSpeedWavespeedAiMinimaxH3ReferenceToVideoRequest = {
   resolution?: "480p" | "540p" | "768p" | "1080p";
   /** Output video duration in seconds, 3-15. WaveSpeed default: 5. */
   duration?: number;
-  /** Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true. */
+  /** Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false. */
   enable_prompt_expansion?: boolean;
   /** The random seed to use for the generation. -1 means a random seed will be used. */
   seed?: number;
@@ -2580,7 +2676,7 @@ export type WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequest = {
   resolution?: "480p" | "540p" | "768p" | "1080p";
   /** Output video duration in seconds, 3-15. WaveSpeed default: 5. */
   duration?: number;
-  /** Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true. */
+  /** Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false. */
   enable_prompt_expansion?: boolean;
   /** The random seed to use for the generation. -1 means a random seed will be used. */
   seed?: number;
@@ -2602,7 +2698,7 @@ export type WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequest = {
   resolution?: "480p" | "540p" | "768p" | "1080p";
   /** Output video duration in seconds, 3-15. WaveSpeed default: 5. */
   duration?: number;
-  /** Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true. */
+  /** Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false. */
   enable_prompt_expansion?: boolean;
   /** The random seed to use for the generation. -1 means a random seed will be used. */
   seed?: number;
@@ -2618,7 +2714,7 @@ export type WaveSpeedWavespeedAiMinimaxH3TextToVideoRequest = {
   resolution?: "480p" | "540p" | "768p" | "1080p";
   /** Output video duration in seconds, 3-15. WaveSpeed default: 5. */
   duration?: number;
-  /** Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true. */
+  /** Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false. */
   enable_prompt_expansion?: boolean;
   /** The random seed to use for the generation. -1 means a random seed will be used. */
   seed?: number;
@@ -2642,7 +2738,7 @@ export type WaveSpeedWavespeedAiMinimaxH3VideoEditRequest = {
   duration?: number;
   /** Generate native audio for the edit; false keeps the input's audio track. WaveSpeed default: true. */
   generate_audio?: boolean;
-  /** Expand the prompt into a detailed description before generation when that helps; false uses the prompt exactly as written. WaveSpeed default: true. */
+  /** Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false. */
   enable_prompt_expansion?: boolean;
   /** Random seed; a negative value picks a random one. */
   seed?: number;

@@ -2,14 +2,14 @@
   "derived": true,
   "sources": ["AA-Video-T2V v2.1", "AA-Video-I2V v2.1"],
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-24",
+  "capturedOn": "2026-12-30",
   "methodology": "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
   "entries": [
     {
       "rank": 1,
       "model": "Kling 4.5 Preview",
       "creator": "KlingAI",
-      "elo": 1269
+      "elo": 1270
     },
     {
       "rank": 2,
@@ -21,31 +21,31 @@
       "rank": 3,
       "model": "Dreamina Seedance 2.6",
       "creator": "ByteDance Seed",
-      "elo": 1238
+      "elo": 1236
     },
     {
       "rank": 4,
       "model": "PixVerse V7",
       "creator": "PixVerse",
-      "elo": 1208
+      "elo": 1207
     },
     {
       "rank": 5,
       "model": "HappyWan",
       "creator": "Alibaba",
-      "elo": 1197
+      "elo": 1195
     },
     {
       "rank": 6,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1168
+      "elo": 1169
     },
     {
       "rank": 7,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1162
+      "elo": 1161
     },
     {
       "rank": 8,
@@ -55,15 +55,15 @@
     },
     {
       "rank": 9,
-      "model": "Hyperflow H3",
-      "creator": "Video Rebirth",
-      "elo": 1157
-    },
-    {
-      "rank": 10,
       "model": "MAGI-2",
       "creator": "Sand.ai",
       "elo": 1156
+    },
+    {
+      "rank": 10,
+      "model": "Hyperflow H3",
+      "creator": "Video Rebirth",
+      "elo": 1155
     }
   ]
 }

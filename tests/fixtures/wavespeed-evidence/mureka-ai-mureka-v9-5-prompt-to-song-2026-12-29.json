@@ -1,11 +1,18 @@
 {
-  "asOf": "2026-12-11",
-  "verifiedOn": "2026-12-12",
+  "asOf": "2026-12-29",
+  "verifiedOn": "2026-12-29",
   "model": "mureka-ai/mureka-v9.5/prompt-to-song",
   "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/prompt-to-song",
   "request_schema": {
     "additionalProperties": false,
     "properties": {
+      "duration": {
+        "description": "Target length of the song in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If not specified, the model chooses the length. Cannot be combined with reference_id or vocal_id.",
+        "maximum": 300,
+        "minimum": 120,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
       "output_format": {
         "default": "mp3",
         "description": "Output audio format after re-uploading to WaveSpeed CDN.",
@@ -58,6 +65,7 @@
     "x-order-properties": [
       "prompt",
       "styles",
+      "duration",
       "output_format",
       "reference_id",
       "vocal_id"
@@ -73,7 +81,7 @@
     "price_unit": "run",
     "price_inputs": []
   },
-  "llmsPricing": "Pricing is fixed at **$0.75 per song**. Each request generates one song. `output_format`, `styles`, `reference_id`, and `vocal_id` do not add separate charges.",
+  "llmsPricing": "Pricing is fixed at **$0.75 per song**. Each request generates one song. `duration`, `output_format`, `styles`, `reference_id`, and `vocal_id` do not add separate charges.",
   "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
   "currency": "USD",
   "discount_rate": 100,
@@ -189,6 +197,20 @@
       "vocal_id": "voc_123",
       "price": 0.75,
       "discounted_price": 0.75
+    },
+    {
+      "case": "duration 120",
+      "prompt": "Calm pop song",
+      "duration": 120,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "duration 300",
+      "prompt": "Calm pop song",
+      "duration": 300,
+      "price": 0.75,
+      "discounted_price": 0.75
     }
   ],
   "unvalidated": [
@@ -219,6 +241,21 @@
     },
     {
       "case": "unknown field lyrics",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "duration 119 (below min)",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "duration 301 (above max)",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "duration 120.5 (non-integer)",
       "status": 200,
       "price": 0.75
     }

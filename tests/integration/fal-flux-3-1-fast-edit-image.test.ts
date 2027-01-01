@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal FLUX 3.1 Image (Fast) edit-image", () => {
@@ -14,7 +18,7 @@ describe("fal FLUX 3.1 Image (Fast) edit-image", () => {
   // Minimal edit: owned cat photo + prompt, no optional input, so fal
   // defaults to one 1K image ($0.015).
   it("edits the owned cat photo at default 1K", async () => {
-    ctx = setupPolly("fal/flux-3-1-fast-edit-image");
+    ctx = setupPollyByStoredBody("fal/flux-3-1-fast-edit-image");
     const provider = createFal({
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,

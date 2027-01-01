@@ -512,17 +512,15 @@ const inputDurationWarning =
     return [];
   };
 
-// happyhorse/video-edit's billable seconds. Its page bills (input video
-// duration + output video duration) x rate on the required source video_url,
-// whose length the request never carries; the output matches the source, so
-// the declared costHints.durationSeconds stands in for both sides unless the
-// caller overrides the input side with costHints.inputDurationSeconds. An
-// underivable output length returns undefined either way, which keeps the
-// generic could-not-derive-units warning byte-identical.
+// https://docs.kie.ai/market/happyhorse/video-edit.md (read 2026-12-31)
+// KIE bills the full source clip plus the edit, which covers only the first
+// 15 s. The request carries no clip length, so costHints.durationSeconds
+// supplies both lengths unless inputDurationSeconds overrides the input.
 const happyHorseEditSeconds: SecondsResolver = (p, hints) => {
-  const output = seconds(p, hints);
-  if (output === undefined) return undefined;
-  return output + (hintInputSeconds(hints) ?? output);
+  const duration = seconds(p, hints);
+  if (duration === undefined) return undefined;
+  const input = hintInputSeconds(hints) ?? duration;
+  return input + Math.min(duration, 15);
 };
 
 // Kling 4.0 bills the wire duration, defaulting to five seconds. Explicit
@@ -3360,16 +3358,10 @@ export const kie: Record<string, ModelPricing> = {
     { "720p": 0.14, "1080p": 0.24 },
     "https://kie.ai/happyhorse-1-0?model=happyhorse%2Freference-to-video"
   ),
-  // happyhorse/video-edit: same tiered rates as the other happyhorse video
-  // entries, billed on both sides — its page tab prints "Total Cost = Unit
-  // Price x (Input Video Duration + Output Video Duration)" (re-read
-  // 2026-09-17, ac-u8y5xg). The schema has no duration field: the docs bound
-  // only the required source video_url (3–60 s) and the output matches it,
-  // so callers declare that length as costHints.durationSeconds and
-  // happyHorseEditSeconds counts it as input video duration + output;
-  // costHints.inputDurationSeconds overrides the input side when the clip
-  // and the edit differ in length. No committed recording bills this entry
-  // with a creditsConsumed value.
+  // The HappyHorse Video Edit price card below bills input plus output at
+  // 28 credits/s (720p) or 48 credits/s (1080p). The source can run 3–60 s,
+  // but the output stops at 15 s. Card and docs checked 2026-12-31
+  // (https://docs.kie.ai/market/happyhorse/video-edit.md).
   "happyhorse/video-edit": tieredVideoPage(
     "resolution",
     { "720p": 0.14, "1080p": 0.24 },

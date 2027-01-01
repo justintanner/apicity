@@ -14,23 +14,24 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const FIXTURES_DIR = path.join(ROOT, "tests", "fixtures");
 const TEST_DIRS = ["tests/integration", "tests/unit", "tests/functional"];
-const SELF = "tests/unit/retired-input-helpers.test.ts";
+/** The tests of the two helpers, which name them without using a cassette. */
+const SELVES = [
+  "tests/unit/harness-stored-body.test.ts",
+  "tests/unit/retired-input-helpers.test.ts",
+];
 const IDS = Object.keys(RETIRED_INPUTS) as RetiredInputId[];
 const DELETED = IDS.filter((id) => RETIRED_INPUTS[id].deleted);
 const ON_DISK = IDS.filter((id) => !RETIRED_INPUTS[id].deleted);
 const MEDIA_FILE = /\.(jpe?g|png|webp|gif|mp4|mov|m4v|webm)$/i;
 const ASKS_FOR_A_RETIRED_INPUT = 'from "../retired-input-helpers"';
+const LOOKS_UP_BY_STORED_BODY = "setupPollyByStoredBody";
 
 /**
- * The cat files that committed recordings are still keyed to, and so the only
- * cat pictures and clips left under tests/fixtures. The list only shrinks: a
- * file leaves it, and is deleted, when its tests have been recorded again.
+ * The cat pictures and clips left under tests/fixtures. The last three went
+ * when their recordings were keyed to the stored body (ac-vldugz), and none
+ * comes back.
  */
-const CATS_STILL_ON_DISK = [
-  "cat1-kling-o3-3s.mp4",
-  "legacy/2026-12/cat1.jpg",
-  "legacy/cat1.jpg",
-];
+const CATS_STILL_ON_DISK: string[] = [];
 
 /**
  * The tests that ask for a retired input: the ones that read a cat file on
@@ -41,7 +42,6 @@ const CATS_STILL_ON_DISK = [
 const RETIRED_INPUT_TESTS = [
   "tests/integration/alibaba-uploads-policy.test.ts",
   "tests/integration/alibaba-wan-i2v.test.ts",
-  "tests/integration/b2-real-asset-e2e.test.ts",
   "tests/integration/fal-alibaba-happy-horse-image-to-video.test.ts",
   "tests/integration/fal-alibaba-happy-horse-reference-to-video.test.ts",
   "tests/integration/fal-alibaba-happy-horse-video-edit.test.ts",
@@ -204,9 +204,11 @@ function testsUnder(dir: string): string[] {
     .map((file) => path.posix.join(dir, file));
 }
 
-function asksForARetiredInput(file: string): boolean {
-  return readFileSync(path.join(ROOT, file), "utf8").includes(
-    ASKS_FOR_A_RETIRED_INPUT
+function testsThatSay(text: string): string[] {
+  return TEST_DIRS.flatMap(testsUnder).filter(
+    (file) =>
+      !SELVES.includes(file) &&
+      readFileSync(path.join(ROOT, file), "utf8").includes(text)
   );
 }
 
@@ -219,7 +221,7 @@ describe("retired inputs", () => {
     vi.unstubAllEnvs();
   });
 
-  it("leaves no cat picture or clip under tests/fixtures but the keyed ones", () => {
+  it("leaves no cat picture or clip under tests/fixtures", () => {
     const cats = filesUnder(FIXTURES_DIR).filter(
       (file) => MEDIA_FILE.test(file) && /^cat/i.test(path.basename(file))
     );
@@ -285,10 +287,18 @@ describe("retired inputs", () => {
   });
 
   it("lets only the listed tests ask for a retired input", () => {
-    const asking = TEST_DIRS.flatMap(testsUnder)
-      .filter((file) => file !== SELF && asksForARetiredInput(file))
-      .sort();
+    const asking = testsThatSay(ASKS_FOR_A_RETIRED_INPUT);
 
-    expect(asking).toEqual([...RETIRED_INPUT_TESTS].sort());
+    expect(asking.sort()).toEqual([...RETIRED_INPUT_TESTS].sort());
+  });
+
+  // Every other test keeps the exact lookup, which notices another picture.
+  it("lets only those tests look a recording up by its stored body", () => {
+    const lookingUp = testsThatSay(LOOKS_UP_BY_STORED_BODY);
+
+    expect(lookingUp.length).toBeGreaterThan(0);
+    expect(
+      lookingUp.filter((file) => !RETIRED_INPUT_TESTS.includes(file))
+    ).toEqual([]);
   });
 });

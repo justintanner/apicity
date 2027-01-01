@@ -175,6 +175,41 @@ const INLINE_BODIES: &[InlineBody] = &[
     },
 ];
 
+/// A data URL a test writes inline in its own source instead of reading a
+/// fixture file.
+struct InlineDataUrl {
+    test: &'static str,
+    literal: &'static str,
+    extension: &'static str,
+}
+
+const INLINE_DATA_URLS: &[InlineDataUrl] = &[InlineDataUrl {
+    test: "tests/integration/alibaba-qwen-audio-asr.test.ts",
+    literal: "data:audio/wav;base64,UklGRg==",
+    extension: ".wav",
+}];
+
+fn inline_data_url_candidate(root: &Path, entry: &InlineDataUrl) -> Candidate {
+    let source = std::fs::read_to_string(root.join(entry.test))
+        .unwrap_or_else(|error| panic!("{}: {error}", entry.test));
+    assert!(
+        source.contains(&format!("\"{}\"", entry.literal)),
+        "{} no longer holds the string literal {:?}: update INLINE_DATA_URLS",
+        entry.test,
+        entry.literal
+    );
+    let payload = entry
+        .literal
+        .split_once(";base64,")
+        .map(|(_, payload)| payload)
+        .expect("an inline data URL carries ;base64,");
+    let bytes = apicity_har::js::base64::decode(payload);
+    Candidate::new(
+        format!("{}#inline{}", entry.test, entry.extension),
+        bytes,
+    )
+}
+
 /// The content of an inline body, after checking that the named test still
 /// spells each piece. A piece is written as it appears in the TypeScript
 /// source, so `\\n` here is the two characters `\n` there and a line feed in
@@ -264,6 +299,11 @@ fn load_pool() -> Pool {
         INLINE_BODIES
             .iter()
             .map(|body| inline_candidate(&root, body)),
+    );
+    candidates.extend(
+        INLINE_DATA_URLS
+            .iter()
+            .map(|entry| inline_data_url_candidate(&root, entry)),
     );
     Pool::new(candidates)
 }

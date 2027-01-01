@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { fixtureInputPath } from "../retired-input-helpers";
 
 function fixtureDataUrl(name: string, mime: string): string {
@@ -11,7 +15,7 @@ function fixtureDataUrl(name: string, mime: string): string {
 describe("fal Krea 3 edit", () => {
   let ctx: PollyContext;
   beforeEach(() => {
-    ctx = setupPolly("fal/krea-v3-edit");
+    ctx = setupPollyByStoredBody("fal/krea-v3-edit");
   });
   afterEach(async () => {
     await teardownPolly(ctx);

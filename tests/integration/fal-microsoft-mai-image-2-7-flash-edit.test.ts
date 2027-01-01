@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal MAI-Image-2.7 Flash edit", () => {
@@ -14,7 +18,7 @@ describe("fal MAI-Image-2.7 Flash edit", () => {
   // The minimal edit: the owned cat photo and a prompt, with no optional
   // input, so fal picks an output size close to the 768x1024 input.
   it("edits the owned cat photo", async () => {
-    ctx = setupPolly("fal/microsoft-mai-image-2-7-flash-edit");
+    ctx = setupPollyByStoredBody("fal/microsoft-mai-image-2-7-flash-edit");
     const provider = createFal({
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,

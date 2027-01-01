@@ -1027,10 +1027,15 @@
   {
    "path": "run.google",
    "callable": false,
-   "children": 3
+   "children": 4
   },
   {
    "path": "run.google.lyria3p5",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "run.google.lyria4",
    "callable": true,
    "children": 0
   },
@@ -1112,7 +1117,7 @@
   {
    "path": "run.alibaba",
    "callable": false,
-   "children": 7
+   "children": 8
   },
   {
    "path": "run.alibaba.happyWan",
@@ -1321,6 +1326,21 @@
   },
   {
    "path": "run.alibaba.qwenImage3.edit",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "run.alibaba.qwenImage3p5",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "run.alibaba.qwenImage3p5.textToImage",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "run.alibaba.qwenImage3p5.edit",
    "callable": true,
    "children": 0
   },
@@ -4118,6 +4138,122 @@
    "http": {
     "method": "POST",
     "url": "https://fal.run/alibaba/qwen-image-3/text-to-image",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Key {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "runBaseURL",
+      "base": 15,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "noContent": "undefined",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "fal",
+   "dotPath": "alibaba.qwenImage3p5.edit",
+   "method": "POST",
+   "fullUrl": "https://fal.run/alibaba/qwen-image-3.5/edit",
+   "docsUrl": "https://fal.ai/models/alibaba/qwen-image-3.5/edit/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "run.alibaba.qwenImage3p5.edit",
+   "example": {
+    "source": "fal/alibaba-qwen-image-3-5-edit",
+    "payload": {
+     "prompt": "Put the man from image 1 into the street in image 2. He wade… <truncated 587 chars>",
+     "image_urls": [
+      "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/danang.jpg",
+      "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/bangkok-flood-alley-2815.jpg"
+     ],
+     "image_size": "portrait_4_3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://fal.run/alibaba/qwen-image-3.5/edit",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Key {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "runBaseURL",
+      "base": 15,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "noContent": "undefined",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "fal",
+   "dotPath": "alibaba.qwenImage3p5.textToImage",
+   "method": "POST",
+   "fullUrl": "https://fal.run/alibaba/qwen-image-3.5/text-to-image",
+   "docsUrl": "https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "run.alibaba.qwenImage3p5.textToImage",
+   "example": {
+    "source": "fal/alibaba-qwen-image-3-5-text-to-image",
+    "payload": {
+     "prompt": "A vertical 9:16 typographic technical sales poster on a #071… <truncated 1302 chars>",
+     "image_size": "portrait_16_9"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://fal.run/alibaba/qwen-image-3.5/text-to-image",
     "headers": [
      {
       "name": "authorization",
@@ -14604,6 +14740,61 @@
    "http": {
     "method": "POST",
     "url": "https://fal.run/google/lyria-3.5",
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Key {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    },
+    "options": [
+     {
+      "name": "runBaseURL",
+      "base": 15,
+      "baseMode": "concat"
+     }
+    ]
+   },
+   "nullIsAbsent": true,
+   "transport": "http",
+   "response": {
+    "ok": "json",
+    "noContent": "undefined",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "fal",
+   "dotPath": "google.lyria4",
+   "method": "POST",
+   "fullUrl": "https://fal.run/google/lyria-4",
+   "docsUrl": "https://fal.ai/models/google/lyria-4/api",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "run.google.lyria4",
+   "example": {
+    "source": "fal/google-lyria-4",
+    "payload": {
+     "prompt": "Calm solo piano. Instrumental only, no vocals."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://fal.run/google/lyria-4",
     "headers": [
      {
       "name": "authorization",

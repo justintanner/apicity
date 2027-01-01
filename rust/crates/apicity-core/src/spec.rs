@@ -1026,6 +1026,9 @@ pub struct PartSlot {
     /// One part per array item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub each: Option<bool>,
+    /// Array items go under `name[]`, a single value under `name`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub brackets: Option<bool>,
     /// `for (const item of value)`: a text is sent one character at a time.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iterates: Option<bool>,

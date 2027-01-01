@@ -80,7 +80,10 @@ const SCRIPT_MODULES = [
 // value of a pricing module must be a function, the provider's own table, or
 // named in IGNORED_EXPORTS, so a new export forces a decision here.
 const CONSTANTS = {
-  "pricing/alibaba": ["ALIBABA_SCOPED_TOKEN_RATES"],
+  "pricing/alibaba": [
+    "ALIBABA_SCOPED_MEDIA_RATES",
+    "ALIBABA_SCOPED_TOKEN_RATES",
+  ],
   "pricing/alibaba-chat": ["ALIBABA_CHAT"],
   "pricing/bach": ["BACH_MODEL_BY_LOWER"],
   "pricing/elevenlabs": ["ELEVENLABS_LIST_NOTE"],

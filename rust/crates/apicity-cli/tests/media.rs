@@ -9,7 +9,7 @@ mod common;
 
 use std::sync::Arc;
 
-use common::calls::{assert_same_calls, location, to_server, with_media, Call};
+use common::calls::{assert_same_calls, location, to_server, with_media, Call, NamedResponder};
 use common::server::{Answer, Pace, Seen};
 use common::{case, line, Case};
 
@@ -158,7 +158,10 @@ fn a_link_that_moved_is_saved_the_same() {
             };
             let verbose = if status == 302 { "--verbose" } else { "" };
             let case = wavespeed("{}", verbose).case;
-            calls.push(Call::with(case, Arc::new(answer)));
+            calls.push(Call::with(
+                case,
+                NamedResponder::new(format!("moved:{status}:{place}"), Arc::new(answer)),
+            ));
         }
     }
     let links = [
@@ -176,7 +179,10 @@ fn a_link_that_moved_is_saved_the_same() {
                 link.replace("{server-host}", host)
             ))
         };
-        Call::with(case, Arc::new(answer))
+        Call::with(
+            case,
+            NamedResponder::new(format!("link:{link}"), Arc::new(answer)),
+        )
     }));
     assert_same_calls("links that moved", calls);
 }

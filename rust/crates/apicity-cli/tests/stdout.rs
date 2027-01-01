@@ -15,7 +15,8 @@ use std::process::{Command, Output, Stdio};
 use std::thread;
 use std::time::Duration;
 
-use common::{command_for, line, run, take_turn, Cli, Sandbox};
+use common::oracle::typescript_full_disk;
+use common::{command_for, line, run, take_turn, Cli, Outcome, Sandbox};
 
 /// Some hundred kilobytes: more than any pipe holds.
 const LONG: &str = "commands --json";
@@ -57,13 +58,28 @@ fn on_a_full_disk(cli: Cli, args: &str, blocks: u32) -> (Output, usize) {
     (output, fs::read(&file).expect("sh created it").len())
 }
 
+/// Ask the TypeScript CLI for its exit status on a disk with `blocks` of room,
+/// going through the committed oracle by default.
+fn typescript_on_full_disk_code(args: &str, blocks: u32) -> Option<i32> {
+    let case = line(args);
+    let outcome = typescript_full_disk(&case, blocks, || {
+        let (output, _) = on_a_full_disk(Cli::TypeScript, args, blocks);
+        Outcome {
+            stdout: String::new(),
+            stderr: String::new(),
+            code: output.status.code().unwrap_or(-1),
+        }
+    });
+    Some(outcome.code)
+}
+
 #[test]
 fn a_disk_without_room_fails_the_command_in_both() {
     for args in ["--version", LONG] {
-        let (typescript, _) = on_a_full_disk(Cli::TypeScript, args, 0);
+        let typescript_code = typescript_on_full_disk_code(args, 0);
         let (rust, written) = on_a_full_disk(Cli::Rust, args, 0);
         assert_eq!(
-            (typescript.status.code(), rust.status.code()),
+            (typescript_code, rust.status.code()),
             (Some(1), Some(1)),
             "{args}"
         );
@@ -82,12 +98,9 @@ fn a_disk_without_room_fails_the_command_in_both() {
 /// success.
 #[test]
 fn a_disk_that_fills_up_fails_the_command() {
-    let (typescript, _) = on_a_full_disk(Cli::TypeScript, LONG, 16);
+    let typescript_code = typescript_on_full_disk_code(LONG, 16);
     let (rust, written) = on_a_full_disk(Cli::Rust, LONG, 16);
-    assert_eq!(
-        (typescript.status.code(), rust.status.code()),
-        (Some(0), Some(1))
-    );
+    assert_eq!((typescript_code, rust.status.code()), (Some(0), Some(1)));
     assert!(written > 0);
 }
 

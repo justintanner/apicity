@@ -995,6 +995,7 @@ elevenlabs	v1.studio.projects.chapters.snapshots.stream	POST	https://api.elevenl
 fal	alibaba.qwenImage3.edit	POST	https://fal.run/alibaba/qwen-image-3/edit	https://fal.ai/models/alibaba/qwen-image-3/edit/api
 fal	alibaba.qwenImage3.textToImage	POST	https://fal.run/alibaba/qwen-image-3/text-to-image	https://fal.ai/models/alibaba/qwen-image-3/text-to-image/api
 fal	alibaba.qwenImage3p5.edit	POST	https://fal.run/alibaba/qwen-image-3.5/edit	https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+fal	alibaba.qwenImage3p5.textToImage	POST	https://fal.run/alibaba/qwen-image-3.5/text-to-image	https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
 fal	alibaba.wan3p0.textToVideo	POST	https://fal.run/alibaba/wan-3.0/text-to-video	https://fal.ai/models/alibaba/wan-3.0/text-to-video/api
 fal	alibaba.wan3p0.imageToVideo	POST	https://fal.run/alibaba/wan-3.0/image-to-video	https://fal.ai/models/alibaba/wan-3.0/image-to-video/api
 fal	alibaba.wan3p0.referenceToVideo	POST	https://fal.run/alibaba/wan-3.0/reference-to-video	https://fal.ai/models/alibaba/wan-3.0/reference-to-video/api

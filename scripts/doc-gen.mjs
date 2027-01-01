@@ -6870,6 +6870,75 @@ function renderAlibabaRealtimeServerTransport() {
   ].join("\n");
 }
 
+function renderAlibabaLiveServerTransport() {
+  return [
+    "## Live WebSocket transport",
+    "",
+    "`@apicity/alibaba/realtime` also exports `connectAlibabaLive` and",
+    "`alibabaLiveURL`, a WebSocket transport for full-duplex voice chat with",
+    "`qwen-audio-4-live` (`/api-ws/v1/live`). The model listens while it speaks",
+    "and decides when to answer, so there is no commit and no",
+    "`response.create`. The factory leaf `alibaba.ws.apiWs.v1.live(options)`",
+    "lazy-loads `./realtime` the same way.",
+    "",
+    "Model Studio serves this socket on your workspace's own host only, so",
+    "`baseURL` is required and names it. The shared `dashscope` hosts, the",
+    "factory default included, fail with an `AlibabaError` (400) before any",
+    "connection. The workspace ID is in the Model Studio console.",
+    "",
+    "```typescript",
+    'import { connectAlibabaLive } from "@apicity/alibaba/realtime";',
+    "",
+    "const workspaceId = process.env.DASHSCOPE_WORKSPACE_ID!;",
+    "const connection = await connectAlibabaLive({",
+    "  apiKey: process.env.DASHSCOPE_API_KEY!,",
+    "  // Singapore: ap-southeast-1 in place of cn-beijing",
+    "  baseURL: `https://${workspaceId}.cn-beijing.maas.aliyuncs.com`,",
+    '  params: { model: "qwen-audio-4-live" },',
+    "  onEvent: (event) => {",
+    '    if (event.type === "session.output_audio.delta") {',
+    "      // event.delta: base64 24 kHz 16-bit mono PCM",
+    "    }",
+    '    if (event.type === "session.closed") {',
+    "      console.log(event.usage?.active_seconds);",
+    "      connection.close();",
+    "    }",
+    "  },",
+    "});",
+    "",
+    "connection.send({",
+    '  type: "session.update",',
+    '  event_id: "evt_update",',
+    '  session: { model: "beta", delegation: { type: "none" } },',
+    "});",
+    "",
+    "// After session.updated: stream 16 kHz 16-bit mono PCM, silence included,",
+    "// with connection.sendAudio(chunk). To end the session and its billing:",
+    'connection.send({ type: "session.close", event_id: "evt_close" });',
+    "await connection.closed;",
+    "```",
+    "",
+    "- **An open session bills every second**, silence and a muted microphone",
+    "  included, at an active rate or a lower standby rate. Send",
+    "  `session.close`, read `usage.active_seconds` and `usage.paused_seconds`",
+    "  from `session.closed`, then call `close()`: the server can keep the",
+    "  socket open after it.",
+    "- `session.model` is `beta` (the default) or `alpha`. The built-in voices",
+    "  require `beta`. `delegation.type` is required: `none`, `client` or",
+    "  `responses`, which also bills the backend model's tokens.",
+    "- `input` (history), `wake_policy` and `idle_timeout_s` (standby) are",
+    "  accepted in the first `session.update` only.",
+    "- A refused key rejects the handshake with `AlibabaError` (HTTP 401,",
+    "  `InvalidApiKey`). An unknown model opens the socket, then `onError`",
+    "  receives an `AlibabaError` with the code `InvalidParameter`.",
+    "",
+    "See Alibaba Cloud's",
+    "[Qwen-Audio-Live WebSocket access](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live-websocket-access)",
+    "docs for client and server events, delegation and standby.",
+    "",
+  ].join("\n");
+}
+
 // Mined from
 // tests/recordings/anthropic_2966493235/messages-code-review_891889396/
 // (POST /v1/messages against claude-sonnet-4-6 with a system prompt and a
@@ -8216,6 +8285,7 @@ async function generateReadme(providerDir, providerName, endpoints) {
     sections.push(renderAlibabaSpeechRecognition());
     sections.push(renderAlibabaInferenceServerTransport());
     sections.push(renderAlibabaRealtimeServerTransport());
+    sections.push(renderAlibabaLiveServerTransport());
   }
 
   if (providerName === "google") {

@@ -1616,6 +1616,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "alibaba",
     {
+      kind: "accrual",
+      unit: "seconds",
+      reason:
+        "WebSocket session: Qwen-Audio-Live accrues per second at an active or a lower standby rate while the session is open, silence included; session.closed states usage.active_seconds and usage.paused_seconds, and a responses-delegation backend model bills its tokens separately",
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        asOf: "2027-01-01",
+      },
+    },
+    ["WS apiWs.v1.live"]
+  ),
+  ...rows(
+    "alibaba",
+    {
       kind: "metered",
       unit: "characters or tokens",
       reason:

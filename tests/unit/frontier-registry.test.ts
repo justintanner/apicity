@@ -91,10 +91,12 @@ import {
 import {
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaLiveParamsSchema,
   AlibabaQwenAsrMessageModelSchema,
   AlibabaQwenAsrStreamingModelSchema,
   AlibabaQwenAudioAsrModelSchema,
   AlibabaQwenAudioAsrRequestSchema,
+  AlibabaQwenAudioLiveModelSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -368,7 +370,6 @@ const S2S_UNMAPPED = [
   "Gemini Live Duplex 1 (Medium)",
   "Phonic 1.1 (High)",
   "Gemini Live 1 (High)",
-  "Qwen Audio 4 Live (alpha)",
   "Muse Realtime Voice",
   "Realtime1-Mini",
 ];
@@ -471,6 +472,11 @@ const ALIBABA_QWEN_AUDIO_TTS_MODELS = new Set<string>(
  */
 const ALIBABA_QWEN_AUDIO_REALTIME_MODELS = new Set<string>(
   AlibabaQwenAudioRealtimeModelSchema.options[0].options
+);
+
+/** Alibaba Qwen-Audio-Live ids listed by name, for the same reason. */
+const ALIBABA_QWEN_AUDIO_LIVE_MODELS = new Set<string>(
+  AlibabaQwenAudioLiveModelSchema.options[0].options
 );
 
 /**
@@ -1668,6 +1674,15 @@ function liveRegistry() {
           ALIBABA_QWEN_AUDIO_REALTIME_MODELS.has(entry.modelId) &&
           AlibabaRealtimeParamsSchema.safeParse({ model: entry.modelId })
             .success
+        );
+      }
+      // https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live-websocket-access
+      // (read 2027-01-01): the workspace host's /api-ws/v1/live socket takes
+      // the service model as a query param too.
+      if (entry.provider === "alibaba" && entry.dotPath === "apiWs.v1.live") {
+        return (
+          ALIBABA_QWEN_AUDIO_LIVE_MODELS.has(entry.modelId) &&
+          AlibabaLiveParamsSchema.safeParse({ model: entry.modelId }).success
         );
       }
       if (
@@ -4425,12 +4440,45 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       '"Gemini 3.8 Live"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-4-live is not in the google s2s model registry',
     ]);
 
-    // Qwen Audio 4 Live (alpha) entered s2s at #4 on 2026-12-31 unmapped,
-    // pushing Qwen Audio 3.0 Realtime Plus off the board; its Alibaba
-    // Realtime endpoint and pricing still ship, and the s2s registry still
-    // accepts qwen-audio-3.0-realtime-plus while refusing speech synthesizers
-    // and unlisted ids.
-    expect(s2s.endpointMap["Qwen Audio 4 Live (alpha)"]).toEqual([]);
+    // The board scores the alpha version of qwen-audio-4-live, which the
+    // session picks in session.update, on a workspace host.
+    const qwenLive = s2s.endpointMap["Qwen Audio 4 Live (alpha)"];
+    expect(qwenLive).toEqual([
+      {
+        provider: "alibaba",
+        dotPath: "apiWs.v1.live",
+        modelId: "qwen-audio-4-live",
+        transport: "websocket",
+        note: expect.stringContaining('session.model "alpha"') as unknown,
+      },
+    ]);
+    expect(qwenLive[0].note).toContain("connectAlibabaLive");
+    expect(qwenLive[0].note).toContain(
+      "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com"
+    );
+    expect(frontierPrice(qwenLive[0])).toMatchObject({
+      unit: "seconds",
+      min: 0.00065,
+      max: 0.00065,
+      asOf: "2027-01-01",
+    });
+    for (const modelId of ["qwen-audio-3.1-live", "qwen-audio-5-live"]) {
+      expect(
+        resolutionProblems(
+          "s2s",
+          { "Qwen Audio 4 Live (alpha)": [{ ...qwenLive[0], modelId }] },
+          ctx
+        )
+      ).toEqual([
+        `"Qwen Audio 4 Live (alpha)"[0] alibaba apiWs.v1.live model ${modelId} is not in the alibaba s2s model registry`,
+      ]);
+    }
+
+    // Qwen Audio 4 Live (alpha) entered s2s at #4 on 2026-12-31, pushing Qwen
+    // Audio 3.0 Realtime Plus off the board; its Alibaba Realtime endpoint and
+    // pricing still ship, and the s2s registry still accepts
+    // qwen-audio-3.0-realtime-plus while refusing speech synthesizers and
+    // unlisted ids.
     expect(s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"]).toBeUndefined();
     const qwenRealtime = {
       provider: "alibaba",
@@ -4891,6 +4939,23 @@ describe("frontier generated registry", () => {
     expect(frontier("s2s")).toMatchObject([
       {
         type: "s2s",
+        rank: 4,
+        model: "Qwen Audio 4 Live (alpha)",
+        score: 88.9,
+        provider: "alibaba",
+        dotPath: "apiWs.v1.live",
+        modelId: "qwen-audio-4-live",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.00065,
+          max: 0.00065,
+          asOf: "2027-01-01",
+          url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        },
+      },
+      {
+        type: "s2s",
         rank: 5,
         model: "GPT-Live-1.2 (Astra, high)",
         score: 88.3,
@@ -5057,6 +5122,10 @@ describe("frontier generated registry", () => {
     expect(s2sSection).toContain("fal `xai.grokVoice`");
     expect(s2sSection).toContain("0.0013333333 USD/s, dynamic");
     expect(s2sSection).toContain("connectXaiRealtime");
+    expect(s2sSection).toContain("connectAlibabaLive");
+    expect(s2sSection).toMatch(
+      /\| 4 +\| Qwen Audio 4 Live \(alpha\) +\| Alibaba Cloud \| 88\.9 +\| 0\.00065 USD\/s +\| \[alibaba `qwen-audio-4-live`\]\(\.\.\/packages\/provider\/alibaba\/README\.md#apiws\) \(WebSocket\)/
+    );
     expect(s2sSection).toContain("One-shot HTTP turn");
     const ttsSection = doc.slice(
       doc.indexOf("## text-to-speech (`tts`)"),

@@ -1,5 +1,6 @@
 import {
   ALIBABA_SCOPED_MEDIA_RATES,
+  ALIBABA_SCOPED_MEDIA_ROWS,
   ALIBABA_SCOPED_TOKEN_RATES,
   alibabaMediaScope,
 } from "./pricing/alibaba";
@@ -94,6 +95,8 @@ export function alibabaMediaEntry(
   row: PerUnitPricing
 ): { entry?: PerUnitPricing; warning?: string } {
   if (scope === alibabaMediaScope(model)) return { entry: row };
+  const scopedRow = ALIBABA_SCOPED_MEDIA_ROWS[model]?.[scope];
+  if (scopedRow) return { entry: scopedRow };
   const rates = ALIBABA_SCOPED_MEDIA_RATES[model]?.[scope];
   return rates
     ? { entry: { ...row, rates } }

@@ -216,6 +216,43 @@ export type {
 } from "./types";
 
 export {
+  AlibabaQwenAudioLiveModelSchema,
+  AlibabaLiveParamsSchema,
+  AlibabaLiveSessionConfigSchema,
+  AlibabaLiveSessionUpdateEventSchema,
+  AlibabaLiveVoiceSchema,
+} from "./zod";
+export type {
+  AlibabaQwenAudioLiveModel,
+  AlibabaLiveParams,
+  AlibabaLiveVoice,
+  AlibabaLiveFunctionTool,
+  AlibabaLiveHistoryMessage,
+  AlibabaLiveDelegation,
+  AlibabaLiveTransport,
+  AlibabaLiveSessionConfig,
+  AlibabaLiveSessionUpdateEvent,
+} from "./zod";
+export type {
+  AlibabaLiveInputAudioAppendEvent,
+  AlibabaLiveInputAudioMuteEvent,
+  AlibabaLiveItem,
+  AlibabaLiveItemCreateEvent,
+  AlibabaLiveDelegationAppendEvent,
+  AlibabaLiveCommentaryAppendEvent,
+  AlibabaLiveResponseItemCreateEvent,
+  AlibabaLiveResponseCreateEvent,
+  AlibabaLiveSessionCloseEvent,
+  AlibabaLiveClientEvent,
+  AlibabaLiveUsage,
+  AlibabaLiveServerEvent,
+  AlibabaLiveConnection,
+  AlibabaLiveSessionOptions,
+  AlibabaLiveConnectOptions,
+  AlibabaLiveMethod,
+} from "./types";
+
+export {
   AlibabaQwenAudioAsrModelSchema,
   AlibabaQwenAudioAsrInputSchema,
   AlibabaQwenAudioAsrParametersSchema,

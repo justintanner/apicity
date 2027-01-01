@@ -202,6 +202,8 @@ import type {
   AlibabaInferenceContinueTaskRequest,
   AlibabaRealtimeParams,
   AlibabaRealtimeSessionUpdateEvent,
+  AlibabaLiveParams,
+  AlibabaLiveSessionUpdateEvent,
   AlibabaSpeechSynthesizerRequest,
   AlibabaSpeechSynthesizerResponse,
   AlibabaVoiceEnrollmentRequest,
@@ -645,9 +647,175 @@ export interface AlibabaRealtimeMethod {
   schema: ApicitySchema<AlibabaRealtimeParams>;
 }
 
+// -- WebSocket live (wss://{WorkspaceId}.<region>.maas.aliyuncs.com/api-ws/v1/live)
+
+// Every client event takes an event_id of up to 128 characters, which the
+// acknowledgment returns as client_event_id. session.update and session.close
+// require one.
+interface AlibabaLiveClientEventId {
+  event_id?: string;
+}
+
+// Base64 of 16 kHz 16-bit mono PCM.
+export interface AlibabaLiveInputAudioAppendEvent extends AlibabaLiveClientEventId {
+  type: "session.input_audio.append";
+  audio: string;
+}
+
+// A muted session stays active and keeps billing at the active rate.
+export interface AlibabaLiveInputAudioMuteEvent extends AlibabaLiveClientEventId {
+  type: "session.input_audio.mute" | "session.input_audio.unmute";
+}
+
+export type AlibabaLiveItem =
+  | {
+      type: "message";
+      role: "user";
+      content: Array<{ type: "input_text"; text: string }>;
+    }
+  | { type: "function_call_output"; call_id: string; output: string };
+
+// User text, or the result of a frontend function that session.event called.
+export interface AlibabaLiveItemCreateEvent extends AlibabaLiveClientEventId {
+  type: "session.item.create";
+  item: AlibabaLiveItem;
+}
+
+// Progress (thinking) of a delegated task, or a question back to the user
+// (instruction). delegation_id names the delegation operation it answers.
+export interface AlibabaLiveDelegationAppendEvent extends AlibabaLiveClientEventId {
+  type: "session.thinking.append" | "session.instruction.append";
+  delegation_id: string;
+  content: string;
+  start_ms?: number;
+  end_ms?: number;
+}
+
+// The result of a delegated task (with its delegation_id), or user text
+// (without one). `error` states a failed or refused operation.
+export interface AlibabaLiveCommentaryAppendEvent extends AlibabaLiveClientEventId {
+  type: "session.commentary.append";
+  delegation_id?: string;
+  content?: string;
+  start_ms?: number;
+  end_ms?: number;
+  error?: Record<string, unknown>;
+}
+
+// Responses delegation only: input for the backend model, or the result of
+// a function it called.
+export interface AlibabaLiveResponseItemCreateEvent extends AlibabaLiveClientEventId {
+  type: "response.item.create";
+  item: AlibabaLiveItem;
+}
+
+export interface AlibabaLiveResponseCreateEvent extends AlibabaLiveClientEventId {
+  type: "response.create";
+  response?: Record<string, unknown>;
+}
+
+export interface AlibabaLiveSessionCloseEvent {
+  type: "session.close";
+  event_id: string;
+}
+
+export type AlibabaLiveClientEvent =
+  | AlibabaLiveSessionUpdateEvent
+  | AlibabaLiveInputAudioAppendEvent
+  | AlibabaLiveInputAudioMuteEvent
+  | AlibabaLiveItemCreateEvent
+  | AlibabaLiveDelegationAppendEvent
+  | AlibabaLiveCommentaryAppendEvent
+  | AlibabaLiveResponseItemCreateEvent
+  | AlibabaLiveResponseCreateEvent
+  | AlibabaLiveSessionCloseEvent;
+
+// Session seconds, cumulative: session.usage.updated snapshots are not
+// additive, and session.closed carries the final figure. qwen-audio-4-live
+// bills active_seconds and paused_seconds (standby) at their own rates;
+// `seconds` is their sum.
+export interface AlibabaLiveUsage {
+  seconds: number;
+  active_seconds?: number;
+  paused_seconds?: number;
+  [key: string]: unknown;
+}
+
+// One open shape keyed by `type` (session.created, session.updated,
+// session.output_audio.delta, session.closed, error and the rest): a new
+// upstream event must not stop callers compiling.
+export interface AlibabaLiveServerEvent {
+  type: string;
+  event_id?: string;
+  client_event_id?: string;
+  // session.created, session.updated and session.closed: the configuration.
+  session?: { id?: string; model?: string; [key: string]: unknown };
+  // session.output_audio.delta (base64 24 kHz PCM) and the
+  // session.input_transcript.delta / session.output_transcript.delta texts.
+  delta?: string;
+  start_ms?: number;
+  end_ms?: number;
+  // session.delegation.created, .update, .get and .cancel.
+  delegation_id?: string;
+  // session.event (a frontend function call) and response.event (the backend
+  // model).
+  event?: { type?: string; [key: string]: unknown };
+  // session.closed: close_requested, expired, content, remote_hangup, error
+  // or connection_lost.
+  reason?: string;
+  usage?: AlibabaLiveUsage;
+  error?: {
+    type?: string;
+    code?: string;
+    message?: string;
+    param?: string;
+    event_id?: string;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+export interface AlibabaLiveConnection {
+  send(event: AlibabaLiveClientEvent): void;
+  // Sends one chunk of 16 kHz 16-bit mono PCM as session.input_audio.append.
+  sendAudio(chunk: Uint8Array): void;
+  // Drops the socket at once. Send session.close first and wait for
+  // session.closed to read the final usage.
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
+export interface AlibabaLiveSessionOptions {
+  // The socket's query parameters: the Qwen-Audio-Live model.
+  params: AlibabaLiveParams;
+  headers?: Record<string, string>;
+  // Handshake timeout in milliseconds (default 15000).
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (event: AlibabaLiveServerEvent) => void;
+  onError?: (error: Error) => void;
+  // The close code and reason the socket ended with (1005 when the close
+  // frame carried no code, 1006 when the connection dropped without one).
+  onClose?: (code: number, reason: string) => void;
+}
+
+export interface AlibabaLiveConnectOptions extends AlibabaLiveSessionOptions {
+  apiKey: string;
+  // The workspace's own origin: https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com
+  // or https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com. The shared
+  // dashscope hosts do not serve this socket.
+  baseURL: string;
+}
+
+export interface AlibabaLiveMethod {
+  (options: AlibabaLiveSessionOptions): Promise<AlibabaLiveConnection>;
+  schema: ApicitySchema<AlibabaLiveParams>;
+}
+
 export interface AlibabaWsApiWsV1Namespace {
   inference: AlibabaInferenceMethod;
   realtime: AlibabaRealtimeMethod;
+  live: AlibabaLiveMethod;
 }
 
 export interface AlibabaWsApiWsNamespace {

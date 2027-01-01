@@ -288,6 +288,29 @@ impl Shared {
         end
     }
 
+    /// On Windows, shutdown can leave a pending read waiting for the peer's
+    /// FIN. Wait for readability in short intervals so local close can end
+    /// the reader without imposing an idle timeout on an open connection.
+    #[cfg(windows)]
+    fn wait_for_bytes(&self, tcp: &TcpStream) -> bool {
+        use std::os::windows::io::AsRawSocket;
+        use windows_sys::Win32::Networking::WinSock::{WSAPoll, POLLRDNORM, WSAPOLLFD};
+
+        let mut socket = WSAPOLLFD {
+            fd: tcp.as_raw_socket() as usize,
+            events: POLLRDNORM,
+            revents: 0,
+        };
+        while !self.is_over.load(Ordering::Relaxed) {
+            // SAFETY: one writable descriptor for a socket borrowed throughout the call.
+            let ready = unsafe { WSAPoll(&mut socket, 1, PATIENCE.as_millis() as i32) };
+            if ready != 0 {
+                return ready > 0 && socket.revents & POLLRDNORM != 0;
+            }
+        }
+        false
+    }
+
     /// The reading thread.
     fn listen(&self, mut tcp: TcpStream, arrivals: Sender<Arrival>) {
         let mut bytes = vec![0; 64 * 1024];
@@ -296,6 +319,10 @@ impl Shared {
         let closed = loop {
             if let Some(closed) = self.take_in(&bytes[..length], &arrivals) {
                 break closed;
+            }
+            #[cfg(windows)]
+            if !self.wait_for_bytes(&tcp) {
+                break Closed::broken_off();
             }
             length = match read_some(&mut tcp, &mut bytes) {
                 0 => break Closed::broken_off(),
@@ -346,7 +373,7 @@ impl Shared {
     }
 }
 
-/// How long a connection that is to go waits for a server that takes nothing.
+/// How long to wait on the network before checking for a local close.
 const PATIENCE: Duration = Duration::from_millis(250);
 
 fn is_timeout(error: &io::Error) -> bool {

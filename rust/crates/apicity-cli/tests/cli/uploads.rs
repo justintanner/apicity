@@ -4,15 +4,17 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 use std::os::unix::fs::{symlink, PermissionsExt};
 use std::path::Path;
 
-use common::calls::{assert_same_calls, run_call, to_server, Call};
+use crate::common;
+use common::calls::{run_call, to_server, Call};
+use common::oracle::Oracle;
 use common::server::{Answer, Server};
 use common::{case, Case, Cli};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 const ANSWER: &str = r#"{"id":"file_1","type":"file"}"#;
 
@@ -99,7 +101,7 @@ fn a_file_is_sent_the_same() {
             symlink("a.txt", root.join("work/link.txt")).expect("a link must be creatable");
         }),
     );
-    assert_same_calls("a file argument", answered(cases));
+    ORACLE.assert_same_calls("a file argument", answered(cases));
 }
 
 /// The upload never leaves this machine; `--verbose` shows where it was meant
@@ -117,7 +119,7 @@ fn a_bin_nobody_named_is_made_up_the_same() {
         "{}",
         rust.outcome.stderr
     );
-    assert_same_calls("a bin without a name", vec![call]);
+    ORACLE.assert_same_calls("a bin without a name", vec![call]);
 }
 
 #[test]
@@ -133,7 +135,7 @@ fn a_request_with_a_file_comes_from_every_source() {
         let args: Vec<&str> = base.iter().chain(more).copied().collect();
         with_file(&args)
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "where the request comes from",
         answered(vec![
             and(&["--data-file", "body.json"]),
@@ -178,7 +180,7 @@ fn skill_files_are_sent_the_same() {
     ]))
     .env("ANTHROPIC_API_KEY", "test-key")
     .file("work/SKILL.md", "---\nname: x\n---\n")]));
-    assert_same_calls("skill files", calls);
+    ORACLE.assert_same_calls("skill files", calls);
 }
 
 #[test]
@@ -240,7 +242,7 @@ fn a_bad_file_reference_is_refused_the_same() {
         .env("OPENAI_API_KEY", "test-key"),
     ]);
     cases.push(cases[0].clone().tty());
-    assert_same_calls("a bad file reference", answered(cases));
+    ORACLE.assert_same_calls("a bad file reference", answered(cases));
 }
 
 fn hard_link(root: &Path, from: &str, to: &str) {
@@ -300,7 +302,7 @@ fn the_clis_own_files_are_never_uploaded() {
             .env("APICITY_HAR_DIR", "a.txt/har")
             .env("APICITY_PAYGATE_SECRET_FILE", "a.txt/secret"),
     ];
-    assert_same_calls("the CLI's own files", answered(cases));
+    ORACLE.assert_same_calls("the CLI's own files", answered(cases));
 }
 
 #[test]
@@ -343,5 +345,5 @@ fn a_file_that_cannot_be_read_is_refused_the_same() {
                 .expect("a length must be settable");
         }),
     ];
-    assert_same_calls("a file that cannot be read", answered(cases));
+    ORACLE.assert_same_calls("a file that cannot be read", answered(cases));
 }

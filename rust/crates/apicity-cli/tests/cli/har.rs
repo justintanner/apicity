@@ -8,20 +8,21 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 
+use crate::common;
 use base64::Engine;
-use common::calls::{assert_same_calls, to_server, Call, NamedResponder};
-use common::oracle::assert_same_batched;
+use common::calls::{to_server, Call, NamedResponder};
+use common::oracle::Oracle;
 use common::server::{Answer, Pace, Seen};
-use common::sweep::{assert_same_sweep, assert_same_sweep_except, Swept};
+use common::sweep::Swept;
 use common::vectors::{calls_named, ordinary_answer, unwelcome_answers};
 use common::{both_forms, case, line, repo_root, Case};
 use serde_json::json;
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 fn captured(call: Swept) -> Swept {
     Swept {
@@ -33,7 +34,7 @@ fn captured(call: Swept) -> Swept {
 #[test]
 fn every_endpoint_is_recorded_the_same() {
     let calls = calls_named("full", &[ordinary_answer()]);
-    assert_same_sweep("recorded calls", calls.into_iter().map(captured).collect());
+    ORACLE.assert_same_sweep("recorded calls", calls.into_iter().map(captured).collect());
 }
 
 #[test]
@@ -46,7 +47,7 @@ fn every_endpoint_records_an_unwelcome_answer_the_same() {
         .into_iter()
         .map(captured)
         .collect();
-    assert_same_sweep_except("recorded failures", calls, &known);
+    ORACLE.assert_same_sweep_except("recorded failures", calls, &known);
 }
 
 fn chat() -> Case {
@@ -140,7 +141,7 @@ fn awkward_answers_are_recorded_the_same() {
     let streamed = awkward_answers()
         .into_iter()
         .map(|answer| Call::new(ask(r#"{"model":"m","stream":true,"messages":[]}"#), answer));
-    assert_same_calls("awkward answers", plain.chain(streamed).collect());
+    ORACLE.assert_same_calls("awkward answers", plain.chain(streamed).collect());
 }
 
 #[test]
@@ -185,7 +186,7 @@ fn awkward_requests_are_recorded_the_same() {
         ]
         .map(|fields| Call::new(upload(fields), answer())),
     );
-    assert_same_calls("awkward requests", calls);
+    ORACLE.assert_same_calls("awkward requests", calls);
 }
 
 #[test]
@@ -193,7 +194,7 @@ fn a_call_that_never_got_an_answer_is_recorded_the_same() {
     let silent = Answer::json("{}").pace(Pace::Silent);
     let refused = |case: Case| Call::new(case, Answer::json("{}"));
     let nowhere = |command: &str| line(command).env("OPENAI_API_KEY", "sk-test");
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "calls without an answer",
         vec![
             Call::new(models().arg("--timeout").arg("300"), silent.clone()),
@@ -225,7 +226,7 @@ fn a_key_no_header_can_carry_is_recorded_the_same() {
         let case = to_server(line(command)).env("ELEVENLABS_API_KEY", key);
         Call::new(case, Answer::json("{}"))
     };
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "keys no header can carry",
         ["two\nlines", "\u{65e5}\u{672c}"].map(with_key).to_vec(),
     );
@@ -241,7 +242,7 @@ fn a_call_refused_before_it_is_sent_is_recorded_the_same() {
             .arg("secret")
     };
     let answer = || Answer::json("{\"code\":200}");
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "refused calls",
         both_forms(vec![
             paid(),
@@ -265,7 +266,7 @@ fn the_capture_settings_mean_the_same() {
     let failing = |case: Case| Call::new(case, Answer::status_json(500, "{\"error\":\"no\"}"));
     let working = |case: Case| Call::new(case, answer());
     let mode = |mode: &str| bare().arg("--capture-har").arg(mode);
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "capture settings",
         vec![
             working(bare()),
@@ -339,7 +340,7 @@ fn a_saved_result_and_its_recording_agree() {
         .env("OPENAI_API_KEY", "sk-test")
     };
     let respond = NamedResponder::new("saved_result_media", Arc::new(respond));
-    assert_same_calls(
+    ORACLE.assert_same_calls(
         "saved results",
         vec![
             Call::with(draw(), respond.clone()),
@@ -448,7 +449,7 @@ fn har_list_is_the_same() {
     let calls = both_forms(cases)
         .into_iter()
         .map(|case| Call::new(case, Answer::json("{}")));
-    assert_same_calls("har list", calls.collect());
+    ORACLE.assert_same_calls("har list", calls.collect());
 }
 
 #[test]
@@ -511,7 +512,7 @@ fn har_show_and_scrub_are_the_same() {
     let calls = both_forms(cases)
         .into_iter()
         .map(|case| Call::new(case, Answer::json("{}")));
-    assert_same_calls("har show and scrub", calls.collect());
+    ORACLE.assert_same_calls("har show and scrub", calls.collect());
 }
 
 /// Every recording of the repository, by its full path.
@@ -546,7 +547,7 @@ fn every_repository_recording_is_shown_the_same() {
         .iter()
         .map(|file| case(&["har", "show", file, "--bodies", "--json"]))
         .collect::<Vec<Case>>();
-    assert_same_batched("the repository's recordings", cases);
+    ORACLE.assert_same_batched("the repository's recordings", cases);
 }
 
 #[test]
@@ -558,5 +559,5 @@ fn every_repository_recording_scrubs_the_same() {
             files.iter().fold(command, |case, file| case.arg(file))
         })
         .collect::<Vec<Case>>();
-    assert_same_batched("the repository's recordings, checked", cases);
+    ORACLE.assert_same_batched("the repository's recordings, checked", cases);
 }

@@ -3,12 +3,14 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::collections::BTreeSet;
 
+use crate::common;
 use apicity_cost::frontier::{frontier, frontier_types, FrontierOptions, FrontierTypeInfo};
-use common::{assert_same, both_forms, case, line, Case};
+use common::oracle::Oracle;
+use common::{both_forms, case, line, Case};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// Every name of a type: its code, its long name and its aliases.
 fn names(info: &FrontierTypeInfo) -> Vec<String> {
@@ -31,7 +33,7 @@ fn typed(name: &str) -> Case {
 
 #[test]
 fn frontier_lists_the_same_types() {
-    assert_same(
+    ORACLE.assert_same(
         "frontier",
         both_forms(vec![
             line("frontier"),
@@ -50,7 +52,7 @@ fn frontier_ranks_every_type_the_same_under_every_name() {
         .flat_map(names)
         .map(|name| typed(&name))
         .collect();
-    assert_same("frontier by name", both_forms(cases));
+    ORACLE.assert_same("frontier by name", both_forms(cases));
 }
 
 #[test]
@@ -63,7 +65,7 @@ fn frontier_narrows_every_type_to_each_of_its_providers() {
                 .map(|provider| typed(info.kind.as_str()).arg("--provider").arg(&provider))
         })
         .collect();
-    assert_same("frontier by provider", both_forms(cases));
+    ORACLE.assert_same("frontier by provider", both_forms(cases));
 }
 
 #[test]
@@ -73,7 +75,7 @@ fn frontier_says_what_is_configured() {
             .env("XAI_API_KEY", "")
             .env("KIE_API_KEY", "k")
     };
-    assert_same(
+    ORACLE.assert_same(
         "frontier with credentials",
         both_forms(vec![
             keys(line("frontier t2i")),
@@ -88,7 +90,7 @@ fn frontier_says_what_is_configured() {
 
 #[test]
 fn frontier_refuses_the_same() {
-    assert_same(
+    ORACLE.assert_same(
         "frontier refusals",
         both_forms(vec![
             line("frontier nonsense"),

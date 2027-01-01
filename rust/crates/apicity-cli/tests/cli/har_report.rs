@@ -4,22 +4,23 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use crate::common;
 use apicity_core::EndpointSpec;
 use common::corpora::{
     capture, chat, exchange, fixture_folders, over_awkward_files, over_corpora, recording,
     with_files,
 };
 use common::mutations::wrong_in_one_place;
-use common::oracle::{assert_same_batched, assert_same_or_crashed};
+use common::oracle::Oracle;
 use common::vectors::bodies_named;
 use common::{both_forms, line, repo_root};
 use serde_json::{json, Value};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 fn in_tests(folder: &str) -> String {
     repo_root()
@@ -48,7 +49,7 @@ fn the_fixture_folders_report_the_same() {
             "har report {folder} --baseline {folder} --json"
         )));
     }
-    assert_same_batched("the fixture folders", cases);
+    ORACLE.assert_same_batched("the fixture folders", cases);
 }
 
 #[test]
@@ -61,12 +62,12 @@ fn hand_made_corpora_report_the_same() {
         "--provider kie --endpoint api.v1.jobs.createTask",
         "--json --baseline c",
     ];
-    assert_same_batched("hand-made corpora", over_corpora("har report", &flags));
+    ORACLE.assert_same_batched("hand-made corpora", over_corpora("har report", &flags));
 }
 
 #[test]
 fn awkward_files_are_found_the_same() {
-    assert_same_batched("awkward files", over_awkward_files("har report --json"));
+    ORACLE.assert_same_batched("awkward files", over_awkward_files("har report --json"));
 }
 
 #[test]
@@ -83,7 +84,7 @@ fn every_recording_of_the_repository_reports_the_same() {
     cases.push(line(&format!(
         "har report {failures} --baseline {folder} --json"
     )));
-    assert_same_batched("the repository's recordings", cases);
+    ORACLE.assert_same_batched("the repository's recordings", cases);
 }
 
 #[test]
@@ -110,7 +111,7 @@ fn every_usage_error_is_the_same() {
         "har report . --baseline y",
         "har report --help",
     ];
-    assert_same_batched("usage errors", both_forms(commands.map(line).to_vec()));
+    ORACLE.assert_same_batched("usage errors", both_forms(commands.map(line).to_vec()));
 }
 
 fn named(name: &str, text: String) -> (String, String) {
@@ -155,7 +156,7 @@ fn the_baseline_of_a_checkout_is_found_the_same() {
             .map(|command| with_files(line(command), files))
             .to_vec()
     };
-    assert_same_batched(
+    ORACLE.assert_same_batched(
         "the default baseline",
         folders.iter().flat_map(over).collect(),
     );
@@ -244,7 +245,7 @@ fn refusals_are_read_and_grouped_the_same() {
     ];
     let cases =
         ["", "--json"].map(|form| with_files(line(&format!("har report c {form}")), &files));
-    assert_same_batched("refusals", cases.to_vec());
+    ORACLE.assert_same_batched("refusals", cases.to_vec());
 }
 
 /// What a capture notes beyond its exchanges.
@@ -382,7 +383,7 @@ fn captured_calls_report_the_same() {
     let single = files
         .iter()
         .map(|file| with_files(line("har report c --json"), std::slice::from_ref(file)));
-    assert_same_batched("captured calls", single.chain(whole).collect());
+    ORACLE.assert_same_batched("captured calls", single.chain(whole).collect());
 }
 
 /// Exchanges that break the format in ways a hand-edited file can.
@@ -400,7 +401,7 @@ fn broken_exchanges_are_reported_the_same() {
         ];
         with_files(line("har report c --json"), &files)
     };
-    assert_same_or_crashed(
+    ORACLE.assert_same_or_crashed(
         "broken exchanges",
         vec![
             broken("/response/content", json!(null)),
@@ -490,7 +491,7 @@ fn every_schema_judges_the_same() {
         ));
     }
     assert!(turn > 1_000, "most endpoints take a request: {turn}");
-    assert_same_batched("every schema", cases);
+    ORACLE.assert_same_batched("every schema", cases);
 }
 
 fn har_files(folder: &Path, found: &mut Vec<PathBuf>) {
@@ -573,5 +574,5 @@ fn every_recorded_request_is_judged_the_same() {
         }
     }
     assert!(turn > 200, "enough different requests are recorded: {turn}");
-    assert_same_batched("recorded requests", cases);
+    ORACLE.assert_same_batched("recorded requests", cases);
 }

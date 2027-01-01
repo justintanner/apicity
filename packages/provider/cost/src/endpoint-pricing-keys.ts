@@ -65,6 +65,9 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST alibaba.qwenImage3.edit": "alibaba/qwen-image-3/edit",
   "fal POST alibaba.qwenImage3.textToImage":
     "alibaba/qwen-image-3/text-to-image",
+  "fal POST alibaba.qwenImage3p5.edit": "alibaba/qwen-image-3.5/edit",
+  "fal POST alibaba.qwenImage3p5.textToImage":
+    "alibaba/qwen-image-3.5/text-to-image",
   "fal POST alibaba.wan3p0.imageToVideo": "alibaba/wan-3.0/image-to-video",
   "fal POST alibaba.wan3p0.referenceToVideo":
     "alibaba/wan-3.0/reference-to-video",
@@ -272,6 +275,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST google.gemini3p8FlashLiteTts": "google/gemini-3.8-flash-lite-tts",
   "fal POST google.gemini3p8FlashTts": "google/gemini-3.8-flash-tts",
   "fal POST google.lyria3p5": "google/lyria-3.5",
+  "fal POST google.lyria4": "google/lyria-4",
   "fal POST heygen.avatar3.digitalTwin": "fal-ai/heygen/avatar3/digital-twin",
   "fal POST heygen.avatar4.digitalTwin": "fal-ai/heygen/avatar4/digital-twin",
   "fal POST heygen.avatar4.imageToVideo":
@@ -720,6 +724,11 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "alibaba/happywan-prime/video-edit",
   "wavespeed POST api.v3.alibaba.happywanPrime.videoExtend":
     "alibaba/happywan-prime/video-extend",
+  "wavespeed POST api.v3.alibaba.qwenAudio4.tts": "alibaba/qwen-audio-4/tts",
+  "wavespeed POST api.v3.alibaba.qwenImage3p5.edit":
+    "alibaba/qwen-image-3.5/edit",
+  "wavespeed POST api.v3.alibaba.qwenImage3p5.textToImage":
+    "alibaba/qwen-image-3.5/text-to-image",
   "wavespeed POST api.v3.alibaba.wan2p7.videoEdit":
     "alibaba/wan-2.7/video-edit",
   "wavespeed POST api.v3.alibaba.wan3p0.imageToVideo":
@@ -929,6 +938,10 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "mureka-ai/mureka-v9.5/generate-song",
   "wavespeed POST api.v3.murekaAi.murekaV9p5.promptToSong":
     "mureka-ai/mureka-v9.5/prompt-to-song",
+  "wavespeed POST api.v3.murekaAi.murekaV9p6.generateBgm":
+    "mureka-ai/mureka-v9.6/generate-bgm",
+  "wavespeed POST api.v3.murekaAi.murekaV9p6.generateSong":
+    "mureka-ai/mureka-v9.6/generate-song",
   "wavespeed POST api.v3.openai.gptImage2.edit": "openai/gpt-image-2/edit",
   "wavespeed POST api.v3.openai.gptImage2.textToImage":
     "openai/gpt-image-2/text-to-image",

@@ -44,6 +44,252 @@ export const WaveSpeedAceMusicAceMusicV1RequestSchema = z.strictObject({
     .describe("Audio format. WaveSpeed defaults to mp3."),
 });
 
+// alibaba/qwen-audio-4/tts, WaveSpeed model schema and exact price quotes
+// (2026-12-31). A JS string's length counts UTF-16 code units. WaveSpeed
+// accepts 20,000 emoji but only 10,000 Han characters.
+export const WaveSpeedAlibabaQwenAudio4TtsRequestSchema = z.strictObject({
+  text: z
+    .string()
+    .min(1)
+    .refine((text) => {
+      let count = 0;
+      for (const ch of text) {
+        count += /\p{Script=Han}/u.test(ch) ? 2 : 1;
+        if (count > 20_000) return false;
+      }
+      return true;
+    }, "Text exceeds 20,000 billable characters. Each Han character counts twice.")
+    .meta({ maxLength: 20_000 })
+    .describe(
+      "Text to convert to speech, up to 20,000 characters. Each Han character counts twice."
+    ),
+  voice: z
+    .enum([
+      "longanlingxin_v4",
+      "longanlingxi_v4",
+      "longanfengyue_v4",
+      "tangxiaoning_v4",
+      "longanhuan_v4",
+      "xunanchuan_v4",
+      "fangqingyue_v4",
+      "hanjinzhou_v4",
+      "heyaochen_v4",
+      "zhouzhiheng_v4",
+      "chenganhe_v4",
+      "linyujia_v4",
+      "qiaoqingyou_v4",
+      "suyuan_v4",
+      "fangtinglan_v4",
+      "chenzhaoyang_v4",
+      "liangmoheng_v4",
+      "suhuaining_v4",
+      "chengshuyan_v4",
+      "Ethan_v4",
+      "Claire_v4",
+      "Beth_v4",
+      "Cally_v4",
+      "Abby_v4",
+      "xuyanchu_v4",
+      "wenhuaizhi_v4",
+      "huozhuoshi_v4",
+      "longxiaoxia_v4",
+      "yuxiaoyun_v4",
+      "anmingyuan_v4",
+      "longling_v4",
+      "longniuniu_v4",
+      "longxiu_v4",
+    ])
+    .optional()
+    .describe("Preset voice. WaveSpeed defaults to longanlingxin_v4."),
+  instruction: z
+    .string()
+    .optional()
+    .describe(
+      "Delivery instructions. The provider may truncate them after 100 characters, counting Han characters twice."
+    ),
+  language_hints: z
+    .array(z.string())
+    .max(1)
+    .optional()
+    .describe("At most one language or dialect code, such as en, zh or zh-sh."),
+  duration: z
+    .number()
+    .min(0)
+    .max(60)
+    .multipleOf(0.1)
+    .optional()
+    .describe(
+      "Target duration in 0.1-second steps, up to 60 seconds. Omit or set to 0 for natural pacing."
+    ),
+  speed: z
+    .number()
+    .min(0.5)
+    .max(2)
+    .optional()
+    .describe("Speaking speed multiplier. Defaults to 1."),
+  pitch: z
+    .number()
+    .min(0.5)
+    .max(2)
+    .optional()
+    .describe("Pitch multiplier. Defaults to 1."),
+  volume: z
+    .number()
+    .int()
+    .min(0)
+    .max(100)
+    .optional()
+    .describe("Output volume. Defaults to 50."),
+  format: z
+    .enum(["wav", "mp3"])
+    .optional()
+    .describe("Audio file format. Defaults to wav."),
+  sample_rate: z
+    .literal([48000, 44100, 24000, 22050, 16000, 12000, 8000])
+    .optional()
+    .describe("Sample rate in Hz. Defaults to 48000."),
+});
+
+// alibaba/qwen-image-3.5/edit, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/alibaba/qwen-image-3.5/edit,
+// read 2026-12-30). One request returns one edited image.
+export const WaveSpeedAlibabaQwenImage3p5EditRequestSchema = z
+  .strictObject({
+    prompt: z
+      .string()
+      .min(1)
+      .describe("Text prompt describing the desired edit."),
+    images: z
+      .array(z.string().min(1))
+      .min(1)
+      .max(10)
+      .describe("Reference images for editing, up to 10."),
+    aspect_ratio: z
+      .enum([
+        "1:1",
+        "1:2",
+        "2:1",
+        "1:3",
+        "3:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "9:21",
+        "21:9",
+      ])
+      .optional()
+      .describe(
+        "The aspect ratio of the generated image. If not specified, it is determined automatically from the input image."
+      ),
+    resolution: z
+      .enum(["1k", "2k"])
+      .optional()
+      .describe(
+        "Output resolution tier used for billing. WaveSpeed defaults to `1k`."
+      ),
+    background: z
+      .enum(["auto", "transparent"])
+      .optional()
+      .describe(
+        "Background of the output image. `transparent` returns a PNG with an alpha channel; describe the transparent area in the prompt. `auto` leaves the background to the prompt. WaveSpeed defaults to `auto`."
+      ),
+    consistent_edit: z
+      .boolean()
+      .optional()
+      .describe(
+        "Keep the areas your prompt does not mention unchanged. To edit step by step, pass the previous output as the input image. Cannot be combined with a transparent background. WaveSpeed defaults to false."
+      ),
+    enable_prompt_expansion: z
+      .boolean()
+      .optional()
+      .describe(
+        "Whether to enable intelligent prompt expansion. WaveSpeed defaults to false."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(-1)
+      .max(2147483647)
+      .optional()
+      .describe(
+        "Random seed for reproducibility (-1 for random, 0-2147483647 for specific seed)."
+      ),
+  })
+  .refine(
+    ({ consistent_edit, background }) =>
+      !(consistent_edit === true && background === "transparent"),
+    {
+      path: ["consistent_edit"],
+      message:
+        "consistent_edit cannot be combined with a transparent background.",
+    }
+  );
+
+// alibaba/qwen-image-3.5/text-to-image, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/alibaba/qwen-image-3.5/text-to-image,
+// read 2026-12-31). One request returns one image.
+export const WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema =
+  z.strictObject({
+    prompt: z
+      .string()
+      .min(1)
+      .describe("Text prompt describing the desired image."),
+    aspect_ratio: z
+      .enum([
+        "1:1",
+        "1:2",
+        "2:1",
+        "1:3",
+        "3:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "9:21",
+        "21:9",
+      ])
+      .optional()
+      .describe(
+        "The aspect ratio of the generated image. WaveSpeed defaults to `1:1`."
+      ),
+    resolution: z
+      .enum(["1k", "2k"])
+      .optional()
+      .describe(
+        "Output resolution tier used for billing. WaveSpeed defaults to `1k`."
+      ),
+    background: z
+      .enum(["auto", "transparent"])
+      .optional()
+      .describe(
+        "Background of the output image. `transparent` returns a PNG with an alpha channel; describe the transparent area in the prompt. `auto` leaves the background to the prompt. WaveSpeed defaults to `auto`."
+      ),
+    enable_prompt_expansion: z
+      .boolean()
+      .optional()
+      .describe(
+        "Whether to enable intelligent prompt expansion. WaveSpeed defaults to false."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(-1)
+      .max(2147483647)
+      .optional()
+      .describe(
+        "Random seed for reproducibility (-1 for random, 0-2147483647 for specific seed)."
+      ),
+  });
+
 // alibaba/wan-3.0/text-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0TextToVideoRequestSchema = z.object({
@@ -2736,8 +2982,9 @@ export const WaveSpeedMinimaxH3ReferenceToVideoRequestSchema = z.object({
 
 // wavespeed-ai/minimax-h3/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02; enable_prompt_expansion added from
-// the 2026-11-30 read). This is WaveSpeed's open-weights MiniMax H3:
-// MiniMax's own minimax/h3 has no video edit on WaveSpeed.
+// the 2026-11-30 read, default flipped to false on the 2027-01-01 read).
+// This is WaveSpeed's open-weights MiniMax H3: MiniMax's own minimax/h3 has
+// no video edit on WaveSpeed.
 export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
   prompt: z
     .string()
@@ -2792,7 +3039,7 @@ export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
     .boolean()
     .optional()
     .describe(
-      "Expand the prompt into a detailed description before generation when that helps; false uses the prompt exactly as written. WaveSpeed default: true."
+      "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
     ),
   seed: z
     .number()
@@ -2803,7 +3050,8 @@ export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
 
 // wavespeed-ai/minimax-h3-singularity/image-to-video, from WaveSpeed's model
 // schema (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3-singularity/image-to-video,
-// read 2026-12-17). WaveSpeed's open-weights MiniMax H3 Singularity I2V route.
+// read 2026-12-17; enable_prompt_expansion default flipped to false on the
+// 2027-01-01 read). WaveSpeed's open-weights MiniMax H3 Singularity I2V route.
 export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
   z.object({
     prompt: z
@@ -2841,7 +3089,7 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
       .boolean()
       .optional()
       .describe(
-        "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+        "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
       ),
     seed: z
       .number()
@@ -2854,7 +3102,8 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
 
 // wavespeed-ai/minimax-h3-singularity/reference-to-video, from WaveSpeed's
 // model schema (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3-singularity/reference-to-video,
-// read 2026-12-17). The reference_images field docs require at least one
+// read 2026-12-17; enable_prompt_expansion default flipped to false on the
+// 2027-01-01 read). The reference_images field docs require at least one
 // reference input; the published schema cannot say so.
 export const WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema =
   z
@@ -2908,7 +3157,7 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSche
         .boolean()
         .optional()
         .describe(
-          "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+          "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
         ),
       seed: z
         .number()
@@ -2936,7 +3185,8 @@ export const WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema = z.object(
 
 // wavespeed-ai/minimax-h3/text-to-video, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3/text-to-video,
-// read 2026-12-17). WaveSpeed's open-weights MiniMax H3 T2V route.
+// read 2026-12-17; enable_prompt_expansion default flipped to false on the
+// 2027-01-01 read). WaveSpeed's open-weights MiniMax H3 T2V route.
 export const WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema = z.object({
   prompt: z
     .string()
@@ -2964,7 +3214,7 @@ export const WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema = z.object({
     .boolean()
     .optional()
     .describe(
-      "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+      "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
     ),
   seed: z
     .number()
@@ -5282,11 +5532,11 @@ export const WaveSpeedHeygenVoiceRequestSchema = z.object({
 
 // mureka-ai/mureka-v9.5/generate-bgm, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/generate-bgm,
-// read 2026-12-12). One request returns one background-music track. The
-// schema sets no maxLength on `prompt`; its description names Mureka's
-// official 1,024-character limit, which fal's Mureka V9.5 instrumental schema
-// enforces too. The model's price takes no inputs, so the free
-// /api/v3/model/price quote validates none of these fields.
+// read 2026-12-12; `duration` added 2026-12-29). One request returns one
+// background-music track. The schema sets no maxLength on `prompt`; its
+// description names Mureka's official 1,024-character limit, which fal's
+// Mureka V9.5 instrumental schema enforces too. The model's price takes no
+// inputs, so the free /api/v3/model/price quote validates none of these fields.
 export const WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema = z.object({
   prompt: z
     .string()
@@ -5294,6 +5544,15 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema = z.object({
     .max(1024)
     .describe(
       "Describe the background music: mood, genre, instruments and use. Mureka's official limit is 1,024 characters."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(120)
+    .max(300)
+    .optional()
+    .describe(
+      "Target length of the track in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length."
     ),
   output_format: z
     .enum(["mp3", "wav", "flac"])
@@ -5319,9 +5578,13 @@ export const WaveSpeedHeygenVoiceTurboRequestSchema = z.object(
 
 // mureka-ai/mureka-v9.5/generate-song, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/generate-song,
-// read 2026-12-12). One request returns one vocal song. The schema sets no
-// maxLength on `lyrics` or `prompt`; their descriptions name Mureka's official
-// 5,000-character lyrics limit and 1,024-character style prompt limit. The
+// read 2026-12-12; `duration` added 2026-12-29). One request returns one vocal
+// song. The schema sets no maxLength on `lyrics` or `prompt`; their
+// descriptions name Mureka's official 5,000-character lyrics limit and
+// 1,024-character style prompt limit. The `duration` mutual-exclusion rule
+// against `reference_id`, `vocal_id`, and `melody_id` stays in the field
+// description rather than a `.refine()` so `.pick()`, `.omit()`, and
+// `.partial()` continue working on this exported schema in Zod 4.6. The
 // model's price takes no inputs, so the free /api/v3/model/price quote
 // validates none of these fields.
 export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
@@ -5338,6 +5601,15 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
     .optional()
     .describe(
       "Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(120)
+    .max(300)
+    .optional()
+    .describe(
+      "Target length of the song in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length. Cannot be combined with reference_id, vocal_id, or melody_id."
     ),
   gender: z
     .enum(["female", "male"])
@@ -5367,11 +5639,15 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
 
 // mureka-ai/mureka-v9.5/prompt-to-song, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/prompt-to-song,
-// read 2026-12-12). One request returns one song. The schema requires no
-// field (its required example is `{}`) and sets no maxLength on `prompt`; the
-// prompt's description names a 2,000-character limit. `styles` takes up to 13
-// of the 13 listed styles. The model's price takes no inputs, so the free
-// /api/v3/model/price quote validates none of these fields.
+// read 2026-12-12; `duration` added 2026-12-29). One request returns one song.
+// The schema requires no field (its required example is `{}`) and sets no
+// maxLength on `prompt`; the prompt's description names a 2,000-character
+// limit. `styles` takes up to 13 of the 13 listed styles. The `duration`
+// mutual-exclusion rule against `reference_id` and `vocal_id` stays in the
+// field description rather than a `.refine()` so `.pick()`, `.omit()`, and
+// `.partial()` continue working on this exported schema in Zod 4.6. The
+// model's price takes no inputs, so the free /api/v3/model/price quote
+// validates none of these fields.
 export const WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema = z.object({
   prompt: z
     .string()
@@ -5401,6 +5677,15 @@ export const WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema = z.object({
     .max(13)
     .optional()
     .describe("Optional music styles used to guide generation."),
+  duration: z
+    .number()
+    .int()
+    .min(120)
+    .max(300)
+    .optional()
+    .describe(
+      "Target length of the song in seconds, 120 to 300. The result is not exact and can run well past a short target; V9.6 follows the target more closely. If omitted, the model chooses the length. Cannot be combined with reference_id or vocal_id."
+    ),
   output_format: z
     .enum(["mp3", "wav", "flac"])
     .optional()
@@ -5506,6 +5791,113 @@ export const WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema = z.object({
     .optional()
     .describe("Optional Mureka uploaded melody file ID."),
 });
+
+// mureka-ai/mureka-v9.6/generate-bgm, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.6/generate-bgm,
+// read 2026-12-29). One request returns one background-music track. The
+// schema sets no maxLength on `prompt`; its description names Mureka's
+// official 1,024-character limit, which fal's Mureka V9.6 instrumental schema
+// enforces too. The model's price takes no inputs, so the free
+// /api/v3/model/price quote validates none of these fields.
+export const WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(1024)
+    .describe(
+      "Describe the background music: mood, genre, instruments and use. Mureka's official limit is 1,024 characters."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(120)
+    .max(300)
+    .optional()
+    .describe(
+      "Target length of the track in seconds, 120-300. The track can run slightly shorter or longer. Leave unset to let the model choose the length. It does not change the price."
+    ),
+  output_format: z
+    .enum(["mp3", "wav", "flac"])
+    .optional()
+    .describe(
+      "Audio format of the track WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+    ),
+});
+
+// mureka-ai/mureka-v9.6/generate-song, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.6/generate-song,
+// read 2026-12-29). One request returns one vocal song. The schema sets no
+// maxLength on `lyrics` or `prompt`; their descriptions name Mureka's official
+// 5,000-character lyrics limit and 1,024-character style prompt limit. The rule
+// that `duration` excludes the three file IDs is also only in the field
+// description. The model's price takes no inputs, so the free
+// /api/v3/model/price quote validates none of these fields.
+export const WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema = z
+  .object({
+    lyrics: z
+      .string()
+      .min(1)
+      .max(5000)
+      .describe(
+        "Lyrics for the generated song. Mureka's official limit is 5,000 characters."
+      ),
+    prompt: z
+      .string()
+      .max(1024)
+      .optional()
+      .describe(
+        "Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(120)
+      .max(300)
+      .optional()
+      .describe(
+        "Target length of the song in seconds, 120-300. The song can run slightly shorter or longer. Leave unset to let the model choose the length. Cannot be combined with reference_id, vocal_id or melody_id. It does not change the price."
+      ),
+    gender: z
+      .enum(["female", "male"])
+      .optional()
+      .describe(
+        "Optional vocal gender preference. Leave unset to omit this parameter."
+      ),
+    output_format: z
+      .enum(["mp3", "wav", "flac"])
+      .optional()
+      .describe(
+        "Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+      ),
+    reference_id: z
+      .string()
+      .optional()
+      .describe(
+        "Optional Mureka uploaded reference file ID. Cannot be combined with duration."
+      ),
+    vocal_id: z
+      .string()
+      .optional()
+      .describe(
+        "Optional Mureka uploaded vocal file ID. Cannot be combined with duration."
+      ),
+    melody_id: z
+      .string()
+      .optional()
+      .describe(
+        "Optional Mureka uploaded melody file ID. Cannot be combined with duration."
+      ),
+  })
+  .refine(
+    ({ duration, reference_id, vocal_id, melody_id }) =>
+      duration === undefined ||
+      [reference_id, vocal_id, melody_id].every((id) => id === undefined),
+    {
+      message:
+        "duration cannot be combined with reference_id, vocal_id or melody_id.",
+      path: ["duration"],
+    }
+  );
 
 // google/lyria-3-pro/music, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/google/lyria-3-pro/music, read

@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPolly,
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal HappyWan image-to-video", () => {
@@ -24,7 +29,7 @@ describe("fal HappyWan image-to-video", () => {
   });
 
   it("animates the first frame for two seconds at 480p", async () => {
-    ctx = setupPolly("fal/alibaba-happy-wan-image-to-video");
+    ctx = setupPollyByStoredBody("fal/alibaba-happy-wan-image-to-video");
     const fal = createFal({
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,

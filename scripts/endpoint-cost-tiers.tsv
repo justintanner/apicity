@@ -533,6 +533,8 @@ fal	alibaba.qwenAudio3Tts	POST	prohibitive	Media-generation marketplace (image/v
 fal	alibaba.qwenAudio3p1Tts.plus	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.qwenImage3.edit	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.qwenImage3.textToImage	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
+fal	alibaba.qwenImage3p5.edit	POST	expensive	Image editing lists at $0.008 per input image (1–10 images) plus $0.012 (<= 2,250,000 px) or $0.024 (> 2,250,000 px) per output image (1–6 outputs), up to $0.224 per call
+fal	alibaba.qwenImage3p5.textToImage	POST	expensive	Text-to-image lists at $0.012 (<= 2,250,000 px) or $0.024 (> 2,250,000 px) per output image (1–6 outputs), up to $0.144 per call
 fal	alibaba.wan3p0.imageToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.wan3p0.referenceToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	alibaba.wan3p0.textToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
@@ -650,6 +652,7 @@ fal	geminiOmniFlash.v1p2.upscale	POST	prohibitive	Media-generation marketplace (
 fal	google.gemini3p8FlashLiteTts	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	google.gemini3p8FlashTts	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	google.lyria3p5	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
+fal	google.lyria4	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	heygen.avatar3.digitalTwin	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	heygen.avatar4.digitalTwin	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	heygen.avatar4.imageToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
@@ -1946,6 +1949,9 @@ wavespeed	api.v3.alibaba.happywanPrime.talkingAvatar	POST	prohibitive	Per-model 
 wavespeed	api.v3.alibaba.happywanPrime.textToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.alibaba.happywanPrime.videoEdit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.alibaba.happywanPrime.videoExtend	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
+wavespeed	api.v3.alibaba.qwenAudio4.tts	POST	expensive	Text-to-speech lists at $0.035 per 1,000 billable characters ($0.000035–$0.700 across 1–20,000 characters, counting each Han character twice)
+wavespeed	api.v3.alibaba.qwenImage3p5.edit	POST	expensive	One edited image lists at $0.012 (1k, default) or $0.024 (2k) plus $0.008 per input image ($0.020–$0.104 across 1–10 images)
+wavespeed	api.v3.alibaba.qwenImage3p5.textToImage	POST	expensive	One generated image lists at $0.012 (1k, default) or $0.024 (2k)
 wavespeed	api.v3.alibaba.wan2p7.videoEdit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.alibaba.wan3p0.imageToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.alibaba.wan3p0.imageToVideoSpicy	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
@@ -2057,6 +2063,8 @@ wavespeed	api.v3.murekaAi.murekaV9.generateSong	POST	expensive	Vocal song genera
 wavespeed	api.v3.murekaAi.murekaV9p5.generateBgm	POST	expensive	One background-music track lists at a flat $0.225 per request, whatever the prompt or output_format
 wavespeed	api.v3.murekaAi.murekaV9p5.generateSong	POST	expensive	One generated song lists at a flat $0.225 per request, whatever the lyrics, prompt, gender, output_format, or uploaded file IDs
 wavespeed	api.v3.murekaAi.murekaV9p5.promptToSong	POST	expensive	One song generated from a prompt lists at a flat $0.75 per request, whatever the prompt, styles, output_format, or uploaded file IDs
+wavespeed	api.v3.murekaAi.murekaV9p6.generateBgm	POST	expensive	One background-music track lists at a flat $0.225 per request, whatever the prompt, duration, or output_format
+wavespeed	api.v3.murekaAi.murekaV9p6.generateSong	POST	expensive	One generated song lists at a flat $0.225 per request, whatever the lyrics, prompt, duration, gender, output_format, or uploaded file IDs
 wavespeed	api.v3.openai.gptImage2.edit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.openai.gptImage2.textToImage	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.openai.gptImage2p5Flare.edit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy

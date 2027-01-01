@@ -561,6 +561,28 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "alibaba.qwenImage3p5.edit",
+    },
+    tier: "expensive",
+    rationale:
+      "Image editing lists at $0.008 per input image (1–10 images) plus $0.012 (<= 2,250,000 px) or $0.024 (> 2,250,000 px) per output image (1–6 outputs), up to $0.224 per call",
+  },
+
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
+      dotPath: "alibaba.qwenImage3p5.textToImage",
+    },
+    tier: "expensive",
+    rationale:
+      "Text-to-image lists at $0.012 (<= 2,250,000 px) or $0.024 (> 2,250,000 px) per output image (1–6 outputs), up to $0.144 per call",
+  },
+
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "bytedance.seedream.v5p5.textToImage",
     },
     tier: "expensive",
@@ -887,6 +909,36 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.alibaba.qwenAudio4.tts",
+    },
+    tier: "expensive",
+    rationale:
+      "Text-to-speech lists at $0.035 per 1,000 billable characters ($0.000035–$0.700 across 1–20,000 characters, counting each Han character twice)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.alibaba.qwenImage3p5.edit",
+    },
+    tier: "expensive",
+    rationale:
+      "One edited image lists at $0.012 (1k, default) or $0.024 (2k) plus $0.008 per input image ($0.020–$0.104 across 1–10 images)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.alibaba.qwenImage3p5.textToImage",
+    },
+    tier: "expensive",
+    rationale:
+      "One generated image lists at $0.012 (1k, default) or $0.024 (2k)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.meta.museImage2.textToImage",
     },
     tier: "expensive",
@@ -981,6 +1033,26 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     tier: "expensive",
     rationale:
       "One song generated from a prompt lists at a flat $0.75 per request, whatever the prompt, styles, output_format, or uploaded file IDs",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.murekaAi.murekaV9p6.generateBgm",
+    },
+    tier: "expensive",
+    rationale:
+      "One background-music track lists at a flat $0.225 per request, whatever the prompt, duration, or output_format",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.murekaAi.murekaV9p6.generateSong",
+    },
+    tier: "expensive",
+    rationale:
+      "One generated song lists at a flat $0.225 per request, whatever the lyrics, prompt, duration, gender, output_format, or uploaded file IDs",
   },
   {
     match: { provider: "wavespeed" },

@@ -1,0 +1,338 @@
+{
+  "asOf": "2026-12-29",
+  "model": "mureka-ai/mureka-v9.6/generate-song",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/mureka-ai/mureka-v9.6/generate-song",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "duration": {
+        "description": "Target length of the song in seconds, 120 to 300. The result can run slightly shorter or longer. If not specified, the model chooses the length. Cannot be combined with reference_id, vocal_id or melody_id.",
+        "maximum": 300,
+        "minimum": 120,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "gender": {
+        "description": "Optional vocal gender preference. Leave unselected to omit this parameter.",
+        "enum": ["female", "male"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "lyrics": {
+        "description": "Lyrics for the generated song. Official limit: up to 5000 characters.",
+        "minLength": 1,
+        "type": "string",
+        "x-rows": 8,
+        "x-ui-component": "textarea"
+      },
+      "melody_id": {
+        "description": "Optional Mureka uploaded melody file ID.",
+        "type": "string",
+        "x-hidden": true
+      },
+      "output_format": {
+        "default": "mp3",
+        "description": "Output audio format after re-uploading to WaveSpeed CDN.",
+        "enum": ["mp3", "wav", "flac"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Optional style prompt for the song. Official limit: up to 1024 characters.",
+        "type": "string",
+        "x-rows": 4,
+        "x-ui-component": "textarea"
+      },
+      "reference_id": {
+        "description": "Optional Mureka uploaded reference file ID.",
+        "type": "string",
+        "x-hidden": true
+      },
+      "vocal_id": {
+        "description": "Optional Mureka uploaded vocal file ID.",
+        "type": "string",
+        "x-hidden": true
+      }
+    },
+    "required": ["lyrics"],
+    "type": "object",
+    "x-order-properties": [
+      "lyrics",
+      "prompt",
+      "duration",
+      "gender",
+      "output_format",
+      "reference_id",
+      "vocal_id",
+      "melody_id"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song",
+  "page": {
+    "model_uuid": "mureka-ai/mureka-v9.6/generate-song",
+    "base_price": 225000,
+    "min_price": 225000,
+    "discount_rate": 100,
+    "variable_price": false,
+    "price_unit": "run",
+    "price_inputs": []
+  },
+  "llmsPricing": "Pricing is fixed at **$0.225 per song**. Each request generates one song. `gender`, `duration`, `output_format`, `reference_id`, `vocal_id`, and `melody_id` do not add separate charges.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "lyrics": "La la la"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "one character",
+      "inputs": {
+        "lyrics": "a"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "5000 characters",
+      "inputs": {
+        "lyrics": "a"
+      },
+      "repeat": {
+        "lyrics": 5000
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "with prompt",
+      "inputs": {
+        "lyrics": "La la la",
+        "prompt": "Upbeat acoustic pop"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "with 1024-character prompt",
+      "inputs": {
+        "lyrics": "La la la",
+        "prompt": "a"
+      },
+      "repeat": {
+        "prompt": 1024
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "duration 120",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 120
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "duration 300",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 300
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "gender female",
+      "inputs": {
+        "lyrics": "La la la",
+        "gender": "female"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "gender male",
+      "inputs": {
+        "lyrics": "La la la",
+        "gender": "male"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "output_format mp3",
+      "inputs": {
+        "lyrics": "La la la",
+        "output_format": "mp3"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "output_format wav",
+      "inputs": {
+        "lyrics": "La la la",
+        "output_format": "wav"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "output_format flac",
+      "inputs": {
+        "lyrics": "La la la",
+        "output_format": "flac"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "with reference_id",
+      "inputs": {
+        "lyrics": "La la la",
+        "reference_id": "ref_123"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "with vocal_id",
+      "inputs": {
+        "lyrics": "La la la",
+        "vocal_id": "voc_123"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "with melody_id",
+      "inputs": {
+        "lyrics": "La la la",
+        "melody_id": "mel_123"
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "5001-character lyrics",
+      "inputs": {
+        "lyrics": "a"
+      },
+      "repeat": {
+        "lyrics": 5001
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "1025-character prompt",
+      "inputs": {
+        "lyrics": "La la la",
+        "prompt": "a"
+      },
+      "repeat": {
+        "prompt": 1025
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration 119",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 119
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration 301",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 301
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration 120.5",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 120.5
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration with reference_id",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 120,
+        "reference_id": "ref_123"
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration with vocal_id",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 120,
+        "vocal_id": "voc_123"
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "duration with melody_id",
+      "inputs": {
+        "lyrics": "La la la",
+        "duration": 120,
+        "melody_id": "mel_123"
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "off-list gender neutral",
+      "inputs": {
+        "lyrics": "La la la",
+        "gender": "neutral"
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "off-list output_format ogg",
+      "inputs": {
+        "lyrics": "La la la",
+        "output_format": "ogg"
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "empty lyrics",
+      "inputs": {
+        "lyrics": ""
+      },
+      "status": 200,
+      "price": 0.225
+    },
+    {
+      "case": "missing lyrics",
+      "inputs": {},
+      "status": 200,
+      "price": 0.225
+    }
+  ]
+}

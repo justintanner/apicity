@@ -49,10 +49,32 @@ const MEDIA_SCOPES: Readonly<Record<string, AlibabaScope>> = {
 export const alibabaMediaScope = (model: string): AlibabaScope =>
   MEDIA_SCOPES[model] ?? "International";
 
+// Media ids whose rates are also bundled for a scope other than the one their
+// row quotes. Only the rates differ; the unit and the selectors are the row's.
+export const ALIBABA_SCOPED_MEDIA_RATES: Readonly<
+  Record<
+    string,
+    Partial<Record<AlibabaScope, Readonly<Record<string, number>>>>
+  >
+> = {
+  // China (Beijing) and Germany (Frankfurt) per second of input audio.
+  "qwen-audio-4-asr": {
+    "Chinese mainland": { "": 0.000028 },
+    EU: { "": 0.00003 },
+  },
+  // China (Beijing) per second of input audio.
+  "qwen-audio-4-asr-streaming": { "Chinese mainland": { "": 0.000035 } },
+  // China (Beijing): $0.197866 per 10,000 input characters.
+  "qwen-audio-4-tts": { "Chinese mainland": { "": 0.0000197866 } },
+  // China (Beijing): $0.2 per 10,000 input characters (read 2026-12-31).
+  "qwen-audio-3.1-tts-plus": { "Chinese mainland": { "": 0.00002 } },
+};
+
 // Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
 // /api/v1/services/audio/tts/SpeechSynthesizer bills separately on input and
 // output tokens (`usage.input_tokens`, `usage.output_tokens`), unlike the
-// character-billed sibling models (`qwen-audio-3.1-tts-plus`). Published USD
+// character-billed sibling models (`qwen-audio-4-tts`,
+// `qwen-audio-3.1-tts-plus`). Published USD
 // per million tokens (read 2026-12-11): China (Beijing) $0.212 / $1.696;
 // International (Singapore) and EU (Frankfurt) $0.23 / $1.87.
 export const ALIBABA_SCOPED_TOKEN_RATES: Readonly<
@@ -561,11 +583,60 @@ export const alibaba: Record<string, ModelPricing> = {
     source: { ...source, asOf: "2026-12-11" },
   },
 
+  // Speech recognition — Qwen-Audio-4-ASR over
+  // /api/v1/services/aigc/multimodal-generation/generation, International
+  // (Singapore) list rate per second of the whole input audio, silence
+  // included. Context, hot words and output are free. The request does not
+  // state the audio's length, so the caller passes costHints.durationSeconds;
+  // the response states the billed whole seconds in `usage.duration` (6 for
+  // 5.95 s). See ALIBABA_SCOPED_MEDIA_RATES for Beijing and Frankfurt.
+  // Singapore's 36,000-second free quota is not modelled.
+  "qwen-audio-4-asr": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => hintSeconds(hints),
+    select: [],
+    rates: { "": 0.00003 },
+    source: { ...source, asOf: "2026-12-31" },
+  },
+
+  // Qwen Audio 4 ASR Streaming bills through the last detected sentence,
+  // rounded to the nearest second. Pass task-finished payload.usage.duration
+  // once. Context and output tokens are free. The Singapore list rate
+  // excludes free quota. See ALIBABA_SCOPED_MEDIA_RATES for Beijing.
+  "qwen-audio-4-asr-streaming": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const seconds = hintSeconds(hints);
+      return seconds === undefined ? undefined : Math.round(seconds);
+    },
+    select: [],
+    rates: { "": 0.00005 },
+    source: { ...source, asOf: "2026-12-30" },
+  },
+
+  // Speech synthesis — Qwen-Audio-4-TTS over
+  // /api/v1/services/audio/tts/SpeechSynthesizer, International (Singapore)
+  // list rate of $0.2 per 10,000 input characters; output audio is not billed
+  // and the response states the billed count in `usage.characters`. China
+  // (Beijing) lists $0.197866, bundled in ALIBABA_SCOPED_MEDIA_RATES.
+  // Singapore's 10,000-character free quota is not modelled.
+  "qwen-audio-4-tts": {
+    kind: "perUnit",
+    unit: "characters",
+    units: ttsCharacters,
+    select: [],
+    rates: { "": 0.00002 },
+    source: { ...source, asOf: "2026-12-30" },
+  },
+
   // Speech synthesis — Qwen-Audio-TTS Plus over
   // /api/v1/services/audio/tts/SpeechSynthesizer, International (Singapore)
   // list rate of $0.3 per 10,000 input characters; output audio is not billed
   // and the response states the billed count in `usage.characters`. China
-  // (Beijing) lists $0.2 per 10,000 characters.
+  // (Beijing) lists $0.2 per 10,000 characters, bundled in
+  // ALIBABA_SCOPED_MEDIA_RATES.
   "qwen-audio-3.1-tts-plus": {
     kind: "perUnit",
     unit: "characters",

@@ -1,6 +1,6 @@
 {
   "name": "@apicity/elevenlabs",
-  "version": "0.34.6",
+  "version": "0.34.9",
   "description": "ElevenLabs provider for sound effect generation, text-to-speech, and audio APIs.",
   "license": "MIT",
   "repository": {
@@ -29,7 +29,7 @@
     }
   },
   "dependencies": {
-    "ws": "^8.23.0",
+    "ws": "^8.23.4",
     "zod": "^4.6.6"
   },
   "devDependencies": {

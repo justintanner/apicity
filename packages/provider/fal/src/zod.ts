@@ -1842,6 +1842,278 @@ export const FalAlibabaQwenImage3EditRequestSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
+// Alibaba Qwen Image 3.5 (shared image_size)
+// ---------------------------------------------------------------------------
+
+// Pinned to the live queue OpenAPI read on 2026-12-31
+// (sha256 3b3bc39e8211be7696ab6ab5aba5f79d12cfe8ea6316edd49aa8d1ba2bb97829).
+// Total pixels must be between 512x512 and 2048x2048, with an aspect ratio
+// from 1:8 to 8:1. Width and height carry fal's shared ImageSize defaults (512)
+// so both remain optional in input JSON Schema.
+// Docs: https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+export const FalAlibabaQwenImage3p5ImageSizeSchema = z.union([
+  z.enum([
+    "square_hd",
+    "square",
+    "portrait_4_3",
+    "portrait_16_9",
+    "landscape_4_3",
+    "landscape_16_9",
+  ]),
+  z
+    .object({
+      width: z
+        .number()
+        .int()
+        .min(1)
+        .max(14142)
+        .default(512)
+        .describe("The width of the generated image."),
+      height: z
+        .number()
+        .int()
+        .min(1)
+        .max(14142)
+        .default(512)
+        .describe("The height of the generated image."),
+    })
+    .refine(
+      ({ width, height }) => {
+        const area = width * height;
+        return (
+          area >= 512 * 512 &&
+          area <= 2048 * 2048 &&
+          width <= 8 * height &&
+          height <= 8 * width
+        );
+      },
+      {
+        message:
+          "alibaba/qwen-image-3.5 image_size requires 512x512 to 2048x2048 total pixels and an aspect ratio from 1:8 to 8:1.",
+        path: ["width"],
+      }
+    ),
+]);
+
+// ---------------------------------------------------------------------------
+// Alibaba Qwen Image 3.5 edit
+// ---------------------------------------------------------------------------
+
+// Pinned to the live queue OpenAPI read on 2026-12-31
+// (sha256 3b3bc39e8211be7696ab6ab5aba5f79d12cfe8ea6316edd49aa8d1ba2bb97829).
+// Field order follows x-fal-order-properties. The card's 1-10 image_urls bound
+// and cross-field rules (consistent_edit vs transparent; transparent vs jpeg)
+// live in superRefine so JSON Schema stays exact against the live OpenAPI.
+// Docs: https://fal.ai/models/alibaba/qwen-image-3.5/edit/api
+export const FalAlibabaQwenImage3p5EditRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(5000)
+      .describe(
+        "Text prompt describing the desired edit. Reference input images in order as 'image 1', 'image 2', 'image 3'. Max 5000 characters."
+      ),
+    image_size: FalAlibabaQwenImage3p5ImageSizeSchema.nullable()
+      .optional()
+      .describe(
+        "The size of the generated image. Total pixels must be between 512x512 and 2048x2048, with an aspect ratio from 1:8 to 8:1. Omit to let the model choose automatically."
+      ),
+    enable_prompt_expansion: z
+      .boolean()
+      .nullable()
+      .optional()
+      .describe(
+        "Whether to rewrite the prompt before generation. Enabled when unset."
+      ),
+    prompt_expansion_mode: z
+      .enum(["direct", "agent"])
+      .default("agent")
+      .describe(
+        "Prompt rewriting mode. Applies only when prompt expansion is enabled."
+      ),
+    enable_thinking: z
+      .boolean()
+      .nullable()
+      .optional()
+      .describe(
+        "Whether to think while rewriting the prompt, which can improve quality but takes longer. Applies only when prompt expansion is enabled. Enabled when unset."
+      ),
+    background: z
+      .enum(["auto", "transparent"])
+      .default("auto")
+      .describe(
+        "Set to `transparent` to generate an image with an alpha channel, and describe the transparent areas in the prompt. Requires `png` or `webp` output."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(0)
+      .max(2147483647)
+      .nullable()
+      .optional()
+      .describe("Optional random seed for reproducibility (0-2147483647)."),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Enable content moderation for input and output. Disabling it requires account authorization; unauthorized requests are always checked."
+      ),
+    sync_mode: z
+      .boolean()
+      .default(false)
+      .describe(
+        "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+      ),
+    num_images: z
+      .number()
+      .int()
+      .min(1)
+      .max(6)
+      .default(1)
+      .describe("The number of images to generate (1-6)."),
+    output_format: z
+      .enum(["jpeg", "png", "webp"])
+      .default("png")
+      .describe("The format of the generated image."),
+    image_urls: z
+      .array(z.string())
+      .describe(
+        "Reference images for editing (1-10 images required). Order matters: describe each image's role in input order in the prompt. Resolution: 384-2048px per side. Max decoded size: 10 MiB each."
+      ),
+    consistent_edit: z
+      .boolean()
+      .default(false)
+      .describe(
+        "Preserve the areas outside the requested edit. For step-by-step editing, pass the previous result as the only reference image. Cannot be combined with a transparent background."
+      ),
+  })
+  .superRefine((value, ctx) => {
+    if (value.image_urls.length < 1 || value.image_urls.length > 10) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["image_urls"],
+        message: "image_urls requires 1 to 10 reference image URLs.",
+      });
+    }
+    value.image_urls.forEach((url, index) => {
+      if (url.length === 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["image_urls", index],
+          message: "Reference image URL must not be empty.",
+        });
+      }
+    });
+    if (value.consistent_edit && value.background === "transparent") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["consistent_edit"],
+        message:
+          "consistent_edit cannot be combined with a transparent background.",
+      });
+    }
+    if (value.background === "transparent" && value.output_format === "jpeg") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["output_format"],
+        message: "Transparent backgrounds require png or webp output.",
+      });
+    }
+  });
+
+// ---------------------------------------------------------------------------
+// Alibaba Qwen Image 3.5 text-to-image
+// ---------------------------------------------------------------------------
+
+// Pinned to the live queue OpenAPI read on 2026-12-31
+// (sha256 d9c0e3f49143e10ec4ed26fa802cb2c9ffd17bc3730962f5892667312e9a9e4a).
+// Field order follows x-fal-order-properties. The transparent vs jpeg rule
+// lives in superRefine so JSON Schema stays exact against the live OpenAPI.
+// Docs: https://fal.ai/models/alibaba/qwen-image-3.5/text-to-image/api
+export const FalAlibabaQwenImage3p5TextToImageRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(5000)
+      .describe(
+        "Text prompt describing the desired image. Supports Chinese and English. Max 5000 characters."
+      ),
+    image_size: FalAlibabaQwenImage3p5ImageSizeSchema.nullable()
+      .default("square_hd")
+      .describe(
+        "The size of the generated image. Total pixels must be between 512x512 and 2048x2048, with an aspect ratio from 1:8 to 8:1. Set to `null` to let the model choose automatically."
+      ),
+    enable_prompt_expansion: z
+      .boolean()
+      .nullable()
+      .optional()
+      .describe(
+        "Whether to rewrite the prompt before generation. Enabled when unset."
+      ),
+    prompt_expansion_mode: z
+      .enum(["direct", "agent"])
+      .default("agent")
+      .describe(
+        "Prompt rewriting mode. Applies only when prompt expansion is enabled."
+      ),
+    enable_thinking: z
+      .boolean()
+      .nullable()
+      .optional()
+      .describe(
+        "Whether to think while rewriting the prompt, which can improve quality but takes longer. Applies only when prompt expansion is enabled. Enabled when unset."
+      ),
+    background: z
+      .enum(["auto", "transparent"])
+      .default("auto")
+      .describe(
+        "Set to `transparent` to generate an image with an alpha channel, and describe the transparent areas in the prompt. Requires `png` or `webp` output."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(0)
+      .max(2147483647)
+      .nullable()
+      .optional()
+      .describe("Optional random seed for reproducibility (0-2147483647)."),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Enable content moderation for input and output. Disabling it requires account authorization; unauthorized requests are always checked."
+      ),
+    sync_mode: z
+      .boolean()
+      .default(false)
+      .describe(
+        "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+      ),
+    num_images: z
+      .number()
+      .int()
+      .min(1)
+      .max(6)
+      .default(1)
+      .describe("The number of images to generate (1-6)."),
+    output_format: z
+      .enum(["jpeg", "png", "webp"])
+      .default("png")
+      .describe("The format of the generated image."),
+  })
+  .superRefine((value, ctx) => {
+    if (value.background === "transparent" && value.output_format === "jpeg") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["output_format"],
+        message: "Transparent backgrounds require png or webp output.",
+      });
+    }
+  });
+
+// ---------------------------------------------------------------------------
 // Alibaba Wan 3.0 shared vocabularies
 // ---------------------------------------------------------------------------
 
@@ -3793,6 +4065,28 @@ export type FalAlibabaQwenImage3EditRequestInput =
   FalAlibabaQwenImage3EditRequest;
 export type FalAlibabaQwenImage3EditParsedRequest = z.output<
   typeof FalAlibabaQwenImage3EditRequestSchema
+>;
+export type FalAlibabaQwenImage3p5EditParams = z.infer<
+  typeof FalAlibabaQwenImage3p5EditRequestSchema
+>;
+export type FalAlibabaQwenImage3p5EditRequest = z.input<
+  typeof FalAlibabaQwenImage3p5EditRequestSchema
+>;
+export type FalAlibabaQwenImage3p5EditRequestInput =
+  FalAlibabaQwenImage3p5EditRequest;
+export type FalAlibabaQwenImage3p5EditParsedRequest = z.output<
+  typeof FalAlibabaQwenImage3p5EditRequestSchema
+>;
+export type FalAlibabaQwenImage3p5TextToImageParams = z.infer<
+  typeof FalAlibabaQwenImage3p5TextToImageRequestSchema
+>;
+export type FalAlibabaQwenImage3p5TextToImageRequest = z.input<
+  typeof FalAlibabaQwenImage3p5TextToImageRequestSchema
+>;
+export type FalAlibabaQwenImage3p5TextToImageRequestInput =
+  FalAlibabaQwenImage3p5TextToImageRequest;
+export type FalAlibabaQwenImage3p5TextToImageParsedRequest = z.output<
+  typeof FalAlibabaQwenImage3p5TextToImageRequestSchema
 >;
 export type FalWan3p0TextToVideoParams = z.infer<
   typeof FalWan3p0TextToVideoRequestSchema
@@ -7054,6 +7348,36 @@ export type FalGoogleLyria3p5Request = z.input<
 export type FalGoogleLyria3p5RequestInput = FalGoogleLyria3p5Request;
 export type FalGoogleLyria3p5ParsedRequest = z.output<
   typeof FalGoogleLyria3p5RequestSchema
+>;
+
+// Pinned to the live queue OpenAPI read on 2026-12-30
+// (sha256 2dcf3577f1f01791a980e8cb46bae4a972a8152bb1c02ef5a5eb6ef51dc1bbca).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-30
+// confirmed the prompt bounds, the output_format enum and the boolean.
+// Docs: https://fal.ai/models/google/lyria-4/api
+export const FalGoogleLyria4RequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(5000)
+    .describe(
+      "The text prompt describing the music to generate. Include genre, mood, instrumentation, tempo (BPM), vocals, and structure. Guide the length in the prompt (roughly 45 seconds to 5 minutes), use timestamps like '[0:00 - 0:15]' or section tags like '[Verse]' and '[Chorus]', include custom lyrics under section tags, or say 'Instrumental only, no vocals.'"
+    ),
+  output_format: z
+    .enum(["mp3", "wav"])
+    .default("mp3")
+    .describe("Audio format of the generated song: MP3, or uncompressed WAV."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+});
+export type FalGoogleLyria4Request = z.input<
+  typeof FalGoogleLyria4RequestSchema
+>;
+export type FalGoogleLyria4RequestInput = FalGoogleLyria4Request;
+export type FalGoogleLyria4ParsedRequest = z.output<
+  typeof FalGoogleLyria4RequestSchema
 >;
 
 // Docs: https://fal.ai/models/bria/fibo-edit-1.5/virtual-try-on/api
@@ -11377,8 +11701,26 @@ const FalOpenaiGptImage2p6SunburstEditImageSizeSchema = z.object({
     .describe("The height of the generated image."),
 });
 
-// Pinned to the live queue OpenAPI read on 2026-11-11
-// (sha256 ccc9a7eda628e6472b96bf68e444e31741395974914b0ddc5e8b6190f6cbd0dc). Field order follows x-fal-order-properties.
+const falOpenaiGptImage2p6EditStateFields = {
+  return_edit_state: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Request encrypted_edit_state to preserve details in a later edit. Requires a single PNG, JPEG or WebP output without a mask or markup. Reference images are sent unchanged."
+    ),
+  encrypted_edit_state: z
+    .string()
+    .min(1)
+    .max(33_555_456)
+    .nullable()
+    .optional()
+    .describe(
+      "To continue an edit, send the latest state unchanged and put its image first in image_urls, followed by at most one reference image. Continued edits use more input tokens and return the next state."
+    ),
+};
+
+// Pinned to the live queue OpenAPI read on 2026-12-29
+// (sha256 3f2e184f2ba410517b9eeca063c32ac88e3a203c14cb7052b97152a9e75a6c90). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/openai/gpt-image-2.6/sunburst/edit/api
 export const FalOpenaiGptImage2p6SunburstEditRequestSchema = z.object({
   prompt: z
@@ -11478,6 +11820,7 @@ export const FalOpenaiGptImage2p6SunburstEditRequestSchema = z.object({
     .max(2000)
     .default(200)
     .describe("GIF only: milliseconds per frame, rounded to 10 ms."),
+  ...falOpenaiGptImage2p6EditStateFields,
   sync_mode: z
     .boolean()
     .default(false)
@@ -11515,8 +11858,8 @@ const FalOpenaiGptImage2p6FlareEditImageSizeSchema = z.object({
     .describe("The height of the generated image."),
 });
 
-// Pinned to the live queue OpenAPI read on 2026-11-11
-// (sha256 1620a82cfa986ed100e7ab80467fae9a56f370a7872a5311abd620a5b263dba2). Field order follows x-fal-order-properties.
+// Pinned to the live queue OpenAPI read on 2026-12-29
+// (sha256 e02cdf68c2f804755ef6345aa6cc07a2687eb02a447a27bcd6953fddf017b08a). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/openai/gpt-image-2.6/flare/edit/api
 export const FalOpenaiGptImage2p6FlareEditRequestSchema = z.object({
   prompt: z
@@ -11616,6 +11959,7 @@ export const FalOpenaiGptImage2p6FlareEditRequestSchema = z.object({
     .max(2000)
     .default(200)
     .describe("GIF only: milliseconds per frame, rounded to 10 ms."),
+  ...falOpenaiGptImage2p6EditStateFields,
   sync_mode: z
     .boolean()
     .default(false)
@@ -23133,6 +23477,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "bria/fibo-edit-1.5/virtual-try-on":
     FalBriaFiboEdit1p5VirtualTryOnRequestSchema,
   "google/lyria-3.5": FalGoogleLyria3p5RequestSchema,
+  "google/lyria-4": FalGoogleLyria4RequestSchema,
   "meshy/v7.1/multi-image-to-3d": FalMeshyV7p1MultiImageTo3dRequestSchema,
   "meshy/v7.1/image-to-3d": FalMeshyV7p1ImageTo3dRequestSchema,
   "meshy/v7.1/text-to-3d": FalMeshyV7p1TextTo3dRequestSchema,
@@ -23285,6 +23630,9 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "fal-ai/elevenlabs/speech-to-text/scribe-v2":
     FalElevenlabsSpeechToTextScribeV2RequestSchema,
   "alibaba/qwen-image-3/edit": FalAlibabaQwenImage3EditRequestSchema,
+  "alibaba/qwen-image-3.5/edit": FalAlibabaQwenImage3p5EditRequestSchema,
+  "alibaba/qwen-image-3.5/text-to-image":
+    FalAlibabaQwenImage3p5TextToImageRequestSchema,
   "alibaba/wan-3.0/text-to-video": FalWan3p0TextToVideoRequestSchema,
   "alibaba/wan-3.0/image-to-video": FalWan3p0ImageToVideoRequestSchema,
   "alibaba/wan-3.0/reference-to-video": FalWan3p0ReferenceToVideoRequestSchema,

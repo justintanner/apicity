@@ -591,6 +591,9 @@ export type {
   FalGoogleLyria3p5ParsedRequest,
   FalGoogleLyria3p5RequestInput,
   FalGoogleLyria3p5Request,
+  FalGoogleLyria4ParsedRequest,
+  FalGoogleLyria4RequestInput,
+  FalGoogleLyria4Request,
   FalMeshyV7p1MultiImageTo3dParsedRequest,
   FalMeshyV7p1MultiImageTo3dRequestInput,
   FalMeshyV7p1MultiImageTo3dRequest,
@@ -759,6 +762,8 @@ export type {
   FalElevenlabsSpeechToTextScribeV2Params,
   FalAlibabaQwenImage3TextToImageParams,
   FalAlibabaQwenImage3EditParams,
+  FalAlibabaQwenImage3p5EditParams,
+  FalAlibabaQwenImage3p5TextToImageParams,
   FalWan3p0TextToVideoParams,
   FalWan3p0ImageToVideoParams,
   FalWan3p0ReferenceToVideoParams,
@@ -945,6 +950,12 @@ export type {
   FalAlibabaQwenImage3EditRequest,
   FalAlibabaQwenImage3EditRequestInput,
   FalAlibabaQwenImage3EditParsedRequest,
+  FalAlibabaQwenImage3p5EditRequest,
+  FalAlibabaQwenImage3p5EditRequestInput,
+  FalAlibabaQwenImage3p5EditParsedRequest,
+  FalAlibabaQwenImage3p5TextToImageRequest,
+  FalAlibabaQwenImage3p5TextToImageRequestInput,
+  FalAlibabaQwenImage3p5TextToImageParsedRequest,
   FalWan3p0TextToVideoRequest,
   FalWan3p0TextToVideoRequestInput,
   FalWan3p0TextToVideoParsedRequest,
@@ -1298,6 +1309,7 @@ import type {
   FalBriaFiboEdit1p5ProductHoldingRequest,
   FalBriaFiboEdit1p5VirtualTryOnRequest,
   FalGoogleLyria3p5Request,
+  FalGoogleLyria4Request,
   FalMeshyV7p1MultiImageTo3dRequest,
   FalMeshyV7p1ImageTo3dRequest,
   FalMeshyV7p1TextTo3dRequest,
@@ -1393,6 +1405,8 @@ import type {
   FalElevenlabsSpeechToTextScribeV2Request,
   FalAlibabaQwenImage3TextToImageRequest,
   FalAlibabaQwenImage3EditRequest,
+  FalAlibabaQwenImage3p5EditRequest,
+  FalAlibabaQwenImage3p5TextToImageRequest,
   FalWan3p0TextToVideoRequest,
   FalWan3p0ImageToVideoRequest,
   FalWan3p0ReferenceToVideoRequest,
@@ -2446,6 +2460,36 @@ export interface FalAlibabaQwenImage3TextToImageResponse {
 export interface FalAlibabaQwenImage3EditResponse {
   images: FalFile[];
   seed: number;
+}
+
+// Alibaba Qwen Image 3.5 edit
+export interface FalAlibabaQwenImage3p5EditResponse {
+  /** Generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The seed used for generation, when provided. */
+  seed?: number | null;
+}
+
+// Alibaba Qwen Image 3.5 text-to-image
+export interface FalAlibabaQwenImage3p5TextToImageResponse {
+  /** Generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The seed used for generation, when provided. */
+  seed?: number | null;
 }
 
 // Wan v2.7 text-to-image
@@ -3513,6 +3557,25 @@ export interface FalRunAlibabaQwenImage3Namespace {
   edit: FalAlibabaQwenImage3EditFn;
 }
 
+type FalAlibabaQwenImage3p5EditFn = ((
+  params: FalAlibabaQwenImage3p5EditRequest,
+  signal?: AbortSignal
+) => Promise<FalAlibabaQwenImage3p5EditResponse>) & {
+  schema: ApicitySchema<FalAlibabaQwenImage3p5EditRequest>;
+};
+
+type FalAlibabaQwenImage3p5TextToImageFn = ((
+  params: FalAlibabaQwenImage3p5TextToImageRequest,
+  signal?: AbortSignal
+) => Promise<FalAlibabaQwenImage3p5TextToImageResponse>) & {
+  schema: ApicitySchema<FalAlibabaQwenImage3p5TextToImageRequest>;
+};
+
+export interface FalRunAlibabaQwenImage3p5Namespace {
+  textToImage: FalAlibabaQwenImage3p5TextToImageFn;
+  edit: FalAlibabaQwenImage3p5EditFn;
+}
+
 type FalWan3p0TextToVideoFn = ((
   params: FalWan3p0TextToVideoRequest,
   signal?: AbortSignal
@@ -3544,6 +3607,7 @@ export interface FalRunAlibabaWan3p0Namespace {
 
 export interface FalRunAlibabaNamespace {
   qwenImage3: FalRunAlibabaQwenImage3Namespace;
+  qwenImage3p5: FalRunAlibabaQwenImage3p5Namespace;
   wan3p0: FalRunAlibabaWan3p0Namespace;
   wan3p0Prime: FalRunAlibabaWan3p0Namespace;
 }
@@ -5071,6 +5135,13 @@ export interface FalRunGoogleNamespace {
     schema: ApicitySchema<FalGoogleLyria3p5Request>;
   };
 
+  lyria4: ((
+    params: FalGoogleLyria4Request,
+    signal?: AbortSignal
+  ) => Promise<FalGoogleLyria4Response>) & {
+    schema: ApicitySchema<FalGoogleLyria4Request>;
+  };
+
   gemini3p8FlashLiteTts: ((
     params: FalGoogleGemini3p8FlashLiteTtsRequest,
     signal?: AbortSignal
@@ -5386,6 +5457,18 @@ export interface FalGoogleLyria3p5Response {
     file_size?: number | null;
     file_name?: string | null;
   };
+}
+
+export interface FalGoogleLyria4Response {
+  /** The generated music as an MP3 or WAV file. */
+  audio: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** The generated song structure and lyrics, if returned. */
+  lyrics?: string | null;
 }
 
 export interface FalBriaFiboEdit1p5VirtualTryOnResponse {
@@ -6665,6 +6748,11 @@ export interface FalOpenaiGptImage2p6SunburstEditResponse {
     width?: number | null;
     height?: number | null;
   }>;
+  /**
+   * Send this state unchanged with its image to continue editing.
+   * A null state means the image is valid but the edit cannot continue.
+   */
+  encrypted_edit_state?: string | null;
 }
 
 type FalOpenaiGptImage2p6SunburstEditFn = ((
@@ -6687,6 +6775,11 @@ export interface FalOpenaiGptImage2p6FlareEditResponse {
     width?: number | null;
     height?: number | null;
   }>;
+  /**
+   * Send this state unchanged with its image to continue editing.
+   * A null state means the image is valid but the edit cannot continue.
+   */
+  encrypted_edit_state?: string | null;
 }
 
 type FalOpenaiGptImage2p6FlareEditFn = ((

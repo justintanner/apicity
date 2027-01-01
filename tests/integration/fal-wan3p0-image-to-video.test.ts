@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import fs from "fs";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalWan3p0ImageToVideoRequestSchema } from "@apicity/fal/zod";
 import { retiredInputPath } from "../retired-input-helpers";
@@ -9,7 +13,7 @@ describe("fal alibaba wan3p0 image-to-video integration", () => {
   let ctx: PollyContext;
 
   beforeEach(() => {
-    ctx = setupPolly("fal/wan3p0-image-to-video");
+    ctx = setupPollyByStoredBody("fal/wan3p0-image-to-video");
   });
 
   afterEach(async () => {

@@ -139,6 +139,10 @@ export {
   AlibabaQwenAsrMessageParametersSchema,
   AlibabaQwenAsrMessageInputSchema,
   AlibabaQwenAsrMessageRunTaskPayloadSchema,
+  AlibabaQwenAsrStreamingModelSchema,
+  AlibabaQwenAsrStreamingParametersSchema,
+  AlibabaQwenAsrStreamingInputSchema,
+  AlibabaQwenAsrStreamingRunTaskPayloadSchema,
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaInferenceContinueTaskRequestSchema,
 } from "./zod";
@@ -155,6 +159,10 @@ export type {
   AlibabaQwenAsrMessageContextMessage,
   AlibabaQwenAsrMessageInput,
   AlibabaQwenAsrMessageRunTaskPayload,
+  AlibabaQwenAsrStreamingModel,
+  AlibabaQwenAsrStreamingParameters,
+  AlibabaQwenAsrStreamingInput,
+  AlibabaQwenAsrStreamingRunTaskPayload,
   AlibabaInferenceRunTaskRequest,
   AlibabaInferenceContinueTaskRequest,
 } from "./zod";
@@ -162,6 +170,7 @@ export type {
   AlibabaInferenceFinishTaskRequest,
   AlibabaInferenceUsage,
   AlibabaInferenceClientEvent,
+  AlibabaInferenceOutput,
   AlibabaInferenceSentence,
   AlibabaInferenceServerEvent,
   AlibabaInferenceConnection,
@@ -207,6 +216,27 @@ export type {
 } from "./types";
 
 export {
+  AlibabaQwenAudioAsrModelSchema,
+  AlibabaQwenAudioAsrInputSchema,
+  AlibabaQwenAudioAsrParametersSchema,
+  AlibabaQwenAudioAsrRequestSchema,
+} from "./zod";
+export type {
+  AlibabaQwenAudioAsrModel,
+  AlibabaQwenAudioAsrFormat,
+  AlibabaQwenAudioAsrLanguage,
+  AlibabaQwenAudioAsrMessage,
+  AlibabaQwenAudioAsrInput,
+  AlibabaQwenAudioAsrParameters,
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrWord,
+  AlibabaQwenAudioAsrSentence,
+  AlibabaQwenAudioAsrUsage,
+  AlibabaQwenAudioAsrResponse,
+} from "./zod";
+export type { AlibabaMultimodalGenerationMethod } from "./types";
+
+export {
   AlibabaQwenAudioTtsModelSchema,
   AlibabaSpeechSynthesizerInputSchema,
   AlibabaSpeechSynthesizerRequestSchema,
@@ -215,6 +245,7 @@ export type {
   AlibabaQwenAudioTtsModel,
   AlibabaSpeechSynthesizerFormat,
   AlibabaSpeechSynthesizerSampleRate,
+  AlibabaSpeechSynthesizerSpeechMode,
   AlibabaSpeechSynthesizerHotFix,
   AlibabaSpeechSynthesizerInput,
   AlibabaSpeechSynthesizerRequest,

@@ -117,6 +117,9 @@ export type {
   AlibabaMultimodalGenerationOutput,
   AlibabaMultimodalGenerationUsage,
   AlibabaMultimodalGenerationResponse,
+  // Speech recognition (Qwen-Audio-ASR) on the multimodal route
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrResponse,
   // Video task response
   AlibabaVideoSynthesisSubmitOutput,
   AlibabaVideoSynthesisSubmitResponse,
@@ -130,6 +133,7 @@ export type {
   AlibabaQwenAudioTtsModel,
   AlibabaSpeechSynthesizerFormat,
   AlibabaSpeechSynthesizerSampleRate,
+  AlibabaSpeechSynthesizerSpeechMode,
   AlibabaSpeechSynthesizerHotFix,
   AlibabaSpeechSynthesizerInput,
   AlibabaSpeechSynthesizerRequest,
@@ -189,6 +193,8 @@ import type {
   AlibabaImageGenerationSubmitResponse,
   AlibabaMultimodalGenerationRequest,
   AlibabaMultimodalGenerationResponse,
+  AlibabaQwenAudioAsrRequest,
+  AlibabaQwenAudioAsrResponse,
   AlibabaModelListResponse,
   AlibabaTaskStatusResponse,
   AlibabaUploadPolicyResponse,
@@ -231,11 +237,39 @@ export interface AlibabaImageGenerationMethod {
   schema: ApicitySchema<AlibabaImageGenerationRequest>;
 }
 
+/** `T` when its `model` is `any` (as in `JSON.parse(...)`), else `never`. */
+type UntypedModelRequest<T extends { model: unknown }> = 0 extends 1 &
+  T["model"]
+  ? T
+  : never;
+
+/**
+ * One URL, two families: Qwen-Audio-ASR transcribes speech, the Qwen image
+ * models generate and edit images, and their responses share no field but
+ * `request_id` and `usage`.
+ *
+ * The order matters. An untyped request matches every signature, so the first
+ * one keeps giving it the image response it always had. The image signature
+ * stays last because `ReturnType` and `Parameters` read the last one.
+ */
 export interface AlibabaMultimodalGenerationMethod {
+  <T extends { model: unknown }>(
+    req: UntypedModelRequest<T>,
+    signal?: AbortSignal
+  ): Promise<AlibabaMultimodalGenerationResponse>;
+  (
+    req: AlibabaQwenAudioAsrRequest,
+    signal?: AbortSignal
+  ): Promise<AlibabaQwenAudioAsrResponse>;
   (
     req: AlibabaMultimodalGenerationRequest,
     signal?: AbortSignal
   ): Promise<AlibabaMultimodalGenerationResponse>;
+  /**
+   * Accepts both families. It is typed as the image request, so that its
+   * result can still be passed to the method; parse a speech request with
+   * `AlibabaQwenAudioAsrRequestSchema` to get the speech type.
+   */
   schema: ApicitySchema<AlibabaMultimodalGenerationRequest>;
 }
 
@@ -359,6 +393,8 @@ export interface AlibabaInferenceSentence {
   begin_time?: number | null;
   end_time?: number | null;
   text?: string;
+  // Qwen Audio 4 returns the detected language on final sentences.
+  language?: string;
   channel_id?: number;
   speaker_id?: string | number | null;
   heartbeat?: boolean;
@@ -373,7 +409,7 @@ export interface AlibabaInferenceSentence {
     fixed?: boolean;
     speaker_id?: string | number | null;
   }>;
-  // Qwen-Audio-ASR-Message: the text recognized after this sentence so far.
+  // Qwen ASR can preview the next sentence alongside a final result.
   stash?: {
     sentence_id?: number;
     text?: string;
@@ -381,6 +417,15 @@ export interface AlibabaInferenceSentence {
     current_time?: number;
     words?: AlibabaInferenceSentence["words"];
   };
+}
+
+export interface AlibabaInferenceOutput {
+  sentence?: AlibabaInferenceSentence;
+  // The word concatenation can differ from the transcript in sentence.text.
+  text?: string;
+  request_id?: string;
+  usage?: AlibabaInferenceUsage | null;
+  [key: string]: unknown;
 }
 
 // One open shape keyed by `header.event` (task-started, result-generated,
@@ -396,14 +441,15 @@ export interface AlibabaInferenceServerEvent {
     attributes?: Record<string, unknown>;
   };
   payload?: {
-    output?: { sentence?: AlibabaInferenceSentence; [key: string]: unknown };
+    output?: AlibabaInferenceOutput;
     usage?: AlibabaInferenceUsage | null;
     [key: string]: unknown;
   };
 }
 
-// Fun-ASR-Realtime states billed audio seconds in `duration`;
-// Qwen-Audio-ASR-Message also states the billed input and output tokens.
+// Read cumulative payload.usage once at task-finished. Fun-ASR-Realtime
+// and Qwen Audio 4 ASR Streaming bill duration in seconds. Only ASR-Message
+// bills the token counts. Qwen Audio 4 reports unbilled context tokens.
 export interface AlibabaInferenceUsage {
   duration?: number;
   input_tokens?: number;

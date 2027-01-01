@@ -20,6 +20,9 @@ import type {
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
+  WaveSpeedAlibabaQwenAudio4TtsRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5EditRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -80,6 +83,8 @@ import type {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema,
   WaveSpeedPixversePixverseV7ImageToVideoRequestSchema,
   WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
@@ -682,6 +687,49 @@ export interface WaveSpeedAlibabaWan2p7VideoEditMethod {
 export interface WaveSpeedAlibabaWan2p7Namespace {
   videoEdit: WaveSpeedAlibabaWan2p7VideoEditMethod;
 }
+export type WaveSpeedAlibabaQwenAudio4TtsRequest = z.input<
+  typeof WaveSpeedAlibabaQwenAudio4TtsRequestSchema
+>;
+
+/** Poll `api.v3.predictions.result` for the synthesized audio URL. */
+export interface WaveSpeedAlibabaQwenAudio4TtsMethod {
+  (
+    request: WaveSpeedAlibabaQwenAudio4TtsRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaQwenAudio4TtsRequestSchema;
+}
+export interface WaveSpeedAlibabaQwenAudio4Namespace {
+  tts: WaveSpeedAlibabaQwenAudio4TtsMethod;
+}
+export type WaveSpeedAlibabaQwenImage3p5EditRequest = z.input<
+  typeof WaveSpeedAlibabaQwenImage3p5EditRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedAlibabaQwenImage3p5EditMethod {
+  (
+    request: WaveSpeedAlibabaQwenImage3p5EditRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaQwenImage3p5EditRequestSchema;
+}
+export type WaveSpeedAlibabaQwenImage3p5TextToImageRequest = z.input<
+  typeof WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedAlibabaQwenImage3p5TextToImageMethod {
+  (
+    request: WaveSpeedAlibabaQwenImage3p5TextToImageRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema;
+}
+export interface WaveSpeedAlibabaQwenImage3p5Namespace {
+  edit: WaveSpeedAlibabaQwenImage3p5EditMethod;
+  textToImage: WaveSpeedAlibabaQwenImage3p5TextToImageMethod;
+}
 export interface WaveSpeedAlibabaNamespace {
   wan3p0: WaveSpeedAlibabaWan3p0Namespace;
   wan3p0Prime: WaveSpeedAlibabaWan3p0PrimeNamespace;
@@ -690,6 +738,8 @@ export interface WaveSpeedAlibabaNamespace {
   happywan: WaveSpeedAlibabaHappywanNamespace;
   happywanPrime: WaveSpeedAlibabaHappywanPrimeNamespace;
   wan2p7: WaveSpeedAlibabaWan2p7Namespace;
+  qwenAudio4: WaveSpeedAlibabaQwenAudio4Namespace;
+  qwenImage3p5: WaveSpeedAlibabaQwenImage3p5Namespace;
 }
 
 export type WaveSpeedHeygenVideo1p0TextToVideoRequest = z.input<
@@ -2513,9 +2563,44 @@ export interface WaveSpeedMurekaAiMurekaV9p5Namespace {
   generateSong: WaveSpeedMurekaAiMurekaV9p5GenerateSongMethod;
   promptToSong: WaveSpeedMurekaAiMurekaV9p5PromptToSongMethod;
 }
+export type WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest = z.input<
+  typeof WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the generated background-music track.
+ */
+export interface WaveSpeedMurekaAiMurekaV9p6GenerateBgmMethod {
+  (
+    request: WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema;
+}
+export type WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest = z.input<
+  typeof WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the generated vocal song.
+ */
+export interface WaveSpeedMurekaAiMurekaV9p6GenerateSongMethod {
+  (
+    request: WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema;
+}
+export interface WaveSpeedMurekaAiMurekaV9p6Namespace {
+  generateBgm: WaveSpeedMurekaAiMurekaV9p6GenerateBgmMethod;
+  generateSong: WaveSpeedMurekaAiMurekaV9p6GenerateSongMethod;
+}
 export interface WaveSpeedMurekaAiNamespace {
   murekaV9: WaveSpeedMurekaAiMurekaV9Namespace;
   murekaV9p5: WaveSpeedMurekaAiMurekaV9p5Namespace;
+  murekaV9p6: WaveSpeedMurekaAiMurekaV9p6Namespace;
 }
 export type WaveSpeedPixversePixverseV7ImageToVideoRequest = z.input<
   typeof WaveSpeedPixversePixverseV7ImageToVideoRequestSchema

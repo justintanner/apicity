@@ -1,10 +1,11 @@
 import {
+  ALIBABA_SCOPED_MEDIA_RATES,
   ALIBABA_SCOPED_TOKEN_RATES,
   alibabaMediaScope,
 } from "./pricing/alibaba";
 import { ALIBABA_CHAT, type AlibabaScope } from "./pricing/alibaba-chat";
 import type { CostHints } from "./types";
-import type { TokenPricing } from "./pricing/types";
+import type { PerUnitPricing, TokenPricing } from "./pricing/types";
 
 const scopes: readonly string[] = [
   "International",
@@ -82,6 +83,22 @@ export function alibabaScope(
         warning:
           "alibaba: pass costHints.alibabaDeploymentScope for an ambiguous or unknown baseURL",
         notes,
+      };
+}
+
+// A media row quotes one scope. Another scope is priced only when its rates
+// are bundled too.
+export function alibabaMediaEntry(
+  model: string,
+  scope: AlibabaScope,
+  row: PerUnitPricing
+): { entry?: PerUnitPricing; warning?: string } {
+  if (scope === alibabaMediaScope(model)) return { entry: row };
+  const rates = ALIBABA_SCOPED_MEDIA_RATES[model]?.[scope];
+  return rates
+    ? { entry: { ...row, rates } }
+    : {
+        warning: `alibaba '${model}': no bundled media rate for scope '${scope}'`,
       };
 }
 

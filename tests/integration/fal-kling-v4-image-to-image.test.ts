@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Kling Image 4.0 image-to-image", () => {
@@ -14,7 +18,7 @@ describe("fal Kling Image 4.0 image-to-image", () => {
   // The minimal edit: the owned cat photo and a prompt, with no optional
   // input, so fal defaults to one 2K image.
   it("edits the owned cat photo", async () => {
-    ctx = setupPolly("fal/kling-v4-image-to-image");
+    ctx = setupPollyByStoredBody("fal/kling-v4-image-to-image");
     const provider = createFal({
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,

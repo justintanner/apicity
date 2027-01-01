@@ -6,6 +6,10 @@ import {
 } from "../../packages/cli/src/schema";
 import {
   AlibabaChatRequestSchema,
+  AlibabaInferenceRunTaskRequestSchema,
+  AlibabaInferenceContinueTaskRequestSchema,
+  AlibabaQwenAsrStreamingModelSchema,
+  AlibabaQwenAsrStreamingParametersSchema,
   AlibabaVideoSynthesisModelSchema,
   AlibabaVideoSynthesisRequestSchema,
   AlibabaImageGenerationRequestSchema,
@@ -1669,14 +1673,16 @@ describe("Alibaba Zod schema validation", () => {
           expect(hatch.test(id)).toBe(true);
         }
       });
-      it("AlibabaQwenAudioTtsModelSchema: lists plus and flash alongside the family alias hatch", () => {
+      it("AlibabaQwenAudioTtsModelSchema: lists 4, 3.1 plus and 3.1 flash alongside the family alias hatch", () => {
         const hatch = hatchPatternOf(AlibabaQwenAudioTtsModelSchema);
 
         expect(enumBranchOf(AlibabaQwenAudioTtsModelSchema)).toEqual([
+          "qwen-audio-4-tts",
           "qwen-audio-3.1-tts-plus",
           "qwen-audio-3.1-tts-flash",
         ]);
         for (const id of [
+          "qwen-audio-4-tts",
           "qwen-audio-3.1-tts-plus",
           "qwen-audio-3.1-tts-flash",
           "qwen-audio-3.0-tts-flash",
@@ -1698,6 +1704,83 @@ describe("Alibaba Zod schema validation", () => {
             false
           );
         }
+      });
+      it("AlibabaSpeechSynthesizerRequestSchema: bounds the qwen-audio-4-tts fields without tying them to the model", () => {
+        const parses = (
+          fields: Record<string, unknown>,
+          model = "qwen-audio-4-tts"
+        ) =>
+          AlibabaSpeechSynthesizerRequestSchema.safeParse({
+            model,
+            input: { text: "Hello.", voice: "longanhuan_v4", ...fields },
+          }).success;
+
+        const controls = {
+          speaker_timbre: "qwen-audio-4-tts-apicity-a",
+          speaker_prosody: "qwen-audio-4-tts-apicity-b",
+          speech_mode: "similarity",
+          duration: 12.5,
+        };
+        expect(parses({})).toBe(true);
+        expect(parses(controls)).toBe(true);
+        expect(parses(controls, "qwen-audio-3.1-tts-plus")).toBe(true);
+        expect(parses({ speech_mode: "prosody" })).toBe(true);
+        expect(parses({ duration: 0 })).toBe(true);
+        expect(parses({ duration: 60 })).toBe(true);
+
+        expect(parses({ speech_mode: "bogus" })).toBe(false);
+        expect(parses({ duration: -1 })).toBe(false);
+        expect(parses({ duration: 60.5 })).toBe(false);
+        expect(parses({ speaker_timbre: "" })).toBe(false);
+
+        // A refinement would make these throw for callers who derive schemas.
+        expect(() =>
+          AlibabaSpeechSynthesizerRequestSchema.pick({ model: true })
+        ).not.toThrow();
+        expect(() =>
+          AlibabaSpeechSynthesizerRequestSchema.shape.input.partial()
+        ).not.toThrow();
+      });
+      it("AlibabaSpeechSynthesizerRequestSchema: accepts optional enable_llm_tn boolean without a default", () => {
+        const parse = (
+          fields: Record<string, unknown>,
+          model = "qwen-audio-3.1-tts-plus"
+        ) =>
+          AlibabaSpeechSynthesizerRequestSchema.safeParse({
+            model,
+            input: { text: "Hello.", voice: "longanhuan_v3.1", ...fields },
+          });
+
+        const withTrue = parse({ enable_llm_tn: true });
+        expect(withTrue.success).toBe(true);
+        if (withTrue.success) {
+          expect(withTrue.data.input.enable_llm_tn).toBe(true);
+        }
+
+        const withFalse = parse({ enable_llm_tn: false });
+        expect(withFalse.success).toBe(true);
+        if (withFalse.success) {
+          expect(withFalse.data.input.enable_llm_tn).toBe(false);
+        }
+
+        const omitted = parse({});
+        expect(omitted.success).toBe(true);
+        if (omitted.success) {
+          expect(omitted.data.input.enable_llm_tn).toBeUndefined();
+          expect("enable_llm_tn" in omitted.data.input).toBe(false);
+        }
+
+        expect(
+          parse({ enable_llm_tn: false }, "qwen-audio-4-tts").success
+        ).toBe(true);
+        expect(parse({ enable_llm_tn: "true" }).success).toBe(false);
+        expect(parse({ enable_llm_tn: "false" }).success).toBe(false);
+
+        const desc =
+          AlibabaSpeechSynthesizerRequestSchema.shape.input.shape.enable_llm_tn
+            .description;
+        expect(desc).toContain("default true");
+        expect(desc).toContain("false");
       });
     });
   });
@@ -1744,5 +1827,154 @@ describe("Alibaba Zod schema validation", () => {
       expect(result.success).toBe(false);
       expect(result.error?.issues.length).toBeGreaterThan(0);
     });
+  });
+});
+
+describe("Qwen Audio 4 streaming speech recognition", () => {
+  const model = "qwen-audio-4-asr-streaming";
+  const header = { action: "run-task", task_id: "asr", streaming: "duplex" };
+  const audio = { format: "pcm", sample_rate: 44100 };
+  const payload = {
+    task_group: "audio",
+    task: "asr",
+    function: "recognition",
+    model,
+    parameters: audio,
+    input: {},
+  };
+  const accepts = (overrides: Record<string, unknown>) =>
+    AlibabaQwenAsrStreamingParametersSchema.safeParse({
+      ...audio,
+      ...overrides,
+    }).success;
+
+  it("lists the GA id and confines aliases to the streaming family", () => {
+    expect(AlibabaQwenAsrStreamingModelSchema.options[0].options).toEqual([
+      model,
+    ]);
+    for (const id of [
+      model,
+      model + "-2026-12-30",
+      "qwen-audio-3.1-asr-flash-streaming",
+    ]) {
+      expect(AlibabaQwenAsrStreamingModelSchema.safeParse(id).success).toBe(
+        true
+      );
+    }
+    for (const id of [
+      "qwen-audio-4-asr",
+      "qwen-audio-3.1-asr-flash-message",
+      "qwen-audio-4-asr-streaming-preview",
+      "fun-asr-realtime",
+    ]) {
+      expect(AlibabaQwenAsrStreamingModelSchema.safeParse(id).success).toBe(
+        false
+      );
+    }
+    expect(
+      AlibabaInferenceRunTaskRequestSchema.parse({ header, payload })
+    ).toEqual({ header, payload });
+    expect(
+      AlibabaInferenceRunTaskRequestSchema.safeParse({
+        header,
+        payload: { ...payload, model: "qwen-audio-3.1-asr-flash-message" },
+      }).success
+    ).toBe(false);
+  });
+
+  it("preserves the streaming options and validates both audio and segmentation bounds", () => {
+    const parameters = {
+      ...audio,
+      keep_dialect: true,
+      max_sentence_silence: 200,
+      multi_threshold_mode_enabled: true,
+      speech_noise_threshold: -1,
+      vocabulary_id: "meeting",
+      vocabulary: { project: 1, Apicity: 50, agenda: 5 },
+      language_hints: ["en", "zh"],
+      heartbeat: true,
+      special_word_filter: "{}",
+      intermediate_result_enabled: true,
+      disfluency_removal_enabled: true,
+      smooth_level: 4,
+    };
+    expect(AlibabaQwenAsrStreamingParametersSchema.parse(parameters)).toEqual(
+      parameters
+    );
+    for (const format of ["pcm", "wav", "mp3", "opus", "speex", "aac", "amr"]) {
+      expect(
+        accepts({
+          format,
+          sample_rate: 8000,
+          max_sentence_silence: 6000,
+          speech_noise_threshold: 1,
+        })
+      ).toBe(true);
+    }
+    for (const fields of [
+      { format: undefined },
+      { format: "flac" },
+      { sample_rate: undefined },
+      { sample_rate: 0 },
+      { sample_rate: 1.5 },
+      { max_sentence_silence: 199 },
+      { max_sentence_silence: 6001 },
+      { speech_noise_threshold: -1.1 },
+      { speech_noise_threshold: 1.1 },
+      { vocabulary: { word: 6 } },
+      { vocabulary: { word: 2.5 } },
+      {
+        vocabulary: Object.fromEntries(
+          Array.from({ length: 51 }, (_, i) => [`word${i}`, 50])
+        ),
+      },
+      { smooth_level: 5 },
+      { smooth_level: 1.5 },
+    ])
+      expect(accepts(fields), JSON.stringify(fields)).toBe(false);
+  });
+
+  it("checks incompatible speaker and refinement settings only when enabled", () => {
+    const refine = { disfluency_removal_enabled: true };
+    expect(accepts({ speaker_diarization_enabled: true })).toBe(true);
+    expect(accepts({ ...refine, speaker_diarization_enabled: true })).toBe(
+      false
+    );
+    expect(accepts({ ...refine, smooth_prompt: "Keep names." })).toBe(true);
+    expect(accepts({ ...refine, smooth_level: 1, smooth_prompt: " " })).toBe(
+      true
+    );
+    expect(
+      accepts({ ...refine, smooth_level: 1, smooth_prompt: "Keep names." })
+    ).toBe(false);
+    expect(accepts({ smooth_level: 1, smooth_prompt: "Keep names." })).toBe(
+      true
+    );
+  });
+
+  it("pairs roles with content types on run-task and continue-task", () => {
+    const context = [
+      { role: "user", content: [{ type: "input_text", text: "Apicity" }] },
+      { role: "assistant", content: [{ type: "text", text: "Meeting notes" }] },
+    ];
+    for (const turns of [
+      context,
+      [{ ...context[0], role: "assistant" }],
+      [{ ...context[1], role: "user" }],
+    ]) {
+      const input = { context: turns };
+      expect(
+        AlibabaInferenceRunTaskRequestSchema.safeParse({
+          header,
+          payload: { ...payload, input },
+        }).success
+      ).toBe(turns === context);
+      expect(
+        AlibabaInferenceContinueTaskRequestSchema.safeParse({
+          header: { ...header, action: "continue-task" },
+          payload: { input },
+        }).success
+      ).toBe(turns === context);
+    }
   });
 });

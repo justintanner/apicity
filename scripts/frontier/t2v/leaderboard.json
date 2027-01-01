@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Video-T2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-24",
+  "capturedOn": "2026-12-30",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "Kling 4.5 Preview",
       "creator": "KlingAI",
-      "elo": 1269
+      "elo": 1270
     },
     {
       "rank": 2,
@@ -20,49 +20,49 @@
       "rank": 3,
       "model": "Dreamina Seedance 2.6",
       "creator": "ByteDance Seed",
-      "elo": 1238
+      "elo": 1236
     },
     {
       "rank": 4,
       "model": "PixVerse V7",
       "creator": "PixVerse",
-      "elo": 1208
+      "elo": 1207
     },
     {
       "rank": 5,
       "model": "HappyWan",
       "creator": "Alibaba",
-      "elo": 1197
+      "elo": 1195
     },
     {
       "rank": 6,
       "model": "Agnes Video 3.0 Preview",
       "creator": "Sapiens AI",
-      "elo": 1174
+      "elo": 1175
     },
     {
       "rank": 7,
       "model": "Utopai X",
       "creator": "Utopai Studios",
-      "elo": 1172
+      "elo": 1173
     },
     {
       "rank": 8,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1168
+      "elo": 1169
     },
     {
       "rank": 9,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1162
+      "elo": 1161
     },
     {
       "rank": 10,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
-      "elo": 1157
+      "elo": 1155
     }
   ]
 }

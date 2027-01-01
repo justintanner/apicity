@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createAlibaba } from "@apicity/alibaba";
 import {
   setupPolly,
+  setupPollyByStoredBody,
   teardownPolly,
   getPollyMode,
   type PollyContext,
@@ -20,7 +21,7 @@ describe("alibaba wan i2v integration", () => {
   });
 
   it("should submit an image-to-video task and poll status", async () => {
-    ctx = setupPolly("alibaba/wan-i2v");
+    ctx = setupPollyByStoredBody("alibaba/wan-i2v");
 
     const provider = createAlibaba({
       apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",

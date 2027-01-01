@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal Seedream 5.5 edit", () => {
@@ -14,7 +18,7 @@ describe("fal Seedream 5.5 edit", () => {
   // Cheapest documented size: one owned cat photo, auto_1K, no other input.
   // The card prices that call at 0.03 + 0.012 USD.
   it("edits the owned cat photo at auto_1K", async () => {
-    ctx = setupPolly("fal/seedream-v55-edit");
+    ctx = setupPollyByStoredBody("fal/seedream-v55-edit");
     const provider = createFal({
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,

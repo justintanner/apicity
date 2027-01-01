@@ -22,6 +22,9 @@ import type {
   WaveSpeedAlibabaHappywanTextToVideoRequest,
   WaveSpeedAlibabaHappywanVideoEditRequest,
   WaveSpeedAlibabaHappywanVideoExtendRequest,
+  WaveSpeedAlibabaQwenAudio4TtsRequest,
+  WaveSpeedAlibabaQwenImage3p5EditRequest,
+  WaveSpeedAlibabaQwenImage3p5TextToImageRequest,
   WaveSpeedAlibabaWan2p7VideoEditRequest,
   WaveSpeedAlibabaWan3p0ImageToVideoRequest,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequest,
@@ -79,6 +82,8 @@ import type {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequest,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest,
+  WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest,
+  WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest,
   WaveSpeedPixversePixverseV7ImageToVideoRequest,
   WaveSpeedPixversePixverseV7ReferenceToVideoRequest,
   WaveSpeedPixversePixverseV7TextToVideoRequest,
@@ -188,6 +193,9 @@ import {
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
+  WaveSpeedAlibabaQwenAudio4TtsRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5EditRequestSchema,
+  WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -245,6 +253,8 @@ import {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema,
   WaveSpeedPixversePixverseV7ImageToVideoRequestSchema,
   WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
@@ -1020,6 +1030,60 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedAlibabaWan2p7VideoEditRequestSchema }
+            ),
+          },
+          qwenAudio4: {
+            // POST https://api.wavespeed.ai/api/v3/alibaba/qwen-audio-4/tts
+            // Docs: https://wavespeed.ai/models/alibaba/qwen-audio-4/tts
+            tts: Object.assign(
+              async (
+                body: WaveSpeedAlibabaQwenAudio4TtsRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/qwen-audio-4/tts",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaQwenAudio4TtsRequestSchema }
+            ),
+          },
+          qwenImage3p5: {
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit
+            // Docs: https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit
+            edit: Object.assign(
+              async (
+                body: WaveSpeedAlibabaQwenImage3p5EditRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/qwen-image-3.5/edit",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaQwenImage3p5EditRequestSchema }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/text-to-image
+            // Docs: https://wavespeed.ai/models/alibaba/qwen-image-3.5/text-to-image
+            textToImage: Object.assign(
+              async (
+                body: WaveSpeedAlibabaQwenImage3p5TextToImageRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/qwen-image-3.5/text-to-image",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema }
             ),
           },
         },
@@ -3327,6 +3391,46 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+              }
+            ),
+          },
+          murekaV9p6: {
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm
+            // Docs: https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm
+            generateBgm: Object.assign(
+              async (
+                body: WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/mureka-ai/mureka-v9.6/generate-bgm",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song
+            // Docs: https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song
+            generateSong: Object.assign(
+              async (
+                body: WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/mureka-ai/mureka-v9.6/generate-song",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema,
               }
             ),
           },

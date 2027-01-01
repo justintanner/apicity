@@ -2982,8 +2982,9 @@ export const WaveSpeedMinimaxH3ReferenceToVideoRequestSchema = z.object({
 
 // wavespeed-ai/minimax-h3/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02; enable_prompt_expansion added from
-// the 2026-11-30 read). This is WaveSpeed's open-weights MiniMax H3:
-// MiniMax's own minimax/h3 has no video edit on WaveSpeed.
+// the 2026-11-30 read, default flipped to false on the 2027-01-01 read).
+// This is WaveSpeed's open-weights MiniMax H3: MiniMax's own minimax/h3 has
+// no video edit on WaveSpeed.
 export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
   prompt: z
     .string()
@@ -3038,7 +3039,7 @@ export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
     .boolean()
     .optional()
     .describe(
-      "Expand the prompt into a detailed description before generation when that helps; false uses the prompt exactly as written. WaveSpeed default: true."
+      "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
     ),
   seed: z
     .number()
@@ -3049,7 +3050,8 @@ export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
 
 // wavespeed-ai/minimax-h3-singularity/image-to-video, from WaveSpeed's model
 // schema (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3-singularity/image-to-video,
-// read 2026-12-17). WaveSpeed's open-weights MiniMax H3 Singularity I2V route.
+// read 2026-12-17; enable_prompt_expansion default flipped to false on the
+// 2027-01-01 read). WaveSpeed's open-weights MiniMax H3 Singularity I2V route.
 export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
   z.object({
     prompt: z
@@ -3087,7 +3089,7 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
       .boolean()
       .optional()
       .describe(
-        "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+        "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
       ),
     seed: z
       .number()
@@ -3100,7 +3102,8 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
 
 // wavespeed-ai/minimax-h3-singularity/reference-to-video, from WaveSpeed's
 // model schema (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3-singularity/reference-to-video,
-// read 2026-12-17). The reference_images field docs require at least one
+// read 2026-12-17; enable_prompt_expansion default flipped to false on the
+// 2027-01-01 read). The reference_images field docs require at least one
 // reference input; the published schema cannot say so.
 export const WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema =
   z
@@ -3154,7 +3157,7 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSche
         .boolean()
         .optional()
         .describe(
-          "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+          "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
         ),
       seed: z
         .number()
@@ -3182,7 +3185,8 @@ export const WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema = z.object(
 
 // wavespeed-ai/minimax-h3/text-to-video, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3/text-to-video,
-// read 2026-12-17). WaveSpeed's open-weights MiniMax H3 T2V route.
+// read 2026-12-17; enable_prompt_expansion default flipped to false on the
+// 2027-01-01 read). WaveSpeed's open-weights MiniMax H3 T2V route.
 export const WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema = z.object({
   prompt: z
     .string()
@@ -3210,7 +3214,7 @@ export const WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema = z.object({
     .boolean()
     .optional()
     .describe(
-      "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+      "Expand the prompt into a detailed description before generation when that helps. Off by default: the prompt is used exactly as written. WaveSpeed default: false."
     ),
   seed: z
     .number()

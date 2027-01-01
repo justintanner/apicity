@@ -1218,8 +1218,10 @@ describe("wavespeed wavespeed-ai/minimax-h3/video-edit", () => {
       type: "boolean",
       default: true,
     });
+    // WaveSpeed flipped the default from true (2026-11-30 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
     expect(shape.enable_prompt_expansion.description).toContain(
-      "WaveSpeed default: true."
+      "WaveSpeed default: false."
     );
     for (const value of [true, false]) {
       expect(
@@ -10242,6 +10244,11 @@ describe("WaveSpeed MiniMax H3 Singularity image-to-video", () => {
       default: true,
       type: "boolean",
     });
+    // WaveSpeed flipped the default from true (2026-12-17 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.seed.type).toBe("integer");
   });
 
@@ -10353,6 +10360,11 @@ describe("WaveSpeed open-weights MiniMax H3 image-to-video", () => {
       default: true,
       type: "boolean",
     });
+    // WaveSpeed flipped the default from true (2026-12-17 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.seed.type).toBe("integer");
   });
 
@@ -10719,6 +10731,11 @@ describe("WaveSpeed open-weights MiniMax H3 text-to-video", () => {
       default: true,
       type: "boolean",
     });
+    // WaveSpeed flipped the default from true (2026-12-17 snapshot) to false
+    // (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.seed.type).toBe("integer");
   });
 
@@ -11187,16 +11204,16 @@ describe("WaveSpeed MiniMax H3 Singularity reference-to-video", () => {
         catalog.properties[key].maxItems
       );
     }
-    for (const key of [
-      "duration",
-      "resolution",
-      "aspect_ratio",
-      "enable_prompt_expansion",
-    ] as const) {
+    for (const key of ["duration", "resolution", "aspect_ratio"] as const) {
       expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
         `WaveSpeed default: ${catalog.properties[key].default}`
       );
     }
+    // WaveSpeed flipped enable_prompt_expansion from default true (2026-12-17
+    // snapshot) to default false (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.enable_prompt_expansion.type).toBe("boolean");
     expect(catalog.properties.seed.type).toBe("integer");
   });
@@ -11381,16 +11398,16 @@ describe("WaveSpeed MiniMax H3 Open Weights reference-to-video", () => {
         catalog.properties[key].maxItems
       );
     }
-    for (const key of [
-      "duration",
-      "resolution",
-      "aspect_ratio",
-      "enable_prompt_expansion",
-    ] as const) {
+    for (const key of ["duration", "resolution", "aspect_ratio"] as const) {
       expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
         `WaveSpeed default: ${catalog.properties[key].default}`
       );
     }
+    // WaveSpeed flipped enable_prompt_expansion from default true (2026-12-17
+    // snapshot) to default false (re-read 2027-01-01, ac-17vkzt).
+    expect(schema.shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: false."
+    );
     expect(catalog.properties.enable_prompt_expansion.type).toBe("boolean");
     expect(catalog.properties.seed.type).toBe("integer");
   });

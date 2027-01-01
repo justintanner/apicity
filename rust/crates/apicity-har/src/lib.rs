@@ -40,8 +40,8 @@ pub use recording::{
 };
 pub use replay::{
     body_identity, find_entry, find_entry_by_id, polly_status_text, request_id, request_identity,
-    response_of, FormField, FormValue, MatchConfig, PollyRequest, RecordedResponse, ReplaySession,
-    Replayed, RequestBody, BLOB_DATA_URL_PREFIX,
+    response_of, stored_request_body, FormField, FormValue, MatchConfig, PollyRequest,
+    RecordedResponse, ReplaySession, Replayed, RequestBody, BLOB_DATA_URL_PREFIX,
 };
 pub use types::*;
 pub use url_parse::{polly_identity_url, polly_request_url};

@@ -6,6 +6,8 @@
 //! payload for their whole life and are never merged into it, so the bytes
 //! the pay gate signs stay exactly what the caller will send upstream.
 
+use indexmap::IndexMap;
+
 use crate::error::CostError;
 use crate::extract::as_string;
 use crate::js::JsonObject;
@@ -158,8 +160,8 @@ enum VariantRate {
     Inherited,
 }
 
-fn variant_rate(row: &PerUnitRow, variant: &str) -> Option<VariantRate> {
-    match row.rates.get(variant) {
+fn variant_rate(rates: &IndexMap<String, f64>, variant: &str) -> Option<VariantRate> {
+    match rates.get(variant) {
         Some(rate) => Some(VariantRate::Rate(*rate)),
         None => is_object_prototype_key(variant).then_some(VariantRate::Inherited),
     }
@@ -196,11 +198,14 @@ fn priced(
     )
 }
 
-/// Price a request against the row its key names.
+/// Price a request against the row its key names, optionally substituting
+/// `scoped_rates` for the row's own rate map (an Alibaba media id in another
+/// deployment scope).
 fn evaluate_row(
     provider: &str,
     key: &str,
     row: &PerUnitRow,
+    scoped_rates: Option<&IndexMap<String, f64>>,
     payload: &JsonObject,
     hints: Option<&CostHints>,
 ) -> Result<CostEstimate, CostError> {
@@ -221,7 +226,8 @@ fn evaluate_row(
         ));
     }
     let variant = variant_key(&picks);
-    let Some(rate) = variant_rate(row, &variant) else {
+    let rates = scoped_rates.unwrap_or(&row.rates);
+    let Some(rate) = variant_rate(rates, &variant) else {
         return Ok(failed_with(
             SOURCE,
             format!(
@@ -246,13 +252,24 @@ pub(crate) fn evaluate_per_unit(
     key: PerUnitKey<'_>,
     hints: Option<&CostHints>,
 ) -> Result<CostEstimate, CostError> {
+    evaluate_per_unit_scoped(provider, payload, key, hints, None)
+}
+
+/// The per-unit dispatcher with an optional scoped rate table override.
+pub(crate) fn evaluate_per_unit_scoped(
+    provider: &str,
+    payload: &JsonObject,
+    key: PerUnitKey<'_>,
+    hints: Option<&CostHints>,
+    scoped_rates: Option<&IndexMap<String, f64>>,
+) -> Result<CostEstimate, CostError> {
     let Some(pricing_key) = pricing_key(payload, key) else {
         return Ok(failed_with(SOURCE, missing_key_warning(provider, key)));
     };
     match pricing_lookup(provider, pricing_key) {
         None => Ok(failed_with(SOURCE, model_not_found(provider, pricing_key))),
         Some(PricingEntry::PerUnit(row)) => {
-            evaluate_row(provider, pricing_key, &row, payload, hints)
+            evaluate_row(provider, pricing_key, &row, scoped_rates, payload, hints)
         }
         // A token row, or a member every JavaScript object inherits.
         Some(_) => Ok(failed_with(

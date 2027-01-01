@@ -157,6 +157,34 @@ export interface FalAlibabaQwenImage3TextToImageResponse {
   seed: number;
 }
 
+export interface FalAlibabaQwenImage3p5EditResponse {
+  /** Generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The seed used for generation, when provided. */
+  seed?: number | null;
+}
+
+export interface FalAlibabaQwenImage3p5TextToImageResponse {
+  /** Generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The seed used for generation, when provided. */
+  seed?: number | null;
+}
+
 export interface FalAnalyticsBucket {
   bucket: string;
   results: FalAnalyticsRecord[];
@@ -925,6 +953,18 @@ export interface FalGoogleLyria3p5Response {
     file_size?: number | null;
     file_name?: string | null;
   };
+}
+
+export interface FalGoogleLyria4Response {
+  /** The generated music as an MP3 or WAV file. */
+  audio: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** The generated song structure and lyrics, if returned. */
+  lyrics?: string | null;
 }
 
 export interface FalHeygenAvatar3DigitalTwinResponse {
@@ -2626,6 +2666,11 @@ export interface FalOpenaiGptImage2p6FlareEditResponse {
     width?: number | null;
     height?: number | null;
   }>;
+  /**
+   * Send this state unchanged with its image to continue editing.
+   * A null state means the image is valid but the edit cannot continue.
+   */
+  encrypted_edit_state?: string | null;
 }
 
 export interface FalOpenaiGptImage2p6FlareTextToImageResponse {
@@ -2648,6 +2693,11 @@ export interface FalOpenaiGptImage2p6SunburstEditResponse {
     width?: number | null;
     height?: number | null;
   }>;
+  /**
+   * Send this state unchanged with its image to continue editing.
+   * A null state means the image is valid but the edit cannot continue.
+   */
+  encrypted_edit_state?: string | null;
 }
 
 export interface FalOpenaiGptImage2p6SunburstTextToImageResponse {

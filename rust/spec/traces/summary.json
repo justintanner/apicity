@@ -1,15 +1,15 @@
 {
   "testFiles": {
-    "run": 1054,
-    "withCalls": 1042,
+    "run": 1064,
+    "withCalls": 1052,
     "withoutCalls": 12,
     "results": {
-      "passed": 1054
+      "passed": 1064
     }
   },
   "tests": {
     "results": {
-      "passed": 2285
+      "passed": 2309
     },
     "repeatedNames": [
       {
@@ -19,13 +19,13 @@
     ]
   },
   "calls": {
-    "total": 7933,
+    "total": 7984,
     "nested": 1,
     "outsideTests": 0,
     "withPinnedClockOrRandom": 32,
     "byProvider": {
       "agnes": 127,
-      "alibaba": 158,
+      "alibaba": 166,
       "anthropic": 9,
       "b2": 11,
       "bach": 63,
@@ -34,7 +34,7 @@
       "dropbox": 15,
       "elevenlabs": 182,
       "endless": 2,
-      "fal": 646,
+      "fal": 655,
       "firecrawl": 4,
       "fireworks": 47,
       "flow2api": 15,
@@ -56,17 +56,17 @@
       "telegram": 20,
       "thesportsdb": 19,
       "tiktok-creative-center": 1,
-      "wavespeed": 2823,
+      "wavespeed": 2857,
       "x": 12,
       "xai": 228,
       "youtube": 9,
       "zaicoding": 3
     },
     "outcomes": {
-      "error": 339,
-      "ok": 7594
+      "error": 351,
+      "ok": 7633
     },
-    "returnedTheRecordedAnswer": 7194,
+    "returnedTheRecordedAnswer": 7233,
     "runDependentValuesReplaced": {
       "jti": 1,
       "now": 9,
@@ -79,10 +79,10 @@
     }
   },
   "clients": {
-    "total": 2356,
+    "total": 2385,
     "byFactory": {
       "createAgnes": 4,
-      "createAlibaba": 24,
+      "createAlibaba": 29,
       "createAnthropic": 6,
       "createB2": 2,
       "createBach": 12,
@@ -91,7 +91,7 @@
       "createDropbox": 4,
       "createElevenLabs": 59,
       "createEndless": 2,
-      "createFal": 875,
+      "createFal": 884,
       "createFirecrawl": 4,
       "createFireworks": 59,
       "createFlow2Api": 15,
@@ -113,7 +113,7 @@
       "createTelegram": 4,
       "createTheSportsDB": 10,
       "createTiktokCreativeCenter": 1,
-      "createWaveSpeed": 412,
+      "createWaveSpeed": 427,
       "createX": 8,
       "createXai": 165,
       "createYouTube": 9,
@@ -127,12 +127,12 @@
     },
     "arguments": {
       "$blob (base64)": 28,
-      "$blob (path)": 87,
-      "$blob (zeros)": 22,
+      "$blob (path)": 38,
+      "$blob (zeros)": 71,
       "$bytes (path)": 1,
       "$otp": 266,
-      "$text (path)": 109,
-      "$text (zeros)": 11,
+      "$text (path)": 34,
+      "$text (zeros)": 87,
       "$undefined": 5
     },
     "outcomes": {
@@ -141,16 +141,16 @@
       "$bytes (digest only)": 21,
       "$fn": 2,
       "$headers": 1,
-      "$responder": 7194,
-      "$undefined": 261
+      "$responder": 7233,
+      "$undefined": 260
     }
   },
   "endpoints": {
-    "mapped": 7924,
+    "mapped": 7975,
     "unmapped": 9,
     "byKind": {
-      "alias": 319,
-      "endpoint": 7605,
+      "alias": 321,
+      "endpoint": 7654,
       "helper": 3,
       "variant": 6
     },
@@ -197,7 +197,7 @@
     ]
   },
   "inputs": {
-    "recoveredExactly": 7922,
+    "recoveredExactly": 7973,
     "recoveredWithNote": 0,
     "recoveredAgainstVariantOf": 6,
     "recoveredAgainstLegacyOf": 0,
@@ -218,22 +218,22 @@
     ]
   },
   "exchanges": {
-    "attributed": 7531,
+    "attributed": 7582,
     "unattributed": 40,
     "attributedWithoutAnswer": 0,
     "callsWithNone": 403,
-    "callsWithOne": 7528,
+    "callsWithOne": 7579,
     "callsWithMoreThanOne": 2,
     "checkedAgainstRecordings": {
-      "found": 7571,
+      "found": 7622,
       "differs": 0,
       "missing": 0,
       "unanswered": 0
     }
   },
   "recordings": {
-    "total": 1260,
-    "usedByCalls": 1260,
+    "total": 1279,
+    "usedByCalls": 1279,
     "notUsedByCalls": 0,
     "unused": []
   }

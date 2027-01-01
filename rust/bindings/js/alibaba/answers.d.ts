@@ -77,6 +77,48 @@ export type AlibabaModelListResponse = {
   has_more: boolean;
 };
 
+export type AlibabaMultimodalGenerationRequest = {
+  model: string;
+  input: {
+    messages: {
+      role: "user";
+      content: ({
+        text: string;
+      } | {
+        image: string;
+      })[];
+    }[];
+  };
+  parameters?: {
+    n?: number | undefined;
+    negative_prompt?: string | undefined;
+    size?: string | undefined;
+    prompt_extend?: boolean | undefined;
+    watermark?: boolean | undefined;
+    seed?: number | undefined;
+  } | undefined;
+} | {
+  model: string;
+  input: {
+    messages: {
+      role: "user";
+      content: ({
+        text: string;
+      } | {
+        image: string;
+      })[];
+    }[];
+  };
+  parameters?: {
+    n?: number | undefined;
+    negative_prompt?: string | undefined;
+    size?: string | undefined;
+    prompt_extend?: boolean | undefined;
+    watermark?: boolean | undefined;
+    seed?: number | undefined;
+  } | undefined;
+};
+
 export type AlibabaMultimodalGenerationResponse = {
   output: {
     choices: {
@@ -98,6 +140,85 @@ export type AlibabaMultimodalGenerationResponse = {
     output_tokens?: number | undefined;
     characters?: number | undefined;
   } | undefined;
+};
+
+export type AlibabaQwenAudioAsrRequest = {
+  model: `qwen-audio-${string}-asr${string}`;
+  input: {
+    messages: ({
+      role: "user";
+      content: ({
+        type: "input_audio";
+        input_audio: {
+          data: string;
+        };
+      } | {
+        type: "input_text";
+        text: string;
+      })[];
+    } | {
+      role: "assistant";
+      content: {
+        type: "text";
+        text: string;
+      }[];
+    })[];
+  };
+  parameters: {
+    format: "mp3" | "opus" | "aac" | "flac" | "wav" | "ogg" | "mp4" | "m4a" | "mkv" | "webm" | "avi" | "mov" | "amr" | "flv" | "mpeg" | "wma" | "wmv";
+    sample_rate?: string | undefined;
+    acoustic_scene?: "near_field" | "far_field" | undefined;
+    diarization_enabled?: boolean | undefined;
+    keep_dialect?: boolean | undefined;
+    language_hints?: ("id" | "ne" | "en" | "zh" | "ja" | "ko" | "it" | "de" | "fr" | "ar" | "as" | "az" | "bg" | "ca" | "cs" | "da" | "el" | "es" | "et" | "fa" | "fi" | "gl" | "hi" | "hu" | "hy" | "lt" | "lv" | "ml" | "mr" | "ms" | "nl" | "or" | "pl" | "pt" | "ro" | "ru" | "sk" | "sl" | "sv" | "th" | "tr" | "vi" | "be" | "hr" | "tl" | "no" | "ky" | "ka" | "sq" | "eu" | "dv" | "kmr" | "tig" | "fy" | "ba" | "tt" | "ia" | "mhr" | "tok")[] | undefined;
+    vocabulary_id?: string | undefined;
+    vocabulary?: Record<string, 1 | 2 | 4 | 3 | 5 | 50> | undefined;
+  };
+};
+
+export type AlibabaQwenAudioAsrResponse = {
+  text: string;
+  sentence?: {
+    sentence_id: number;
+    begin_time: number;
+    end_time: number | null;
+    text: string;
+    channel_id?: number | undefined;
+    speaker_id?: number | null | undefined;
+    sentence_end?: boolean | undefined;
+    words?: {
+      begin_time: number;
+      end_time: number | null;
+      text: string;
+      punctuation?: string | undefined;
+      fixed?: boolean | undefined;
+      speaker_id?: number | null | undefined;
+    }[] | undefined;
+  } | undefined;
+  sentences?: {
+    sentence_id: number;
+    begin_time: number;
+    end_time: number | null;
+    text: string;
+    channel_id?: number | undefined;
+    speaker_id?: number | null | undefined;
+    sentence_end?: boolean | undefined;
+    words?: {
+      begin_time: number;
+      end_time: number | null;
+      text: string;
+      punctuation?: string | undefined;
+      fixed?: boolean | undefined;
+      speaker_id?: number | null | undefined;
+    }[] | undefined;
+  }[] | undefined;
+  usage?: {
+    duration: number;
+    input_tokens?: number | undefined;
+    output_tokens?: number | undefined;
+    total_tokens?: number | undefined;
+  } | undefined;
+  request_id?: string | undefined;
 };
 
 export type AlibabaSpeechSynthesizerResponse = {
@@ -205,4 +326,14 @@ export type AlibabaVoiceEnrollmentResponse = {
   usage?: {
     count?: number | undefined;
   } | undefined;
+};
+
+/** `T` when its `model` is `any` (as in `JSON.parse(...)`), else `never`. */
+/** `T` when its `model` is `any` (as in `JSON.parse(...)`), else `never`. */
+type UntypedModelRequest<T extends {
+  model: unknown;
+}> = 0 extends 1 & T["model"] ? T : never;
+
+export type {
+  UntypedModelRequest,
 };

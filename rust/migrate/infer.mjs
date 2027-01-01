@@ -1041,10 +1041,13 @@ function listRule(part, probes) {
   for (const probe of probes) {
     const given = getPath(probe.called?.body, part.path);
     if (!Array.isArray(given) || given.length < 2) continue;
-    const sent = (probe.requests[0].body.parts ?? []).filter(
-      ({ name }) => name === part.name
-    );
+    const parts = probe.requests[0].body.parts ?? [];
+    const sent = parts.filter(({ name }) => name === part.name);
     if (sent.length === given.length) return { each: true };
+    const bracketed = parts.filter(({ name }) => name === `${part.name}[]`);
+    if (bracketed.length === given.length) {
+      return { each: true, brackets: true };
+    }
     if (sent.length !== 1) continue;
     if (sent[0].value === jsonText(given)) return { jsonList: true };
     if (sent[0].value === textOf(given)) return { join: "," };
@@ -1145,7 +1148,9 @@ function conditionalParts(parts, probes) {
     const rows = forms.map((probe) => ({
       given: getPath(probe.called?.body, part.path),
       sent: probe.requests[0].body.parts.find(
-        (other) => other.name === part.name
+        (other) =>
+          other.name === part.name ||
+          (part.brackets && other.name === `${part.name}[]`)
       ),
     }));
     const always = rows.some(

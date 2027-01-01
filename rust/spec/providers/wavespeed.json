@@ -48,7 +48,7 @@
   {
    "path": "api.v3.alibaba",
    "callable": false,
-   "children": 7
+   "children": 9
   },
   {
    "path": "api.v3.alibaba.wan3p0",
@@ -242,6 +242,31 @@
   },
   {
    "path": "api.v3.alibaba.wan2p7.videoEdit",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v3.alibaba.qwenAudio4",
+   "callable": false,
+   "children": 1
+  },
+  {
+   "path": "api.v3.alibaba.qwenAudio4.tts",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v3.alibaba.qwenImage3p5",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "api.v3.alibaba.qwenImage3p5.edit",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v3.alibaba.qwenImage3p5.textToImage",
    "callable": true,
    "children": 0
   },
@@ -1093,7 +1118,7 @@
   {
    "path": "api.v3.murekaAi",
    "callable": false,
-   "children": 2
+   "children": 3
   },
   {
    "path": "api.v3.murekaAi.murekaV9",
@@ -1127,6 +1152,21 @@
   },
   {
    "path": "api.v3.murekaAi.murekaV9p5.promptToSong",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v3.murekaAi.murekaV9p6",
+   "callable": false,
+   "children": 2
+  },
+  {
+   "path": "api.v3.murekaAi.murekaV9p6.generateBgm",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "api.v3.murekaAi.murekaV9p6.generateSong",
    "callable": true,
    "children": 0
   },
@@ -5854,6 +5894,176 @@
   },
   {
    "provider": "wavespeed",
+   "dotPath": "api.v3.alibaba.qwenAudio4.tts",
+   "method": "POST",
+   "fullUrl": "https://api.wavespeed.ai/api/v3/alibaba/qwen-audio-4/tts",
+   "docsUrl": "https://wavespeed.ai/models/alibaba/qwen-audio-4/tts",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "api.v3.alibaba.qwenAudio4.tts",
+   "example": {
+    "source": "wavespeed/alibaba-qwen-audio-4-tts",
+    "payload": {
+     "text": "Welcome to Apicity."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.wavespeed.ai/api/v3/alibaba/qwen-audio-4/tts",
+    "base": 24,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "wavespeed",
+   "dotPath": "api.v3.alibaba.qwenImage3p5.edit",
+   "method": "POST",
+   "fullUrl": "https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit",
+   "docsUrl": "https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "api.v3.alibaba.qwenImage3p5.edit",
+   "example": {
+    "source": "wavespeed/alibaba-qwen-image-3-5-edit",
+    "payload": {
+     "prompt": "Put the man from the first image into the street in the seco… <truncated 665 chars>",
+     "images": [
+      "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/danang.jpg",
+      "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/bangkok-soi-alley-1678.jpg"
+     ],
+     "aspect_ratio": "4:5",
+     "resolution": "1k"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/edit",
+    "base": 24,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "wavespeed",
+   "dotPath": "api.v3.alibaba.qwenImage3p5.textToImage",
+   "method": "POST",
+   "fullUrl": "https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/text-to-image",
+   "docsUrl": "https://wavespeed.ai/models/alibaba/qwen-image-3.5/text-to-image",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "api.v3.alibaba.qwenImage3p5.textToImage",
+   "example": {
+    "source": "wavespeed/alibaba-qwen-image-3-5-text-to-image",
+    "payload": {
+     "prompt": "A square 1:1 digital sales creative on a #07190f near-black … <truncated 1217 chars>",
+     "aspect_ratio": "1:1",
+     "resolution": "1k"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.wavespeed.ai/api/v3/alibaba/qwen-image-3.5/text-to-image",
+    "base": 24,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "wavespeed",
    "dotPath": "api.v3.google.geminiOmni1p1Flash.referenceToVideo",
    "method": "POST",
    "fullUrl": "https://api.wavespeed.ai/api/v3/google/gemini-omni-1.1-flash/reference-to-video",
@@ -10185,6 +10395,114 @@
    "http": {
     "method": "POST",
     "url": "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/prompt-to-song",
+    "base": 24,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "wavespeed",
+   "dotPath": "api.v3.murekaAi.murekaV9p6.generateBgm",
+   "method": "POST",
+   "fullUrl": "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm",
+   "docsUrl": "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-bgm",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "api.v3.murekaAi.murekaV9p6.generateBgm",
+   "example": {
+    "source": "wavespeed/mureka-ai-mureka-v9-6-generate-bgm",
+    "payload": {
+     "prompt": "Calm piano"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-bgm",
+    "base": 24,
+    "headers": [
+     {
+      "name": "authorization",
+      "value": "Bearer {credential}"
+     },
+     {
+      "name": "content-type",
+      "value": "application/json",
+      "ifBody": true
+     }
+    ],
+    "body": {
+     "kind": "json",
+     "from": [],
+     "absent": "none"
+    }
+   },
+   "transport": "http",
+   "refuses": [
+    {
+     "cause": "noCredential",
+     "error": 0
+    }
+   ],
+   "response": {
+    "ok": "json",
+    "errors": 0
+   }
+  },
+  {
+   "provider": "wavespeed",
+   "dotPath": "api.v3.murekaAi.murekaV9p6.generateSong",
+   "method": "POST",
+   "fullUrl": "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song",
+   "docsUrl": "https://wavespeed.ai/models/mureka-ai/mureka-v9.6/generate-song",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "metered",
+   "accessPath": "api.v3.murekaAi.murekaV9p6.generateSong",
+   "example": {
+    "source": "wavespeed/mureka-ai-mureka-v9-6-generate-song",
+    "payload": {
+     "lyrics": "La la la"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+   },
+   "http": {
+    "method": "POST",
+    "url": "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.6/generate-song",
     "base": 24,
     "headers": [
      {

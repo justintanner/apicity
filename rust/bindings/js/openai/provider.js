@@ -14,6 +14,6 @@ export const PROVIDER = {
   checks: CHECKS,
   errors: ERRORS,
   headings: { names: {"authorization":"Authorization","chatgpt-account-id":"ChatGPT-Account-Id","content-type":"Content-Type","openai-beta":"OpenAI-Beta","user-agent":"User-Agent"}, carrier: "object", bare: "empty" },
-  schemas: [0,10,21,null,29,null,null,null,38,null,95,136,188,null,245,262,null,null,360,null,366,null,null,375,null,378,null,null,null,null,null,503,541,572,583,806,null,null,830,846,1025,1026,1043,1059,1066,1073,1073,1073,1073,1073,1073,1073,1073,null,null,1106,null,1216,null,1233,null,1276,null,1301,1311,null],
+  schemas: [0,10,21,null,29,null,null,null,38,null,95,136,188,null,245,262,null,null,360,null,366,null,null,375,null,378,null,null,null,null,null,503,543,574,585,808,null,null,832,848,1027,1028,1045,1061,1068,1075,1075,1075,1075,1075,1075,1075,1075,null,null,1108,null,1218,null,1235,null,1278,null,1303,1313,null],
   examples: EXAMPLES,
 };

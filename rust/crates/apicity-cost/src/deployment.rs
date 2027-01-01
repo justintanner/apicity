@@ -249,6 +249,44 @@ pub fn alibaba_scope(
     })
 }
 
+/// The media rates Alibaba bundles for a scope other than the one a model's
+/// primary row quotes (`ALIBABA_SCOPED_MEDIA_RATES`): model, then scope name,
+/// then variant key to USD per unit.
+type ScopedMediaRates = IndexMap<String, IndexMap<String, IndexMap<String, f64>>>;
+
+fn parse_scoped_media_rates() -> ScopedMediaRates {
+    let constant = required_constant("alibaba", "ALIBABA_SCOPED_MEDIA_RATES");
+    serde_json::from_value(constant.clone())
+        .unwrap_or_else(|error| panic!("ALIBABA_SCOPED_MEDIA_RATES does not parse: {error}"))
+}
+
+fn scoped_media_rates() -> &'static ScopedMediaRates {
+    static RATES: OnceLock<ScopedMediaRates> = OnceLock::new();
+    RATES.get_or_init(parse_scoped_media_rates)
+}
+
+/// The per-unit rates for an Alibaba media model in `scope`: `Ok(None)` when
+/// the row's own rates apply, `Ok(Some(rates))` when another scope's bundled
+/// rates apply, or `Err(warning)` when no bundled media rate covers `scope`.
+pub fn alibaba_media_rates(
+    model: &str,
+    scope: AlibabaScope,
+) -> Result<Result<Option<&'static IndexMap<String, f64>>, String>, CostError> {
+    if alibaba_media_scope(model)?.as_deref() == Some(scope.as_str()) {
+        return Ok(Ok(None));
+    }
+    Ok(scoped_media_rates()
+        .get(model)
+        .and_then(|scopes| scopes.get(scope.as_str()))
+        .map(Some)
+        .ok_or_else(|| {
+            format!(
+                "alibaba '{model}': no bundled media rate for scope '{}'",
+                scope.as_str()
+            )
+        }))
+}
+
 /// The token rows Alibaba prices per scope with one flat rate
 /// (`ALIBABA_SCOPED_TOKEN_RATES`): model, then scope name.
 type ScopedTokenRates = IndexMap<String, IndexMap<String, TokenPricing>>;

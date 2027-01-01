@@ -509,6 +509,45 @@ export type AlibabaInferenceRunTaskRequest = {
         }>;
       }>;
     };
+  } | {
+    task_group: "audio";
+    task: "asr";
+    function: "recognition";
+    model: "qwen-audio-4-asr-streaming" | string;
+    parameters: {
+      format: "pcm" | "wav" | "mp3" | "opus" | "speex" | "aac" | "amr";
+      sample_rate: number;
+      vocabulary_id?: string;
+      language_hints?: Array<string>;
+      max_sentence_silence?: number;
+      multi_threshold_mode_enabled?: boolean;
+      heartbeat?: boolean;
+      speech_noise_threshold?: number;
+      special_word_filter?: string;
+      keep_dialect?: boolean;
+      vocabulary?: Record<string, 1 | 2 | 3 | 4 | 5 | 50>;
+      intermediate_result_enabled?: boolean;
+      disfluency_removal_enabled?: boolean;
+      smooth_level?: 1 | 2 | 3 | 4;
+      smooth_prompt?: string;
+      /** Invitation only */
+      speaker_diarization_enabled?: boolean;
+    };
+    input: {
+      context?: Array<{
+        role: "user";
+        content: Array<{
+          type: "input_text";
+          text: string;
+        }>;
+      } | {
+        role: "assistant";
+        content: Array<{
+          type: "text";
+          text: string;
+        }>;
+      }>;
+    };
   };
 };
 export declare const AlibabaInferenceRunTaskRequestSchema: RequestSchema<AlibabaInferenceRunTaskRequest>;
@@ -570,6 +609,86 @@ export type AlibabaMultimodalGenerationChoice = {
   };
 };
 export declare const AlibabaMultimodalGenerationChoiceSchema: RequestSchema<AlibabaMultimodalGenerationChoice>;
+
+export type AlibabaMultimodalGenerationEndpoint = {
+  model: ("qwen-image-2.0-pro" | "qwen-image-2.0-pro-2026-03-03" | "qwen-image-2.0" | "qwen-image-2.0-2026-03-03") | string;
+  input: {
+    messages: Array<{
+      role: "user";
+      content: Array<{
+        text: string;
+      } | {
+        image: string;
+      }>;
+    }>;
+  };
+  parameters?: {
+    n?: number;
+    negative_prompt?: string;
+    size?: string;
+    prompt_extend?: boolean;
+    watermark?: boolean;
+    seed?: number;
+  };
+} | {
+  model: ("qwen-image-edit-max" | "qwen-image-edit-max-2026-01-16" | "qwen-image-edit-plus" | "qwen-image-edit-plus-2025-12-15" | "qwen-image-edit-plus-2025-10-30" | "qwen-image-edit") | string;
+  input: {
+    messages: Array<{
+      role: "user";
+      content: Array<{
+        text: string;
+      } | {
+        image: string;
+      }>;
+    }>;
+  };
+  parameters?: {
+    n?: number;
+    negative_prompt?: string;
+    size?: string;
+    prompt_extend?: boolean;
+    watermark?: boolean;
+    seed?: number;
+  };
+} | {
+  model: "qwen-audio-4-asr" | string;
+  input: {
+    messages: Array<{
+      role: "user";
+      content: Array<{
+        type: "input_audio";
+        input_audio: {
+          /** Public URL (up to 2 GB) or Base64 data URI (request body up to 10 MB) of up to 5 minutes of audio */
+          data: string;
+        };
+      } | {
+        type: "input_text";
+        text: string;
+      }>;
+    } | {
+      role: "assistant";
+      content: Array<{
+        type: "text";
+        text: string;
+      }>;
+    }>;
+  };
+  parameters: {
+    format: "aac" | "amr" | "avi" | "flac" | "flv" | "m4a" | "mkv" | "mov" | "mp3" | "mp4" | "mpeg" | "ogg" | "opus" | "wav" | "webm" | "wma" | "wmv";
+    /** Audio sample rate in Hz, as a string such as "16000" */
+    sample_rate?: string;
+    /** far_field (the default) for a room microphone, near_field for close speech such as a phone call */
+    acoustic_scene?: "far_field" | "near_field";
+    /** Label the speakers of mono audio; read sentences[].speaker_id in the response */
+    diarization_enabled?: boolean;
+    keep_dialect?: boolean;
+    /** Only the first four codes take effect */
+    language_hints?: Array<"zh" | "en" | "ja" | "ko" | "vi" | "th" | "id" | "ms" | "tl" | "hi" | "ar" | "fr" | "de" | "es" | "pt" | "ru" | "it" | "nl" | "sv" | "da" | "fi" | "no" | "el" | "pl" | "cs" | "hu" | "ro" | "bg" | "hr" | "sk" | "tr" | "fa" | "mr" | "ml" | "ne" | "ky" | "az" | "ka" | "hy" | "sl" | "sq" | "et" | "lv" | "lt" | "ca" | "eu" | "gl" | "or" | "dv" | "as" | "kmr" | "tig" | "fy" | "ba" | "be" | "tt" | "ia" | "mhr" | "tok">;
+    vocabulary_id?: string;
+    vocabulary?: Record<string, 1 | 2 | 3 | 4 | 5 | 50>;
+  };
+};
+export declare const AlibabaMultimodalGenerationEndpointSchema: RequestSchema<AlibabaMultimodalGenerationEndpoint>;
 
 export type AlibabaMultimodalGenerationImagePart = {
   image: string;
@@ -808,6 +927,282 @@ export type AlibabaQwenAsrMessageRunTaskPayload = {
 };
 export declare const AlibabaQwenAsrMessageRunTaskPayloadSchema: RequestSchema<AlibabaQwenAsrMessageRunTaskPayload>;
 
+export type AlibabaQwenAsrStreamingInput = AlibabaQwenAsrMessageInput;
+export declare const AlibabaQwenAsrStreamingInputSchema: RequestSchema<AlibabaQwenAsrStreamingInput>;
+
+export type AlibabaQwenAsrStreamingModelAlias = string;
+export declare const AlibabaQwenAsrStreamingModelAliasSchema: RequestSchema<AlibabaQwenAsrStreamingModelAlias>;
+
+export type AlibabaQwenAsrStreamingModel = "qwen-audio-4-asr-streaming" | string;
+export declare const AlibabaQwenAsrStreamingModelSchema: RequestSchema<AlibabaQwenAsrStreamingModel>;
+
+export type AlibabaQwenAsrStreamingParameters = {
+  format: "pcm" | "wav" | "mp3" | "opus" | "speex" | "aac" | "amr";
+  sample_rate: number;
+  vocabulary_id?: string;
+  language_hints?: Array<string>;
+  max_sentence_silence?: number;
+  multi_threshold_mode_enabled?: boolean;
+  heartbeat?: boolean;
+  speech_noise_threshold?: number;
+  special_word_filter?: string;
+  keep_dialect?: boolean;
+  vocabulary?: Record<string, 1 | 2 | 3 | 4 | 5 | 50>;
+  intermediate_result_enabled?: boolean;
+  disfluency_removal_enabled?: boolean;
+  smooth_level?: 1 | 2 | 3 | 4;
+  smooth_prompt?: string;
+  /** Invitation only */
+  speaker_diarization_enabled?: boolean;
+};
+export declare const AlibabaQwenAsrStreamingParametersSchema: RequestSchema<AlibabaQwenAsrStreamingParameters>;
+
+export type AlibabaQwenAsrStreamingRunTaskPayload = {
+  task_group: "audio";
+  task: "asr";
+  function: "recognition";
+  model: "qwen-audio-4-asr-streaming" | string;
+  parameters: {
+    format: "pcm" | "wav" | "mp3" | "opus" | "speex" | "aac" | "amr";
+    sample_rate: number;
+    vocabulary_id?: string;
+    language_hints?: Array<string>;
+    max_sentence_silence?: number;
+    multi_threshold_mode_enabled?: boolean;
+    heartbeat?: boolean;
+    speech_noise_threshold?: number;
+    special_word_filter?: string;
+    keep_dialect?: boolean;
+    vocabulary?: Record<string, 1 | 2 | 3 | 4 | 5 | 50>;
+    intermediate_result_enabled?: boolean;
+    disfluency_removal_enabled?: boolean;
+    smooth_level?: 1 | 2 | 3 | 4;
+    smooth_prompt?: string;
+    /** Invitation only */
+    speaker_diarization_enabled?: boolean;
+  };
+  input: {
+    context?: Array<{
+      role: "user";
+      content: Array<{
+        type: "input_text";
+        text: string;
+      }>;
+    } | {
+      role: "assistant";
+      content: Array<{
+        type: "text";
+        text: string;
+      }>;
+    }>;
+  };
+};
+export declare const AlibabaQwenAsrStreamingRunTaskPayloadSchema: RequestSchema<AlibabaQwenAsrStreamingRunTaskPayload>;
+
+export type AlibabaQwenAudioAsrAudioPart = {
+  type: "input_audio";
+  input_audio: {
+    /** Public URL (up to 2 GB) or Base64 data URI (request body up to 10 MB) of up to 5 minutes of audio */
+    data: string;
+  };
+};
+export declare const AlibabaQwenAudioAsrAudioPartSchema: RequestSchema<AlibabaQwenAudioAsrAudioPart>;
+
+export type AlibabaQwenAudioAsrFormat = "aac" | "amr" | "avi" | "flac" | "flv" | "m4a" | "mkv" | "mov" | "mp3" | "mp4" | "mpeg" | "ogg" | "opus" | "wav" | "webm" | "wma" | "wmv";
+export declare const AlibabaQwenAudioAsrFormatSchema: RequestSchema<AlibabaQwenAudioAsrFormat>;
+
+export type AlibabaQwenAudioAsrInput = {
+  messages: Array<{
+    role: "user";
+    content: Array<{
+      type: "input_audio";
+      input_audio: {
+        /** Public URL (up to 2 GB) or Base64 data URI (request body up to 10 MB) of up to 5 minutes of audio */
+        data: string;
+      };
+    } | {
+      type: "input_text";
+      text: string;
+    }>;
+  } | {
+    role: "assistant";
+    content: Array<{
+      type: "text";
+      text: string;
+    }>;
+  }>;
+};
+export declare const AlibabaQwenAudioAsrInputSchema: RequestSchema<AlibabaQwenAudioAsrInput>;
+
+export type AlibabaQwenAudioAsrLanguage = "zh" | "en" | "ja" | "ko" | "vi" | "th" | "id" | "ms" | "tl" | "hi" | "ar" | "fr" | "de" | "es" | "pt" | "ru" | "it" | "nl" | "sv" | "da" | "fi" | "no" | "el" | "pl" | "cs" | "hu" | "ro" | "bg" | "hr" | "sk" | "tr" | "fa" | "mr" | "ml" | "ne" | "ky" | "az" | "ka" | "hy" | "sl" | "sq" | "et" | "lv" | "lt" | "ca" | "eu" | "gl" | "or" | "dv" | "as" | "kmr" | "tig" | "fy" | "ba" | "be" | "tt" | "ia" | "mhr" | "tok";
+export declare const AlibabaQwenAudioAsrLanguageSchema: RequestSchema<AlibabaQwenAudioAsrLanguage>;
+
+export type AlibabaQwenAudioAsrMessage = {
+  role: "user";
+  content: Array<{
+    type: "input_audio";
+    input_audio: {
+      /** Public URL (up to 2 GB) or Base64 data URI (request body up to 10 MB) of up to 5 minutes of audio */
+      data: string;
+    };
+  } | {
+    type: "input_text";
+    text: string;
+  }>;
+} | {
+  role: "assistant";
+  content: Array<{
+    type: "text";
+    text: string;
+  }>;
+};
+export declare const AlibabaQwenAudioAsrMessageSchema: RequestSchema<AlibabaQwenAudioAsrMessage>;
+
+export type AlibabaQwenAudioAsrModelAlias = string;
+export declare const AlibabaQwenAudioAsrModelAliasSchema: RequestSchema<AlibabaQwenAudioAsrModelAlias>;
+
+export type AlibabaQwenAudioAsrModel = "qwen-audio-4-asr" | string;
+export declare const AlibabaQwenAudioAsrModelSchema: RequestSchema<AlibabaQwenAudioAsrModel>;
+
+export type AlibabaQwenAudioAsrParameters = {
+  format: "aac" | "amr" | "avi" | "flac" | "flv" | "m4a" | "mkv" | "mov" | "mp3" | "mp4" | "mpeg" | "ogg" | "opus" | "wav" | "webm" | "wma" | "wmv";
+  /** Audio sample rate in Hz, as a string such as "16000" */
+  sample_rate?: string;
+  /** far_field (the default) for a room microphone, near_field for close speech such as a phone call */
+  acoustic_scene?: "far_field" | "near_field";
+  /** Label the speakers of mono audio; read sentences[].speaker_id in the response */
+  diarization_enabled?: boolean;
+  keep_dialect?: boolean;
+  /** Only the first four codes take effect */
+  language_hints?: Array<"zh" | "en" | "ja" | "ko" | "vi" | "th" | "id" | "ms" | "tl" | "hi" | "ar" | "fr" | "de" | "es" | "pt" | "ru" | "it" | "nl" | "sv" | "da" | "fi" | "no" | "el" | "pl" | "cs" | "hu" | "ro" | "bg" | "hr" | "sk" | "tr" | "fa" | "mr" | "ml" | "ne" | "ky" | "az" | "ka" | "hy" | "sl" | "sq" | "et" | "lv" | "lt" | "ca" | "eu" | "gl" | "or" | "dv" | "as" | "kmr" | "tig" | "fy" | "ba" | "be" | "tt" | "ia" | "mhr" | "tok">;
+  vocabulary_id?: string;
+  vocabulary?: Record<string, 1 | 2 | 3 | 4 | 5 | 50>;
+};
+export declare const AlibabaQwenAudioAsrParametersSchema: RequestSchema<AlibabaQwenAudioAsrParameters>;
+
+export type AlibabaQwenAudioAsrRequest = {
+  model: "qwen-audio-4-asr" | string;
+  input: {
+    messages: Array<{
+      role: "user";
+      content: Array<{
+        type: "input_audio";
+        input_audio: {
+          /** Public URL (up to 2 GB) or Base64 data URI (request body up to 10 MB) of up to 5 minutes of audio */
+          data: string;
+        };
+      } | {
+        type: "input_text";
+        text: string;
+      }>;
+    } | {
+      role: "assistant";
+      content: Array<{
+        type: "text";
+        text: string;
+      }>;
+    }>;
+  };
+  parameters: {
+    format: "aac" | "amr" | "avi" | "flac" | "flv" | "m4a" | "mkv" | "mov" | "mp3" | "mp4" | "mpeg" | "ogg" | "opus" | "wav" | "webm" | "wma" | "wmv";
+    /** Audio sample rate in Hz, as a string such as "16000" */
+    sample_rate?: string;
+    /** far_field (the default) for a room microphone, near_field for close speech such as a phone call */
+    acoustic_scene?: "far_field" | "near_field";
+    /** Label the speakers of mono audio; read sentences[].speaker_id in the response */
+    diarization_enabled?: boolean;
+    keep_dialect?: boolean;
+    /** Only the first four codes take effect */
+    language_hints?: Array<"zh" | "en" | "ja" | "ko" | "vi" | "th" | "id" | "ms" | "tl" | "hi" | "ar" | "fr" | "de" | "es" | "pt" | "ru" | "it" | "nl" | "sv" | "da" | "fi" | "no" | "el" | "pl" | "cs" | "hu" | "ro" | "bg" | "hr" | "sk" | "tr" | "fa" | "mr" | "ml" | "ne" | "ky" | "az" | "ka" | "hy" | "sl" | "sq" | "et" | "lv" | "lt" | "ca" | "eu" | "gl" | "or" | "dv" | "as" | "kmr" | "tig" | "fy" | "ba" | "be" | "tt" | "ia" | "mhr" | "tok">;
+    vocabulary_id?: string;
+    vocabulary?: Record<string, 1 | 2 | 3 | 4 | 5 | 50>;
+  };
+};
+export declare const AlibabaQwenAudioAsrRequestSchema: RequestSchema<AlibabaQwenAudioAsrRequest>;
+
+export type AlibabaQwenAudioAsrResponse = {
+  text: string;
+  sentence?: {
+    sentence_id: number;
+    begin_time: number;
+    end_time: number | null;
+    text: string;
+    channel_id?: number;
+    speaker_id?: number | null;
+    sentence_end?: boolean;
+    words?: Array<{
+      begin_time: number;
+      end_time: number | null;
+      text: string;
+      punctuation?: string;
+      fixed?: boolean;
+      speaker_id?: number | null;
+    }>;
+  };
+  sentences?: Array<{
+    sentence_id: number;
+    begin_time: number;
+    end_time: number | null;
+    text: string;
+    channel_id?: number;
+    speaker_id?: number | null;
+    sentence_end?: boolean;
+    words?: Array<{
+      begin_time: number;
+      end_time: number | null;
+      text: string;
+      punctuation?: string;
+      fixed?: boolean;
+      speaker_id?: number | null;
+    }>;
+  }>;
+  usage?: {
+    duration: number;
+    input_tokens?: number;
+    output_tokens?: number;
+    total_tokens?: number;
+  };
+  request_id?: string;
+};
+export declare const AlibabaQwenAudioAsrResponseSchema: RequestSchema<AlibabaQwenAudioAsrResponse>;
+
+export type AlibabaQwenAudioAsrSentence = {
+  sentence_id: number;
+  begin_time: number;
+  end_time: number | null;
+  text: string;
+  channel_id?: number;
+  speaker_id?: number | null;
+  sentence_end?: boolean;
+  words?: Array<{
+    begin_time: number;
+    end_time: number | null;
+    text: string;
+    punctuation?: string;
+    fixed?: boolean;
+    speaker_id?: number | null;
+  }>;
+};
+export declare const AlibabaQwenAudioAsrSentenceSchema: RequestSchema<AlibabaQwenAudioAsrSentence>;
+
+export type AlibabaQwenAudioAsrUsage = {
+  duration: number;
+  input_tokens?: number;
+  output_tokens?: number;
+  total_tokens?: number;
+};
+export declare const AlibabaQwenAudioAsrUsageSchema: RequestSchema<AlibabaQwenAudioAsrUsage>;
+
+export type AlibabaQwenAudioAsrWord = {
+  begin_time: number;
+  end_time: number | null;
+  text: string;
+  punctuation?: string;
+  fixed?: boolean;
+  speaker_id?: number | null;
+};
+export declare const AlibabaQwenAudioAsrWordSchema: RequestSchema<AlibabaQwenAudioAsrWord>;
+
 export type AlibabaQwenAudioRealtimeModelAlias = string;
 export declare const AlibabaQwenAudioRealtimeModelAliasSchema: RequestSchema<AlibabaQwenAudioRealtimeModelAlias>;
 
@@ -817,7 +1212,7 @@ export declare const AlibabaQwenAudioRealtimeModelSchema: RequestSchema<AlibabaQ
 export type AlibabaQwenAudioTtsModelAlias = string;
 export declare const AlibabaQwenAudioTtsModelAliasSchema: RequestSchema<AlibabaQwenAudioTtsModelAlias>;
 
-export type AlibabaQwenAudioTtsModel = ("qwen-audio-3.1-tts-plus" | "qwen-audio-3.1-tts-flash") | string;
+export type AlibabaQwenAudioTtsModel = ("qwen-audio-4-tts" | "qwen-audio-3.1-tts-plus" | "qwen-audio-3.1-tts-flash") | string;
 export declare const AlibabaQwenAudioTtsModelSchema: RequestSchema<AlibabaQwenAudioTtsModel>;
 
 export type AlibabaQwenImageEditImageSlots = Array<string>;
@@ -1083,6 +1478,14 @@ export declare const AlibabaSpeechSynthesizerHotFixSchema: RequestSchema<Alibaba
 export type AlibabaSpeechSynthesizerInput = {
   text: string;
   voice: string;
+  /** qwen-audio-4-tts only: the cloned voice id that gives the timbre; defaults to the timbre of voice. System voices are not supported. */
+  speaker_timbre?: string;
+  /** qwen-audio-4-tts only: the cloned voice id that gives the speaking style, intonation and rhythm; defaults to the prosody of voice. System voices are not supported. */
+  speaker_prosody?: string;
+  /** qwen-audio-4-tts only: prosody (default) favours natural flow; similarity stays closest to the reference recording and needs a cloned voice. */
+  speech_mode?: "prosody" | "similarity";
+  /** qwen-audio-4-tts only: target length of the whole audio in seconds, up to 60, fractions allowed; 0 is the same as leaving it out. rate applies after it. */
+  duration?: number;
   format?: "mp3" | "pcm" | "wav" | "opus";
   sample_rate?: 8000 | 12000 | 16000 | 22050 | 24000 | 44100 | 48000;
   bit_rate?: number;
@@ -1101,6 +1504,8 @@ export type AlibabaSpeechSynthesizerInput = {
     pronunciation?: Array<Record<string, string>>;
     replace?: Array<Record<string, string>>;
   };
+  /** Whether an LLM decides how numbers, units and other expressions are read aloud (default true, which increases time to the first audio chunk); false disables LLM-based text normalization. */
+  enable_llm_tn?: boolean;
   enable_markdown_filter?: boolean;
 };
 export declare const AlibabaSpeechSynthesizerInputSchema: RequestSchema<AlibabaSpeechSynthesizerInput>;
@@ -1117,10 +1522,18 @@ export type AlibabaSpeechSynthesizerOutput = {
 export declare const AlibabaSpeechSynthesizerOutputSchema: RequestSchema<AlibabaSpeechSynthesizerOutput>;
 
 export type AlibabaSpeechSynthesizerRequest = {
-  model: ("qwen-audio-3.1-tts-plus" | "qwen-audio-3.1-tts-flash") | string;
+  model: ("qwen-audio-4-tts" | "qwen-audio-3.1-tts-plus" | "qwen-audio-3.1-tts-flash") | string;
   input: {
     text: string;
     voice: string;
+    /** qwen-audio-4-tts only: the cloned voice id that gives the timbre; defaults to the timbre of voice. System voices are not supported. */
+    speaker_timbre?: string;
+    /** qwen-audio-4-tts only: the cloned voice id that gives the speaking style, intonation and rhythm; defaults to the prosody of voice. System voices are not supported. */
+    speaker_prosody?: string;
+    /** qwen-audio-4-tts only: prosody (default) favours natural flow; similarity stays closest to the reference recording and needs a cloned voice. */
+    speech_mode?: "prosody" | "similarity";
+    /** qwen-audio-4-tts only: target length of the whole audio in seconds, up to 60, fractions allowed; 0 is the same as leaving it out. rate applies after it. */
+    duration?: number;
     format?: "mp3" | "pcm" | "wav" | "opus";
     sample_rate?: 8000 | 12000 | 16000 | 22050 | 24000 | 44100 | 48000;
     bit_rate?: number;
@@ -1139,6 +1552,8 @@ export type AlibabaSpeechSynthesizerRequest = {
       pronunciation?: Array<Record<string, string>>;
       replace?: Array<Record<string, string>>;
     };
+    /** Whether an LLM decides how numbers, units and other expressions are read aloud (default true, which increases time to the first audio chunk); false disables LLM-based text normalization. */
+    enable_llm_tn?: boolean;
     enable_markdown_filter?: boolean;
   };
 };
@@ -1166,6 +1581,9 @@ export declare const AlibabaSpeechSynthesizerResponseSchema: RequestSchema<Aliba
 
 export type AlibabaSpeechSynthesizerSampleRate = 8000 | 12000 | 16000 | 22050 | 24000 | 44100 | 48000;
 export declare const AlibabaSpeechSynthesizerSampleRateSchema: RequestSchema<AlibabaSpeechSynthesizerSampleRate>;
+
+export type AlibabaSpeechSynthesizerSpeechMode = "prosody" | "similarity";
+export declare const AlibabaSpeechSynthesizerSpeechModeSchema: RequestSchema<AlibabaSpeechSynthesizerSpeechMode>;
 
 export type AlibabaSpeechSynthesizerUsage = {
   input_tokens?: number;

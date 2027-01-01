@@ -113,6 +113,29 @@ export class Declarations {
     return this.#print(this.#standing(node));
   }
 
+  /** What one parameter of a signature takes, as text; its types are copied. */
+  parameterType(signature, index = 0) {
+    const declaration = signature.getDeclaration();
+    const parameter = declaration.parameters[index];
+    if (parameter === undefined) return undefined;
+    const { type: declared } = parameter;
+    const { typeParameters } = declaration;
+    const isWhole =
+      declared !== undefined &&
+      (typeParameters !== undefined || !this.#hasParameter(declared));
+    const node = isWhole
+      ? declared
+      : this.checker.typeToTypeNode(
+          this.checker.getTypeOfSymbolAtLocation(
+            signature.getParameters()[index],
+            this.source
+          ),
+          undefined,
+          NodeBuilderFlags.NoTruncation
+        );
+    return this.#print(this.#standing(node));
+  }
+
   /** Whether the node names a type parameter, which is nothing by itself. */
   #hasParameter(node) {
     const name = nameIn(node);

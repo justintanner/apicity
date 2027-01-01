@@ -1,0 +1,28 @@
+entry	name	kind	runtime	type
+.	AgnesAgnesapiMethod	type	-	export interface AgnesAgnesapiMethod { (req: AgnesAgnesapiRequest, signal?: AbortSignal): Promise<AgnesVideoTask>; schema: typeof AgnesAgnesapiRequestSchema; }
+.	AgnesAgnesapiRequest	type	-	export interface AgnesAgnesapiRequest { video_id: string; model_name: AgnesVideoModel; }
+.	AgnesAgnesapiRequestSchema	schema	object	AgnesAgnesapiRequestSchema: z.ZodObject<{ video_id: z.ZodString; model_name: z.ZodUnion<[ z.ZodEnum<{ "agnes-video-3.0-preview": "agnes-video-3.0-preview"; "agnes-video-2.5": "agnes-video-2.5"; "agnes-video-2.5-flash": "agnes-video-2.5-flash"; }>, z.ZodString ]>; }, z.core.$strip>
+.	AgnesError	class	function	export declare class AgnesError extends Error { readonly status: number; readonly body?: unknown | undefined; readonly code?: string | number | undefined; readonly type?: string | undefined; constructor(message: string, status: number, body?: unknown | undefined, code?: string | number | undefined, type?: string | undefined); }
+.	AgnesErrorBody	type	-	export interface AgnesErrorBody { error: AgnesErrorDetail; }
+.	AgnesErrorDetail	type	-	export interface AgnesErrorDetail { code?: string | number; message: string; type?: string; [key: string]: unknown; }
+.	AgnesOptions	type	-	export interface AgnesOptions { apiKey?: string; baseURL?: string; timeout?: number; fetch?: typeof fetch; }
+.	AgnesProvider	type	-	export interface AgnesProvider { v1: AgnesV1Namespace; agnesapi: AgnesAgnesapiMethod; }
+.	AgnesV1Namespace	type	-	export interface AgnesV1Namespace { videos: AgnesV1VideosMethod; }
+.	AgnesV1VideosMethod	type	-	export interface AgnesV1VideosMethod { (req: AgnesV1VideosRequest, signal?: AbortSignal): Promise<AgnesVideoCreateResponse>; schema: typeof AgnesV1VideosRequestSchema; }
+.	AgnesV1VideosRequest	type	-	export interface AgnesV1VideosRequest { model: AgnesVideoModel; prompt: string; mode: "text"; seconds?: string; size?: "1080P"; aspect_ratio?: string; seed?: number; n?: 1; }
+.	AgnesV1VideosRequestSchema	schema	object	AgnesV1VideosRequestSchema: z.ZodObject<{ model: z.ZodUnion<[ z.ZodEnum<{ "agnes-video-3.0-preview": "agnes-video-3.0-preview"; }>, z.ZodString ]>; prompt: z.ZodString; mode: z.ZodLiteral<"text">; seconds: z.ZodOptional<z.ZodString>; size: z.ZodOptional<z.ZodEnum<{ "1080P": "1080P"; }>>; aspect_ratio: z.ZodOptional<z.ZodString>; seed: z.ZodOptional<z.ZodNumber>; n: z.ZodOptional<z.ZodLiteral<1>>; }, z.core.$strip>
+.	AgnesVideoCreateResponse	type	-	export interface AgnesVideoCreateResponse { id: string; task_id?: string; video_id: string; object?: "video" | (string & {}); model?: string; status: AgnesVideoStatus; progress?: number; seconds?: string; size?: string; quality?: string; created_at?: number; [key: string]: unknown; }
+.	AgnesVideoModel	type	-	export type AgnesVideoModel = "agnes-video-3.0-preview" | "agnes-video-2.5" | "agnes-video-2.5-flash" | (string & {});
+.	AgnesVideoModelAliasSchema	schema	object	AgnesVideoModelAliasSchema: z.ZodString
+.	AgnesVideoModelSchema	schema	object	AgnesVideoModelSchema: z.ZodUnion<[ z.ZodEnum<{ "agnes-video-3.0-preview": "agnes-video-3.0-preview"; "agnes-video-2.5": "agnes-video-2.5"; "agnes-video-2.5-flash": "agnes-video-2.5-flash"; }>, z.ZodString ]>
+.	AgnesVideoStatus	type	-	export type AgnesVideoStatus = "queued" | "pending" | "in_progress" | "completed" | "failed" | (string & {});
+.	AgnesVideoTask	type	-	export interface AgnesVideoTask { id: string; object?: "video" | (string & {}); model?: string; status: AgnesVideoStatus; progress?: number; internal_status?: string; internal_progress?: number; seconds?: string; size?: string; quality?: string; created_at?: number; started_at?: number | null; completed_at?: number | null; expires_at?: number | null; url?: string | null; error?: unknown; usage?: AgnesVideoUsage; remixed_from_video_id?: string | null; [key: string]: unknown; }
+.	AgnesVideoUsage	type	-	export interface AgnesVideoUsage { input_seconds?: number; input_image_count?: number; input_audio_seconds?: number; [key: string]: unknown; }
+.	createAgnes	function	function	export declare function createAgnes(options?: AgnesOptions): AgnesProvider;
+.	createAgnes().agnesapi	call	-	(req: AgnesAgnesapiRequest, signal?: AbortSignal): Promise<AgnesVideoTask>
+.	createAgnes().v1.videos	call	-	(req: AgnesV1VideosRequest, signal?: AbortSignal): Promise<AgnesVideoCreateResponse>
+.	isAgnesErrorBody	function	function	export declare function isAgnesErrorBody(value: unknown): value is AgnesErrorBody;
+./zod	AgnesAgnesapiRequestSchema	schema	object	AgnesAgnesapiRequestSchema: z.ZodObject<{ video_id: z.ZodString; model_name: z.ZodUnion<[ z.ZodEnum<{ "agnes-video-3.0-preview": "agnes-video-3.0-preview"; "agnes-video-2.5": "agnes-video-2.5"; "agnes-video-2.5-flash": "agnes-video-2.5-flash"; }>, z.ZodString ]>; }, z.core.$strip>
+./zod	AgnesV1VideosRequestSchema	schema	object	AgnesV1VideosRequestSchema: z.ZodObject<{ model: z.ZodUnion<[ z.ZodEnum<{ "agnes-video-3.0-preview": "agnes-video-3.0-preview"; }>, z.ZodString ]>; prompt: z.ZodString; mode: z.ZodLiteral<"text">; seconds: z.ZodOptional<z.ZodString>; size: z.ZodOptional<z.ZodEnum<{ "1080P": "1080P"; }>>; aspect_ratio: z.ZodOptional<z.ZodString>; seed: z.ZodOptional<z.ZodNumber>; n: z.ZodOptional<z.ZodLiteral<1>>; }, z.core.$strip>
+./zod	AgnesVideoModelAliasSchema	schema	object	AgnesVideoModelAliasSchema: z.ZodString
+./zod	AgnesVideoModelSchema	schema	object	AgnesVideoModelSchema: z.ZodUnion<[ z.ZodEnum<{ "agnes-video-3.0-preview": "agnes-video-3.0-preview"; "agnes-video-2.5": "agnes-video-2.5"; "agnes-video-2.5-flash": "agnes-video-2.5-flash"; }>, z.ZodString ]>

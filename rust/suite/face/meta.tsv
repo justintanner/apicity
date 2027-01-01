@@ -1,0 +1,36 @@
+entry	name	kind	runtime	type
+.	MetaContainerStatusCode	type	-	export type MetaContainerStatusCode = "EXPIRED" | "ERROR" | "FINISHED" | "IN_PROGRESS" | "PUBLISHED";
+.	MetaContainerStatusMethod	type	-	export interface MetaContainerStatusMethod { (containerId: string, query?: MetaContainerStatusQuery, signal?: AbortSignal): Promise<MetaContainerStatusResponse>; }
+.	MetaContainerStatusQuery	type	-	export interface MetaContainerStatusQuery { fields?: string; }
+.	MetaContainerStatusResponse	type	-	export interface MetaContainerStatusResponse { id: string; status_code?: MetaContainerStatusCode; status?: string; }
+.	MetaError	class	function	export declare class MetaError extends Error { readonly status: number; readonly body: unknown; readonly code?: string; constructor(message: string, status: number, body?: unknown, code?: string); }
+.	MetaGetNamespace	type	-	export interface MetaGetNamespace { v25: MetaGetV25Namespace; }
+.	MetaGetV25Namespace	type	-	export interface MetaGetV25Namespace { container: MetaContainerStatusMethod; }
+.	MetaMediaCreateMethod	type	-	export interface MetaMediaCreateMethod { (igUserId: string, req: MetaMediaCreateRequest, signal?: AbortSignal): Promise<MetaMediaCreateResponse>; schema: z.ZodType<MetaMediaCreateRequest>; }
+.	MetaMediaCreateParsedRequest	type	-	export type MetaMediaCreateParsedRequest = z.output<typeof MetaMediaCreateRequestSchema>;
+.	MetaMediaCreateRequest	type	-	export type MetaMediaCreateRequest = z.input<typeof MetaMediaCreateRequestSchema>;
+.	MetaMediaCreateRequestInput	type	-	export type MetaMediaCreateRequestInput = MetaMediaCreateRequest;
+.	MetaMediaCreateResponse	type	-	export interface MetaMediaCreateResponse { id: string; }
+.	MetaMediaPublishMethod	type	-	export interface MetaMediaPublishMethod { (igUserId: string, req: MetaMediaPublishRequest, signal?: AbortSignal): Promise<MetaMediaPublishResponse>; schema: z.ZodType<MetaMediaPublishRequest>; }
+.	MetaMediaPublishParsedRequest	type	-	export type MetaMediaPublishParsedRequest = z.output<typeof MetaMediaPublishRequestSchema>;
+.	MetaMediaPublishRequest	type	-	export type MetaMediaPublishRequest = z.input<typeof MetaMediaPublishRequestSchema>;
+.	MetaMediaPublishRequestInput	type	-	export type MetaMediaPublishRequestInput = MetaMediaPublishRequest;
+.	MetaMediaPublishResponse	type	-	export interface MetaMediaPublishResponse { id: string; }
+.	MetaOptions	type	-	export type MetaOptions = z.infer<typeof MetaOptionsSchema>;
+.	MetaPostNamespace	type	-	export interface MetaPostNamespace { v25: MetaPostV25Namespace; }
+.	MetaPostV25Namespace	type	-	export interface MetaPostV25Namespace { media: MetaMediaCreateMethod; mediaPublish: MetaMediaPublishMethod; }
+.	MetaProvider	type	-	export interface MetaProvider { post: MetaPostNamespace; get: MetaGetNamespace; }
+.	createMeta	function	function	export declare function createMeta(opts: MetaOptions): MetaProvider;
+.	createMeta().get.v25.container	call	-	(containerId: string, query?: MetaContainerStatusQuery, signal?: AbortSignal): Promise<MetaContainerStatusResponse>
+.	createMeta().post.v25.media	call	-	(igUserId: string, req: MetaMediaCreateRequest, signal?: AbortSignal): Promise<MetaMediaCreateResponse>
+.	createMeta().post.v25.mediaPublish	call	-	(igUserId: string, req: MetaMediaPublishRequest, signal?: AbortSignal): Promise<MetaMediaPublishResponse>
+./zod	MetaMediaCreateParsedRequest	type	-	export type MetaMediaCreateParsedRequest = z.output<typeof MetaMediaCreateRequestSchema>;
+./zod	MetaMediaCreateRequest	type	-	export type MetaMediaCreateRequest = z.input<typeof MetaMediaCreateRequestSchema>;
+./zod	MetaMediaCreateRequestInput	type	-	export type MetaMediaCreateRequestInput = MetaMediaCreateRequest;
+./zod	MetaMediaCreateRequestSchema	schema	object	MetaMediaCreateRequestSchema: z.ZodObject<{ media_type: z.ZodEnum<{ REELS: "REELS"; VIDEO: "VIDEO"; IMAGE: "IMAGE"; CAROUSEL: "CAROUSEL"; }>; video_url: z.ZodOptional<z.ZodString>; image_url: z.ZodOptional<z.ZodString>; caption: z.ZodOptional<z.ZodString>; thumb_offset: z.ZodOptional<z.ZodNumber>; share_to_feed: z.ZodOptional<z.ZodBoolean>; location_id: z.ZodOptional<z.ZodString>; user_tags: z.ZodOptional<z.ZodArray<z.ZodObject<{ username: z.ZodString; x: z.ZodOptional<z.ZodNumber>; y: z.ZodOptional<z.ZodNumber>; }, z.core.$strip>>>; collaborators: z.ZodOptional<z.ZodArray<z.ZodString>>; }, z.core.$strip>
+./zod	MetaMediaPublishParsedRequest	type	-	export type MetaMediaPublishParsedRequest = z.output<typeof MetaMediaPublishRequestSchema>;
+./zod	MetaMediaPublishRequest	type	-	export type MetaMediaPublishRequest = z.input<typeof MetaMediaPublishRequestSchema>;
+./zod	MetaMediaPublishRequestInput	type	-	export type MetaMediaPublishRequestInput = MetaMediaPublishRequest;
+./zod	MetaMediaPublishRequestSchema	schema	object	MetaMediaPublishRequestSchema: z.ZodObject<{ creation_id: z.ZodString; }, z.core.$strip>
+./zod	MetaOptions	type	-	export type MetaOptions = z.infer<typeof MetaOptionsSchema>;
+./zod	MetaOptionsSchema	schema	object	MetaOptionsSchema: z.ZodObject<{ accessToken: z.ZodString; baseURL: z.ZodOptional<z.ZodString>; timeout: z.ZodOptional<z.ZodNumber>; fetch: z.ZodOptional<z.ZodCustom<typeof fetch, typeof fetch>>; }, z.core.$strip>

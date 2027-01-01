@@ -308,14 +308,6 @@ pub fn endpoint_of(case: &Case) -> Option<EndpointSpec> {
     found.cloned()
 }
 
-/// What differs between the two CLIs on one call, or nothing.
-pub fn call_difference(call: &Call) -> Option<String> {
-    let server = Server::start(call.respond.clone());
-    let typescript = super::oracle::typescript_call(call, &server);
-    let rust = run_call(Cli::Rust, call, &server);
-    judge(&call.case, &typescript, &rust)
-}
-
 /// What differs between the two outcomes of one call, or nothing.
 pub fn judge(case: &Case, typescript: &CallOutcome, rust: &CallOutcome) -> Option<String> {
     if typescript == rust {
@@ -338,10 +330,20 @@ pub fn judge(case: &Case, typescript: &CallOutcome, rust: &CallOutcome) -> Optio
     Some(report)
 }
 
-/// Both CLIs must do the same with every call.
-pub fn assert_same_calls(what: &str, calls: Vec<Call>) {
-    assert!(!calls.is_empty(), "{what}: no calls");
-    require_network_jail();
-    let reports = check_all(&calls, call_difference);
-    assert_no_reports(what, calls.len(), reports);
+impl super::oracle::Oracle {
+    /// What differs between the two CLIs on one call, or nothing.
+    pub fn call_difference(&self, call: &Call) -> Option<String> {
+        let server = Server::start(call.respond.clone());
+        let typescript = self.typescript_call(call, &server);
+        let rust = run_call(Cli::Rust, call, &server);
+        judge(&call.case, &typescript, &rust)
+    }
+
+    /// Both CLIs must do the same with every call.
+    pub fn assert_same_calls(&self, what: &str, calls: Vec<Call>) {
+        assert!(!calls.is_empty(), "{what}: no calls");
+        require_network_jail();
+        let reports = check_all(&calls, |call| self.call_difference(call));
+        assert_no_reports(what, calls.len(), reports);
+    }
 }

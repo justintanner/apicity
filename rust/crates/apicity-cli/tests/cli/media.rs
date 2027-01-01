@@ -5,13 +5,15 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::sync::Arc;
 
-use common::calls::{assert_same_calls, location, to_server, with_media, Call, NamedResponder};
+use crate::common;
+use common::calls::{location, to_server, with_media, Call, NamedResponder};
+use common::oracle::Oracle;
 use common::server::{Answer, Pace, Seen};
 use common::{case, line, Case};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 const FAKE: &str = "test-key";
 
@@ -101,7 +103,7 @@ fn links_in_a_result_are_saved_the_same() {
     let mut blocked = wavespeed(several, "--output-dir taken");
     blocked.case = blocked.case.file("work/taken", "a file, not a directory");
     calls.push(blocked);
-    assert_same_calls("links in a result", calls);
+    ORACLE.assert_same_calls("links in a result", calls);
 }
 
 #[test]
@@ -128,7 +130,7 @@ fn verbose_lists_the_downloads_too() {
             ),
         ),
     ];
-    assert_same_calls("downloads under --verbose", calls);
+    ORACLE.assert_same_calls("downloads under --verbose", calls);
 }
 
 /// The same rules as for a call (`calls.rs`), with other words for what goes
@@ -184,7 +186,7 @@ fn a_link_that_moved_is_saved_the_same() {
             NamedResponder::new(format!("link:{link}"), Arc::new(answer)),
         )
     }));
-    assert_same_calls("links that moved", calls);
+    ORACLE.assert_same_calls("links that moved", calls);
 }
 
 fn openai_images(result: &str, request: &str) -> Call {
@@ -274,7 +276,7 @@ fn inline_media_is_saved_the_same() {
             r#"{"text":"x"}"#,
         ),
     ]);
-    assert_same_calls("inline media", calls);
+    ORACLE.assert_same_calls("inline media", calls);
 }
 
 /// Endless rows link to web pages; the CLI requests none of them.
@@ -285,5 +287,5 @@ fn a_provider_of_page_links_downloads_nothing() {
         media,
     );
     let call: Case = to_server(line("endless social.trends.public --region US"));
-    assert_same_calls("page links", vec![Call::with(call, answer)]);
+    ORACLE.assert_same_calls("page links", vec![Call::with(call, answer)]);
 }

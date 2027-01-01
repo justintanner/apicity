@@ -4,8 +4,6 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 use std::io::Read;
 use std::os::fd::OwnedFd;
@@ -15,8 +13,11 @@ use std::process::{Command, Output, Stdio};
 use std::thread;
 use std::time::Duration;
 
-use common::oracle::typescript_full_disk;
+use crate::common;
+use common::oracle::Oracle;
 use common::{command_for, line, run, take_turn, Cli, Outcome, Sandbox};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// Some hundred kilobytes: more than any pipe holds.
 const LONG: &str = "commands --json";
@@ -52,9 +53,8 @@ fn on_a_full_disk(cli: Cli, args: &str, blocks: u32) -> (Output, usize) {
     let file = sandbox.root.join("out");
     let _turn = take_turn();
     let command = command_for(cli, &line(args), &sandbox);
-    let output = with_limited_stdout(&command, blocks, &file)
-        .output()
-        .expect("sh must start");
+    let output =
+        common::output(&mut with_limited_stdout(&command, blocks, &file)).expect("sh must start");
     (output, fs::read(&file).expect("sh created it").len())
 }
 
@@ -62,7 +62,7 @@ fn on_a_full_disk(cli: Cli, args: &str, blocks: u32) -> (Output, usize) {
 /// going through the committed oracle by default.
 fn typescript_on_full_disk_code(args: &str, blocks: u32) -> Option<i32> {
     let case = line(args);
-    let outcome = typescript_full_disk(&case, blocks, || {
+    let outcome = ORACLE.typescript_full_disk(&case, blocks, || {
         let (output, _) = on_a_full_disk(Cli::TypeScript, args, blocks);
         Outcome {
             stdout: String::new(),
@@ -128,11 +128,7 @@ fn a_slow_reader_gets_everything_from_a_pipe_that_does_not_wait() {
     // The command goes away here, and its copy of the writing end with it.
     let mut child = {
         let mut command = command_for(Cli::Rust, &line(LONG), &sandbox);
-        command
-            .stdin(Stdio::null())
-            .stdout(stdout)
-            .spawn()
-            .expect("the CLI must start")
+        common::spawn(command.stdin(Stdio::null()).stdout(stdout)).expect("the CLI must start")
     };
     thread::sleep(Duration::from_millis(300));
     let mut text = String::new();
@@ -154,7 +150,7 @@ fn a_reader_that_leaves_early_is_no_failure() {
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    let mut child = command.spawn().expect("the CLI must start");
+    let mut child = common::spawn(&mut command).expect("the CLI must start");
     let mut first = [0; 10];
     child
         .stdout

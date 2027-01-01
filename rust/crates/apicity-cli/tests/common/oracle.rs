@@ -1,23 +1,23 @@
 //! The single oracle gateway for all TypeScript CLI differential tests.
 //!
 //! Every place in `apicity-cli` tests that asks the TypeScript CLI goes
-//! through [`ask_typescript`]:
+//! through [`Oracle::ask_typescript`]:
 //!
 //! - Default (`APICITY_ORACLE` unset or empty): reads the TypeScript CLI's
-//!   normalised answer from `rust/spec/oracle/<test binary>.jsonl.gz` and
+//!   normalised answer from `rust/spec/oracle/<module>.jsonl.gz` and
 //!   never starts Node. A missing entry is a loud failure, never a skip.
 //! - `APICITY_ORACLE=node`: runs Node as before and also compares its live
 //!   answer against the committed file (except for non-default random rounds
 //!   `APICITY_TEST_ROUND != 0`, which have no committed answers).
 //! - `APICITY_ORACLE=write`: runs Node and rewrites
-//!   `rust/spec/oracle/<test binary>.jsonl.gz` deterministically at process
+//!   `rust/spec/oracle/<module>.jsonl.gz` deterministically at process
 //!   exit. Two writes on unchanged sources produce identical bytes.
 
 use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, Once, OnceLock};
 use std::thread;
@@ -74,27 +74,30 @@ pub fn require_node_for_random_round() {
     }
 }
 
-/// The cargo integration test binary name, with its `-<16 hex>` suffix and
-/// optional `.exe` removed.
-pub fn binary_name() -> String {
-    let exe = std::env::current_exe().expect("test executable path");
-    let stem = exe
-        .file_name()
-        .expect("executable has a filename")
-        .to_string_lossy();
-    let stem = stem.strip_suffix(".exe").unwrap_or(&stem);
-    if let Some((base, hash)) = stem.rsplit_once('-') {
-        if hash.len() == 16 && hash.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return base.to_string();
-        }
-    }
-    stem.to_string()
+/// One static per test module. Workers borrow the same oracle as their test,
+/// even when several modules are running at once.
+pub struct Oracle {
+    module: &'static str,
+    committed: OnceLock<HashMap<String, StoredOracleAnswer>>,
 }
 
-pub fn oracle_path() -> PathBuf {
+impl Oracle {
+    pub const fn new(module: &'static str) -> Self {
+        Self {
+            module,
+            committed: OnceLock::new(),
+        }
+    }
+
+    fn name(&self) -> &'static str {
+        self.module.rsplit("::").next().unwrap()
+    }
+}
+
+fn oracle_path(name: &str) -> PathBuf {
     repo_root()
         .join("rust/spec/oracle")
-        .join(format!("{}.jsonl.gz", binary_name()))
+        .join(format!("{name}.jsonl.gz"))
 }
 
 fn is_false(value: &bool) -> bool {
@@ -522,74 +525,75 @@ impl OracleQuery {
     }
 }
 
-fn load_committed() -> &'static HashMap<String, StoredOracleAnswer> {
-    static COMMITTED: OnceLock<HashMap<String, StoredOracleAnswer>> = OnceLock::new();
-    COMMITTED.get_or_init(|| {
-        let path = oracle_path();
-        let file = fs::File::open(&path).unwrap_or_else(|error| {
-            panic!(
-                "committed oracle file {} could not be read ({error}): run with \
+impl Oracle {
+    fn load_committed(&self) -> &HashMap<String, StoredOracleAnswer> {
+        self.committed
+            .get_or_init(|| read_committed(oracle_path(self.name())))
+    }
+}
+
+fn read_committed(path: PathBuf) -> HashMap<String, StoredOracleAnswer> {
+    let file = fs::File::open(&path).unwrap_or_else(|error| {
+        panic!(
+            "committed oracle file {} could not be read ({error}): run with \
                  APICITY_ORACLE=write to generate it",
+            path.display()
+        )
+    });
+    let mut text = String::new();
+    GzDecoder::new(file)
+        .read_to_string(&mut text)
+        .unwrap_or_else(|error| panic!("{} is not valid gzipped UTF-8: {error}", path.display()));
+    let mut blobs: HashMap<String, String> = HashMap::new();
+    let mut map = HashMap::new();
+    for (index, line) in text.lines().enumerate() {
+        if line.is_empty() {
+            continue;
+        }
+        let line_no = index + 1;
+        let parsed: OracleLine = serde_json::from_str(line).unwrap_or_else(|error| {
+            panic!(
+                "{}:{line_no} is not valid oracle JSON: {error}",
                 path.display()
             )
         });
-        let mut text = String::new();
-        GzDecoder::new(file)
-            .read_to_string(&mut text)
-            .unwrap_or_else(|error| {
-                panic!("{} is not valid gzipped UTF-8: {error}", path.display())
-            });
-        let mut blobs: HashMap<String, String> = HashMap::new();
-        let mut map = HashMap::new();
-        for (index, line) in text.lines().enumerate() {
-            if line.is_empty() {
-                continue;
-            }
-            let line_no = index + 1;
-            let parsed: OracleLine = serde_json::from_str(line).unwrap_or_else(|error| {
-                panic!(
-                    "{}:{line_no} is not valid oracle JSON: {error}",
-                    path.display()
-                )
-            });
-            match parsed {
-                OracleLine::Blob(blob) => {
-                    if blobs.insert(blob.blob.clone(), blob.text).is_some() {
-                        panic!(
-                            "{}:{line_no} contains duplicate oracle blob {}",
-                            path.display(),
-                            blob.blob
-                        );
-                    }
+        match parsed {
+            OracleLine::Blob(blob) => {
+                if blobs.insert(blob.blob.clone(), blob.text).is_some() {
+                    panic!(
+                        "{}:{line_no} contains duplicate oracle blob {}",
+                        path.display(),
+                        blob.blob
+                    );
                 }
-                OracleLine::Record(record) => {
-                    let key_id = serde_json::to_string(&record.key).expect("oracle key serializes");
-                    let answer = OracleAnswer {
-                        code: record.code,
-                        stdout: record.stdout.resolve(&blobs, &path, line_no),
-                        stderr: record.stderr.resolve(&blobs, &path, line_no),
-                        requests: record
-                            .requests
-                            .map(|value| value.resolve(&blobs, &path, line_no)),
-                        files: record
-                            .files
-                            .map(|value| value.resolve(&blobs, &path, line_no)),
-                    };
-                    let stored = StoredOracleAnswer {
-                        answer,
-                        har_refs: record.har_refs,
-                    };
-                    if map.insert(key_id.clone(), stored).is_some() {
-                        panic!(
-                            "{}:{line_no} contains duplicate oracle key {key_id}",
-                            path.display()
-                        );
-                    }
+            }
+            OracleLine::Record(record) => {
+                let key_id = serde_json::to_string(&record.key).expect("oracle key serializes");
+                let answer = OracleAnswer {
+                    code: record.code,
+                    stdout: record.stdout.resolve(&blobs, &path, line_no),
+                    stderr: record.stderr.resolve(&blobs, &path, line_no),
+                    requests: record
+                        .requests
+                        .map(|value| value.resolve(&blobs, &path, line_no)),
+                    files: record
+                        .files
+                        .map(|value| value.resolve(&blobs, &path, line_no)),
+                };
+                let stored = StoredOracleAnswer {
+                    answer,
+                    har_refs: record.har_refs,
+                };
+                if map.insert(key_id.clone(), stored).is_some() {
+                    panic!(
+                        "{}:{line_no} contains duplicate oracle key {key_id}",
+                        path.display()
+                    );
                 }
             }
         }
-        map
-    })
+    }
+    map
 }
 
 struct StoredEntry {
@@ -598,12 +602,9 @@ struct StoredEntry {
     label: String,
 }
 
-static WRITTEN: OnceLock<Mutex<BTreeMap<String, StoredEntry>>> = OnceLock::new();
+type Entries = BTreeMap<String, StoredEntry>;
+static WRITTEN: Mutex<BTreeMap<&str, Entries>> = Mutex::new(BTreeMap::new());
 static ANY_PANIC: AtomicBool = AtomicBool::new(false);
-
-fn written_store() -> &'static Mutex<BTreeMap<String, StoredEntry>> {
-    WRITTEN.get_or_init(|| Mutex::new(BTreeMap::new()))
-}
 
 fn has_test_filter() -> bool {
     let mut args = std::env::args().skip(1);
@@ -631,30 +632,28 @@ fn has_test_filter() -> bool {
 
 extern "C" fn flush_written_at_exit() {
     if ANY_PANIC.load(Ordering::SeqCst) {
-        eprintln!(
-            "APICITY_ORACLE=write: skipping write of {} because a test panicked",
-            oracle_path().display()
-        );
+        eprintln!("APICITY_ORACLE=write: skipping all files because a test panicked");
         return;
     }
-    let Some(mutex) = WRITTEN.get() else {
+    let Ok(mut modules) = WRITTEN.lock() else {
         return;
     };
-    let guard = match mutex.lock() {
-        Ok(guard) => guard,
-        Err(_) => return,
-    };
-    if guard.is_empty() {
-        return;
+    for (name, entries) in std::mem::take(&mut *modules) {
+        if !entries.is_empty() {
+            write_module(name, &entries);
+        }
     }
-    let path = oracle_path();
+}
+
+fn write_module(name: &str, entries: &Entries) {
+    let path = oracle_path(name);
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).expect("rust/spec/oracle directory must be creatable");
     }
     let mut compacted: Vec<(&StoredEntry, String, Vec<HarBodyRef>)> =
-        Vec::with_capacity(guard.len());
+        Vec::with_capacity(entries.len());
     let mut counts: HashMap<&str, usize> = HashMap::new();
-    for entry in guard.values() {
+    for entry in entries.values() {
         let (stdout, har_refs) = compact_har_refs(&entry.key, &entry.answer.stdout, &entry.label);
         compacted.push((entry, stdout, har_refs));
     }
@@ -794,197 +793,256 @@ fn describe_oracle_drift(label: &str, committed: &OracleAnswer, live: &OracleAns
     report
 }
 
-/// The one function every TypeScript CLI oracle query passes through.
-pub fn ask_typescript(
-    queries: &[OracleQuery],
-    run_live: impl FnOnce() -> Vec<OracleAnswer>,
-) -> Vec<OracleAnswer> {
-    drop_dac_override();
-    let round = dice::round();
-    if round != 0 {
-        require_node_for_random_round();
-    }
-    match mode() {
-        OracleMode::Committed => {
-            let committed = load_committed();
-            let path = oracle_path();
-            queries
-                .iter()
-                .map(|query| {
-                    let stored = committed.get(&query.key_id).unwrap_or_else(|| {
-                        panic!(
-                            "missing committed oracle answer in {} for case: {}\nkey: {}\nRun \
-                             with APICITY_ORACLE=write to regenerate.",
-                            path.display(),
-                            query.label,
-                            query.key_id
-                        )
-                    });
-                    stored
-                        .resolve_har(&query.label)
-                        .expand_with(&query.bindings)
-                })
-                .collect()
+impl Oracle {
+    /// The one function every TypeScript CLI oracle query passes through.
+    fn ask_typescript(
+        &self,
+        queries: &[OracleQuery],
+        run_live: impl FnOnce() -> Vec<OracleAnswer>,
+    ) -> Vec<OracleAnswer> {
+        drop_dac_override();
+        let round = dice::round();
+        if round != 0 {
+            require_node_for_random_round();
         }
-        OracleMode::Node => {
-            let live = run_live();
-            assert_eq!(live.len(), queries.len(), "one live answer per query");
-            if round == 0 {
-                let committed = load_committed();
-                let path = oracle_path();
-                let mut diffs = Vec::new();
-                for (query, answer) in queries.iter().zip(&live) {
-                    let normalised = answer.normalise_with(&query.bindings);
-                    match committed.get(&query.key_id) {
-                        None => diffs.push(format!(
-                            "  {} (missing from committed oracle {})\n    key: {}",
-                            query.label,
-                            path.display(),
-                            query.key_id
-                        )),
-                        Some(stored) => {
-                            let resolved = stored.resolve_har(&query.label);
-                            if resolved != normalised {
-                                diffs.push(describe_oracle_drift(
-                                    &query.label,
-                                    &resolved,
-                                    &normalised,
-                                ));
+        match mode() {
+            OracleMode::Committed => {
+                let committed = self.load_committed();
+                let path = oracle_path(self.name());
+                queries
+                    .iter()
+                    .map(|query| {
+                        let stored = committed.get(&query.key_id).unwrap_or_else(|| {
+                            panic!(
+                                "missing committed oracle answer in {} for case: {}\nkey: {}\nRun \
+                             with APICITY_ORACLE=write to regenerate.",
+                                path.display(),
+                                query.label,
+                                query.key_id
+                            )
+                        });
+                        stored
+                            .resolve_har(&query.label)
+                            .expand_with(&query.bindings)
+                    })
+                    .collect()
+            }
+            OracleMode::Node => {
+                let live = run_live();
+                assert_eq!(live.len(), queries.len(), "one live answer per query");
+                if round == 0 {
+                    let committed = self.load_committed();
+                    let path = oracle_path(self.name());
+                    let mut diffs = Vec::new();
+                    for (query, answer) in queries.iter().zip(&live) {
+                        let normalised = answer.normalise_with(&query.bindings);
+                        match committed.get(&query.key_id) {
+                            None => diffs.push(format!(
+                                "  {} (missing from committed oracle {})\n    key: {}",
+                                query.label,
+                                path.display(),
+                                query.key_id
+                            )),
+                            Some(stored) => {
+                                let resolved = stored.resolve_har(&query.label);
+                                if resolved != normalised {
+                                    diffs.push(describe_oracle_drift(
+                                        &query.label,
+                                        &resolved,
+                                        &normalised,
+                                    ));
+                                }
                             }
                         }
                     }
-                }
-                assert!(
-                    diffs.is_empty(),
-                    "APICITY_ORACLE=node: {} of {} cases differ from committed oracle {}:\n{}",
-                    diffs.len(),
-                    queries.len(),
-                    path.display(),
-                    diffs.into_iter().take(25).collect::<Vec<_>>().join("\n")
-                );
-            }
-            live
-        }
-        OracleMode::Write => {
-            ensure_write_hook();
-            let live = run_live();
-            assert_eq!(live.len(), queries.len(), "one live answer per query");
-            let mut store = written_store().lock().unwrap();
-            for (query, answer) in queries.iter().zip(&live) {
-                let normalised = answer.normalise_with(&query.bindings);
-                if let Some(existing) = store.get(&query.key_id) {
-                    assert_eq!(
-                        existing.answer,
-                        normalised,
-                        "oracle key collision in {}: case {} disagrees with previous case {}\nkey: {}",
-                        binary_name(),
-                        query.label,
-                        existing.label,
-                        query.key_id
-                    );
-                } else {
-                    store.insert(
-                        query.key_id.clone(),
-                        StoredEntry {
-                            key: query.key.clone(),
-                            answer: normalised,
-                            label: query.label.clone(),
-                        },
+                    assert!(
+                        diffs.is_empty(),
+                        "APICITY_ORACLE=node: {} of {} cases differ from committed oracle {}:\n{}",
+                        diffs.len(),
+                        queries.len(),
+                        path.display(),
+                        diffs.into_iter().take(25).collect::<Vec<_>>().join("\n")
                     );
                 }
+                live
             }
-            live
+            OracleMode::Write => {
+                ensure_write_hook();
+                let live = run_live();
+                assert_eq!(live.len(), queries.len(), "one live answer per query");
+                let mut modules = WRITTEN.lock().unwrap();
+                let store = modules.entry(self.name()).or_default();
+                for (query, answer) in queries.iter().zip(&live) {
+                    let normalised = answer.normalise_with(&query.bindings);
+                    if let Some(existing) = store.get(&query.key_id) {
+                        assert_eq!(
+                            existing.answer,
+                            normalised,
+                            "oracle key collision in {}: case {} disagrees with previous case {}\nkey: {}",
+                            self.name(),
+                            query.label,
+                            existing.label,
+                            query.key_id
+                        );
+                    } else {
+                        store.insert(
+                            query.key_id.clone(),
+                            StoredEntry {
+                                key: query.key.clone(),
+                                answer: normalised,
+                                label: query.label.clone(),
+                            },
+                        );
+                    }
+                }
+                live
+            }
         }
     }
-}
 
-/// Ask the TypeScript CLI for one standalone case (`Outcome` only).
-pub fn typescript_outcome(case: &Case) -> Outcome {
-    typescript_outcome_in("outcome", case, None)
-}
+    /// Ask the TypeScript CLI for one standalone case (`Outcome` only).
+    pub fn typescript_outcome(&self, case: &Case) -> Outcome {
+        self.typescript_outcome_in("outcome", case, None)
+    }
 
-/// Ask the TypeScript CLI for one case in a sandbox with an optional server origin.
-pub fn typescript_outcome_in(kind: &str, case: &Case, server_origin: Option<&str>) -> Outcome {
-    typescript_outcome_transformed(kind, case, server_origin, |outcome| outcome)
-}
+    /// Ask the TypeScript CLI for one case in a sandbox with an optional server origin.
+    pub fn typescript_outcome_in(
+        &self,
+        kind: &str,
+        case: &Case,
+        server_origin: Option<&str>,
+    ) -> Outcome {
+        self.typescript_outcome_transformed(kind, case, server_origin, |outcome| outcome)
+    }
 
-/// Ask the TypeScript CLI for one case in a sandbox with an optional server
-/// origin, applying `transform` to the live Node answer before storing or
-/// comparing (e.g. `shapes::stable` on media filenames that embed the clock).
-pub fn typescript_outcome_transformed(
-    kind: &str,
-    case: &Case,
-    server_origin: Option<&str>,
-    transform: impl FnOnce(Outcome) -> Outcome,
-) -> Outcome {
-    let query = OracleQuery::new(kind, case, None);
-    let mut answers = ask_typescript(&[query], || {
-        let sandbox = match server_origin {
-            Some(origin) => Sandbox::with_server(origin),
-            None => Sandbox::new(),
-        };
-        vec![OracleAnswer::from_outcome(transform(run_in(
-            Cli::TypeScript,
-            case,
-            &sandbox,
-        )))]
-    });
-    answers.remove(0).into_outcome()
-}
+    /// Ask the TypeScript CLI for one case in a sandbox with an optional server
+    /// origin, applying `transform` to the live Node answer before storing or
+    /// comparing (e.g. `shapes::stable` on media filenames that embed the clock).
+    pub fn typescript_outcome_transformed(
+        &self,
+        kind: &str,
+        case: &Case,
+        server_origin: Option<&str>,
+        transform: impl FnOnce(Outcome) -> Outcome,
+    ) -> Outcome {
+        let query = OracleQuery::new(kind, case, None);
+        let mut answers = self.ask_typescript(&[query], || {
+            let sandbox = match server_origin {
+                Some(origin) => Sandbox::with_server(origin),
+                None => Sandbox::new(),
+            };
+            vec![OracleAnswer::from_outcome(transform(run_in(
+                Cli::TypeScript,
+                case,
+                &sandbox,
+            )))]
+        });
+        answers.remove(0).into_outcome()
+    }
 
-/// Ask the TypeScript CLI for one `Call` (`Outcome` + requests + files).
-pub fn typescript_call(call: &Call, server: &Server) -> CallOutcome {
-    typescript_call_transformed("call", call, server, |outcome| outcome)
-}
+    /// Ask the TypeScript CLI for one `Call` (`Outcome` + requests + files).
+    pub fn typescript_call(&self, call: &Call, server: &Server) -> CallOutcome {
+        self.typescript_call_transformed("call", call, server, |outcome| outcome)
+    }
 
-/// Ask the TypeScript CLI for one `Call`, applying `transform` to the live
-/// Node answer before storing/comparing (e.g. `as_reported` or `doctor`'s
-/// Node version placeholder).
-pub fn typescript_call_transformed(
-    kind: &str,
-    call: &Call,
-    server: &Server,
-    transform: impl FnOnce(CallOutcome) -> CallOutcome,
-) -> CallOutcome {
-    let mut query = OracleQuery::new(kind, &call.case, Some(call.server_key()));
-    query.bindings.push((
-        "{elsewhere}".to_string(),
-        format!("localhost:{}", server.port()),
-    ));
-    let mut answers = ask_typescript(&[query], || {
-        let outcome = transform(run_call(Cli::TypeScript, call, server));
-        vec![OracleAnswer::from_call_outcome(outcome)]
-    });
-    answers.remove(0).into_call_outcome()
-}
+    /// Ask the TypeScript CLI for one `Call`, applying `transform` to the live
+    /// Node answer before storing/comparing (e.g. `as_reported` or `doctor`'s
+    /// Node version placeholder).
+    pub fn typescript_call_transformed(
+        &self,
+        kind: &str,
+        call: &Call,
+        server: &Server,
+        transform: impl FnOnce(CallOutcome) -> CallOutcome,
+    ) -> CallOutcome {
+        let mut query = OracleQuery::new(kind, &call.case, Some(call.server_key()));
+        query.bindings.push((
+            "{elsewhere}".to_string(),
+            format!("localhost:{}", server.port()),
+        ));
+        let mut answers = self.ask_typescript(&[query], || {
+            let outcome = transform(run_call(Cli::TypeScript, call, server));
+            vec![OracleAnswer::from_call_outcome(outcome)]
+        });
+        answers.remove(0).into_call_outcome()
+    }
 
-/// Ask the TypeScript CLI for a sweep of calls (`CallOutcome` per call).
-pub fn typescript_sweep(calls: &[Swept]) -> Vec<CallOutcome> {
-    let queries: Vec<OracleQuery> = calls
-        .iter()
-        .map(|call| OracleQuery::new("sweep", &call.case, Some(call.server_key())))
-        .collect();
-    let answers = ask_typescript(&queries, || {
-        run_live_typescript_sweep(calls)
+    /// Ask the TypeScript CLI for a sweep of calls (`CallOutcome` per call).
+    pub fn typescript_sweep(&self, calls: &[Swept]) -> Vec<CallOutcome> {
+        let queries: Vec<OracleQuery> = calls
+            .iter()
+            .map(|call| OracleQuery::new("sweep", &call.case, Some(call.server_key())))
+            .collect();
+        let answers = self.ask_typescript(&queries, || {
+            run_live_typescript_sweep(calls)
+                .into_iter()
+                .map(OracleAnswer::from_call_outcome)
+                .collect()
+        });
+        answers
             .into_iter()
-            .map(OracleAnswer::from_call_outcome)
+            .map(OracleAnswer::into_call_outcome)
             .collect()
-    });
-    answers
-        .into_iter()
-        .map(OracleAnswer::into_call_outcome)
-        .collect()
-}
+    }
 
-/// Ask the TypeScript CLI for one full-disk stdout test case (`tests/stdout.rs`).
-pub fn typescript_full_disk(
-    case: &Case,
-    blocks: u32,
-    run_live: impl FnOnce() -> Outcome,
-) -> Outcome {
-    let query = OracleQuery::new(format!("full_disk:{blocks}"), case, None);
-    let mut answers = ask_typescript(&[query], || vec![OracleAnswer::from_outcome(run_live())]);
-    answers.remove(0).into_outcome()
+    /// Ask the TypeScript CLI for one full-disk stdout test case (`tests/cli/stdout.rs`).
+    pub fn typescript_full_disk(
+        &self,
+        case: &Case,
+        blocks: u32,
+        run_live: impl FnOnce() -> Outcome,
+    ) -> Outcome {
+        let query = OracleQuery::new(format!("full_disk:{blocks}"), case, None);
+        let mut answers =
+            self.ask_typescript(&[query], || vec![OracleAnswer::from_outcome(run_live())]);
+        answers.remove(0).into_outcome()
+    }
+
+    /// What the TypeScript CLI answers to each case (from the committed oracle by
+    /// default, or from batched Node processes under `APICITY_ORACLE=node|write`).
+    pub fn run_typescript_batch(&self, cases: &[Case]) -> Vec<Outcome> {
+        let queries: Vec<OracleQuery> = cases
+            .iter()
+            .map(|case| OracleQuery::new("batch", case, None))
+            .collect();
+        self.ask_typescript(&queries, || {
+            run_live_typescript_batch(cases)
+                .into_iter()
+                .map(OracleAnswer::from_outcome)
+                .collect()
+        })
+        .into_iter()
+        .map(OracleAnswer::into_outcome)
+        .collect()
+    }
+
+    /// Both CLIs must print the same and exit the same for every case, with the
+    /// TypeScript side answered in batches.
+    pub fn assert_same_batched(&self, what: &str, cases: Vec<Case>) {
+        let expected = self.run_typescript_batch(&cases);
+        assert_as_expected(what, cases, expected);
+    }
+
+    /// The same for commands the TypeScript CLI can crash in: see
+    /// [`super::crash`].
+    pub fn assert_same_or_crashed(&self, what: &str, cases: Vec<Case>) {
+        let queries: Vec<OracleQuery> = cases
+            .iter()
+            .map(|case| OracleQuery::new("batch_reported", case, None))
+            .collect();
+        let expected: Vec<Outcome> = self
+            .ask_typescript(&queries, || {
+                run_live_typescript_batch(&cases)
+                    .into_iter()
+                    .zip(&cases)
+                    .map(|(outcome, case)| OracleAnswer::from_outcome(as_reported(case, outcome)))
+                    .collect()
+            })
+            .into_iter()
+            .map(OracleAnswer::into_outcome)
+            .collect();
+        assert_as_expected(what, cases, expected);
+    }
 }
 
 fn batch_script() -> &'static Path {
@@ -1055,14 +1113,14 @@ pub fn run_in_one_process(
         cases_path.into(),
     ]);
     let _turn = take_turn();
-    let output = Command::new(&words[0])
-        .args(&words[1..])
-        .env_clear()
-        .envs(environment(&Case::default(), &home))
-        .current_dir(home.work())
-        .stdin(Stdio::null())
-        .output()
-        .expect("Node must start");
+    let output = super::output(
+        Command::new(&words[0])
+            .args(&words[1..])
+            .env_clear()
+            .envs(environment(&Case::default(), &home))
+            .current_dir(home.work()),
+    )
+    .expect("Node must start");
     assert!(
         output.status.success(),
         "the batch run of the TypeScript CLI failed: {}",
@@ -1090,51 +1148,6 @@ fn run_live_typescript_batch(cases: &[Case]) -> Vec<Outcome> {
             .flat_map(|handle| handle.join().expect("a batch run must finish"))
             .collect()
     })
-}
-
-/// What the TypeScript CLI answers to each case (from the committed oracle by
-/// default, or from batched Node processes under `APICITY_ORACLE=node|write`).
-pub fn run_typescript_batch(cases: &[Case]) -> Vec<Outcome> {
-    let queries: Vec<OracleQuery> = cases
-        .iter()
-        .map(|case| OracleQuery::new("batch", case, None))
-        .collect();
-    ask_typescript(&queries, || {
-        run_live_typescript_batch(cases)
-            .into_iter()
-            .map(OracleAnswer::from_outcome)
-            .collect()
-    })
-    .into_iter()
-    .map(OracleAnswer::into_outcome)
-    .collect()
-}
-
-/// Both CLIs must print the same and exit the same for every case, with the
-/// TypeScript side answered in batches.
-pub fn assert_same_batched(what: &str, cases: Vec<Case>) {
-    let expected = run_typescript_batch(&cases);
-    assert_as_expected(what, cases, expected);
-}
-
-/// The same for commands the TypeScript CLI can crash in: see
-/// [`super::crash`].
-pub fn assert_same_or_crashed(what: &str, cases: Vec<Case>) {
-    let queries: Vec<OracleQuery> = cases
-        .iter()
-        .map(|case| OracleQuery::new("batch_reported", case, None))
-        .collect();
-    let expected: Vec<Outcome> = ask_typescript(&queries, || {
-        run_live_typescript_batch(&cases)
-            .into_iter()
-            .zip(&cases)
-            .map(|(outcome, case)| OracleAnswer::from_outcome(as_reported(case, outcome)))
-            .collect()
-    })
-    .into_iter()
-    .map(OracleAnswer::into_outcome)
-    .collect();
-    assert_as_expected(what, cases, expected);
 }
 
 fn assert_as_expected(what: &str, cases: Vec<Case>, expected: Vec<Outcome>) {

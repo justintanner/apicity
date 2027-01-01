@@ -4,17 +4,18 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::fs;
 
+use crate::common;
 use common::corpora::{
     capture, chat, exchange, fixture_folders, over_awkward_files, over_corpora, recording,
     with_files,
 };
-use common::oracle::{assert_same_batched, assert_same_or_crashed};
+use common::oracle::Oracle;
 use common::{both_forms, case, line, repo_root, Case};
 use serde_json::{json, Value};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 fn recordings_folder() -> String {
     repo_root()
@@ -34,7 +35,7 @@ fn every_recording_of_the_repository_costs_the_same() {
         "--json --endpoint v1.chat.completions --since 2026-06-01",
         "--json --tolerance=0 --model grok-4",
     ];
-    assert_same_batched("the repository's recordings", filters.map(cost).to_vec());
+    ORACLE.assert_same_batched("the repository's recordings", filters.map(cost).to_vec());
 }
 
 #[test]
@@ -43,7 +44,7 @@ fn the_fixture_folders_cost_the_same() {
         .iter()
         .flat_map(|folder| ["", "--json"].map(|form| line(&format!("har cost {folder} {form}"))))
         .collect();
-    assert_same_batched("the fixture folders", cases);
+    ORACLE.assert_same_batched("the fixture folders", cases);
 }
 
 #[test]
@@ -56,12 +57,12 @@ fn hand_made_corpora_cost_the_same() {
         "--json --provider kie --endpoint api.v1.jobs.createTask",
         "--json --model from-context",
     ];
-    assert_same_batched("hand-made corpora", over_corpora("har cost", &flags));
+    ORACLE.assert_same_batched("hand-made corpora", over_corpora("har cost", &flags));
 }
 
 #[test]
 fn awkward_files_are_found_the_same() {
-    assert_same_batched("awkward files", over_awkward_files("har cost --json"));
+    ORACLE.assert_same_batched("awkward files", over_awkward_files("har cost --json"));
 }
 
 #[test]
@@ -90,7 +91,7 @@ fn every_usage_error_is_the_same() {
     ];
     let mut cases: Vec<Case> = commands.iter().map(|command| line(command)).collect();
     cases.push(case(&["har", "cost", ""]));
-    assert_same_batched("usage errors", both_forms(cases));
+    ORACLE.assert_same_batched("usage errors", both_forms(cases));
 }
 
 /// A number after `name` in a JSON text, however it is escaped, times
@@ -185,7 +186,7 @@ fn bills_that_disagree_propose_the_same_corrections() {
         corrections > 3,
         "the solver has something to say: {corrections} corrections"
     );
-    assert_same_batched("scaled charges", cases);
+    ORACLE.assert_same_batched("scaled charges", cases);
 }
 
 /// xAI chats whose bill holds parts the tables have no rate for.
@@ -247,7 +248,7 @@ fn token_bills_are_solved_the_same() {
     let single = files
         .iter()
         .map(|file| with_files(line("har cost c"), std::slice::from_ref(file)));
-    assert_same_batched("token bills", single.chain([whole]).collect());
+    ORACLE.assert_same_batched("token bills", single.chain([whole]).collect());
 }
 
 /// Exchanges that break the format in ways a hand-edited file can.
@@ -265,7 +266,7 @@ fn broken_exchanges_are_skipped_the_same() {
         ];
         with_files(line("har cost c --json"), &files)
     };
-    assert_same_or_crashed(
+    ORACLE.assert_same_or_crashed(
         "broken exchanges",
         vec![
             broken("/response/headers", json!([{}])),

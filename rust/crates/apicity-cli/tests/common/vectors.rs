@@ -3,9 +3,11 @@
 
 use std::io::Read;
 use std::path::PathBuf;
+use std::sync::LazyLock;
 
 use apicity_core::EndpointSpec;
 use indexmap::{IndexMap, IndexSet};
+use serde::Deserialize;
 use serde_json::{json, Value};
 
 use super::calls::endpoint_of;
@@ -77,7 +79,29 @@ fn vector_file(provider: &str) -> PathBuf {
     repo_root().join(format!("rust/spec/vectors/{provider}.jsonl.gz"))
 }
 
-fn vector_lines(provider: &str) -> Vec<Value> {
+/// Only the inputs are needed. Do not retain the requests and responses
+/// from the compressed vector files in the test process.
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Vector {
+    provider: String,
+    method: String,
+    dot_path: String,
+    name: String,
+    #[serde(default)]
+    input: Value,
+}
+
+fn vector_lines(provider: &str) -> &'static [Vector] {
+    static INPUTS: LazyLock<IndexMap<&str, Vec<Vector>>> = LazyLock::new(|| {
+        apicity_spec::provider_names()
+            .map(|name| (name, read_vectors(name)))
+            .collect()
+    });
+    &INPUTS[provider]
+}
+
+fn read_vectors(provider: &str) -> Vec<Vector> {
     let path = vector_file(provider);
     let file = std::fs::File::open(&path)
         .unwrap_or_else(|error| panic!("{} must be readable: {error}", path.display()));
@@ -90,24 +114,23 @@ fn vector_lines(provider: &str) -> Vec<Value> {
         .collect()
 }
 
-fn text_of<'a>(vector: &'a Value, key: &str) -> &'a str {
-    vector[key].as_str().unwrap_or_default()
-}
-
 /// One vector for every endpoint of a provider: the one of this name, or the
 /// `full` one of an endpoint that has none of that name, as when the path is
 /// all it takes. Functions that are no endpoint have vectors too; the CLIs do
 /// not know them, so they are left out.
-fn one_for_each_endpoint(name: &str, provider: &str) -> Vec<Value> {
-    let mut chosen: IndexMap<(String, String), Value> = IndexMap::new();
+fn one_for_each_endpoint(name: &str, provider: &str) -> Vec<&'static Vector> {
+    let mut chosen: IndexMap<(&str, &str), &Vector> = IndexMap::new();
     for vector in vector_lines(provider) {
-        let (method, dot_path) = (text_of(&vector, "method"), text_of(&vector, "dotPath"));
+        if vector.name != name && vector.name != "full" {
+            continue;
+        }
+        let (method, dot_path) = (vector.method.as_str(), vector.dot_path.as_str());
         if apicity_spec::endpoint(provider, method, dot_path).is_none() {
             continue;
         }
-        let key = (method.to_string(), dot_path.to_string());
-        let is_wanted = text_of(&vector, "name") == name;
-        let is_stand_in = text_of(&vector, "name") == "full" && !chosen.contains_key(&key);
+        let key = (method, dot_path);
+        let is_wanted = vector.name == name;
+        let is_stand_in = vector.name == "full" && !chosen.contains_key(&key);
         if is_wanted || is_stand_in {
             chosen.insert(key, vector);
         }
@@ -116,16 +139,16 @@ fn one_for_each_endpoint(name: &str, provider: &str) -> Vec<Value> {
 }
 
 /// The command line that gives an endpoint a vector's input.
-pub fn command_line(vector: &Value) -> Case {
+pub fn command_line(vector: &Vector) -> Case {
     let mut call = case(&[
-        text_of(vector, "provider"),
-        text_of(vector, "dotPath"),
+        &vector.provider,
+        &vector.dot_path,
         "--method",
-        text_of(vector, "method"),
+        &vector.method,
         "--base-url",
         "{server}",
     ]);
-    let input = &vector["input"];
+    let input = &vector.input;
     for (name, value) in input["positional"].as_object().into_iter().flatten() {
         call = call.arg(&format!("--{name}={}", value.as_str().unwrap_or_default()));
     }
@@ -136,8 +159,8 @@ pub fn command_line(vector: &Value) -> Case {
 }
 
 /// The same with a fake key in the environment.
-pub fn command_with_key(vector: &Value) -> Case {
-    with_credentials(command_line(vector), text_of(vector, "provider"))
+pub fn command_with_key(vector: &Vector) -> Case {
+    with_credentials(command_line(vector), &vector.provider)
 }
 
 /// The same call with no `--method` on its line.
@@ -149,18 +172,18 @@ pub fn without_method(mut call: Case) -> Case {
 }
 
 /// The vector's call with its path arguments and no request at all.
-pub fn without_request(vector: &Value) -> Value {
+pub fn without_request(vector: &Vector) -> Vector {
     let mut bare = vector.clone();
-    if let Some(input) = bare["input"].as_object_mut() {
+    if let Some(input) = bare.input.as_object_mut() {
         input.shift_remove("body");
     }
     bare
 }
 
 /// The vector's call with its path arguments and `null` for a request.
-pub fn with_null_request(vector: &Value) -> Value {
+pub fn with_null_request(vector: &Vector) -> Vector {
     let mut empty = without_request(vector);
-    empty["input"]["body"] = Value::Null;
+    empty.input["body"] = Value::Null;
     empty
 }
 
@@ -168,10 +191,10 @@ pub fn with_null_request(vector: &Value) -> Value {
 pub fn bodies_named(name: &str, provider: &str) -> Vec<(&'static EndpointSpec, Value)> {
     vector_lines(provider)
         .iter()
-        .filter(|vector| text_of(vector, "name") == name)
+        .filter(|vector| vector.name == name)
         .filter_map(|vector| {
-            let body = without_blobs(vector["input"].get("body")?);
-            let (method, dot_path) = (text_of(vector, "method"), text_of(vector, "dotPath"));
+            let body = without_blobs(vector.input.get("body")?);
+            let (method, dot_path) = (&vector.method, &vector.dot_path);
             let (_, endpoint) = apicity_spec::endpoint(provider, method, dot_path)?;
             Some((endpoint, body))
         })
@@ -185,12 +208,12 @@ pub fn calls_named(name: &str, answers: &[Answer]) -> Vec<Swept> {
 }
 
 /// The same, with the command line a vector becomes left to the caller.
-pub fn calls_from(name: &str, answers: &[Answer], command: fn(&Value) -> Case) -> Vec<Swept> {
+pub fn calls_from(name: &str, answers: &[Answer], command: fn(&Vector) -> Case) -> Vec<Swept> {
     apicity_spec::provider_names()
         .flat_map(|provider| {
             one_for_each_endpoint(name, provider)
                 .into_iter()
-                .map(|vector| (command(&vector), provider))
+                .map(|vector| (command(vector), provider))
                 .collect::<Vec<_>>()
         })
         .zip(answers.iter().cycle())
@@ -340,12 +363,12 @@ pub fn stream_answers() -> Vec<Answer> {
 }
 
 /// The vector's call, asking for a stream.
-pub fn with_stream(vector: &Value) -> Value {
+pub fn with_stream(vector: &Vector) -> Vector {
     let mut streaming = vector.clone();
-    if !streaming["input"]["body"].is_object() {
-        streaming["input"]["body"] = json!({});
+    if !streaming.input["body"].is_object() {
+        streaming.input["body"] = json!({});
     }
-    streaming["input"]["body"]["stream"] = json!(true);
+    streaming.input["body"]["stream"] = json!(true);
     streaming
 }
 

@@ -5,14 +5,16 @@
 
 #![cfg(unix)]
 
-mod common;
-
 use std::sync::Arc;
 use std::time::Instant;
 
-use common::calls::{assert_same_calls, location, run_call, to_server, Call, NamedResponder};
+use crate::common;
+use common::calls::{location, run_call, to_server, Call, NamedResponder};
+use common::oracle::Oracle;
 use common::server::{Answer, Pace, Seen, Server, LINGER, SILENCE};
 use common::{case, line, Case, Cli};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// A provider key no provider ever issued.
 const FAKE: &str = "test-key";
@@ -54,7 +56,7 @@ fn a_json_answer_prints_the_same_in_every_form() {
         calls.push(Call::new(case.clone(), Answer::json(body)));
         calls.push(Call::new(case.clone().arg("--quiet"), Answer::json(body)).tty());
     }
-    assert_same_calls("a JSON answer", calls);
+    ORACLE.assert_same_calls("a JSON answer", calls);
 }
 
 #[test]
@@ -99,7 +101,7 @@ fn an_error_status_prints_the_same_in_every_form() {
             Answer::new(400, content_type, body.as_bytes()),
         ));
     }
-    assert_same_calls("an error status", calls);
+    ORACLE.assert_same_calls("an error status", calls);
 }
 
 #[test]
@@ -121,7 +123,7 @@ fn an_answer_that_is_not_json_ends_the_same() {
         calls.push(Call::new(case.clone(), answer.clone()));
         calls.push(Call::new(case.clone(), answer).tty());
     }
-    assert_same_calls("an answer that is not JSON", calls);
+    ORACLE.assert_same_calls("an answer that is not JSON", calls);
 }
 
 /// This function hands back the answer itself, so an error status is no
@@ -143,7 +145,7 @@ fn an_answer_handed_back_whole_prints_the_same() {
         .iter()
         .flat_map(|answer| in_every_form(&case, answer))
         .collect();
-    assert_same_calls("an answer handed back whole", calls);
+    ORACLE.assert_same_calls("an answer handed back whole", calls);
 }
 
 /// `fetch` trims a header value, and refuses one that no header can carry.
@@ -203,7 +205,7 @@ fn a_header_value_is_trimmed_or_refused_the_same() {
         r#"{"a":"\u65e5"}"#,
     ];
     calls.extend(metadata.map(put));
-    assert_same_calls("a header value", calls);
+    ORACLE.assert_same_calls("a header value", calls);
 }
 
 #[test]
@@ -253,7 +255,7 @@ fn a_server_that_fails_to_answer_ends_the_same() {
             .env("OPENAI_API_KEY", FAKE);
         calls.push(Call::new(case, json.clone()));
     }
-    assert_same_calls("a server that fails to answer", calls);
+    ORACLE.assert_same_calls("a server that fails to answer", calls);
 }
 
 /// An upload is done when the headers say so, and an object whose stream is
@@ -272,7 +274,7 @@ fn a_body_nobody_reads_is_not_waited_for() {
             .pace(Pace::HeadOnly);
         Call::new(case, answer).loose(&["authorization"])
     });
-    assert_same_calls("a body nobody reads", calls.to_vec());
+    ORACLE.assert_same_calls("a body nobody reads", calls.to_vec());
     for call in calls {
         let server = Server::start(call.respond.clone());
         let started = Instant::now();
@@ -344,7 +346,7 @@ fn a_request_is_built_and_refused_the_same() {
         calls.push(Call::new(case.clone(), ok.clone()));
         calls.push(Call::new(case, ok.clone()).tty());
     }
-    assert_same_calls("building a request", calls);
+    ORACLE.assert_same_calls("building a request", calls);
 }
 
 #[test]
@@ -387,7 +389,7 @@ fn path_parameters_and_fields_bind_the_same() {
         calls.push(Call::new(openai(text), ok.clone()));
         calls.push(Call::new(openai(text), ok.clone()).tty());
     }
-    assert_same_calls("binding path parameters and fields", calls);
+    ORACLE.assert_same_calls("binding path parameters and fields", calls);
 }
 
 #[test]
@@ -439,7 +441,7 @@ fn a_streamed_answer_is_collected_the_same() {
             stream,
         ),
     ];
-    assert_same_calls("a streamed answer", calls);
+    ORACLE.assert_same_calls("a streamed answer", calls);
 }
 
 /// The commands of a stream that is over at its end marker, and of two that
@@ -489,7 +491,7 @@ fn a_stream_ends_the_same() {
             .iter()
             .map(|case| Call::new(case.clone(), answer.clone()))
     });
-    assert_same_calls("the end of a stream", calls.collect());
+    ORACLE.assert_same_calls("the end of a stream", calls.collect());
 }
 
 /// The end marker is enough: nobody waits for the server to hang up.
@@ -537,7 +539,7 @@ fn verbose_logs_the_same_lines() {
             Answer::json("{}").pace(Pace::Silent),
         ),
     ];
-    assert_same_calls("--verbose", calls);
+    ORACLE.assert_same_calls("--verbose", calls);
 }
 
 #[test]
@@ -618,7 +620,7 @@ fn a_binary_answer_is_saved_the_same() {
         to_server(line("anthropic v1.files.content --fileId f1")).env("ANTHROPIC_API_KEY", FAKE),
         Answer::new(200, "application/pdf", &bytes),
     ));
-    assert_same_calls("a binary answer", calls);
+    ORACLE.assert_same_calls("a binary answer", calls);
 }
 
 /// Answers `status` with a [`location`] of `place` to the first request, and
@@ -683,7 +685,7 @@ fn a_redirect_is_followed_the_same() {
         get(),
         Answer::status_json(302, r#"{"error":{"message":"nowhere"}}"#),
     ));
-    assert_same_calls("redirects", calls);
+    ORACLE.assert_same_calls("redirects", calls);
 }
 
 #[test]
@@ -697,7 +699,7 @@ fn a_redirect_that_is_the_answer_is_not_followed() {
             Call::new(docs(), Answer::status_json(404, "{}")),
         ])
         .collect();
-    assert_same_calls("a redirect that is the answer", calls);
+    ORACLE.assert_same_calls("a redirect that is the answer", calls);
 }
 
 /// A gzip stream cut short is left out: `src/http.rs` says why it ends
@@ -734,5 +736,5 @@ fn a_compressed_answer_is_read_the_same() {
         ),
         Call::new(models(), lies),
     ];
-    assert_same_calls("compressed answers", calls);
+    ORACLE.assert_same_calls("compressed answers", calls);
 }

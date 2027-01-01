@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 
 use super::calls::{judge, requests_text, settled, CallOutcome};
-use super::oracle::{run_in_one_process, typescript_sweep};
+use super::oracle::{run_in_one_process, Oracle};
 use super::server::{Answer, Seen, Server};
 use super::{assert_no_reports, require_network_jail, run_in, workers, Case, Cli, Sandbox};
 
@@ -150,40 +150,42 @@ fn differences(calls: &[Swept], expected: &[CallOutcome]) -> Vec<(usize, String)
     reports
 }
 
-/// Every call the two CLIs do not agree on, with what differs.
-pub fn swept_differences(calls: &[Swept]) -> Vec<(usize, String)> {
-    assert!(!calls.is_empty(), "a sweep needs calls");
-    require_network_jail();
-    differences(calls, &typescript_sweep(calls))
-}
+impl Oracle {
+    /// Every call the two CLIs do not agree on, with what differs.
+    pub fn swept_differences(&self, calls: &[Swept]) -> Vec<(usize, String)> {
+        assert!(!calls.is_empty(), "a sweep needs calls");
+        require_network_jail();
+        differences(calls, &self.typescript_sweep(calls))
+    }
 
-/// Both CLIs must do the same with every call.
-pub fn assert_same_sweep(what: &str, calls: Vec<Swept>) {
-    assert_same_sweep_except(what, calls, &[]);
-}
+    /// Both CLIs must do the same with every call.
+    pub fn assert_same_sweep(&self, what: &str, calls: Vec<Swept>) {
+        self.assert_same_sweep_except(what, calls, &[]);
+    }
 
-/// The same, except for the endpoints in `known`, given as provider and dot
-/// path. Those must still differ: one that no longer does comes off the list.
-pub fn assert_same_sweep_except(what: &str, calls: Vec<Swept>, known: &[(&str, &str)]) {
-    let calls_endpoint = |index: usize, (provider, dot_path): (&str, &str)| {
-        let args = &calls[index].case.args;
-        args[0] == provider && args[1] == dot_path
-    };
-    let (expected, unexpected): (Vec<_>, Vec<_>) =
-        swept_differences(&calls)
+    /// The same, except for the endpoints in `known`, given as provider and dot
+    /// path. Those must still differ: one that no longer does comes off the list.
+    pub fn assert_same_sweep_except(&self, what: &str, calls: Vec<Swept>, known: &[(&str, &str)]) {
+        let calls_endpoint = |index: usize, (provider, dot_path): (&str, &str)| {
+            let args = &calls[index].case.args;
+            args[0] == provider && args[1] == dot_path
+        };
+        let (expected, unexpected): (Vec<_>, Vec<_>) = self
+            .swept_differences(&calls)
             .into_iter()
             .partition(|(index, _)| {
                 known
                     .iter()
                     .any(|endpoint| calls_endpoint(*index, *endpoint))
             });
-    let still_differs = |endpoint| {
-        expected
-            .iter()
-            .any(|(index, _)| calls_endpoint(*index, endpoint))
-    };
-    let agreed = known.iter().filter(|endpoint| !still_differs(**endpoint));
-    let reports = unexpected.into_iter().map(|(_, report)| report);
-    let stale = agreed.map(|(provider, path)| format!("{provider} {path} no longer differs"));
-    assert_no_reports(what, calls.len(), reports.chain(stale).collect());
+        let still_differs = |endpoint| {
+            expected
+                .iter()
+                .any(|(index, _)| calls_endpoint(*index, endpoint))
+        };
+        let agreed = known.iter().filter(|endpoint| !still_differs(**endpoint));
+        let reports = unexpected.into_iter().map(|(_, report)| report);
+        let stale = agreed.map(|(provider, path)| format!("{provider} {path} no longer differs"));
+        assert_no_reports(what, calls.len(), reports.chain(stale).collect());
+    }
 }

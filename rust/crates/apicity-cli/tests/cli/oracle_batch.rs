@@ -3,10 +3,11 @@
 
 #![cfg(unix)]
 
-mod common;
-
-use common::oracle::{run_typescript_batch, typescript_outcome};
+use crate::common;
+use common::oracle::Oracle;
 use common::{both_forms, case, check_all, describe_difference, line, Case};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 #[test]
 fn a_batch_answers_as_separate_processes_do() {
@@ -37,10 +38,10 @@ fn a_batch_answers_as_separate_processes_do() {
     );
     cases.push(case(&["openai", "v1.embeddings", "--data", "-"]).stdin("{"));
     let cases = both_forms(cases);
-    let batched = run_typescript_batch(&cases);
+    let batched = ORACLE.run_typescript_batch(&cases);
     let pairs: Vec<_> = cases.iter().zip(&batched).collect();
     let reports = check_all(&pairs, |(case, answer)| {
-        describe_difference(case, &typescript_outcome(case), answer)
+        describe_difference(case, &ORACLE.typescript_outcome(case), answer)
     });
     assert!(
         reports.is_empty(),

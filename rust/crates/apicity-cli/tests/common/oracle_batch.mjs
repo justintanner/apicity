@@ -4,7 +4,7 @@
 // tests that compare thousands of them hand their list over here. Each case
 // goes through the CLI's own `runMain`, with its own environment, working
 // directory, stdin and terminal state, and what it wrote is returned as
-// text. `tests/oracle_batch.rs` holds this shortcut to the real `bin.js`.
+// text. `tests/cli/oracle_batch.rs` holds this shortcut to the real `bin.js`.
 //
 // Usage: node oracle_batch.mjs <path to dist/src/main.js> <cases.json>
 import { readFileSync } from "node:fs";

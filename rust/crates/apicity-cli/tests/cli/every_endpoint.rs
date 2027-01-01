@@ -5,31 +5,31 @@
 
 #![cfg(unix)]
 
-mod common;
-
-use std::slice::from_ref;
-
+use crate::common;
 use common::calls::to_server;
-use common::sweep::assert_same_sweep;
+use common::oracle::Oracle;
+use common::server::Answer;
+use common::sweep::Swept;
 use common::vectors::{
     broken_answers, calls_from, calls_named, can_stream, command_line, command_with_key,
     explained_answers, one_of_each_reader, ordinary_answer, stream_answers, unwelcome_answers,
-    with_credentials, with_null_request, with_stream, without_method, without_request,
+    with_credentials, with_null_request, with_stream, without_method, without_request, Vector,
 };
-use common::{assert_same, both_forms, case, run, Case, Cli};
-use serde_json::Value;
+use common::{both_forms, case, run, Case, Cli};
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 #[test]
 fn every_endpoint_with_every_parameter_does_the_same() {
-    assert_same_sweep("every parameter", calls_named("full", &[ordinary_answer()]));
+    ORACLE.assert_same_sweep("every parameter", calls_named("full", &[ordinary_answer()]));
 }
 
 /// A path with several methods has to be told which, and so has one that only
 /// deletes when its name does not say so. The other sweeps name every method.
 #[test]
 fn every_endpoint_without_its_method_named_does_the_same() {
-    let unnamed = |vector: &Value| without_method(command_with_key(vector));
-    assert_same_sweep(
+    let unnamed = |vector: &Vector| without_method(command_with_key(vector));
+    ORACLE.assert_same_sweep(
         "no method",
         calls_from("full", &[ordinary_answer()], unnamed),
     );
@@ -37,30 +37,44 @@ fn every_endpoint_without_its_method_named_does_the_same() {
 
 #[test]
 fn every_endpoint_escapes_its_parameters_the_same() {
-    assert_same_sweep("escaping", calls_named("enc", &[ordinary_answer()]));
+    ORACLE.assert_same_sweep("escaping", calls_named("enc", &[ordinary_answer()]));
 }
 
 #[test]
 fn every_endpoint_reports_an_unwelcome_answer_the_same() {
-    assert_same_sweep(
+    ORACLE.assert_same_sweep(
         "unwelcome answers",
         calls_named("min", &unwelcome_answers()),
     );
 }
 
+/// The choice of endpoints depends only on the command. Vary the answer
+/// after selecting them, in the same answer-then-endpoint order.
+fn with_each_answer(calls: &[Swept], answers: Vec<Answer>) -> Vec<Swept> {
+    answers
+        .into_iter()
+        .flat_map(|answer| {
+            calls.iter().map(move |call| Swept {
+                answer: answer.clone(),
+                ..call.clone()
+            })
+        })
+        .collect()
+}
+
 /// Each provider names the reason of a failure in a field of its own.
 #[test]
 fn every_field_that_explains_a_failure_is_read_the_same() {
-    let answers = explained_answers();
-    let calls = answers
-        .iter()
-        .flat_map(|answer| one_of_each_reader(calls_named("min", from_ref(answer))));
-    assert_same_sweep("explained failures", calls.collect());
+    let calls = one_of_each_reader(calls_named("min", &[ordinary_answer()]));
+    ORACLE.assert_same_sweep(
+        "explained failures",
+        with_each_answer(&calls, explained_answers()),
+    );
 }
 
 #[test]
 fn every_endpoint_copes_with_a_broken_answer_the_same() {
-    assert_same_sweep("broken answers", calls_named("min", &broken_answers()));
+    ORACLE.assert_same_sweep("broken answers", calls_named("min", &broken_answers()));
 }
 
 /// Which S3 calls need the body differs from one to the next.
@@ -68,29 +82,27 @@ fn every_endpoint_copes_with_a_broken_answer_the_same() {
 fn every_s3_call_copes_with_a_broken_result_the_same() {
     let mut calls = calls_named("min", &broken_answers()[1..2]);
     calls.retain(|call| matches!(call.case.args[0].as_str(), "s3" | "b2"));
-    assert_same_sweep("broken S3 results", calls);
+    ORACLE.assert_same_sweep("broken S3 results", calls);
 }
 
 #[test]
 fn every_stream_ends_the_same() {
-    let asking = |vector: &Value| command_with_key(&with_stream(vector));
-    let answers = stream_answers();
-    let calls = answers
-        .iter()
-        .flat_map(|answer| calls_from("min", from_ref(answer), asking));
-    assert_same_sweep("streams", calls.filter(can_stream).collect());
+    let asking = |vector: &Vector| command_with_key(&with_stream(vector));
+    let mut calls = calls_from("min", &[ordinary_answer()], asking);
+    calls.retain(can_stream);
+    ORACLE.assert_same_sweep("streams", with_each_answer(&calls, stream_answers()));
 }
 
 #[test]
 fn every_endpoint_without_a_request_does_the_same() {
-    let bare = |vector: &Value| command_with_key(&without_request(vector));
-    assert_same_sweep("no request", calls_from("full", &[ordinary_answer()], bare));
+    let bare = |vector: &Vector| command_with_key(&without_request(vector));
+    ORACLE.assert_same_sweep("no request", calls_from("full", &[ordinary_answer()], bare));
 }
 
 #[test]
 fn every_endpoint_with_a_null_request_does_the_same() {
-    let null = |vector: &Value| command_with_key(&with_null_request(vector));
-    assert_same_sweep(
+    let null = |vector: &Vector| command_with_key(&with_null_request(vector));
+    ORACLE.assert_same_sweep(
         "null request",
         calls_from("full", &[ordinary_answer()], null),
     );
@@ -98,7 +110,7 @@ fn every_endpoint_with_a_null_request_does_the_same() {
 
 #[test]
 fn every_endpoint_without_a_key_does_the_same() {
-    assert_same_sweep(
+    ORACLE.assert_same_sweep(
         "no key",
         calls_from("full", &[ordinary_answer()], command_line),
     );
@@ -125,5 +137,5 @@ fn every_websocket_endpoint_is_refused_the_same() {
             case.label()
         );
     }
-    assert_same("WebSocket endpoints", both_forms(cases));
+    ORACLE.assert_same("WebSocket endpoints", both_forms(cases));
 }

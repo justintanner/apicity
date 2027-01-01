@@ -9,11 +9,12 @@
 
 #![cfg(unix)]
 
-mod common;
-
-use common::oracle::{assert_same_batched, run_typescript_batch};
+use crate::common;
+use common::oracle::Oracle;
 use common::{both_forms, case, line, Case};
 use serde_json::Value;
+
+static ORACLE: Oracle = Oracle::new(module_path!());
 
 /// One catalog row, as the TypeScript CLI's `commands --json` lists it.
 struct Row {
@@ -25,7 +26,7 @@ struct Row {
 /// The catalog the TypeScript CLI lists: the source of truth for which
 /// endpoints exist.
 fn oracle_rows() -> Vec<Row> {
-    let outcomes = run_typescript_batch(&[line("commands --json --quiet")]);
+    let outcomes = ORACLE.run_typescript_batch(&[line("commands --json --quiet")]);
     let outcome = &outcomes[0];
     assert_eq!(outcome.code, 0, "the TypeScript CLI must list its commands");
     let parsed: Value =
@@ -65,7 +66,7 @@ fn commands_lists_the_same_catalog_in_every_form() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same_batched("commands", both_forms(cases));
+    ORACLE.assert_same_batched("commands", both_forms(cases));
 }
 
 #[test]
@@ -99,7 +100,7 @@ fn commands_per_provider_is_the_same_for_every_provider() {
         cases.push(case(&["commands", "--provider", unknown]));
         cases.push(case(&["commands", "--provider", unknown, "--json"]).tty());
     }
-    assert_same_batched("commands --provider", cases);
+    ORACLE.assert_same_batched("commands --provider", cases);
 }
 
 #[test]
@@ -118,7 +119,7 @@ fn describe_is_the_same_for_every_endpoint_as_json() {
             ])
         })
         .collect();
-    assert_same_batched("describe (envelope)", cases);
+    ORACLE.assert_same_batched("describe (envelope)", cases);
 }
 
 #[test]
@@ -137,7 +138,7 @@ fn describe_is_the_same_for_every_endpoint_at_a_terminal() {
             .tty()
         })
         .collect();
-    assert_same_batched("describe (terminal text)", cases);
+    ORACLE.assert_same_batched("describe (terminal text)", cases);
 }
 
 #[test]
@@ -162,7 +163,7 @@ fn describe_without_a_method_selects_or_refuses_the_same() {
         }
     }
     assert!(cases.len() > 300, "the sample covers the shared dotPaths");
-    assert_same_batched("describe without --method", cases);
+    ORACLE.assert_same_batched("describe without --method", cases);
 }
 
 #[test]
@@ -203,7 +204,7 @@ fn describe_output_flags_and_selection_errors_are_the_same() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same_batched("describe flags and selection errors", both_forms(cases));
+    ORACLE.assert_same_batched("describe flags and selection errors", both_forms(cases));
 }
 
 #[test]
@@ -218,7 +219,7 @@ fn providers_reports_the_same_without_credentials() {
     .iter()
     .map(|text| line(text))
     .collect();
-    assert_same_batched("providers without credentials", both_forms(cases));
+    ORACLE.assert_same_batched("providers without credentials", both_forms(cases));
 }
 
 /// A provider key no provider ever issued, for "configured" checks.
@@ -266,7 +267,7 @@ fn providers_reports_the_same_with_credentials_in_the_environment() {
         line("describe xai v1.models").env("OPENAI_API_KEY", FAKE),
         line("openai").env("OPENAI_API_KEY", FAKE),
     ];
-    assert_same_batched(
+    ORACLE.assert_same_batched(
         "providers with credentials in the environment",
         both_forms(cases),
     );
@@ -330,7 +331,7 @@ fn providers_reports_the_same_from_an_env_file() {
         // A relative path is read from the working directory.
         case(&["providers", "--env-file", "keys.env"]).file("work/keys.env", ENV_FILE),
     ];
-    assert_same_batched("providers from an env file", both_forms(cases));
+    ORACLE.assert_same_batched("providers from an env file", both_forms(cases));
 }
 
 #[test]
@@ -356,5 +357,5 @@ fn providers_reports_the_same_for_a_vault_and_a_token() {
         line("commands --provider openai --op-vault Vault --op-token token"),
         line("describe openai v1.models --op-vault Vault --op-token token"),
     ];
-    assert_same_batched("providers with a vault and a token", both_forms(cases));
+    ORACLE.assert_same_batched("providers with a vault and a token", both_forms(cases));
 }

@@ -199,18 +199,23 @@ pub fn xai_stt(options: &Value, invalid: &dyn Fn() -> Error) -> Result<String> {
     Ok(url.href())
 }
 
-/// `dashscopeSocketURL(path, baseURL, label)`.
-pub fn dashscope(options: &Value, path: &str, invalid: &dyn Fn() -> Error) -> Result<String> {
-    let Some(given) = text_at(options, "baseURL") else {
-        return Ok(format!("wss://dashscope.aliyuncs.com{path}"));
-    };
-    Ok(match base_of(&given, invalid)? {
+/// `dashscopeSocketURL(path, baseURL, label)` for a caller-supplied `baseURL`.
+fn dashscope_given(given: &str, path: &str, invalid: &dyn Fn() -> Error) -> Result<String> {
+    Ok(match base_of(given, invalid)? {
         Base::Api(scheme, url) => format!("{scheme}//{}{path}", url.host()),
         Base::Socket(url) if matches!(url.pathname().as_str(), "" | "/") => {
             own_or(&url, path)?.href()
         }
         Base::Socket(url) => url.href(),
     })
+}
+
+/// `dashscopeSocketURL(path, baseURL, label)`.
+pub fn dashscope(options: &Value, path: &str, invalid: &dyn Fn() -> Error) -> Result<String> {
+    let Some(given) = text_at(options, "baseURL") else {
+        return Ok(format!("wss://dashscope.aliyuncs.com{path}"));
+    };
+    dashscope_given(&given, path, invalid)
 }
 
 /// `alibabaRealtimeURL(params, baseURL)`.
@@ -225,6 +230,50 @@ pub fn alibaba_realtime(
         .filter(|model| !model.is_empty());
     let model = model.ok_or_else(missing)?;
     let mut url = joined(dashscope(options, "/api-ws/v1/realtime", invalid)?)?;
+    url.set_search_param("model", model.to_string());
+    Ok(url.href())
+}
+
+/// `/^dashscope(?:-[a-z0-9]+)*\.aliyuncs\.com\.?$/`: hosts every account
+/// shares, which do not serve Qwen-Audio-Live.
+fn is_shared_dashscope_host(host: &str) -> bool {
+    let host = host.strip_suffix('.').unwrap_or(host);
+    let Some(prefix) = host.strip_suffix(".aliyuncs.com") else {
+        return false;
+    };
+    let Some(rest) = prefix.strip_prefix("dashscope") else {
+        return false;
+    };
+    rest.is_empty()
+        || rest.strip_prefix('-').is_some_and(|tail| {
+            tail.split('-').all(|part| {
+                !part.is_empty()
+                    && part
+                        .bytes()
+                        .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit())
+            })
+        })
+}
+
+/// `alibabaLiveURL(params, baseURL)`.
+pub fn alibaba_live(
+    options: &Value,
+    missing: &dyn Fn() -> Error,
+    invalid: &dyn Fn() -> Error,
+    no_workspace: &dyn Fn() -> Error,
+) -> Result<String> {
+    let model = options.get("params").and_then(|params| params.get("model"));
+    let model = model
+        .and_then(Value::as_str)
+        .filter(|model| !model.is_empty());
+    let model = model.ok_or_else(missing)?;
+    let Some(given) = text_at(options, "baseURL") else {
+        return Err(no_workspace());
+    };
+    let mut url = joined(dashscope_given(&given, "/api-ws/v1/live", invalid)?)?;
+    if is_shared_dashscope_host(url.hostname()) {
+        return Err(no_workspace());
+    }
     url.set_search_param("model", model.to_string());
     Ok(url.href())
 }

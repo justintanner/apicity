@@ -7,5 +7,5 @@ export default {
   "4": "{\"source\":\"alibaba/qwen-audio-3-1-tts-plus\",\"payload\":{\"model\":\"qwen-audio-3.1-tts-plus\",\"input\":{\"text\":\"Hello.\",\"voice\":\"longanhuan_v3.1\"}},\"tier\":\"expensive\",\"runByDefault\":false}",
   "6": "{\"source\":\"alibaba/uploads-policy\",\"payload\":{\"action\":\"getPolicy\",\"model\":\"qwen-image-edit\"},\"tier\":\"expensive\",\"runByDefault\":false}",
   "7": "{\"source\":\"alibaba/chat-hello\",\"payload\":{\"model\":\"qwen3-max\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hello in one sentence.\"}],\"temperature\":0,\"max_tokens\":64},\"tier\":\"expensive\",\"runByDefault\":false}",
-  "11": "{\"source\":\"alibaba/chat-hello\",\"payload\":{\"model\":\"qwen3-max\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hello in one sentence.\"}],\"temperature\":0,\"max_tokens\":64},\"tier\":\"expensive\",\"runByDefault\":false}",
+  "12": "{\"source\":\"alibaba/chat-hello\",\"payload\":{\"model\":\"qwen3-max\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hello in one sentence.\"}],\"temperature\":0,\"max_tokens\":64},\"tier\":\"expensive\",\"runByDefault\":false}",
 };

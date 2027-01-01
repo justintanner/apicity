@@ -24,6 +24,9 @@ pub(super) enum Reader {
     /// The same in either kind of frame, or DashScope's `{code, message}`,
     /// which refuses the session.
     DashScope,
+    /// DashScope's JSON event frames and `{code, message}` refusals, where
+    /// `session.closed` is the last word.
+    DashScopeLive,
     /// An object whose `header.event` is a text, in a text frame.
     Headed,
     /// Any object, in either kind of frame.
@@ -55,8 +58,8 @@ pub(super) enum Audio {
     None,
     /// As the bytes of a binary frame.
     Bytes,
-    /// In an `input_audio_buffer.append` event.
-    Event,
+    /// In a JSON event of this `type`, carrying base64 `audio`.
+    Event(&'static str),
     /// In an `input_audio_chunk` message, with its sample rate.
     Chunk,
 }
@@ -113,7 +116,7 @@ const TYPICAL: Kind = Kind {
     tells_close: false,
 };
 
-pub(super) static KINDS: [Kind; 10] = [
+pub(super) static KINDS: [Kind; 11] = [
     Kind {
         name: "openai-realtime",
         provider: "openai",
@@ -185,7 +188,24 @@ pub(super) static KINDS: [Kind; 10] = [
         limit: 8 * MIB,
         reader: Reader::DashScope,
         refusal: Refusal::JsonOrText,
-        audio: Audio::Event,
+        audio: Audio::Event("input_audio_buffer.append"),
+        tells_close: true,
+        ..TYPICAL
+    },
+    Kind {
+        name: "alibaba-live",
+        provider: "alibaba",
+        connect: "connectAlibabaLive",
+        locate: Some(("alibabaLiveURL", &["params", "baseURL"])),
+        error: "AlibabaError",
+        connection: "Live connection",
+        event: "live event",
+        handshake: ("Live handshake failed", true),
+        session: Some("Live session"),
+        limit: 8 * MIB,
+        reader: Reader::DashScopeLive,
+        refusal: Refusal::JsonOrText,
+        audio: Audio::Event("session.input_audio.append"),
         tells_close: true,
         ..TYPICAL
     },
@@ -226,7 +246,7 @@ pub(super) static KINDS: [Kind; 10] = [
         session: Some("Realtime session"),
         limit: 8 * MIB,
         refusal: Refusal::JsonOrTrimmed,
-        audio: Audio::Event,
+        audio: Audio::Event("input_audio_buffer.append"),
         ..TYPICAL
     },
     Kind {
@@ -238,7 +258,7 @@ pub(super) static KINDS: [Kind; 10] = [
         session: Some("Realtime session"),
         reader: Reader::Fal,
         refusal: Refusal::JsonOrTrimmed,
-        audio: Audio::Event,
+        audio: Audio::Event("input_audio_buffer.append"),
         ..TYPICAL
     },
 ];
@@ -406,6 +426,20 @@ impl Kind {
                 options,
                 &|| self.error("Realtime requires a model", 400),
                 &|| self.misplaced("realtime"),
+            ),
+            "alibaba-live" => target::alibaba_live(
+                options,
+                &|| self.error("Live requires a model", 400),
+                &|| self.misplaced("live"),
+                &|| {
+                    self.error(
+                        "Live requires the baseURL of a Model Studio workspace, such as \
+                         https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com or \
+                         https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com; the shared \
+                         dashscope hosts do not serve it",
+                        400,
+                    )
+                },
             ),
             "google-bidi" => target::google_bidi(
                 options,

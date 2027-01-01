@@ -306,6 +306,11 @@ impl Url {
         format!("{}{port}", self.host)
     }
 
+    /// `url.hostname`: the host without any port.
+    pub fn hostname(&self) -> &str {
+        &self.host
+    }
+
     /// `url.searchParams.set(name, value)`.
     pub fn set_search_param(&mut self, name: &str, value: String) {
         self.edit_search(|search| search.set(name, value));

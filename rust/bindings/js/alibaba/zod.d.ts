@@ -552,6 +552,213 @@ export type AlibabaInferenceRunTaskRequest = {
 };
 export declare const AlibabaInferenceRunTaskRequestSchema: RequestSchema<AlibabaInferenceRunTaskRequest>;
 
+export type AlibabaLiveDelegation = {
+  type: "none";
+} | {
+  type: "client";
+} | {
+  type: "responses";
+  responses: {
+    /** Backend Responses model id, such as qwen4-max */
+    model: string;
+    instructions?: string;
+    tools?: Array<{
+      type: "function";
+      name: string;
+      description?: string;
+      parameters?: Record<string, unknown>;
+    } | {
+      type: string;
+    }>;
+  };
+};
+export declare const AlibabaLiveDelegationSchema: RequestSchema<AlibabaLiveDelegation>;
+
+export type AlibabaLiveEventId = string;
+export declare const AlibabaLiveEventIdSchema: RequestSchema<AlibabaLiveEventId>;
+
+export type AlibabaLiveFunctionTool = {
+  type: "function";
+  name: string;
+  description?: string;
+  parameters?: Record<string, unknown>;
+};
+export declare const AlibabaLiveFunctionToolSchema: RequestSchema<AlibabaLiveFunctionTool>;
+
+export type AlibabaLiveHistoryMessage = {
+  type: "message";
+  role: "user";
+  content: Array<{
+    type: "input_text";
+    text: string;
+  }>;
+} | {
+  type: "message";
+  role: "assistant";
+  content: Array<{
+    type: "output_text";
+    text: string;
+  }>;
+};
+export declare const AlibabaLiveHistoryMessageSchema: RequestSchema<AlibabaLiveHistoryMessage>;
+
+export type AlibabaLiveParams = {
+  /** Qwen-Audio-Live model id, sent as the socket's `model` query parameter. The `alpha` or `beta` version is `session.model` in session.update. */
+  model: "qwen-audio-4-live" | string;
+};
+export declare const AlibabaLiveParamsSchema: RequestSchema<AlibabaLiveParams>;
+
+export type AlibabaLiveSessionConfig = {
+  /** Version of qwen-audio-4-live; the default is beta */
+  model?: "beta" | "alpha";
+  instructions?: string;
+  modalities?: Array<"audio" | "text">;
+  /** A built-in voice (beta only: zhixia, the default, yunshu, xiaoman, wanfeng, qingyou, poxiao, maiya, wulong, xuesong, tinglan, xiyu, nanchuan) or a cloned voice id */
+  voice?: string;
+  input?: Array<{
+    type: "message";
+    role: "user";
+    content: Array<{
+      type: "input_text";
+      text: string;
+    }>;
+  } | {
+    type: "message";
+    role: "assistant";
+    content: Array<{
+      type: "output_text";
+      text: string;
+    }>;
+  }>;
+  wake_policy?: {
+    type?: "speech";
+    vad_threshold?: number;
+  };
+  /** Idle seconds before standby; requires wake_policy */
+  idle_timeout_s?: number;
+  input_audio_format?: "pcm";
+  output_audio_format?: "pcm";
+  tools?: Array<{
+    type: "function";
+    name: string;
+    description?: string;
+    parameters?: Record<string, unknown>;
+  }>;
+  delegation: {
+    type: "none";
+  } | {
+    type: "client";
+  } | {
+    type: "responses";
+    responses: {
+      /** Backend Responses model id, such as qwen4-max */
+      model: string;
+      instructions?: string;
+      tools?: Array<{
+        type: "function";
+        name: string;
+        description?: string;
+        parameters?: Record<string, unknown>;
+      } | {
+        type: string;
+      }>;
+    };
+  };
+  transport?: {
+    type?: "websocket" | "rtc" | "aoq";
+    /** Offer SDP, required for rtc */
+    sdp?: string;
+    aoq?: {
+      ws_audio?: boolean;
+    };
+  };
+};
+export declare const AlibabaLiveSessionConfigSchema: RequestSchema<AlibabaLiveSessionConfig>;
+
+export type AlibabaLiveSessionUpdateEvent = {
+  type: "session.update";
+  event_id: string;
+  session: {
+    /** Version of qwen-audio-4-live; the default is beta */
+    model?: "beta" | "alpha";
+    instructions?: string;
+    modalities?: Array<"audio" | "text">;
+    /** A built-in voice (beta only: zhixia, the default, yunshu, xiaoman, wanfeng, qingyou, poxiao, maiya, wulong, xuesong, tinglan, xiyu, nanchuan) or a cloned voice id */
+    voice?: string;
+    input?: Array<{
+      type: "message";
+      role: "user";
+      content: Array<{
+        type: "input_text";
+        text: string;
+      }>;
+    } | {
+      type: "message";
+      role: "assistant";
+      content: Array<{
+        type: "output_text";
+        text: string;
+      }>;
+    }>;
+    wake_policy?: {
+      type?: "speech";
+      vad_threshold?: number;
+    };
+    /** Idle seconds before standby; requires wake_policy */
+    idle_timeout_s?: number;
+    input_audio_format?: "pcm";
+    output_audio_format?: "pcm";
+    tools?: Array<{
+      type: "function";
+      name: string;
+      description?: string;
+      parameters?: Record<string, unknown>;
+    }>;
+    delegation: {
+      type: "none";
+    } | {
+      type: "client";
+    } | {
+      type: "responses";
+      responses: {
+        /** Backend Responses model id, such as qwen4-max */
+        model: string;
+        instructions?: string;
+        tools?: Array<{
+          type: "function";
+          name: string;
+          description?: string;
+          parameters?: Record<string, unknown>;
+        } | {
+          type: string;
+        }>;
+      };
+    };
+    transport?: {
+      type?: "websocket" | "rtc" | "aoq";
+      /** Offer SDP, required for rtc */
+      sdp?: string;
+      aoq?: {
+        ws_audio?: boolean;
+      };
+    };
+  };
+};
+export declare const AlibabaLiveSessionUpdateEventSchema: RequestSchema<AlibabaLiveSessionUpdateEvent>;
+
+export type AlibabaLiveTransport = {
+  type?: "websocket" | "rtc" | "aoq";
+  /** Offer SDP, required for rtc */
+  sdp?: string;
+  aoq?: {
+    ws_audio?: boolean;
+  };
+};
+export declare const AlibabaLiveTransportSchema: RequestSchema<AlibabaLiveTransport>;
+
+export type AlibabaLiveVoice = "zhixia" | "yunshu" | "xiaoman" | "wanfeng" | "qingyou" | "poxiao" | "maiya" | "wulong" | "xuesong" | "tinglan" | "xiyu" | "nanchuan";
+export declare const AlibabaLiveVoiceSchema: RequestSchema<AlibabaLiveVoice>;
+
 export type AlibabaMessage = {
   role: "system" | "user" | "assistant" | "tool";
   content: string | Array<{
@@ -1202,6 +1409,12 @@ export type AlibabaQwenAudioAsrWord = {
   speaker_id?: number | null;
 };
 export declare const AlibabaQwenAudioAsrWordSchema: RequestSchema<AlibabaQwenAudioAsrWord>;
+
+export type AlibabaQwenAudioLiveModelAlias = string;
+export declare const AlibabaQwenAudioLiveModelAliasSchema: RequestSchema<AlibabaQwenAudioLiveModelAlias>;
+
+export type AlibabaQwenAudioLiveModel = "qwen-audio-4-live" | string;
+export declare const AlibabaQwenAudioLiveModelSchema: RequestSchema<AlibabaQwenAudioLiveModel>;
 
 export type AlibabaQwenAudioRealtimeModelAlias = string;
 export declare const AlibabaQwenAudioRealtimeModelAliasSchema: RequestSchema<AlibabaQwenAudioRealtimeModelAlias>;

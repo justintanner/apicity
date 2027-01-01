@@ -8,7 +8,7 @@ use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::thread::{self, JoinHandle};
 
-use apicity::alibaba::Alibaba;
+use apicity::alibaba::{self, Alibaba};
 use apicity::elevenlabs::{self, ElevenLabs};
 use apicity::fal::{self, Fal};
 use apicity::fireworks::Fireworks;
@@ -169,6 +169,19 @@ fn a_client_opens_its_session_with_its_key_and_its_place() {
     );
 
     let server = Mirror::start();
+    let mut alibaba = Alibaba::new("key-1");
+    at(alibaba.client(), &server.at("http", "/compatible-mode/v1"));
+    let options = json!({ "params": { "model": "qwen-audio-4-live" } });
+    let connection = alibaba.ws().api_ws().v1().live(options).expect("a session");
+    let target = "/api-ws/v1/live?model=qwen-audio-4-live";
+    assert_speaks(
+        connection,
+        server,
+        target,
+        ("authorization", "Bearer key-1"),
+    );
+
+    let server = Mirror::start();
     let mut google = Google::new("key-1");
     at(google.client(), &server.at("http", ""));
     let service = google.ws().google().cloud().aiplatform().v1();
@@ -224,6 +237,19 @@ fn audio_goes_out_the_way_each_session_takes_it() {
     let connection = xai.ws().v1().stt(None).expect("a session");
     connection.send_audio(&[1, 0]).expect("an open connection");
     assert_eq!(next(&connection)["heard"], json!([1, 0]));
+    drop(connection);
+    server.stop();
+
+    let server = Mirror::start();
+    let mut alibaba = Alibaba::new("key-1");
+    at(alibaba.client(), &server.at("http", "/compatible-mode/v1"));
+    let options = json!({ "params": { "model": "qwen-audio-4-live" } });
+    let connection = alibaba.ws().api_ws().v1().live(options).expect("a session");
+    connection.send_audio(&[1, 0]).expect("an open connection");
+    assert_eq!(
+        next(&connection)["heard"],
+        json!({ "type": "session.input_audio.append", "audio": "AQA=" })
+    );
     drop(connection);
     server.stop();
 }
@@ -324,6 +350,19 @@ fn every_socket_has_an_address() {
         format!("wss://aiplatform.us.rep.googleapis.com{path}")
     );
     assert!(google::google_bidi_generate_content_url("US", None).is_err());
+    let live_host = "llm-xxxxxxxxxxxxxxxx.cn-beijing.maas.aliyuncs.com";
+    assert_eq!(
+        place(alibaba::alibaba_live_url(
+            json!({ "model": "qwen-audio-4-live" }),
+            Some(&format!("https://{live_host}/compatible-mode/v1"))
+        )),
+        format!("wss://{live_host}/api-ws/v1/live?model=qwen-audio-4-live")
+    );
+    assert!(alibaba::alibaba_live_url(
+        json!({ "model": "qwen-audio-4-live" }),
+        Some("https://dashscope.aliyuncs.com/compatible-mode/v1")
+    )
+    .is_err());
     let rate = elevenlabs::eleven_labs_speech_to_text_realtime_sample_rate;
     assert_eq!(
         [rate(Some("pcm_24000")), rate(Some("pcm")), rate(None)],

@@ -188,7 +188,7 @@
   {
    "path": "ws.apiWs.v1",
    "callable": false,
-   "children": 2
+   "children": 3
   },
   {
    "path": "ws.apiWs.v1.inference",
@@ -197,6 +197,11 @@
   },
   {
    "path": "ws.apiWs.v1.realtime",
+   "callable": true,
+   "children": 0
+  },
+  {
+   "path": "ws.apiWs.v1.live",
    "callable": true,
    "children": 0
   }
@@ -1623,6 +1628,34 @@
    "http": null,
    "transport": "websocket",
    "session": "alibaba-realtime"
+  },
+  {
+   "provider": "alibaba",
+   "dotPath": "apiWs.v1.live",
+   "method": "WS",
+   "fullUrl": "wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/live",
+   "docsUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live-websocket-access",
+   "pathParams": [],
+   "requestParams": [],
+   "paid": true,
+   "gated": true,
+   "gate": "cli",
+   "billing": "accrual",
+   "accessPath": "ws.apiWs.v1.live",
+   "callShape": {
+    "provider": "alibaba",
+    "method": "WS",
+    "dotPath": "apiWs.v1.live",
+    "positional": [],
+    "fields": [],
+    "injected": [],
+    "derived": [
+     "WorkspaceId"
+    ]
+   },
+   "http": null,
+   "transport": "websocket",
+   "session": "alibaba-live"
   }
  ],
  "functions": [

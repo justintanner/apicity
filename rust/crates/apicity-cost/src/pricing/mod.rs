@@ -206,6 +206,7 @@ pub struct PerUnitRow {
     pub provider: &'static str,
     pub key: &'static str,
     pub pricing: &'static PerUnitPricing,
+    scoped: Option<(&'static str, &'static str)>,
 }
 
 impl std::ops::Deref for PerUnitRow {
@@ -221,13 +222,40 @@ fn hints_object(hints: Option<&CostHints>) -> Option<&JsonObject> {
 }
 
 impl PerUnitRow {
+    /// A scoped per-unit row exported under `constant[key][scope]`.
+    pub(crate) fn scoped(
+        provider: &'static str,
+        constant: &'static str,
+        key: &'static str,
+        scope: &'static str,
+        pricing: &'static PerUnitPricing,
+    ) -> Self {
+        Self {
+            provider,
+            key,
+            pricing,
+            scoped: Some((constant, scope)),
+        }
+    }
+
     fn call(
         &self,
         slot: RowSlot,
         payload: &JsonObject,
         hints: Option<&CostHints>,
     ) -> Result<JsValue, CostError> {
-        script::call_row(self.provider, self.key, slot, payload, hints_object(hints))
+        match self.scoped {
+            Some((constant, scope)) => script::call_scoped_row(
+                self.provider,
+                constant,
+                self.key,
+                scope,
+                slot,
+                payload,
+                hints_object(hints),
+            ),
+            None => script::call_row(self.provider, self.key, slot, payload, hints_object(hints)),
+        }
     }
 
     /// `row.units(payload, hints)`: how many units the request bills, or
@@ -340,6 +368,7 @@ fn entry_of(
             provider,
             key,
             pricing: row,
+            scoped: None,
         }),
     }
 }

@@ -7,6 +7,10 @@ export {
   AlibabaFunAsrRealtimeRunTaskPayloadSchema,
   AlibabaInferenceContinueTaskRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaLiveParamsSchema,
+  AlibabaLiveSessionConfigSchema,
+  AlibabaLiveSessionUpdateEventSchema,
+  AlibabaLiveVoiceSchema,
   AlibabaQwenAsrMessageInputSchema,
   AlibabaQwenAsrMessageModelSchema,
   AlibabaQwenAsrMessageParametersSchema,
@@ -19,6 +23,7 @@ export {
   AlibabaQwenAudioAsrModelSchema,
   AlibabaQwenAudioAsrParametersSchema,
   AlibabaQwenAudioAsrRequestSchema,
+  AlibabaQwenAudioLiveModelSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -51,7 +56,7 @@ export const AlibabaError = ERRORS.AlibabaError;
 export function createAlibaba(options = {}) {
   const e = createClient(PROVIDER, options);
   const f7 = e(7, [], { plain: true });
-  const f11 = e(11, [], { stream: true, lazy: true });
+  const f12 = e(12, [], { stream: true, lazy: true });
   const f2 = e(2, [], { plain: true });
   const f0 = e(0, [], { plain: true });
   const f1 = e(1, [], { plain: true });
@@ -62,6 +67,7 @@ export function createAlibaba(options = {}) {
   const f6 = e(6, [], { plain: true });
   const f9 = e(9, [], { session: { session: "alibaba-inference", listener: "onEvent", audio: "bytes" } });
   const f10 = e(10, [], { session: { session: "alibaba-realtime", listener: "onEvent", audio: "event", tellsClose: true } });
+  const f11 = e(11, [], { session: { session: "alibaba-live", listener: "onEvent", audio: "event", tellsClose: true } });
   return {
     post: {
       compatibleMode: {
@@ -75,7 +81,7 @@ export function createAlibaba(options = {}) {
         compatibleMode: {
           v1: {
             chat: {
-              completions: f11,
+              completions: f12,
             },
           },
         },
@@ -122,6 +128,7 @@ export function createAlibaba(options = {}) {
         v1: {
           inference: f9,
           realtime: f10,
+          live: f11,
         },
       },
     },

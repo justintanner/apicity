@@ -637,6 +637,7 @@ export interface ModelSlugs {
     readonly "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus";
     readonly "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash";
     readonly "qwen-audio-3.0-realtime-plus": "qwenaudio3p0realtimeplus";
+    readonly "qwen-audio-4-live": "qwenaudio4live";
   };
   readonly "fireworks": {
     readonly "accounts/fireworks/models/ember-1": "fwember1";
@@ -1870,6 +1871,7 @@ export interface ModelNames {
     readonly "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus";
     readonly "qwen-audio-3.1-tts-flash": "Qwen-Audio-3.1-TTS-Flash";
     readonly "qwen-audio-3.0-realtime-plus": "Qwen Audio 3.0 Realtime Plus";
+    readonly "qwen-audio-4-live": "Qwen Audio 4 Live";
   };
   readonly "fireworks": {
     readonly "accounts/fireworks/models/ember-1": "Ember-1";

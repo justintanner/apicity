@@ -6,6 +6,7 @@
 const SESSIONS = {
   "alibaba apiWs.v1.inference": "alibaba-inference",
   "alibaba apiWs.v1.realtime": "alibaba-realtime",
+  "alibaba apiWs.v1.live": "alibaba-live",
   "elevenlabs v1.speechToText.realtime": "elevenlabs-stt",
   "fal microsoft.maiTranscribe2Streaming.realtime": "fal-transcribe",
   "fireworks inference.v1.audio.transcriptions.streaming":

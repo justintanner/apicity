@@ -17,8 +17,8 @@ use crate::error::CostError;
 use crate::js::{self, JsonObject};
 use crate::js_value::JsValue;
 use crate::pricing::{
-    is_object_prototype_key, required_constant, ModalityRates, ModelPricing, TokenPricing,
-    TokenRate,
+    is_object_prototype_key, required_constant, ModalityRates, ModelPricing, PerUnitPricing,
+    PerUnitRow, TokenPricing, TokenRate,
 };
 use crate::script;
 use crate::types::{CostHints, RateSource};
@@ -263,6 +263,78 @@ fn parse_scoped_media_rates() -> ScopedMediaRates {
 fn scoped_media_rates() -> &'static ScopedMediaRates {
     static RATES: OnceLock<ScopedMediaRates> = OnceLock::new();
     RATES.get_or_init(parse_scoped_media_rates)
+}
+
+/// The media rows Alibaba bundles for a scope other than the one a model's
+/// primary row quotes (`ALIBABA_SCOPED_MEDIA_ROWS`): model, then scope name.
+type ScopedMediaRows = IndexMap<String, IndexMap<String, PerUnitPricing>>;
+
+fn parse_scoped_media_rows() -> ScopedMediaRows {
+    let constant = required_constant("alibaba", "ALIBABA_SCOPED_MEDIA_ROWS");
+    let parsed: IndexMap<String, IndexMap<String, ModelPricing>> =
+        serde_json::from_value(constant.clone())
+            .unwrap_or_else(|error| panic!("ALIBABA_SCOPED_MEDIA_ROWS does not parse: {error}"));
+    parsed
+        .into_iter()
+        .map(|(model, scopes)| {
+            let rows: IndexMap<String, PerUnitPricing> = scopes
+                .into_iter()
+                .filter_map(|(scope, pricing)| match pricing {
+                    ModelPricing::PerUnit(row) => Some((scope, row)),
+                    ModelPricing::Tokens(_) => None,
+                })
+                .collect();
+            (model, rows)
+        })
+        .collect()
+}
+
+fn scoped_media_rows() -> &'static ScopedMediaRows {
+    static ROWS: OnceLock<ScopedMediaRows> = OnceLock::new();
+    ROWS.get_or_init(parse_scoped_media_rows)
+}
+
+/// How an Alibaba media model is priced in a deployment scope.
+#[derive(Debug, Clone, Copy)]
+pub enum AlibabaMediaEntry {
+    /// The model's primary row quotes this scope.
+    Default,
+    /// Another scope has a full per-unit row of its own.
+    Row(PerUnitRow),
+    /// Another scope overrides only the variant rate map.
+    Rates(&'static IndexMap<String, f64>),
+}
+
+/// The per-unit entry for an Alibaba media model in `scope`, matching
+/// `alibabaMediaEntry` in `deployment.ts`.
+pub fn alibaba_media_entry(
+    model: &str,
+    scope: AlibabaScope,
+) -> Result<Result<AlibabaMediaEntry, String>, CostError> {
+    if alibaba_media_scope(model)?.as_deref() == Some(scope.as_str()) {
+        return Ok(Ok(AlibabaMediaEntry::Default));
+    }
+    if let Some((_, model_key, scopes)) = scoped_media_rows().get_full(model) {
+        if let Some((_, scope_key, pricing)) = scopes.get_full(scope.as_str()) {
+            return Ok(Ok(AlibabaMediaEntry::Row(PerUnitRow::scoped(
+                "alibaba",
+                "ALIBABA_SCOPED_MEDIA_ROWS",
+                model_key.as_str(),
+                scope_key.as_str(),
+                pricing,
+            ))));
+        }
+    }
+    Ok(scoped_media_rates()
+        .get(model)
+        .and_then(|scopes| scopes.get(scope.as_str()))
+        .map(AlibabaMediaEntry::Rates)
+        .ok_or_else(|| {
+            format!(
+                "alibaba '{model}': no bundled media rate for scope '{}'",
+                scope.as_str()
+            )
+        }))
 }
 
 /// The per-unit rates for an Alibaba media model in `scope`: `Ok(None)` when

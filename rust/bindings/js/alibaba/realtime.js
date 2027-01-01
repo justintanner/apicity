@@ -23,3 +23,13 @@ const alibabaRealtime = {
 };
 export const connectAlibabaRealtime = connector(alibabaRealtime);
 export const alibabaRealtimeURL = locator(alibabaRealtime, ["params", "baseURL"]);
+
+const alibabaLive = {
+  provider: PROVIDER,
+  session: "alibaba-live",
+  listener: "onEvent",
+  audio: "event",
+  tellsClose: true,
+};
+export const connectAlibabaLive = connector(alibabaLive);
+export const alibabaLiveURL = locator(alibabaLive, ["params", "baseURL"]);

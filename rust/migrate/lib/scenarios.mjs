@@ -62,6 +62,18 @@ export const SESSIONS = {
     event: { type: "session.created", session: { id: "sess_1" } },
     audio: true,
   },
+  "alibaba-live": {
+    provider: "alibaba",
+    connect: "connectAlibabaLive",
+    listener: "onEvent",
+    options: {
+      apiKey: "key-1",
+      baseURL: "http://$PLACE/api/v1",
+      params: { model: "qwen-audio-4-live" },
+    },
+    event: { type: "session.created", session: { id: "sess_1" } },
+    audio: true,
+  },
   "google-bidi": {
     provider: "google",
     connect: "connectGoogleBidiGenerateContent",
@@ -598,6 +610,18 @@ function opened(kind) {
   ];
   if (options.model !== undefined) {
     more.push(["a call and a model", { ...options, callId: "call_1" }]);
+  }
+  if (kind === "alibaba-live") {
+    more.push(["no baseURL", without(options, "baseURL")]);
+    for (const host of [
+      "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "https://dashscope-intl.aliyuncs.com/api/v1",
+      "https://dashscope-us.aliyuncs.com",
+      "wss://dashscope.aliyuncs.com/api-ws/v1/live",
+      "https://DASHSCOPE.aliyuncs.com.",
+    ]) {
+      more.push([`shared host ${host}`, { ...options, baseURL: host }]);
+    }
   }
   if (kind === "google-bidi") {
     more.push(["a token", { ...options, oauthToken: "token-1" }]);

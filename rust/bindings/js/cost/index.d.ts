@@ -172,6 +172,7 @@ export interface CostHints {
   inputHeight?: number;
   durationSeconds?: number;
   inputDurationSeconds?: number;
+  standbySeconds?: number;
   inputResolution?: "480p" | "720p" | (string & {});
   aspectRatio?:
     | "21:9"

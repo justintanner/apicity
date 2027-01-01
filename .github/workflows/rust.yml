@@ -29,9 +29,45 @@ jobs:
       CARGO_PROFILE_RELEASE_LTO: "false"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
     steps:
-      - uses: actions/checkout@v7
+      - &checkout
+        uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - &oracle
+        name: Select the TypeScript oracle for the committed spec
+        id: oracle
+        shell: bash
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          # A PR checkout is a merge with its base as first parent. On a
+          # topic push include the whole branch, even after a fixup or merge.
+          base=HEAD^
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            target=main
+            if ! git cat-file -e origin/main:rust/spec 2>/dev/null; then
+              target=rust-rewrite
+            fi
+            if [[ "$GITHUB_REF" == "refs/heads/$target" ]]; then
+              base=$PUSH_BEFORE
+            else
+              base=$(git merge-base HEAD "origin/$target")
+            fi
+          fi
+
+          inputs=(rust/spec rust/bindings rust/migrate)
+          changed=$(git diff --name-only "$base" HEAD -- "${inputs[@]}")
+          if [[ -n "$changed" ]]; then
+            echo "follow=true" >> "$GITHUB_OUTPUT"
+          else
+            # Keep this Rust tree. Build the packages and replay the fixtures
+            # from the last follow on the base, including its lockfile.
+            oracle=$(git rev-list -1 --first-parent "$base" -- "${inputs[@]}")
+            echo "Using TypeScript and fixtures from $oracle"
+            git restore --source="$oracle" --worktree -- . ':(exclude)rust' ':(exclude).github'
+            echo "follow=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: pnpm/action-setup@v6
         with:
           run_install: false
@@ -48,6 +84,7 @@ jobs:
           pnpm run build
 
       - name: Regenerate the spec and reject drift
+        if: steps.oracle.outputs.follow == 'true'
         run: node rust/migrate/all.mjs --check
 
       - name: Build the Rust workspace and WebAssembly modules
@@ -107,9 +144,8 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           git config --global core.autocrlf false
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+      - *checkout
+      - *oracle
       - uses: pnpm/action-setup@v6
         with:
           run_install: false

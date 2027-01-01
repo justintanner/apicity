@@ -124,7 +124,8 @@ run by `pnpm run rust:follow`) with one row per Vitest file under
 tests, replayed, mapped, excused, and open. Hand-written excuses live under
 `rust/suite/reasons/<name>.tsv` (`file`, `test` or `*`, `code`, `sentence`)
 and Rust test maps under `rust/suite/maps/<name>.tsv` (`file`, `test` or `*`,
-`<path to .rs>::<fn name>`). Allowed codes (closed list): `zod-object`,
+`<path to .rs>::<fn name>`; for command-line tests,
+`rust/crates/apicity-cli/tests/cli/<name>.rs::<fn name>`). Allowed codes (closed list): `zod-object`,
 `typescript-export`, `typescript-internal`, `typescript-types`,
 `documented-difference`, `data`, `javascript-tool`, `live-provider`,
 `run-dependent`, and `open` (temporary, naming the child bead). A test whose
@@ -139,8 +140,8 @@ totals without failing.
 ### Oracle and bindings checks (require Node)
 
 ```bash
-APICITY_TEST_ROUND=1 APICITY_ORACLE=node cargo test --release -p apicity-cli \
-  --test grammar --test odd_requests       # other random calls than usual
+APICITY_ORACLE=node APICITY_TEST_ROUND=1 cargo test --release -p apicity-cli \
+  --test cli -- grammar:: odd_requests::   # other random calls than usual
 node bindings/js/test/vectors.test.mjs     # the same vectors in JavaScript
 ```
 
@@ -177,7 +178,7 @@ unshare -rn sh -c 'ip link set lo up && cargo test --release --offline -p apicit
 
 On Windows, `cargo test --release --workspace` runs every crate's unit tests,
 the `apicity-paygate` differential suite against Node, and the Windows CLI
-integration tests (`crates/apicity-cli/tests/windows.rs`); the Unix
+integration tests (`crates/apicity-cli/tests/cli/windows.rs`); the Unix
 differential tests require a POSIX pseudo-terminal and network jail.
 
 ## Generate it again

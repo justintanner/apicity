@@ -202,8 +202,38 @@ jobs:
           sudo unshare --net bash -euc '
             ip link set lo up
             exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
-          ' -- env "HOME=$HOME" "PATH=$PATH" \
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 \
             node rust/suite/capture.mjs --check
+
+  rust-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - *checkout
+      - *oracle
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Build the TypeScript packages used as the oracle
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Check packed client parity with only loopback
+        shell: bash
+        run: |
+          # Only namespace setup needs privilege. Run parity --check as the runner.
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 \
+            node rust/suite/parity.mjs --check
 
   rust-windows:
     runs-on: windows-2025

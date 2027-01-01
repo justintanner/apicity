@@ -105,10 +105,10 @@ release build without LTO, 0.9 for WebAssembly and under a second for code
 generation. Hand-written fixes took about 12 minutes and PR CI took 24.
 Allow extra time for the capture, oracle, ledger, and reproducibility checks.
 
-A PR that changes `rust/` or `.github/workflows/rust.yml` must pass all four
-Rust workflow jobs (`rust`, `rust-pure`, `rust-capture`, and `rust-windows`).
-Once Rust lands on `main`, Rust PRs target `main` and go through the normal
-merge gate.
+A PR that changes `rust/` or `.github/workflows/rust.yml` must pass all five
+Rust workflow jobs (`rust`, `rust-pure`, `rust-capture`, `rust-parity`, and
+`rust-windows`). Once Rust lands on `main`, Rust PRs target `main` and go
+through the normal merge gate.
 
 ### What stays JavaScript for good
 

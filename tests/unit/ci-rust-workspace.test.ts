@@ -49,9 +49,11 @@ const workspace = workflow("rust.yml");
 const { rust } = workspace.jobs;
 const rustPure = workspace.jobs["rust-pure"];
 const rustCapture = workspace.jobs["rust-capture"];
+const rustParity = workspace.jobs["rust-parity"];
 const commands = rust.steps.flatMap((step) => step.run ?? []);
 const pureCommands = rustPure.steps.flatMap((step) => step.run ?? []);
 const captureCommands = rustCapture.steps.flatMap((step) => step.run ?? []);
+const parityCommands = rustParity.steps.flatMap((step) => step.run ?? []);
 const oracle = rust.steps.find((step) => step.id === "oracle");
 const drift = "node rust/migrate/all.mjs --check";
 
@@ -67,10 +69,11 @@ describe("Rust workspace CI", () => {
     expect(ci.jobs).not.toHaveProperty("rust");
     expect(ci.jobs).not.toHaveProperty("rust-pure");
     expect(ci.jobs).not.toHaveProperty("rust-capture");
+    expect(ci.jobs).not.toHaveProperty("rust-parity");
     expect(ci.jobs).not.toHaveProperty("rust-windows");
   });
 
-  it("runs all four parallel jobs for Rust or workflow changes and any manual dispatch", () => {
+  it("runs all five parallel jobs for Rust or workflow changes and any manual dispatch", () => {
     const paths = ["rust/**", ".github/workflows/rust.yml"];
     expect(workspace.name).toBe("Rust");
     expect(workspace.on).toEqual({
@@ -81,6 +84,7 @@ describe("Rust workspace CI", () => {
     expect(Object.keys(workspace.jobs).sort()).toEqual([
       "rust",
       "rust-capture",
+      "rust-parity",
       "rust-pure",
       "rust-windows",
     ]);
@@ -273,6 +277,30 @@ describe("Rust workspace CI", () => {
     );
     expect(runStep).toMatch(
       /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/capture\.mjs --check/
+    );
+  });
+
+  it("checks packed client parity in its own job with only loopback", () => {
+    expect(rustParity["runs-on"]).toMatch(/^ubuntu-/);
+    for (const step of rustParity.steps) {
+      if (step.run) execFileSync("bash", ["-n"], { input: step.run });
+    }
+    const script = parityCommands.join("\n");
+    let offset = 0;
+    for (const command of [
+      "pnpm install --frozen-lockfile",
+      "pnpm run build",
+      "node rust/suite/parity.mjs --check",
+    ]) {
+      const position = script.indexOf(command, offset);
+      expect(position, command).toBeGreaterThanOrEqual(offset);
+      offset = position + command.length;
+    }
+    const runStep = parityCommands.find((step) =>
+      step.includes("node rust/suite/parity.mjs --check")
+    );
+    expect(runStep).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/parity\.mjs --check/
     );
   });
 

@@ -1,13 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createFal } from "@apicity/fal";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import {
+  setupPollyByStoredBody,
+  teardownPolly,
+  type PollyContext,
+} from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 describe("fal MiniMax H3 Max Turbo reference-to-video", () => {
   let ctx: PollyContext;
   beforeEach(() => {
-    ctx = setupPolly("fal/minimax-h3-max-turbo-reference-to-video");
+    ctx = setupPollyByStoredBody("fal/minimax-h3-max-turbo-reference-to-video");
   });
   afterEach(async () => {
     await teardownPolly(ctx);

@@ -335,11 +335,11 @@ is a new still (`tests/fixtures/stills/README.md`).
 `tests/fixtures/legacy/` holds the retired man, charsheet, beach and studio
 images only for recordings whose replay matches on them; do not use it for new
 tests, and move a test to a street scene whenever you re-record it. The cat
-is on its way out (operator, 2026-12-27): a test that read a cat picture or
-clip asks `tests/retired-input-helpers.ts` for it, which replays and refuses
-to be recorded, and no new test may ask. Three cat files stay on disk only
-until the tests whose recordings are keyed to their bytes are recorded again
-(`tests/fixtures/legacy/README.md`); the rest are deleted.
+is gone (operator, 2026-12-27): a test that read a cat picture or clip asks
+`tests/retired-input-helpers.ts` for it and gets a blank stand-in of the same
+length, which replays and refuses to be recorded. No new test may ask, and
+only a test that asks may use `setupPollyByStoredBody`
+(`tests/fixtures/legacy/README.md`).
 
 **Thai TikTok footage for video inputs (operator, 2026-12-25).** Every new
 recording that feeds a video into a generation — video-to-video, a video edit,
@@ -440,7 +440,7 @@ discarding the marker and sending it again. A partial recording makes
 `recordingExists()` return false, blocks `dev:rerecord`, and fails recording
 lint. Poll loops can use `lastExchangeWasLive(name)` to wait after live calls.
 
-Recordings are committed alongside source code and included in PRs. CI no longer generates a harness report or screenshots on PRs; instead, on every push (any branch) the `endpoint-telegram` job sends one Telegram message per changed recording. To inspect recording diffs locally, use the harness viewer (`pnpm run harness`, `pnpm run harness:report`, `pnpm run harness:telegram -- --dry-run`).
+Recordings are committed alongside source code and included in PRs. CI no longer generates a harness report or screenshots on PRs; instead, on every push (any branch) the `endpoint-telegram` job sends one Telegram message per changed recording; one whose entry keys or request bodies were only rewritten in place holds nothing new and sends none. To inspect recording diffs locally, use the harness viewer (`pnpm run harness`, `pnpm run harness:report`, `pnpm run harness:telegram -- --dry-run`).
 
 **Secrets management:**
 
@@ -621,7 +621,8 @@ stay in sync. `pnpm run lint` includes `gen:shared:check` and fails on drift.
   runtimes.
 - **endpoint-telegram** (every push, any branch) — diffs recordings since the previous push
   and sends one Telegram message per changed recording (full headers, payloads,
-  response, inline media). Skips cleanly when nothing changed.
+  response, inline media). Skips cleanly when nothing changed, and leaves out a
+  recording whose answers and their times are the ones the base already had.
 
 The harness report/screenshot is no longer run in CI — it is a local-only tool
 (`pnpm run harness`, `harness:report`, `harness:screenshot`).

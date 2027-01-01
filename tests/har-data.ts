@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { scrubEntry } from "../packages/provider/har/src/index.js";
 
 export interface HarPostDataParam {
@@ -396,6 +396,38 @@ export function getChangedRecordingsByCommit(
 export function getBaseBranch(): string {
   const base = process.env.GITHUB_BASE_REF;
   return base ? `origin/${base}` : "origin/main";
+}
+
+function exchangesOf(har: string): string {
+  const entries: { startedDateTime?: string; response?: unknown }[] =
+    JSON.parse(har).log?.entries ?? [];
+  return JSON.stringify(
+    entries.map(({ startedDateTime, response }) => [startedDateTime, response])
+  );
+}
+
+/**
+ * The changed recordings that hold an exchange the base does not. A recording
+ * whose entry keys or request bodies were only rewritten in place has every
+ * old answer with its old time, so there is nothing new to announce (ac-vldugz
+ * re-keyed 53 recordings at once).
+ */
+export function getNewlyRecorded(baseBranch: string): ChangedRecording[] {
+  const changed = getChangedRecordings(baseBranch);
+  if (changed.length === 0) return changed;
+  const base = execFileSync("git", ["merge-base", baseBranch, "HEAD"], {
+    encoding: "utf-8",
+  }).trim();
+  return changed.filter(({ changeType, filePath }) => {
+    if (changeType === "new") return true;
+    const before = execFileSync("git", ["show", `${base}:${filePath}`], {
+      encoding: "utf-8",
+      maxBuffer: 1024 ** 3,
+    });
+    return (
+      exchangesOf(before) !== exchangesOf(fs.readFileSync(filePath, "utf-8"))
+    );
+  });
 }
 
 export function getChangedRecordings(baseBranch: string): ChangedRecording[] {

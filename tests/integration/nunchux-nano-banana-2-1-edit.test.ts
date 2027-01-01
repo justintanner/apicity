@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createNunchux } from "@apicity/nunchux";
-import { setupPolly, teardownPolly } from "../harness";
+import { setupPollyByStoredBody, teardownPolly } from "../harness";
 import { retiredInputPath } from "../retired-input-helpers";
 
 // Read from disk so the replayed request body matches the recorded one.
@@ -11,7 +11,7 @@ const CAT = readFileSync(retiredInputPath("legacy/2026-12/cat1.jpg")).toString(
 
 describe("Nunchux Nano Banana 2.1 edit", () => {
   it("edits the cat photo into a 1K JPEG", async () => {
-    const ctx = setupPolly("nunchux/nano-banana-2-1-edit");
+    const ctx = setupPollyByStoredBody("nunchux/nano-banana-2-1-edit");
     try {
       const client = createNunchux({
         apiKey: process.env.NUNCHUX_API_KEY ?? "test-key",

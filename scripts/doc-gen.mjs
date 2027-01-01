@@ -7179,7 +7179,7 @@ function renderFireworksExample() {
 // Mined from tests/recordings/free_2578706139/{catbox,gofile,uguu,filebin,
 // litterbox}-upload-image_*/recording.har — every URL, byte count, hash, and
 // id below is a verbatim slice of what these hosts returned for the
-// 83,558-byte tests/fixtures/legacy/cat1.jpg. The same calls replay
+// 83,558-byte cat1.jpg of the day, since deleted. The same calls replay
 // end-to-end from
 // tests/integration/free-{catbox,gofile,uguu,filebin,litterbox}.test.ts.
 function renderFreeExample() {

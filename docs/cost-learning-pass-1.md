@@ -417,6 +417,19 @@ micros, half of 349200.
 | -------- | -------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | machgen  | `Kling-v4.5-preview` | NO-ACTION | Old capture (12-23), billed 147000 micros ($0.147) at 0.049/s before the public pricebook moved Kling-v4.5-preview to 66000 / 246000 micros/s ($0.066 / $0.246) with a 15% Generation Credit. The pricebook today prints the table's gross rate |
 
+- **MachGen's second MiniMax H3 Turbo promotion ended on 2027-01-01.** The public
+  pricebook, re-read at 08:06Z, has no discount on the four `MiniMax-H3-MultiMax`
+  rows (the API's `MiniMax-H3-Turbo`), so `ac-2atk8i` moved the table from 0.015 to
+  the 0.02 USD/s list rate. The dated rows are in
+  `tests/fixtures/machgen-evidence/machgen-turbo-pricebook-2027-01-01.json`. Seven
+  recordings billed a promotion, and those bills were right on their day. These rows
+  replace the Turbo row in the first verdict table:
+
+| Provider | Model              | Verdict   | Why                                                                                                                                   |
+| -------- | ------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| machgen  | `MiniMax-H3-Turbo` | NO-ACTION | Promotion: billed 0.01/s on 2026-10-25, 50% off. The pricebook today is the 0.02/s list, the table's rate                             |
+| machgen  | `MiniMax-H3-Turbo` | NO-ACTION | Promotion: billed 0.015/s in November 2026, 25% off until 2027-01-01T07:59Z. The pricebook today is the 0.02/s list, the table's rate |
+
 ## What keeps this honest
 
 `tests/unit/cost-recording-accuracy.test.ts` holds every committed call with a stated

@@ -16,8 +16,8 @@ import {
 // machgen replay test asserts its recorded billing receipt equals the estimate
 // from that day. Seedance 2.5 and Seedance 2.0 were re-read on 2026-10-29
 // from the public pricebook (the JSON the pricing page renders), and
-// MiniMax-H3-Turbo on 2026-11-01 (machgen-turbo-pricebook-2026-11-01.json),
-// when its first promotion ended; each carries its later source. The
+// MiniMax-H3-Turbo on 2027-01-01 (machgen-turbo-pricebook-2027-01-01.json),
+// when its second promotion ended; each carries its later source. The
 // 2026-10-25 fixture stays the historical snapshot.
 const source = { url: "https://www.machgen.ai/pricing", asOf: "2026-10-25" };
 const pricebookSource = {
@@ -833,20 +833,20 @@ export const machgen: Record<string, ModelPricing> = {
     ],
   }),
   "Vidu-Q3-Pro": flat({ "540": 0.053, "720": 0.118, "1080": 0.142 }),
-  // Promotional rate until 2027-01-01T07:59Z (the pricebook's
-  // discount_ends_at). Re-read 2026-11-19: the public rows are
-  // MiniMax-H3-MultiMax, list 0.02 USD/s, 25% off (0.015), credit 0,
-  // uses_adapter null, 480 and 768 only, with and without input video.
-  // MachGen billed 0.01 USD/s until 2026-11-01T06:59Z.
+  // List rate. Re-read 2027-01-01: the public rows are MiniMax-H3-MultiMax,
+  // 0.02 USD/s with no discount, credit 0, uses_adapter null, 480 and 768
+  // only, with and without input video. Two promotions came before it: MachGen
+  // billed 0.01 USD/s until 2026-11-01T06:59Z and 0.015 until
+  // 2027-01-01T07:59Z.
   "MiniMax-H3-Turbo": flat(
     {
-      "no-video|480": 0.015,
-      "no-video|768": 0.015,
-      "video|480": 0.015,
-      "video|768": 0.015,
+      "no-video|480": 0.02,
+      "no-video|768": 0.02,
+      "video|480": 0.02,
+      "video|768": 0.02,
     },
     [videoInput, height],
-    { ...pricebookSource, asOf: "2026-11-19" }
+    { ...pricebookSource, asOf: "2027-01-01" }
   ),
   "Seedance-2.0-Fast": flat(
     {

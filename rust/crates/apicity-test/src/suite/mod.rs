@@ -86,6 +86,21 @@ fn dictionary(root: &Path, dir: &Path) -> Result<Calls, String> {
 }
 
 impl File {
+    // Match actual calls, including setup in files named for another area.
+    // Always replay a matching file from the beginning to preserve handles.
+    fn uses(&self, calls: &Calls, modules: &[String]) -> bool {
+        modules.is_empty()
+            || self.runs.iter().any(|(_, ids)| {
+                ids.iter().any(|id| {
+                    // Replay missing ids so a corrupt capture still fails.
+                    calls
+                        .by_id
+                        .get(id)
+                        .is_none_or(|call| modules.contains(&call.module))
+                })
+            })
+    }
+
     fn replay(&self, calls: &Calls) -> Tally {
         let mut tally = Tally::default();
         let mut counts = vec![0; self.tests.len()];
@@ -146,13 +161,17 @@ impl File {
     }
 }
 
-pub fn run(root: &Path, providers: &[String]) -> Result<(Tally, usize), String> {
+pub fn run(
+    root: &Path,
+    providers: &[String],
+    modules: &[String],
+) -> Result<(Tally, usize), String> {
     let dir = root.join("spec/suite");
     let calls = dictionary(root, &dir)?;
     let mut files = Vec::new();
     lines(&dir.join("index.jsonl.gz"), |line| {
         let file: File = serde_json::from_str(line).map_err(|e| e.to_string())?;
-        if providers.is_empty() || providers.contains(&file.area) {
+        if (providers.is_empty() || providers.contains(&file.area)) && file.uses(&calls, modules) {
             files.push(file);
         }
         Ok(())
@@ -235,6 +254,20 @@ mod tests {
         assert_eq!(file.replay(&missing).failed, 1);
         file.runs[0].1.pop();
         assert_eq!(file.replay(&correct).failed, 1);
+    }
+
+    #[test]
+    fn selects_whole_files_by_module_including_setup_calls() {
+        let mut file = case();
+        file.area = "shared".into();
+        let calls = calls("");
+        assert!(file.uses(&calls, &[]));
+        assert!(file.uses(&calls, &["cost".into()]));
+        assert!(!file.uses(&calls, &["har".into()]));
+        file.runs[0].0 = None;
+        assert!(file.uses(&calls, &["har".into(), "cost".into()]));
+        file.runs[0].1.push("missing".into());
+        assert!(file.uses(&calls, &["har".into()]));
     }
 
     #[test]

@@ -120,7 +120,16 @@ The Linux `rust` job builds the workspace with the release panic strategy
 Windows jobs use `panic=unwind` for both the programs and their tests so
 they can share compiled dependencies. The Node-free build selects the test
 targets and `apicity-test`. Cargo also builds the two command lines for their
-integration tests.
+integration tests. Since PR #1331 no job tests `panic=abort` on Windows.
+Any job that ships a Windows program must build and test that profile.
+
+The three Cargo jobs restore the registry and compiled dependencies by
+runner image and architecture, Rust version, release flags, lockfile,
+workspace manifest and WebAssembly build script. Only a successful push
+job on main can save a miss. It first removes workspace outputs for both
+targets so the next run always builds the checked-out sources. Other refs
+only restore. GitHub also scopes caches by ref, so main cannot read a
+branch or pull request cache. Publishing uses no cache.
 
 ### Node-free run and the ledger
 
@@ -149,6 +158,25 @@ prints the method and the address, or `APICITY_HAR_CAPTURE=all`, which records
 the headers and the body too; the sweeps over every endpoint add the second
 themselves. A case that is about the refusal goes into the short list in
 `crates/apicity-cli/tests/common/blank.rs`, with its reason.
+
+For a warm edit to one crate, run `bash rust/suite/pure.sh -p apicity-cost`
+from the repository root with the same prerequisites. Substitute the Cargo
+package name you changed. Use the same profile settings for the initial
+build and each iteration. CI sets `CARGO_PROFILE_RELEASE_LTO=false`,
+`CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16` and
+`CARGO_PROFILE_RELEASE_PANIC=unwind` for this job.
+
+This runs the crate's tests, rebuilds the replay program and checks the
+ledger. It uses `cargo tree --invert` to find which of the three modules
+depend on the crate. For example, `apicity-test suite --module cost`
+selects whole Vitest files by captured calls, including setup calls,
+regardless of the file's name. Multiple `--module` flags select their
+union. If there is no matching module, the script replays every file.
+
+On a warm Linux runner (run 53259798335), a one-file edit in `apicity-cost`
+took 33.6 s including 3.9 s to replay 369 files. After a second edit,
+`bash rust/suite/pure.sh` took 146.9 s, including 131.7 s for Cargo and
+15.2 s for `apicity-test all`. Use the full command for verification.
 
 `rust/suite/ledger.tsv` is generated (`./target/release/apicity-test ledger --write`,
 run by `pnpm run rust:follow`) with one row per Vitest file under

@@ -4,6 +4,7 @@
 # Usage (from rust/ or the repository root, with `node` absent from PATH and
 # the pinned Rust toolchain's own bin/ on PATH, after `cargo fetch --locked`):
 #   bash rust/suite/pure.sh
+#   bash rust/suite/pure.sh -p apicity-cost   # warm iteration on one crate
 #
 # Fails immediately if `node` can be started or if cargo is a mise shim.
 set -euo pipefail
@@ -101,7 +102,7 @@ if [[ "$OS" == "Linux" ]]; then
       exec unshare -rn bash -euc 'ip link set lo up; exec "$@"' -- bash "$SCRIPT_PATH" "$@"
     elif sudo -n true 2>/dev/null; then
       env_args=("HOME=${HOME:-}" "PATH=$PATH")
-      for var in CARGO_HOME RUSTUP_HOME CARGO_BUILD_JOBS CARGO_PROFILE_RELEASE_LTO CARGO_PROFILE_RELEASE_CODEGEN_UNITS TMPDIR LANG; do
+      for var in CARGO_HOME RUSTUP_HOME CARGO_BUILD_JOBS CARGO_PROFILE_RELEASE_LTO CARGO_PROFILE_RELEASE_CODEGEN_UNITS CARGO_PROFILE_RELEASE_PANIC TMPDIR LANG; do
         if [[ -n "${!var:-}" ]]; then
           env_args+=("$var=${!var}")
         fi
@@ -133,36 +134,62 @@ cd "$RUST_DIR"
 
 total_start="$(now_ms)"
 
+run_jailed() {
+  if [[ "$OS" == "Darwin" ]]; then
+    "$SANDBOX_EXEC" -p "$JAIL_PROFILE" "$@"
+  else
+    "$@"
+  fi
+}
+
+packages=(--workspace)
+replay=(all)
+if (( $# )); then
+  if [[ $# != 2 || "$1" != -p || -z "$2" ]]; then
+    echo "usage: pure.sh [-p crate]" >&2
+    exit 2
+  fi
+  packages=(-p "$2")
+  replay=(suite)
+  # Follow normal dependency edges to the modules used by the native
+  # replay. With no module (e.g. the runner itself), replay every file.
+  consumers="$(run_jailed cargo tree --locked --offline --workspace --edges normal --prefix none --invert "$2")"
+  while read -r name _; do
+    case "$name" in
+      apicity-wasm) replay+=(--module core) ;;
+      apicity-cost-wasm) replay+=(--module cost) ;;
+      apicity-har-wasm) replay+=(--module har) ;;
+    esac
+  done <<< "$consumers"
+fi
+
 step1_start="$(now_ms)"
 if [[ "$OS" == "Darwin" ]]; then
   # macOS sandbox-exec cannot nest, and apicity-cli's integration tests apply
   # sandbox-exec to every CLI child themselves (common/mod.rs).
-  "$SANDBOX_EXEC" -p "$JAIL_PROFILE" cargo test --release --workspace --exclude apicity-cli --locked --offline
-  "$SANDBOX_EXEC" -p "$JAIL_PROFILE" cargo test --release -p apicity-cli --lib --bins --locked --offline
-  cargo test --release -p apicity-cli --tests --locked --offline
-  "$SANDBOX_EXEC" -p "$JAIL_PROFILE" cargo build --release --bin apicity-test --locked --offline
+  if (( ! $# )); then
+    run_jailed cargo test --release --workspace --exclude apicity-cli --locked --offline
+  elif [[ "$2" != apicity-cli ]]; then
+    run_jailed cargo test --release "${packages[@]}" --locked --offline
+  fi
+  if [[ "${2:-apicity-cli}" == apicity-cli ]]; then
+    run_jailed cargo test --release -p apicity-cli --bins --locked --offline
+    cargo test --release -p apicity-cli --tests --locked --offline
+  fi
 else
-  cargo test --release --workspace --locked --offline
-  cargo build --release --bin apicity-test --locked --offline
+  cargo test --release "${packages[@]}" --locked --offline
 fi
+run_jailed cargo build --release --bin apicity-test --locked --offline
 step1_ms=$(( $(now_ms) - step1_start ))
-echo "pure.sh: cargo test --release --workspace --locked --offline: $(format_secs "$step1_ms") s"
+echo "pure.sh: cargo test --release ${packages[*]} --locked --offline: $(format_secs "$step1_ms") s"
 
 step2_start="$(now_ms)"
-if [[ "$OS" == "Darwin" ]]; then
-  "$SANDBOX_EXEC" -p "$JAIL_PROFILE" ./target/release/apicity-test all
-else
-  ./target/release/apicity-test all
-fi
+run_jailed ./target/release/apicity-test "${replay[@]}"
 step2_ms=$(( $(now_ms) - step2_start ))
-echo "pure.sh: ./target/release/apicity-test all: $(format_secs "$step2_ms") s"
+echo "pure.sh: ./target/release/apicity-test ${replay[*]}: $(format_secs "$step2_ms") s"
 
 step3_start="$(now_ms)"
-if [[ "$OS" == "Darwin" ]]; then
-  "$SANDBOX_EXEC" -p "$JAIL_PROFILE" ./target/release/apicity-test ledger --check
-else
-  ./target/release/apicity-test ledger --check
-fi
+run_jailed ./target/release/apicity-test ledger --check
 step3_ms=$(( $(now_ms) - step3_start ))
 echo "pure.sh: ./target/release/apicity-test ledger --check: $(format_secs "$step3_ms") s"
 

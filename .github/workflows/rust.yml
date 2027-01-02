@@ -1,10 +1,11 @@
 name: Rust
 
-# Keep CI unconditional for the release and merge gates. The merge gate
-# also waits for every check on the commit, including every job here.
+# A PR (including a draft) checks its entire diff on each update. A push
+# path filter alone would miss a non-Rust fixup on a Rust PR. Check the
+# integration branches again after landing. CI runs on every branch push.
 on:
   push:
-    branches: "**"
+    branches: [main, stable]
     paths:
       - "rust/**"
       - ".github/workflows/rust.yml"
@@ -124,6 +125,9 @@ jobs:
       # Avoid fat LTO on every test binary on the shared runner.
       CARGO_PROFILE_RELEASE_LTO: "false"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      # Tests require unwind. Share their dependencies with the programs
+      # they start. The rust job still builds the panic=abort workspace.
+      CARGO_PROFILE_RELEASE_PANIC: "unwind"
     steps:
       - *checkout
       - *oracle
@@ -149,11 +153,9 @@ jobs:
             echo "node must not be on PATH" >&2
             exit 1
           fi
-          start=$(date +%s)
-          cargo build --manifest-path rust/Cargo.toml --release --workspace --locked --offline
-          cargo test --manifest-path rust/Cargo.toml --release --workspace --locked --offline --no-run
-          end=$(date +%s)
-          echo "rust-pure cold build: $((end - start)) s"
+          # Integration tests bring in apicity and apicity-paygate. The
+          # replay and ledger also need the standalone apicity-test.
+          cargo build --manifest-path rust/Cargo.toml --release --workspace --tests --bin apicity-test --locked --offline --timings
 
       - name: Run the Node-free Rust suite with only loopback
         shell: bash
@@ -175,6 +177,7 @@ jobs:
             "CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS" \
             "CARGO_PROFILE_RELEASE_LTO=$CARGO_PROFILE_RELEASE_LTO" \
             "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$CARGO_PROFILE_RELEASE_CODEGEN_UNITS" \
+            "CARGO_PROFILE_RELEASE_PANIC=$CARGO_PROFILE_RELEASE_PANIC" \
             bash rust/suite/pure.sh
 
   rust-capture:
@@ -263,6 +266,8 @@ jobs:
       # Avoid fat LTO on every test binary on the shared runner.
       CARGO_PROFILE_RELEASE_LTO: "false"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      # Build every Windows target and its tests with shared dependencies.
+      CARGO_PROFILE_RELEASE_PANIC: "unwind"
     steps:
       - name: Keep LF line endings in checked-out specs and recordings
         shell: pwsh

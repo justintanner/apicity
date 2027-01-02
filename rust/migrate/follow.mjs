@@ -87,6 +87,7 @@ const BINDINGS_SPEC_INPUTS = Object.freeze([
   ...WASM_MODULES,
   "rust/spec/providers/**",
   "rust/spec/schemas/**",
+  "rust/spec/schema-types/**",
   "rust/spec/surface/**",
   "rust/spec/answers/**",
 ]);

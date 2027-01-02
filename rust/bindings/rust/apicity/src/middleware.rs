@@ -165,6 +165,7 @@ struct Turns {
     queue: VecDeque<Waiter>,
     next_ticket: u64,
     epoch: u64,
+    signal_epoch: u64,
     is_disposed: bool,
 }
 
@@ -177,6 +178,7 @@ impl Default for Turns {
             queue: VecDeque::new(),
             next_ticket: 0,
             epoch: 1,
+            signal_epoch: 0,
             is_disposed: false,
         }
     }
@@ -225,6 +227,11 @@ impl Turns {
     fn all_settled(&self) -> bool {
         self.queue.iter().all(|w| w.seen_epoch == self.epoch)
     }
+
+    fn bump_signal(&mut self) {
+        self.epoch += 1;
+        self.signal_epoch += 1;
+    }
 }
 
 /// A limit that calls share, from any number of threads. They get their turn
@@ -245,7 +252,7 @@ impl Drop for Turn<'_> {
     fn drop(&mut self) {
         let mut turns = self.0.turns();
         turns.active -= 1;
-        turns.epoch += 1;
+        turns.bump_signal();
         self.0.changed.notify_all();
         if turns.all_settled() {
             self.0.settled.notify_all();
@@ -337,7 +344,7 @@ impl RateLimiter {
     pub fn dispose(&self) {
         let mut turns = self.turns();
         turns.is_disposed = true;
-        turns.epoch += 1;
+        turns.bump_signal();
         self.changed.notify_all();
         if turns.all_settled() {
             self.settled.notify_all();
@@ -380,7 +387,7 @@ impl RateLimiter {
                 && !turns.is_disposed
             {
                 turns.start(ticket, now);
-                turns.epoch += 1;
+                turns.bump_signal();
                 // There may be room for the next one as well.
                 self.changed.notify_all();
                 if turns.all_settled() {
@@ -390,33 +397,47 @@ impl RateLimiter {
             }
             if let Some(refusal) = refusal {
                 turns.leave(ticket);
-                turns.epoch += 1;
+                turns.bump_signal();
                 self.changed.notify_all();
                 if turns.all_settled() {
                     self.settled.notify_all();
                 }
                 return Err(refusal);
             }
-            if turns.mark_seen(ticket) {
-                self.settled.notify_all();
-            }
+            let oldest = turns
+                .started
+                .front()
+                .and_then(|start| start.checked_add(MINUTE));
+            let until = [deadline, oldest].into_iter().flatten().min();
+            let pause = until.map_or(MINUTE, |until| until.saturating_sub(now));
             turns = match self.clock {
                 Clock::System(_) => {
-                    let oldest = turns
-                        .started
-                        .front()
-                        .and_then(|start| start.checked_add(MINUTE));
-                    let until = [deadline, oldest].into_iter().flatten().min();
-                    let pause = until.map_or(MINUTE, |until| until.saturating_sub(now));
+                    if turns.mark_seen(ticket) {
+                        self.settled.notify_all();
+                    }
                     self.changed
                         .wait_timeout(turns, pause)
                         .unwrap_or_else(PoisonError::into_inner)
                         .0
                 }
-                Clock::Manual => self
-                    .changed
-                    .wait(turns)
-                    .unwrap_or_else(PoisonError::into_inner),
+                Clock::Manual => {
+                    let wake_at = now.checked_add(pause);
+                    let start_signal = turns.signal_epoch;
+                    loop {
+                        if turns.mark_seen(ticket) {
+                            self.settled.notify_all();
+                        }
+                        turns = self
+                            .changed
+                            .wait(turns)
+                            .unwrap_or_else(PoisonError::into_inner);
+                        let timed_out = wake_at.is_some_and(|at| turns.now >= at);
+                        if turns.signal_epoch != start_signal || timed_out {
+                            break;
+                        }
+                    }
+                    turns
+                }
             };
         }
     }

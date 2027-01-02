@@ -157,6 +157,7 @@ fn queued_calls_drain_one_by_one_as_the_minute_slides() {
 
         // First window slide (t = 60,000ms): exactly one waiting call (p2) drains.
         limiter.advance_clock(Duration::from_millis(1));
+        assert_eq!(limiter.queued(), 1);
         assert_eq!(
             recv_ready(&done2_rx, "second call").expect("second ok"),
             "ok"

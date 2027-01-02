@@ -1,0 +1,76 @@
+name: A1 verification
+on:
+  push:
+    branches: [work/ac-rv93i6-measure]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CARGO_BUILD_JOBS: "3"
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_PROFILE_RELEASE_PANIC: "unwind"
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          ref: "a602795a2173f45f19935aa7d85529335ca9f8b5"
+          fetch-depth: 0
+          persist-credentials: false
+      - &pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - &node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+          package-manager-cache: false
+      - &install
+        name: Install from the lockfile
+        run: |
+          test "$(git rev-parse HEAD)" = "a602795a2173f45f19935aa7d85529335ca9f8b5"
+          pnpm install --frozen-lockfile
+      - name: Build the reference packages
+        run: pnpm run build
+      - name: Capture the suite on loopback
+        run: |
+          time sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 node rust/suite/capture.mjs
+          git diff --exit-code -- rust/spec ':(exclude)rust/spec/suite/index.jsonl.gz'
+      - name: Generate the ledger and compare test names
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          cargo build --manifest-path rust/Cargo.toml --release --locked --bin apicity-test
+          time ./rust/target/release/apicity-test ledger --write
+          ./rust/target/release/apicity-test ledger --check
+          git show HEAD:rust/spec/suite/index.jsonl.gz | gzip -cd | jq -c 'del(.sha256)' > "$RUNNER_TEMP/old"
+          gzip -cd rust/spec/suite/index.jsonl.gz | jq -c 'del(.sha256)' > "$RUNNER_TEMP/new"
+          cmp "$RUNNER_TEMP/old" "$RUNNER_TEMP/new"
+          sha256sum rust/spec/suite/index.jsonl.gz rust/suite/ledger.tsv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: capture-ledger
+          path: |
+            rust/spec/suite
+            rust/suite/ledger.tsv
+          retention-days: 1
+          if-no-files-found: error
+  ci-local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - name: Run the full repository gate in replay mode
+        run: |
+          test "${POLLY_MODE:-replay}" = replay
+          time pnpm run ci:local

@@ -1,9 +1,10 @@
 name: CI
 
+# Test the pushed head once, including pushes before a PR and to drafts.
+# Delivery requires that head to contain current main. Telegram and the
+# post-merge check both need the push event.
 on:
   push:
-    branches: "**"
-  pull_request:
     branches: "**"
 
 # Off main, a new push to a ref cancels that ref's stale run. On main, every
@@ -34,8 +35,8 @@ jobs:
 
       # The release-notes regression test renders v0.8.3..v0.8.4 from real
       # history. Fetch just those two tags instead of putting `fetch-depth: 0`
-      # on this job: the pack is ~939 MiB and this job runs on every push and
-      # PR, while the fetch below moves 187 objects / ~22 KiB.
+      # on this job: the pack is ~939 MiB and this job runs on every push,
+      # while the fetch below moves 187 objects / ~22 KiB.
       #
       # depth=6, not 1: measured in a shallow clone, `--depth=1` lands both
       # tagged commits as shallow roots, so `git log v0.8.3..v0.8.4` walks 1

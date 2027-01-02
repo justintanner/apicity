@@ -101,6 +101,27 @@ same code serves the blocking transport, the command line and WebAssembly.
 packages did, every recording in `tests/recordings`, and the captured Vitest
 calls in `rust/spec/suite`.
 
+### What a push waits for
+
+CI checks every branch push, including drafts. The endpoint report needs
+the push event. Open a draft early to get Rust checks. A topic branch
+without a PR gets CI alone.
+
+The Rust workflow checks pull requests that touch `rust/` or its workflow.
+GitHub tests the whole PR diff against the path filter, so a later push
+that only changes other files still gets Rust checks. The PR run builds
+the merge with main. At delivery its tree matches the tested head because
+the gate requires that head to contain current main. Rust also checks those
+paths on pushes to main and stable. Each main commit keeps its own run
+even if a second change lands immediately.
+
+The Linux `rust` job builds the workspace with the release panic strategy
+(`abort`) and checks the rebuilt WebAssembly bindings. The Node-free and
+Windows jobs use `panic=unwind` for both the programs and their tests so
+they can share compiled dependencies. The Node-free build selects the test
+targets and `apicity-test`. Cargo also builds the two command lines for their
+integration tests.
+
 ### Node-free run and the ledger
 
 With Rust `1.100.1`, `node` absent from `PATH`, and a loopback-only network

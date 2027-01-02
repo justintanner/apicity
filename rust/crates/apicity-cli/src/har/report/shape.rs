@@ -303,6 +303,8 @@ mod tests {
             shape,
             expected.map(|(path, types)| (path.to_string(), types))
         );
+        // What was not kept has no members of its own.
+        assert_eq!(shape_union([&value["m"]]), []);
     }
 
     #[test]

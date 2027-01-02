@@ -119,7 +119,52 @@ pub fn capture_files(
 
 #[cfg(test)]
 mod tests {
+    use std::time::{Duration, Instant};
+
     use super::*;
+    use crate::body::{keep_body, BodyKind, BodyLimits};
+    use crate::exchange::{entry_of, fingerprint, Answered, Exchange, Sent};
+
+    /// A GET of `url` answered with `body`, as a capture takes it.
+    fn read(url: &str, content_type: &str, body: &str) -> Captured {
+        let sent = Sent {
+            method: "GET".to_string(),
+            url: url.to_string(),
+            headers: vec![("authorization".to_string(), "Bearer fake-token".to_string())],
+            body: None,
+        };
+        let is_streamed = content_type == "text/event-stream";
+        let kind = BodyKind {
+            content_type: Some(content_type.to_string()),
+            is_streamed,
+            is_response: true,
+        };
+        let answered = Answered {
+            status: 200,
+            headers: vec![("content-type".to_string(), content_type.to_string())],
+            body: keep_body(kind, BodyLimits::RESPONSE, body.as_bytes(), false),
+            ..Answered::default()
+        };
+        let exchange = Exchange {
+            sent: &sent,
+            answered: Some(&answered),
+            is_streamed,
+            role: None,
+            started_at: "2026-10-24T00:00:00.000Z",
+            duration: json!(1),
+        };
+        Captured {
+            entry: entry_of(&exchange).expect("an exchange is an entry"),
+            fingerprint: Some(fingerprint(&exchange)),
+        }
+    }
+
+    /// The recording of one call that made these exchanges.
+    fn recorded(meta: Value, exchanges: Vec<Captured>) -> (Value, CaptureFiles) {
+        let files = capture_files("1.2.3", meta, exchanges).expect("a call can be recorded");
+        let har = serde_json::from_str(&files.text).expect("a recording is JSON");
+        (har, files)
+    }
 
     fn captured(method: &str, fingerprint: &str) -> Captured {
         Captured {
@@ -176,5 +221,89 @@ mod tests {
         );
         assert!(files.text.contains("\"api_key\": \"***\""));
         assert!(files.text.ends_with("}\n"));
+    }
+
+    /// What a caller adds to a call is scrubbed as its input is, and repeated
+    /// polls are one entry with a count.
+    #[test]
+    fn a_call_of_equal_polls_is_one_scrubbed_entry() {
+        let poll = || {
+            let url = "https://api.kie.ai/task?X-Amz-Signature=fake-presign";
+            read(url, "application/json", r#"{"state":"pending"}"#)
+        };
+        let meta = json!({
+            "provider": "kie",
+            "endpoint": "api.v1.jobs.recordInfo",
+            "input": {"prompt": "hello"},
+            "callId": "call-1",
+            "outcome": "ok",
+            "status": 200,
+            "context": {"attemptId": "attempt-1", "signature": "context-secret"},
+            "estimate": {
+                "usd": 1,
+                "warnings": ["see https://x.example/a?X-Amz-Signature=fake-presign"],
+                "breakdown": {"api_key": "estimate-secret"},
+            },
+            "startedAt": "2026-10-24T00:00:00.000Z",
+        });
+        let (har, files) = recorded(meta, vec![poll(), poll(), poll()]);
+        let entries = har["log"]["entries"].as_array().expect("a list");
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0]["_apicity"]["pollRepeat"], 2);
+        let call = &har["log"]["_apicity"];
+        assert_eq!(call["input"], json!({"prompt": "hello"}));
+        assert_eq!(call["estimate"]["usd"], 1);
+        assert_eq!(call["estimate"]["breakdown"], json!({"api_key": "***"}));
+        let row: Value = serde_json::from_str(&files.row).expect("a row is JSON");
+        let context = json!({"attemptId": "attempt-1", "signature": "***"});
+        assert_eq!(row["context"], context);
+        assert_eq!(
+            row["file"],
+            "kie/api.v1.jobs.recordInfo/2026-10-24T00-00-00.000Z-call-1.har"
+        );
+        let secrets = [
+            "fake-token",
+            "fake-presign",
+            "context-secret",
+            "estimate-secret",
+        ];
+        for secret in secrets {
+            assert!(!files.text.contains(secret), "{secret} is in the recording");
+        }
+        assert!(!files.row.contains("context-secret"));
+    }
+
+    /// Two answers are compared as they came, not as they are kept.
+    #[test]
+    fn answers_that_scrub_alike_are_two_entries() {
+        let answer = |secret: &str| {
+            let body = json!({"checkpoint": {"signature": secret}}).to_string();
+            read("https://fal.run/task", "application/json", &body)
+        };
+        let meta = json!({"provider": "fal", "endpoint": "run", "callId": "call-1"});
+        let (har, files) = recorded(meta, vec![answer("secret-1"), answer("secret-2")]);
+        let entries = har["log"]["entries"].as_array().expect("a list");
+        assert_eq!(entries.len(), 2);
+        let text = |at: usize| &entries[at]["response"]["content"]["text"];
+        assert_eq!(text(0), text(1));
+        assert!(!files.text.contains("secret-"));
+    }
+
+    /// The scrubber reads strings in text that is no JSON, and must not start
+    /// over at each quote of a long one.
+    #[test]
+    fn a_long_string_of_escaped_quotes_takes_no_time() {
+        let frame = format!("data: [\"{}\"]\n\n", "\\\"".repeat(80_000));
+        let meta = json!({"provider": "openai", "endpoint": "run", "callId": "call-1"});
+        let started = Instant::now();
+        let kept = read(
+            "https://api.openai.com/v1/responses",
+            "text/event-stream",
+            &frame,
+        );
+        let (har, _) = recorded(meta, vec![kept]);
+        assert!(started.elapsed() < Duration::from_secs(5));
+        let text = har["log"]["entries"][0]["response"]["content"]["text"].as_str();
+        assert!(text.is_some_and(|text| text.len() > 160_000));
     }
 }

@@ -351,6 +351,8 @@ pub fn proposals_from(votes: Vec<RateVote>) -> Vec<Proposal> {
 
 #[cfg(test)]
 mod tests {
+    use serde_json::json;
+
     use super::*;
 
     fn vote(implied: f64, current: Option<f64>, file: &str) -> RateVote {
@@ -382,5 +384,37 @@ mod tests {
         );
         let near = vec![vote(1.0, Some(1.005), "a"), vote(1.0, Some(1.005), "b")];
         assert_eq!(proposals_from(near).len(), 0);
+    }
+
+    /// Two hundred five-minute writes and a hundred one-hour ones: each has a
+    /// rate of its own, and only the missing one is solved for.
+    #[test]
+    fn one_hour_writes_are_solved_apart_from_the_others() {
+        let solve = |rate: Value, one_hour: u32| {
+            let actual: CostActual = serde_json::from_value(json!({
+                "provider": "anthropic", "dotPath": null, "model": "m",
+                "usage": {
+                    "inputTokens": 1000, "outputTokens": 100, "cacheReadInputTokens": 0,
+                    "cacheWriteInputTokens": 300, "cacheWrite1hInputTokens": one_hour,
+                },
+                "evidence": [], "statedUsd": 0.0029, "statedListUsd": null, "derivedUsd": null,
+                "usd": 0.0029, "basis": "stated", "settled": true, "rateAsOf": null, "warnings": [],
+            }))
+            .expect("a bill");
+            let entry: TokenPricing = serde_json::from_value(
+                json!({"rate": rate, "source": {"url": "u", "asOf": "2026-12-31"}}),
+            )
+            .expect("a row");
+            token_vote(&actual, &entry, &RowKey::new("anthropic", "m"), "a.har")
+        };
+        let missing = solve(json!({"input": 2, "output": 6, "cacheWrite5m": 2.5}), 100);
+        let vote = missing.vote.expect("one rate is missing");
+        assert_eq!(vote.field, "cacheWrite1h");
+        assert!((vote.implied - 4.0).abs() < 1e-12, "{}", vote.implied);
+        let whole = json!({"input": 2, "output": 6, "cacheWrite5m": 2.5, "cacheWrite1h": 4});
+        assert_eq!(solve(whole, 100), Solved::nothing());
+        // More one-hour writes than writes: the numbers are unreadable.
+        let bare = solve(json!({"input": 2, "output": 6}), 301);
+        assert_eq!(bare, Solved::nothing());
     }
 }

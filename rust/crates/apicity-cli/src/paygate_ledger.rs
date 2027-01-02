@@ -212,6 +212,32 @@ mod tests {
         let _ = fs::remove_dir_all(&directory);
     }
 
+    /// The password's own end counts, to the second; the file's age does not.
+    #[test]
+    fn a_marker_goes_after_its_password_has_ended() {
+        let directory = scratch("age");
+        let until = |exp: i64, now_ms: i64| {
+            let mut ledger = store(&directory, now_ms);
+            ledger.options.token_exp_seconds = Some(Number::from(exp));
+            ledger
+        };
+        for (exp, jti) in [(2000, "short"), (86_400, "long")] {
+            let mut ledger = until(exp, 1_000_000);
+            assert_eq!(ledger.add(jti), Ok(()));
+            let marker = fs::File::options()
+                .write(true)
+                .open(ledger.marker_path(jti))
+                .unwrap();
+            marker.set_modified(std::time::UNIX_EPOCH).unwrap();
+        }
+        assert_eq!(until(2000, 2_000_000).has("short"), Ok(true));
+        assert_eq!(until(86_400, 2_000_000).has("long"), Ok(true));
+        assert_eq!(until(86_400, 2_001_000).has("long"), Ok(true));
+        let short = until(2000, 2_001_000).marker_path("short");
+        assert!(!Path::new(&short).exists());
+        let _ = fs::remove_dir_all(&directory);
+    }
+
     #[test]
     fn a_directory_that_cannot_be_made_is_refused() {
         let blocker = scratch("blocker");

@@ -28,4 +28,5 @@ mod stdout;
 mod uploads;
 mod vitest_credentials;
 mod vitest_discovery;
+mod vitest_har;
 mod windows;

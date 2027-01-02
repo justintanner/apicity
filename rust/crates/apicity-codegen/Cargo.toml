@@ -18,5 +18,9 @@ serde.workspace = true
 serde_json.workspace = true
 indexmap.workspace = true
 
+[dev-dependencies]
+# The generated client, for the ported middleware tests of the packages.
+apicity = { path = "../../bindings/rust/apicity" }
+
 [lints]
 workspace = true

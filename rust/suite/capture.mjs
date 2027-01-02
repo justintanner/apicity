@@ -1,5 +1,7 @@
 // From the repository root, after building TypeScript and the bindings:
-//   node rust/suite/capture.mjs [--check]
+//   node rust/suite/capture.mjs [--check] [--exports /tmp/exports.jsonl]
+// --exports writes a separate report of stand-in export reads and calls.
+// Each line identifies the file and test (null for activity outside a test).
 // Only use a loopback-only network namespace. The normal CI job tests the
 // packages themselves. Here a failed case gets a second chance on the same
 // bindings, with only the missing exports supplied by the packages.
@@ -17,6 +19,7 @@ const { values } = parseArgs({
   options: {
     check: { type: "boolean" },
     out: { type: "string" },
+    exports: { type: "string" },
     "max-workers": { type: "string" },
     shard: { type: "string" },
     join: { type: "string" },
@@ -24,6 +27,13 @@ const { values } = parseArgs({
   },
 });
 if (process.versions.node !== "22.17.1") throw new Error("Use Node 22.17.1");
+if (
+  values.exports !== undefined &&
+  (values.shard !== undefined || values.join !== undefined)
+)
+  throw new Error(
+    "--exports needs every test result in one process. A --shard omits files and --join has no live test results."
+  );
 const maxWorkers = values["max-workers"];
 if (
   maxWorkers !== undefined &&
@@ -126,8 +136,37 @@ function run(strict, filters, retry = false) {
   return files;
 }
 
+function writeExports(target, strict, fallback) {
+  const lines = [];
+  for (const file of [...strict.keys()].sort()) {
+    const tests = strict.get(file);
+    const read = (suffix) => {
+      const source = path.join(work, "exports", file + "." + suffix);
+      if (!fs.existsSync(source) && tests.every((t) => t.result === "skipped"))
+        return {};
+      return JSON.parse(fs.readFileSync(source, "utf8"));
+    };
+    const first = read("strict");
+    const second = fallback.has(file) ? read("fallback") : {};
+    for (const [index, test] of [null, ...tests].entries()) {
+      const id = test?.id ?? "";
+      lines.push(
+        JSON.stringify({
+          file,
+          index: index - 1,
+          test: test?.name ?? null,
+          strict: first[id] ?? [],
+          fallback: second[id] ?? [],
+        })
+      );
+    }
+  }
+  fs.writeFileSync(target, lines.join("\n") + "\n", { flag: "wx" });
+}
+
 async function capture() {
   fs.mkdirSync(home);
+  if (values.exports !== undefined) fs.mkdirSync(path.join(work, "exports"));
   // The pack-list tests start pnpm offline with HOME unset. Where pnpm
   // is a Corepack shim, expose the pinned executable directly, as on CI.
   const { packageManager } = JSON.parse(
@@ -169,6 +208,8 @@ try {
     shard: values.shard,
     onDrift: values["on-drift"],
   });
+  if (values.exports !== undefined)
+    writeExports(values.exports, inputs.strict, inputs.fallback);
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

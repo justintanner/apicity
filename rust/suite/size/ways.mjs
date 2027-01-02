@@ -100,6 +100,23 @@ const ways = [
   ["judge-host-z", "file", "schemas"],
   ["judge-host-z", "deflate", "used"],
   ["judge-host-z", "file", "used"],
+  ...[
+    "apicity-wasm-z-opt",
+    "apicity-judge-wasm-z-opt",
+    "judge-host-z-opt",
+  ].flatMap((core) =>
+    core.startsWith("apicity-wasm")
+      ? [
+          [core, "deflate", "all"],
+          [core, "file", "all"],
+        ]
+      : [
+          [core, "deflate", "schemas"],
+          [core, "file", "schemas"],
+          [core, "deflate", "used"],
+          [core, "file", "used"],
+        ]
+  ),
   ["judge-host-nodoc-z", "deflate", "used"],
   ["judge-host-nodoc-z", "file", "used"],
 ].filter(([core, ...rest]) => {

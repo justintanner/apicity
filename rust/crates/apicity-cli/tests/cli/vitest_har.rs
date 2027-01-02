@@ -9,6 +9,7 @@ use std::os::unix::fs::symlink;
 use std::path::Path;
 
 use crate::common;
+use apicity_core::{Call as CoreCall, Context, Input};
 use base64::Engine;
 use common::calls::{to_server, Call};
 use common::corpora::{at_time, capture, changed, exchange, recording, with_files, without};
@@ -120,6 +121,32 @@ fn har_capture_tells_the_four_outcomes_apart() {
             Call::new(film(8, "{server}"), refused),
             Call::new(film(12, "{server}"), ok()),
             Call::new(film(8, "http://127.0.0.1:9"), ok()),
+        ],
+    );
+}
+
+/// The same of a GET. The package refuses an address with a step up in it.
+#[test]
+fn har_capture_tells_the_four_outcomes_of_a_read_apart() {
+    let models = |origin: &str| {
+        line("openai v1.models --method GET --capture-har --base-url")
+            .arg(origin)
+            .env("OPENAI_API_KEY", "fake-secret")
+            .env(DIR, "captures")
+    };
+    let quota = line("zaicoding api.monitor.usage.quota.limit --capture-har")
+        .arg("--base-url")
+        .arg("http://127.0.0.1:9/a/../b")
+        .env("ZAI_CODING_PLAN_API_KEY", "fake-secret")
+        .env(DIR, "captures");
+    let refused = Answer::status_json(403, r#"{"error":"provider refusal"}"#);
+    ORACLE.assert_same_calls(
+        "recorded outcomes of a read",
+        vec![
+            Call::new(models("{server}"), Answer::json(r#"{"data":[]}"#)),
+            Call::new(models("{server}"), refused),
+            Call::new(quota, ok()),
+            Call::new(models("http://127.0.0.1:9"), ok()),
         ],
     );
 }
@@ -310,6 +337,12 @@ fn har_input_loses_a_large_image_and_nothing_else() {
         ]}],
     });
     ORACLE.assert_same_calls("a large image", vec![Call::new(send(&body), ok())]);
+    let file = left_by(send(&body), ok(), COMPLETIONS);
+    assert!(file.contains("image/jpeg") && file.len() < 10_000);
+    ORACLE.assert_same(
+        "a large image scrubbed again",
+        over_captures(&[file], &["har scrub --check --json {files}"]),
+    );
 }
 
 /// Strings that are no media, or too short to matter, in one request.
@@ -377,7 +410,14 @@ fn har_input_that_is_one_value_is_kept_by_its_kind() {
         "earlier": {"_apicity_placeholder": {"sha256": "ab", "bytes": 3}},
         "count": 3, "on": true, "none": null,
     });
-    let bodies = [json!(media), plain, json!({"api_key": "A".repeat(2000)})];
+    // Bytes as JSON writes a Buffer: all of them, a part, and ten words.
+    let all: Vec<usize> = (0..2000).map(|at| at % 256).collect();
+    let buffer = |bytes: &[usize]| json!({"type": "Buffer", "data": bytes});
+    let bytes = json!({
+        "buffer": buffer(&all), "view": buffer(&all[100..1100]), "words": buffer(&all[..20]),
+    });
+    let keyed = json!({"api_key": "A".repeat(2000)});
+    let bodies = [json!(media), plain, keyed, bytes];
     let calls = bodies.iter().map(|body| Call::new(send(body), ok()));
     ORACLE.assert_same_calls("inputs of one kind", calls.collect());
 }
@@ -1276,6 +1316,28 @@ fn har_report_judges_a_submit_by_what_was_asked() {
     );
 }
 
+// ---- har-report-golden --------------------------------------------------------
+
+/// The report over the fixtures is the file a person has read, both times.
+/// The stored answers are written by a program; these files are not.
+#[test]
+fn har_report_is_the_reviewed_file_twice_over() {
+    let root = format!("{}/", repo_root().display());
+    let folder = in_fixtures("har-report");
+    for (flag, golden) in [("", "report.md.golden"), (" --json", "report.json.golden")] {
+        let command = format!("har report {folder}/corpus --baseline {folder}/baseline{flag}");
+        let reviewed = fs::read_to_string(format!("{folder}/{golden}")).expect("a golden file");
+        for _ in 0..2 {
+            let run = run_in(Cli::Rust, &line(&command), &Sandbox::new());
+            assert_eq!(run.code, 0, "{}", run.stderr);
+            assert!(
+                run.stdout.replace(&root, "") == reviewed,
+                "{golden} differs from the report"
+            );
+        }
+    }
+}
+
 // ---- cli-har-cost -------------------------------------------------------------
 
 #[test]
@@ -1341,9 +1403,18 @@ fn har_cost_gives_a_poll_to_the_task_it_names() {
         });
         with_files(line(&format!("har cost {folder} --json")), &files)
     };
+    let one = recording(
+        "kie",
+        vec![
+            late(submit("task-a-12345678")),
+            late(finished("task-a-12345678", 90.0)),
+            late(finished("task-other-999999", 500.0)),
+        ],
+    );
     ORACLE.assert_same(
         "polls",
         vec![
+            line("har cost one-task.har --json").file("work/one-task.har", &one),
             films("other-task", [("own", 101.0), ("task-other-999999", 500.0)]),
             films("own-task", [("own", 101.0), ("own", 500.0)]),
         ],
@@ -1412,6 +1483,27 @@ fn har_cost_solves_a_rate_only_from_a_bill_it_can_read() {
             ),
             cost("plain-and-below-extra", vec![plain(), below.clone()]),
             cost("below-extra", vec![below]),
+            // A call that only cannot speak leaves the good bill its say.
+            cost(
+                "plain-and-no-charge",
+                vec![plain(), picture(json!({}), json!({}))],
+            ),
+            cost(
+                "plain-and-no-body",
+                vec![plain(), without(plain(), "/request/postData")],
+            ),
+            cost(
+                "plain-and-no-units",
+                vec![plain(), picture(json!({"n": 0}), bill())],
+            ),
+            cost(
+                "plain-and-no-quality",
+                vec![plain(), picture(json!({"quality": 5}), bill())],
+            ),
+            cost(
+                "plain-and-unknown-extra",
+                vec![plain(), picture(json!({"images": "a"}), bill())],
+            ),
         ],
     );
 }
@@ -1512,6 +1604,111 @@ fn captured_failures() -> Vec<(String, String, Value)> {
     failures.sort_by(|a, b| (&a.0, &a.1).cmp(&(&b.0, &b.1)));
     assert!(failures.len() > 30, "{} failures", failures.len());
     failures
+}
+
+/// The endpoints that hold a request against its rules when they are called.
+/// Of every other one the schema is there to be asked.
+const ASKS_WHEN_CALLED: [&str; 2] = [
+    "kie POST api.v1.jobs.createTask",
+    "xai POST v1.videos.generations",
+];
+
+/// What is held against a body before anything is sent: `None` when it would
+/// go out.
+fn refused_here(provider: &str, method: &str, dot_path: &str, body: &Value) -> Option<String> {
+    let place = format!("{provider} {method} {dot_path}");
+    let (spec, endpoint) =
+        apicity_spec::endpoint(provider, method, dot_path).unwrap_or_else(|| panic!("no {place}"));
+    if ASKS_WHEN_CALLED.contains(&place.as_str()) {
+        let input = Input::new(Default::default(), Some(body.clone()));
+        // A call that starts has its request ready; one that does not never
+        // had any.
+        let started = CoreCall::start(spec, endpoint, input, Context::with_credential("test-key"));
+        return started.err().map(|refusal| refusal.message);
+    }
+    let schemas = spec.schemas.expect("the provider has schemas");
+    let schemas = schemas.schemas().expect("they can be read");
+    let schema = schemas.endpoint(&format!("{method} {dot_path}"));
+    let schema = schema.unwrap_or_else(|| panic!("{place} has no schema"));
+    let verdict = schemas.judge_told(schema, Some(body));
+    let issues = verdict.expect("the schema can be asked").err()?;
+    let said = issues.iter().map(|issue| {
+        let step = |step: &Value| step.as_str().map_or(step.to_string(), str::to_string);
+        let steps: Vec<String> = issue.path().iter().map(step).collect();
+        format!("{}: {}", steps.join("."), issue.message())
+    });
+    Some(said.collect::<Vec<_>>().join("; "))
+}
+
+/// Every refusal of a provider is foreseen: its request is stopped here, with
+/// the words of the file beside the recording, or the recording is on the
+/// list of those that nobody can foresee, and its request is not stopped.
+#[test]
+fn a_captured_failure_is_stopped_here_or_on_the_list() {
+    let root = repo_root().join("tests/failures");
+    let read = |file: &str| -> Value {
+        let text = fs::read_to_string(root.join(file));
+        let text = text.unwrap_or_else(|error| panic!("{file}: {error}"));
+        serde_json::from_str(&text).unwrap_or_else(|error| panic!("{file}: {error}"))
+    };
+    let list = read("passthrough.json");
+    let listed: Vec<&str> = list
+        .as_array()
+        .expect("a list")
+        .iter()
+        .filter_map(|entry| entry["file"].as_str())
+        .collect();
+    let (mut stopped, mut passed) = (0, 0);
+    for (provider, name, har) in captured_failures() {
+        let file = format!("{provider}/{name}.har");
+        let entries = har["log"]["entries"].as_array().expect("its exchanges");
+        let failed: Vec<&Value> = entries
+            .iter()
+            .filter(|entry| !apicity_har::outcome::exchange_succeeded(&provider, entry))
+            .collect();
+        let [entry] = failed[..] else {
+            panic!("{file} holds {} failed exchanges", failed.len());
+        };
+        let text = entry["request"]["postData"]["text"].as_str();
+        let mut body: Value = serde_json::from_str(text.expect("it sent a body")).expect("JSON");
+        if body["_multipart"] == true {
+            let fields = body.as_object_mut().expect("the fields of a form");
+            fields.shift_remove("_multipart");
+        }
+        let beside = read(&format!("{provider}/{name}.expect.json"));
+        let dot_path = beside["endpoint"].as_str().expect("an endpoint");
+        assert!(beside["source"].is_string(), "{file} says where it is from");
+        let method = entry["request"]["method"].as_str().expect("a method");
+        let said = refused_here(&provider, method, dot_path, &body);
+        if listed.contains(&file.as_str()) {
+            assert_eq!(said, None, "{file} is on the list");
+            passed += 1;
+            continue;
+        }
+        let rule = beside["rule"].as_str().expect("a rule");
+        let said = said.unwrap_or_else(|| panic!("{file}: the request would be sent"));
+        assert!(said.contains(rule), "{file}: {said:?} lacks {rule:?}");
+        stopped += 1;
+    }
+    assert_eq!(passed, listed.len(), "each of the list is there");
+    assert!(stopped > passed, "{stopped} are stopped, {passed} are not");
+}
+
+/// The guard of xAI's videos, from both sides of its rule.
+#[test]
+fn a_video_too_long_for_its_model_is_stopped_here() {
+    let asked = |duration: u64| {
+        let body = json!({
+            "model": "grok-imagine-video",
+            "prompt": "A red panda waves once.",
+            "reference_images": [{"url": "https://example.com/panda.png"}],
+            "duration": duration,
+        });
+        refused_here("xai", "POST", "v1.videos.generations", &body)
+    };
+    let rule = "duration must be at most 10 seconds for legacy reference-to-video";
+    assert_eq!(asked(12).as_deref(), Some(rule));
+    assert_eq!(asked(8), None);
 }
 
 /// Each refusal twice: as it was recorded, and below `taken/` as if it had
@@ -1814,13 +2011,24 @@ fn an_approval_is_kept_from_one_run_to_the_next() {
         assert!(second.stderr.contains("otp-replayed"), "{}", second.stderr);
         assert_eq!(server.take_seen().len(), 0);
     }
+
     let sandbox = Sandbox::with_server(&server.origin());
     let approval = grant_for("openai");
-    // Put there once: what a case holds is written anew before each run.
-    let folder = sandbox.root.join(GRANTS);
-    fs::create_dir_all(&folder).expect("a folder for grants");
-    fs::write(folder.join("openai.grant"), &approval.token).expect("the grant");
     let call = armed(EMBEDDINGS.call());
+    let folder = sandbox.root.join(GRANTS);
+    let refused = run_in(Cli::Rust, &call, &sandbox);
+    assert_eq!(refused.code, 4, "{}", refused.stdout);
+    assert_eq!(server.take_seen().len(), 0);
+    // `the_printed_command_makes_a_grant_that_opens_the_gate`, a test of the
+    // minting program, runs this very line. It leaves the file written here.
+    let advice: Value = serde_json::from_str(&refused.stderr).expect("JSON");
+    let printed = "; or grant openai for a time window with: ";
+    let advice = advice["hint"].as_str().unwrap_or_default();
+    let (_, mint) = advice.split_once(printed).expect("the command is printed");
+    let line = "apicity-paygate grant mint --secret-file secret.txt --provider openai --grant-dir";
+    assert_eq!(mint, format!("{line} <SANDBOX>/{GRANTS}"));
+    fs::create_dir_all(&folder).expect("a folder for grants");
+    fs::write(folder.join("openai.grant"), format!("{}\n", approval.token)).expect("the grant");
     for _ in 0..3 {
         let outcome = run_in(Cli::Rust, &call, &sandbox);
         assert_eq!(outcome.code, 0, "{}", outcome.stderr);
@@ -1839,6 +2047,41 @@ fn an_approval_is_kept_from_one_run_to_the_next() {
         .home()
         .join(".config/apicity/paygate-consumed")
         .exists());
+}
+
+/// What the provider answers is the data of the envelope, with no wrapper of
+/// the command line's own around it, whether an approval was needed or not.
+#[test]
+fn a_paid_call_prints_the_answer_as_it_is() {
+    let answer = || Answer::json(r#"{"taskId":"task_1"}"#);
+    let approved = with_password(armed(TASK.call()), &TASK.password(TASK.bound));
+    let calls = vec![
+        Call::new(TASK.call(), answer()),
+        Call::new(approved, answer()),
+    ];
+    ORACLE.assert_same_calls("the answer of a paid call", calls);
+}
+
+/// These credentials miss a part, which only the making of the provider
+/// notices. So where the secret is not good, no provider was made.
+#[test]
+fn a_secret_is_read_before_a_provider_is_made() {
+    let call = || {
+        line("polymarket gamma.tags --method GET --id 1").env(
+            "POLYMARKET_ADDRESS",
+            "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        )
+    };
+    let named = |call: Case, file: &str| call.arg("--paygate-secret-file").arg(file);
+    ORACLE.assert_same(
+        "when the secret is read",
+        vec![
+            call(),
+            armed(call()),
+            named(call().file(SECRET_FILE, "\n"), "secret.txt"),
+            named(call(), "/nope/missing.secret"),
+        ],
+    );
 }
 
 /// JSON with the keys of every object in order.
@@ -1986,6 +2229,44 @@ fn every_other_call_ignores_the_gate() {
         }),
         &[LOOKS_TWO_THINGS_UP],
     );
+}
+
+/// The one endpoint that the sweeps above let differ, as its two programs
+/// record a different number of look-ups. Its call goes out, and neither a
+/// good grant nor a spoilt one is touched.
+#[test]
+fn an_order_goes_out_and_uses_no_grant() {
+    common::require_network_jail();
+    let (owner, dot_path) = LOOKS_TWO_THINGS_UP;
+    let mut orders = every_call(&["none"], |call| call);
+    orders.retain(|call| call.case.args[..2] == [owner, dot_path]);
+    assert!(!orders.is_empty(), "the catalog has the endpoint");
+    for order in orders {
+        let good = grant_for(owner);
+        let held = |case: Case, text: &str| case.file(&format!("{GRANTS}/{owner}.grant"), text);
+        for (call, text) in [
+            (armed(order.case.clone()), good.token.as_str()),
+            (order.case.clone(), "garbage"),
+            (armed(order.case.clone()), "garbage"),
+        ] {
+            let sandbox = Sandbox::new();
+            let outcome = run_in(Cli::Rust, &held(call.env(MODE, "all"), text), &sandbox);
+            assert!(!outcome.stderr.contains("paygate"), "{}", outcome.stderr);
+            let recording = har_files(&sandbox.root.join("home/.config/apicity/har"));
+            let recording = fs::read_to_string(&recording[0]).expect("the call is recorded");
+            let recording: Value = serde_json::from_str(&recording).expect("JSON");
+            let first = &recording["log"]["entries"][0]["request"]["url"];
+            let first = first.as_str().unwrap_or_default();
+            assert!(first.starts_with("https://clob.polymarket.com/"), "{first}");
+            let folder = fs::read_dir(sandbox.root.join(GRANTS)).expect("the grants");
+            let names: Vec<_> = folder
+                .map(|file| file.expect("a file").file_name())
+                .collect();
+            assert_eq!(names, [format!("{owner}.grant").as_str()]);
+            let spent = sandbox.home().join(".config/apicity/paygate-consumed");
+            assert!(!spent.exists());
+        }
+    }
 }
 
 /// The program verifies approvals and makes none, and it sends from one

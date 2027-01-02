@@ -239,13 +239,21 @@ mod tests {
             "outcome": "ok",
             "status": 200,
             "context": {"attemptId": "attempt-1", "signature": "context-secret"},
+            "estimate": {
+                "usd": 1,
+                "warnings": ["see https://x.example/a?X-Amz-Signature=fake-presign"],
+                "breakdown": {"api_key": "estimate-secret"},
+            },
             "startedAt": "2026-10-24T00:00:00.000Z",
         });
         let (har, files) = recorded(meta, vec![poll(), poll(), poll()]);
         let entries = har["log"]["entries"].as_array().expect("a list");
         assert_eq!(entries.len(), 1);
         assert_eq!(entries[0]["_apicity"]["pollRepeat"], 2);
-        assert_eq!(har["log"]["_apicity"]["input"], json!({"prompt": "hello"}));
+        let call = &har["log"]["_apicity"];
+        assert_eq!(call["input"], json!({"prompt": "hello"}));
+        assert_eq!(call["estimate"]["usd"], 1);
+        assert_eq!(call["estimate"]["breakdown"], json!({"api_key": "***"}));
         let row: Value = serde_json::from_str(&files.row).expect("a row is JSON");
         let context = json!({"attemptId": "attempt-1", "signature": "***"});
         assert_eq!(row["context"], context);
@@ -253,7 +261,13 @@ mod tests {
             row["file"],
             "kie/api.v1.jobs.recordInfo/2026-10-24T00-00-00.000Z-call-1.har"
         );
-        for secret in ["fake-token", "fake-presign", "context-secret"] {
+        let secrets = [
+            "fake-token",
+            "fake-presign",
+            "context-secret",
+            "estimate-secret",
+        ];
+        for secret in secrets {
             assert!(!files.text.contains(secret), "{secret} is in the recording");
         }
         assert!(!files.row.contains("context-secret"));

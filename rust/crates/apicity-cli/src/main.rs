@@ -31,6 +31,8 @@ mod output;
 mod patient;
 mod paygate;
 mod paygate_ledger;
+#[cfg(test)]
+mod paygate_rows;
 mod persist;
 mod plugin;
 mod providers;

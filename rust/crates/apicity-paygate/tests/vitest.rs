@@ -1,6 +1,6 @@
 //! Pay-gate cases from cost-paygate and cost-paygate-cli. The CLI runs
 //! with a fresh directory, a synthetic secret and no inherited credentials.
-use apicity_core::paygate::canonicalize_json;
+use apicity_core::paygate::{canonicalize_json, verify_grant};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -135,4 +135,27 @@ fn the_sdk_gate_has_no_provider_grant_path() {
             "{file}"
         );
     }
+}
+
+/// The line `apicity` prints with a refusal, where it offers a grant. Its own
+/// tests hold it to these words and read the file that this leaves.
+#[test]
+fn the_printed_command_makes_a_grant_that_opens_the_gate() {
+    let home = Home::new("printed");
+    let line = "grant mint --secret-file secret.txt --provider openai --grant-dir grants";
+    let minted = home.run(&line.split(' ').collect::<Vec<_>>());
+    assert!(minted.status.success());
+    let token = fs::read_to_string(home.0.join("grants/openai.grant")).unwrap();
+    let token = token.trim();
+    let said = [minted.stdout, minted.stderr].concat();
+    assert!(!String::from_utf8_lossy(&said).contains(token));
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+    let now = now.unwrap().as_secs() as f64;
+    let secret = "test-shared-hmac-secret-value";
+    let grant = verify_grant(token, secret, "openai", now).unwrap();
+    assert!(grant.exp > now);
+    assert_eq!(
+        verify_grant(token, secret, "kie", now).unwrap_err().code,
+        "grant-mismatched-provider"
+    );
 }

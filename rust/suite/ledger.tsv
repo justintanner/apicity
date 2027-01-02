@@ -1636,7 +1636,7 @@ tests/unit/kie-wan-create-task.test.ts	8269520d9676e27c56f584d3b038b42bd1c705a7e
 tests/unit/kie-webhook.test.ts	6920b94d758d01f94dc70111bf9377545126089e21e9f383df3602542c9e2200	16	16	0	0	0
 tests/unit/kie-xai-models.test.ts	13860a06bbcb14ddaa9e0e5458d45373f7fd8925aab16da8838a7968b6081cba	1	1	0	0	0
 tests/unit/kie-xai-responses.test.ts	9691b853214a5cd48fcb261919c0787dacf226c07eca3c306bf5bac43a62972b	11	10	1	0	0
-tests/unit/kie-zod.test.ts	e7d55b242db7aaa2cf73979b576c6bc857787c7d9cc565185650ca034396436a	673	656	0	17	0
+tests/unit/kie-zod.test.ts	e7d55b242db7aaa2cf73979b576c6bc857787c7d9cc565185650ca034396436a	673	656	12	5	0
 tests/unit/kie/bytedance-seed-audio-1-5-text-to-audio.test.ts	48a48065f3af2a1a09dcbb08783e7e9de69fea955ccd00202de4f0974d6e719b	49	48	0	0	1
 tests/unit/kie/codex-responses-catalogue.test.ts	739ec0c2bbe21cd17d9b3e941cc9b0c3a8d6fc66e235fe8fb4b29964b820e408	29	20	0	9	0
 tests/unit/kie/create-task-guards.test.ts	d91d0393e2ed90b5aa2f12d88aefb86940c4f9cc0c8f0689f65b573f21ee9a5f	39	35	0	4	0

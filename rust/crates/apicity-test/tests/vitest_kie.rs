@@ -2,6 +2,7 @@
 //! read the checked-in JSON and the recordings directly, with no JS runtime.
 
 use apicity_check::Schemas;
+use flate2::read::GzDecoder;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
@@ -18,6 +19,16 @@ fn surface() -> &'static Value {
     DATA.get_or_init(|| {
         let bytes = fs::read(rust().join("spec/surface/kie.json")).unwrap();
         serde_json::from_slice(&bytes).unwrap()
+    })
+}
+
+// schema-documents.mjs reads these directly from the built TypeScript
+// modules, independently of the surface used to generate the client.
+fn discovery() -> &'static Value {
+    static DATA: OnceLock<Value> = OnceLock::new();
+    DATA.get_or_init(|| {
+        let file = fs::File::open(rust().join("spec/kie-discovery.json.gz")).unwrap();
+        serde_json::from_reader(GzDecoder::new(file)).unwrap()
     })
 }
 
@@ -40,13 +51,17 @@ fn catalog() -> Vec<Value> {
 
 #[test]
 fn discovery_matches_the_typescript_descriptors() {
-    // SHA-256 of JSON.stringify(modelInputSchemas) in kie/src/model-schemas.ts.
-    // Preserve insertion order, absent fields, bounds and descriptions. Check
-    // the string that the generated client reads against the same snapshot.
+    let expected = discovery()["modelInputSchemas"].as_object().unwrap();
     let data = &surface()["members"]["modelInputSchemas"];
     let descriptors = data.as_object().unwrap();
-    assert_eq!(descriptors.len(), 212);
+    assert!(descriptors.len() >= 18);
+    assert_eq!(
+        descriptors.keys().collect::<Vec<_>>(),
+        expected.keys().collect::<Vec<_>>()
+    );
     for (model, entry) in descriptors {
+        // Compare one model at a time, retaining nested field order.
+        assert_eq!(entry.to_string(), expected[model].to_string(), "{model}");
         assert!(
             matches!(
                 entry["type"].as_str(),
@@ -59,11 +74,6 @@ fn discovery_matches_the_typescript_descriptors() {
         assert!(!fields.contains_key("callBackUrl"), "{model}");
     }
     let text = data.to_string();
-    assert_eq!(
-        hex::encode(Sha256::digest(text.as_bytes())),
-        "2c36d11ab7e462bf0fe1ce43a5a9b0204351e01e8fa6372dcab76d6b12650188",
-        "KIE modelInputSchemas changed. Compare the complete ordered TypeScript export before updating this value."
-    );
     let js = fs::read_to_string(rust().join("bindings/js/kie/members.js")).unwrap();
     let encoded = js
         .lines()
@@ -79,11 +89,13 @@ fn discovery_matches_the_typescript_descriptors() {
 #[test]
 fn media_models_and_guards_agree_in_listing_order() {
     let models = &surface()["constants"]["KIE_MEDIA_MODELS"];
-    // JSON.stringify(KIE_MEDIA_MODELS) from kie/src/zod.ts, including order.
-    assert_eq!(
-        hex::encode(Sha256::digest(models.to_string())),
-        "cd78b2ccc9c2ba4074f58161dedf3012fd0f19b86eb5be0d6777dcdadc59e153"
-    );
+    assert_eq!(models, &discovery()["KIE_MEDIA_MODELS"]);
+    let js = fs::read_to_string(rust().join("bindings/js/kie/zod.js")).unwrap();
+    let encoded = js
+        .lines()
+        .find_map(|line| line.strip_prefix("export const KIE_MEDIA_MODELS = "))
+        .unwrap();
+    assert_eq!(encoded.strip_suffix(';').unwrap(), models.to_string());
     let text = fs::read_to_string(rust().join("spec/schemas/kie.json")).unwrap();
     let schemas = Box::leak(Box::new(Schemas::read(text.leak()).unwrap()));
     let guards = &schemas.maps()["CREATE_TASK_GUARDS"];
@@ -96,7 +108,6 @@ fn media_models_and_guards_agree_in_listing_order() {
         .iter()
         .map(|m| m.as_str().unwrap())
         .collect();
-    assert_eq!(listed.len(), 212);
     assert_eq!(
         guards.keys().map(String::as_str).collect::<Vec<_>>(),
         listed

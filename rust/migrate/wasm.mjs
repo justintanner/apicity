@@ -15,6 +15,16 @@ const CRATES = ["apicity-wasm", "apicity-cost-wasm", "apicity-har-wasm"];
 
 const cargoHome = process.env.CARGO_HOME ?? path.join(os.homedir(), ".cargo");
 const sources = path.join(cargoHome, "registry", "src");
+const env = {
+  ...process.env,
+  CARGO_ENCODED_RUSTFLAGS: `--remap-path-prefix=${sources}=/cargo`,
+};
+
+// CI speeds up the native test builds by changing these two settings.
+// The bindings embed the release modules byte for byte, so always use
+// the workspace's release settings for the three WebAssembly artifacts.
+delete env.CARGO_PROFILE_RELEASE_LTO;
+delete env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS;
 
 const { status } = spawnSync(
   "cargo",
@@ -26,10 +36,7 @@ const { status } = spawnSync(
   {
     cwd: RUST_DIR,
     stdio: "inherit",
-    env: {
-      ...process.env,
-      CARGO_ENCODED_RUSTFLAGS: `--remap-path-prefix=${sources}=/cargo`,
-    },
+    env,
   }
 );
 process.exitCode = status ?? 1;

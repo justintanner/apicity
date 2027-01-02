@@ -11,7 +11,9 @@ use apicity_har::persist::LONG_BASE64_CHARS;
 use crate::js::js_string;
 use crate::output::FileSet;
 
-const MODULES: [(&str, &str); 10] = [
+const MODULES: [(&str, &str); 12] = [
+    ("input.js", include_str!("../templates/har/input.js")),
+    ("web.js", include_str!("../templates/har/web.js")),
     ("capture.js", include_str!("../templates/har/capture.js")),
     ("exchange.js", include_str!("../templates/har/exchange.js")),
     ("index.d.ts", include_str!("../templates/har/index.d.ts")),
@@ -48,8 +50,10 @@ pub fn files(wasm: &Path, files: &mut FileSet) -> Result<(), String> {
         files.add(format!("js/har/{name}"), text);
     }
     files.add("js/har/data.js", data_module());
-    files.add(
-        "js/har/apicity_har.wasm",
+    crate::add_module(
+        files,
+        "har",
+        "har",
         crate::module_bytes(wasm, "apicity-har-wasm")?,
     );
     Ok(())

@@ -45,9 +45,9 @@ export {
 } from "../runtime/events.js";
 
 export const KimiCodingError = ERRORS.KimiCodingError;
-export const imageBase64 = helper(PROVIDER, "imageBase64");
-export const imageUrl = helper(PROVIDER, "imageUrl");
-export const textBlock = helper(PROVIDER, "textBlock");
+export const imageBase64 = /* @__PURE__ */ helper(PROVIDER, "imageBase64");
+export const imageUrl = /* @__PURE__ */ helper(PROVIDER, "imageUrl");
+export const textBlock = /* @__PURE__ */ helper(PROVIDER, "textBlock");
 
 /** The `kimicoding` provider, on the Rust runtime. */
 export function createKimiCoding(options = {}) {

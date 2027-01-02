@@ -427,7 +427,7 @@ pub fn index_js(provider: &Provider) -> String {
         "import {{ {runtime} }} from \"../runtime/core.js\";\n"
     ));
     if model::has_gate(spec) {
-        out.push_str("export { PayGateError } from \"../runtime/core.js\";\n");
+        out.push_str("export { PayGateError } from \"../runtime/errors.js\";\n");
     }
     if has_members {
         out.push_str("import MEMBERS from \"./members.js\";\n");

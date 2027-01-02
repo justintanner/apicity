@@ -18,6 +18,28 @@ function withTimeout(promise) {
 }
 
 const CHECKS = {
+  // These must work synchronously before any promise-returning client call.
+  "schema judgment": async () => {
+    const { BinanceAvgPriceRequestSchema: schema } =
+      await import("@apicity/binance/zod");
+    if (
+      schema.parse({ symbol: "ETH" }).symbol !== "ETH" ||
+      schema.safeParse({ symbol: "" }).success !== false
+    ) {
+      throw new Error("unexpected schema verdict");
+    }
+  },
+  "cost calculation": async () => {
+    const { parseTtl } = await import("@apicity/cost");
+    if (parseTtl("2m") !== 120) throw new Error("unexpected TTL");
+  },
+  "HAR response": async () => {
+    const { responseObject } = await import("@apicity/har");
+    const entry = {
+      response: { status: 200, content: { text: '{"ok":true}' } },
+    };
+    if (responseObject(entry)?.ok !== true) throw new Error("unexpected body");
+  },
   // `fetch` and JSON; the endpoint needs no credential.
   "keyless call": async (base) => {
     const { createBinance } = await import("@apicity/binance");

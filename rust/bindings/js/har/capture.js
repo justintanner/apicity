@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 
 import { VERSION } from "./data.js";
 import { serializeExchange } from "./exchange.js";
-import { summarizeInputMedia } from "./media.js";
+import { summarizeInputMedia } from "./input.js";
 import { queuedResponse } from "./response.js";
 import { call } from "./wasm.js";
 

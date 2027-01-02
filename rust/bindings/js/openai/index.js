@@ -161,10 +161,10 @@ export {
 } from "../runtime/middleware.js";
 
 export const OpenAiError = ERRORS.OpenAiError;
-export const firstContent = helper(PROVIDER, "firstContent");
-export const imageBase64Part = helper(PROVIDER, "imageBase64Part");
-export const imageUrlPart = helper(PROVIDER, "imageUrlPart");
-export const textPart = helper(PROVIDER, "textPart");
+export const firstContent = /* @__PURE__ */ helper(PROVIDER, "firstContent");
+export const imageBase64Part = /* @__PURE__ */ helper(PROVIDER, "imageBase64Part");
+export const imageUrlPart = /* @__PURE__ */ helper(PROVIDER, "imageUrlPart");
+export const textPart = /* @__PURE__ */ helper(PROVIDER, "textPart");
 
 /** The `openai` provider, on the Rust runtime. */
 export function createOpenAi(options = {}) {

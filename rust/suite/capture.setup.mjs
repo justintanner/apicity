@@ -69,11 +69,10 @@ if (strict) {
   fs.mkdirSync(path.dirname(prefix), { recursive: true });
   const counts = {};
   const fd = fs.openSync(prefix + ".calls", "w");
-  globalThis.__apicityCapture = (url, name, lead, args, answer) => {
+  globalThis.__apicityCapture = (module, name, lead, args, answer) => {
     const id = getCurrentTest()?.id ?? "";
     counts[id] = (counts[id] ?? 0) + 1;
     if (command) return;
-    const module = /apicity_(core|har|cost)\.wasm/.exec(url.pathname)[1];
     const blocks = args.map((value) =>
       typeof value === "string"
         ? value

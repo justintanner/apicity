@@ -33,20 +33,21 @@ export const ENDPOINT_BILLING = billing.rows.map(([match, terms]) => ({
 const ofEndpoint = (name) => (provider, method, dotPath) =>
   call(name, { provider, method, dotPath });
 
-export const classifyEndpoint = ofEndpoint("classifyEndpoint");
-export const endpointBilling = ofEndpoint("endpointBilling");
-export const isEndpointExplicitlyClassified = ofEndpoint(
+export const classifyEndpoint = /* @__PURE__ */ ofEndpoint("classifyEndpoint");
+export const endpointBilling = /* @__PURE__ */ ofEndpoint("endpointBilling");
+export const isEndpointExplicitlyClassified = /* @__PURE__ */ ofEndpoint(
   "isEndpointExplicitlyClassified"
 );
-export const isPaidEndpoint = ofEndpoint("isPaidEndpoint");
-export const lookupPaidEndpoint = ofEndpoint("lookupPaidEndpoint");
-export const resolveEndpointBillingPolicy = ofEndpoint(
+export const isPaidEndpoint = /* @__PURE__ */ ofEndpoint("isPaidEndpoint");
+export const lookupPaidEndpoint =
+  /* @__PURE__ */ ofEndpoint("lookupPaidEndpoint");
+export const resolveEndpointBillingPolicy = /* @__PURE__ */ ofEndpoint(
   "resolveEndpointBillingPolicy"
 );
-export const resolveEndpointCostPolicy = ofEndpoint(
+export const resolveEndpointCostPolicy = /* @__PURE__ */ ofEndpoint(
   "resolveEndpointCostPolicy"
 );
-export const shouldRunEndpointByDefault = ofEndpoint(
+export const shouldRunEndpointByDefault = /* @__PURE__ */ ofEndpoint(
   "shouldRunEndpointByDefault"
 );
 

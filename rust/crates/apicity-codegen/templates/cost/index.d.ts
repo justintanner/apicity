@@ -13,9 +13,8 @@ import type {
 export type { PricedProviderId };
 
 /**
- * Load the WebAssembly module. In Node the first function that needs it does
- * so; elsewhere wait for this first. Give it the module's bytes, or a
- * compiled module, where `apicity_cost.wasm` cannot be reached.
+ * Optionally preload the bundled module or supply your own bytes or module.
+ * Otherwise the first function that needs it loads it synchronously.
  */
 export declare function init(
   source?: BufferSource | WebAssembly.Module

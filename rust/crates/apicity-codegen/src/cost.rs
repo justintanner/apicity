@@ -165,8 +165,10 @@ pub fn files(wasm: &Path, files: &mut FileSet) -> Result<(), String> {
         files.add(format!("js/cost/data/{name}.js"), data_module(&value));
     }
     files.add("js/cost/data/names.d.ts", names_dts());
-    files.add(
-        "js/cost/apicity_cost.wasm",
+    crate::add_module(
+        files,
+        "cost",
+        "cost",
         crate::module_bytes(wasm, "apicity-cost-wasm")?,
     );
     Ok(())

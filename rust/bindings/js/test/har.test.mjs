@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 
 import { untagged } from "../cost/tagged.js";
 import * as har from "../har/index.js";
-import { summarizeInputMedia } from "../har/media.js";
+import { summarizeInputMedia } from "../har/input.js";
 import { sameJson } from "./compare.mjs";
 import { callHar, isKnown } from "./har-calls.mjs";
 import { replayAreas } from "./replay.mjs";

@@ -22,7 +22,7 @@ export {
 } from "./zod.js";
 
 export const BachError = ERRORS.BachError;
-export const isBachErrorBody = helper(PROVIDER, "isBachErrorBody");
+export const isBachErrorBody = /* @__PURE__ */ helper(PROVIDER, "isBachErrorBody");
 
 /** The `bach` provider, on the Rust runtime. */
 export function createBach(options = {}) {

@@ -8,7 +8,7 @@ export {
 } from "./zod.js";
 
 export const FirecrawlError = ERRORS.FirecrawlError;
-export const isFirecrawlErrorBody = helper(PROVIDER, "isFirecrawlErrorBody");
+export const isFirecrawlErrorBody = /* @__PURE__ */ helper(PROVIDER, "isFirecrawlErrorBody");
 
 /** The `firecrawl` provider, on the Rust runtime. */
 export function createFirecrawl(options = {}) {

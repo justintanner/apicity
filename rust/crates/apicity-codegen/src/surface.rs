@@ -142,7 +142,7 @@ pub fn error_class_names(provider: &Provider) -> Vec<String> {
 pub fn provider_js(provider: &Provider) -> String {
     let (spec, surface) = (&provider.spec, &provider.surface);
     let mut out = header(provider, "providers");
-    out.push_str("import { defineErrors } from \"../runtime/core.js\";\n");
+    out.push_str("import { defineErrors } from \"../runtime/errors.js\";\n");
     out.push_str("import CHECKS from \"./checks.js\";\n");
     out.push_str("import EXAMPLES from \"./examples.js\";\n");
     out.push_str("import SPEC from \"./spec.js\";\n\n");
@@ -237,7 +237,7 @@ pub fn zod_js(provider: &Provider) -> String {
     let mut out = header(provider, "schemas");
     let functions = helpers::helpers_js(provider, "zod");
     if !named.is_empty() {
-        out.push_str("import { schemaAt } from \"../runtime/core.js\";\n");
+        out.push_str("import { schemaAt } from \"../runtime/schema.js\";\n");
     }
     out.push_str(helpers::import_js(provider, "zod"));
     if !(named.is_empty() && functions.is_empty()) {
@@ -245,14 +245,14 @@ pub fn zod_js(provider: &Provider) -> String {
     }
     for (name, schema) in named {
         out.push_str(&format!(
-            "export const {name} = schemaAt(PROVIDER, {});\n",
+            "export const {name} = /* @__PURE__ */ schemaAt(PROVIDER, {});\n",
             schema.place()
         ));
     }
     for (name, schemas) in provider.tables.maps() {
         let entry = |(key, schema): (&String, &SchemaId)| {
             format!(
-                "  {}: schemaAt(PROVIDER, {}),\n",
+                "  {}: /* @__PURE__ */ schemaAt(PROVIDER, {}),\n",
                 js_key(key),
                 schema.place()
             )

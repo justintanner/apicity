@@ -55,7 +55,7 @@ export function linkDependency(work, name) {
  * Pack `dirs` and unpack them into `work/node_modules`, with their runtime
  * dependencies linked. Returns the unpacked manifests and every entry point.
  */
-export async function installPacked(dirs, work) {
+export async function installPacked(dirs, work, preinstalled = []) {
   const unbuilt = dirs.filter(
     (dir) => !fs.existsSync(path.join(REPO_ROOT, dir, "dist", "src"))
   );
@@ -95,7 +95,7 @@ export async function installPacked(dirs, work) {
     manifests.push(manifest);
   }
 
-  const own = new Set(manifests.map((manifest) => manifest.name));
+  const own = new Set([...preinstalled, ...manifests.map((pkg) => pkg.name)]);
   const dependencies = new Set(
     manifests.flatMap((manifest) => Object.keys(manifest.dependencies ?? {}))
   );

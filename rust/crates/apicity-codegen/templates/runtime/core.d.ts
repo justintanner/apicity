@@ -30,7 +30,10 @@ export declare class ZodError extends Error {
 export type SchemaTypes<S extends RequestSchema<unknown>> =
   NonNullable<S["~standard"]["types"]>;
 
-/** A generated schema. All four parsing methods delegate to the core. */
+/**
+ * All four parsing methods delegate to the same Rust validator.
+ * The first check loads the core synchronously.
+ */
 export interface RequestSchema<Request, Input = Request> {
   /** Standard Schema v1. The optional types member is for inference only. */
   readonly "~standard": {
@@ -191,10 +194,9 @@ export declare class PayGateError extends ApicityError {
 }
 
 /**
- * Load the WebAssembly core. Every call does this on first use; call it
- * yourself to pay the cost early, or to pass the module's bytes (or a
- * compiled module) when the default loader cannot reach
- * `apicity_core.wasm`.
+ * Optionally preload the bundled core or supply your own bytes or module.
+ * Await this before a synchronous judgment on browsers with a smaller
+ * main-thread compilation limit than the core.
  */
 export declare function init(
   source?: BufferSource | WebAssembly.Module

@@ -91,3 +91,17 @@ export const NODE_BUILTIN_PACKAGES = [
   "@apicity/s3",
   "@apicity/xai",
 ];
+
+// Generated KIE passes a Blob through FormData and the Rust core signs
+// Polymarket calls. Neither needs the missing Node 18 globals. The feed
+// wrapper tries to construct the selected WebSocket implementation.
+const missingSocket = {
+  "xai ws.v1.realtime": "Socket is not a constructor",
+  "xai ws.v1.realtime sign-in": "Socket is not a constructor",
+};
+
+export const GENERATED_GAPS = {
+  ...KNOWN_GAPS,
+  node18: missingSocket,
+  node20: missingSocket,
+};

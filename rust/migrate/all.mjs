@@ -59,7 +59,8 @@ const AT_ONCE = Math.max(1, Math.floor(os.availableParallelism() * 0.6));
 /** Run one script; what it printed is thrown when it fails. */
 function run(script, argument) {
   const command = [path.join(HERE, `${script}.mjs`)];
-  if (argument !== undefined) command.push(argument);
+  if (Array.isArray(argument)) command.push(...argument);
+  else if (argument !== undefined) command.push(argument);
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, command, { cwd: REPO });
     const printed = [];
@@ -67,7 +68,12 @@ function run(script, argument) {
     child.stderr.on("data", (chunk) => printed.push(chunk));
     child.on("error", reject);
     child.on("close", (code) => {
-      const name = [script, argument].filter(Boolean).join(" ");
+      const name = [
+        script,
+        Array.isArray(argument) ? argument.join(" ") : argument,
+      ]
+        .filter(Boolean)
+        .join(" ");
       const text = Buffer.concat(printed).toString("utf8");
       if (code === 0) resolve();
       else reject(new Error(`${name} ended with ${code}:\n${text}`));
@@ -85,9 +91,9 @@ async function runEach(script) {
   await Promise.all(Array.from({ length: AT_ONCE }, worker));
 }
 
-async function take({ script, each }) {
+async function take({ script, each, args }) {
   const start = performance.now();
-  await (each ? runEach(script) : run(script));
+  await (each ? runEach(script) : run(script, args));
   const seconds = (performance.now() - start) / 1000;
   console.log(`${script}: ${seconds.toFixed(1)} s`);
 }
@@ -131,23 +137,36 @@ async function takeAll(steps) {
   for (const step of steps) await take(step);
 }
 
-async function deriveAll(withTraces) {
+async function deriveAll(withTraces, maxWorkers) {
   await takeAll(STEPS);
   if (!withTraces) return;
   const traces = path.join(HERE, "../spec/traces");
   const before = digestFiles(traces);
-  await take(TRACES);
+  await take({
+    ...TRACES,
+    args: maxWorkers ? ["--max-workers", maxWorkers] : undefined,
+  });
   if (digestFiles(traces) !== before) await takeAll(STEPS);
 }
 
 const asked = process.argv.slice(2);
+const maxWorkersIndex = asked.indexOf("--max-workers");
+const maxWorkers =
+  maxWorkersIndex >= 0 ? asked[maxWorkersIndex + 1] : undefined;
+if (
+  maxWorkersIndex >= 0 &&
+  (!maxWorkers || !/^[1-9]\d*$/.test(maxWorkers))
+) {
+  console.error("--max-workers must be a positive integer");
+  process.exit(1);
+}
 const spec = path.join(HERE, "../spec");
 const before =
   asked.includes("--check") && asked.includes("--against-worktree")
     ? digestFiles(spec)
     : undefined;
 try {
-  await deriveAll(asked.includes("--traces"));
+  await deriveAll(asked.includes("--traces"), maxWorkers);
 } catch (error) {
   console.error(error.message);
   process.exit(1);

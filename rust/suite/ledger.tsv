@@ -1728,6 +1728,7 @@ tests/unit/request-timeout-and-signal.test.ts	a5e8c38ebb557a6627cf02c9e9d571d046
 tests/unit/retired-input-helpers.test.ts	6cc5ac42c5130ee0cbfecc037a455e3e9d75a67ae0d827798dfa3af43130893c	17	0	0	17	0
 tests/unit/retired-input-images.test.ts	a7324fae3dc7a4ded3a8dc144f9bcd3c53c47d5d59e2c6d335f67d6456301d4d	12	0	0	12	0
 tests/unit/runtime-claims.test.ts	f0234ea87c3bcbde86846928c11c2cbb74dc2e98e3cd70c483f035b0d4538101	5	0	0	5	0
+tests/unit/rust-follow.test.ts	cda3c96921ce9592421b10e90e5de9e25a842f3a126126949aa43f5e9fdf2e29	10	0	0	10	0
 tests/unit/s3-endpoints.test.ts	31bc9034d5b5b944f4a0145b39ba4c0efa7980c4ff6fae0b9d66b4f851351938	21	20	0	0	1
 tests/unit/s3-request-address.test.ts	7c683ff20da324a2d9649a3d54a5f3aef24bb72f25e0efcd95e75e2a20caac43	17	17	0	0	0
 tests/unit/select-green-path.test.ts	cd7f4e0d0874e61a145446c8e5fa026b17e81946b815d5c5d37291325ca88456	6	0	0	6	0

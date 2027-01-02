@@ -20,11 +20,12 @@ const env = {
   CARGO_ENCODED_RUSTFLAGS: `--remap-path-prefix=${sources}=/cargo`,
 };
 
-// CI speeds up the native test builds by changing these two settings.
+// CI and follow speed up native test builds by changing these settings.
 // The bindings embed the release modules byte for byte, so always use
 // the workspace's release settings for the three WebAssembly artifacts.
 delete env.CARGO_PROFILE_RELEASE_LTO;
 delete env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS;
+delete env.CARGO_PROFILE_RELEASE_PANIC;
 
 const { status } = spawnSync(
   "cargo",

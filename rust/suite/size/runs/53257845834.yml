@@ -1,0 +1,105 @@
+name: Core size
+on:
+  push:
+    branches: ["work/ac-1see66-measure"]
+permissions:
+  contents: read
+concurrency:
+  group: core-size
+  cancel-in-progress: true
+env:
+  RUSTUP_TOOLCHAIN: "1.100.1"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: apicity-wasm-3, crate: apicity-wasm, opt: "3", features: "" }
+          - { label: apicity-wasm-z, crate: apicity-wasm, opt: z, features: "" }
+          - { label: apicity-judge-wasm-z, crate: apicity-judge-wasm, opt: z, features: "" }
+          - { label: judge-host-s, crate: apicity-judge-wasm, opt: s, features: "--no-default-features --features document,code" }
+          - { label: judge-host-z, crate: apicity-judge-wasm, opt: z, features: "--no-default-features --features document,code" }
+          - { label: judge-host-nodoc-nocode-z, crate: apicity-judge-wasm, opt: z, features: "--no-default-features" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - name: wasm-opt from Ubuntu's archive, on this temporary ref only
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends binaryen
+          wasm-opt --version; dpkg -s binaryen | grep -E "^(Version|Maintainer)"
+      - name: Build ${{ matrix.label }} and optimise it
+        working-directory: rust
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          source suite/size/opt.sh ${{ matrix.opt }}
+          suite/size/build.sh ${{ matrix.crate }} ${{ matrix.label }} "${OPT[@]}" ${{ matrix.features }}
+          cd target/size
+          on=(--enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int --enable-reference-types --enable-multivalue)
+          for level in Oz Os O3; do
+            /usr/bin/time -f "$level %es" wasm-opt -$level "${on[@]}" ${{ matrix.label }}.wasm -o $level.wasm
+          done
+          for f in ${{ matrix.label }} Oz Os O3; do
+            node -e 'const z=require("zlib"),b=require("fs").readFileSync(process.argv[1]+".wasm");console.log(["SIZE",process.argv[2],process.argv[1],b.length,z.gzipSync(b).length,z.brotliCompressSync(b).length].join("\t"))' $f ${{ matrix.label }}
+          done
+          mkdir out && cp ${{ matrix.label }}.wasm out/ && cp Oz.wasm out/${{ matrix.label }}-opt.wasm && cp O3.wasm out/${{ matrix.label }}-opt3.wasm
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.label }}
+          path: rust/target/size/out/*.wasm
+
+  speed:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - uses: actions/download-artifact@v5
+        with:
+          path: size
+          merge-multiple: true
+      - name: Judge every schema vector with each module
+        run: |
+          mods=(committed=rust/bindings/js/runtime/apicity_core.wasm)
+          for l in apicity-wasm-3-opt apicity-wasm-z apicity-wasm-z-opt apicity-judge-wasm-z apicity-judge-wasm-z-opt judge-host-s judge-host-s-opt judge-host-z judge-host-z-opt judge-host-z-opt3; do mods+=("$l=size/$l.wasm"); done
+          node rust/suite/size/judge-speed.mjs --rounds 5 "${mods[@]}" | tee speed.txt
+          awk -F'\t' 'NR>1 && $4!=0 {bad=1} END{exit bad}' speed.txt
+
+  bundles:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - uses: actions/download-artifact@v5
+        with:
+          path: size
+          merge-multiple: true
+      - name: Bundle the optimised modules for one schema
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          mkdir npm && (cd npm && npm pack --silent @apicity/binance@0.34.10)
+          node rust/suite/size/ways.mjs --npm npm --wasm size --only -z-opt > a.txt 2>&1 &
+          node rust/suite/size/ways.mjs --npm npm --wasm size --only -z-opt --tool vite > b.txt 2>&1 &
+          node rust/suite/size/both.mjs npm size > c.txt 2>&1 &
+          wait
+          cat a.txt b.txt c.txt

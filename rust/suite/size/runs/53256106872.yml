@@ -1,0 +1,77 @@
+name: Core size
+on:
+  push:
+    branches: ["work/ac-1see66-measure"]
+permissions:
+  contents: read
+concurrency:
+  group: core-size
+  cancel-in-progress: true
+env:
+  RUSTUP_TOOLCHAIN: "1.100.1"
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: own-z, opt: z, features: "--features document" , link: "" }
+          - { label: own-nodoc-z, opt: z, features: "--no-default-features --features own", link: "" }
+          - { label: own-z-ld2, opt: z, features: "", link: "-Clink-arg=-O2" }
+          - { label: host-3, opt: "3", features: "--no-default-features --features document", link: "" }
+          - { label: host-s, opt: s, features: "--no-default-features --features document", link: "" }
+          - { label: host-z, opt: z, features: "--no-default-features --features document", link: "" }
+          - { label: host-nodoc-s, opt: s, features: "--no-default-features", link: "" }
+          - { label: host-nodoc-z, opt: z, features: "--no-default-features", link: "" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - name: Build the judge, ${{ matrix.label }}
+        working-directory: rust
+        env:
+          EXTRA_LINK: ${{ matrix.link }}
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          source suite/size/opt.sh ${{ matrix.opt }}
+          time suite/size/build.sh apicity-judge-wasm judge-${{ matrix.label }} "${OPT[@]}" ${{ matrix.features }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: judge-${{ matrix.label }}
+          path: |
+            rust/target/size/*.wasm
+            rust/target/size/*.map
+
+  speed:
+    needs: judge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - uses: actions/download-artifact@v5
+        with:
+          path: size
+          pattern: judge-*
+          merge-multiple: true
+      - name: Judge every schema vector with each module
+        run: |
+          mods=(committed=rust/bindings/js/runtime/apicity_core.wasm)
+          for l in own-z own-nodoc-z host-3 host-s host-z host-nodoc-z; do mods+=("$l=size/judge-$l.wasm"); done
+          node rust/suite/size/judge-speed.mjs --rounds 5 "${mods[@]}" | tee speed.txt
+          awk -F'\t' 'NR>1 && $4!=0 {bad=1} END{exit bad}' speed.txt
+      - name: The first judgment of a new process
+        run: |
+          for round in $(seq 15); do for l in own-z host-s host-z; do
+            echo "$l $(node rust/suite/size/judge-speed.mjs --first size/judge-$l.wasm)"
+          done; echo "committed $(node rust/suite/size/judge-speed.mjs --first rust/bindings/js/runtime/apicity_core.wasm)"; done > first.txt
+          sort -k1,1 -k2,2n first.txt | awk '{a[$1]=a[$1]" "$2} END{for(k in a){split(a[k],v," ");print k, "median", v[8], "ms, fastest", v[1]}}' | sort

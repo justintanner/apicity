@@ -1,0 +1,138 @@
+name: Core size
+on:
+  push:
+    branches: ["work/ac-1see66-measure"]
+permissions:
+  contents: read
+concurrency:
+  group: core-size
+  cancel-in-progress: true
+env:
+  RUSTUP_TOOLCHAIN: "1.100.1"
+jobs:
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: ["3", "2", "s", "z", "mix"]
+        crate: [apicity-wasm, apicity-judge-wasm]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - name: Build ${{ matrix.crate }} at ${{ matrix.opt }}
+        working-directory: rust
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          which wasm-opt || echo "no wasm-opt on the runner"
+          source suite/size/opt.sh ${{ matrix.opt }}
+          time suite/size/build.sh ${{ matrix.crate }} ${{ matrix.crate }}-${{ matrix.opt }} "${OPT[@]}"
+      - name: What it is made of
+        working-directory: rust/target/size
+        run: |
+          name=${{ matrix.crate }}-${{ matrix.opt }}
+          for f in "$name.wasm"; do
+            echo "$f raw $(wc -c <"$f") gzip $(gzip -9c "$f" | wc -c) brotli $(node -e 'const z=require("zlib");console.log(z.brotliCompressSync(require("fs").readFileSync(process.argv[1]),{params:{[z.constants.BROTLI_PARAM_QUALITY]:11,[z.constants.BROTLI_PARAM_LGWIN]:24}}).length)' "$f")"
+          done
+          if [[ $name == apicity-wasm-3 ]]; then
+            node ../../suite/size/inspect.mjs strip ../../bindings/js/runtime/apicity_core.wasm committed.wasm
+            cmp committed.wasm "$name.wasm" && echo "same code and data as the committed core"
+          fi
+          node ../../suite/size/inspect.mjs parts "$name.named.wasm" "$name.map"
+          node ../../suite/size/inspect.mjs top "$name.named.wasm" 40
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.crate }}-${{ matrix.opt }}
+          path: |
+            rust/target/size/*.wasm
+            rust/target/size/*.map
+          compression-level: 6
+
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: ["3", "s", "z", "mix"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build apicity-test at ${{ matrix.opt }}
+        working-directory: rust
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          source suite/size/opt.sh ${{ matrix.opt }}
+          time cargo build --release --locked -p apicity-test "${OPT[@]}"
+          cp target/release/apicity-test "apicity-test-${{ matrix.opt }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: native-${{ matrix.opt }}
+          path: rust/apicity-test-${{ matrix.opt }}
+
+  judge-speed:
+    needs: wasm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - uses: actions/download-artifact@v5
+        with:
+          path: size
+          pattern: apicity-*
+          merge-multiple: true
+      - name: Judge every schema vector with each module
+        run: |
+          mods=()
+          for c in apicity-wasm apicity-judge-wasm; do for o in 3 s z mix; do mods+=("$c-$o=size/$c-$o.wasm"); done; done
+          node rust/suite/size/judge-speed.mjs --rounds 5 "${mods[@]}"
+      - name: The first judgment of a new process
+        run: |
+          for round in $(seq 15); do for c in apicity-wasm apicity-judge-wasm; do for o in 3 s z mix; do
+            echo "$c-$o $(node rust/suite/size/judge-speed.mjs --first size/$c-$o.wasm)"
+          done; done; done > first.txt
+          sort -k1,1 -k2,2n first.txt | awk '{a[$1]=a[$1]" "$2} END{for(k in a){split(a[k],v," ");print k, "median", v[8], "ms, fastest", v[1]}}' | sort
+
+  suite-speed:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - uses: actions/download-artifact@v5
+        with:
+          path: size
+          pattern: native-*
+          merge-multiple: true
+      - name: Seconds of apicity-test suite, in turns
+        run: |
+          chmod +x size/apicity-test-*
+          cp size/apicity-test-* rust/
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env "HOME=$HOME" "PATH=$PATH" bash -euc '
+            cd rust
+            nproc
+            ./apicity-test-3 suite | tail -5
+            for round in 1 2 3 4 5; do for o in 3 s z mix; do
+              a=$EPOCHREALTIME; ./apicity-test-$o suite >/dev/null; b=$EPOCHREALTIME
+              echo "suite $o $(( (${b/./} - ${a/./}) / 1000 )) ms"
+            done; done' | tee suite.txt
+          grep "^suite" suite.txt | sort -k2,2 -k3,3n | awk '{a[$2]=a[$2]" "$3} END{for(k in a){split(a[k],v," ");print k, "median", v[3], "ms of", a[k]}}'

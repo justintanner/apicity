@@ -1,0 +1,78 @@
+name: Core size
+on:
+  push:
+    branches: ["work/ac-1see66-measure"]
+permissions:
+  contents: read
+concurrency:
+  group: core-size
+  cancel-in-progress: true
+env:
+  RUSTUP_TOOLCHAIN: "1.100.1"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: apicity-wasm-z, crate: apicity-wasm, features: "" }
+          - { label: apicity-judge-wasm-z, crate: apicity-judge-wasm, features: "" }
+          - { label: judge-host-z, crate: apicity-judge-wasm, features: "--no-default-features --features document,code" }
+          - { label: judge-host-nodoc-nocode-z, crate: apicity-judge-wasm, features: "--no-default-features" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - name: Build ${{ matrix.label }}
+        working-directory: rust
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          source suite/size/opt.sh z
+          suite/size/build.sh ${{ matrix.crate }} ${{ matrix.label }} "${OPT[@]}" ${{ matrix.features }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.label }}
+          path: |
+            rust/target/size/*.wasm
+            rust/target/size/*.map
+
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+      - uses: actions/download-artifact@v5
+        with:
+          path: size
+          merge-multiple: true
+      - name: Bundle every way for one schema
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          mkdir npm && (cd npm && npm pack --silent @apicity/binance@0.34.10)
+          node rust/suite/size/ways.mjs --npm npm --wasm size --keep kept &
+          node rust/suite/size/ways.mjs --npm npm --wasm size --tool vite > vite.txt 2>&1 &
+          wait
+          cat vite.txt
+          cp rust/bindings/js/runtime/apicity_core.wasm size/today.wasm
+      - name: Install repository Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Time the first verdict on the page with only loopback
+        run: |
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "PATH=$PATH" "HOME=$HOME" "GITHUB_ACTIONS=$GITHUB_ACTIONS" LANG=C.UTF-8 node rust/suite/size/browser-start.mjs kept size 15

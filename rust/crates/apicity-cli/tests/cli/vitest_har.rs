@@ -768,7 +768,7 @@ fn har_commands_read_new_and_old_recordings() {
     }});
     let entry = "/log/entries/0";
     let files = [
-        with(&pictured, &[estimate.clone()]),
+        with(&pictured, std::slice::from_ref(&estimate)),
         streamed.clone(),
         with(
             &pictured,
@@ -1816,7 +1816,11 @@ fn an_approval_is_kept_from_one_run_to_the_next() {
     }
     let sandbox = Sandbox::with_server(&server.origin());
     let approval = grant_for("openai");
-    let call = with_grant(armed(EMBEDDINGS.call()), "openai", &approval);
+    // Put there once: what a case holds is written anew before each run.
+    let folder = sandbox.root.join(GRANTS);
+    fs::create_dir_all(&folder).expect("a folder for grants");
+    fs::write(folder.join("openai.grant"), &approval.token).expect("the grant");
+    let call = armed(EMBEDDINGS.call());
     for _ in 0..3 {
         let outcome = run_in(Cli::Rust, &call, &sandbox);
         assert_eq!(outcome.code, 0, "{}", outcome.stderr);
@@ -1827,7 +1831,7 @@ fn an_approval_is_kept_from_one_run_to_the_next() {
         );
     }
     assert_eq!(server.take_seen().len(), 3);
-    let uses = fs::read_to_string(sandbox.root.join(GRANTS).join("uses.jsonl"));
+    let uses = fs::read_to_string(folder.join("uses.jsonl"));
     let uses = uses.expect("each use is on record");
     assert_eq!(uses.lines().count(), 3, "{uses}");
     assert!(!uses.contains(&approval.token), "{uses}");

@@ -204,7 +204,10 @@ fn inline_data_url_candidate(root: &Path, entry: &InlineDataUrl) -> Candidate {
         .map(|(_, payload)| payload)
         .expect("an inline data URL carries ;base64,");
     let bytes = apicity_har::js::base64::decode(payload);
-    Candidate::new(format!("{}#inline{}", entry.test, entry.extension), bytes)
+    Candidate::new(
+        format!("{}#inline{}", entry.test, entry.extension),
+        bytes,
+    )
 }
 
 /// The content of an inline body, after checking that the named test still

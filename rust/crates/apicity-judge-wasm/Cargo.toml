@@ -1,0 +1,25 @@
+[package]
+name = "apicity-judge-wasm"
+description = "EXPERIMENT ac-1see66: the schemas' judge alone behind the C ABI of apicity-wasm."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = ["document"]
+# Write a schema as JSON Schema (`.toJSONSchema()`).
+document = []
+
+[dependencies]
+apicity-abi.workspace = true
+apicity-check.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

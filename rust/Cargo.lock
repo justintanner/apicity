@@ -147,6 +147,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "apicity-judge-wasm"
+version = "0.34.10"
+dependencies = [
+ "apicity-abi",
+ "apicity-check",
+ "serde_json",
+]
+
+[[package]]
 name = "apicity-node"
 version = "0.34.10"
 dependencies = [

@@ -16,6 +16,7 @@ members = [
   "crates/apicity-cli",
   "crates/apicity-codegen",
   "crates/apicity-wasm",
+  "crates/apicity-judge-wasm",
   "bindings/rust/apicity",
   "crates/apicity-test",
   "crates/apicity-vectors",

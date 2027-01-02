@@ -26,6 +26,7 @@
 
 #![allow(dead_code)]
 
+pub mod blank;
 pub mod calls;
 pub mod corpora;
 pub mod crash;

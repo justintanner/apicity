@@ -79,7 +79,7 @@ function client(checker, type, at, seen, out) {
   seen.delete(type);
 }
 
-export function surface(program, file, module) {
+export function surface(program, file, module, generics = new Map()) {
   const checker = program.getTypeChecker();
   const source = program.getSourceFile(file);
   const symbol = checker.getSymbolAtLocation(source);
@@ -94,7 +94,7 @@ export function surface(program, file, module) {
     const value = Boolean(target.flags & ts.SymbolFlags.Value);
     const type = value
       ? checker.getTypeOfSymbolAtLocation(target, source)
-      : checker.getDeclaredTypeOfSymbol(target);
+      : (generics.get(target) ?? checker.getDeclaredTypeOfSymbol(target));
     const kind = !value
       ? "type"
       : target.flags & ts.SymbolFlags.Class
@@ -174,4 +174,53 @@ export function compare(checker, expected, actual) {
   if (!expected.type) return "ok";
   if (isAny(expected.type) !== isAny(actual.type)) return "one any";
   return fits(checker, actual.type, expected.type) ? "ok" : "incompatible";
+}
+
+// Zod itself and RequestSchema intentionally differ. Compare the data on
+// either side of the check independently from the schema object's methods.
+// Go by the type, not a suffix (e.g. ElevenLabsPhoneNumberProvider).
+export function schemaComparison(checker, expected, actual) {
+  const original = expected?.type;
+  if (!original?.getProperty("_zod") || !original.getProperty("parse")) return;
+  const member = (type, key) => {
+    const prop = type?.getProperty(key);
+    if (prop) return checker.getTypeOfSymbol(prop);
+  };
+  const input = member(original, "_input");
+  const output = member(original, "_output");
+  const generated = actual?.type;
+  const types = member(member(generated, "~standard"), "types");
+  const data = types && checker.getNonNullableType(types);
+  const accepted = member(data, "input");
+  const result = member(data, "output");
+  const methods = ["parse", "safeParse", "parseAsync", "safeParseAsync"];
+  const results = methods.map((key) => {
+    const signature = member(generated, key)?.getCallSignatures()[0];
+    if (!signature) return;
+    const parameter = signature.getParameters()[0];
+    if (
+      !parameter ||
+      !(checker.getTypeOfSymbol(parameter).flags & ts.TypeFlags.Unknown)
+    )
+      return;
+    const value = signature.getReturnType();
+    const async = key.endsWith("Async");
+    if (async && !value.getProperty("then")) return;
+    const type = async ? checker.getAwaitedType(value) : value;
+    if (!key.startsWith("safe")) return type;
+    const success =
+      type?.isUnion() &&
+      type.types.find(
+        (part) => member(part, "success") === checker.getTrueType()
+      );
+    return success ? member(success, "data") : undefined;
+  });
+  const outputs = [result, ...results];
+  const match = (a, b) => Boolean(a && b && fits(checker, a, b));
+  return [
+    match(accepted, input),
+    match(input, accepted),
+    outputs.every((value) => match(value, output)),
+    outputs.every((value) => match(output, value)),
+  ];
 }

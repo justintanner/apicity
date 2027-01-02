@@ -18,6 +18,7 @@ interface Step {
   id?: string;
   run?: string;
   uses?: string;
+  with?: { path?: string; key?: string };
   if?: string;
   "continue-on-error"?: boolean;
 }
@@ -55,7 +56,57 @@ const pureCommands = rustPure.steps.flatMap((step) => step.run ?? []);
 const captureCommands = rustCapture.steps.flatMap((step) => step.run ?? []);
 const parityCommands = rustParity.steps.flatMap((step) => step.run ?? []);
 const oracle = rust.steps.find((step) => step.id === "oracle");
+const canPopulate =
+  "github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.restore.outputs.cache-hit != 'true'";
 const drift = "node rust/migrate/all.mjs --check";
+
+function checkCargoCache(name: string, job: Job): Step[] {
+  const cached = ["rust", "rust-pure", "rust-windows"].includes(name);
+  const cache = job.steps.filter((step) =>
+    step.uses?.startsWith("actions/cache")
+  );
+  expect(
+    cache.map((s) => s.uses),
+    name
+  ).toEqual(
+    cached ? ["actions/cache/restore@v6", "actions/cache/save@v6"] : []
+  );
+  const [restore, save] = cache;
+  const clean = job.steps.find((s) =>
+    s.run?.includes("cargo clean --workspace")
+  );
+  if (!cached) return [];
+  expect(restore.id).toBe("restore");
+  expect(restore.with?.path?.trim().split("\n")).toEqual([
+    "~/.cargo/registry/index",
+    "~/.cargo/registry/cache",
+    "rust/target/release",
+    "rust/target/wasm32-unknown-unknown/release",
+  ]);
+  expect(restore.with).not.toHaveProperty("restore-keys");
+  for (const part of [
+    "steps.image.outputs.name",
+    "runner.arch",
+    "env.RUSTUP_TOOLCHAIN",
+    "env.CARGO_PROFILE_RELEASE_LTO",
+    "env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
+    "env.CARGO_PROFILE_RELEASE_PANIC",
+    "hashFiles('rust/Cargo.lock', 'rust/Cargo.toml', 'rust/migrate/wasm.mjs')",
+  ])
+    expect(restore.with?.key, name).toContain(part);
+  expect(job.steps.find((s) => s.id === "image")?.run).toContain(
+    "${ImageOS:?}-${ImageVersion:?}"
+  );
+  if (!clean) throw new Error(`Missing cargo clean step in ${name}`);
+  expect(clean.run).toContain("--target wasm32-unknown-unknown");
+  expect(job.steps.slice(-2)).toEqual([clean, save]);
+  expect(save.with).toEqual({
+    path: restore.with?.path,
+    key: "${{ steps.restore.outputs.cache-primary-key }}",
+  });
+
+  return [clean, save];
+}
 
 describe("Rust workspace CI", () => {
   it("keeps CI on every branch and independent of the Rust jobs", () => {
@@ -75,6 +126,8 @@ describe("Rust workspace CI", () => {
   it("runs all five parallel jobs for Rust or workflow changes and any manual dispatch", () => {
     const paths = ["rust/**", ".github/workflows/rust.yml"];
     expect(workspace.name).toBe("Rust");
+    // A final push outside rust/ on a Rust PR still needs checks. The
+    // pull_request path filter sees the whole diff, including on drafts.
     expect(workspace.on).toEqual({
       push: { branches: ["main", "stable"], paths },
       pull_request: { paths },
@@ -106,15 +159,18 @@ describe("Rust workspace CI", () => {
               step.uses?.startsWith("actions/setup-node@") ||
               step.uses?.startsWith("actions/cache@")
           ),
-          "rust-pure must not set up pnpm, Node, or a cache action"
+          "rust-pure must not set up pnpm, Node, or a combined cache action"
         ).toBe(false);
       } else {
         expect(job.steps[checkout + 2].uses, name).toMatch(
           /^pnpm\/action-setup@/
         );
       }
+      const populationSteps = checkCargoCache(name, job);
       for (const step of job.steps) {
-        if (step.run === drift) {
+        if (populationSteps.includes(step)) {
+          expect(step.if).toBe(canPopulate);
+        } else if (step.run === drift) {
           expect(step.if).toBe("steps.oracle.outputs.follow == 'true'");
         } else {
           expect(step.if).toBeUndefined();
@@ -332,8 +388,8 @@ describe("Rust workspace CI", () => {
     for (const command of [
       "core.autocrlf false",
       'pnpm -r --filter "./packages/**" run build',
-      "cargo build",
-      "cargo test",
+      "cargo build --manifest-path rust/Cargo.toml --release --workspace --locked --lib --bins --tests --timings",
+      "cargo test --manifest-path rust/Cargo.toml --release --workspace --locked",
       "apicity-test.exe all",
     ]) {
       const position = script.indexOf(command, offset);

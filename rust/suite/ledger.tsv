@@ -1130,7 +1130,7 @@ tests/unit/ci-rust-workspace.test.ts	627a141b7e83c795426c5fcb5d429759ae517263be4
 tests/unit/ci-workflow-concurrency.test.ts	b59d0dbe36cc089401be6ee4f31bc6f9f294441c6bade039012d0d65f8904841	4	0	0	4	0
 tests/unit/cli-argument-binding.test.ts	790f5a1d2bac70557b50a44f2ed7ae4a3bc3fc618efc66fb74d6ae8b7f86f965	49	0	48	1	0
 tests/unit/cli-call-shapes.test.ts	11eef2de4fa65dc0220a87f5dd24b29d76749fc70b78823a5a79b9081956c6fb	23	0	6	17	0
-tests/unit/cli-catalog-resolution.test.ts	dd029028c54ed406356df26ff7276783539cc5aaf609aa086fa0e0b69d606d24	13	0	6	7	0
+tests/unit/cli-catalog-resolution.test.ts	dd029028c54ed406356df26ff7276783539cc5aaf609aa086fa0e0b69d606d24	13	0	5	7	1
 tests/unit/cli-catalog.test.ts	e5d24dbd3f56da079fd8d3036ade8d5f1a2c7740953b68fa2026686b5b5da583	32	0	31	1	0
 tests/unit/cli-credentials.test.ts	5d2e81c8ab3bc67e73446869b0f4269ae8270841e7265dd4bab72a86a6878faf	56	0	55	1	0
 tests/unit/cli-discovery.test.ts	649a040e119a7f51a874478b4b696c359e63567694dd6df61278d7ae5bf9bac0	63	0	55	8	0
@@ -1145,7 +1145,7 @@ tests/unit/cli-har-report.test.ts	2a0c2e84910c286ebb2ee03a00d0081c19b27240e0766e
 tests/unit/cli-har.test.ts	231b00b1d4ce170f764ed883f8b090311eb168f4fe0722381ac8de928a60c7fc	15	0	0	0	15
 tests/unit/cli-one-password-multiline.test.ts	1a369994a9c86f3c4b2b11065b375b479f20bc928d2345ae419534bf234cd09a	16	0	16	0	0
 tests/unit/cli-one-password.test.ts	460018de22447b4d8127ce8c99377628a67edf9894ba8a3c18c84a0842de0538	30	0	22	8	0
-tests/unit/cli-output-downloads.test.ts	9945990967ed8e88bd96ae3dad769f9293b16623a016a39280f54bb61d349936	54	0	54	0	0
+tests/unit/cli-output-downloads.test.ts	9945990967ed8e88bd96ae3dad769f9293b16623a016a39280f54bb61d349936	54	0	53	0	1
 tests/unit/cli-output.test.ts	bef5a6b1a150e09cbb43d59cc8282be38fcc114b04ec8d8518b4987a2b1e2ad2	21	0	21	0	0
 tests/unit/cli-paygate-coverage.test.ts	213f3041502ddcd350cbdb5625db69a59d8c4a42d2a2c65b184c98e0a5e9f3c9	7	0	0	0	7
 tests/unit/cli-paygate-grant.test.ts	5b001fe38a77c4d3183b7a9c47b4c585e560f240811f9e8542e72189faa9a93a	9	0	0	0	9
@@ -1545,7 +1545,7 @@ tests/unit/harness-request-bodies.test.ts	f9946bf7ad64b69d0b9497c97647a6f6a6ae4a
 tests/unit/harness-scrub.test.ts	99e0159851e33b7bd2d396601d46bda3f58c833a62e5848462f71d9fc84f3efb	16	5	0	11	0
 tests/unit/harness-stored-body.test.ts	24fdfbbf0b8bc933f2a2dde548af479e0cfaae5ace2b76c212cfded05506eb82	7	3	0	4	0
 tests/unit/harness-telegram.test.ts	edf8537c7a67f728d4f162a6b3e66c0785c205460b59de95375c0791cbb5748d	9	4	0	5	0
-tests/unit/ids-in-addresses.test.ts	d94cb70b5ca44454168c7b12821985e1532f799e8e47bcc8516719c4a6278e96	41	0	41	0	0
+tests/unit/ids-in-addresses.test.ts	d94cb70b5ca44454168c7b12821985e1532f799e8e47bcc8516719c4a6278e96	41	0	33	0	8
 tests/unit/ignore-shadow-guard.test.ts	6290167757387328c7ff3a240bac353c8280638af7ee3b5dcb1eb1decf3e6989	12	0	0	12	0
 tests/unit/kie-agent-proxies-wiring.test.ts	d59192c54fa52b6feda0b5a34ad03d3caec59afabc5ebc5a7274116fcd0cc26a	4	4	0	0	0
 tests/unit/kie-anthropic-error-bodies.test.ts	2a99846ed0b69333b8c405be6e8e161a027bd68b9797d5b7d7cf1f0cc8379f4b	36	36	0	0	0

@@ -12,7 +12,12 @@ serde.workspace = true
 # raw_value: a function's body is not read before its first call.
 serde_json = { workspace = true, features = ["raw_value"] }
 indexmap.workspace = true
-url = "2"
+url = { version = "2", optional = true }
+
+[features]
+default = ["own"]
+# The regular expressions and URLs of this crate; without it, the host's.
+own = ["dep:url"]
 
 [lints]
 workspace = true

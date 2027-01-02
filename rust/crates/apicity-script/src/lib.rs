@@ -19,7 +19,12 @@ pub mod js;
 pub mod js_value;
 mod library;
 mod ops;
+#[cfg(not(feature = "own"))]
+pub mod host;
+#[cfg(feature = "own")]
 mod regex;
+#[cfg(not(feature = "own"))]
+use host as regex;
 mod render;
 mod scope;
 pub mod survey;

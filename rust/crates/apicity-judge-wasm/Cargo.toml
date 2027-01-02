@@ -12,13 +12,14 @@ publish = false
 crate-type = ["cdylib"]
 
 [features]
-default = ["document"]
+default = ["document", "own"]
+own = ["apicity-check/own"]
 # Write a schema as JSON Schema (`.toJSONSchema()`).
 document = []
 
 [dependencies]
 apicity-abi.workspace = true
-apicity-check.workspace = true
+apicity-check = { path = "../apicity-check", default-features = false }
 serde_json.workspace = true
 
 [lints]

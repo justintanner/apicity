@@ -7,6 +7,7 @@
 
 use std::rc::Rc;
 
+#[cfg(feature = "own")]
 use url::Url;
 
 use super::ast::Name;
@@ -745,7 +746,26 @@ fn entry_pairs(value: &Value) -> Res<Vec<(Value, Value)>> {
         .collect()
 }
 
+#[cfg(not(feature = "own"))]
+fn new_url(args: &[Value]) -> Res<Value> {
+    if args.len() > 1 {
+        return Err("unsupported: new URL with a base".to_string());
+    }
+    let parts = super::host::url_parts(&argument_text(args, 0)?).ok_or("Invalid URL")?;
+    let names = [
+        "href", "origin", "protocol", "username", "password", "host", "hostname", "port",
+        "pathname", "search", "hash",
+    ];
+    let properties = names.into_iter().zip(&parts);
+    Ok(Value::object(
+        properties
+            .map(|(name, text)| (Rc::from(name), Value::str(text)))
+            .collect(),
+    ))
+}
+
 /// `new URL(text)`: the parts of the address as properties.
+#[cfg(feature = "own")]
 fn new_url(args: &[Value]) -> Res<Value> {
     if args.len() > 1 {
         return Err("unsupported: new URL with a base".to_string());

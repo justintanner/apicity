@@ -12,7 +12,7 @@ out=$PWD/target/size
 mkdir -p "$out"
 sources=${CARGO_HOME:-$HOME/.cargo}/registry/src
 sep=$'\x1f'
-export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$sources=/cargo${sep}-Clink-arg=-Map=$out/$label.map${sep}-Clink-arg=--demangle"
+export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$sources=/cargo${sep}-Clink-arg=-Map=$out/$label.map${sep}-Clink-arg=--demangle${EXTRA_LINK:+$sep$EXTRA_LINK}"
 CARGO_PROFILE_RELEASE_STRIP=none cargo build --release --locked \
   --target wasm32-unknown-unknown --target-dir "target/size-build/$label" -p "$crate" "$@"
 cp "target/size-build/$label/wasm32-unknown-unknown/release/${crate//-/_}.wasm" "$out/$label.named.wasm"

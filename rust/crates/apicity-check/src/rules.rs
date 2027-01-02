@@ -11,6 +11,7 @@ use apicity_script::{
     Value,
 };
 use serde_json::{Number, Value as Json};
+#[cfg(feature = "own")]
 use url::Url;
 
 use crate::parse::Payload;
@@ -255,7 +256,14 @@ fn check_url(rule: &UrlRule, payload: &mut Payload) -> Result<(), Failure> {
             .push(url_issue(&value, Some("Invalid URL format"), None));
         return Ok(());
     }
-    let Ok(url) = Url::parse(trimmed) else {
+    #[cfg(feature = "own")]
+    let parsed = Url::parse(trimmed)
+        .map(|url| (url.host_str().unwrap_or("").to_string(), url.scheme().to_string()))
+        .ok();
+    #[cfg(not(feature = "own"))]
+    let parsed = apicity_script::host::url_parts(trimmed)
+        .map(|parts| (parts[6].clone(), parts[2].trim_end_matches(':').to_string()));
+    let Some((hostname, scheme)) = parsed else {
         payload.issues.push(url_issue(&value, None, None));
         return Ok(());
     };
@@ -263,9 +271,9 @@ fn check_url(rule: &UrlRule, payload: &mut Payload) -> Result<(), Failure> {
         (
             &rule.hostname,
             "Invalid hostname",
-            url.host_str().unwrap_or(""),
+            hostname.as_str(),
         ),
-        (&rule.protocol, "Invalid protocol", url.scheme()),
+        (&rule.protocol, "Invalid protocol", scheme.as_str()),
     ];
     for (pattern, note, part) in parts {
         let Some(pattern) = pattern else { continue };

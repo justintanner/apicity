@@ -8,12 +8,16 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-apicity-script.workspace = true
+apicity-script = { path = "../apicity-script", default-features = false }
 indexmap.workspace = true
 serde.workspace = true
 # raw_value: a schema is not read before a request is held against it.
 serde_json = { workspace = true, features = ["raw_value"] }
-url = "2"
+url = { version = "2", optional = true }
+
+[features]
+default = ["own"]
+own = ["dep:url", "apicity-script/own"]
 
 [dev-dependencies]
 flate2.workspace = true

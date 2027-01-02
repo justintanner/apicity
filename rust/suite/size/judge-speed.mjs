@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+import { hostFor } from "./host.mjs";
 
 const RUST = path.resolve(import.meta.dirname, "../..");
 const encoder = new TextEncoder();
@@ -12,7 +13,9 @@ const decoder = new TextDecoder();
 
 function open(file) {
   const bytes = fs.readFileSync(file);
-  const own = new WebAssembly.Instance(new WebAssembly.Module(bytes), {}).exports;
+  const module = new WebAssembly.Module(bytes);
+  const host = hostFor(() => own);
+  const own = new WebAssembly.Instance(module, { host }).exports;
   const write = (block) => {
     const ptr = own.apicity_alloc(block.length);
     new Uint8Array(own.memory.buffer, ptr, block.length).set(block);
@@ -73,6 +76,8 @@ for (const file of fs.readdirSync(path.join(RUST, "spec/schema-vectors"))) {
     const schema = key.startsWith("guard ") ? table.guards[key.slice(6)] : table.endpoints[key];
     if (schema === undefined) throw new Error("no schema " + name + " " + key);
     const missing = value?.$undefined !== undefined;
+    // Inside a value the JavaScript side says `undefined` with this word.
+    if (!missing && line.includes('{"$undefined":true}')) continue;
     questions.push(encoder.encode(JSON.stringify({ provider, schema, ...(missing ? {} : { value }) })));
     wanted.push({ missing, verdict: JSON.stringify(verdict) });
   }

@@ -11,9 +11,10 @@ use common::oracle::Oracle;
 use common::server::Answer;
 use common::sweep::Swept;
 use common::vectors::{
-    broken_answers, calls_from, calls_named, can_stream, command_line, command_with_key,
-    explained_answers, one_of_each_reader, ordinary_answer, stream_answers, unwelcome_answers,
-    with_credentials, with_null_request, with_stream, without_method, without_request, Vector,
+    broken_answers, calls_from, calls_from_each, calls_named, can_stream, command_line,
+    command_with_key, explained_answers, one_of_each_reader, ordinary_answer, stream_answers,
+    unwelcome_answers, with_credentials, with_ids_that_escape, with_null_request, with_stream,
+    without_method, without_request, Vector, LOOKS_TWO_THINGS_UP,
 };
 use common::{both_forms, case, run, Case, Cli};
 
@@ -37,14 +38,33 @@ fn every_endpoint_without_its_method_named_does_the_same() {
 
 #[test]
 fn every_endpoint_escapes_its_parameters_the_same() {
-    ORACLE.assert_same_sweep("escaping", calls_named("enc", &[ordinary_answer()]));
+    ORACLE.assert_same_sweep_except(
+        "escaping",
+        calls_named("enc", &[ordinary_answer()]),
+        &[LOOKS_TWO_THINGS_UP],
+    );
+}
+
+/// An id with a slash, a question mark or a number sign in it, or one that is
+/// a step in a path, could make a call reach another endpoint.
+#[test]
+fn every_endpoint_keeps_each_id_in_its_place_the_same() {
+    let commands = |vector: &Vector| {
+        let calls = with_ids_that_escape(vector);
+        calls.iter().map(command_with_key).collect()
+    };
+    ORACLE.assert_same_sweep(
+        "ids in addresses",
+        calls_from_each("full", &[ordinary_answer()], commands),
+    );
 }
 
 #[test]
 fn every_endpoint_reports_an_unwelcome_answer_the_same() {
-    ORACLE.assert_same_sweep(
+    ORACLE.assert_same_sweep_except(
         "unwelcome answers",
         calls_named("min", &unwelcome_answers()),
+        &[LOOKS_TWO_THINGS_UP],
     );
 }
 
@@ -66,15 +86,20 @@ fn with_each_answer(calls: &[Swept], answers: Vec<Answer>) -> Vec<Swept> {
 #[test]
 fn every_field_that_explains_a_failure_is_read_the_same() {
     let calls = one_of_each_reader(calls_named("min", &[ordinary_answer()]));
-    ORACLE.assert_same_sweep(
+    ORACLE.assert_same_sweep_except(
         "explained failures",
         with_each_answer(&calls, explained_answers()),
+        &[LOOKS_TWO_THINGS_UP],
     );
 }
 
 #[test]
 fn every_endpoint_copes_with_a_broken_answer_the_same() {
-    ORACLE.assert_same_sweep("broken answers", calls_named("min", &broken_answers()));
+    ORACLE.assert_same_sweep_except(
+        "broken answers",
+        calls_named("min", &broken_answers()),
+        &[LOOKS_TWO_THINGS_UP],
+    );
 }
 
 /// Which S3 calls need the body differs from one to the next.

@@ -56,13 +56,26 @@ function takeValue(argv, index, flag) {
 
 /** Read the command line into options. */
 function parseArgs(argv) {
-  const options = { filters: [], mergeOnly: false, check: false, help: false };
+  const options = {
+    filters: [],
+    mergeOnly: false,
+    check: false,
+    help: false,
+    maxWorkers: undefined,
+  };
   for (let index = 0; index < argv.length; index++) {
     const arg = argv[index];
     if (arg === "--help" || arg === "-h") options.help = true;
     else if (arg === "--merge-only") options.mergeOnly = true;
     else if (arg === "--check") options.check = true;
-    else if (arg === "--work" || arg === "--out" || arg === "--baseline") {
+    else if (arg === "--max-workers") {
+      const value = takeValue(argv, index, arg);
+      if (!/^[1-9]\d*$/.test(value)) {
+        throw new RunError(`${arg} must be a positive integer`);
+      }
+      options.maxWorkers = value;
+      index++;
+    } else if (arg === "--work" || arg === "--out" || arg === "--baseline") {
       options[arg.slice(2)] = path.resolve(takeValue(argv, index, arg));
       index++;
     } else if (arg.startsWith("--")) {
@@ -91,7 +104,7 @@ function prepareWork(options) {
  * Run the suite under the tracer. The recordings are fingerprinted before
  * and after: a traced run that changed one is a failed run.
  */
-async function runSuite(work, env, filters) {
+async function runSuite(work, env, filters, maxWorkers) {
   fs.writeFileSync(
     path.join(work, "fixtures.json"),
     JSON.stringify(fixtureIndex())
@@ -102,6 +115,7 @@ async function runSuite(work, env, filters) {
     filters: filters.length > 0 ? filters : [DEFAULT_FILTER],
     reportFile: path.join(work, "report.json"),
     logFile: path.join(work, "vitest.log"),
+    maxWorkers,
   });
   if (recordingsFingerprint() !== before) {
     throw new RunError(
@@ -365,7 +379,7 @@ async function main() {
   const { env, withheld } = tracedEnvironment(process.env, specs, work);
   const run = options.mergeOnly
     ? readRun(work)
-    : await runSuite(work, env, options.filters);
+    : await runSuite(work, env, options.filters, options.maxWorkers);
 
   const files = collectFiles(work);
   requireCleanRun(work, files);

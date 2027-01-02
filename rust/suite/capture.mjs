@@ -17,12 +17,20 @@ const { values } = parseArgs({
   options: {
     check: { type: "boolean" },
     out: { type: "string" },
+    "max-workers": { type: "string" },
     shard: { type: "string" },
     join: { type: "string" },
     "on-drift": { type: "string" },
   },
 });
 if (process.versions.node !== "22.17.1") throw new Error("Use Node 22.17.1");
+const maxWorkers = values["max-workers"];
+if (
+  maxWorkers !== undefined &&
+  (!/^[1-9]\d*$/.test(maxWorkers) || Number.parseInt(maxWorkers, 10) < 1)
+) {
+  throw new Error(`--max-workers must be a positive integer, got ${maxWorkers}`);
+}
 if (values.shard && (values.join || values.check || !values.out))
   throw new Error("Use --shard N/M with --out <part directory> only");
 if ((values.join || values["on-drift"]) && !values.check)
@@ -57,7 +65,11 @@ function run(strict, filters, retry = false) {
       "run",
       "--config",
       "rust/suite/capture.config.mjs",
-      ...(retry ? ["--maxWorkers=1"] : []),
+      ...(retry
+        ? ["--maxWorkers=1"]
+        : maxWorkers
+          ? [`--maxWorkers=${maxWorkers}`]
+          : []),
       ...(filters ?? (values.shard ? ["--shard", values.shard] : [])),
     ],
     {

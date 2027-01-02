@@ -136,6 +136,7 @@ const CAPTURE_READ_GLOBS = Object.freeze([
   "rust/suite/capture.config.mjs",
   "rust/suite/capture.setup.mjs",
   "rust/suite/on-bindings.mjs",
+  "rust/suite/oracle.sh",
   "rust/suite/scan-timeout.mjs",
   "rust/suite/vitest.config.mjs",
   "rust/migrate/lib/clean-env.mjs",
@@ -662,7 +663,7 @@ const STAGE_IDS = new Set(STAGES.map((stage) => stage.id));
 const USAGE = `usage: node rust/migrate/follow.mjs [--all] [--verify] [--stage <id[,id...]>] [--no-parallel] [--vitest-workers <N>] [--list] [--help]
 
   --all                  Ignore stage stamps and run every enabled stage.
-  --verify               Also run Spec check, Capture check, and Oracle check (off by default; CI runs spec and capture checks, not oracle-check).
+  --verify               Also run Spec check, Capture check, and Oracle check (off by default; CI runs all three checks on pull requests).
   --stage <id[,id...]>   Run only the named stage(s) in canonical order (repeatable; enables verify-only stages like oracle-check).
   --no-parallel          Run independent stages sequentially instead of side by side.
   --vitest-workers <N>   Cap Vitest workers for trace and capture stages (overrides APICITY_VITEST_WORKERS).

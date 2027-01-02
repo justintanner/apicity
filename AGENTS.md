@@ -107,12 +107,8 @@ builds `panic=abort`), runs `Capture` and `Node oracle answers` side by side
 `CARGO_BUILD_JOBS=3`), keeps `Bindings check`, `Ledger check`, and `Node-free
 run` (`rust/suite/pure.sh`) on, and gates the three slow second-pass repeats
 (`Spec check`, `Capture check`, and `Oracle check`) behind `--verify`. CI runs
-on pull requests (`rust`, `rust-pure`, `rust-capture`, `rust-parity`,
-`rust-windows` — open a draft PR early so the `Rust` workflow runs on it) and
-checks spec drift, bindings, capture, parity, and Node-free tests, but **not**
-`Oracle check` (`APICITY_ORACLE=node`): a lane that wrote under
-`rust/spec/oracle/` or changed what the TypeScript CLI or pay-gate answers
-still owes `pnpm run rust:follow -- --stage oracle-check` (or `--verify`).
+all three checks on pull requests (`rust`, `rust-pure`, `rust-capture`,
+`rust-packed`, `rust-parity`, `rust-suite`, `rust-oracle`, and `rust-windows`).
 Pass `--stage <id[,id...]>` to run named stages only (`--list` shows stage
 IDs), `--verify` when the PR changed `rust/migrate/` (including `follow.mjs`),
 the capture tool (`rust/suite/capture*`, `on-bindings.mjs`,
@@ -132,10 +128,12 @@ release build without LTO, 0.9 for WebAssembly and under a second for code
 generation. Hand-written fixes took about 12 minutes and PR CI took 24.
 Allow extra time for the capture, oracle, ledger, and reproducibility checks.
 
-A PR that changes `rust/` or `.github/workflows/rust.yml` must pass all five
-Rust workflow jobs (`rust`, `rust-pure`, `rust-capture`, `rust-parity`, and
-`rust-windows`). Once Rust lands on `main`, Rust PRs target `main` and go
-through the normal merge gate.
+Open a draft early. PRs changing `rust/`, `.github/workflows/rust.yml`
+or `.github/scripts/test-shards.mjs` must pass all Rust jobs and shards
+(`rust`, `rust-pure`, `rust-capture`, `rust-packed`, `rust-parity`,
+`rust-suite`, `rust-oracle` and `rust-windows`). The oracle shards check
+the stored answers against both TypeScript command lines. Target `main`
+and use the normal merge gate.
 
 ### What stays JavaScript for good
 

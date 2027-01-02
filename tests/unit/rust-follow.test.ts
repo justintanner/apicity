@@ -638,6 +638,7 @@ describe("rust:follow stage definitions and soundness pins", () => {
             "rust/suite/capture.config.mjs",
             "rust/suite/capture.setup.mjs",
             "rust/suite/on-bindings.mjs",
+            "rust/suite/oracle.sh",
             "rust/suite/scan-timeout.mjs",
             "rust/suite/vitest.config.mjs",
             "rust/migrate/lib/clean-env.mjs",

@@ -18,6 +18,9 @@ const { values } = parseArgs({
     check: { type: "boolean" },
     out: { type: "string" },
     "max-workers": { type: "string" },
+    shard: { type: "string" },
+    join: { type: "string" },
+    "on-drift": { type: "string" },
   },
 });
 if (process.versions.node !== "22.17.1") throw new Error("Use Node 22.17.1");
@@ -28,6 +31,10 @@ if (
 ) {
   throw new Error(`--max-workers must be a positive integer, got ${maxWorkers}`);
 }
+if (values.shard && (values.join || values.check || !values.out))
+  throw new Error("Use --shard N/M with --out <part directory> only");
+if ((values.join || values["on-drift"]) && !values.check)
+  throw new Error("Use --join and --on-drift only with --check");
 const out = path.resolve(values.out ?? path.join(REPO, "rust/spec/suite"));
 const work = fs.mkdtempSync(path.join(os.tmpdir(), "apicity-suite-"));
 const home = path.join(work, "home");
@@ -63,7 +70,7 @@ function run(strict, filters, retry = false) {
         : maxWorkers
           ? [`--maxWorkers=${maxWorkers}`]
           : []),
-      ...(filters ?? []),
+      ...(filters ?? (values.shard ? ["--shard", values.shard] : [])),
     ],
     {
       cwd: REPO,
@@ -84,15 +91,22 @@ function run(strict, filters, retry = false) {
     );
   }
   const modules = JSON.parse(fs.readFileSync(finished, "utf8"));
+  // For a shard the join checks completeness across runners. Retries
+  // and fallback still have to return exactly their requested files.
   const expected =
     filters ??
-    fs.globSync("tests/{integration,functional,unit}/**/*.test.{ts,tsx}", {
-      cwd: REPO,
-    });
+    (values.shard
+      ? null
+      : fs.globSync("tests/{integration,functional,unit}/**/*.test.{ts,tsx}", {
+          cwd: REPO,
+        }));
   const files = new Map(modules.map((row) => [row.file, row.tests]));
+  if (!files.size || files.size !== modules.length)
+    throw new Error(report + ": empty or duplicate file list");
   if (
-    files.size !== expected.length ||
-    expected.some((file) => !files.has(file))
+    expected &&
+    (files.size !== expected.length ||
+      expected.some((file) => !files.has(file)))
   ) {
     throw new Error(
       `${report}: expected ${expected.length} files, got ${files.size}`
@@ -112,7 +126,7 @@ function run(strict, filters, retry = false) {
   return files;
 }
 
-try {
+async function capture() {
   fs.mkdirSync(home);
   // The pack-list tests start pnpm offline with HOME unset. Where pnpm
   // is a Corepack shim, expose the pinned executable directly, as on CI.
@@ -142,7 +156,19 @@ try {
   );
   const fallback = failed.length ? run(false, failed) : new Map();
   if (recordingsFingerprint() !== before) throw new Error("Recordings changed");
-  await render({ work, strict, fallback, out, check: values.check });
+  return { strict, fallback };
+}
+
+try {
+  const inputs = values.join ? { join: values.join } : await capture();
+  await render({
+    work,
+    ...inputs,
+    out,
+    check: values.check,
+    shard: values.shard,
+    onDrift: values["on-drift"],
+  });
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

@@ -5,11 +5,16 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { REPO } from "../migrate/trace/lib/paths.mjs";
 import { counts, manifest, read, work } from "./consumer.mjs";
 import { suiteCounts } from "./counts.mjs";
 
-const strict = process.argv.includes("--without-source");
+const { values } = parseArgs({
+  args: process.argv.slice(2).filter((arg) => arg !== "--"),
+  options: { "without-source": { type: "boolean" }, shard: { type: "string" } },
+});
+const strict = values["without-source"];
 const mode = strict ? "without-source" : "with-source";
 const report = path.join(work, mode + ".json");
 const ordinary = strict
@@ -25,7 +30,7 @@ function run(files, retry = false) {
     "--config",
     "rust/suite/packed.config.mjs",
     ...(retry ? ["--maxWorkers=1"] : []),
-    ...files,
+    ...(files.length || !values.shard ? files : ["--shard", values.shard]),
   ];
   const online = Object.values(os.networkInterfaces())
     .flat()
@@ -70,15 +75,24 @@ function run(files, retry = false) {
       mode + " did not finish: " + (result.signal ?? result.status)
     );
   }
-  const rows = new Map(read(report).map((row) => [row.file, row]));
+  const modules = read(report);
+  const rows = new Map(modules.map((row) => [row.file, row]));
+  // The join checks all shards. The second mode has to cover the same
+  // files as the first, even if an import failed before collecting tests.
   const expected = files.length
     ? files
-    : fs.globSync("tests/{integration,functional,unit}/**/*.test.{ts,tsx}", {
-        cwd: REPO,
-      });
+    : values.shard
+      ? strict
+        ? [...ordinary.keys()]
+        : null
+      : fs.globSync("tests/{integration,functional,unit}/**/*.test.{ts,tsx}", {
+          cwd: REPO,
+        });
+  if (!rows.size || rows.size !== modules.length)
+    throw new Error(mode + ": empty or duplicate file list");
   if (
-    rows.size !== expected.length ||
-    expected.some((file) => !rows.has(file))
+    expected &&
+    (rows.size !== expected.length || expected.some((file) => !rows.has(file)))
   ) {
     throw new Error(
       mode + ": expected " + expected.length + " files, got " + rows.size

@@ -1126,8 +1126,8 @@ tests/unit/check-npm-auth.test.ts	09496030f6a7ccb72bed1b46a09aa695e304ebc376d37d
 tests/unit/check-npm-trust.test.ts	58e6eb84b48fa1d9289839c987e0749f5a67df6603975e5cef11691e0fe0e7a2	42	0	0	42	0
 tests/unit/check-op.test.ts	a0b6bea277feaa721a500d3889d4e33e54fcd6bc613ee8953448e1f8bd98d9af	9	0	0	9	0
 tests/unit/check-pack-freshness.test.ts	f73c8880dd0d3b078a0bf6127dbc55ad75501d507749f12869a764e162e9ba59	28	0	0	28	0
-tests/unit/ci-rust-workspace.test.ts	bd0350839f996d68b0cacc5409035e70803cc3727e0375a01579ba30674a75f1	9	0	0	9	0
-tests/unit/ci-workflow-concurrency.test.ts	647f69bb5a5dd91db791cc3da7b7a3a94f3588aa34f41d3411a9762fa60b1dc4	4	0	0	4	0
+tests/unit/ci-rust-workspace.test.ts	8da3630230c1ca3d0d72d37dd9e2c08d3434b0af4d06ac86c1ec763fcc540127	9	0	0	9	0
+tests/unit/ci-workflow-concurrency.test.ts	b59d0dbe36cc089401be6ee4f31bc6f9f294441c6bade039012d0d65f8904841	4	0	0	4	0
 tests/unit/cli-argument-binding.test.ts	790f5a1d2bac70557b50a44f2ed7ae4a3bc3fc618efc66fb74d6ae8b7f86f965	49	0	45	4	0
 tests/unit/cli-call-shapes.test.ts	11eef2de4fa65dc0220a87f5dd24b29d76749fc70b78823a5a79b9081956c6fb	23	0	4	19	0
 tests/unit/cli-catalog-resolution.test.ts	dd029028c54ed406356df26ff7276783539cc5aaf609aa086fa0e0b69d606d24	13	0	6	7	0

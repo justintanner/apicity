@@ -453,6 +453,16 @@ mod tests {
             .collect()
     }
 
+    /// cli-one-password, "rejects unknown providers". A call names one
+    /// provider that is known, so only a test gives another list.
+    #[test]
+    fn a_list_with_a_name_nobody_knows_is_refused() {
+        assert_eq!(
+            get_provider_env_vars(&["openai", "missing"]).unwrap_err(),
+            "Unknown provider in --providers: missing"
+        );
+    }
+
     #[test]
     fn a_batch_frames_every_substitution() {
         let batch = create_injection_batch(&entries(&[("A", "op://v/a/f"), ("B", "op://v/b/f")]));

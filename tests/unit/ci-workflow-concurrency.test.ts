@@ -16,6 +16,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import yaml from "js-yaml";
 import { describe, expect, it } from "vitest";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
@@ -175,6 +176,12 @@ function settings(ref: string, sha: string) {
 describe("CI workflow concurrency", () => {
   it("pins the block, declared once at the workflow level", () => {
     expect(workflow).toMatch(/^name: CI$/m);
+    // Both delivery and endpoint-telegram need push. Adding pull_request
+    // would start a second test job with a different concurrency group.
+    expect(yaml.load(workflow, { schema: yaml.CORE_SCHEMA })).toHaveProperty(
+      "on",
+      { push: { branches: "**" } }
+    );
     expect(concurrencyBlock()).toEqual([
       "concurrency:",
       "  group: ${{ github.workflow }}-${{ case(github.ref == 'refs/heads/main', github.sha, github.ref) }}",

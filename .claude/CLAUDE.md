@@ -480,7 +480,7 @@ API keys are resolved at runtime via the [1Password CLI](https://developer.1pass
 
 ### CI
 
-GitHub Actions (`ci.yml`): two jobs — **test** (guard against cassette re-recording, install, audit, README code-block type check, build, verify artifacts, packed-provider type check, supported-runtimes check, lint, integration tests via Polly.js replay; runs on push + PR) and **endpoint-telegram** (every push, any branch; sends one Telegram message per changed recording). The old PR-only harness-report job (HTML report + Chromium screenshot + PR comment) has been removed — the harness viewer is now a local-only tool.
+GitHub Actions (`ci.yml`) runs two jobs on every branch push. **test** guards against cassette re-recording, installs dependencies, audits, type-checks README code blocks, builds, verifies artifacts, checks packed providers and supported runtimes, lints and runs integration tests via Polly.js replay. **endpoint-telegram** sends one Telegram message per changed recording. The harness viewer is local only.
 
 **Audit exceptions.** `pnpm run audit` reads `scripts/audit-exceptions.json`.
 An entry lets one advisory (a GHSA id on one package) through the gate until
@@ -635,7 +635,7 @@ stay in sync. `pnpm run lint` includes `gen:shared:check` and fails on drift.
 
 ### CI jobs
 
-- **test** (push + PR) — guards against cassette re-recording
+- **test** (every branch push) — guards against cassette re-recording
   (`POLLY_MODE` must be `replay`), then audit + generated-example drift check +
   generated-README drift check (`doc-gen:check`, which must precede the build
   because `pnpm run build` ends in `doc-gen`) + the README code-block type

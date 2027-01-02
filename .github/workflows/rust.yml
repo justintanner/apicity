@@ -88,6 +88,23 @@ jobs:
         if: steps.oracle.outputs.follow == 'true'
         run: node rust/migrate/all.mjs --check
 
+      - &image
+        name: Identify the runner image
+        id: image
+        shell: bash
+        run: echo "name=${ImageOS:?}-${ImageVersion:?}" >> "$GITHUB_OUTPUT"
+      - &restore
+        name: Restore Cargo registry and compiled dependencies
+        id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: &cargo_paths |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            rust/target/release
+            rust/target/wasm32-unknown-unknown/release
+          key: cargo-v1-${{ steps.image.outputs.name }}-${{ runner.arch }}-${{ env.RUSTUP_TOOLCHAIN }}-release-${{ env.CARGO_PROFILE_RELEASE_LTO }}-${{ env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS }}-${{ env.CARGO_PROFILE_RELEASE_PANIC || 'abort' }}-${{ hashFiles('rust/Cargo.lock', 'rust/Cargo.toml', 'rust/migrate/wasm.mjs') }}
+
       - name: Build the Rust workspace and WebAssembly modules
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
@@ -116,6 +133,26 @@ jobs:
             node "rust/bindings/js/test/$suite.test.mjs"
           done
 
+      # Only main populates caches. Remove the workspace's own artifacts
+      # so even a hit always rebuilds this checkout, for both targets.
+      - &clean
+        name: Remove workspace outputs before caching dependencies
+        if: &populate github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.restore.outputs.cache-hit != 'true'
+        shell: bash
+        working-directory: rust
+        run: |
+          cargo clean --workspace --release --locked --offline
+          if [[ -d target/wasm32-unknown-unknown/release ]]; then
+            cargo clean --workspace --release --locked --offline --target wasm32-unknown-unknown
+          fi
+      - &save
+        name: Save Cargo registry and compiled dependencies
+        if: *populate
+        uses: actions/cache/save@v6
+        with:
+          path: *cargo_paths
+          key: ${{ steps.restore.outputs.cache-primary-key }}
+
   rust-pure:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -131,6 +168,9 @@ jobs:
     steps:
       - *checkout
       - *oracle
+
+      - *image
+      - *restore
 
       - name: Install the pinned Rust toolchain and fetch crates
         run: |
@@ -179,6 +219,9 @@ jobs:
             "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$CARGO_PROFILE_RELEASE_CODEGEN_UNITS" \
             "CARGO_PROFILE_RELEASE_PANIC=$CARGO_PROFILE_RELEASE_PANIC" \
             bash rust/suite/pure.sh
+
+      - *clean
+      - *save
 
   rust-capture:
     runs-on: ubuntu-24.04
@@ -292,11 +335,17 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm -r --filter "./packages/**" run build
 
+      - *image
+      - *restore
+
       - name: Build and test the Rust workspace on Windows
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal
-          cargo build --manifest-path rust/Cargo.toml --release --workspace --locked
+          cargo build --manifest-path rust/Cargo.toml --release --workspace --locked --lib --bins --tests --timings
           cargo test --manifest-path rust/Cargo.toml --release --workspace --locked
           .\rust\target\release\apicity-test.exe all
+
+      - *clean
+      - *save

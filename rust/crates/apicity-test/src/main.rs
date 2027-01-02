@@ -65,6 +65,7 @@ struct Options {
     command: String,
     root: PathBuf,
     providers: Vec<String>,
+    modules: Vec<String>,
     verbose: bool,
     max_failures: usize,
     rounds: usize,
@@ -90,6 +91,7 @@ fn parse_options() -> Result<Options, String> {
         command: "all".to_string(),
         root: default_root(),
         providers: Vec::new(),
+        modules: Vec::new(),
         verbose: false,
         max_failures: 20,
         rounds: 20,
@@ -110,6 +112,13 @@ fn parse_options() -> Result<Options, String> {
                 options
                     .providers
                     .push(args.next().ok_or("--provider needs a name")?);
+            }
+            "--module" => {
+                let name = args.next().ok_or("--module needs core, cost or har")?;
+                if !matches!(name.as_str(), "core" | "cost" | "har") {
+                    return Err(format!("unknown module {name}"));
+                }
+                options.modules.push(name);
             }
             "--verbose" | "-v" => options.verbose = true,
             "--max-failures" => {
@@ -133,6 +142,9 @@ fn parse_options() -> Result<Options, String> {
                 positional += 1;
             }
         }
+    }
+    if !options.modules.is_empty() && options.command != "suite" {
+        return Err("--module only applies to suite".into());
     }
     Ok(options)
 }
@@ -267,7 +279,7 @@ fn main() -> ExitCode {
     }
     if matches!(options.command.as_str(), "suite" | "all") {
         let start = Instant::now();
-        match suite::run(&options.root, &options.providers) {
+        match suite::run(&options.root, &options.providers, &options.modules) {
             Ok((tally, files)) => {
                 report("Vitest cases", &tally, limit, &elapsed(start));
                 println!("  from {files} test files");

@@ -224,7 +224,7 @@ tests/unit/cli-setup.test.ts	apicity setup claude > logs and continues when the 
 tests/unit/cli-setup.test.ts	apicity setup codex > answers setup_incomplete, skill installed, when Codex is absent	rust/crates/apicity-cli/tests/cli/agents.rs::setup_claude_and_codex_are_the_same
 tests/unit/cli-setup.test.ts	apicity setup codex > installs the shared skill and never writes under ~/.codex	rust/crates/apicity-cli/tests/cli/agents.rs::setup_claude_and_codex_are_the_same
 tests/unit/cli-setup.test.ts	runSubprocess > hands the child the variables in env, the channel a token takes	rust/crates/apicity-cli/tests/cli/agents.rs::setup_1password_is_the_same
-tests/unit/cli-setup.test.ts	runSubprocess > marks a missing binary notFound, and only a missing one	rust/crates/apicity-cli/src/subprocess.rs::a_missing_binary_is_a_result_not_an_error
+tests/unit/cli-setup.test.ts	runSubprocess > marks a missing binary notFound, and only a missing one	rust/crates/apicity-cli/tests/cli/agents.rs::setup_1password_is_the_same
 tests/unit/cli-skill-install.test.ts	apicity skill > answers not_found for an unknown subcommand	rust/crates/apicity-cli/tests/cli/agents.rs::the_skill_prints_the_same
 tests/unit/cli-skill-install.test.ts	apicity skill > is raw output even with --json	rust/crates/apicity-cli/tests/cli/agents.rs::the_skill_prints_the_same
 tests/unit/cli-skill-install.test.ts	apicity skill > prints the same bytes through a writer with no raw channel	rust/crates/apicity-cli/tests/cli/agents.rs::the_skill_prints_the_same

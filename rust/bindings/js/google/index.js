@@ -102,7 +102,7 @@ export {
 } from "./zod.js";
 
 export const GoogleError = ERRORS.GoogleError;
-export const googleLiveModelName = helper(PROVIDER, "googleLiveModelName");
+export const googleLiveModelName = /* @__PURE__ */ helper(PROVIDER, "googleLiveModelName");
 
 /** The `google` provider, on the Rust runtime. */
 export function createGoogle(options = {}) {

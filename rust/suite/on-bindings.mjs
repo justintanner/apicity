@@ -103,7 +103,7 @@ function bindingsOf(wanted, packed) {
 
 /** Where else the bindings have what a module of a package exports. */
 function besides({ provider }, packed) {
-  const file = provider === "har" ? "media.js" : "zod.js";
+  const file = provider === "har" ? "input.js" : "zod.js";
   return path.join(bindingDir(provider, packed), file);
 }
 

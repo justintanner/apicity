@@ -51,7 +51,7 @@ function recorder() {
           ask,
           `
           const text = take(own["apicity_" + name](...lead, ...places.flat()));
-          globalThis.__apicityCapture(url, name, lead, blocks, text);
+          globalThis.__apicityCapture(kind, name, lead, blocks, text);
           return JSON.parse(text);`
         )
         .replace(
@@ -59,7 +59,7 @@ function recorder() {
           `
           tell(name, number) {
             own["apicity_" + name](number);
-            globalThis.__apicityCapture(url, name, [number], [], null);
+            globalThis.__apicityCapture(kind, name, [number], [], null);
           },`
         );
     },

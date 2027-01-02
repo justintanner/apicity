@@ -59,7 +59,7 @@ async function readBody(body, take, signal) {
 async function fieldsOf(chunks, contentType) {
   try {
     const headers = { "content-type": contentType };
-    const response = new Response(Buffer.concat(chunks), { headers });
+    const response = new Response(new Blob(chunks), { headers });
     return formFields(await response.formData());
   } catch {
     return undefined;

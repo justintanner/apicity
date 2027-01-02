@@ -13,7 +13,7 @@ export {
 } from "./beside.js";
 
 export const FalError = ERRORS.FalError;
-export const buildQueryString = helper(PROVIDER, "buildQueryString");
+export const buildQueryString = /* @__PURE__ */ helper(PROVIDER, "buildQueryString");
 
 /** The `fal` provider, on the Rust runtime. */
 export function createFal(options = {}) {

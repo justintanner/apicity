@@ -27,6 +27,7 @@ import {
   unanswered,
 } from "./exchange.js";
 import { openFeed } from "./feed.js";
+import { webcrypto } from "./module.js";
 import { gateOf, passGate } from "./paygate.js";
 import { schemaAt } from "./schema.js";
 import { base64Of, hashesOf, textOf } from "./values.js";
@@ -48,10 +49,12 @@ const NO_BODY = { buffer: NOTHING };
 const PASSED_ON = new Set(["within", "file", "stream"]);
 
 /** Calls whose stream nobody read end when the stream is collected. */
-const abandoned = new FinalizationRegistry(({ call, watch }) => {
-  drop(call);
-  watch.release();
-});
+const abandoned = /* @__PURE__ */ new FinalizationRegistry(
+  ({ call, watch }) => {
+    drop(call);
+    watch.release();
+  }
+);
 
 /** The client's key, which some packages find in the environment. */
 function withKey(provider, options) {
@@ -91,7 +94,7 @@ function contextOf(client, shape) {
   const context = { options: client.options, nowMs: Date.now() };
   if (shape.random) {
     const bytes = new Uint8Array(ENTROPY_BYTES);
-    globalThis.crypto.getRandomValues(bytes);
+    (globalThis.crypto ?? webcrypto).getRandomValues(bytes);
     context.entropy = base64Of(bytes);
   }
   return context;

@@ -4,6 +4,7 @@
 // facts and a handle, and names the handle where the file goes.
 
 import { ApicityError } from "./errors.js";
+import { webcrypto } from "./module.js";
 
 export function isBytes(value) {
   return (
@@ -30,8 +31,7 @@ function filesIn(value) {
 /** The SHA-256 of a file, in hex. */
 async function sha256Of(file) {
   const bytes = file instanceof Blob ? await file.arrayBuffer() : file;
-  const { subtle } =
-    globalThis.crypto ?? (await import("node:crypto")).webcrypto;
+  const { subtle } = globalThis.crypto ?? webcrypto;
   const digest = new Uint8Array(await subtle.digest("SHA-256", bytes));
   return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join(
     ""

@@ -42,9 +42,11 @@ let answer = openai.post().v1().chat().completions(
 )?;
 ```
 
-Outside Node, or on Node before 20.16, `await init()` from
-`@apicity/rust-bindings/runtime` once before the first call. Nothing here is
-published to npm or crates.io.
+The first call or schema judgment loads the core automatically. Node 18
+and newer, Bun and Deno use embedded bytes. Workers use a static import
+of a compiled WebAssembly module. See [runtime coverage](../docs/runtimes.md)
+and [bundle sizes and startup](suite/loading.md). Nothing here is published
+to npm or crates.io.
 
 ### Supplying credentials for one request in Rust
 
@@ -324,6 +326,10 @@ For individual measurements, run these in order after the build.
 
 ```bash
 pnpm run rust:pack
+pnpm run check:runtimes -- --generated
+node rust/suite/bundles.mjs
+node rust/suite/start.mjs
+node --test rust/suite/loading.test.mjs
 pnpm run rust:face --check
 pnpm run rust:callers
 pnpm run rust:packed
@@ -339,6 +345,11 @@ Each side has `stage/`, npm `tarballs/` and a consumer `node_modules/`
 installed from those archives with external dependencies linked from the
 frozen install. All manifests set `private: true`. A `prepublishOnly` check
 enforces it even for npm versions that otherwise accept a dry run.
+
+`pnpm run rust:pack -- --copy-core` exercises the alternative layout with
+a runtime in each package and no shared dependency. Run `rust:pack` again
+to restore the default layout. On Linux CI, `node rust/suite/browser.mjs`
+uses the outputs of `bundles.mjs` to test Chromium on loopback.
 
 `rust:face` writes the reference in `rust/suite/face/`. With `--check` it
 requires an exact match. Each file lists the export subpath, name or

@@ -18,6 +18,7 @@
  * from the npm registry, checked against their pinned hashes and kept under
  * `node_modules/.cache`. CI runs it; `ci:local` does not, because of that
  * download. Pass `--keep` to leave the scratch directory for inspection.
+ * After rust:pack pass `--generated` to run against its installed tarballs.
  */
 
 import { execFile } from "node:child_process";
@@ -33,6 +34,7 @@ import { WebSocketServer } from "ws";
 import { installPacked, providerDirs } from "./lib/packed-packages.mjs";
 import { REPO_ROOT } from "./lib/provider-inventory.mjs";
 import {
+  GENERATED_GAPS,
   KNOWN_GAPS,
   NODEJS_COMPAT_DEFAULT_DATE,
   NODE_BUILTIN_PACKAGES,
@@ -40,6 +42,8 @@ import {
 } from "./lib/runtimes.mjs";
 
 const execFileAsync = promisify(execFile);
+const generated = process.argv.includes("--generated");
+const gapsByRuntime = generated ? GENERATED_GAPS : KNOWN_GAPS;
 const CLI = "@apicity/cli";
 const RUN_TIMEOUT_MS = 120_000;
 const RESULT_PREFIX = "RESULT ";
@@ -150,6 +154,7 @@ process.exit(0);
 
 /** Bundles a Worker that imports `specifiers` and runs `body` as its test. */
 async function bundleWorker(name, specifiers, body) {
+  const modules = new Map();
   const imports = specifiers.map(
     (spec, i) => `import * as m${i} from ${JSON.stringify(spec)};`
   );
@@ -170,14 +175,58 @@ export default { async test(_controller, env) { ${body} } };
     conditions: ["workerd", "worker", "browser"],
     mainFields: ["browser", "module", "main"],
     external: ["node:*"],
+    plugins: [
+      {
+        name: "workerd-wasm",
+        setup(build) {
+          // Like Wrangler, ship the binary as a compiled Worker module.
+          build.onResolve(
+            { filter: /\.wasm$/ },
+            ({ path: file, resolveDir }) => {
+              const source = path.resolve(resolveDir, file);
+              const id = path.basename(source);
+              // --copy-core has independent copies of one binary. Only
+              // byte-identical copies may share a Worker module name.
+              const prior = modules.get(id);
+              if (
+                prior &&
+                prior !== source &&
+                !fs.readFileSync(prior).equals(fs.readFileSync(source))
+              ) {
+                throw new Error("Conflicting Worker module " + id);
+              }
+              modules.set(id, source);
+              return { path: "./" + id, external: true };
+            }
+          );
+        },
+      },
+    ],
     metafile: true,
     logLevel: "silent",
   });
-  return metafile;
+  if (generated) {
+    const expected = [
+      "apicity_core.wasm",
+      "apicity_cost.wasm",
+      "apicity_har.wasm",
+    ];
+    if ([...modules.keys()].sort().join() !== expected.join()) {
+      throw new Error(
+        "Expected three static Worker modules, saw " + [...modules.keys()]
+      );
+    }
+  }
+  const wasm = [];
+  for (const [file, source] of modules) {
+    fs.copyFileSync(source, path.join(work, file));
+    wasm.push(`(name = "${file}", wasm = embed "${file}")`);
+  }
+  return { metafile, wasm };
 }
 
 /** `workerd test` exits non-zero when the Worker does not load or throws. */
-async function runWorker(bin, name, compatibilityDate, base) {
+async function runWorker(bin, name, compatibilityDate, base, wasm) {
   const config = path.join(work, `${name}.capnp`);
   fs.writeFileSync(
     config,
@@ -187,7 +236,7 @@ const config :Workerd.Config = (services = [
   (name = "internet", network = (allow = ["public", "private", "local"])),
 ]);
 const worker :Workerd.Worker = (
-  modules = [(name = "worker", esModule = embed "${name}.js")],
+  modules = [${[`(name = "worker", esModule = embed "${name}.js")`, ...wasm].join(", ")}],
   compatibilityDate = "${compatibilityDate}",
   bindings = [(name = "BASE", text = "${base}")],
 );
@@ -207,17 +256,17 @@ function nodeBuiltinPackages(metafile) {
 }
 
 async function checkWorkers(bin, specifiers, base) {
-  const metafile = await bundleWorker(
+  const { metafile, wasm } = await bundleWorker(
     "worker",
     specifiers,
     `console.log(${JSON.stringify(RESULT_PREFIX)} + JSON.stringify(await runChecks(env.BASE)));`
   );
   const results = parseResults(
-    await runWorker(bin, "worker", NODEJS_COMPAT_DEFAULT_DATE, base)
+    await runWorker(bin, "worker", NODEJS_COMPAT_DEFAULT_DATE, base, wasm)
   );
 
   const builtin = nodeBuiltinPackages(metafile);
-  if (builtin.join() !== NODE_BUILTIN_PACKAGES.join()) {
+  if (builtin.join() !== (generated ? [] : NODE_BUILTIN_PACKAGES).join()) {
     results[`NODE_BUILTIN_PACKAGES (now ${builtin.join(", ")})`] = "is stale";
   }
   // The day before the default, without the flag: every other package loads.
@@ -226,8 +275,14 @@ async function checkWorkers(bin, specifiers, base) {
   const plain = specifiers.filter(
     (spec) => !builtin.some((n) => spec === n || spec.startsWith(`${n}/`))
   );
-  await bundleWorker("worker-plain", plain, "");
-  await runWorker(bin, "worker-plain", before.toISOString().slice(0, 10), base);
+  const bundle = await bundleWorker("worker-plain", plain, "");
+  await runWorker(
+    bin,
+    "worker-plain",
+    before.toISOString().slice(0, 10),
+    base,
+    bundle.wasm
+  );
   return results;
 }
 
@@ -241,7 +296,7 @@ async function checkCli(bin, base) {
 
 /** What a runtime's results say that `KNOWN_GAPS` does not, both ways. */
 function problems(id, results) {
-  const known = KNOWN_GAPS[id];
+  const known = gapsByRuntime[id];
   const found = Object.entries(results)
     .filter(([name, error]) => {
       if (error === null) return false;
@@ -250,8 +305,33 @@ function problems(id, results) {
     .map(([name, error]) => `${name}: ${error}`);
   const closed = Object.keys(known)
     .filter((name) => !results[name])
-    .map((name) => `${name} works now; remove it from KNOWN_GAPS and the docs`);
+    .map(
+      (name) =>
+        `${name} works now; remove it from the expected gaps and the docs`
+    );
   return [...found, ...closed];
+}
+
+async function installConsumer() {
+  const cli = path.join("packages", "cli");
+  if (!generated) return installPacked([...providerDirs(), cli], work);
+  const {
+    entries,
+    generated: dir,
+    names,
+  } = await import("../rust/suite/consumer.mjs");
+  const specifiers = [...(await entries(dir)).keys()];
+  fs.cpSync(path.join(dir, "node_modules"), path.join(work, "node_modules"), {
+    recursive: true,
+    verbatimSymlinks: true,
+  });
+  // The CLI stays TypeScript. Its dependencies must resolve to these packs.
+  await installPacked(
+    [cli],
+    work,
+    names.map((name) => "@apicity/" + name)
+  );
+  return { specifiers };
 }
 
 async function main() {
@@ -261,10 +341,13 @@ async function main() {
   const ids = Object.keys(RUNTIMES);
   const [bins, { specifiers }] = await Promise.all([
     Promise.all(ids.map((id) => installRuntime(RUNTIMES[id]))),
-    installPacked([...providerDirs(), path.join("packages", "cli")], work),
+    installConsumer(),
   ]);
   const providers = specifiers.filter((spec) => spec !== CLI);
-  fs.writeFileSync(path.join(work, "package.json"), '{ "type": "module" }\n');
+  fs.writeFileSync(
+    path.join(work, "package.json"),
+    '{ "private": true, "type": "module" }\n'
+  );
   fs.copyFileSync(
     fileURLToPath(new URL("./lib/runtime-checks.mjs", import.meta.url)),
     path.join(work, "runtime-checks.mjs")
@@ -296,7 +379,7 @@ async function main() {
           for (const line of found) console.error(`  ${line}`);
           return;
         }
-        const gaps = Object.keys(KNOWN_GAPS[id]).join(", ") || "none";
+        const gaps = Object.keys(gapsByRuntime[id]).join(", ") || "none";
         console.log(
           `check:runtimes: ${label}: ${providers.length} entry points load; ` +
             `known gaps: ${gaps}`

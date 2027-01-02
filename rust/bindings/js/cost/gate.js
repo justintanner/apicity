@@ -2,7 +2,7 @@
 //
 // The pay gate: one-time passwords, and calls that need one.
 
-import { builtin } from "../runtime/module.js";
+import { webcrypto } from "../runtime/module.js";
 import { canonicalizeJson, gateOf, passGate } from "../runtime/paygate.js";
 import { isPaidEndpoint } from "./tables.js";
 import { tagged } from "./tagged.js";
@@ -17,7 +17,9 @@ const METHODS = ["post", "get", "delete", "patch", "put"];
 
 /** The random bytes and the time a token is made of. */
 export function minted(nowMs = Date.now()) {
-  const id = globalThis.crypto.getRandomValues(new Uint8Array(ID_BYTES));
+  const id = (globalThis.crypto ?? webcrypto).getRandomValues(
+    new Uint8Array(ID_BYTES)
+  );
   const digits = Array.from(id, (byte) => byte.toString(16).padStart(2, "0"));
   return { entropy: digits.join(""), nowMs };
 }
@@ -36,8 +38,7 @@ export function mintOtp(secret, { request, ...endpoint }) {
 
 /** Bytes as Node has them, where there is Node. */
 function bytesOf(base64) {
-  const { Buffer } = builtin("buffer") ?? {};
-  if (Buffer !== undefined) return Buffer.from(base64, "base64");
+  if (typeof Buffer !== "undefined") return Buffer.from(base64, "base64");
   return Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
 }
 

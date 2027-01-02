@@ -3,7 +3,7 @@
 // Grants: leave to call the paid endpoints of one provider for a while.
 
 import { ApicityError } from "../runtime/errors.js";
-import { builtin } from "../runtime/module.js";
+import { homedir, join } from "../runtime/module.js";
 import policies from "./data/policies.js";
 import { minted } from "./gate.js";
 import { tagged } from "./tagged.js";
@@ -32,15 +32,14 @@ export function verifyGrant({ nowSeconds, ...input }) {
 }
 
 /** Where this machine keeps its grants. */
-export function grantDirectory(env = process.env) {
+export function grantDirectory(env = globalThis.process?.env ?? {}) {
   if (env.APICITY_PAYGATE_GRANT_DIR) return env.APICITY_PAYGATE_GRANT_DIR;
-  const path = builtin("path");
-  if (path === undefined) {
+  if (!join) {
     throw new ApicityError({
       kind: "unsupported",
-      message: "grantDirectory needs Node 20.16 or newer",
+      message: "grantDirectory needs a Node filesystem",
     });
   }
-  const home = env.HOME || env.USERPROFILE || builtin("os").homedir();
-  return path.join(home, ".config", "apicity", "paygate-grants");
+  const home = env.HOME || env.USERPROFILE || homedir();
+  return join(home, ".config", "apicity", "paygate-grants");
 }

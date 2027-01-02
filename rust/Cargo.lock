@@ -76,10 +76,12 @@ dependencies = [
  "apicity-core",
  "apicity-cost",
  "apicity-har",
+ "apicity-transport",
  "base64",
  "indexmap",
  "serde",
  "serde_json",
+ "ureq",
 ]
 
 [[package]]

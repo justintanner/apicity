@@ -101,7 +101,7 @@ if [[ "$OS" == "Linux" ]]; then
       exec unshare -rn bash -euc 'ip link set lo up; exec "$@"' -- bash "$SCRIPT_PATH" "$@"
     elif sudo -n true 2>/dev/null; then
       env_args=("HOME=${HOME:-}" "PATH=$PATH")
-      for var in CARGO_HOME RUSTUP_HOME CARGO_BUILD_JOBS CARGO_PROFILE_RELEASE_LTO CARGO_PROFILE_RELEASE_CODEGEN_UNITS TMPDIR LANG; do
+      for var in CARGO_HOME RUSTUP_HOME CARGO_BUILD_JOBS CARGO_PROFILE_RELEASE_LTO CARGO_PROFILE_RELEASE_CODEGEN_UNITS CARGO_PROFILE_RELEASE_PANIC TMPDIR LANG; do
         if [[ -n "${!var:-}" ]]; then
           env_args+=("$var=${!var}")
         fi

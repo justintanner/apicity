@@ -265,6 +265,7 @@ describe("rust:follow stage definitions and soundness pins", () => {
       "RUSTUP_HOME",
       "CARGO_PROFILE_RELEASE_LTO",
       "CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
+      "CARGO_PROFILE_RELEASE_PANIC",
     ]);
 
     const gitignore = readFileSync(path.join(repoRoot, ".gitignore"), "utf8");
@@ -492,6 +493,7 @@ describe("rust:follow stage definitions and soundness pins", () => {
             "CARGO_HOME",
             "CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
             "CARGO_PROFILE_RELEASE_LTO",
+            "CARGO_PROFILE_RELEASE_PANIC",
             "RUSTUP_HOME",
           ],
         },
@@ -704,6 +706,7 @@ describe("rust:follow stage definitions and soundness pins", () => {
             "CARGO_HOME",
             "CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
             "CARGO_PROFILE_RELEASE_LTO",
+            "CARGO_PROFILE_RELEASE_PANIC",
             "RUSTUP_HOME",
           ],
         },
@@ -849,6 +852,7 @@ describe("rust:follow stage definitions and soundness pins", () => {
             "CARGO_HOME",
             "CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
             "CARGO_PROFILE_RELEASE_LTO",
+            "CARGO_PROFILE_RELEASE_PANIC",
             "RUSTUP_HOME",
           ],
         },
@@ -910,6 +914,7 @@ describe("rust:follow stage definitions and soundness pins", () => {
             "CARGO_HOME",
             "CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
             "CARGO_PROFILE_RELEASE_LTO",
+            "CARGO_PROFILE_RELEASE_PANIC",
             "RUSTUP_HOME",
           ],
         },
@@ -1040,21 +1045,34 @@ describe("rust:follow stage definitions and soundness pins", () => {
 });
 
 describe("rust:follow CLI flags and parallel worker budget", () => {
-  it("parses default, --all, --verify, --no-parallel, --vitest-workers, leading --, and rejects unknown flags", () => {
+  it("parses default, --all, --verify, --stage, --no-parallel, --vitest-workers, --list, leading --, and rejects unknown flags", () => {
     expect(parseFollowArgs([])).toEqual({
       all: false,
       verify: false,
       parallel: true,
       vitestWorkers: undefined,
+      stages: undefined,
+      list: false,
       help: false,
     });
     expect(
-      parseFollowArgs(["--", "--all", "--verify", "--vitest-workers", "3"])
+      parseFollowArgs([
+        "--",
+        "--all",
+        "--verify",
+        "--vitest-workers",
+        "3",
+        "--stage",
+        "oracle-check,ledger",
+        "--stage=oracle-check",
+      ])
     ).toEqual({
       all: true,
       verify: true,
       parallel: true,
       vitestWorkers: "3",
+      stages: ["oracle-check", "ledger"],
+      list: false,
       help: false,
     });
     expect(parseFollowArgs(["--no-parallel", "--vitest-workers=4"])).toEqual({
@@ -1062,6 +1080,17 @@ describe("rust:follow CLI flags and parallel worker budget", () => {
       verify: false,
       parallel: false,
       vitestWorkers: "4",
+      stages: undefined,
+      list: false,
+      help: false,
+    });
+    expect(parseFollowArgs(["--list"])).toEqual({
+      all: false,
+      verify: false,
+      parallel: true,
+      vitestWorkers: undefined,
+      stages: undefined,
+      list: true,
       help: false,
     });
     expect(parseFollowArgs(["--help"])).toEqual({
@@ -1069,8 +1098,16 @@ describe("rust:follow CLI flags and parallel worker budget", () => {
       verify: false,
       parallel: true,
       vitestWorkers: undefined,
+      stages: undefined,
+      list: false,
       help: true,
     });
+    expect(() => parseFollowArgs(["--stage"])).toThrow(
+      /requires at least one stage ID/
+    );
+    expect(() => parseFollowArgs(["--stage", "not-a-stage"])).toThrow(
+      /Unknown stage: not-a-stage/
+    );
     expect(() => parseFollowArgs(["--vitest-workers"])).toThrow(
       /requires a positive integer/
     );
@@ -1472,6 +1509,30 @@ describe("rust:follow stamp evaluation, invalidation, and side-by-side execution
       "summary",
     ]);
     expect(runner8.getMaxConcurrent()).toBe(1);
+
+    // 8b. `--stage verify-b` selects and runs a verify-only stage on its own even without `--verify`.
+    const ran8b: string[] = [];
+    await executePlan({
+      stages: fixtureStages,
+      root,
+      stampDir,
+      context: {
+        ...baseContext,
+        envByProfile: {
+          node: {},
+          "host-cargo": { CARGO_PROFILE_RELEASE_LTO: "thin" },
+        },
+      },
+      options: {
+        all: false,
+        verify: false,
+        parallel: true,
+        stages: ["verify-b"],
+      },
+      runStage: makeRunner(ran8b).runStage,
+      log: () => {},
+    });
+    expect(ran8b).toEqual(["verify-b"]);
 
     // 9. Stage failure deletes its stale stamp so the next run never falsely skips it,
     // and aborts a running sibling in the same parallel group.

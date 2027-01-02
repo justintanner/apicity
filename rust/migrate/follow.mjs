@@ -24,6 +24,7 @@ export const CARGO_ENV_VARS = Object.freeze([
   "RUSTUP_HOME",
   "CARGO_PROFILE_RELEASE_LTO",
   "CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
+  "CARGO_PROFILE_RELEASE_PANIC",
 ]);
 
 const CARGO_LOCK_INPUTS = Object.freeze([
@@ -37,6 +38,7 @@ const CARGO_BUILD_ENV = Object.freeze([
   "CARGO_HOME",
   "CARGO_PROFILE_RELEASE_CODEGEN_UNITS",
   "CARGO_PROFILE_RELEASE_LTO",
+  "CARGO_PROFILE_RELEASE_PANIC",
   "RUSTUP_HOME",
 ]);
 
@@ -654,12 +656,16 @@ export const STAGES = Object.freeze(
   ].map(freezeStage)
 );
 
-const USAGE = `usage: node rust/migrate/follow.mjs [--all] [--verify] [--no-parallel] [--vitest-workers <N>] [--help]
+const STAGE_IDS = new Set(STAGES.map((stage) => stage.id));
+
+const USAGE = `usage: node rust/migrate/follow.mjs [--all] [--verify] [--stage <id[,id...]>] [--no-parallel] [--vitest-workers <N>] [--list] [--help]
 
   --all                  Ignore stage stamps and run every enabled stage.
-  --verify               Also run Spec check, Capture check, and Oracle check (off by default; CI runs all three).
+  --verify               Also run Spec check, Capture check, and Oracle check (off by default; CI runs spec and capture checks, not oracle-check).
+  --stage <id[,id...]>   Run only the named stage(s) in canonical order (repeatable; enables verify-only stages like oracle-check).
   --no-parallel          Run independent stages sequentially instead of side by side.
   --vitest-workers <N>   Cap Vitest workers for trace and capture stages (overrides APICITY_VITEST_WORKERS).
+  --list                 Print stage IDs, labels, and flags, then exit.
   --help                 Show this help text.
 `;
 
@@ -671,21 +677,52 @@ function parsePositiveInt(raw, label) {
   return value;
 }
 
-export function parseFollowArgs(argv = []) {
+function parseStageSelection(raw, target, validIds) {
+  const parts = String(raw ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (parts.length === 0) {
+    throw new Error(`--stage requires at least one stage ID\n\n${USAGE}`);
+  }
+  for (const id of parts) {
+    if (!validIds.has(id)) {
+      throw new Error(
+        `Unknown stage: ${id}. Valid stages: ${[...validIds].join(", ")}`
+      );
+    }
+    if (!target.includes(id)) target.push(id);
+  }
+}
+
+export function parseFollowArgs(argv = [], validIds = STAGE_IDS) {
   const options = {
     all: false,
     verify: false,
     parallel: true,
     vitestWorkers: undefined,
+    stages: undefined,
+    list: false,
     help: false,
   };
+  const selectedStages = [];
   const args = argv[0] === "--" ? argv.slice(1) : argv;
   for (let index = 0; index < args.length; index++) {
     const arg = args[index];
     if (arg === "--all") options.all = true;
     else if (arg === "--verify") options.verify = true;
     else if (arg === "--no-parallel") options.parallel = false;
-    else if (arg === "--vitest-workers") {
+    else if (arg === "--list") options.list = true;
+    else if (arg === "--stage") {
+      const next = args[index + 1];
+      if (next === undefined || next.startsWith("-")) {
+        throw new Error(`--stage requires at least one stage ID\n\n${USAGE}`);
+      }
+      parseStageSelection(next, selectedStages, validIds);
+      index += 1;
+    } else if (arg.startsWith("--stage=")) {
+      parseStageSelection(arg.slice("--stage=".length), selectedStages, validIds);
+    } else if (arg === "--vitest-workers") {
       const next = args[index + 1];
       if (next === undefined || next.startsWith("-")) {
         throw new Error(`--vitest-workers requires a positive integer\n\n${USAGE}`);
@@ -700,6 +737,7 @@ export function parseFollowArgs(argv = []) {
     } else if (arg === "--help" || arg === "-h") options.help = true;
     else throw new Error(`Unknown option: ${arg}\n\n${USAGE}`);
   }
+  if (selectedStages.length > 0) options.stages = selectedStages;
   return options;
 }
 
@@ -1117,12 +1155,21 @@ export async function executePlan({
       return { id: stage.id, label, minutes, status: "ran" };
     };
 
-  for (const batch of buildExecutionBatches(stages)) {
+  const selectedSet =
+    options.stages && options.stages.length > 0
+      ? new Set(options.stages)
+      : null;
+  const activeStages = selectedSet
+    ? stages.filter((stage) => selectedSet.has(stage.id))
+    : stages;
+
+  for (const batch of buildExecutionBatches(activeStages)) {
     const toRun = [];
     for (const stage of batch.stages) {
       const label = labelFor(stage);
-      if (stage.verifyOnly && !options.verify) {
-        log(`Skipping ${label} (verify-only; pass --verify to run)`);
+      const explicitlySelected = selectedSet?.has(stage.id) ?? false;
+      if (stage.verifyOnly && !options.verify && !explicitlySelected) {
+        log(`Skipping ${label} (verify-only; pass --verify or --stage ${stage.id} to run)`);
         timings.push({
           id: stage.id,
           label,
@@ -1382,6 +1429,18 @@ export async function main(argv = process.argv.slice(2)) {
     console.log(USAGE);
     return;
   }
+  if (options.list) {
+    for (const stage of STAGES) {
+      const tags = [
+        stage.verifyOnly ? "verify-only" : "default",
+        stage.parallelGroup ? `parallel:${stage.parallelGroup}` : null,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      console.log(`${stage.id.padEnd(20)} ${stage.label} (${tags})`);
+    }
+    return;
+  }
 
   const cargo = { RUSTUP_TOOLCHAIN: RUST_TOOLCHAIN };
   for (const name of CARGO_ENV_VARS) {
@@ -1410,11 +1469,16 @@ export async function main(argv = process.argv.slice(2)) {
   process.env.PATH = nodePath;
 
   const cargoEnv = { ...process.env, ...cargo };
+  // Share panic=unwind dependencies across Release build, oracle tests, and
+  // pure.sh (matching CI's rust-pure job); wasm.mjs strips these overrides so
+  // committed WebAssembly modules always use the workspace's release settings.
   const hostCargoEnv = {
     ...cargoEnv,
     CARGO_PROFILE_RELEASE_LTO: cargoEnv.CARGO_PROFILE_RELEASE_LTO ?? "false",
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS:
       cargoEnv.CARGO_PROFILE_RELEASE_CODEGEN_UNITS ?? "16",
+    CARGO_PROFILE_RELEASE_PANIC:
+      cargoEnv.CARGO_PROFILE_RELEASE_PANIC ?? "unwind",
   };
 
   if (process.versions.node !== NODE_VERSION) {
@@ -1492,6 +1556,8 @@ export async function main(argv = process.argv.slice(2)) {
         CARGO_PROFILE_RELEASE_LTO: hostToolchainEnv.CARGO_PROFILE_RELEASE_LTO,
         CARGO_PROFILE_RELEASE_CODEGEN_UNITS:
           hostToolchainEnv.CARGO_PROFILE_RELEASE_CODEGEN_UNITS,
+        CARGO_PROFILE_RELEASE_PANIC:
+          hostToolchainEnv.CARGO_PROFILE_RELEASE_PANIC,
       },
       "wasm-cargo": {
         CARGO_HOME: resolvedCargoHome,
@@ -1503,6 +1569,7 @@ export async function main(argv = process.argv.slice(2)) {
         CARGO_PROFILE_RELEASE_LTO: pureEnv.CARGO_PROFILE_RELEASE_LTO,
         CARGO_PROFILE_RELEASE_CODEGEN_UNITS:
           pureEnv.CARGO_PROFILE_RELEASE_CODEGEN_UNITS,
+        CARGO_PROFILE_RELEASE_PANIC: pureEnv.CARGO_PROFILE_RELEASE_PANIC,
       },
     },
   };

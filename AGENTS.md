@@ -95,20 +95,30 @@ an explicit line in its close note.
 
 Before its last push (and after merging `main`), a follow lane runs
 `pnpm run rust:follow` from the root (with `CARGO_BUILD_JOBS=3`, Node
-`22.17.1`, and Rust `1.100.1`; add `APICITY_VITEST_WORKERS=3` or
-`--vitest-workers 3` when another Rust bead runs beside you on the 10-core box).
-By default it hashes each stage's declared
-inputs and outputs against stamps under ignored `rust/target/follow-stamps/`
-(skipping unchanged stages), runs `Capture` and `Node oracle answers` side by
-side, keeps `Bindings check`, `Ledger check`, and `Node-free run`
-(`rust/suite/pure.sh`) on, and leaves the three second-pass determinism repeats
-(`Spec check`, `Capture check`, and `Oracle check`) to CI (`rust` and
-`rust-capture`). Pass `--verify` (`pnpm run rust:follow -- --verify`) when the
-PR changed `rust/migrate/` (including `follow.mjs`), the capture tool
-(`rust/suite/capture*`, `on-bindings.mjs`, `vitest.config.mjs`), or the CLI or
-pay-gate oracle harness. Pass `--all` (`pnpm run rust:follow -- --all`) to
-ignore stamps and run every enabled stage (use `--all --verify` for a full
-clean reproducibility pass, such as after editing `rust/migrate/follow.mjs`).
+`22.17.1`, and Rust `1.100.1`; pass `--vitest-workers <N>` or
+`APICITY_VITEST_WORKERS=<N>` to cap Vitest workers on a shared host, or
+`--no-parallel` to disable side-by-side execution). By default it hashes each
+stage's declared inputs and outputs against stamps under ignored
+`rust/target/follow-stamps/` (skipping unchanged stages), builds host binaries
+and tests together with `CARGO_PROFILE_RELEASE_PANIC=unwind` (while
+`migrate/wasm.mjs` keeps the workspace release settings and CI's `rust` job
+builds `panic=abort`), runs `Capture` and `Node oracle answers` side by side
+(capped to `<= 2 * CARGO_BUILD_JOBS`, i.e., 3 Vitest + 3 oracle workers when
+`CARGO_BUILD_JOBS=3`), keeps `Bindings check`, `Ledger check`, and `Node-free
+run` (`rust/suite/pure.sh`) on, and gates the three slow second-pass repeats
+(`Spec check`, `Capture check`, and `Oracle check`) behind `--verify`. CI runs
+on pull requests (`rust`, `rust-pure`, `rust-capture`, `rust-parity`,
+`rust-windows` — open a draft PR early so the `Rust` workflow runs on it) and
+checks spec drift, bindings, capture, parity, and Node-free tests, but **not**
+`Oracle check` (`APICITY_ORACLE=node`): a lane that wrote under
+`rust/spec/oracle/` or changed what the TypeScript CLI or pay-gate answers
+still owes `pnpm run rust:follow -- --stage oracle-check` (or `--verify`).
+Pass `--stage <id[,id...]>` to run named stages only (`--list` shows stage
+IDs), `--verify` when the PR changed `rust/migrate/` (including `follow.mjs`),
+the capture tool (`rust/suite/capture*`, `on-bindings.mjs`,
+`vitest.config.mjs`), or the CLI or pay-gate oracle harness, and `--all` to
+ignore stamps and run every enabled stage (`--all --verify` for a full clean
+reproducibility pass).
 
 CI treats a change to `rust/spec/`, `rust/bindings/` or `rust/migrate/` as a
 follow and checks the generated files against the PR's TypeScript. Other Rust

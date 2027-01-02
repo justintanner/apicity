@@ -1,0 +1,3 @@
+file	test	rust_test
+tests/unit/har-request-secrets.test.ts	HAR request secrets > keeps every committed recording's request secrets redacted	rust/crates/apicity-har/tests/request_secrets.rs::committed_files_hold_no_live_request_secret
+tests/unit/har-request-secrets.test.ts	HAR request secrets > keeps signed-URL credentials out of every committed HAR and text fixture	rust/crates/apicity-har/tests/request_secrets.rs::committed_files_hold_no_live_request_secret

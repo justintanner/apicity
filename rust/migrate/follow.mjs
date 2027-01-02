@@ -1299,32 +1299,64 @@ function pipePrefixed(stream, target, prefix) {
   });
 }
 
+const activeTerminators = new Set();
+let signalHandlersInstalled = false;
+
+function installSignalHandlers() {
+  if (signalHandlersInstalled) return;
+  signalHandlersInstalled = true;
+  for (const sig of ["SIGINT", "SIGTERM"]) {
+    process.once(sig, () => {
+      for (const terminate of activeTerminators) terminate();
+      process.exit(sig === "SIGINT" ? 130 : 143);
+    });
+  }
+}
+
 function spawnCommand(label, command, args, { cwd, env, parallel, signal }) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(new Error(`${label} aborted because a sibling stage failed.`));
       return;
     }
+    const useProcessGroup = parallel && process.platform !== "win32";
     const child = spawn(command, args, {
       cwd,
       env,
+      detached: useProcessGroup,
       stdio: parallel ? ["ignore", "pipe", "pipe"] : "inherit",
     });
-    const onAbort = () => {
+    const terminate = () => {
+      if (useProcessGroup && child.pid) {
+        try {
+          process.kill(-child.pid, "SIGTERM");
+          return;
+        } catch {
+          // Process group already exited.
+        }
+      }
       if (!child.killed) child.kill("SIGTERM");
     };
-    signal?.addEventListener("abort", onAbort, { once: true });
+    if (useProcessGroup) {
+      installSignalHandlers();
+      activeTerminators.add(terminate);
+    }
+    const cleanup = () => {
+      signal?.removeEventListener("abort", terminate);
+      activeTerminators.delete(terminate);
+    };
+    signal?.addEventListener("abort", terminate, { once: true });
     if (parallel) {
       const prefix = `[${label}] `;
       pipePrefixed(child.stdout, process.stdout, prefix);
       pipePrefixed(child.stderr, process.stderr, prefix);
     }
     child.on("error", (error) => {
-      signal?.removeEventListener("abort", onAbort);
+      cleanup();
       reject(new Error(`${label} failed to start: ${error.message}`));
     });
     child.on("close", (code, signalName) => {
-      signal?.removeEventListener("abort", onAbort);
+      cleanup();
       if (code === 0 && !signal?.aborted) resolve();
       else if (signal?.aborted) {
         reject(new Error(`${label} aborted because a sibling stage failed.`));

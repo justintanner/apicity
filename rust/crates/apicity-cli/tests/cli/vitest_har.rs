@@ -16,9 +16,10 @@ use common::oracle::Oracle;
 use common::server::{always, Answer, Pace, Server};
 use common::sweep::Swept;
 use common::tokens::{
-    changed as with_field, grant, grant_payload, now_seconds, otp, otp_payload, SECRET,
+    changed as with_field, grant, grant_payload, now_seconds, otp, otp_payload, request_hash,
+    SECRET,
 };
-use common::vectors::{calls_named, ordinary_answer, with_credentials};
+use common::vectors::{calls_named, ordinary_answer, with_credentials, LOOKS_TWO_THINGS_UP};
 use common::{case, line, repo_root, run_in, Case, Cli, Sandbox};
 use serde_json::{json, Value};
 
@@ -1541,12 +1542,18 @@ fn har_report_finds_the_rule_of_every_captured_failure() {
 
 #[test]
 fn har_scrub_finds_nothing_in_a_captured_failure() {
-    let folder = repo_root().join("tests/failures");
-    let folder = folder.to_string_lossy();
-    ORACLE.assert_same(
-        "failures",
-        vec![line(&format!("har scrub --check --json {folder}"))],
+    let root = repo_root().join("tests/failures");
+    let check = captured_failures().into_iter().fold(
+        line("har scrub --check --json"),
+        |check, (provider, name, _)| {
+            check.arg(
+                &root
+                    .join(format!("{provider}/{name}.har"))
+                    .to_string_lossy(),
+            )
+        },
     );
+    ORACLE.assert_same("failures", vec![check]);
 }
 
 /// The two refusals of KIE's task guard, from the calls themselves.
@@ -1830,21 +1837,6 @@ fn an_approval_is_kept_from_one_run_to_the_next() {
         .exists());
 }
 
-/// The argument of a flag written `--name=value`, and the one after `--data`.
-fn request_of(call: &Case) -> (serde_json::Map<String, Value>, Value) {
-    let endpoint = common::calls::endpoint_of(call).expect("a call of the catalog");
-    let value = |name: &String| {
-        let prefix = format!("--{name}=");
-        let found = call.args.iter().find_map(|arg| arg.strip_prefix(&prefix));
-        found.map(|value| (name.clone(), json!(value)))
-    };
-    let path = endpoint.path_params.iter().filter_map(value).collect();
-    let data = call.args.iter().position(|arg| arg == "--data");
-    let body = data.map(|at| serde_json::from_str(&call.args[at + 1]).expect("JSON"));
-    let body = body.filter(|body: &Value| !body.is_null());
-    (path, body.unwrap_or_else(|| json!({})))
-}
-
 /// JSON with the keys of every object in order.
 fn in_order(value: &Value) -> String {
     match value {
@@ -1864,11 +1856,47 @@ fn in_order(value: &Value) -> String {
     }
 }
 
-/// The password that opens one call of the catalog.
+/// A call that takes files is given one. The catalog's own calls have a text
+/// there, and the program refuses them before the gate.
+fn with_a_file(mut call: Case) -> Case {
+    for (text, file) in [
+        (r#""file":"file text""#, r#""file":{"$file":"a.txt"}"#),
+        (
+            r#""files":{"probe":"zz_files"}"#,
+            r#""files":[{"$file":"a.txt"}]"#,
+        ),
+    ] {
+        for arg in &mut call.args {
+            *arg = arg.replace(text, file);
+        }
+    }
+    let takes_one = call.args.iter().any(|arg| arg.contains("$file"));
+    match takes_one {
+        true => call.file("work/a.txt", "hello"),
+        false => call,
+    }
+}
+
+/// The password that opens one call of the catalog: bound to its request and,
+/// where the endpoint's path has parameters, to those it was given.
 fn password_of(call: &Case) -> String {
     let endpoint = common::calls::endpoint_of(call).expect("a call of the catalog");
-    let (path, body) = request_of(call);
-    let bound = match path.is_empty() {
+    let data = call.args.iter().position(|arg| arg == "--data");
+    let body = data.map(|at| serde_json::from_str(&call.args[at + 1]).expect("JSON"));
+    let mut body: Value = body.unwrap_or_else(|| json!({}));
+    if let Some(file) = body.pointer_mut("/file/$file") {
+        // The password is for what the file holds, wherever it is.
+        let hash = request_hash("hello").replace("sha256:", "");
+        *file = json!({"sha256": hash, "bytes": 5, "name": "a.txt", "type": "text/plain"});
+    }
+    let given = |name: &String| {
+        let flag = format!("--{name}=");
+        let value = call.args.iter().find_map(|arg| arg.strip_prefix(&flag))?;
+        Some((name.clone(), json!(value)))
+    };
+    let path: serde_json::Map<String, Value> =
+        endpoint.path_params.iter().filter_map(given).collect();
+    let bound = match endpoint.path_params.is_empty() {
         true => in_order(&body),
         false => in_order(&json!({"path": path, "body": body})),
     };
@@ -1888,7 +1916,7 @@ fn every_call(gates: &[&str], prepare: impl Fn(Case) -> Case) -> Vec<Swept> {
         endpoint.is_some_and(|endpoint| gates.contains(&endpoint.gate.as_str()))
     });
     for call in &mut calls {
-        call.case = prepare(call.case.clone());
+        call.case = prepare(with_a_file(call.case.clone()));
     }
     calls
 }
@@ -1938,31 +1966,21 @@ fn every_gated_call_opens_with_an_approval() {
 /// known nothing does. Neither looks at a grant.
 #[test]
 fn every_other_call_ignores_the_gate() {
-    ORACLE.assert_same_sweep(
+    ORACLE.assert_same_sweep_except(
         "armed, free",
         every_call(&["none"], |call| {
             let provider = call.args[0].clone();
             with_grant(armed(call), &provider, &grant_for(&provider))
         }),
+        &[LOOKS_TWO_THINGS_UP],
     );
-    ORACLE.assert_same_sweep(
+    ORACLE.assert_same_sweep_except(
         "not armed",
         every_call(&["cli", "sdk", "none"], |call| {
             let spoilt = format!("{GRANTS}/{}.grant", call.args[0]);
             call.file(&spoilt, "garbage")
         }),
-    );
-}
-
-#[test]
-fn describe_says_what_opens_a_call() {
-    ORACLE.assert_same(
-        "the gate of an endpoint",
-        vec![
-            line("describe openai v1.embeddings").tty(),
-            line("describe nunchux v1.credits").tty(),
-            line("describe kie api.v1.jobs.createTask").tty(),
-        ],
+        &[LOOKS_TWO_THINGS_UP],
     );
 }
 

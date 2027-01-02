@@ -222,6 +222,7 @@ mod tests {
         assert!(files.text.contains("\"api_key\": \"***\""));
         assert!(files.text.ends_with("}\n"));
     }
+
     /// What a caller adds to a call is scrubbed as its input is, and repeated
     /// polls are one entry with a count.
     #[test]
@@ -279,10 +280,16 @@ mod tests {
     #[test]
     fn a_long_string_of_escaped_quotes_takes_no_time() {
         let frame = format!("data: [\"{}\"]\n\n", "\\\"".repeat(80_000));
+        let meta = json!({"provider": "openai", "endpoint": "run", "callId": "call-1"});
         let started = Instant::now();
-        let kept = read("https://api.openai.com/v1/responses", "text/event-stream", &frame);
+        let kept = read(
+            "https://api.openai.com/v1/responses",
+            "text/event-stream",
+            &frame,
+        );
+        let (har, _) = recorded(meta, vec![kept]);
         assert!(started.elapsed() < Duration::from_secs(5));
-        let text = kept.entry["response"]["content"]["text"].as_str();
+        let text = har["log"]["entries"][0]["response"]["content"]["text"].as_str();
         assert!(text.is_some_and(|text| text.len() > 160_000));
     }
 }

@@ -1,0 +1,6 @@
+file	test	rust_test
+tests/unit/har-request-secrets.test.ts	HAR request secrets > keeps every committed recording's request secrets redacted	rust/crates/apicity-har/tests/request_secrets.rs::committed_files_hold_no_live_request_secret
+tests/unit/har-request-secrets.test.ts	HAR request secrets > keeps signed-URL credentials out of every committed HAR and text fixture	rust/crates/apicity-har/tests/request_secrets.rs::committed_files_hold_no_live_request_secret
+tests/unit/har-request-secrets.test.ts	HAR request secrets > guards at least every header ac-1zmydw names	rust/crates/apicity-har/tests/request_secrets.rs::committed_files_hold_no_live_request_secret
+tests/unit/har-request-secrets.test.ts	HAR request secrets > fails a live authorization value, naming the entry and header	rust/crates/apicity-har/tests/request_secrets.rs::reports_only_planted_secrets_without_their_values
+tests/unit/har-request-secrets.test.ts	new shipped scrubber URL and authorization rules > does not report placeholder or empty signed-URL values	rust/crates/apicity-har/tests/request_secrets.rs::reports_only_planted_secrets_without_their_values

@@ -63,31 +63,31 @@ fn of_the_account(transcript: &Value) -> Vec<&'static str> {
         }
     }
     // An id is a word of its own, and may stand in a host or a path.
-    let lower = text.to_lowercase();
-    for word in lower.split(|char: char| !is_key(char)) {
+    // Capital letters make another one of it, and no placeholder.
+    for word in text.split(|char: char| !is_key(char)) {
         for mark in ["llm-", "ws-"] {
-            for (at, _) in word.match_indices(mark) {
+            for (at, _) in word.to_ascii_lowercase().match_indices(mark) {
                 let starts = at == 0 || word.as_bytes()[at - 1] == b'-';
-                let id: String = word[at + mark.len()..]
-                    .chars()
-                    .take_while(char::is_ascii_alphanumeric)
-                    .collect();
-                if starts && id.len() >= 6 && format!("{mark}{id}") != WORKSPACE {
+                let rest = word[at + mark.len()..].chars();
+                let length = rest.take_while(char::is_ascii_alphanumeric).count();
+                let id = &word[at..at + mark.len() + length];
+                if starts && length >= 6 && id != WORKSPACE {
                     found.push("a workspace id");
                 }
             }
         }
     }
     let is_host = |char: char| char.is_ascii_alphanumeric() || char == '.' || char == '-';
-    for host in lower.split(|char: char| !is_host(char)) {
-        if host.contains(".maas.aliyuncs.com") && host != WORKSPACE_HOST {
+    for host in text.split(|char: char| !is_host(char)) {
+        let is_workspace = host.to_ascii_lowercase().contains(".maas.aliyuncs.com");
+        if is_workspace && host != WORKSPACE_HOST {
             found.push("a workspace host");
         }
     }
     members(transcript, &mut |key, value| {
-        let hash = value.as_str().unwrap_or_default().to_uppercase();
+        let hash = value.as_str().unwrap_or_default();
         let is_hash = key.to_lowercase().ends_with("workspaceidhash");
-        if is_hash && !hash.is_empty() && !hash.starts_with("WORKSPACE_ID_HASH") {
+        if is_hash && !hash.is_empty() && !hash.eq_ignore_ascii_case("WORKSPACE_ID_HASH") {
             found.push("a workspace hash");
         }
     });
@@ -118,6 +118,17 @@ fn no_transcript_of_qwen_audio_live_tells_of_the_account() {
         (
             json!({"a": {"workspaceIdHash": "0f0f"}}),
             "a workspace hash",
+        ),
+        // Each of these begins like the placeholder, or is it in capitals.
+        (
+            json!({"a": {"workspaceIdHash": "WORKSPACE_ID_HASH_0f0f"}}),
+            "a workspace hash",
+        ),
+        (json!({"a": "llm-xxxxxxxxxxxxxxxxabc"}), "a workspace id"),
+        (json!({"a": "LLM-XXXXXXXXXXXXXXXX"}), "a workspace id"),
+        (
+            json!({"a": "llm-xxxxxxxxxxxxxxxx.CN-BEIJING.maas.aliyuncs.com"}),
+            "a workspace host",
         ),
     ] {
         assert_eq!(of_the_account(&planted), [kind], "{planted}");

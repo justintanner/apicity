@@ -238,7 +238,7 @@ const SPLITTING_ID: &str = "a/b?c#d";
 
 /// Ids that are, or hold, a step in a path. `encodeURIComponent` leaves the
 /// dots alone, and a URL parser walks them.
-const STEPPING_IDS: [&str; 3] = [".", "..", "a/../b"];
+const STEPPING_IDS: [&str; 4] = [".", "..", "a/./b", "a/../b"];
 
 /// The ids of an endpoint: what its address takes from the call.
 struct Ids {

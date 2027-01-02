@@ -154,7 +154,7 @@ function ratesText(name, packed) {
  * The package's module, with every export the bindings have from them: from
  * the module that stands in for it, or from one beside it.
  */
-async function moduleText(wanted, packed) {
+async function moduleText(wanted, packed, observe) {
   const { provider, module } = wanted;
   const directory = path.join(PACKAGES, provider);
   const built = moduleFile(path.join(directory, "dist/src"), module, "js");
@@ -171,7 +171,9 @@ async function moduleText(wanted, packed) {
     lines.push(reexport(shared, file));
     lacking = lacking.filter((name) => !own.includes(name));
   }
-  return [...lines, IS_STRICT ? "" : reexport(lacking, source)].join("");
+  if (!IS_STRICT) lines.push(reexport(lacking, source));
+  if (observe) lines.push(observe(`${provider}/${module}`, lacking));
+  return lines.join("");
 }
 
 /**
@@ -205,7 +207,7 @@ function isOurs(wanted, importer, packed) {
   return !isPackage(importer) && fs.existsSync(bindingsOf(wanted, packed));
 }
 
-export function onBindings(packed) {
+export function onBindings(packed, observe) {
   return {
     name: "apicity-on-bindings",
     enforce: "pre",
@@ -229,7 +231,11 @@ export function onBindings(packed) {
       if (id === OUR_CONVERTER) return CONVERTER_TEXT;
       if (!id.startsWith(VIRTUAL)) return undefined;
       const [provider, ...module] = id.slice(VIRTUAL.length).split("/");
-      return moduleText({ provider, module: module.join("/") }, packed);
+      return moduleText(
+        { provider, module: module.join("/") },
+        packed,
+        observe
+      );
     },
   };
 }

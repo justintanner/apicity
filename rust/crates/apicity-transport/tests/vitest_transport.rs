@@ -492,10 +492,12 @@ fn a_file() -> Value {
 #[test]
 fn a_form_names_its_own_content_type() {
     // The form of the TypeScript test, which is one that no package sends.
+    // Its file has no type of its own.
     let (base, log) = serve(json_answer(200, json!({"uploaded": true})));
+    let untyped = json!({"$blob": {"filename": "a.txt", "base64": "YWJj"}});
     let file = Part::File {
         name: "file".to_string(),
-        blob: Blob::from_value(&a_file()).expect("a file"),
+        blob: Blob::from_value(&untyped).expect("a file"),
     };
     let key = [("authorization", "Bearer test-key")];
     let sent = request(
@@ -504,7 +506,13 @@ fn a_form_names_its_own_content_type() {
         &key,
         Body::Multipart(vec![file]),
     );
-    assert_eq!(body_of(&sent), b"{\"uploaded\":true}");
+    // Nobody has named a type before the form is written out.
+    assert_eq!(
+        sent.headers,
+        [("authorization".to_string(), "Bearer test-key".to_string())]
+    );
+    let uploaded: Value = serde_json::from_slice(&body_of(&sent)).expect("JSON");
+    assert_eq!(uploaded, json!({"uploaded": true}));
     let seen = log.lock().expect("log")[0].clone();
     assert_eq!(
         (seen.method.as_str(), seen.target.as_str()),
@@ -515,7 +523,8 @@ fn a_form_names_its_own_content_type() {
         .iter()
         .filter(|(name, _)| name.eq_ignore_ascii_case("content-type"));
     let types = types.map(|(_, value)| value.as_str()).collect();
-    assert_form(types, &seen.body, PART, "a single request");
+    let part = PART.replace("text/plain", "application/octet-stream");
+    assert_form(types, &seen.body, &part, "a single request");
 
     // The forms that six of them send. Kimi, Alibaba, Google and Meta have no
     // endpoint that takes one.
@@ -567,6 +576,8 @@ fn a_form_names_its_own_content_type() {
         let input = Input::from_cli(endpoint, positional, Some(body));
         let context = context("https://example.test/");
         let (mut call, request) = Call::start(spec, endpoint, input, context).expect(name);
+        let named = |(header, _): &(String, String)| header.eq_ignore_ascii_case("content-type");
+        assert!(!request.headers.iter().any(named), "{name}");
         let sent = Outgoing::new(&request).expect(name);
         assert_eq!(sent.method, "POST", "{name}");
         let types = sent

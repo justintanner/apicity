@@ -5,9 +5,23 @@ import { Server } from "node:net";
 import { afterAll, expect, inject } from "vitest";
 import { getCurrentTest } from "vitest/suite";
 import { repoRelative } from "../migrate/trace/lib/paths.mjs";
+import { exportRecorder } from "./capture-exports.mjs";
 
-const { work, strict } = inject("capture");
+const { work, strict, trace } = inject("capture");
 const file = repoRelative(expect.getState().testPath);
+if (trace) {
+  const { observe, report } = exportRecorder(() => getCurrentTest()?.id);
+  globalThis.__apicityObserve = observe;
+  afterAll(() => {
+    const target = path.join(
+      work,
+      "exports",
+      file + (strict ? ".strict" : ".fallback")
+    );
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, JSON.stringify(report()));
+  });
+}
 // These two files also probe for optional host tools (claude and ffmpeg).
 // Provide just the utilities the portable tests use. The normal package
 // suite still exercises every tool installed on its runner.

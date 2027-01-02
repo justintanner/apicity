@@ -256,11 +256,23 @@ mod tests {
     #[test]
     fn a_name_without_a_zone_is_refused_before_any_request() {
         let west = options(json!({"region": "us-west-2"}));
-        let error = create_session(&west, Some(&json!({"bucket": "zz_bucket"}))).unwrap_err();
-        assert_eq!(error.name.as_deref(), Some("S3Error"));
-        assert_eq!(error.status, Some(400));
-        assert_eq!(error.body, Some(Value::Null));
-        assert_eq!(error.message, NO_ZONE_MESSAGE);
+        for bucket in ["zz_bucket", "a/b?c#d"] {
+            let error = create_session(&west, Some(&json!({"bucket": bucket}))).unwrap_err();
+            assert_eq!(error.name.as_deref(), Some("S3Error"), "{bucket}");
+            assert_eq!(error.status, Some(400), "{bucket}");
+            assert_eq!(error.body, Some(Value::Null), "{bucket}");
+            assert_eq!(error.message, NO_ZONE_MESSAGE, "{bucket}");
+            assert_eq!(
+                rename(
+                    &west,
+                    Some(&json!({"bucket": bucket, "key": bucket, "sourceKey": "key"}))
+                )
+                .unwrap_err()
+                .message,
+                NO_ZONE_MESSAGE,
+                "{bucket}"
+            );
+        }
         assert_eq!(
             rename(&west, Some(&json!({"bucket": "zz_bucket", "key": 5})))
                 .unwrap_err()

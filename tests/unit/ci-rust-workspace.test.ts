@@ -16,6 +16,7 @@ import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
 interface Step {
   id?: string;
+  name?: string;
   run?: string;
   uses?: string;
   with?: { path?: string; key?: string };
@@ -51,17 +52,22 @@ const { rust } = workspace.jobs;
 const rustPure = workspace.jobs["rust-pure"];
 const rustCapture = workspace.jobs["rust-capture"];
 const rustParity = workspace.jobs["rust-parity"];
+const rustPacked = workspace.jobs["rust-packed"];
+const rustOracle = workspace.jobs["rust-oracle"];
+const rustSuite = workspace.jobs["rust-suite"];
 const commands = rust.steps.flatMap((step) => step.run ?? []);
 const pureCommands = rustPure.steps.flatMap((step) => step.run ?? []);
 const captureCommands = rustCapture.steps.flatMap((step) => step.run ?? []);
 const parityCommands = rustParity.steps.flatMap((step) => step.run ?? []);
+const packedCommands = rustPacked.steps.flatMap((step) => step.run ?? []);
+const joinCommands = rustSuite.steps.flatMap((step) => step.run ?? []);
 const oracle = rust.steps.find((step) => step.id === "oracle");
 const canPopulate =
   "github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.restore.outputs.cache-hit != 'true'";
 const drift = "node rust/migrate/all.mjs --check";
 
 function checkCargoCache(name: string, job: Job): Step[] {
-  const cached = ["rust", "rust-pure", "rust-windows"].includes(name);
+  const populates = ["rust", "rust-pure", "rust-windows"].includes(name);
   const cache = job.steps.filter((step) =>
     step.uses?.startsWith("actions/cache")
   );
@@ -69,13 +75,17 @@ function checkCargoCache(name: string, job: Job): Step[] {
     cache.map((s) => s.uses),
     name
   ).toEqual(
-    cached ? ["actions/cache/restore@v6", "actions/cache/save@v6"] : []
+    populates
+      ? ["actions/cache/restore@v6", "actions/cache/save@v6"]
+      : job === rustOracle
+        ? ["actions/cache/restore@v6"]
+        : []
   );
   const [restore, save] = cache;
   const clean = job.steps.find((s) =>
     s.run?.includes("cargo clean --workspace")
   );
-  if (!cached) return [];
+  if (!cache.length) return [];
   expect(restore.id).toBe("restore");
   expect(restore.with?.path?.trim().split("\n")).toEqual([
     "~/.cargo/registry/index",
@@ -97,6 +107,7 @@ function checkCargoCache(name: string, job: Job): Step[] {
   expect(job.steps.find((s) => s.id === "image")?.run).toContain(
     "${ImageOS:?}-${ImageVersion:?}"
   );
+  if (!populates) return [];
   if (!clean) throw new Error(`Missing cargo clean step in ${name}`);
   expect(clean.run).toContain("--target wasm32-unknown-unknown");
   expect(job.steps.slice(-2)).toEqual([clean, save]);
@@ -115,16 +126,69 @@ describe("Rust workspace CI", () => {
       push: { branches: "**" },
     });
     expect(ci.jobs.test.needs).toBeUndefined();
-    expect(ci.jobs["endpoint-telegram"].needs).toBe("test");
+    const { test, replay, inventory } = ci.jobs;
+    expect(replay.needs).toBeUndefined();
+    expect(replay).toHaveProperty("strategy", {
+      "fail-fast": false,
+      matrix: { shard: [1, 2, 3] },
+    });
+    expect(inventory.needs).toBe("replay");
+    expect(ci.jobs["endpoint-telegram"].needs).toEqual(["test", "inventory"]);
+    for (const job of [test, replay, inventory]) {
+      expect(job.if).toBeUndefined();
+      expect(job["continue-on-error"]).toBeUndefined();
+      for (const step of job.steps) {
+        expect(step.if).toBeUndefined();
+        expect(step["continue-on-error"]).toBeUndefined();
+      }
+    }
+    // Replay workers need the same history, recording guard and CLI as test.
+    expect(replay.steps.slice(0, 6)).toEqual(test.steps.slice(0, 6));
+    for (const name of ["Build packages", "Verify provider artifacts"]) {
+      expect(replay.steps).toContain(
+        test.steps.find((step) => step.name === name)
+      );
+    }
+    expect(test.steps.map((step) => step.run)).toEqual(
+      expect.arrayContaining([
+        "pnpm run audit",
+        "pnpm run gen:examples:check",
+        "pnpm run gen:call-shapes:check",
+        "pnpm run gen:frontier:check",
+        "pnpm run gen:endpoint-pricing-keys:check",
+        "pnpm run doc-gen:check",
+        "pnpm run check:readme-types",
+        "pnpm run check:packed-types",
+        "pnpm run check:runtimes",
+        "pnpm run typecheck:tests",
+        "pnpm run lint",
+      ])
+    );
+    expect(
+      replay.steps.find((step) => step.run?.startsWith("pnpm run test:run"))
+        ?.run
+    ).toContain(
+      "pnpm run test:run --shard=${{ matrix.shard }}/3 --reporter=default --reporter=./.github/scripts/test-names.mjs"
+    );
+    expect(inventory.steps.at(-1)?.run).toContain(
+      'inventory(join("reports", "test-names.json"))'
+    );
     expect(ci.jobs).not.toHaveProperty("rust");
     expect(ci.jobs).not.toHaveProperty("rust-pure");
     expect(ci.jobs).not.toHaveProperty("rust-capture");
     expect(ci.jobs).not.toHaveProperty("rust-parity");
     expect(ci.jobs).not.toHaveProperty("rust-windows");
+    expect(ci.jobs).not.toHaveProperty("rust-oracle");
+    expect(ci.jobs).not.toHaveProperty("rust-packed");
+    expect(ci.jobs).not.toHaveProperty("rust-suite");
   });
 
   it("runs all five parallel jobs for Rust or workflow changes and any manual dispatch", () => {
-    const paths = ["rust/**", ".github/workflows/rust.yml"];
+    const paths = [
+      "rust/**",
+      ".github/workflows/rust.yml",
+      ".github/scripts/test-shards.mjs",
+    ];
     expect(workspace.name).toBe("Rust");
     // A final push outside rust/ on a Rust PR still needs checks. The
     // pull_request path filter sees the whole diff, including on drafts.
@@ -136,12 +200,29 @@ describe("Rust workspace CI", () => {
     expect(Object.keys(workspace.jobs).sort()).toEqual([
       "rust",
       "rust-capture",
+      "rust-oracle",
+      "rust-packed",
       "rust-parity",
       "rust-pure",
+      "rust-suite",
       "rust-windows",
     ]);
     for (const [name, job] of Object.entries(workspace.jobs)) {
-      expect(job.needs, name).toBeUndefined();
+      if (job === rustSuite) {
+        expect(job.needs).toEqual([
+          "rust-capture",
+          "rust-packed",
+          "rust-parity",
+        ]);
+      } else {
+        expect(job.needs, name).toBeUndefined();
+      }
+      if (job === rustCapture || job === rustPacked || job === rustOracle) {
+        expect(job).toHaveProperty("strategy", {
+          "fail-fast": false,
+          matrix: { shard: [1, 2, 3, 4] },
+        });
+      }
       expect(job.if, name).toBeUndefined();
       expect(job["continue-on-error"], name).toBeUndefined();
       const checkout = job.steps.findIndex((step) =>
@@ -170,6 +251,13 @@ describe("Rust workspace CI", () => {
       for (const step of job.steps) {
         if (populationSteps.includes(step)) {
           expect(step.if).toBe(canPopulate);
+        } else if (
+          job === rustSuite &&
+          step.uses === "actions/upload-artifact@v7"
+        ) {
+          expect(step.if).toBe(
+            "failure() && hashFiles('rust/target/index.jsonl.gz') != ''"
+          );
         } else if (step.run === drift) {
           expect(step.if).toBe("steps.oracle.outputs.follow == 'true'");
         } else {
@@ -179,7 +267,7 @@ describe("Rust workspace CI", () => {
       }
     }
     expect(oracle).toMatchObject({ shell: "bash", run: expect.any(String) });
-    expect(commands).toContain(drift);
+    expect(parityCommands).toContain(drift);
   });
 
   it("uses the last follow for hand-written Rust and HEAD for a whole follow PR", ({
@@ -270,7 +358,6 @@ describe("Rust workspace CI", () => {
     let offset = 0;
     for (const command of [
       "pnpm run build",
-      drift,
       "cargo build --manifest-path rust/Cargo.toml --release --workspace --locked",
       "node rust/migrate/wasm.mjs",
       "node --test suite/loading.test.mjs",
@@ -285,6 +372,9 @@ describe("Rust workspace CI", () => {
       offset = position + command.length;
     }
     expect(script).not.toContain("cargo test");
+    const prep = parityCommands.join("\n");
+    expect(prep.indexOf("pnpm run build")).toBeGreaterThanOrEqual(0);
+    expect(prep.indexOf(drift)).toBeGreaterThan(prep.indexOf("pnpm run build"));
   });
 
   it("runs the Node-free Rust suite in its own job with only loopback", () => {
@@ -318,11 +408,33 @@ describe("Rust workspace CI", () => {
       /unshare --net[\s\S]*ip link set lo up[\s\S]*bash rust\/suite\/pure\.sh/
     );
     expect(runStep).toContain('[[ -e "$dir/node" ]] && continue');
+
+    // Keep comparisons with Node entirely outside the Node-free run.
+    expect(rustOracle).toHaveProperty(
+      "env.CARGO_PROFILE_RELEASE_PANIC",
+      "unwind"
+    );
+    const live = rustOracle.steps.flatMap((step) => step.run ?? []).join("\n");
+    execFileSync("bash", ["-n"], { input: live });
+    expect(live).toContain('pnpm -r --filter "./packages/**" run build');
+    expect(live).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*setpriv[\s\S]*env -i[\s\S]*APICITY_ORACLE=node bash suite\/oracle\.sh \$\{\{ matrix\.shard \}\} 4/
+    );
+    expect(live).not.toContain("APICITY_ORACLE=write");
+    const compare = readFileSync(
+      path.join(repoRoot, "rust/suite/oracle.sh"),
+      "utf8"
+    );
+    expect(compare).toContain(
+      "cargo test --release --locked --offline -p apicity-cli -p apicity-paygate"
+    );
+    expect(compare).toContain("-- --list --format terse");
+    expect(compare).toContain('-- --exact "${selected[@]}"');
   });
 
   it("checks the captured Vitest suite in its own job with only loopback", () => {
     expect(rustCapture["runs-on"]).toMatch(/^ubuntu-/);
-    for (const step of rustCapture.steps) {
+    for (const step of [...rustCapture.steps, ...rustSuite.steps]) {
       if (step.run) execFileSync("bash", ["-n"], { input: step.run });
     }
     const script = captureCommands.join("\n");
@@ -330,23 +442,26 @@ describe("Rust workspace CI", () => {
     for (const command of [
       "pnpm install --frozen-lockfile",
       "pnpm run build",
-      "node rust/suite/capture.mjs --check",
+      "node rust/suite/capture.mjs --shard ${{ matrix.shard }}/4 --out rust/target/part",
     ]) {
       const position = script.indexOf(command, offset);
       expect(position, command).toBeGreaterThanOrEqual(offset);
       offset = position + command.length;
     }
     const runStep = captureCommands.find((step) =>
-      step.includes("node rust/suite/capture.mjs --check")
+      step.includes("node rust/suite/capture.mjs --shard")
     );
     expect(runStep).toMatch(
-      /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/capture\.mjs --check/
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/capture\.mjs --shard/
+    );
+    expect(joinCommands.join("\n")).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/capture\.mjs --check --join rust\/target\/capture/
     );
   });
 
   it("checks packed client parity in its own job with only loopback", () => {
     expect(rustParity["runs-on"]).toMatch(/^ubuntu-/);
-    for (const step of rustParity.steps) {
+    for (const step of [...rustParity.steps, ...rustPacked.steps]) {
       if (step.run) execFileSync("bash", ["-n"], { input: step.run });
     }
     const script = parityCommands.join("\n");
@@ -354,7 +469,7 @@ describe("Rust workspace CI", () => {
     for (const command of [
       "pnpm install --frozen-lockfile",
       "pnpm run build",
-      "node rust/suite/parity.mjs --check",
+      "node rust/suite/parity.mjs --check --prepare",
       "pnpm run check:runtimes -- --generated",
       "node rust/suite/bundles.mjs",
       "pnpm exec playwright install --with-deps --only-shell chromium",
@@ -369,6 +484,13 @@ describe("Rust workspace CI", () => {
     );
     expect(runStep).toMatch(
       /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/parity\.mjs --check/
+    );
+    expect(packedCommands.join("\n")).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*pack\.mjs[\s\S]*packed\.mjs --shard "\$1"[\s\S]*packed\.mjs --without-source --shard "\$1"/
+    );
+    expect(packedCommands.join("\n")).toContain("${{ matrix.shard }}/4");
+    expect(joinCommands.join("\n")).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/parity\.mjs --check --join rust\/target\/packed/
     );
     const browser = parityCommands.find((step) =>
       step.includes("node rust/suite/browser.mjs")

@@ -13,6 +13,7 @@
 //! network. Here the saves also run at once, but their siblings are written
 //! in the order the walk found them.
 
+use std::error::Error;
 use std::fs;
 use std::io::Read;
 use std::thread;
@@ -671,10 +672,12 @@ fn stalled(stall_timeout_ms: u64) -> String {
     format!("download stalled: no data for {stall_timeout_ms} ms")
 }
 
-/// What a request without an answer died of.
+/// What a request without an answer died of. The kind of the error below it
+/// decides: each system words a timeout in its own way.
 fn download_failure(error: &ureq::Transport) -> SendFailure {
-    let text = error.to_string();
-    match text.contains("timed out") || text.contains("timeout") {
+    let causes = std::iter::successors(error.source(), |&cause| cause.source());
+    let mut io_errors = causes.filter_map(|cause| cause.downcast_ref::<std::io::Error>());
+    match io_errors.any(is_timeout) {
         true => SendFailure::TimedOut,
         false => SendFailure::NoAnswer,
     }
@@ -1179,13 +1182,8 @@ mod tests {
     #[test]
     fn a_download_that_stalls_is_abandoned() {
         const HEAD: &str = "HTTP/1.1 200 OK\r\ncontent-type: video/mp4\r\n\r\n";
-        // One goes quiet in its body, the other before its headers. Windows
-        // reports the second as "fetch failed" until ac-x41usc is done.
-        let mut quiet = vec![(HEAD, vec![&b"x"[..]])];
-        if cfg!(unix) {
-            quiet.push(("", vec![]));
-        }
-        for (head, chunks) in quiet {
+        // One goes quiet in its body, the other before its headers.
+        for (head, chunks) in [(HEAD, vec![&b"x"[..]]), ("", vec![])] {
             let folder = Folder::new("stall");
             let (url, serving) = serve_once(head, chunks, Duration::ZERO);
             assert_eq!(
@@ -1196,6 +1194,24 @@ mod tests {
             serving.join().expect("the server ends");
         }
         assert_eq!(DOWNLOAD_STALL_TIMEOUT_MS, 60_000);
+    }
+
+    /// Windows words a timeout without "timed out".
+    #[test]
+    fn a_timeout_is_known_by_its_kind_not_by_its_words() {
+        use std::io::ErrorKind;
+        let windows = "A connection attempt failed because the connected party did not \
+                       properly respond after a period of time";
+        for (kind, words, is_late) in [
+            (ErrorKind::TimedOut, windows, true),
+            (ErrorKind::WouldBlock, "", true),
+            (ErrorKind::ConnectionRefused, "not a timeout", false),
+        ] {
+            let error = ureq::Error::from(std::io::Error::new(kind, words));
+            let error = error.into_transport().expect("no answer came");
+            let failure = download_failure(&error);
+            assert_eq!(matches!(failure, SendFailure::TimedOut), is_late, "{kind}");
+        }
     }
 
     /// The time counts from the last data, not from the start.

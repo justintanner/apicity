@@ -95,7 +95,9 @@ an explicit line in its close note.
 
 Before its last push (and after merging `main`), a follow lane runs
 `pnpm run rust:follow` from the root (with `CARGO_BUILD_JOBS=3`, Node
-`22.17.1`, and Rust `1.100.1`). By default it hashes each stage's declared
+`22.17.1`, and Rust `1.100.1`; add `APICITY_VITEST_WORKERS=3` or
+`--vitest-workers 3` when another Rust bead runs beside you on the 10-core box).
+By default it hashes each stage's declared
 inputs and outputs against stamps under ignored `rust/target/follow-stamps/`
 (skipping unchanged stages), runs `Capture` and `Node oracle answers` side by
 side, keeps `Bindings check`, `Ledger check`, and `Node-free run`

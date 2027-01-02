@@ -654,27 +654,50 @@ export const STAGES = Object.freeze(
   ].map(freezeStage)
 );
 
-const USAGE = `usage: node rust/migrate/follow.mjs [--all] [--verify] [--no-parallel] [--help]
+const USAGE = `usage: node rust/migrate/follow.mjs [--all] [--verify] [--no-parallel] [--vitest-workers <N>] [--help]
 
-  --all          Ignore stage stamps and run every enabled stage.
-  --verify       Also run Spec check, Capture check, and Oracle check (off by default; CI runs all three).
-  --no-parallel  Run independent stages sequentially instead of side by side.
-  --help         Show this help text.
+  --all                  Ignore stage stamps and run every enabled stage.
+  --verify               Also run Spec check, Capture check, and Oracle check (off by default; CI runs all three).
+  --no-parallel          Run independent stages sequentially instead of side by side.
+  --vitest-workers <N>   Cap Vitest workers for trace and capture stages (overrides APICITY_VITEST_WORKERS).
+  --help                 Show this help text.
 `;
+
+function parsePositiveInt(raw, label) {
+  const value = String(raw ?? "").trim();
+  if (!/^[1-9]\d*$/.test(value)) {
+    throw new Error(`${label} must be a positive integer, got ${raw}`);
+  }
+  return value;
+}
 
 export function parseFollowArgs(argv = []) {
   const options = {
     all: false,
     verify: false,
     parallel: true,
+    vitestWorkers: undefined,
     help: false,
   };
   const args = argv[0] === "--" ? argv.slice(1) : argv;
-  for (const arg of args) {
+  for (let index = 0; index < args.length; index++) {
+    const arg = args[index];
     if (arg === "--all") options.all = true;
     else if (arg === "--verify") options.verify = true;
     else if (arg === "--no-parallel") options.parallel = false;
-    else if (arg === "--help" || arg === "-h") options.help = true;
+    else if (arg === "--vitest-workers") {
+      const next = args[index + 1];
+      if (next === undefined || next.startsWith("-")) {
+        throw new Error(`--vitest-workers requires a positive integer\n\n${USAGE}`);
+      }
+      options.vitestWorkers = parsePositiveInt(next, "--vitest-workers");
+      index += 1;
+    } else if (arg.startsWith("--vitest-workers=")) {
+      options.vitestWorkers = parsePositiveInt(
+        arg.slice("--vitest-workers=".length),
+        "--vitest-workers"
+      );
+    } else if (arg === "--help" || arg === "-h") options.help = true;
     else throw new Error(`Unknown option: ${arg}\n\n${USAGE}`);
   }
   return options;
@@ -701,6 +724,41 @@ export function computeParallelTestWorkers({
     return String(Math.max(1, Math.min(parsedJobs, halfCores)));
   }
   return String(halfCores);
+}
+
+/**
+ * Resolve Vitest's `--maxWorkers` for a follow stage.
+ * - Explicit `--vitest-workers` or `APICITY_VITEST_WORKERS` always wins.
+ * - When a Vitest stage runs alone on an idle machine, returns `undefined`
+ *   (Vitest's default across available cores).
+ * - When running side by side with the Cargo/oracle stage, caps Vitest to at
+ *   most half the machine's cores (leaving room for `oracleWorkers` + OS/Dolt).
+ *
+ * @param {{
+ *   callerVitestWorkers?: string | undefined,
+ *   parallel?: boolean | undefined,
+ *   oracleWorkers?: string | number | undefined,
+ *   availableParallelism?: number | undefined,
+ * }} [options]
+ */
+export function computeVitestWorkers({
+  callerVitestWorkers = undefined,
+  parallel = false,
+  oracleWorkers = undefined,
+  availableParallelism = os.availableParallelism(),
+} = {}) {
+  if (callerVitestWorkers !== undefined && callerVitestWorkers !== "") {
+    return parsePositiveInt(callerVitestWorkers, "APICITY_VITEST_WORKERS");
+  }
+  if (!parallel) return undefined;
+  const cores = Math.max(1, availableParallelism);
+  const halfCores = Math.max(1, Math.floor(cores / 2));
+  const parsedOracle = Number.parseInt(String(oracleWorkers ?? ""), 10);
+  const remaining =
+    Number.isInteger(parsedOracle) && parsedOracle > 0
+      ? Math.max(1, cores - parsedOracle)
+      : halfCores;
+  return String(Math.max(1, Math.min(halfCores, remaining)));
 }
 
 function toPosix(filePath) {
@@ -1289,6 +1347,14 @@ export async function main(argv = process.argv.slice(2)) {
     if (process.env[name]) cargo[name] = process.env[name];
   }
   const callerTestWorkers = process.env.APICITY_TEST_WORKERS;
+  const callerVitestWorkers =
+    options.vitestWorkers ??
+    (process.env.APICITY_VITEST_WORKERS
+      ? parsePositiveInt(
+          process.env.APICITY_VITEST_WORKERS,
+          "APICITY_VITEST_WORKERS"
+        )
+      : undefined);
 
   await import("./lib/clean-env.mjs");
   delete process.env.APICITY_SPEC_OUT;
@@ -1414,6 +1480,15 @@ export async function main(argv = process.argv.slice(2)) {
     callerTestWorkers,
     cargoBuildJobs: cargo.CARGO_BUILD_JOBS,
   });
+  const soloVitestWorkers = computeVitestWorkers({
+    callerVitestWorkers,
+    parallel: false,
+  });
+  const parallelVitestWorkers = computeVitestWorkers({
+    callerVitestWorkers,
+    parallel: true,
+    oracleWorkers: parallelWorkers,
+  });
 
   const runStage = async (stage, { parallel, label, signal }) => {
     switch (stage.id) {
@@ -1429,7 +1504,13 @@ export async function main(argv = process.argv.slice(2)) {
         return spawnCommand(
           label,
           process.execPath,
-          ["migrate/all.mjs", "--traces"],
+          [
+            "migrate/all.mjs",
+            "--traces",
+            ...(soloVitestWorkers
+              ? ["--max-workers", soloVitestWorkers]
+              : []),
+          ],
           { cwd: rust, env: process.env, parallel, signal }
         );
       case "workspace-version": {
@@ -1478,8 +1559,12 @@ export async function main(argv = process.argv.slice(2)) {
           signal,
         });
       case "capture": {
+        const vitestWorkers = parallel
+          ? parallelVitestWorkers
+          : soloVitestWorkers;
         const [cmd, args] = inLoopbackJail(process.execPath, [
           "rust/suite/capture.mjs",
+          ...(vitestWorkers ? ["--max-workers", vitestWorkers] : []),
         ]);
         return spawnCommand(label, cmd, args, {
           cwd: root,
@@ -1535,9 +1620,13 @@ export async function main(argv = process.argv.slice(2)) {
           signal,
         });
       case "capture-check": {
+        const vitestWorkers = parallel
+          ? parallelVitestWorkers
+          : soloVitestWorkers;
         const [cmd, args] = inLoopbackJail(process.execPath, [
           "rust/suite/capture.mjs",
           "--check",
+          ...(vitestWorkers ? ["--max-workers", vitestWorkers] : []),
         ]);
         return spawnCommand(label, cmd, args, {
           cwd: root,
@@ -1586,6 +1675,10 @@ export async function main(argv = process.argv.slice(2)) {
         throw new Error(`Unknown follow stage: ${stage.id}`);
     }
   };
+
+  console.log(
+    `rust:follow settings: CARGO_BUILD_JOBS=${cargo.CARGO_BUILD_JOBS ?? "default"}, vitestWorkers=${soloVitestWorkers ?? "default"} (side-by-side: vitest=${parallelVitestWorkers ?? "default"}, oracle=${parallelWorkers})`
+  );
 
   let result;
   try {

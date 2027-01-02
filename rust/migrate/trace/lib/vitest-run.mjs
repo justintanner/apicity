@@ -13,7 +13,7 @@ const TRACE_CONFIG = path.join(TRACE_DIR, "vitest.config.mjs");
  * `logFile` and its JSON report to `reportFile`. Resolves with the exit code:
  * 0 when every test passed.
  */
-export function runVitest({ env, filters, reportFile, logFile }) {
+export function runVitest({ env, filters, reportFile, logFile, maxWorkers }) {
   const args = [
     VITEST_BIN,
     "run",
@@ -22,6 +22,7 @@ export function runVitest({ env, filters, reportFile, logFile }) {
     "--reporter=dot",
     "--reporter=json",
     `--outputFile.json=${reportFile}`,
+    ...(maxWorkers ? [`--maxWorkers=${maxWorkers}`] : []),
     ...filters,
   ];
   const log = fs.openSync(logFile, "w");

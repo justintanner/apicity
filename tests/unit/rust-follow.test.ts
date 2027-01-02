@@ -15,6 +15,7 @@ import {
   buildExecutionBatches,
   CARGO_ENV_VARS,
   computeParallelTestWorkers,
+  computeVitestWorkers,
   executePlan,
   NODE_VERSION,
   parseFollowArgs,
@@ -1039,35 +1040,47 @@ describe("rust:follow stage definitions and soundness pins", () => {
 });
 
 describe("rust:follow CLI flags and parallel worker budget", () => {
-  it("parses default, --all, --verify, --no-parallel, leading --, and rejects unknown flags", () => {
+  it("parses default, --all, --verify, --no-parallel, --vitest-workers, leading --, and rejects unknown flags", () => {
     expect(parseFollowArgs([])).toEqual({
       all: false,
       verify: false,
       parallel: true,
+      vitestWorkers: undefined,
       help: false,
     });
-    expect(parseFollowArgs(["--", "--all", "--verify"])).toEqual({
+    expect(
+      parseFollowArgs(["--", "--all", "--verify", "--vitest-workers", "3"])
+    ).toEqual({
       all: true,
       verify: true,
       parallel: true,
+      vitestWorkers: "3",
       help: false,
     });
-    expect(parseFollowArgs(["--no-parallel"])).toEqual({
+    expect(parseFollowArgs(["--no-parallel", "--vitest-workers=4"])).toEqual({
       all: false,
       verify: false,
       parallel: false,
+      vitestWorkers: "4",
       help: false,
     });
     expect(parseFollowArgs(["--help"])).toEqual({
       all: false,
       verify: false,
       parallel: true,
+      vitestWorkers: undefined,
       help: true,
     });
+    expect(() => parseFollowArgs(["--vitest-workers"])).toThrow(
+      /requires a positive integer/
+    );
+    expect(() => parseFollowArgs(["--vitest-workers", "0"])).toThrow(
+      /positive integer/
+    );
     expect(() => parseFollowArgs(["--bogus"])).toThrow(/Unknown option/);
   });
 
-  it("bounds side-by-side CLI test workers within CARGO_BUILD_JOBS and half the box cores", () => {
+  it("bounds side-by-side CLI and Vitest workers within core budgets and respects explicit overrides", () => {
     expect(
       computeParallelTestWorkers({
         cargoBuildJobs: "3",
@@ -1093,6 +1106,43 @@ describe("rust:follow CLI flags and parallel worker budget", () => {
         availableParallelism: 10,
       })
     ).toBe("2");
+
+    expect(
+      computeVitestWorkers({
+        callerVitestWorkers: undefined,
+        parallel: false,
+        availableParallelism: 10,
+      })
+    ).toBeUndefined();
+    expect(
+      computeVitestWorkers({
+        callerVitestWorkers: undefined,
+        parallel: true,
+        oracleWorkers: "3",
+        availableParallelism: 10,
+      })
+    ).toBe("5");
+    expect(
+      computeVitestWorkers({
+        callerVitestWorkers: "3",
+        parallel: false,
+        availableParallelism: 10,
+      })
+    ).toBe("3");
+    expect(
+      computeVitestWorkers({
+        callerVitestWorkers: "3",
+        parallel: true,
+        oracleWorkers: "3",
+        availableParallelism: 10,
+      })
+    ).toBe("3");
+    expect(() =>
+      computeVitestWorkers({
+        callerVitestWorkers: "0",
+        parallel: false,
+      })
+    ).toThrow(/positive integer/);
   });
 });
 

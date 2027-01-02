@@ -96,13 +96,15 @@ jobs:
       - name: Check generated bindings
         working-directory: rust
         run: |
-          # Only the three binaries differ across build hosts. Replace those
-          # with the ones just generated before checking the entire tree.
+          # Verify each committed pair first. Build hosts can differ, so
+          # substitute both forms of the same bytes before the drift check.
+          node --test suite/loading.test.mjs
           out="$RUNNER_TEMP/bindings"
           ./target/release/apicity-codegen --out "$out"
           for file in js/runtime/apicity_core.wasm js/cost/apicity_cost.wasm js/har/apicity_har.wasm; do
             test -s "bindings/$file"
             cp -f "$out/$file" "bindings/$file"
+            cp -f "$out/${file%/*}/inline.js" "bindings/${file%/*}/inline.js"
           done
           ./target/release/apicity-codegen --check
 
@@ -234,6 +236,23 @@ jobs:
             exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
           ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 \
             node rust/suite/parity.mjs --check
+
+      - name: Check generated packages on five runtimes
+        run: time pnpm run check:runtimes -- --generated
+
+      - name: Run relocated esbuild and Vite bundles
+        run: node rust/suite/bundles.mjs
+
+      - name: Install repository Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Check browser bundles on the main thread and in a worker with only loopback
+        run: |
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" "GITHUB_ACTIONS=$GITHUB_ACTIONS" LANG=C.UTF-8 \
+            node rust/suite/browser.mjs
 
   rust-windows:
     runs-on: windows-2025

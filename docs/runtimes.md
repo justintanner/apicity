@@ -51,10 +51,11 @@ Bun and Deno have no known gaps.
 
 ## Private generated packages
 
-The generated packages are still experimental. After a TypeScript build,
-run `pnpm run rust:pack` and `pnpm run check:runtimes -- --generated` with
-Node 22.17.1. The second command uses the installed tarballs and the same
-CLI and checks as above. No consumer calls `init()`.
+The Rust workflow's `rust-parity` job tests the installed generated
+tarballs with the same CLI and runtime checks as above. No consumer calls
+`init()`. To reproduce the check after a TypeScript build, run
+`pnpm run rust:pack` and `pnpm run check:runtimes -- --generated` with
+Node 22.17.1.
 
 | Runtime            | How the first synchronous use works                                                                                                    |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |

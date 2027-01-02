@@ -14,7 +14,7 @@ use crate::helpers;
 use crate::js::{js_string, text_module};
 use crate::model::{self, Provider};
 use crate::names::js_key;
-use crate::tstype::{doc_text, type_of};
+use crate::tstype::doc_text;
 
 /// What becomes of a parameter of an error's constructor.
 #[derive(Debug, Clone, Deserialize)]
@@ -270,83 +270,120 @@ pub fn zod_js(provider: &Provider) -> String {
     out
 }
 
-/// What the type of a schema's values is called: the schema's own name
-/// without its ending.
-fn value_type_name(schema: &str) -> &str {
-    schema
-        .strip_suffix("Schema")
-        .filter(|name| !name.is_empty())
-        .unwrap_or(schema)
+/// The compiler's view of each named schema and the type declarations in
+/// the package's /zod entry, from rust/spec/schema-types.
+#[derive(Debug, Deserialize)]
+pub struct SchemaTypes {
+    pub schemas: BTreeMap<String, SchemaData>,
+    #[serde(default)]
+    pub unnamed: BTreeMap<String, SchemaData>,
+    types: BTreeMap<String, String>,
 }
 
-/// The exported type each schema of the table has, by its place.
-pub fn type_names(provider: &Provider) -> HashMap<usize, String> {
-    let named: &BTreeMap<String, SchemaId> = provider.tables.named();
+#[derive(Debug, Deserialize)]
+pub struct SchemaData {
+    pub input: String,
+    /// Absent exactly when the two types have identical spelling.
+    output: Option<String>,
+    /// A separately declared request interface accepted by the method.
+    pub request: Option<String>,
+}
+
+impl SchemaData {
+    pub fn declaration(&self) -> String {
+        match &self.output {
+            Some(output) => format!("RequestSchema<{output}, {}>", self.input),
+            None => format!("RequestSchema<{}>", self.input),
+        }
+    }
+}
+
+/// Keep the index's runtime exports and declarations together. In particular
+/// `export type *` alone would give a schema a symbol but no JavaScript value.
+pub fn index_exports(provider: &Provider) -> String {
+    let names: std::collections::BTreeSet<_> = provider
+        .surface
+        .exports
+        .index
+        .iter()
+        .chain(provider.tables.named().keys())
+        .map(String::as_str)
+        .collect();
+    if names.is_empty() {
+        return String::new();
+    }
+    let names: Vec<_> = names.into_iter().collect();
+    format!(
+        "export {{\n  {},\n}} from \"./zod.js\";\n",
+        names.join(",\n  ")
+    )
+}
+
+/// Schemas stored at the same place share their type and runtime instance.
+pub fn schema_names(provider: &Provider) -> HashMap<usize, String> {
     let mut names = HashMap::new();
-    for (name, schema) in named {
-        names
-            .entry(schema.place())
-            .or_insert_with(|| value_type_name(name).to_string());
+    for (name, schema) in provider.tables.named() {
+        names.entry(schema.place()).or_insert_with(|| name.clone());
     }
     names
 }
 
-/// The types of the runtime a schema's type may be made of.
-const BORROWED: [&str; 2] = ["FileInput", "Json"];
-
-/// `zod.d.ts`.
+/// `zod.d.ts`. Input types can differ from parsed results even when two
+/// schemas produce identical JSON Schema documents.
 pub fn zod_dts(provider: &Provider) -> Result<String, String> {
-    let names = type_names(provider);
-    let mut body = String::new();
+    let names = schema_names(provider);
+    let mut out = header(provider, "schema-types");
+    let helpers = helpers::helpers_dts(provider, "zod");
+    if names_type(&helpers, "Json") {
+        out.push_str("import type { Json } from \"../runtime/core.js\";\n");
+    }
+    out.push_str("import type { RequestSchema, SchemaTypes } from \"../runtime/core.js\";\n");
+    out.push_str("export type { SchemaTypes };\n\n");
     for (name, schema) in provider.tables.named() {
-        let own = value_type_name(name);
-        let first = names.get(&schema.place()).map_or(own, String::as_str);
         let document = provider.document(*schema)?;
-        let text = if first == own {
-            type_of(&document, 0)
-        } else {
-            first.to_string()
-        };
         if let Some(about) = document.get("description").and_then(Value::as_str) {
-            body.push_str(&format!(
+            out.push_str(&format!(
                 "/** {} */\n",
                 doc_text(about).replace('\n', "\n * ")
             ));
         }
-        body.push_str(&format!("export type {own} = {text};\n"));
-        body.push_str(&format!(
-            "export declare const {name}: RequestSchema<{own}>;\n\n"
-        ));
+        let data = &provider.schema_types.schemas[name];
+        let kind = data.declaration();
+        out.push_str(&format!("export declare const {name}: {kind};\n"));
+        // Keep the generator's previous X alias for XSchema when the
+        // /zod module has no declaration of X. The index relies on these
+        // for its request types (notably WaveSpeed).
+        if let Some(alias) = name.strip_suffix("Schema") {
+            if !alias.is_empty() && !provider.schema_types.types.contains_key(alias) {
+                let side = if data.input == "unknown" {
+                    "output"
+                } else {
+                    "input"
+                };
+                out.push_str(&format!(
+                    "export type {alias} = SchemaTypes<typeof {name}>[\"{side}\"];\n"
+                ));
+            }
+        }
+        out.push('\n');
     }
     for (name, schemas) in provider.tables.maps() {
-        let entry = |(key, schema): (&String, &SchemaId)| {
-            let kind = names.get(&schema.place()).map_or("unknown", String::as_str);
-            format!("  readonly {}: RequestSchema<{kind}>;\n", js_key(key))
-        };
-        let entries: String = schemas.iter().map(entry).collect();
-        body.push_str(&format!("export declare const {name}: {{\n{entries}}};\n"));
+        out.push_str(&format!("export declare const {name}: {{\n"));
+        for (key, schema) in schemas {
+            let item = names
+                .get(&schema.place())
+                .ok_or_else(|| format!("{}: {name}[{key}] has no named schema", provider.source))?;
+            out.push_str(&format!("  readonly {}: typeof {item};\n", js_key(key)));
+        }
+        out.push_str("};\n");
     }
     for (name, value) in &provider.surface.constants {
-        body.push_str(&format!("export declare const {name}: {value};\n"));
+        out.push_str(&format!("export declare const {name}: {value};\n"));
     }
-    body.push_str(&helpers::helpers_dts(provider, "zod"));
-    let mut out = header(provider, "schemas");
-    let has_schemas = !provider.tables.named().is_empty();
-    let uses = |name: &&str| names_type(&body, name);
-    let imports: Vec<&str> = BORROWED
-        .into_iter()
-        .filter(uses)
-        .chain(has_schemas.then_some("RequestSchema"))
-        .collect();
-    if imports.is_empty() {
-        out.push_str("export {};\n");
-    } else {
-        out.push_str(&format!(
-            "import type {{ {} }} from \"../runtime/core.js\";\n\n",
-            imports.join(", ")
-        ));
+    for declaration in provider.schema_types.types.values() {
+        out.push_str(&format!("\n{declaration}\n"));
     }
-    out.push_str(&body);
+    out.push_str(&helpers);
     Ok(out)
 }
 

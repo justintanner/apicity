@@ -45,6 +45,8 @@ export type {
 
 export {
   ZAICODING_RATE_LIMITS,
+  ZaiCodingChatRequestSchema,
+  ZaiCodingMessageSchema,
 } from "./zod.js";
 export type * from "./zod.js";
 export {
@@ -65,7 +67,7 @@ export interface ZaiCodingOptions extends ClientOptions {
 }
 
 /** The request of `POST api.coding.paas.v4.chat.completions`. */
-export type PostApiCodingPaasV4ChatCompletionsRequest = zod.ZaiCodingChatRequest;
+export type PostApiCodingPaasV4ChatCompletionsRequest = zod.SchemaTypes<typeof zod.ZaiCodingChatRequestSchema>["input"];
 
 /** The object `createZaiCoding` returns: every endpoint at its path. */
 export type ZaiCodingProvider = {
@@ -82,7 +84,7 @@ export type ZaiCodingProvider = {
               completions: {
                 (request: PostApiCodingPaasV4ChatCompletionsRequest, options?: { signal?: AbortSignal }): Promise<ZaiCodingChatResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<PostApiCodingPaasV4ChatCompletionsRequest>;
+                readonly schema: typeof zod.ZaiCodingChatRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };

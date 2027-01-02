@@ -76,10 +76,10 @@ export interface BachOptions extends ClientOptions {
 }
 
 /** The request of `POST api.vdr.batchUpload.commit`. */
-export type ApiVdrBatchUploadCommitRequest = zod.BachBatchUploadCommitRequest;
+export type ApiVdrBatchUploadCommitRequest = zod.SchemaTypes<typeof zod.BachBatchUploadCommitRequestSchema>["input"];
 
 /** The request of `POST api.vdr.video.v2`. */
-export type ApiVdrVideoV2Request = zod.BachVideoV2Request;
+export type ApiVdrVideoV2Request = zod.SchemaTypes<typeof zod.BachVideoV2RequestSchema>["input"];
 
 /** The object `createBach` returns: every endpoint at its path. */
 export type BachProvider = {
@@ -93,7 +93,7 @@ export type BachProvider = {
         commit: {
           (request: ApiVdrBatchUploadCommitRequest, signal?: AbortSignal): Promise<BachBatchUploadCommitResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiVdrBatchUploadCommitRequest>;
+          readonly schema: typeof zod.BachBatchUploadCommitRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -113,7 +113,7 @@ export type BachProvider = {
         v2: {
           (request: ApiVdrVideoV2Request, signal?: AbortSignal): Promise<BachVideoTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiVdrVideoV2Request>;
+          readonly schema: typeof zod.BachVideoV2RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {

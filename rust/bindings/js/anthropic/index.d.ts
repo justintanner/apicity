@@ -98,6 +98,50 @@ export type {
   RequestSchema,
 };
 
+export {
+  AnthropicAdvisorToolSchema,
+  AnthropicBashToolSchema,
+  AnthropicBatchCreateRequestSchema,
+  AnthropicBatchRequestSchema,
+  AnthropicCacheControlSchema,
+  AnthropicCodeExecutionToolSchema,
+  AnthropicComputerToolSchema,
+  AnthropicContentBlockSchema,
+  AnthropicCountTokensRequestSchema,
+  AnthropicCustomToolSchema,
+  AnthropicDocumentBlockSchema,
+  AnthropicDocumentSourceSchema,
+  AnthropicEffortSchema,
+  AnthropicFileBlockSchema,
+  AnthropicFileUploadRequestSchema,
+  AnthropicImageBlockSchema,
+  AnthropicImageSourceSchema,
+  AnthropicJsonOutputFormatSchema,
+  AnthropicMemoryToolSchema,
+  AnthropicMessageRequestSchema,
+  AnthropicMessageSchema,
+  AnthropicMetadataSchema,
+  AnthropicOptionsSchema,
+  AnthropicOutputConfigSchema,
+  AnthropicRedactedThinkingBlockSchema,
+  AnthropicServerToolResultBlockSchema,
+  AnthropicServerToolUseBlockSchema,
+  AnthropicSkillFileSchema,
+  AnthropicSkillVersionsCreateRequestSchema,
+  AnthropicSkillsCreateRequestSchema,
+  AnthropicTextBlockSchema,
+  AnthropicTextEditorToolSchema,
+  AnthropicThinkingBlockSchema,
+  AnthropicThinkingConfigSchema,
+  AnthropicToolChoiceSchema,
+  AnthropicToolInputSchemaSchema,
+  AnthropicToolResultBlockSchema,
+  AnthropicToolSchema,
+  AnthropicToolSearchToolSchema,
+  AnthropicToolUseBlockSchema,
+  AnthropicWebFetchToolSchema,
+  AnthropicWebSearchToolSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export {
   createRateLimiter,
@@ -122,25 +166,25 @@ export interface AnthropicOptions extends ClientOptions {
 }
 
 /** The request of `POST v1.files`. */
-export type PostV1FilesRequest = zod.AnthropicFileUploadRequest;
+export type PostV1FilesRequest = zod.SchemaTypes<typeof zod.AnthropicFileUploadRequestSchema>["input"];
 
 /** The request of `POST v1.messages`. */
-export type PostV1MessagesRequest = zod.AnthropicMessageRequest;
+export type PostV1MessagesRequest = zod.SchemaTypes<typeof zod.AnthropicMessageRequestSchema>["input"];
 
 /** The request of `POST v1.messages.batches`. */
-export type PostV1MessagesBatchesRequest = zod.AnthropicBatchCreateRequest;
+export type PostV1MessagesBatchesRequest = zod.SchemaTypes<typeof zod.AnthropicBatchCreateRequestSchema>["input"];
 
 /** The request of `POST v1.messages.countTokens`. */
-export type PostV1MessagesCountTokensRequest = zod.AnthropicCountTokensRequest;
+export type PostV1MessagesCountTokensRequest = zod.SchemaTypes<typeof zod.AnthropicCountTokensRequestSchema>["input"];
 
 /** The request of `POST v1.skills.create`. */
-export type V1SkillsCreateRequest = zod.AnthropicSkillsCreateRequest;
+export type V1SkillsCreateRequest = zod.SchemaTypes<typeof zod.AnthropicSkillsCreateRequestSchema>["input"];
 
 /** The request of `POST v1.skills.versions.create`. */
-export type V1SkillsVersionsCreateRequest = zod.AnthropicSkillVersionsCreateRequest;
+export type V1SkillsVersionsCreateRequest = zod.SchemaTypes<typeof zod.AnthropicSkillVersionsCreateRequestSchema>["input"];
 
 /** The request of `POST v1.messages.stream`. */
-export type V1MessagesStreamRequest = zod.AnthropicMessageRequest;
+export type V1MessagesStreamRequest = zod.SchemaTypes<typeof zod.AnthropicMessageRequestSchema>["input"];
 
 /** The object `createAnthropic` returns: every endpoint at its path. */
 export type AnthropicProvider = {
@@ -153,7 +197,7 @@ export type AnthropicProvider = {
       messages: {
         (request: PostV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1MessagesRequest>;
+        readonly schema: typeof zod.AnthropicMessageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -164,7 +208,7 @@ export type AnthropicProvider = {
         countTokens: {
           (request: PostV1MessagesCountTokensRequest, signal?: AbortSignal): Promise<AnthropicCountTokensResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1MessagesCountTokensRequest>;
+          readonly schema: typeof zod.AnthropicCountTokensRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -175,7 +219,7 @@ export type AnthropicProvider = {
         batches: {
           (request: PostV1MessagesBatchesRequest, signal?: AbortSignal): Promise<AnthropicBatch>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1MessagesBatchesRequest>;
+          readonly schema: typeof zod.AnthropicBatchCreateRequestSchema;
         } & {
           /**
            * `POST https://api.anthropic.com/v1/messages/batches/{batchId}/cancel`
@@ -193,7 +237,7 @@ export type AnthropicProvider = {
       files: {
         (file: FileInput, signal?: AbortSignal): Promise<AnthropicFile>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1FilesRequest>;
+        readonly schema: typeof zod.AnthropicFileUploadRequestSchema;
       };
       skills: {
         /**
@@ -203,7 +247,7 @@ export type AnthropicProvider = {
         create: {
           (displayTitle: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkill>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1SkillsCreateRequest>;
+          readonly schema: typeof zod.AnthropicSkillsCreateRequestSchema;
         };
         versions: {
           /**
@@ -213,7 +257,7 @@ export type AnthropicProvider = {
           create: {
             (skillId: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkillVersion>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1SkillsVersionsCreateRequest>;
+            readonly schema: typeof zod.AnthropicSkillVersionsCreateRequestSchema;
           };
         };
       };
@@ -227,7 +271,7 @@ export type AnthropicProvider = {
         messages: {
           (request: V1MessagesStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<AnthropicStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MessagesStreamRequest>;
+          readonly schema: typeof zod.AnthropicMessageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -377,7 +421,7 @@ export type AnthropicProvider = {
     messages: {
       (request: PostV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PostV1MessagesRequest>;
+      readonly schema: typeof zod.AnthropicMessageRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -388,7 +432,7 @@ export type AnthropicProvider = {
       stream: {
         (request: V1MessagesStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<AnthropicStreamEvent>>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MessagesStreamRequest>;
+        readonly schema: typeof zod.AnthropicMessageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -399,7 +443,7 @@ export type AnthropicProvider = {
       countTokens: {
         (request: PostV1MessagesCountTokensRequest, signal?: AbortSignal): Promise<AnthropicCountTokensResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1MessagesCountTokensRequest>;
+        readonly schema: typeof zod.AnthropicCountTokensRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -410,7 +454,7 @@ export type AnthropicProvider = {
       batches: {
         (request: PostV1MessagesBatchesRequest, signal?: AbortSignal): Promise<AnthropicBatch>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1MessagesBatchesRequest>;
+        readonly schema: typeof zod.AnthropicBatchCreateRequestSchema;
       } & {
         /**
          * `GET https://api.anthropic.com/v1/messages/batches`
@@ -473,7 +517,7 @@ export type AnthropicProvider = {
       upload: {
         (file: FileInput, signal?: AbortSignal): Promise<AnthropicFile>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1FilesRequest>;
+        readonly schema: typeof zod.AnthropicFileUploadRequestSchema;
       };
       /**
        * `GET https://api.anthropic.com/v1/files`
@@ -512,7 +556,7 @@ export type AnthropicProvider = {
       create: {
         (displayTitle: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkill>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SkillsCreateRequest>;
+        readonly schema: typeof zod.AnthropicSkillsCreateRequestSchema;
       };
       /**
        * `GET https://api.anthropic.com/v1/skills`
@@ -543,7 +587,7 @@ export type AnthropicProvider = {
         create: {
           (skillId: string, files: unknown, signal?: AbortSignal): Promise<AnthropicSkillVersion>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1SkillsVersionsCreateRequest>;
+          readonly schema: typeof zod.AnthropicSkillVersionsCreateRequestSchema;
         };
         /**
          * `GET https://api.anthropic.com/v1/skills/{skillId}/versions`

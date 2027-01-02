@@ -34,10 +34,25 @@ function innerOf({ optional, nullable, array, ...others }) {
 class Schema {
   #provider;
   #place;
+  #standard;
 
   constructor(provider, place) {
     this.#provider = provider;
     this.#place = place;
+  }
+
+  /** Standard Schema v1, allocated only for callers of the protocol. */
+  get ["~standard"]() {
+    return (this.#standard ??= {
+      version: 1,
+      vendor: "apicity",
+      validate: (value) => {
+        const result = this.safeParse(value);
+        return result.success
+          ? { value: result.data }
+          : { issues: result.error.issues };
+      },
+    });
   }
 
   /** Its row of the table; none for the class's own prototype. */

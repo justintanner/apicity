@@ -3,8 +3,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { comparisonProgram } from "./declarations.mjs";
-import { compare, surface } from "./compare.mjs";
+import {
+  comparisonProgram,
+  schemaConsumer,
+  schemaGenerics,
+} from "./declarations.mjs";
+import { compare, schemaComparison, surface } from "./compare.mjs";
 import { checkCounts, formatCounts, suiteCounts } from "./counts.mjs";
 
 test("a gap may shrink or stay positive, but a different gap cannot grow", () => {
@@ -130,6 +134,92 @@ test("same-version packages retain distinct submodules and nested callable types
     "narrower parameter 1"
   );
   assert.equal(compare(checker, b.get(child), a.get(child)), "ok");
+});
+
+test("generic schema aliases compare bound parameters and detect a changed literal", (t) => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "apicity-generic-"));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  const entries = [];
+  const consumers = ["packages", "generated"].map((dir) => {
+    const root = path.join(temp, dir);
+    const pkg = path.join(root, "node_modules/@apicity");
+    for (const name of ["fal", "openf1"]) {
+      fs.mkdirSync(path.join(pkg, name), { recursive: true });
+    }
+    const filter = path.join(pkg, "openf1/index.d.ts");
+    const queue = path.join(pkg, "fal/zod.d.ts");
+    fs.writeFileSync(
+      filter,
+      "export interface OpenF1ComparisonFilter<F extends string = string> { field: F }"
+    );
+    fs.writeFileSync(
+      queue,
+      `
+        export type FalEndpointId = "a" | "b";
+        export type FalQueueSubmitRequest<I extends string = string> =
+          I extends "a" ? ${dir === "packages" ? "string" : "number"} : unknown;
+      `
+    );
+    entries.push(filter, queue);
+    return schemaConsumer(root);
+  });
+  const program = comparisonProgram(
+    [...entries, ...consumers],
+    path.join(temp, "generated")
+  );
+  const bound = schemaGenerics(program, consumers);
+  const [a, b, c, d] = entries.map((file) => surface(program, file, {}, bound));
+  const checker = program.getTypeChecker();
+  const filter = "OpenF1ComparisonFilter";
+  const queue = "FalQueueSubmitRequest";
+  assert.equal(compare(checker, a.get(filter), c.get(filter)), "ok");
+  assert.equal(compare(checker, b.get(queue), d.get(queue)), "incompatible");
+});
+
+test("schema parity checks both directions, the default and every parse result", (t) => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "apicity-schema-"));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  const file = path.join(temp, "index.d.ts");
+  fs.writeFileSync(
+    file,
+    `
+      type Input = { enabled?: boolean };
+      type Output = { enabled: boolean };
+      type Result<T> = { success: true; data: T } | { success: false };
+      export declare const original: {
+        _zod: {};
+        _input: Input;
+        _output: Output;
+        parse(value: unknown): Output;
+      };
+      interface Schema<I, O, S = O, A = Promise<O>> {
+        "~standard": { types?: { input: I; output: O } };
+        parse(value: unknown): O;
+        safeParse(value: unknown): Result<S>;
+        parseAsync(value: unknown): A;
+        safeParseAsync(value: unknown): Promise<Result<O>>;
+      }
+      export declare const correct: Schema<Input, Output>;
+      export declare const narrow: Schema<Output, Output>;
+      export declare const wide: Schema<Input, Input>;
+      export declare const unsafe: Schema<Input, Output, any>;
+      export declare const sync: Schema<Input, Output, Output, Output>;
+    `
+  );
+  const program = comparisonProgram([file], temp);
+  const rows = surface(program, file, {});
+  const check = (name) =>
+    schemaComparison(
+      program.getTypeChecker(),
+      rows.get("original"),
+      rows.get(name)
+    );
+  assert.deepEqual(check("correct"), [true, true, true, true]);
+  assert.deepEqual(check("narrow"), [true, false, true, true]);
+  assert.deepEqual(check("wide"), [true, true, false, true]);
+  assert.deepEqual(check("unsafe"), [true, true, false, false]);
+  assert.deepEqual(check("sync"), [true, true, false, false]);
+  assert.deepEqual(check("missing"), [false, false, false, false]);
 });
 
 test("the source guard blocks native imports without changing CommonJS loading", async () => {

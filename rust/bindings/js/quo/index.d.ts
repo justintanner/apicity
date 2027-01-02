@@ -49,7 +49,7 @@ export interface QuoOptions extends ClientOptions {
 }
 
 /** The request of `POST v1.messages`. */
-export type V1MessagesRequest = zod.QuoSendMessageRequest;
+export type V1MessagesRequest = zod.SchemaTypes<typeof zod.QuoSendMessageRequestSchema>["input"];
 
 /** The object `createQuo` returns: every endpoint at its path. */
 export type QuoProvider = {
@@ -61,7 +61,7 @@ export type QuoProvider = {
     messages: {
       (request: V1MessagesRequest, signal?: AbortSignal): Promise<QuoSendMessageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1MessagesRequest>;
+      readonly schema: typeof zod.QuoSendMessageRequestSchema;
     };
   };
 };

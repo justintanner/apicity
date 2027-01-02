@@ -1,0 +1,14 @@
+{"schemas":{
+"MetaMediaCreateRequestSchema":{"input":"{\n  media_type: \"IMAGE\" | \"VIDEO\" | \"REELS\" | \"CAROUSEL\";\n  video_url?: string | undefined;\n  image_url?: string | undefined;\n  caption?: string | undefined;\n  thumb_offset?: number | undefined;\n  share_to_feed?: boolean | undefined;\n  location_id?: string | undefined;\n  user_tags?: {\n    username: string;\n    x?: number | undefined;\n    y?: number | undefined;\n  }[] | undefined;\n  collaborators?: string[] | undefined;\n}"},
+"MetaMediaPublishRequestSchema":{"input":"{\n  creation_id: string;\n}"},
+"MetaOptionsSchema":{"input":"{\n  accessToken: string;\n  baseURL?: string | undefined;\n  timeout?: number | undefined;\n  fetch?: ((input: RequestInfo | URL, init?: RequestInit | undefined) => Promise<Response>) | undefined;\n}"}
+},
+"types":{
+"MetaMediaCreateParsedRequest":"export type MetaMediaCreateParsedRequest = SchemaTypes<typeof MetaMediaCreateRequestSchema>[\"output\"];",
+"MetaMediaCreateRequest":"export type MetaMediaCreateRequest = SchemaTypes<typeof MetaMediaCreateRequestSchema>[\"input\"];",
+"MetaMediaCreateRequestInput":"export type MetaMediaCreateRequestInput = MetaMediaCreateRequest;",
+"MetaMediaPublishParsedRequest":"export type MetaMediaPublishParsedRequest = SchemaTypes<typeof MetaMediaPublishRequestSchema>[\"output\"];",
+"MetaMediaPublishRequest":"export type MetaMediaPublishRequest = SchemaTypes<typeof MetaMediaPublishRequestSchema>[\"input\"];",
+"MetaMediaPublishRequestInput":"export type MetaMediaPublishRequestInput = MetaMediaPublishRequest;",
+"MetaOptions":"export type MetaOptions = SchemaTypes<typeof MetaOptionsSchema>[\"output\"];"
+}}

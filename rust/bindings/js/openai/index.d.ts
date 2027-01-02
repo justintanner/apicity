@@ -222,6 +222,157 @@ export type {
   RequestSchema,
 };
 
+export {
+  OpenAiBatchCreateRequestSchema,
+  OpenAiChatRequestSchema,
+  OpenAiCheckpointPermissionCreateRequestSchema,
+  OpenAiCompletionPromptSchema,
+  OpenAiCompletionRequestSchema,
+  OpenAiCompletionStreamOptionsSchema,
+  OpenAiContainerCreateRequestSchema,
+  OpenAiContainerInlineSkillSchema,
+  OpenAiContainerInlineSkillSourceSchema,
+  OpenAiContainerMemoryLimitSchema,
+  OpenAiContainerNetworkPolicyAllowlistSchema,
+  OpenAiContainerNetworkPolicyDisabledSchema,
+  OpenAiContainerNetworkPolicyDomainSecretSchema,
+  OpenAiContainerNetworkPolicySchema,
+  OpenAiContainerSkillReferenceSchema,
+  OpenAiContainerSkillSchema,
+  OpenAiContentPartSchema,
+  OpenAiConversationCreateRequestSchema,
+  OpenAiEmbeddingRequestSchema,
+  OpenAiEvalCreateRequestSchema,
+  OpenAiEvalCustomDataSourceConfigSchema,
+  OpenAiEvalDataSourceConfigSchema,
+  OpenAiEvalGraderSchema,
+  OpenAiEvalInputAudioContentSchema,
+  OpenAiEvalInputImageContentSchema,
+  OpenAiEvalInputMessageSchema,
+  OpenAiEvalLabelModelGraderSchema,
+  OpenAiEvalLogsDataSourceConfigSchema,
+  OpenAiEvalMessageContentPartSchema,
+  OpenAiEvalMessageContentSchema,
+  OpenAiEvalMessageObjectSchema,
+  OpenAiEvalOutputTextContentSchema,
+  OpenAiEvalPythonGraderSchema,
+  OpenAiEvalScoreModelGraderSchema,
+  OpenAiEvalSimpleInputMessageSchema,
+  OpenAiEvalStoredCompletionsDataSourceConfigSchema,
+  OpenAiEvalStringCheckGraderSchema,
+  OpenAiEvalTextSimilarityGraderSchema,
+  OpenAiFileUploadRequestSchema,
+  OpenAiFineTuningDpoMethodSchema,
+  OpenAiFineTuningHyperparametersSchema,
+  OpenAiFineTuningIntegrationSchema,
+  OpenAiFineTuningJobCreateRequestSchema,
+  OpenAiFineTuningMethodSchema,
+  OpenAiFineTuningReinforcementMethodSchema,
+  OpenAiFineTuningSupervisedMethodSchema,
+  OpenAiFineTuningWandbConfigSchema,
+  OpenAiImageComplexitySchema,
+  OpenAiImageEditRequestSchema,
+  OpenAiImageGenerationRequestSchema,
+  OpenAiImageUrlPartSchema,
+  OpenAiImageVariationRequestSchema,
+  OpenAiLiveAudioFormatSchema,
+  OpenAiLiveDecisionQuestionSchema,
+  OpenAiLiveDecisionTriggerSchema,
+  OpenAiLiveDecisionsDelegationConfigSchema,
+  OpenAiLiveDelegationSchema,
+  OpenAiLiveFunctionToolSchema,
+  OpenAiLiveHostedToolSchema,
+  OpenAiLiveInitialItemSchema,
+  OpenAiLiveModelSchema,
+  OpenAiLiveReasoningSchema,
+  OpenAiLiveResponsesDelegationConfigSchema,
+  OpenAiLiveServerEventSelectorSchema,
+  OpenAiLiveSessionConfigSchema,
+  OpenAiLiveSessionCreateRequestSchema,
+  OpenAiLiveSessionStartEventSchema,
+  OpenAiLiveSpeechEagernessSchema,
+  OpenAiLiveToolChoiceSchema,
+  OpenAiLiveToolSchema,
+  OpenAiLiveTransportSchema,
+  OpenAiLiveWebSocketSessionConfigSchema,
+  OpenAiMessageSchema,
+  OpenAiModerationImageUrlInputSchema,
+  OpenAiModerationMultiModalInputSchema,
+  OpenAiModerationRequestSchema,
+  OpenAiModerationTextInputSchema,
+  OpenAiOptionsSchema,
+  OpenAiOrganizationCostsQuerySchema,
+  OpenAiOrganizationProjectListQuerySchema,
+  OpenAiOrganizationProjectRateLimitListQuerySchema,
+  OpenAiOrganizationUsageQuerySchema,
+  OpenAiRealtimeAudioConfigSchema,
+  OpenAiRealtimeAudioFormatSchema,
+  OpenAiRealtimeAudioInputSchema,
+  OpenAiRealtimeAudioOutputSchema,
+  OpenAiRealtimeAudioTranscriptionSchema,
+  OpenAiRealtimeCallHangupRequestSchema,
+  OpenAiRealtimeCallRequestSchema,
+  OpenAiRealtimeClientSecretRequestSchema,
+  OpenAiRealtimeFunctionToolSchema,
+  OpenAiRealtimeMcpApprovalSchema,
+  OpenAiRealtimeMcpToolFilterSchema,
+  OpenAiRealtimeMcpToolSchema,
+  OpenAiRealtimeNoiseReductionSchema,
+  OpenAiRealtimePromptSchema,
+  OpenAiRealtimeReasoningSchema,
+  OpenAiRealtimeSemanticVadSchema,
+  OpenAiRealtimeServerVadSchema,
+  OpenAiRealtimeSessionCreateRequestSchema,
+  OpenAiRealtimeToolChoiceSchema,
+  OpenAiRealtimeToolSchema,
+  OpenAiRealtimeTracingSchema,
+  OpenAiRealtimeTranscriptionSessionCreateRequestSchema,
+  OpenAiRealtimeTruncationSchema,
+  OpenAiRealtimeTurnDetectionSchema,
+  OpenAiRealtimeVoiceSchema,
+  OpenAiResponseCodeInterpreterToolSchema,
+  OpenAiResponseCompactRequestSchema,
+  OpenAiResponseFileSearchToolSchema,
+  OpenAiResponseFunctionCallOutputSchema,
+  OpenAiResponseFunctionToolSchema,
+  OpenAiResponseInputAudioContentSchema,
+  OpenAiResponseInputContentSchema,
+  OpenAiResponseInputImageContentSchema,
+  OpenAiResponseInputItemSchema,
+  OpenAiResponseInputMessageSchema,
+  OpenAiResponseInputTextContentSchema,
+  OpenAiResponseInputTokensRequestSchema,
+  OpenAiResponseItemReferenceSchema,
+  OpenAiResponseReasoningEffortSchema,
+  OpenAiResponseReasoningItemSchema,
+  OpenAiResponseReasoningSchema,
+  OpenAiResponseReasoningSummaryTextSchema,
+  OpenAiResponseReasoningTextSchema,
+  OpenAiResponseRequestSchema,
+  OpenAiResponseTextFormatSchema,
+  OpenAiResponseToolSchema,
+  OpenAiResponseWebSearchToolSchema,
+  OpenAiSpeechRequestSchema,
+  OpenAiStoredCompletionUpdateRequestSchema,
+  OpenAiTextPartSchema,
+  OpenAiToolFunctionSchema,
+  OpenAiToolSchema,
+  OpenAiTranscribeRequestSchema,
+  OpenAiTranslateRequestSchema,
+  OpenAiUploadCreateRequestSchema,
+  OpenAiVectorStoreAutoChunkingStrategySchema,
+  OpenAiVectorStoreChunkingStrategySchema,
+  OpenAiVectorStoreCreateRequestSchema,
+  OpenAiVectorStoreExpirationPolicySchema,
+  OpenAiVectorStoreFileAttributesSchema,
+  OpenAiVectorStoreFileCreateRequestSchema,
+  OpenAiVectorStoreSearchComparisonFilterSchema,
+  OpenAiVectorStoreSearchCompoundFilterSchema,
+  OpenAiVectorStoreSearchFilterSchema,
+  OpenAiVectorStoreSearchRankingOptionsSchema,
+  OpenAiVectorStoreSearchRequestSchema,
+  OpenAiVectorStoreStaticChunkingStrategySchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export {
   createRateLimiter,
@@ -245,124 +396,124 @@ export interface OpenAiOptions extends ClientOptions {
 }
 
 /** The request of `POST v1.audio.speech`. */
-export type PostV1AudioSpeechRequest = zod.OpenAiSpeechRequest;
+export type PostV1AudioSpeechRequest = zod.SchemaTypes<typeof zod.OpenAiSpeechRequestSchema>["input"];
 
 /** The request of `POST v1.audio.transcriptions`. */
-export type PostV1AudioTranscriptionsRequest = zod.OpenAiTranscribeRequest;
+export type PostV1AudioTranscriptionsRequest = zod.SchemaTypes<typeof zod.OpenAiTranscribeRequestSchema>["input"];
 
 /** The request of `POST v1.audio.translations`. */
-export type PostV1AudioTranslationsRequest = zod.OpenAiTranslateRequest;
+export type PostV1AudioTranslationsRequest = zod.SchemaTypes<typeof zod.OpenAiTranslateRequestSchema>["input"];
 
 /** The request of `POST v1.batches`. */
-export type PostV1BatchesRequest = zod.OpenAiBatchCreateRequest;
+export type PostV1BatchesRequest = zod.SchemaTypes<typeof zod.OpenAiBatchCreateRequestSchema>["input"];
 
 /** The request of `POST v1.chat.completions`. */
-export type PostV1ChatCompletionsRequest = zod.OpenAiChatRequest;
+export type PostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.OpenAiChatRequestSchema>["input"];
 
 /** The request of `POST v1.containers`. */
-export type PostV1ContainersRequest = zod.OpenAiContainerCreateRequest;
+export type PostV1ContainersRequest = zod.SchemaTypes<typeof zod.OpenAiContainerCreateRequestSchema>["input"];
 
 /** The request of `POST v1.completions`. */
-export type PostV1CompletionsRequest = zod.OpenAiCompletionRequest;
+export type PostV1CompletionsRequest = zod.SchemaTypes<typeof zod.OpenAiCompletionRequestSchema>["input"];
 
 /** The request of `POST v1.conversations`. */
-export type PostV1ConversationsRequest = zod.OpenAiConversationCreateRequest;
+export type PostV1ConversationsRequest = zod.SchemaTypes<typeof zod.OpenAiConversationCreateRequestSchema>["input"];
 
 /** The request of `POST v1.embeddings`. */
-export type PostV1EmbeddingsRequest = zod.OpenAiEmbeddingRequest;
+export type PostV1EmbeddingsRequest = zod.SchemaTypes<typeof zod.OpenAiEmbeddingRequestSchema>["input"];
 
 /** The request of `POST v1.evals`. */
-export type PostV1EvalsRequest = zod.OpenAiEvalCreateRequest;
+export type PostV1EvalsRequest = zod.SchemaTypes<typeof zod.OpenAiEvalCreateRequestSchema>["input"];
 
 /** The request of `POST v1.files`. */
-export type PostV1FilesRequest = zod.OpenAiFileUploadRequest;
+export type PostV1FilesRequest = zod.SchemaTypes<typeof zod.OpenAiFileUploadRequestSchema>["input"];
 
 /** The request of `POST v1.uploads`. */
-export type PostV1UploadsRequest = zod.OpenAiUploadCreateRequest;
+export type PostV1UploadsRequest = zod.SchemaTypes<typeof zod.OpenAiUploadCreateRequestSchema>["input"];
 
 /** The request of `POST v1.fineTuning.checkpoints.permissions`. */
-export type PostV1FineTuningCheckpointsPermissionsRequest = zod.OpenAiCheckpointPermissionCreateRequest;
+export type PostV1FineTuningCheckpointsPermissionsRequest = zod.SchemaTypes<typeof zod.OpenAiCheckpointPermissionCreateRequestSchema>["input"];
 
 /** The request of `POST v1.fineTuning.jobs`. */
-export type PostV1FineTuningJobsRequest = zod.OpenAiFineTuningJobCreateRequest;
+export type PostV1FineTuningJobsRequest = zod.SchemaTypes<typeof zod.OpenAiFineTuningJobCreateRequestSchema>["input"];
 
 /** The request of `POST v1.images.edits`. */
-export type PostV1ImagesEditsRequest = zod.OpenAiImageEditRequest;
+export type PostV1ImagesEditsRequest = zod.SchemaTypes<typeof zod.OpenAiImageEditRequestSchema>["input"];
 
 /** The request of `POST v1.images.generations`. */
-export type PostV1ImagesGenerationsRequest = zod.OpenAiImageGenerationRequest;
+export type PostV1ImagesGenerationsRequest = zod.SchemaTypes<typeof zod.OpenAiImageGenerationRequestSchema>["input"];
 
 /** The request of `POST v1.images.variations`. */
-export type PostV1ImagesVariationsRequest = zod.OpenAiImageVariationRequest;
+export type PostV1ImagesVariationsRequest = zod.SchemaTypes<typeof zod.OpenAiImageVariationRequestSchema>["input"];
 
 /** The request of `POST v1.live.sessions`. */
-export type PostV1LiveSessionsRequest = zod.OpenAiLiveSessionCreateRequest;
+export type PostV1LiveSessionsRequest = zod.SchemaTypes<typeof zod.OpenAiLiveSessionCreateRequestSchema>["input"];
 
 /** The request of `WS v1.live.sessions`. */
-export type WsV1LiveSessionsRequest = zod.OpenAiLiveSessionStartEvent;
+export type WsV1LiveSessionsRequest = zod.SchemaTypes<typeof zod.OpenAiLiveSessionStartEventSchema>["input"];
 
 /** The request of `POST v1.moderations`. */
-export type PostV1ModerationsRequest = zod.OpenAiModerationRequest;
+export type PostV1ModerationsRequest = zod.SchemaTypes<typeof zod.OpenAiModerationRequestSchema>["input"];
 
 /** The request of `POST v1.realtime.calls`. */
-export type PostV1RealtimeCallsRequest = zod.OpenAiRealtimeCallRequest;
+export type PostV1RealtimeCallsRequest = zod.SchemaTypes<typeof zod.OpenAiRealtimeCallRequestSchema>["input"];
 
 /** The request of `POST v1.realtime.calls.hangup`. */
-export type PostV1RealtimeCallsHangupRequest = zod.OpenAiRealtimeCallHangupRequest;
+export type PostV1RealtimeCallsHangupRequest = zod.SchemaTypes<typeof zod.OpenAiRealtimeCallHangupRequestSchema>["input"];
 
 /** The request of `POST v1.realtime.clientSecrets`. */
-export type PostV1RealtimeClientSecretsRequest = zod.OpenAiRealtimeClientSecretRequest;
+export type PostV1RealtimeClientSecretsRequest = zod.SchemaTypes<typeof zod.OpenAiRealtimeClientSecretRequestSchema>["input"];
 
 /** The request of `GET v1.organization.costs`. */
-export type GetV1OrganizationCostsRequest = zod.OpenAiOrganizationCostsQuery;
+export type GetV1OrganizationCostsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationCostsQuerySchema>["input"];
 
 /** The request of `GET v1.organization.projects`. */
-export type GetV1OrganizationProjectsRequest = zod.OpenAiOrganizationProjectListQuery;
+export type GetV1OrganizationProjectsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationProjectListQuerySchema>["input"];
 
 /** The request of `GET v1.organization.projects.rateLimits`. */
-export type GetV1OrganizationProjectsRateLimitsRequest = zod.OpenAiOrganizationProjectRateLimitListQuery;
+export type GetV1OrganizationProjectsRateLimitsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationProjectRateLimitListQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.audioSpeeches`. */
-export type GetV1OrganizationUsageAudioSpeechesRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageAudioSpeechesRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.audioTranscriptions`. */
-export type GetV1OrganizationUsageAudioTranscriptionsRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageAudioTranscriptionsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.codeInterpreterSessions`. */
-export type GetV1OrganizationUsageCodeInterpreterSessionsRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageCodeInterpreterSessionsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.completions`. */
-export type GetV1OrganizationUsageCompletionsRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageCompletionsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.embeddings`. */
-export type GetV1OrganizationUsageEmbeddingsRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageEmbeddingsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.images`. */
-export type GetV1OrganizationUsageImagesRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageImagesRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.moderations`. */
-export type GetV1OrganizationUsageModerationsRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageModerationsRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `GET v1.organization.usage.vectorStores`. */
-export type GetV1OrganizationUsageVectorStoresRequest = zod.OpenAiOrganizationUsageQuery;
+export type GetV1OrganizationUsageVectorStoresRequest = zod.SchemaTypes<typeof zod.OpenAiOrganizationUsageQuerySchema>["input"];
 
 /** The request of `POST v1.responses`. */
-export type PostV1ResponsesRequest = zod.OpenAiResponseRequest;
+export type PostV1ResponsesRequest = zod.SchemaTypes<typeof zod.OpenAiResponseRequestSchema>["input"];
 
 /** The request of `POST v1.responses.compact`. */
-export type PostV1ResponsesCompactRequest = zod.OpenAiResponseCompactRequest;
+export type PostV1ResponsesCompactRequest = zod.SchemaTypes<typeof zod.OpenAiResponseCompactRequestSchema>["input"];
 
 /** The request of `POST v1.responses.inputTokens`. */
-export type PostV1ResponsesInputTokensRequest = zod.OpenAiResponseInputTokensRequest;
+export type PostV1ResponsesInputTokensRequest = zod.SchemaTypes<typeof zod.OpenAiResponseInputTokensRequestSchema>["input"];
 
 /** The request of `POST v1.vectorStores`. */
-export type PostV1VectorStoresRequest = zod.OpenAiVectorStoreCreateRequest;
+export type PostV1VectorStoresRequest = zod.SchemaTypes<typeof zod.OpenAiVectorStoreCreateRequestSchema>["input"];
 
 /** The request of `POST v1.vectorStores.files`. */
-export type PostV1VectorStoresFilesRequest = zod.OpenAiVectorStoreFileCreateRequest;
+export type PostV1VectorStoresFilesRequest = zod.SchemaTypes<typeof zod.OpenAiVectorStoreFileCreateRequestSchema>["input"];
 
 /** The request of `POST v1.vectorStores.search`. */
-export type PostV1VectorStoresSearchRequest = zod.OpenAiVectorStoreSearchRequest;
+export type PostV1VectorStoresSearchRequest = zod.SchemaTypes<typeof zod.OpenAiVectorStoreSearchRequestSchema>["input"];
 
 /** The object `createOpenAi` returns: every endpoint at its path. */
 export type OpenAiProvider = {
@@ -375,7 +526,7 @@ export type OpenAiProvider = {
       completions: {
         (request: PostV1CompletionsRequest, signal?: AbortSignal): Promise<OpenAiCompletionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1CompletionsRequest>;
+        readonly schema: typeof zod.OpenAiCompletionRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -388,7 +539,7 @@ export type OpenAiProvider = {
           (request: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<OpenAiChatResponse>;
           (id: string, request?: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<OpenAiChatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ChatCompletionsRequest>;
+          readonly schema: typeof zod.OpenAiChatRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -401,7 +552,7 @@ export type OpenAiProvider = {
         speech: {
           (request: PostV1AudioSpeechRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1AudioSpeechRequest>;
+          readonly schema: typeof zod.OpenAiSpeechRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -412,7 +563,7 @@ export type OpenAiProvider = {
         transcriptions: {
           (request: PostV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<OpenAiTranscribeResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1AudioTranscriptionsRequest>;
+          readonly schema: typeof zod.OpenAiTranscribeRequestSchema;
         };
         /**
          * `POST https://api.openai.com/v1/audio/translations`
@@ -421,7 +572,7 @@ export type OpenAiProvider = {
         translations: {
           (request: PostV1AudioTranslationsRequest, signal?: AbortSignal): Promise<OpenAiTranslateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1AudioTranslationsRequest>;
+          readonly schema: typeof zod.OpenAiTranslateRequestSchema;
         };
       };
       /**
@@ -431,7 +582,7 @@ export type OpenAiProvider = {
       embeddings: {
         (request: PostV1EmbeddingsRequest, signal?: AbortSignal): Promise<OpenAiEmbeddingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1EmbeddingsRequest>;
+        readonly schema: typeof zod.OpenAiEmbeddingRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -443,7 +594,7 @@ export type OpenAiProvider = {
         generations: {
           (request: PostV1ImagesGenerationsRequest, signal?: AbortSignal): Promise<OpenAiImageGenerationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ImagesGenerationsRequest>;
+          readonly schema: typeof zod.OpenAiImageGenerationRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -454,7 +605,7 @@ export type OpenAiProvider = {
         edits: {
           (request: PostV1ImagesEditsRequest, signal?: AbortSignal): Promise<OpenAiImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ImagesEditsRequest>;
+          readonly schema: typeof zod.OpenAiImageEditRequestSchema;
         };
         /**
          * `POST https://api.openai.com/v1/images/variations`
@@ -463,7 +614,7 @@ export type OpenAiProvider = {
         variations: {
           (request: PostV1ImagesVariationsRequest, signal?: AbortSignal): Promise<OpenAiImageGenerationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ImagesVariationsRequest>;
+          readonly schema: typeof zod.OpenAiImageVariationRequestSchema;
         };
       };
       /**
@@ -473,7 +624,7 @@ export type OpenAiProvider = {
       files: {
         (request: PostV1FilesRequest, signal?: AbortSignal): Promise<OpenAiFile>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1FilesRequest>;
+        readonly schema: typeof zod.OpenAiFileUploadRequestSchema;
       };
       /**
        * `POST https://api.openai.com/v1/containers`
@@ -482,7 +633,7 @@ export type OpenAiProvider = {
       containers: {
         (request: PostV1ContainersRequest, signal?: AbortSignal): Promise<OpenAiContainer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1ContainersRequest>;
+        readonly schema: typeof zod.OpenAiContainerCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -493,7 +644,7 @@ export type OpenAiProvider = {
       uploads: {
         (request: PostV1UploadsRequest, signal?: AbortSignal): Promise<OpenAiUpload>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1UploadsRequest>;
+        readonly schema: typeof zod.OpenAiUploadCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -504,7 +655,7 @@ export type OpenAiProvider = {
       moderations: {
         (request: PostV1ModerationsRequest, signal?: AbortSignal): Promise<OpenAiModerationResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1ModerationsRequest>;
+        readonly schema: typeof zod.OpenAiModerationRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -515,7 +666,7 @@ export type OpenAiProvider = {
       responses: {
         (request: PostV1ResponsesRequest, signal?: AbortSignal): Promise<OpenAiResponseResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1ResponsesRequest>;
+        readonly schema: typeof zod.OpenAiResponseRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -526,7 +677,7 @@ export type OpenAiProvider = {
         compact: {
           (request: PostV1ResponsesCompactRequest, signal?: AbortSignal): Promise<OpenAiResponseCompactResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ResponsesCompactRequest>;
+          readonly schema: typeof zod.OpenAiResponseCompactRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -537,7 +688,7 @@ export type OpenAiProvider = {
         inputTokens: {
           (request?: PostV1ResponsesInputTokensRequest, signal?: AbortSignal): Promise<OpenAiResponseInputTokensResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ResponsesInputTokensRequest>;
+          readonly schema: typeof zod.OpenAiResponseInputTokensRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -556,7 +707,7 @@ export type OpenAiProvider = {
       evals: {
         (request: PostV1EvalsRequest, signal?: AbortSignal): Promise<OpenAiEval>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1EvalsRequest>;
+        readonly schema: typeof zod.OpenAiEvalCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -567,7 +718,7 @@ export type OpenAiProvider = {
       conversations: {
         (request?: PostV1ConversationsRequest, signal?: AbortSignal): Promise<OpenAiConversation>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1ConversationsRequest>;
+        readonly schema: typeof zod.OpenAiConversationCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -579,7 +730,7 @@ export type OpenAiProvider = {
         calls: {
           (request: PostV1RealtimeCallsRequest, signal?: AbortSignal): Promise<OpenAiRealtimeCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1RealtimeCallsRequest>;
+          readonly schema: typeof zod.OpenAiRealtimeCallRequestSchema;
         } & {
           /**
            * `POST https://api.openai.com/v1/realtime/calls/{call_id}/hangup`
@@ -588,7 +739,7 @@ export type OpenAiProvider = {
           hangup: {
             (callId: string, signal?: AbortSignal): Promise<void>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV1RealtimeCallsHangupRequest>;
+            readonly schema: typeof zod.OpenAiRealtimeCallHangupRequestSchema;
           };
         };
         /**
@@ -598,7 +749,7 @@ export type OpenAiProvider = {
         clientSecrets: {
           (request?: PostV1RealtimeClientSecretsRequest, signal?: AbortSignal): Promise<OpenAiRealtimeClientSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1RealtimeClientSecretsRequest>;
+          readonly schema: typeof zod.OpenAiRealtimeClientSecretRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -611,7 +762,7 @@ export type OpenAiProvider = {
         sessions: {
           (request: PostV1LiveSessionsRequest, signal?: AbortSignal): Promise<OpenAiLiveSessionCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1LiveSessionsRequest>;
+          readonly schema: typeof zod.OpenAiLiveSessionCreateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -623,7 +774,7 @@ export type OpenAiProvider = {
       vectorStores: {
         (request?: PostV1VectorStoresRequest, signal?: AbortSignal): Promise<OpenAiVectorStore>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1VectorStoresRequest>;
+        readonly schema: typeof zod.OpenAiVectorStoreCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -634,7 +785,7 @@ export type OpenAiProvider = {
         files: {
           (vectorStoreId: string, request: PostV1VectorStoresFilesRequest, signal?: AbortSignal): Promise<OpenAiVectorStoreFile>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1VectorStoresFilesRequest>;
+          readonly schema: typeof zod.OpenAiVectorStoreFileCreateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -645,7 +796,7 @@ export type OpenAiProvider = {
         search: {
           (vectorStoreId: string, request: PostV1VectorStoresSearchRequest, signal?: AbortSignal): Promise<OpenAiVectorStoreSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1VectorStoresSearchRequest>;
+          readonly schema: typeof zod.OpenAiVectorStoreSearchRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -657,7 +808,7 @@ export type OpenAiProvider = {
       batches: {
         (request: PostV1BatchesRequest, signal?: AbortSignal): Promise<OpenAiBatch>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1BatchesRequest>;
+        readonly schema: typeof zod.OpenAiBatchCreateRequestSchema;
       } & {
         /**
          * `POST https://api.openai.com/v1/batches/{id}/cancel`
@@ -675,7 +826,7 @@ export type OpenAiProvider = {
         jobs: {
           (request: PostV1FineTuningJobsRequest, signal?: AbortSignal): Promise<OpenAiFineTuningJob>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1FineTuningJobsRequest>;
+          readonly schema: typeof zod.OpenAiFineTuningJobCreateRequestSchema;
         } & {
           /**
            * `POST https://api.openai.com/v1/fine_tuning/jobs/{id}/cancel`
@@ -707,7 +858,7 @@ export type OpenAiProvider = {
           permissions: {
             (checkpoint: string, request: PostV1FineTuningCheckpointsPermissionsRequest, signal?: AbortSignal): Promise<OpenAiCheckpointPermissionCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV1FineTuningCheckpointsPermissionsRequest>;
+            readonly schema: typeof zod.OpenAiCheckpointPermissionCreateRequestSchema;
           };
         };
       };
@@ -802,7 +953,7 @@ export type OpenAiProvider = {
           completions: {
             (request: GetV1OrganizationUsageCompletionsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageCompletionsRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
           /**
            * `GET https://api.openai.com/v1/organization/usage/embeddings`
@@ -811,7 +962,7 @@ export type OpenAiProvider = {
           embeddings: {
             (request: GetV1OrganizationUsageEmbeddingsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageEmbeddingsRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
           /**
            * `GET https://api.openai.com/v1/organization/usage/moderations`
@@ -820,7 +971,7 @@ export type OpenAiProvider = {
           moderations: {
             (request: GetV1OrganizationUsageModerationsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageModerationsRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
           /**
            * `GET https://api.openai.com/v1/organization/usage/images`
@@ -829,7 +980,7 @@ export type OpenAiProvider = {
           images: {
             (request: GetV1OrganizationUsageImagesRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageImagesRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
           /**
            * `GET https://api.openai.com/v1/organization/usage/audio_speeches`
@@ -838,7 +989,7 @@ export type OpenAiProvider = {
           audioSpeeches: {
             (request: GetV1OrganizationUsageAudioSpeechesRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageAudioSpeechesRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
           /**
            * `GET https://api.openai.com/v1/organization/usage/audio_transcriptions`
@@ -847,7 +998,7 @@ export type OpenAiProvider = {
           audioTranscriptions: {
             (request: GetV1OrganizationUsageAudioTranscriptionsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageAudioTranscriptionsRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
           /**
            * `GET https://api.openai.com/v1/organization/usage/vector_stores`
@@ -856,7 +1007,7 @@ export type OpenAiProvider = {
           vectorStores: {
             (request: GetV1OrganizationUsageVectorStoresRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageVectorStoresRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
           /**
            * `GET https://api.openai.com/v1/organization/usage/code_interpreter_sessions`
@@ -865,7 +1016,7 @@ export type OpenAiProvider = {
           codeInterpreterSessions: {
             (request: GetV1OrganizationUsageCodeInterpreterSessionsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationUsageCodeInterpreterSessionsRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationUsageQuerySchema;
           };
         };
         /**
@@ -875,7 +1026,7 @@ export type OpenAiProvider = {
         costs: {
           (request: GetV1OrganizationCostsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationCostsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1OrganizationCostsRequest>;
+          readonly schema: typeof zod.OpenAiOrganizationCostsQuerySchema;
         };
         /**
          * `GET https://api.openai.com/v1/organization/projects`
@@ -885,7 +1036,7 @@ export type OpenAiProvider = {
           (request?: GetV1OrganizationProjectsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationProjectListResponse>;
           (id: string, request?: GetV1OrganizationProjectsRequest, signal?: AbortSignal): Promise<OpenAiOrganizationProject>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1OrganizationProjectsRequest>;
+          readonly schema: typeof zod.OpenAiOrganizationProjectListQuerySchema;
         } & {
           /**
            * `GET https://api.openai.com/v1/organization/projects/{projectId}/rate_limits`
@@ -894,7 +1045,7 @@ export type OpenAiProvider = {
           rateLimits: {
             (projectId: string, request?: GetV1OrganizationProjectsRateLimitsRequest, signal?: AbortSignal): Promise<OpenAiProjectRateLimitListResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1OrganizationProjectsRateLimitsRequest>;
+            readonly schema: typeof zod.OpenAiOrganizationProjectRateLimitListQuerySchema;
           };
         };
       };
@@ -1018,7 +1169,7 @@ export type OpenAiProvider = {
         sessions: {
           (options: OpenAiLiveSessionOptions): Promise<OpenAiLiveConnection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<WsV1LiveSessionsRequest>;
+          readonly schema: typeof zod.OpenAiLiveSessionStartEventSchema;
         };
       };
     };

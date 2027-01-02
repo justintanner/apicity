@@ -226,352 +226,352 @@ export interface S3Options extends ClientOptions {
 }
 
 /** The request of `GET buckets.list`. */
-export type BucketsListRequest = zod.S3ListBucketsRequest;
+export type BucketsListRequest = zod.SchemaTypes<typeof zod.S3ListBucketsRequestSchema>["input"];
 
 /** The request of `GET buckets.listDirectory`. */
-export type BucketsListDirectoryRequest = zod.S3ListDirectoryBucketsRequest;
+export type BucketsListDirectoryRequest = zod.SchemaTypes<typeof zod.S3ListDirectoryBucketsRequestSchema>["input"];
 
 /** The request of `PUT buckets.create`. */
-export type BucketsCreateRequest = zod.S3CreateBucketRequest;
+export type BucketsCreateRequest = zod.SchemaTypes<typeof zod.S3CreateBucketRequestSchema>["input"];
 
 /** The request of `GET buckets.createSession`. */
-export type BucketsCreateSessionRequest = zod.S3CreateSessionRequest;
+export type BucketsCreateSessionRequest = zod.SchemaTypes<typeof zod.S3CreateSessionRequestSchema>["input"];
 
 /** The request of `DELETE buckets.del`. */
-export type BucketsDelRequest = zod.S3BucketConfigRequest;
+export type BucketsDelRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `HEAD buckets.head`. */
-export type BucketsHeadRequest = zod.S3BucketConfigRequest;
+export type BucketsHeadRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.location`. */
-export type BucketsLocationRequest = zod.S3BucketConfigRequest;
+export type BucketsLocationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getVersioning`. */
-export type BucketsGetVersioningRequest = zod.S3BucketConfigRequest;
+export type BucketsGetVersioningRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putVersioning`. */
-export type BucketsPutVersioningRequest = zod.S3PutBucketVersioningRequest;
+export type BucketsPutVersioningRequest = zod.SchemaTypes<typeof zod.S3PutBucketVersioningRequestSchema>["input"];
 
 /** The request of `GET buckets.getObjectLockConfiguration`. */
-export type BucketsGetObjectLockConfigurationRequest = zod.S3BucketConfigRequest;
+export type BucketsGetObjectLockConfigurationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putObjectLockConfiguration`. */
-export type BucketsPutObjectLockConfigurationRequest = zod.S3PutObjectLockConfigurationRequest;
+export type BucketsPutObjectLockConfigurationRequest = zod.SchemaTypes<typeof zod.S3PutObjectLockConfigurationRequestSchema>["input"];
 
 /** The request of `GET buckets.getCors`. */
-export type BucketsGetCorsRequest = zod.S3BucketConfigRequest;
+export type BucketsGetCorsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putCors`. */
-export type BucketsPutCorsRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutCorsRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delCors`. */
-export type BucketsDelCorsRequest = zod.S3BucketConfigRequest;
+export type BucketsDelCorsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getLifecycle`. */
-export type BucketsGetLifecycleRequest = zod.S3BucketConfigRequest;
+export type BucketsGetLifecycleRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putLifecycle`. */
-export type BucketsPutLifecycleRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutLifecycleRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getLifecycleLegacy`. */
-export type BucketsGetLifecycleLegacyRequest = zod.S3BucketConfigRequest;
+export type BucketsGetLifecycleLegacyRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putLifecycleLegacy`. */
-export type BucketsPutLifecycleLegacyRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutLifecycleLegacyRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delLifecycle`. */
-export type BucketsDelLifecycleRequest = zod.S3BucketConfigRequest;
+export type BucketsDelLifecycleRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getEncryption`. */
-export type BucketsGetEncryptionRequest = zod.S3BucketConfigRequest;
+export type BucketsGetEncryptionRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putEncryption`. */
-export type BucketsPutEncryptionRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutEncryptionRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delEncryption`. */
-export type BucketsDelEncryptionRequest = zod.S3BucketConfigRequest;
+export type BucketsDelEncryptionRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getPolicy`. */
-export type BucketsGetPolicyRequest = zod.S3BucketConfigRequest;
+export type BucketsGetPolicyRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putPolicy`. */
-export type BucketsPutPolicyRequest = zod.S3PutBucketPolicyRequest;
+export type BucketsPutPolicyRequest = zod.SchemaTypes<typeof zod.S3PutBucketPolicyRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delPolicy`. */
-export type BucketsDelPolicyRequest = zod.S3BucketConfigRequest;
+export type BucketsDelPolicyRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getPolicyStatus`. */
-export type BucketsGetPolicyStatusRequest = zod.S3BucketConfigRequest;
+export type BucketsGetPolicyStatusRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getTagging`. */
-export type BucketsGetTaggingRequest = zod.S3BucketConfigRequest;
+export type BucketsGetTaggingRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putTagging`. */
-export type BucketsPutTaggingRequest = zod.S3PutBucketTaggingRequest;
+export type BucketsPutTaggingRequest = zod.SchemaTypes<typeof zod.S3PutBucketTaggingRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delTagging`. */
-export type BucketsDelTaggingRequest = zod.S3BucketConfigRequest;
+export type BucketsDelTaggingRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getPublicAccessBlock`. */
-export type BucketsGetPublicAccessBlockRequest = zod.S3BucketConfigRequest;
+export type BucketsGetPublicAccessBlockRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putPublicAccessBlock`. */
-export type BucketsPutPublicAccessBlockRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutPublicAccessBlockRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delPublicAccessBlock`. */
-export type BucketsDelPublicAccessBlockRequest = zod.S3BucketConfigRequest;
+export type BucketsDelPublicAccessBlockRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getOwnershipControls`. */
-export type BucketsGetOwnershipControlsRequest = zod.S3BucketConfigRequest;
+export type BucketsGetOwnershipControlsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putOwnershipControls`. */
-export type BucketsPutOwnershipControlsRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutOwnershipControlsRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delOwnershipControls`. */
-export type BucketsDelOwnershipControlsRequest = zod.S3BucketConfigRequest;
+export type BucketsDelOwnershipControlsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getWebsite`. */
-export type BucketsGetWebsiteRequest = zod.S3BucketConfigRequest;
+export type BucketsGetWebsiteRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putWebsite`. */
-export type BucketsPutWebsiteRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutWebsiteRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delWebsite`. */
-export type BucketsDelWebsiteRequest = zod.S3BucketConfigRequest;
+export type BucketsDelWebsiteRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getLogging`. */
-export type BucketsGetLoggingRequest = zod.S3BucketConfigRequest;
+export type BucketsGetLoggingRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putLogging`. */
-export type BucketsPutLoggingRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutLoggingRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getNotification`. */
-export type BucketsGetNotificationRequest = zod.S3BucketConfigRequest;
+export type BucketsGetNotificationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putNotification`. */
-export type BucketsPutNotificationRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutNotificationRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getNotificationLegacy`. */
-export type BucketsGetNotificationLegacyRequest = zod.S3BucketConfigRequest;
+export type BucketsGetNotificationLegacyRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putNotificationLegacy`. */
-export type BucketsPutNotificationLegacyRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutNotificationLegacyRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getReplication`. */
-export type BucketsGetReplicationRequest = zod.S3BucketConfigRequest;
+export type BucketsGetReplicationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putReplication`. */
-export type BucketsPutReplicationRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutReplicationRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delReplication`. */
-export type BucketsDelReplicationRequest = zod.S3BucketConfigRequest;
+export type BucketsDelReplicationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getRequestPayment`. */
-export type BucketsGetRequestPaymentRequest = zod.S3BucketConfigRequest;
+export type BucketsGetRequestPaymentRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putRequestPayment`. */
-export type BucketsPutRequestPaymentRequest = zod.S3PutBucketRequestPaymentRequest;
+export type BucketsPutRequestPaymentRequest = zod.SchemaTypes<typeof zod.S3PutBucketRequestPaymentRequestSchema>["input"];
 
 /** The request of `GET buckets.getAbac`. */
-export type BucketsGetAbacRequest = zod.S3BucketConfigRequest;
+export type BucketsGetAbacRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putAbac`. */
-export type BucketsPutAbacRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutAbacRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getAccelerateConfiguration`. */
-export type BucketsGetAccelerateConfigurationRequest = zod.S3BucketConfigWithPayerRequest;
+export type BucketsGetAccelerateConfigurationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithPayerRequestSchema>["input"];
 
 /** The request of `PUT buckets.putAccelerateConfiguration`. */
-export type BucketsPutAccelerateConfigurationRequest = zod.S3PutBucketXmlConfigRequest;
+export type BucketsPutAccelerateConfigurationRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigRequestSchema>["input"];
 
 /** The request of `GET buckets.getAcl`. */
-export type BucketsGetAclRequest = zod.S3BucketConfigRequest;
+export type BucketsGetAclRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.putAcl`. */
-export type BucketsPutAclRequest = zod.S3PutBucketAclRequest;
+export type BucketsPutAclRequest = zod.SchemaTypes<typeof zod.S3PutBucketAclRequestSchema>["input"];
 
 /** The request of `POST buckets.createMetadataConfiguration`. */
-export type BucketsCreateMetadataConfigurationRequest = zod.S3PutBucketMetadataConfigurationRequest;
+export type BucketsCreateMetadataConfigurationRequest = zod.SchemaTypes<typeof zod.S3PutBucketMetadataConfigurationRequestSchema>["input"];
 
 /** The request of `GET buckets.getMetadataConfiguration`. */
-export type BucketsGetMetadataConfigurationRequest = zod.S3BucketConfigRequest;
+export type BucketsGetMetadataConfigurationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delMetadataConfiguration`. */
-export type BucketsDelMetadataConfigurationRequest = zod.S3BucketConfigRequest;
+export type BucketsDelMetadataConfigurationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `POST buckets.createMetadataTableConfiguration`. */
-export type BucketsCreateMetadataTableConfigurationRequest = zod.S3PutBucketMetadataConfigurationRequest;
+export type BucketsCreateMetadataTableConfigurationRequest = zod.SchemaTypes<typeof zod.S3PutBucketMetadataConfigurationRequestSchema>["input"];
 
 /** The request of `GET buckets.getMetadataTableConfiguration`. */
-export type BucketsGetMetadataTableConfigurationRequest = zod.S3BucketConfigRequest;
+export type BucketsGetMetadataTableConfigurationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delMetadataTableConfiguration`. */
-export type BucketsDelMetadataTableConfigurationRequest = zod.S3BucketConfigRequest;
+export type BucketsDelMetadataTableConfigurationRequest = zod.SchemaTypes<typeof zod.S3BucketConfigRequestSchema>["input"];
 
 /** The request of `PUT buckets.updateMetadataInventoryTable`. */
-export type BucketsUpdateMetadataInventoryTableRequest = zod.S3PutBucketMetadataConfigurationRequest;
+export type BucketsUpdateMetadataInventoryTableRequest = zod.SchemaTypes<typeof zod.S3PutBucketMetadataConfigurationRequestSchema>["input"];
 
 /** The request of `PUT buckets.updateMetadataJournalTable`. */
-export type BucketsUpdateMetadataJournalTableRequest = zod.S3PutBucketMetadataConfigurationRequest;
+export type BucketsUpdateMetadataJournalTableRequest = zod.SchemaTypes<typeof zod.S3PutBucketMetadataConfigurationRequestSchema>["input"];
 
 /** The request of `GET buckets.listIntelligentTiering`. */
-export type BucketsListIntelligentTieringRequest = zod.S3ListBucketConfigsRequest;
+export type BucketsListIntelligentTieringRequest = zod.SchemaTypes<typeof zod.S3ListBucketConfigsRequestSchema>["input"];
 
 /** The request of `GET buckets.getIntelligentTiering`. */
-export type BucketsGetIntelligentTieringRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsGetIntelligentTieringRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `PUT buckets.putIntelligentTiering`. */
-export type BucketsPutIntelligentTieringRequest = zod.S3PutBucketXmlConfigWithIdRequest;
+export type BucketsPutIntelligentTieringRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigWithIdRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delIntelligentTiering`. */
-export type BucketsDelIntelligentTieringRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsDelIntelligentTieringRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `GET buckets.listMetrics`. */
-export type BucketsListMetricsRequest = zod.S3ListBucketConfigsRequest;
+export type BucketsListMetricsRequest = zod.SchemaTypes<typeof zod.S3ListBucketConfigsRequestSchema>["input"];
 
 /** The request of `GET buckets.getMetrics`. */
-export type BucketsGetMetricsRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsGetMetricsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `PUT buckets.putMetrics`. */
-export type BucketsPutMetricsRequest = zod.S3PutBucketXmlConfigWithIdRequest;
+export type BucketsPutMetricsRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigWithIdRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delMetrics`. */
-export type BucketsDelMetricsRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsDelMetricsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `GET buckets.listInventory`. */
-export type BucketsListInventoryRequest = zod.S3ListBucketConfigsRequest;
+export type BucketsListInventoryRequest = zod.SchemaTypes<typeof zod.S3ListBucketConfigsRequestSchema>["input"];
 
 /** The request of `GET buckets.getInventory`. */
-export type BucketsGetInventoryRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsGetInventoryRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `PUT buckets.putInventory`. */
-export type BucketsPutInventoryRequest = zod.S3PutBucketXmlConfigWithIdRequest;
+export type BucketsPutInventoryRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigWithIdRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delInventory`. */
-export type BucketsDelInventoryRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsDelInventoryRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `GET buckets.listAnalytics`. */
-export type BucketsListAnalyticsRequest = zod.S3ListBucketConfigsRequest;
+export type BucketsListAnalyticsRequest = zod.SchemaTypes<typeof zod.S3ListBucketConfigsRequestSchema>["input"];
 
 /** The request of `GET buckets.getAnalytics`. */
-export type BucketsGetAnalyticsRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsGetAnalyticsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `PUT buckets.putAnalytics`. */
-export type BucketsPutAnalyticsRequest = zod.S3PutBucketXmlConfigWithIdRequest;
+export type BucketsPutAnalyticsRequest = zod.SchemaTypes<typeof zod.S3PutBucketXmlConfigWithIdRequestSchema>["input"];
 
 /** The request of `DELETE buckets.delAnalytics`. */
-export type BucketsDelAnalyticsRequest = zod.S3BucketConfigWithIdRequest;
+export type BucketsDelAnalyticsRequest = zod.SchemaTypes<typeof zod.S3BucketConfigWithIdRequestSchema>["input"];
 
 /** The request of `GET objects.listLegacy`. */
-export type ObjectsListLegacyRequest = zod.S3ListObjectsRequest;
+export type ObjectsListLegacyRequest = zod.SchemaTypes<typeof zod.S3ListObjectsRequestSchema>["input"];
 
 /** The request of `GET objects.list`. */
-export type ObjectsListRequest = zod.S3ListObjectsV2Request;
+export type ObjectsListRequest = zod.SchemaTypes<typeof zod.S3ListObjectsV2RequestSchema>["input"];
 
 /** The request of `GET objects.listVersions`. */
-export type ObjectsListVersionsRequest = zod.S3ListObjectVersionsRequest;
+export type ObjectsListVersionsRequest = zod.SchemaTypes<typeof zod.S3ListObjectVersionsRequestSchema>["input"];
 
 /** The request of `PUT objects.put`. */
-export type ObjectsPutRequest = zod.S3PutObjectRequest;
+export type ObjectsPutRequest = zod.SchemaTypes<typeof zod.S3PutObjectRequestSchema>["input"];
 
 /** The request of `PUT objects.copy`. */
-export type ObjectsCopyRequest = zod.S3CopyObjectRequest;
+export type ObjectsCopyRequest = zod.SchemaTypes<typeof zod.S3CopyObjectRequestSchema>["input"];
 
 /** The request of `PUT objects.rename`. */
-export type ObjectsRenameRequest = zod.S3RenameObjectRequest;
+export type ObjectsRenameRequest = zod.SchemaTypes<typeof zod.S3RenameObjectRequestSchema>["input"];
 
 /** The request of `POST objects.createMultipartUpload`. */
-export type ObjectsCreateMultipartUploadRequest = zod.S3CreateMultipartUploadRequest;
+export type ObjectsCreateMultipartUploadRequest = zod.SchemaTypes<typeof zod.S3CreateMultipartUploadRequestSchema>["input"];
 
 /** The request of `PUT objects.uploadPart`. */
-export type ObjectsUploadPartRequest = zod.S3UploadPartRequest;
+export type ObjectsUploadPartRequest = zod.SchemaTypes<typeof zod.S3UploadPartRequestSchema>["input"];
 
 /** The request of `PUT objects.uploadPartCopy`. */
-export type ObjectsUploadPartCopyRequest = zod.S3UploadPartCopyRequest;
+export type ObjectsUploadPartCopyRequest = zod.SchemaTypes<typeof zod.S3UploadPartCopyRequestSchema>["input"];
 
 /** The request of `POST objects.completeMultipartUpload`. */
-export type ObjectsCompleteMultipartUploadRequest = zod.S3CompleteMultipartUploadRequest;
+export type ObjectsCompleteMultipartUploadRequest = zod.SchemaTypes<typeof zod.S3CompleteMultipartUploadRequestSchema>["input"];
 
 /** The request of `DELETE objects.abortMultipartUpload`. */
-export type ObjectsAbortMultipartUploadRequest = zod.S3AbortMultipartUploadRequest;
+export type ObjectsAbortMultipartUploadRequest = zod.SchemaTypes<typeof zod.S3AbortMultipartUploadRequestSchema>["input"];
 
 /** The request of `GET objects.listParts`. */
-export type ObjectsListPartsRequest = zod.S3ListPartsRequest;
+export type ObjectsListPartsRequest = zod.SchemaTypes<typeof zod.S3ListPartsRequestSchema>["input"];
 
 /** The request of `GET objects.listMultipartUploads`. */
-export type ObjectsListMultipartUploadsRequest = zod.S3ListMultipartUploadsRequest;
+export type ObjectsListMultipartUploadsRequest = zod.SchemaTypes<typeof zod.S3ListMultipartUploadsRequestSchema>["input"];
 
 /** The request of `GET objects.get`. */
-export type ObjectsGetRequest = zod.S3GetObjectRequest;
+export type ObjectsGetRequest = zod.SchemaTypes<typeof zod.S3GetObjectRequestSchema>["input"];
 
 /** The request of `GET objects.getStream`. */
-export type ObjectsGetStreamRequest = zod.S3GetObjectRequest;
+export type ObjectsGetStreamRequest = zod.SchemaTypes<typeof zod.S3GetObjectRequestSchema>["input"];
 
 /** The request of `HEAD objects.head`. */
-export type ObjectsHeadRequest = zod.S3GetObjectRequest;
+export type ObjectsHeadRequest = zod.SchemaTypes<typeof zod.S3GetObjectRequestSchema>["input"];
 
 /** The request of `DELETE objects.del`. */
-export type ObjectsDelRequest = zod.S3DeleteObjectRequest;
+export type ObjectsDelRequest = zod.SchemaTypes<typeof zod.S3DeleteObjectRequestSchema>["input"];
 
 /** The request of `POST objects.delMany`. */
-export type ObjectsDelManyRequest = zod.S3DeleteObjectsRequest;
+export type ObjectsDelManyRequest = zod.SchemaTypes<typeof zod.S3DeleteObjectsRequestSchema>["input"];
 
 /** The request of `GET objects.getTagging`. */
-export type ObjectsGetTaggingRequest = zod.S3ObjectTaggingRequest;
+export type ObjectsGetTaggingRequest = zod.SchemaTypes<typeof zod.S3ObjectTaggingRequestSchema>["input"];
 
 /** The request of `PUT objects.putTagging`. */
-export type ObjectsPutTaggingRequest = zod.S3PutObjectTaggingRequest;
+export type ObjectsPutTaggingRequest = zod.SchemaTypes<typeof zod.S3PutObjectTaggingRequestSchema>["input"];
 
 /** The request of `DELETE objects.delTagging`. */
-export type ObjectsDelTaggingRequest = zod.S3ObjectTaggingRequest;
+export type ObjectsDelTaggingRequest = zod.SchemaTypes<typeof zod.S3ObjectTaggingRequestSchema>["input"];
 
 /** The request of `GET objects.getAcl`. */
-export type ObjectsGetAclRequest = zod.S3ObjectGovernanceRequest;
+export type ObjectsGetAclRequest = zod.SchemaTypes<typeof zod.S3ObjectGovernanceRequestSchema>["input"];
 
 /** The request of `PUT objects.putAcl`. */
-export type ObjectsPutAclRequest = zod.S3PutObjectAclRequest;
+export type ObjectsPutAclRequest = zod.SchemaTypes<typeof zod.S3PutObjectAclRequestSchema>["input"];
 
 /** The request of `GET objects.getAttributes`. */
-export type ObjectsGetAttributesRequest = zod.S3GetObjectAttributesRequest;
+export type ObjectsGetAttributesRequest = zod.SchemaTypes<typeof zod.S3GetObjectAttributesRequestSchema>["input"];
 
 /** The request of `POST objects.restore`. */
-export type ObjectsRestoreRequest = zod.S3RestoreObjectRequest;
+export type ObjectsRestoreRequest = zod.SchemaTypes<typeof zod.S3RestoreObjectRequestSchema>["input"];
 
 /** The request of `GET objects.getLegalHold`. */
-export type ObjectsGetLegalHoldRequest = zod.S3ObjectGovernanceRequest;
+export type ObjectsGetLegalHoldRequest = zod.SchemaTypes<typeof zod.S3ObjectGovernanceRequestSchema>["input"];
 
 /** The request of `PUT objects.putLegalHold`. */
-export type ObjectsPutLegalHoldRequest = zod.S3PutObjectLegalHoldRequest;
+export type ObjectsPutLegalHoldRequest = zod.SchemaTypes<typeof zod.S3PutObjectLegalHoldRequestSchema>["input"];
 
 /** The request of `GET objects.getRetention`. */
-export type ObjectsGetRetentionRequest = zod.S3ObjectGovernanceRequest;
+export type ObjectsGetRetentionRequest = zod.SchemaTypes<typeof zod.S3ObjectGovernanceRequestSchema>["input"];
 
 /** The request of `PUT objects.putRetention`. */
-export type ObjectsPutRetentionRequest = zod.S3PutObjectRetentionRequest;
+export type ObjectsPutRetentionRequest = zod.SchemaTypes<typeof zod.S3PutObjectRetentionRequestSchema>["input"];
 
 /** The request of `GET objects.getTorrent`. */
-export type ObjectsGetTorrentRequest = zod.S3ObjectGovernanceRequest;
+export type ObjectsGetTorrentRequest = zod.SchemaTypes<typeof zod.S3ObjectGovernanceRequestSchema>["input"];
 
 /** The request of `POST objects.selectContent`. */
-export type ObjectsSelectContentRequest = zod.S3SelectObjectContentRequest;
+export type ObjectsSelectContentRequest = zod.SchemaTypes<typeof zod.S3SelectObjectContentRequestSchema>["input"];
 
 /** The request of `PUT objects.updateEncryption`. */
-export type ObjectsUpdateEncryptionRequest = zod.S3UpdateObjectEncryptionRequest;
+export type ObjectsUpdateEncryptionRequest = zod.SchemaTypes<typeof zod.S3UpdateObjectEncryptionRequestSchema>["input"];
 
 /** The request of `POST objectLambda.writeGetObjectResponse`. */
-export type ObjectLambdaWriteGetObjectResponseRequest = zod.S3WriteGetObjectResponseRequest;
+export type ObjectLambdaWriteGetObjectResponseRequest = zod.SchemaTypes<typeof zod.S3WriteGetObjectResponseRequestSchema>["input"];
 
 /** The request of `DELETE presign.deleteObject`. */
-export type PresignDeleteObjectRequest = zod.S3PresignObjectRequest;
+export type PresignDeleteObjectRequest = zod.SchemaTypes<typeof zod.S3PresignObjectRequestSchema>["input"];
 
 /** The request of `GET presign.getObject`. */
-export type PresignGetObjectRequest = zod.S3PresignObjectRequest;
+export type PresignGetObjectRequest = zod.SchemaTypes<typeof zod.S3PresignObjectRequestSchema>["input"];
 
 /** The request of `HEAD presign.headObject`. */
-export type PresignHeadObjectRequest = zod.S3PresignObjectRequest;
+export type PresignHeadObjectRequest = zod.SchemaTypes<typeof zod.S3PresignObjectRequestSchema>["input"];
 
 /** The request of `PUT presign.putObject`. */
-export type PresignPutObjectRequest = zod.S3PresignObjectRequest;
+export type PresignPutObjectRequest = zod.SchemaTypes<typeof zod.S3PresignObjectRequestSchema>["input"];
 
 /** The object `createS3` returns: every endpoint at its path. */
 export type S3Provider = {
@@ -583,7 +583,7 @@ export type S3Provider = {
     create: {
       (request: BucketsCreateRequest, signal?: AbortSignal): Promise<S3CreateBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsCreateRequest>;
+      readonly schema: typeof zod.S3CreateBucketRequestSchema;
     };
     /**
      * `POST https://s3.us-east-1.amazonaws.com/{bucket}?metadataConfiguration`
@@ -592,7 +592,7 @@ export type S3Provider = {
     createMetadataConfiguration: {
       (request: BucketsCreateMetadataConfigurationRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsCreateMetadataConfigurationRequest>;
+      readonly schema: typeof zod.S3PutBucketMetadataConfigurationRequestSchema;
     };
     /**
      * `POST https://s3.us-east-1.amazonaws.com/{bucket}?metadataTable`
@@ -601,7 +601,7 @@ export type S3Provider = {
     createMetadataTableConfiguration: {
       (request: BucketsCreateMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsCreateMetadataTableConfigurationRequest>;
+      readonly schema: typeof zod.S3PutBucketMetadataConfigurationRequestSchema;
     };
     /**
      * `GET https://s3express-{param}.{param}.amazonaws.com/{bucket}?session`
@@ -610,7 +610,7 @@ export type S3Provider = {
     createSession: {
       (request: BucketsCreateSessionRequest, signal?: AbortSignal): Promise<S3CreateSessionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsCreateSessionRequest>;
+      readonly schema: typeof zod.S3CreateSessionRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}`
@@ -619,7 +619,7 @@ export type S3Provider = {
     del: {
       (request: BucketsDelRequest, signal?: AbortSignal): Promise<S3DeleteBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}`
@@ -628,7 +628,7 @@ export type S3Provider = {
     delAnalytics: {
       (request: BucketsDelAnalyticsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelAnalyticsRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?cors`
@@ -637,7 +637,7 @@ export type S3Provider = {
     delCors: {
       (request: BucketsDelCorsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelCorsRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?encryption`
@@ -646,7 +646,7 @@ export type S3Provider = {
     delEncryption: {
       (request: BucketsDelEncryptionRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelEncryptionRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}`
@@ -655,7 +655,7 @@ export type S3Provider = {
     delIntelligentTiering: {
       (request: BucketsDelIntelligentTieringRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelIntelligentTieringRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}`
@@ -664,7 +664,7 @@ export type S3Provider = {
     delInventory: {
       (request: BucketsDelInventoryRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelInventoryRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle`
@@ -673,7 +673,7 @@ export type S3Provider = {
     delLifecycle: {
       (request: BucketsDelLifecycleRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelLifecycleRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?metadataConfiguration`
@@ -682,7 +682,7 @@ export type S3Provider = {
     delMetadataConfiguration: {
       (request: BucketsDelMetadataConfigurationRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelMetadataConfigurationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?metadataTable`
@@ -691,7 +691,7 @@ export type S3Provider = {
     delMetadataTableConfiguration: {
       (request: BucketsDelMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelMetadataTableConfigurationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}`
@@ -700,7 +700,7 @@ export type S3Provider = {
     delMetrics: {
       (request: BucketsDelMetricsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelMetricsRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?ownershipControls`
@@ -709,7 +709,7 @@ export type S3Provider = {
     delOwnershipControls: {
       (request: BucketsDelOwnershipControlsRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelOwnershipControlsRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?policy`
@@ -718,7 +718,7 @@ export type S3Provider = {
     delPolicy: {
       (request: BucketsDelPolicyRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelPolicyRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?publicAccessBlock`
@@ -727,7 +727,7 @@ export type S3Provider = {
     delPublicAccessBlock: {
       (request: BucketsDelPublicAccessBlockRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelPublicAccessBlockRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?replication`
@@ -736,7 +736,7 @@ export type S3Provider = {
     delReplication: {
       (request: BucketsDelReplicationRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelReplicationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?tagging`
@@ -745,7 +745,7 @@ export type S3Provider = {
     delTagging: {
       (request: BucketsDelTaggingRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelTaggingRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}?website`
@@ -754,7 +754,7 @@ export type S3Provider = {
     delWebsite: {
       (request: BucketsDelWebsiteRequest, signal?: AbortSignal): Promise<S3DeleteBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsDelWebsiteRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?abac`
@@ -763,7 +763,7 @@ export type S3Provider = {
     getAbac: {
       (request: BucketsGetAbacRequest, signal?: AbortSignal): Promise<S3GetBucketAbacResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetAbacRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?accelerate`
@@ -772,7 +772,7 @@ export type S3Provider = {
     getAccelerateConfiguration: {
       (request: BucketsGetAccelerateConfigurationRequest, signal?: AbortSignal): Promise<S3GetBucketAccelerateConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetAccelerateConfigurationRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithPayerRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?acl`
@@ -781,7 +781,7 @@ export type S3Provider = {
     getAcl: {
       (request: BucketsGetAclRequest, signal?: AbortSignal): Promise<S3GetBucketAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetAclRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}`
@@ -790,7 +790,7 @@ export type S3Provider = {
     getAnalytics: {
       (request: BucketsGetAnalyticsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetAnalyticsRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?cors`
@@ -799,7 +799,7 @@ export type S3Provider = {
     getCors: {
       (request: BucketsGetCorsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetCorsRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?encryption`
@@ -808,7 +808,7 @@ export type S3Provider = {
     getEncryption: {
       (request: BucketsGetEncryptionRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetEncryptionRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}`
@@ -817,7 +817,7 @@ export type S3Provider = {
     getIntelligentTiering: {
       (request: BucketsGetIntelligentTieringRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetIntelligentTieringRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}`
@@ -826,7 +826,7 @@ export type S3Provider = {
     getInventory: {
       (request: BucketsGetInventoryRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetInventoryRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle`
@@ -835,7 +835,7 @@ export type S3Provider = {
     getLifecycle: {
       (request: BucketsGetLifecycleRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetLifecycleRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle`
@@ -844,7 +844,7 @@ export type S3Provider = {
     getLifecycleLegacy: {
       (request: BucketsGetLifecycleLegacyRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetLifecycleLegacyRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?logging`
@@ -853,7 +853,7 @@ export type S3Provider = {
     getLogging: {
       (request: BucketsGetLoggingRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetLoggingRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?metadataConfiguration`
@@ -862,7 +862,7 @@ export type S3Provider = {
     getMetadataConfiguration: {
       (request: BucketsGetMetadataConfigurationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetMetadataConfigurationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?metadataTable`
@@ -871,7 +871,7 @@ export type S3Provider = {
     getMetadataTableConfiguration: {
       (request: BucketsGetMetadataTableConfigurationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetMetadataTableConfigurationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}`
@@ -880,7 +880,7 @@ export type S3Provider = {
     getMetrics: {
       (request: BucketsGetMetricsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetMetricsRequest>;
+      readonly schema: typeof zod.S3BucketConfigWithIdRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?notification`
@@ -889,7 +889,7 @@ export type S3Provider = {
     getNotification: {
       (request: BucketsGetNotificationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetNotificationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?notification`
@@ -898,7 +898,7 @@ export type S3Provider = {
     getNotificationLegacy: {
       (request: BucketsGetNotificationLegacyRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetNotificationLegacyRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?object-lock`
@@ -907,7 +907,7 @@ export type S3Provider = {
     getObjectLockConfiguration: {
       (request: BucketsGetObjectLockConfigurationRequest, signal?: AbortSignal): Promise<S3GetObjectLockConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetObjectLockConfigurationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?ownershipControls`
@@ -916,7 +916,7 @@ export type S3Provider = {
     getOwnershipControls: {
       (request: BucketsGetOwnershipControlsRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetOwnershipControlsRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?policy`
@@ -925,7 +925,7 @@ export type S3Provider = {
     getPolicy: {
       (request: BucketsGetPolicyRequest, signal?: AbortSignal): Promise<S3GetBucketPolicyResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetPolicyRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?policyStatus`
@@ -934,7 +934,7 @@ export type S3Provider = {
     getPolicyStatus: {
       (request: BucketsGetPolicyStatusRequest, signal?: AbortSignal): Promise<S3GetBucketPolicyStatusResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetPolicyStatusRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?publicAccessBlock`
@@ -943,7 +943,7 @@ export type S3Provider = {
     getPublicAccessBlock: {
       (request: BucketsGetPublicAccessBlockRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetPublicAccessBlockRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?replication`
@@ -952,7 +952,7 @@ export type S3Provider = {
     getReplication: {
       (request: BucketsGetReplicationRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetReplicationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?requestPayment`
@@ -961,7 +961,7 @@ export type S3Provider = {
     getRequestPayment: {
       (request: BucketsGetRequestPaymentRequest, signal?: AbortSignal): Promise<S3GetBucketRequestPaymentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetRequestPaymentRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?tagging`
@@ -970,7 +970,7 @@ export type S3Provider = {
     getTagging: {
       (request: BucketsGetTaggingRequest, signal?: AbortSignal): Promise<S3GetBucketTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetTaggingRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?versioning`
@@ -979,7 +979,7 @@ export type S3Provider = {
     getVersioning: {
       (request: BucketsGetVersioningRequest, signal?: AbortSignal): Promise<S3GetBucketVersioningResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetVersioningRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?website`
@@ -988,7 +988,7 @@ export type S3Provider = {
     getWebsite: {
       (request: BucketsGetWebsiteRequest, signal?: AbortSignal): Promise<S3GetBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsGetWebsiteRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `HEAD https://s3.us-east-1.amazonaws.com/{bucket}`
@@ -997,7 +997,7 @@ export type S3Provider = {
     head: {
       (request: BucketsHeadRequest, signal?: AbortSignal): Promise<S3HeadBucketResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsHeadRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}`
@@ -1006,7 +1006,7 @@ export type S3Provider = {
     listAnalytics: {
       (request: BucketsListAnalyticsRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsListAnalyticsRequest>;
+      readonly schema: typeof zod.S3ListBucketConfigsRequestSchema;
     };
     /**
      * `GET https://s3express-control.{param}.amazonaws.com/{query}`
@@ -1015,7 +1015,7 @@ export type S3Provider = {
     listDirectory: {
       (request?: BucketsListDirectoryRequest, signal?: AbortSignal): Promise<S3ListDirectoryBucketsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsListDirectoryRequest>;
+      readonly schema: typeof zod.S3ListDirectoryBucketsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}`
@@ -1024,7 +1024,7 @@ export type S3Provider = {
     listIntelligentTiering: {
       (request: BucketsListIntelligentTieringRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsListIntelligentTieringRequest>;
+      readonly schema: typeof zod.S3ListBucketConfigsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}`
@@ -1033,7 +1033,7 @@ export type S3Provider = {
     listInventory: {
       (request: BucketsListInventoryRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsListInventoryRequest>;
+      readonly schema: typeof zod.S3ListBucketConfigsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/`
@@ -1042,7 +1042,7 @@ export type S3Provider = {
     list: {
       (request?: BucketsListRequest, signal?: AbortSignal): Promise<S3ListBucketsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsListRequest>;
+      readonly schema: typeof zod.S3ListBucketsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}`
@@ -1051,7 +1051,7 @@ export type S3Provider = {
     listMetrics: {
       (request: BucketsListMetricsRequest, signal?: AbortSignal): Promise<S3ListBucketConfigsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsListMetricsRequest>;
+      readonly schema: typeof zod.S3ListBucketConfigsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?location`
@@ -1060,7 +1060,7 @@ export type S3Provider = {
     location: {
       (request: BucketsLocationRequest, signal?: AbortSignal): Promise<S3GetBucketLocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsLocationRequest>;
+      readonly schema: typeof zod.S3BucketConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?abac`
@@ -1069,7 +1069,7 @@ export type S3Provider = {
     putAbac: {
       (request: BucketsPutAbacRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutAbacRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?accelerate`
@@ -1078,7 +1078,7 @@ export type S3Provider = {
     putAccelerateConfiguration: {
       (request: BucketsPutAccelerateConfigurationRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutAccelerateConfigurationRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?acl`
@@ -1087,7 +1087,7 @@ export type S3Provider = {
     putAcl: {
       (request: BucketsPutAclRequest, signal?: AbortSignal): Promise<S3PutBucketAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutAclRequest>;
+      readonly schema: typeof zod.S3PutBucketAclRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?analytics{query}`
@@ -1096,7 +1096,7 @@ export type S3Provider = {
     putAnalytics: {
       (request: BucketsPutAnalyticsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutAnalyticsRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigWithIdRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?cors`
@@ -1105,7 +1105,7 @@ export type S3Provider = {
     putCors: {
       (request: BucketsPutCorsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutCorsRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?encryption`
@@ -1114,7 +1114,7 @@ export type S3Provider = {
     putEncryption: {
       (request: BucketsPutEncryptionRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutEncryptionRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?intelligent-tiering{query}`
@@ -1123,7 +1123,7 @@ export type S3Provider = {
     putIntelligentTiering: {
       (request: BucketsPutIntelligentTieringRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutIntelligentTieringRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigWithIdRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?inventory{query}`
@@ -1132,7 +1132,7 @@ export type S3Provider = {
     putInventory: {
       (request: BucketsPutInventoryRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutInventoryRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigWithIdRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle`
@@ -1141,7 +1141,7 @@ export type S3Provider = {
     putLifecycle: {
       (request: BucketsPutLifecycleRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutLifecycleRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?lifecycle`
@@ -1150,7 +1150,7 @@ export type S3Provider = {
     putLifecycleLegacy: {
       (request: BucketsPutLifecycleLegacyRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutLifecycleLegacyRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?logging`
@@ -1159,7 +1159,7 @@ export type S3Provider = {
     putLogging: {
       (request: BucketsPutLoggingRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutLoggingRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?metrics{query}`
@@ -1168,7 +1168,7 @@ export type S3Provider = {
     putMetrics: {
       (request: BucketsPutMetricsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutMetricsRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigWithIdRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?notification`
@@ -1177,7 +1177,7 @@ export type S3Provider = {
     putNotification: {
       (request: BucketsPutNotificationRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutNotificationRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?notification`
@@ -1186,7 +1186,7 @@ export type S3Provider = {
     putNotificationLegacy: {
       (request: BucketsPutNotificationLegacyRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutNotificationLegacyRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?object-lock`
@@ -1195,7 +1195,7 @@ export type S3Provider = {
     putObjectLockConfiguration: {
       (request: BucketsPutObjectLockConfigurationRequest, signal?: AbortSignal): Promise<S3PutObjectLockConfigurationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutObjectLockConfigurationRequest>;
+      readonly schema: typeof zod.S3PutObjectLockConfigurationRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?ownershipControls`
@@ -1204,7 +1204,7 @@ export type S3Provider = {
     putOwnershipControls: {
       (request: BucketsPutOwnershipControlsRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutOwnershipControlsRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?policy`
@@ -1213,7 +1213,7 @@ export type S3Provider = {
     putPolicy: {
       (request: BucketsPutPolicyRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutPolicyRequest>;
+      readonly schema: typeof zod.S3PutBucketPolicyRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?publicAccessBlock`
@@ -1222,7 +1222,7 @@ export type S3Provider = {
     putPublicAccessBlock: {
       (request: BucketsPutPublicAccessBlockRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutPublicAccessBlockRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?replication`
@@ -1231,7 +1231,7 @@ export type S3Provider = {
     putReplication: {
       (request: BucketsPutReplicationRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutReplicationRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?requestPayment`
@@ -1240,7 +1240,7 @@ export type S3Provider = {
     putRequestPayment: {
       (request: BucketsPutRequestPaymentRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutRequestPaymentRequest>;
+      readonly schema: typeof zod.S3PutBucketRequestPaymentRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?tagging`
@@ -1249,7 +1249,7 @@ export type S3Provider = {
     putTagging: {
       (request: BucketsPutTaggingRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutTaggingRequest>;
+      readonly schema: typeof zod.S3PutBucketTaggingRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?versioning`
@@ -1258,7 +1258,7 @@ export type S3Provider = {
     putVersioning: {
       (request: BucketsPutVersioningRequest, signal?: AbortSignal): Promise<S3PutBucketVersioningResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutVersioningRequest>;
+      readonly schema: typeof zod.S3PutBucketVersioningRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?website`
@@ -1267,7 +1267,7 @@ export type S3Provider = {
     putWebsite: {
       (request: BucketsPutWebsiteRequest, signal?: AbortSignal): Promise<S3PutBucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsPutWebsiteRequest>;
+      readonly schema: typeof zod.S3PutBucketXmlConfigRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?metadataInventoryTable`
@@ -1276,7 +1276,7 @@ export type S3Provider = {
     updateMetadataInventoryTable: {
       (request: BucketsUpdateMetadataInventoryTableRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsUpdateMetadataInventoryTableRequest>;
+      readonly schema: typeof zod.S3PutBucketMetadataConfigurationRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}?metadataJournalTable`
@@ -1285,7 +1285,7 @@ export type S3Provider = {
     updateMetadataJournalTable: {
       (request: BucketsUpdateMetadataJournalTableRequest, signal?: AbortSignal): Promise<S3BucketConfigResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BucketsUpdateMetadataJournalTableRequest>;
+      readonly schema: typeof zod.S3PutBucketMetadataConfigurationRequestSchema;
     };
   };
   objectLambda: {
@@ -1296,7 +1296,7 @@ export type S3Provider = {
     writeGetObjectResponse: {
       (request: ObjectLambdaWriteGetObjectResponseRequest, signal?: AbortSignal): Promise<S3WriteGetObjectResponseResult>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectLambdaWriteGetObjectResponseRequest>;
+      readonly schema: typeof zod.S3WriteGetObjectResponseRequestSchema;
     };
   };
   objects: {
@@ -1307,7 +1307,7 @@ export type S3Provider = {
     abortMultipartUpload: {
       (request: ObjectsAbortMultipartUploadRequest, signal?: AbortSignal): Promise<S3AbortMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsAbortMultipartUploadRequest>;
+      readonly schema: typeof zod.S3AbortMultipartUploadRequestSchema;
     };
     /**
      * `POST https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1316,7 +1316,7 @@ export type S3Provider = {
     completeMultipartUpload: {
       (request: ObjectsCompleteMultipartUploadRequest, signal?: AbortSignal): Promise<S3CompleteMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsCompleteMultipartUploadRequest>;
+      readonly schema: typeof zod.S3CompleteMultipartUploadRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}`
@@ -1325,7 +1325,7 @@ export type S3Provider = {
     copy: {
       (request: ObjectsCopyRequest, signal?: AbortSignal): Promise<S3CopyObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsCopyRequest>;
+      readonly schema: typeof zod.S3CopyObjectRequestSchema;
     };
     /**
      * `POST https://s3.us-east-1.amazonaws.com/{bucket}/{key}?uploads`
@@ -1334,7 +1334,7 @@ export type S3Provider = {
     createMultipartUpload: {
       (request: ObjectsCreateMultipartUploadRequest, signal?: AbortSignal): Promise<S3CreateMultipartUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsCreateMultipartUploadRequest>;
+      readonly schema: typeof zod.S3CreateMultipartUploadRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1343,7 +1343,7 @@ export type S3Provider = {
     del: {
       (request: ObjectsDelRequest, signal?: AbortSignal): Promise<S3DeleteObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsDelRequest>;
+      readonly schema: typeof zod.S3DeleteObjectRequestSchema;
     };
     /**
      * `POST https://s3.us-east-1.amazonaws.com/{bucket}?delete`
@@ -1352,7 +1352,7 @@ export type S3Provider = {
     delMany: {
       (request: ObjectsDelManyRequest, signal?: AbortSignal): Promise<S3DeleteObjectsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsDelManyRequest>;
+      readonly schema: typeof zod.S3DeleteObjectsRequestSchema;
     };
     /**
      * `DELETE https://s3.us-east-1.amazonaws.com/{bucket}/{key}?tagging{query}`
@@ -1361,7 +1361,7 @@ export type S3Provider = {
     delTagging: {
       (request: ObjectsDelTaggingRequest, signal?: AbortSignal): Promise<S3DeleteObjectTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsDelTaggingRequest>;
+      readonly schema: typeof zod.S3ObjectTaggingRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1370,7 +1370,7 @@ export type S3Provider = {
     get: {
       (request: ObjectsGetRequest, signal?: AbortSignal): Promise<S3GetObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetRequest>;
+      readonly schema: typeof zod.S3GetObjectRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}?acl{query}`
@@ -1379,7 +1379,7 @@ export type S3Provider = {
     getAcl: {
       (request: ObjectsGetAclRequest, signal?: AbortSignal): Promise<S3GetObjectAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetAclRequest>;
+      readonly schema: typeof zod.S3ObjectGovernanceRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}?attributes{query}`
@@ -1388,7 +1388,7 @@ export type S3Provider = {
     getAttributes: {
       (request: ObjectsGetAttributesRequest, signal?: AbortSignal): Promise<S3ObjectAttributesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetAttributesRequest>;
+      readonly schema: typeof zod.S3GetObjectAttributesRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}?legal-hold{query}`
@@ -1397,7 +1397,7 @@ export type S3Provider = {
     getLegalHold: {
       (request: ObjectsGetLegalHoldRequest, signal?: AbortSignal): Promise<S3GetObjectLegalHoldResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetLegalHoldRequest>;
+      readonly schema: typeof zod.S3ObjectGovernanceRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}?retention{query}`
@@ -1406,7 +1406,7 @@ export type S3Provider = {
     getRetention: {
       (request: ObjectsGetRetentionRequest, signal?: AbortSignal): Promise<S3GetObjectRetentionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetRetentionRequest>;
+      readonly schema: typeof zod.S3ObjectGovernanceRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1415,7 +1415,7 @@ export type S3Provider = {
     getStream: {
       (request: ObjectsGetStreamRequest, signal?: AbortSignal): Promise<S3GetObjectStreamResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetStreamRequest>;
+      readonly schema: typeof zod.S3GetObjectRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}?tagging{query}`
@@ -1424,7 +1424,7 @@ export type S3Provider = {
     getTagging: {
       (request: ObjectsGetTaggingRequest, signal?: AbortSignal): Promise<S3GetObjectTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetTaggingRequest>;
+      readonly schema: typeof zod.S3ObjectTaggingRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}?torrent{query}`
@@ -1433,7 +1433,7 @@ export type S3Provider = {
     getTorrent: {
       (request: ObjectsGetTorrentRequest, signal?: AbortSignal): Promise<S3GetObjectTorrentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsGetTorrentRequest>;
+      readonly schema: typeof zod.S3ObjectGovernanceRequestSchema;
     };
     /**
      * `HEAD https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1442,7 +1442,7 @@ export type S3Provider = {
     head: {
       (request: ObjectsHeadRequest, signal?: AbortSignal): Promise<S3HeadObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsHeadRequest>;
+      readonly schema: typeof zod.S3GetObjectRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?uploads{query}`
@@ -1451,7 +1451,7 @@ export type S3Provider = {
     listMultipartUploads: {
       (request: ObjectsListMultipartUploadsRequest, signal?: AbortSignal): Promise<S3ListMultipartUploadsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsListMultipartUploadsRequest>;
+      readonly schema: typeof zod.S3ListMultipartUploadsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?versions{query}`
@@ -1460,7 +1460,7 @@ export type S3Provider = {
     listVersions: {
       (request: ObjectsListVersionsRequest, signal?: AbortSignal): Promise<S3ListObjectVersionsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsListVersionsRequest>;
+      readonly schema: typeof zod.S3ListObjectVersionsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}?list-type=2{query}`
@@ -1469,7 +1469,7 @@ export type S3Provider = {
     list: {
       (request: ObjectsListRequest, signal?: AbortSignal): Promise<S3ListObjectsV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsListRequest>;
+      readonly schema: typeof zod.S3ListObjectsV2RequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}{query}`
@@ -1478,7 +1478,7 @@ export type S3Provider = {
     listLegacy: {
       (request: ObjectsListLegacyRequest, signal?: AbortSignal): Promise<S3ListObjectsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsListLegacyRequest>;
+      readonly schema: typeof zod.S3ListObjectsRequestSchema;
     };
     /**
      * `GET https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1487,7 +1487,7 @@ export type S3Provider = {
     listParts: {
       (request: ObjectsListPartsRequest, signal?: AbortSignal): Promise<S3ListPartsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsListPartsRequest>;
+      readonly schema: typeof zod.S3ListPartsRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}`
@@ -1496,7 +1496,7 @@ export type S3Provider = {
     put: {
       (request: ObjectsPutRequest, signal?: AbortSignal): Promise<S3PutObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsPutRequest>;
+      readonly schema: typeof zod.S3PutObjectRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}?acl{query}`
@@ -1505,7 +1505,7 @@ export type S3Provider = {
     putAcl: {
       (request: ObjectsPutAclRequest, signal?: AbortSignal): Promise<S3PutObjectAclResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsPutAclRequest>;
+      readonly schema: typeof zod.S3PutObjectAclRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}?legal-hold{query}`
@@ -1514,7 +1514,7 @@ export type S3Provider = {
     putLegalHold: {
       (request: ObjectsPutLegalHoldRequest, signal?: AbortSignal): Promise<S3PutObjectLegalHoldResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsPutLegalHoldRequest>;
+      readonly schema: typeof zod.S3PutObjectLegalHoldRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}?retention{query}`
@@ -1523,7 +1523,7 @@ export type S3Provider = {
     putRetention: {
       (request: ObjectsPutRetentionRequest, signal?: AbortSignal): Promise<S3PutObjectRetentionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsPutRetentionRequest>;
+      readonly schema: typeof zod.S3PutObjectRetentionRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}?tagging{query}`
@@ -1532,7 +1532,7 @@ export type S3Provider = {
     putTagging: {
       (request: ObjectsPutTaggingRequest, signal?: AbortSignal): Promise<S3PutObjectTaggingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsPutTaggingRequest>;
+      readonly schema: typeof zod.S3PutObjectTaggingRequestSchema;
     };
     /**
      * `PUT https://s3express-{param}.{param}.amazonaws.com/{bucket}/{key}?renameObject`
@@ -1541,7 +1541,7 @@ export type S3Provider = {
     rename: {
       (request: ObjectsRenameRequest, signal?: AbortSignal): Promise<S3RenameObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsRenameRequest>;
+      readonly schema: typeof zod.S3RenameObjectRequestSchema;
     };
     /**
      * `POST https://s3.us-east-1.amazonaws.com/{bucket}/{key}?restore{query}`
@@ -1550,7 +1550,7 @@ export type S3Provider = {
     restore: {
       (request: ObjectsRestoreRequest, signal?: AbortSignal): Promise<S3RestoreObjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsRestoreRequest>;
+      readonly schema: typeof zod.S3RestoreObjectRequestSchema;
     };
     /**
      * `POST https://s3.us-east-1.amazonaws.com/{bucket}/{key}?select&select-type=2`
@@ -1559,7 +1559,7 @@ export type S3Provider = {
     selectContent: {
       (request: ObjectsSelectContentRequest, signal?: AbortSignal): Promise<S3SelectObjectContentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsSelectContentRequest>;
+      readonly schema: typeof zod.S3SelectObjectContentRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}?encryption{query}`
@@ -1568,7 +1568,7 @@ export type S3Provider = {
     updateEncryption: {
       (request: ObjectsUpdateEncryptionRequest, signal?: AbortSignal): Promise<S3UpdateObjectEncryptionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsUpdateEncryptionRequest>;
+      readonly schema: typeof zod.S3UpdateObjectEncryptionRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1577,7 +1577,7 @@ export type S3Provider = {
     uploadPart: {
       (request: ObjectsUploadPartRequest, signal?: AbortSignal): Promise<S3UploadPartResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsUploadPartRequest>;
+      readonly schema: typeof zod.S3UploadPartRequestSchema;
     };
     /**
      * `PUT https://s3.us-east-1.amazonaws.com/{bucket}/{key}{query}`
@@ -1586,7 +1586,7 @@ export type S3Provider = {
     uploadPartCopy: {
       (request: ObjectsUploadPartCopyRequest, signal?: AbortSignal): Promise<S3UploadPartCopyResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ObjectsUploadPartCopyRequest>;
+      readonly schema: typeof zod.S3UploadPartCopyRequestSchema;
     };
   };
   presign: {
@@ -1597,7 +1597,7 @@ export type S3Provider = {
     deleteObject: {
       (request: PresignDeleteObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PresignDeleteObjectRequest>;
+      readonly schema: typeof zod.S3PresignObjectRequestSchema;
     };
     /**
      * `GET https://s3.{region}.amazonaws.com/{bucket}/{key}`
@@ -1606,7 +1606,7 @@ export type S3Provider = {
     getObject: {
       (request: PresignGetObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PresignGetObjectRequest>;
+      readonly schema: typeof zod.S3PresignObjectRequestSchema;
     };
     /**
      * `HEAD https://s3.{region}.amazonaws.com/{bucket}/{key}`
@@ -1615,7 +1615,7 @@ export type S3Provider = {
     headObject: {
       (request: PresignHeadObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PresignHeadObjectRequest>;
+      readonly schema: typeof zod.S3PresignObjectRequestSchema;
     };
     /**
      * `PUT https://s3.{region}.amazonaws.com/{bucket}/{key}`
@@ -1624,7 +1624,7 @@ export type S3Provider = {
     putObject: {
       (request: PresignPutObjectRequest): S3PresignedUrl;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PresignPutObjectRequest>;
+      readonly schema: typeof zod.S3PresignObjectRequestSchema;
     };
   };
 };

@@ -91,6 +91,20 @@ export class Declarations {
     return path.reduce(step, type);
   }
 
+  /** Standalone data type, including every local declaration it names. */
+  dataType(type) {
+    const node = this.checker.typeToTypeNode(type, undefined, WRITTEN_OUT);
+    return this.#print(this.#standing(node));
+  }
+
+  /** Copy an entry's public types even when no endpoint names them. */
+  copyExports(symbols = this.exported.values()) {
+    for (const symbol of symbols) {
+      if (symbol.flags & (SymbolFlags.TypeAlias | SymbolFlags.Interface))
+        this.#copy(symbol);
+    }
+  }
+
   /** The type parameters a signature has itself, as text. */
   parametersOf(signature) {
     const own = signature.getDeclaration().typeParameters ?? [];
@@ -179,6 +193,8 @@ export class Declarations {
    * the same by the name its type is copied under.
    */
   #reference(node) {
+    const replacement = this.replaceReference?.(node);
+    if (replacement) return replacement;
     if (ts.isTypeQueryNode(node)) return { expanded: this.#writtenOut(node) };
     const name = nameIn(node);
     if (name === undefined) return undefined;

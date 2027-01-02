@@ -41,6 +41,7 @@ const STEPS = [
   { script: "schema-vectors" },
   { script: "surface" },
   { script: "answers" },
+  { script: "schema-types" },
   { script: "schema-documents" },
   { script: "session-vectors" },
   { script: "export-cost" },

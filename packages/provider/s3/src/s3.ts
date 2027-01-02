@@ -421,15 +421,25 @@ function fitsInHost(name: string, hostname: string): boolean {
 
 // `URL` resolves a `..` part, but to S3 it is a part of the key like any other.
 // The request would then reach another object, or another bucket. A `.` part is
-// only dropped, so `./a.png` reaches `a.png`, as it always has.
+// dropped, so `./a.png` reaches `a.png`, as it always has — unless nothing is
+// left after dropping `.` parts, which would turn an object call into a call on
+// the bucket itself.
 function checkPath(path: string): void {
   const [, bucket, ...key] = path.split("/");
-  if (bucket !== "." && bucket !== ".." && !key.includes("..")) return;
-  throw new S3Error(
-    'S3 request was not sent: "." or ".." as the bucket, or ".." as a part of ' +
-      "the key, would reach another object",
-    400
-  );
+  if (bucket === "." || bucket === ".." || key.includes("..")) {
+    throw new S3Error(
+      'S3 request was not sent: "." or ".." as the bucket, or ".." as a part of ' +
+        "the key, would reach another object",
+      400
+    );
+  }
+  if (key.includes(".") && key.every((part) => part === "." || part === "")) {
+    throw new S3Error(
+      'S3 request was not sent: a key with only "." parts would reach the ' +
+        "bucket itself",
+      400
+    );
+  }
 }
 
 function shouldUsePathStyle(

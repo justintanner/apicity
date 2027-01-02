@@ -282,4 +282,34 @@ mod tests {
             type_error("Cannot read properties of undefined (reading 'split')")
         );
     }
+
+    #[test]
+    fn presign_refuses_a_key_with_only_dots_for_s3_and_b2() {
+        let message = "S3 request was not sent: a key with only \".\" parts would reach the \
+                       bucket itself";
+        for flavor in [Flavor::S3, Flavor::B2] {
+            let context = Context {
+                options: json!({
+                    "accessKeyId": "AK",
+                    "secretAccessKey": "SK",
+                    "region": "us-west-004",
+                })
+                .as_object()
+                .cloned()
+                .unwrap(),
+                ..Context::default()
+            };
+            let options = Options::read(flavor, &context).unwrap();
+            for method in ["DELETE", "GET", "HEAD", "PUT"] {
+                for key in [".", "./", "./."] {
+                    let req = json!({ "bucket": "my-bucket", "key": key });
+                    let error =
+                        presigned(&options, method, Some(&req), AWS_EXAMPLE_NOW_MS).unwrap_err();
+                    assert_eq!(error.name.as_deref(), Some("S3Error"));
+                    assert_eq!(error.status, Some(400));
+                    assert_eq!(error.message, message);
+                }
+            }
+        }
+    }
 }

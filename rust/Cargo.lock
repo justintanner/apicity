@@ -71,6 +71,7 @@ dependencies = [
 name = "apicity-codegen"
 version = "0.34.10"
 dependencies = [
+ "apicity",
  "apicity-check",
  "apicity-core",
  "apicity-cost",

@@ -16,7 +16,7 @@ tests/functional/fal-mai-transcribe-2-streaming-realtime-transport.test.ts	bfaef
 tests/functional/google-bidi-generate-content-live.test.ts	762cee1f6f14d02314d08d9c9ad59e27d84c6b0a8c70d7cd3d37e6fb74b3444f	6	0	0	6	0
 tests/functional/google-bidi-generate-content-transport.test.ts	6c7588af345443c498baca311a9676288b0d1d65f77698ddad9497feeea1dcad	11	11	0	0	0
 tests/functional/kie-mime-types.test.ts	ad0b75563a0677efccb788c6905299e47d53257b423c261d74bc83f8df872d78	2	2	0	0	0
-tests/functional/middleware.test.ts	98b8db31a15397b8095f3a98e620183820f7ec821c181ace719ff156633faba7	56	0	0	7	49
+tests/functional/middleware.test.ts	98b8db31a15397b8095f3a98e620183820f7ec821c181ace719ff156633faba7	56	0	4	7	45
 tests/functional/openai-live-sessions-live.test.ts	d782bbe5588fde3eb1bca7a67d9ce385904d844096762b565b8074d7efdf56a2	2	0	0	2	0
 tests/functional/openai-live-sessions-transport.test.ts	76421d642726c744a35a1b8f607baafe2142d616bb4d71f4a09b51b6285bb12c	7	7	0	0	0
 tests/functional/openai-realtime-live.test.ts	9aed3d73c941344a7cab75e73de970dd6fbc2ea719f6d3c614cccbd505969e49	1	0	0	1	0

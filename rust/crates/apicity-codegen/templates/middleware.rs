@@ -134,43 +134,103 @@ impl Default for Limits {
 
 const MINUTE: Duration = Duration::from_secs(60);
 
+/// How [`RateLimiter`] tells time.
+#[derive(Debug)]
+enum Clock {
+    /// Real monotonic time measured from this origin.
+    System(Instant),
+    /// Virtual time controlled by tests via [`RateLimiter::advance_clock`].
+    Manual,
+}
+
+impl Default for Clock {
+    fn default() -> Self {
+        Self::System(Instant::now())
+    }
+}
+
+/// One waiting caller in the FIFO queue, plus the latest state epoch it checked.
+#[derive(Debug, Clone, Copy)]
+struct Waiter {
+    ticket: u64,
+    seen_epoch: u64,
+}
+
 /// Who runs, who waits, and when the calls of the last minute started.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 struct Turns {
-    started: VecDeque<Instant>,
+    started: VecDeque<Duration>,
+    now: Duration,
     active: usize,
-    queue: VecDeque<u64>,
+    queue: VecDeque<Waiter>,
     next_ticket: u64,
+    epoch: u64,
+    signal_epoch: u64,
     is_disposed: bool,
+}
+
+impl Default for Turns {
+    fn default() -> Self {
+        Self {
+            started: VecDeque::new(),
+            now: Duration::ZERO,
+            active: 0,
+            queue: VecDeque::new(),
+            next_ticket: 0,
+            epoch: 1,
+            signal_epoch: 0,
+            is_disposed: false,
+        }
+    }
 }
 
 impl Turns {
     fn take_ticket(&mut self) -> u64 {
         let ticket = self.next_ticket;
         self.next_ticket += 1;
-        self.queue.push_back(ticket);
+        self.queue.push_back(Waiter {
+            ticket,
+            seen_epoch: 0,
+        });
         ticket
     }
 
     fn leave(&mut self, ticket: u64) {
-        self.queue.retain(|waiting| *waiting != ticket);
+        self.queue.retain(|waiting| waiting.ticket != ticket);
     }
 
     /// Forget the calls that started more than a minute before `now`.
-    fn forget(&mut self, now: Instant) {
+    fn forget(&mut self, now: Duration) {
         while self
             .started
             .front()
-            .is_some_and(|start| now.duration_since(*start) >= MINUTE)
+            .is_some_and(|start| now.saturating_sub(*start) >= MINUTE)
         {
             self.started.pop_front();
         }
     }
 
-    fn start(&mut self, ticket: u64, now: Instant) {
+    fn start(&mut self, ticket: u64, now: Duration) {
         self.leave(ticket);
         self.started.push_back(now);
         self.active += 1;
+    }
+
+    fn mark_seen(&mut self, ticket: u64) -> bool {
+        let epoch = self.epoch;
+        if let Some(waiting) = self.queue.iter_mut().find(|w| w.ticket == ticket) {
+            waiting.seen_epoch = epoch;
+        }
+        self.all_settled()
+    }
+
+    fn all_settled(&self) -> bool {
+        self.queue.iter().all(|w| w.seen_epoch == self.epoch)
+    }
+
+    fn bump_signal(&mut self) {
+        self.epoch += 1;
+        self.signal_epoch += 1;
     }
 }
 
@@ -179,8 +239,10 @@ impl Turns {
 #[derive(Debug, Default)]
 pub struct RateLimiter {
     limits: Limits,
+    clock: Clock,
     turns: Mutex<Turns>,
     changed: Condvar,
+    settled: Condvar,
 }
 
 /// The turn of a call that runs; it ends when this goes away.
@@ -188,8 +250,13 @@ struct Turn<'a>(&'a RateLimiter);
 
 impl Drop for Turn<'_> {
     fn drop(&mut self) {
-        self.0.turns().active -= 1;
+        let mut turns = self.0.turns();
+        turns.active -= 1;
+        turns.bump_signal();
         self.0.changed.notify_all();
+        if turns.all_settled() {
+            self.0.settled.notify_all();
+        }
     }
 }
 
@@ -198,6 +265,57 @@ impl RateLimiter {
         Self {
             limits,
             ..Self::default()
+        }
+    }
+
+    /// Create a limiter whose clock advances only when [`Self::advance_clock`]
+    /// is called. Hidden from public docs: intended for deterministic tests.
+    #[doc(hidden)]
+    pub fn with_manual_clock(limits: Limits) -> Self {
+        Self {
+            limits,
+            clock: Clock::Manual,
+            turns: Mutex::default(),
+            changed: Condvar::new(),
+            settled: Condvar::new(),
+        }
+    }
+
+    /// Advance the virtual clock of a manual-clock limiter by `by`, wake any
+    /// waiting callers, and wait until all remaining queued callers have
+    /// re-checked the new clock.
+    #[doc(hidden)]
+    pub fn advance_clock(&self, by: Duration) {
+        assert!(
+            matches!(self.clock, Clock::Manual),
+            "advance_clock requires RateLimiter::with_manual_clock"
+        );
+        let mut turns = self.turns();
+        turns.now = turns.now.saturating_add(by);
+        turns.epoch += 1;
+        self.changed.notify_all();
+        while !turns.all_settled() {
+            turns = self
+                .settled
+                .wait(turns)
+                .unwrap_or_else(PoisonError::into_inner);
+        }
+    }
+
+    /// Wait until every queued caller on a manual-clock limiter has checked
+    /// the latest state transition (release, clock advance, or dispose).
+    #[doc(hidden)]
+    pub fn settle(&self) {
+        assert!(
+            matches!(self.clock, Clock::Manual),
+            "settle requires RateLimiter::with_manual_clock"
+        );
+        let mut turns = self.turns();
+        while !turns.all_settled() {
+            turns = self
+                .settled
+                .wait(turns)
+                .unwrap_or_else(PoisonError::into_inner);
         }
     }
 
@@ -224,12 +342,24 @@ impl RateLimiter {
 
     /// Refuse everybody who waits, and everybody who comes.
     pub fn dispose(&self) {
-        self.turns().is_disposed = true;
+        let mut turns = self.turns();
+        turns.is_disposed = true;
+        turns.bump_signal();
         self.changed.notify_all();
+        if turns.all_settled() {
+            self.settled.notify_all();
+        }
     }
 
     fn turns(&self) -> MutexGuard<'_, Turns> {
         self.turns.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn now(&self, turns: &Turns) -> Duration {
+        match self.clock {
+            Clock::System(origin) => origin.elapsed(),
+            Clock::Manual => turns.now,
+        }
     }
 
     /// Whether another call may start.
@@ -242,32 +372,73 @@ impl RateLimiter {
 
     /// Wait for a turn.
     fn turn(&self, max_wait: Duration) -> Result<Turn<'_>> {
-        let deadline = Instant::now().checked_add(max_wait);
         let mut turns = self.turns();
         if turns.is_disposed {
             return Err(Error::usage("RateLimiter is disposed"));
         }
+        let deadline = self.now(&turns).checked_add(max_wait);
         let ticket = turns.take_ticket();
         loop {
-            let now = Instant::now();
+            let now = self.now(&turns);
             turns.forget(now);
             let refusal = self.refusal(&turns, deadline, now, max_wait);
-            if turns.queue.front() == Some(&ticket) && self.has_room(&turns) && !turns.is_disposed {
+            if turns.queue.front().is_some_and(|w| w.ticket == ticket)
+                && self.has_room(&turns)
+                && !turns.is_disposed
+            {
                 turns.start(ticket, now);
+                turns.bump_signal();
                 // There may be room for the next one as well.
                 self.changed.notify_all();
+                if turns.all_settled() {
+                    self.settled.notify_all();
+                }
                 return Ok(Turn(self));
             }
             if let Some(refusal) = refusal {
                 turns.leave(ticket);
+                turns.bump_signal();
                 self.changed.notify_all();
+                if turns.all_settled() {
+                    self.settled.notify_all();
+                }
                 return Err(refusal);
             }
-            let oldest = turns.started.front().map(|start| *start + MINUTE);
+            let oldest = turns
+                .started
+                .front()
+                .and_then(|start| start.checked_add(MINUTE));
             let until = [deadline, oldest].into_iter().flatten().min();
-            let pause = until.map_or(MINUTE, |until| until.saturating_duration_since(now));
-            let waited = self.changed.wait_timeout(turns, pause);
-            turns = waited.unwrap_or_else(PoisonError::into_inner).0;
+            let pause = until.map_or(MINUTE, |until| until.saturating_sub(now));
+            turns = match self.clock {
+                Clock::System(_) => {
+                    if turns.mark_seen(ticket) {
+                        self.settled.notify_all();
+                    }
+                    self.changed
+                        .wait_timeout(turns, pause)
+                        .unwrap_or_else(PoisonError::into_inner)
+                        .0
+                }
+                Clock::Manual => {
+                    let wake_at = now.checked_add(pause);
+                    let start_signal = turns.signal_epoch;
+                    loop {
+                        if turns.mark_seen(ticket) {
+                            self.settled.notify_all();
+                        }
+                        turns = self
+                            .changed
+                            .wait(turns)
+                            .unwrap_or_else(PoisonError::into_inner);
+                        let timed_out = wake_at.is_some_and(|at| turns.now >= at);
+                        if turns.signal_epoch != start_signal || timed_out {
+                            break;
+                        }
+                    }
+                    turns
+                }
+            };
         }
     }
 
@@ -275,8 +446,8 @@ impl RateLimiter {
     fn refusal(
         &self,
         turns: &Turns,
-        deadline: Option<Instant>,
-        now: Instant,
+        deadline: Option<Duration>,
+        now: Duration,
         max_wait: Duration,
     ) -> Option<Error> {
         if turns.is_disposed {

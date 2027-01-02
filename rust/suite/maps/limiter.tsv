@@ -1,0 +1,5 @@
+file	test	rust_test
+tests/functional/middleware.test.ts	fireworks middleware > rate limiting > drains queued requests after the rpm window slides	rust/crates/apicity-codegen/tests/vitest_middleware.rs::queued_calls_drain_one_by_one_as_the_minute_slides
+tests/functional/middleware.test.ts	fireworks middleware > rate limiting > reschedules rpm drain after a concurrency release	rust/crates/apicity-codegen/tests/vitest_middleware.rs::a_place_freed_by_concurrency_waits_for_the_minute_to_slide
+tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > drains queued requests after the rpm window slides	rust/crates/apicity-codegen/tests/vitest_middleware.rs::queued_calls_drain_one_by_one_as_the_minute_slides
+tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > reschedules rpm drain after a concurrency release	rust/crates/apicity-codegen/tests/vitest_middleware.rs::a_place_freed_by_concurrency_waits_for_the_minute_to_slide

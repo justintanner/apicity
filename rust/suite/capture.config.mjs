@@ -2,6 +2,8 @@
 import "../migrate/lib/clean-env.mjs";
 import fs from "node:fs";
 import path from "node:path";
+import { ssrModuleExportsKey } from "vite/module-runner";
+import { onBindings } from "./on-bindings.mjs";
 import { scanTimeout } from "./scan-timeout.mjs";
 import base from "./vitest.config.mjs";
 
@@ -9,8 +11,15 @@ const work = process.env.APICITY_SPEC_OUT;
 delete process.env.APICITY_SPEC_OUT;
 if (!work) throw new Error("Run node rust/suite/capture.mjs");
 const strict = process.env.APICITY_SUITE_STRICT === "1";
+const trace = fs.existsSync(path.join(work, "exports"));
 const moduleFile = path.join(base.root, "rust/bindings/js/runtime/module.js");
 const coreFile = path.join(base.root, "rust/bindings/js/runtime/core.js");
+
+// Vite exposes named imports as live getters on the stand-in's namespace.
+// Install the observer after the re-exports exist, before Vite seals them.
+function observe(module, missing) {
+  return `globalThis.__apicityObserve(${ssrModuleExportsKey}, ${JSON.stringify(module)}, ${JSON.stringify(missing)});`;
+}
 
 // Save the answer from take *before* JSON.parse loses spelling, key order
 // and precision. Fail closed if the generated bridge changes.
@@ -97,12 +106,16 @@ function report(modules, errors, reason) {
 export default {
   ...base,
   envDir: false,
-  plugins: [...base.plugins, scanTimeout, ...(strict ? [recorder()] : [])],
+  plugins: [
+    ...(trace ? [onBindings(undefined, observe)] : base.plugins),
+    scanTimeout,
+    ...(strict ? [recorder()] : []),
+  ],
   test: {
     ...base.test,
     testTimeout: 120_000,
     hookTimeout: 120_000,
-    provide: { capture: { work, strict } },
+    provide: { capture: { work, strict, trace } },
     env: { POLLY_MODE: "replay", TZ: "UTC" },
     setupFiles: [...base.test.setupFiles, "rust/suite/capture.setup.mjs"],
     reporters: [{ onTestRunEnd: report }],

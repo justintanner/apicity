@@ -229,7 +229,7 @@ fn inline_media_is_saved_the_same() {
         Call::new(
             to_server(case(&[
                 "google",
-                "v1beta.models.generateContent",
+                "v1.publishers.google.models.generateContent",
                 "--model",
                 "gemini-x",
                 "--data",
@@ -239,14 +239,20 @@ fn inline_media_is_saved_the_same() {
             Answer::json(result),
         )
     };
+    // The download goes to Google's own host, so only its line shows where.
+    let google_object = |result: &str| {
+        let mut call = google(result);
+        call.case = call.case.arg("--verbose").env("GOOGLE_OAUTH_TOKEN", FAKE);
+        call
+    };
     calls.extend([
         google(r#"{"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"aGk="}}]}}]}"#),
         google(r#"{"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"text/plain","data":"aGk="}}]}}]}"#),
         google(r#"{"candidates":[{"content":{"parts":[{"inlineData":{"data":"aGk="}}]}}]}"#),
         google(r#"{"outputs":[{"type":"image","mime_type":"image/webp","data":"aGk="},{"type":"text","mime_type":"image/webp","data":"aGk="}]}"#),
         google(r#"{"predictions":[{"bytesBase64Encoded":"aGk=","mimeType":"video/mp4"}]}"#),
-        google(r#"{"response":{"gcsUri":"gs://bucket/dir/clip.mp4"}}"#),
-        google(r#"{"response":{"gcsUri":"gs://bucket"}}"#),
+        google_object(r#"{"response":{"gcsUri":"gs://bucket/dir/clip.mp4"}}"#),
+        google_object(r#"{"response":{"gcsUri":"gs://bucket"}}"#),
     ]);
     let eleven = |result: &str, request: &str| {
         Call::new(

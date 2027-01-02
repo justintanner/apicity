@@ -188,7 +188,8 @@ impl HttpsServer {
     }
 
     fn call(&self) -> Case {
-        line("openai v1.models --method GET --base-url {server}")
+        // `--verbose` shows the address of a request that no one answers.
+        line("openai v1.models --method GET --verbose --base-url {server}")
             .env("OPENAI_API_KEY", "sk-test")
             .bind("{authority}", self.authority.clone())
     }
@@ -221,6 +222,7 @@ fn assert_both(server: &HttpsServer, case: &Case, is_trusted: bool, what: &str) 
     let typescript =
         ORACLE.typescript_outcome_transformed("https", case, Some(&origin), |mut outcome| {
             outcome.stdout = stable(&outcome.stdout);
+            outcome.stderr = stable(&outcome.stderr);
             outcome
         });
     let sandbox = Sandbox::with_server(&origin);
@@ -233,7 +235,7 @@ fn assert_both(server: &HttpsServer, case: &Case, is_trusted: bool, what: &str) 
     );
     assert_eq!(stable(&rust.stdout), stable(&typescript.stdout), "{what}");
     assert_eq!(
-        without_reason(&rust.stderr),
+        without_reason(&stable(&rust.stderr)),
         without_reason(&typescript.stderr),
         "{what}"
     );
@@ -293,13 +295,18 @@ fn an_extra_certificate_authority_is_trusted_the_same() {
 fn the_file_is_left_alone_until_it_is_needed() {
     for args in [
         "--version",
-        "openai v1.models --method GET --base-url http://127.0.0.1:9",
+        "openai v1.models --method GET --verbose --base-url http://127.0.0.1:9",
     ] {
         let case = line(args)
             .env("OPENAI_API_KEY", "x")
             .env("NODE_EXTRA_CA_CERTS", "none.pem");
         let rust = run(Cli::Rust, &case);
         assert!(!rust.stderr.contains("extra certs"), "{}", rust.stderr);
-        assert_eq!(rust.stderr, ORACLE.typescript_outcome(&case).stderr);
+        let typescript =
+            ORACLE.typescript_outcome_transformed("outcome", &case, None, |mut outcome| {
+                outcome.stderr = stable(&outcome.stderr);
+                outcome
+            });
+        assert_eq!(stable(&rust.stderr), typescript.stderr);
     }
 }

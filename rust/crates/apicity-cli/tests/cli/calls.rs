@@ -250,7 +250,8 @@ fn a_server_that_fails_to_answer_ends_the_same() {
         "ftp://127.0.0.1/",
         "http://",
     ] {
-        let case = line("openai v1.models --method GET --base-url")
+        // No server sees these, so `--verbose` has to show where they went.
+        let case = line("openai v1.models --method GET --verbose --base-url")
             .arg(base)
             .env("OPENAI_API_KEY", FAKE);
         calls.push(Call::new(case, json.clone()));
@@ -359,23 +360,23 @@ fn path_parameters_and_fields_bind_the_same() {
         "openai v1.models --method GET --id gpt",
         "openai v1.models --method GET --data {}",
         "openai v1.models --method DELETE",
-        "openai v1.models --method DELETE --model m1",
-        "openai v1.models --method DELETE --model=m1",
-        "openai v1.models --method DELETE --model",
-        "openai v1.models --method DELETE --model m/1?x=y#z",
+        "openai v1.models --method DELETE --id m1",
+        "openai v1.models --method DELETE --id=m1",
+        "openai v1.models --method DELETE --id",
+        "openai v1.models --method DELETE --id m/1?x=y#z",
         "openai v1.models --method DELETE m1",
-        "openai v1.models --method DELETE --model m1 --extra x",
-        "openai v1.models --method DELETE --model m1 --data {}",
+        "openai v1.models --method DELETE --id m1 --extra x",
+        "openai v1.models --method DELETE --id m1 --data {}",
         "openai v1.files --method GET",
         "openai v1.files --method GET --limit 5",
         "openai v1.files --method GET --data {\"limit\":5,\"after\":\"x\"}",
-        "openai v1.files --method GET --fileId f1",
-        "openai v1.files --method DELETE --fileId f1",
-        "openai v1.batches --method GET --batchId b1",
+        "openai v1.files --method GET --id f1",
+        "openai v1.files --method DELETE --id f1",
+        "openai v1.batches --method GET --id b1",
         "openai v1.batches --method GET --data {\"limit\":2}",
-        "openai v1.chat.completions --method GET --completionId c1",
+        "openai v1.chat.completions --method GET --id c1",
         "openai v1.chat.completions --method GET --completion_id c1",
-        "openai v1.chat.completions --method DELETE --completionId c1",
+        "openai v1.chat.completions --method DELETE --id c1",
         "openai v1.chat.completions",
         "openai v1.nope --method GET",
         "openai v1.realtime --method WS",
@@ -646,7 +647,7 @@ fn a_redirect_is_followed_the_same() {
             .arg("--data")
             .arg(r#"{"model":"m","input":"x"}"#)
     };
-    let delete = || openai("openai v1.files.del --id f1");
+    let delete = || openai("openai v1.files --method DELETE --id f1");
     let patch = || {
         to_server(line(
             "elevenlabs v1.pronunciationDictionaries.update --id d1 --data",

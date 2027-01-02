@@ -138,6 +138,52 @@ fn one_for_each_endpoint(name: &str, provider: &str) -> Vec<&'static Vector> {
     chosen.into_values().collect()
 }
 
+fn endpoint_called(vector: &Vector) -> &'static EndpointSpec {
+    let (method, dot_path) = (&vector.method, &vector.dot_path);
+    let found = apicity_spec::endpoint(&vector.provider, method, dot_path);
+    found.expect("a vector of an endpoint").1
+}
+
+/// The case's server as a base URL. Some packages put a path right behind
+/// what they are given, so there it has to end in a slash.
+fn server_for(endpoint: &EndpointSpec) -> &'static str {
+    let base = endpoint.http.as_ref().map(|http| &http.base);
+    match base.and_then(|base| base.keeps_slash) {
+        Some(true) => "{server}/",
+        _ => "{server}",
+    }
+}
+
+/// Whether requests of this endpoint can go to a host of its own, whatever
+/// `--base-url` says. A wrong `false` cannot hide: the oracle refuses a
+/// request that nothing shows.
+fn may_have_own_host(endpoint: &EndpointSpec) -> bool {
+    let is_s3 = matches!(endpoint.provider.as_str(), "s3" | "b2");
+    match &endpoint.http {
+        // The spec does not say what the base URL replaces.
+        Some(http) => http.base.at.is_none(),
+        // Written by hand. Those of S3 go where they are told to, but for
+        // the one that lists directory buckets.
+        None => !is_s3 || endpoint.dot_path == "buckets.listDirectory",
+    }
+}
+
+/// The case with a recording of its call, which shows the method, the
+/// address, the headers and the body of every request, also of one that
+/// never reaches the case's server.
+pub fn recorded(case: Case) -> Case {
+    const CAPTURE: &str = "APICITY_HAR_CAPTURE";
+    match case.env.iter().any(|(name, _)| name == CAPTURE) {
+        true => case,
+        false => case.env(CAPTURE, "all"),
+    }
+}
+
+/// A call whose recording differs on purpose. Before an order is signed, the
+/// package looks two things up at once; the Rust one looks up the second when
+/// the first is there. So where the first fails, it records one request less.
+pub const LOOKS_TWO_THINGS_UP: (&str, &str) = ("polymarket", "clob.placeOrder");
+
 /// The command line that gives an endpoint a vector's input.
 pub fn command_line(vector: &Vector) -> Case {
     let mut call = case(&[
@@ -146,7 +192,7 @@ pub fn command_line(vector: &Vector) -> Case {
         "--method",
         &vector.method,
         "--base-url",
-        "{server}",
+        server_for(endpoint_called(vector)),
     ]);
     let input = &vector.input;
     for (name, value) in input["positional"].as_object().into_iter().flatten() {
@@ -187,6 +233,86 @@ pub fn with_null_request(vector: &Vector) -> Vector {
     empty
 }
 
+/// An id with everything in it that ends a part of an address.
+const SPLITTING_ID: &str = "a/b?c#d";
+
+/// Ids that are, or hold, a step in a path. `encodeURIComponent` leaves the
+/// dots alone, and a URL parser walks them.
+const STEPPING_IDS: [&str; 3] = [".", "..", "a/../b"];
+
+/// The ids of an endpoint: what its address takes from the call.
+struct Ids {
+    /// Arguments of their own on the command line.
+    positional: Vec<String>,
+    /// Those of them the endpoint can be called without.
+    optional: Vec<String>,
+    /// Fields of the request.
+    fields: Vec<String>,
+}
+
+fn ids_of(endpoint: &EndpointSpec) -> Ids {
+    let shape = endpoint.call_shape.as_ref();
+    let positional = shape.iter().flat_map(|shape| &shape.positional);
+    let declared = shape.iter().flat_map(|shape| &shape.fields);
+    let appended = endpoint.http.iter().flat_map(|http| &http.append);
+    let mut fields: Vec<String> = declared.map(|field| field.property.clone()).collect();
+    fields.extend(appended.filter_map(|slot| slot.path.as_ref()?.first().cloned()));
+    Ids {
+        optional: positional
+            .clone()
+            .filter(|entry| entry.optional)
+            .map(|entry| entry.param.clone())
+            .collect(),
+        positional: positional.map(|entry| entry.param.clone()).collect(),
+        fields,
+    }
+}
+
+/// The vector's call with `text` for each of these ids.
+fn with_ids(vector: &Vector, positional: &[String], fields: &[String], text: &str) -> Vector {
+    let mut call = vector.clone();
+    for name in positional {
+        call.input["positional"][name] = json!(text);
+    }
+    for name in fields {
+        call.input["body"][name] = json!(text);
+    }
+    call
+}
+
+/// The vector's call with ids that could leave their place in its address:
+/// all of them split it, with and without the optional ones, and each in
+/// turn steps out of it. None for an endpoint without ids.
+pub fn with_ids_that_escape(vector: &Vector) -> Vec<Vector> {
+    let ids = ids_of(endpoint_called(vector));
+    let all = ids.positional.len() + ids.fields.len();
+    let mut calls = Vec::new();
+    if all > 0 {
+        calls.push(with_ids(vector, &ids.positional, &ids.fields, SPLITTING_ID));
+    }
+    if !ids.optional.is_empty() && all > ids.optional.len() {
+        let mut bare = calls[0].clone();
+        if let Some(given) = bare.input["positional"].as_object_mut() {
+            given.retain(|name, _| !ids.optional.contains(name));
+        }
+        calls.push(bare);
+    }
+    for text in STEPPING_IDS {
+        let one = std::slice::from_ref;
+        calls.extend(
+            ids.positional
+                .iter()
+                .map(|id| with_ids(vector, one(id), &[], text)),
+        );
+        calls.extend(
+            ids.fields
+                .iter()
+                .map(|id| with_ids(vector, &[], one(id), text)),
+        );
+    }
+    calls
+}
+
 /// The body of a provider's vectors of this name, with its endpoint.
 pub fn bodies_named(name: &str, provider: &str) -> Vec<(&'static EndpointSpec, Value)> {
     vector_lines(provider)
@@ -209,18 +335,31 @@ pub fn calls_named(name: &str, answers: &[Answer]) -> Vec<Swept> {
 
 /// The same, with the command line a vector becomes left to the caller.
 pub fn calls_from(name: &str, answers: &[Answer], command: fn(&Vector) -> Case) -> Vec<Swept> {
+    calls_from_each(name, answers, |vector| vec![command(vector)])
+}
+
+/// The same, with any number of command lines for a vector. A call that may
+/// go to a host of the endpoint's own is recorded: nothing else shows it.
+pub fn calls_from_each(
+    name: &str,
+    answers: &[Answer],
+    commands: impl Fn(&Vector) -> Vec<Case>,
+) -> Vec<Swept> {
     apicity_spec::provider_names()
-        .flat_map(|provider| {
-            one_for_each_endpoint(name, provider)
-                .into_iter()
-                .map(|vector| (command(vector), provider))
-                .collect::<Vec<_>>()
+        .flat_map(|provider| one_for_each_endpoint(name, provider))
+        .flat_map(|vector| {
+            let is_hidden = may_have_own_host(endpoint_called(vector));
+            let cases = commands(vector).into_iter();
+            cases.map(move |case| match is_hidden {
+                true => (recorded(case), loose_headers(&vector.provider)),
+                false => (case, loose_headers(&vector.provider)),
+            })
         })
         .zip(answers.iter().cycle())
-        .map(|((case, provider), answer)| Swept {
+        .map(|((case, loose_headers), answer)| Swept {
             case,
             answer: answer.clone(),
-            loose_headers: loose_headers(provider),
+            loose_headers,
         })
         .collect()
 }

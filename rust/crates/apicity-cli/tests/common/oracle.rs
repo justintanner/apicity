@@ -28,6 +28,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
+use super::blank::{fault_to_mend, Fault};
 use super::calls::{run_call, Call, CallOutcome};
 use super::crash::as_reported;
 use super::dice;
@@ -596,6 +597,30 @@ fn read_committed(path: PathBuf) -> HashMap<String, StoredOracleAnswer> {
     map
 }
 
+/// The stored answers of every test of the command line, by file name.
+pub fn answer_files() -> Vec<String> {
+    let folder = oracle_path("").parent().expect("a folder").to_path_buf();
+    let entries = fs::read_dir(&folder).expect("rust/spec/oracle must be readable");
+    let mut names: Vec<String> = entries
+        .flatten()
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .filter_map(|name| name.strip_suffix(".jsonl.gz").map(str::to_string))
+        // The pay-gate program's own, which `apicity-paygate` tests with.
+        .filter(|name| name != "program")
+        .collect();
+    names.sort();
+    names
+}
+
+/// Every case of one of those files, with its answer.
+pub fn stored_answers(name: &str) -> Vec<(NormalizedCaseKey, OracleAnswer)> {
+    let key_of = |id: &str| serde_json::from_str(id).expect("an oracle key is JSON");
+    read_committed(oracle_path(name))
+        .into_iter()
+        .map(|(id, stored)| (key_of(&id), stored.answer))
+        .collect()
+}
+
 struct StoredEntry {
     key: NormalizedCaseKey,
     answer: OracleAnswer,
@@ -794,6 +819,33 @@ fn describe_oracle_drift(label: &str, committed: &OracleAnswer, live: &OracleAns
 }
 
 impl Oracle {
+    /// Fail on a case whose answer proves nothing, whatever the Rust CLI says:
+    /// see [`super::blank`].
+    fn refuse_blanks<'a>(
+        &self,
+        queries: &[OracleQuery],
+        answers: impl IntoIterator<Item = &'a OracleAnswer>,
+    ) {
+        let blanks: Vec<(&OracleQuery, Fault)> = queries
+            .iter()
+            .zip(answers)
+            .filter_map(|(query, answer)| {
+                let fault = fault_to_mend(self.name(), &query.key, answer)?;
+                Some((query, fault))
+            })
+            .collect();
+        let shown = blanks.iter().take(25);
+        let lines =
+            shown.map(|(query, fault)| format!("  {}\n    {}", query.label, fault.explained()));
+        assert!(
+            blanks.is_empty(),
+            "{} of {} cases prove nothing:\n{}",
+            blanks.len(),
+            queries.len(),
+            lines.collect::<Vec<_>>().join("\n")
+        );
+    }
+
     /// The one function every TypeScript CLI oracle query passes through.
     fn ask_typescript(
         &self,
@@ -809,10 +861,10 @@ impl Oracle {
             OracleMode::Committed => {
                 let committed = self.load_committed();
                 let path = oracle_path(self.name());
-                queries
+                let stored: Vec<&StoredOracleAnswer> = queries
                     .iter()
                     .map(|query| {
-                        let stored = committed.get(&query.key_id).unwrap_or_else(|| {
+                        committed.get(&query.key_id).unwrap_or_else(|| {
                             panic!(
                                 "missing committed oracle answer in {} for case: {}\nkey: {}\nRun \
                              with APICITY_ORACLE=write to regenerate.",
@@ -820,7 +872,14 @@ impl Oracle {
                                 query.label,
                                 query.key_id
                             )
-                        });
+                        })
+                    })
+                    .collect();
+                self.refuse_blanks(queries, stored.iter().map(|stored| &stored.answer));
+                queries
+                    .iter()
+                    .zip(stored)
+                    .map(|(query, stored)| {
                         stored
                             .resolve_har(&query.label)
                             .expand_with(&query.bindings)
@@ -830,6 +889,7 @@ impl Oracle {
             OracleMode::Node => {
                 let live = run_live();
                 assert_eq!(live.len(), queries.len(), "one live answer per query");
+                self.refuse_blanks(queries, &live);
                 if round == 0 {
                     let committed = self.load_committed();
                     let path = oracle_path(self.name());
@@ -870,6 +930,7 @@ impl Oracle {
                 ensure_write_hook();
                 let live = run_live();
                 assert_eq!(live.len(), queries.len(), "one live answer per query");
+                self.refuse_blanks(queries, &live);
                 let mut modules = WRITTEN.lock().unwrap();
                 let store = modules.entry(self.name()).or_default();
                 for (query, answer) in queries.iter().zip(&live) {
@@ -1072,7 +1133,8 @@ fn outcome_of(answer: &Value, sandbox: &Sandbox) -> Outcome {
     let text = |key: &str| sandbox.normalise(answer[key].as_str().unwrap_or_default());
     Outcome {
         stdout: text("stdout"),
-        stderr: shapes::without_node_notes(&text("stderr")),
+        // A `--verbose` line says how long the call took.
+        stderr: shapes::stable(&shapes::without_node_notes(&text("stderr"))),
         code: answer["code"].as_i64().unwrap_or(-1) as i32,
     }
 }
@@ -1154,7 +1216,9 @@ fn assert_as_expected(what: &str, cases: Vec<Case>, expected: Vec<Outcome>) {
     assert!(!cases.is_empty(), "{what}: no cases");
     let pairs: Vec<(&Case, &Outcome)> = cases.iter().zip(&expected).collect();
     let reports = check_all(&pairs, |(case, typescript)| {
-        describe_difference(case, typescript, &run(Cli::Rust, case))
+        let mut rust = run(Cli::Rust, case);
+        rust.stderr = shapes::stable(&rust.stderr);
+        describe_difference(case, typescript, &rust)
     });
     assert_no_reports(what, cases.len(), reports);
 }

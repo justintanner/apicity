@@ -15,7 +15,10 @@ indexmap.workspace = true
 url = { version = "2", optional = true }
 
 [features]
-default = ["own"]
+default = ["own", "code"]
+# Runs the packages' own functions here. Without it a stub asks the host:
+# for the size only, its answers were never tried.
+code = []
 # The regular expressions and URLs of this crate; without it, the host's.
 own = ["dep:url"]
 

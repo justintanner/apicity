@@ -12,7 +12,8 @@ publish = false
 crate-type = ["cdylib"]
 
 [features]
-default = ["document", "own"]
+default = ["document", "own", "code"]
+code = ["apicity-check/code"]
 own = ["apicity-check/own"]
 # Write a schema as JSON Schema (`.toJSONSchema()`).
 document = []

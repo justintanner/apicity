@@ -9,6 +9,8 @@ use serde::de::DeserializeOwned;
 extern "C" {
     fn url(text: *const u8, len: usize) -> *mut u8;
     fn regex(source: *const u8, len: usize, flags: *const u8, flags_len: usize) -> u32;
+    #[cfg(not(feature = "code"))]
+    fn run(asked: *const u8, len: usize) -> *mut u8;
     fn exec(regex: u32, text: *const u8, len: usize, from: usize) -> *mut u8;
 }
 
@@ -29,6 +31,16 @@ fn read<T: DeserializeOwned>(block: *mut u8) -> Option<T> {
 pub fn url_parts(text: &str) -> Option<Vec<String>> {
     // SAFETY: the host only reads the text.
     read(unsafe { url(text.as_ptr(), text.len()) })
+}
+
+/// A stub for measuring: what a host that runs the functions would answer.
+#[cfg(not(feature = "code"))]
+pub fn ask(text: &str) -> Result<crate::value::Value, String> {
+    // SAFETY: the host only reads the text.
+    let answer: Option<serde_json::Value> = read(unsafe { run(text.as_ptr(), text.len()) });
+    answer
+        .map(|value| crate::value::from_json(&value))
+        .ok_or_else(|| "thrown".to_string())
 }
 
 pub type Span = Option<(usize, usize)>;

@@ -172,6 +172,13 @@ impl Code {
     }
 
     /// The value of a tree that stands outside every function.
+    #[cfg(not(feature = "code"))]
+    pub fn evaluate(self: &Rc<Self>, tree: Raw) -> Res<Value> {
+        crate::host::ask(tree.get())
+    }
+
+    /// The value of a tree that stands outside every function.
+    #[cfg(feature = "code")]
     pub fn evaluate(self: &Rc<Self>, tree: Raw) -> Res<Value> {
         let scope = Scope::among(Rc::new(Places(self.clone())));
         eval(&parse_expr(tree.get())?, &scope)
@@ -208,6 +215,17 @@ impl Code {
     }
 
     /// Call a function of the library.
+    #[cfg(not(feature = "code"))]
+    pub fn call(self: &Rc<Self>, id: FunctionId, args: &[Value]) -> Res<Value> {
+        let mut asked = vec![serde_json::Value::from(id.0)];
+        for arg in args {
+            asked.push(crate::value::to_json(arg)?.unwrap_or_default());
+        }
+        crate::host::ask(&serde_json::Value::from(asked).to_string())
+    }
+
+    /// Call a function of the library.
+    #[cfg(feature = "code")]
     pub fn call(self: &Rc<Self>, id: FunctionId, args: &[Value]) -> Res<Value> {
         call_value(&self.function(id)?, args)
     }

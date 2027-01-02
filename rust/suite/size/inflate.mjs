@@ -3,7 +3,8 @@ export function inflate(source, size) {
   const out = new Uint8Array(size);
   const base = (bits, step, start) => {
     const list = [];
-    for (let i = 0, at = start; i < bits.length; i++) (list.push(at), (at += 1 << bits[i]));
+    for (let i = 0, at = start; i < bits.length; i++)
+      (list.push(at), (at += 1 << bits[i]));
     return list;
   };
   const many = (count, of) => Array.from({ length: count }, (_, i) => of(i));
@@ -12,7 +13,9 @@ export function inflate(source, size) {
   lengthBase[28] = 258;
   const farBits = many(30, (i) => (i < 2 ? 0 : (i >> 1) - 1));
   const farBase = base(farBits, 1, 1);
-  const ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  const ORDER = [
+    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15,
+  ];
   let hold = 0;
   let held = 0;
   let from = 0;
@@ -38,8 +41,10 @@ export function inflate(source, size) {
       for (let symbol = 0; symbol < lengths.length; symbol++) {
         if (lengths[symbol] !== bits) continue;
         let back = 0;
-        for (let i = 0; i < bits; i++) back |= ((code >> i) & 1) << (bits - 1 - i);
-        for (let at = back; at < 32768; at += 1 << bits) table[at] = (symbol << 4) | bits;
+        for (let i = 0; i < bits; i++)
+          back |= ((code >> i) & 1) << (bits - 1 - i);
+        for (let at = back; at < 32768; at += 1 << bits)
+          table[at] = (symbol << 4) | bits;
         code++;
       }
       code <<= 1;
@@ -53,7 +58,10 @@ export function inflate(source, size) {
     held -= entry & 15;
     return entry >> 4;
   };
-  const fixed = [tree(many(288, (i) => (i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8))), tree(many(30, () => 5))];
+  const fixed = [
+    tree(many(288, (i) => (i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8))),
+    tree(many(30, () => 5)),
+  ];
   for (let last = 0; !last; ) {
     last = take(1);
     const kind = take(2);
@@ -78,7 +86,17 @@ export function inflate(source, size) {
         if (symbol < 16) lengths.push(symbol);
         else {
           const value = symbol === 16 ? lengths.at(-1) : 0;
-          for (let n = symbol === 16 ? 3 + take(2) : symbol === 17 ? 3 + take(3) : 11 + take(7); n; n--) lengths.push(value);
+          for (
+            let n =
+              symbol === 16
+                ? 3 + take(2)
+                : symbol === 17
+                  ? 3 + take(3)
+                  : 11 + take(7);
+            n;
+            n--
+          )
+            lengths.push(value);
         }
       }
       symbols = tree(lengths.slice(0, count));

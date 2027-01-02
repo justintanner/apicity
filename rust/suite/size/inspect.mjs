@@ -89,10 +89,14 @@ const STD = new Set(["core", "alloc", "std", "compiler_builtins", "dlmalloc"]);
 
 /** The crate and module a function is there for: ours before others'. */
 export function ownerOf(name) {
-  const paths = [...name.matchAll(/(?<![\w:])([a-z_]\w*)((?:::[a-z_]\w*)*)::/g)];
+  const paths = [
+    ...name.matchAll(/(?<![\w:])([a-z_]\w*)((?:::[a-z_]\w*)*)::/g),
+  ];
   const own = paths.filter(([, crate]) => crate.startsWith("apicity"));
   const other = paths.filter(([, crate]) => !STD.has(crate));
-  const [, crate, rest] = own[0] ?? other[0] ?? paths[0] ?? [, name.slice(0, 24), ""];
+  const [, crate, rest] = own[0] ??
+    other[0] ??
+    paths[0] ?? [, name.slice(0, 24), ""];
   const parts = rest.split("::").filter(Boolean);
   const depth = parts[0] === "drivers" ? 2 : 1;
   return own.length ? [crate, ...parts.slice(0, depth)].join("::") : crate;
@@ -102,7 +106,9 @@ const sum = (list) => list.reduce((total, { size }) => total + size, 0);
 
 function table(rows, total) {
   for (const [name, size] of [...rows].sort((a, b) => b[1] - a[1]))
-    console.log(`${String(size).padStart(9)}  ${((100 * size) / total).toFixed(1).padStart(5)}%  ${name}`);
+    console.log(
+      `${String(size).padStart(9)}  ${((100 * size) / total).toFixed(1).padStart(5)}%  ${name}`
+    );
 }
 
 const [command, file, other] = process.argv.slice(2);
@@ -117,25 +123,37 @@ if (command === "strip") {
   console.log("sections");
   const whole = strip(bytes).length;
   table(
-    sections(bytes).filter(({ kind }) => kind !== "custom").map(({ kind, start, end }) => [kind, end - start]),
+    sections(bytes)
+      .filter(({ kind }) => kind !== "custom")
+      .map(({ kind, start, end }) => [kind, end - start]),
     whole
   );
   const list = functions(bytes);
   const code = sum(list);
   const by = (key) => {
     const rows = new Map();
-    for (const { name, size } of list) rows.set(key(name), (rows.get(key(name)) ?? 0) + size);
+    for (const { name, size } of list)
+      rows.set(key(name), (rows.get(key(name)) ?? 0) + size);
     return rows;
   };
   console.log(`\ncode by crate (${list.length} functions, ${code} bytes)`);
-  table(by((name) => ownerOf(name).split("::")[0]), code);
+  table(
+    by((name) => ownerOf(name).split("::")[0]),
+    code
+  );
   console.log("\ncode by module of ours");
-  table([...by(ownerOf)].filter(([name]) => name.startsWith("apicity")).slice(0, 400), code);
+  table(
+    [...by(ownerOf)]
+      .filter(([name]) => name.startsWith("apicity"))
+      .slice(0, 400),
+    code
+  );
   if (other) {
     // wasm-ld's map: "addr off size <indent> file:(symbol)" per data piece.
     const rows = new Map();
     for (const line of fs.readFileSync(other, "utf8").split("\n")) {
-      const match = /^\s*[0-9a-f-]+\s+[0-9a-f]+\s+([0-9a-f]+)\s{9,}(?!\s)(.*)$/.exec(line);
+      const match =
+        /^\s*[0-9a-f-]+\s+[0-9a-f]+\s+([0-9a-f]+)\s{9,}(?!\s)(.*)$/.exec(line);
       if (!match || !/\.rodata|\.data|\.bss/.test(match[2])) continue;
       const name = match[2].replace(/^.*:\(/, "").replace(/\)$/, "");
       rows.set(name, (rows.get(name) ?? 0) + parseInt(match[1], 16));

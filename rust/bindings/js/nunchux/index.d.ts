@@ -92,55 +92,55 @@ export interface NunchuxOptions extends ClientOptions {
 }
 
 /** The request of `POST v1.google.v1beta.interactions`. */
-export type V1GoogleV1betaInteractionsRequest = zod.NunchuxGoogleInteractionsRequest;
+export type V1GoogleV1betaInteractionsRequest = zod.SchemaTypes<typeof zod.NunchuxGoogleInteractionsRequestSchema>["input"];
 
 /** The request of `POST v2.google.v1beta.interactions`. */
-export type V2GoogleV1betaInteractionsRequest = zod.NunchuxGoogleV2InteractionsRequest;
+export type V2GoogleV1betaInteractionsRequest = zod.SchemaTypes<typeof zod.NunchuxGoogleV2InteractionsRequestSchema>["input"];
 
 /** The request of `POST v1.klingai.imageToVideo.kling4p0`. */
-export type V1KlingaiImageToVideoKling4p0Request = zod.NunchuxKling4ImageToVideoRequest;
+export type V1KlingaiImageToVideoKling4p0Request = zod.SchemaTypes<typeof zod.NunchuxKling4ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST v2.klingai.imageGeneration.klingImage4p0`. */
-export type V2KlingaiImageGenerationKlingImage4p0Request = zod.NunchuxKlingImage4Request;
+export type V2KlingaiImageGenerationKlingImage4p0Request = zod.SchemaTypes<typeof zod.NunchuxKlingImage4RequestSchema>["input"];
 
 /** The request of `POST v2.klingai.imageToVideo.kling4p0Flash`. */
-export type V2KlingaiImageToVideoKling4p0FlashRequest = zod.NunchuxKling4FlashImageToVideoRequest;
+export type V2KlingaiImageToVideoKling4p0FlashRequest = zod.SchemaTypes<typeof zod.NunchuxKling4FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST v1.klingai.omniVideo.kling4p0`. */
-export type V1KlingaiOmniVideoKling4p0Request = zod.NunchuxKling4OmniVideoRequest;
+export type V1KlingaiOmniVideoKling4p0Request = zod.SchemaTypes<typeof zod.NunchuxKling4OmniVideoRequestSchema>["input"];
 
 /** The request of `POST v2.klingai.omniVideo.kling4p0Flash`. */
-export type V2KlingaiOmniVideoKling4p0FlashRequest = zod.NunchuxKling4FlashOmniVideoRequest;
+export type V2KlingaiOmniVideoKling4p0FlashRequest = zod.SchemaTypes<typeof zod.NunchuxKling4FlashOmniVideoRequestSchema>["input"];
 
 /** The request of `POST v1.klingai.textToVideo.kling4p0`. */
-export type V1KlingaiTextToVideoKling4p0Request = zod.NunchuxKling4TextToVideoRequest;
+export type V1KlingaiTextToVideoKling4p0Request = zod.SchemaTypes<typeof zod.NunchuxKling4TextToVideoRequestSchema>["input"];
 
 /** The request of `POST v2.klingai.textToVideo.kling4p0Flash`. */
-export type V2KlingaiTextToVideoKling4p0FlashRequest = zod.NunchuxKling4FlashTextToVideoRequest;
+export type V2KlingaiTextToVideoKling4p0FlashRequest = zod.SchemaTypes<typeof zod.NunchuxKling4FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST v1.alibaba.services.aigc.videoGeneration.videoSynthesis`. */
-export type V1AlibabaServicesAigcVideoGenerationVideoSynthesisRequest = zod.NunchuxAlibabaVideoSynthesisRequest;
+export type V1AlibabaServicesAigcVideoGenerationVideoSynthesisRequest = zod.SchemaTypes<typeof zod.NunchuxAlibabaVideoSynthesisRequestSchema>["input"];
 
 /** The request of `POST v1.bytedance.contents.generations.tasks`. */
-export type V1BytedanceContentsGenerationsTasksRequest = zod.NunchuxBytedanceGenerationTasksRequest;
+export type V1BytedanceContentsGenerationsTasksRequest = zod.SchemaTypes<typeof zod.NunchuxBytedanceGenerationTasksRequestSchema>["input"];
 
 /** The request of `POST v2.bytedance.images.generations`. */
-export type V2BytedanceImagesGenerationsRequest = zod.NunchuxSeedream55Request;
+export type V2BytedanceImagesGenerationsRequest = zod.SchemaTypes<typeof zod.NunchuxSeedream55RequestSchema>["input"];
 
 /** The request of `POST v2.bytedance.contents.generations.tasks`. */
-export type V2BytedanceContentsGenerationsTasksRequest = zod.NunchuxBytedanceV2GenerationTasksRequest;
+export type V2BytedanceContentsGenerationsTasksRequest = zod.SchemaTypes<typeof zod.NunchuxBytedanceV2GenerationTasksRequestSchema>["input"];
 
 /** The request of `POST v1.minimax.v2.videoGeneration`. */
-export type V1MinimaxV2VideoGenerationRequest = zod.NunchuxMinimaxVideoGenerationRequest;
+export type V1MinimaxV2VideoGenerationRequest = zod.SchemaTypes<typeof zod.NunchuxMinimaxVideoGenerationRequestSchema>["input"];
 
 /** The request of `POST v1.videos.generations`. */
-export type V1VideosGenerationsRequest = zod.NunchuxVideosGenerationsRequest;
+export type V1VideosGenerationsRequest = zod.SchemaTypes<typeof zod.NunchuxVideosGenerationsRequestSchema>["input"];
 
 /** The request of `POST v2.openai.images.generations`. */
-export type V2OpenaiImagesGenerationsRequest = zod.NunchuxOpenAiImagesGenerationsRequest;
+export type V2OpenaiImagesGenerationsRequest = zod.SchemaTypes<typeof zod.NunchuxOpenAiImagesGenerationsRequestSchema>["input"];
 
 /** The request of `POST v2.openai.images.edits`. */
-export type V2OpenaiImagesEditsRequest = zod.NunchuxOpenAiImagesEditsRequest;
+export type V2OpenaiImagesEditsRequest = zod.SchemaTypes<typeof zod.NunchuxOpenAiImagesEditsRequestSchema>["input"];
 
 /** The object `createNunchux` returns: every endpoint at its path. */
 export type NunchuxProvider = {
@@ -156,7 +156,7 @@ export type NunchuxProvider = {
             videoSynthesis: {
               (request: V1AlibabaServicesAigcVideoGenerationVideoSynthesisRequest, signal?: AbortSignal): Promise<NunchuxAlibabaVideoSynthesisResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1AlibabaServicesAigcVideoGenerationVideoSynthesisRequest>;
+              readonly schema: typeof zod.NunchuxAlibabaVideoSynthesisRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -181,7 +181,7 @@ export type NunchuxProvider = {
           tasks: {
             (request: V1BytedanceContentsGenerationsTasksRequest, signal?: AbortSignal): Promise<NunchuxBytedanceGenerationTaskCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1BytedanceContentsGenerationsTasksRequest>;
+            readonly schema: typeof zod.NunchuxBytedanceGenerationTasksRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -212,7 +212,7 @@ export type NunchuxProvider = {
         interactions: {
           (request: V1GoogleV1betaInteractionsRequest, signal?: AbortSignal): Promise<NunchuxGoogleInteractionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1GoogleV1betaInteractionsRequest>;
+          readonly schema: typeof zod.NunchuxGoogleInteractionsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -227,7 +227,7 @@ export type NunchuxProvider = {
         kling4p0: {
           (request: V1KlingaiImageToVideoKling4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1KlingaiImageToVideoKling4p0Request>;
+          readonly schema: typeof zod.NunchuxKling4ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -240,7 +240,7 @@ export type NunchuxProvider = {
         kling4p0: {
           (request: V1KlingaiOmniVideoKling4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1KlingaiOmniVideoKling4p0Request>;
+          readonly schema: typeof zod.NunchuxKling4OmniVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -262,7 +262,7 @@ export type NunchuxProvider = {
         kling4p0: {
           (request: V1KlingaiTextToVideoKling4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1KlingaiTextToVideoKling4p0Request>;
+          readonly schema: typeof zod.NunchuxKling4TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -286,7 +286,7 @@ export type NunchuxProvider = {
         videoGeneration: {
           (request: V1MinimaxV2VideoGenerationRequest, signal?: AbortSignal): Promise<NunchuxMinimaxVideoGenerationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MinimaxV2VideoGenerationRequest>;
+          readonly schema: typeof zod.NunchuxMinimaxVideoGenerationRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -300,7 +300,7 @@ export type NunchuxProvider = {
       generations: {
         (request: V1VideosGenerationsRequest, signal?: AbortSignal): Promise<NunchuxVideosGenerationsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VideosGenerationsRequest>;
+        readonly schema: typeof zod.NunchuxVideosGenerationsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -316,7 +316,7 @@ export type NunchuxProvider = {
         generations: {
           (request: V2BytedanceImagesGenerationsRequest, signal?: AbortSignal): Promise<NunchuxSeedream55Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2BytedanceImagesGenerationsRequest>;
+          readonly schema: typeof zod.NunchuxSeedream55RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -330,7 +330,7 @@ export type NunchuxProvider = {
           tasks: {
             (request: V2BytedanceContentsGenerationsTasksRequest, signal?: AbortSignal): Promise<NunchuxBytedanceGenerationTaskCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2BytedanceContentsGenerationsTasksRequest>;
+            readonly schema: typeof zod.NunchuxBytedanceV2GenerationTasksRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -354,7 +354,7 @@ export type NunchuxProvider = {
         interactions: {
           (request: V2GoogleV1betaInteractionsRequest, signal?: AbortSignal): Promise<NunchuxGoogleInteractionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2GoogleV1betaInteractionsRequest>;
+          readonly schema: typeof zod.NunchuxGoogleV2InteractionsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -369,7 +369,7 @@ export type NunchuxProvider = {
         klingImage4p0: {
           (request: V2KlingaiImageGenerationKlingImage4p0Request, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2KlingaiImageGenerationKlingImage4p0Request>;
+          readonly schema: typeof zod.NunchuxKlingImage4RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -391,7 +391,7 @@ export type NunchuxProvider = {
         kling4p0Flash: {
           (request: V2KlingaiImageToVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2KlingaiImageToVideoKling4p0FlashRequest>;
+          readonly schema: typeof zod.NunchuxKling4FlashImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -404,7 +404,7 @@ export type NunchuxProvider = {
         kling4p0Flash: {
           (request: V2KlingaiOmniVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2KlingaiOmniVideoKling4p0FlashRequest>;
+          readonly schema: typeof zod.NunchuxKling4FlashOmniVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -426,7 +426,7 @@ export type NunchuxProvider = {
         kling4p0Flash: {
           (request: V2KlingaiTextToVideoKling4p0FlashRequest, signal?: AbortSignal): Promise<NunchuxKlingTaskCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2KlingaiTextToVideoKling4p0FlashRequest>;
+          readonly schema: typeof zod.NunchuxKling4FlashTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -441,7 +441,7 @@ export type NunchuxProvider = {
         generations: {
           (request: V2OpenaiImagesGenerationsRequest, signal?: AbortSignal): Promise<NunchuxOpenAiImagesGenerationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2OpenaiImagesGenerationsRequest>;
+          readonly schema: typeof zod.NunchuxOpenAiImagesGenerationsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -452,7 +452,7 @@ export type NunchuxProvider = {
         edits: {
           (request: V2OpenaiImagesEditsRequest, signal?: AbortSignal): Promise<NunchuxOpenAiImagesGenerationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2OpenaiImagesEditsRequest>;
+          readonly schema: typeof zod.NunchuxOpenAiImagesEditsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };

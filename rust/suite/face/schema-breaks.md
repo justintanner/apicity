@@ -48,7 +48,8 @@ A count on a group applies to **each** name unless individually marked.
   as values. This includes 202 Telegram type-only re-exports. The published
   Telegram index has just two JavaScript exports. For a value on both versions,
   import from `"@apicity/telegram/zod"`. The 202 are part of the 1,744, not
-  another 202 missing values.
+  another 202 missing values. The index also now exports
+  `ElevenLabsPhoneNumberProvider`, a schema without a `Schema` suffix.
 - **OpenAI's z export** (4 references in one test file / 0 imports).
   `import { z } from "zod"` replaces `import { z } from "@apicity/openai/zod"`.
   Declare Zod in your app if you use it. The generated provider manifests
@@ -107,10 +108,16 @@ by the package or validates a component separately.
   `rows.map(row => s.parse(row))`. Check the envelope first if untrusted.
 - **Union members.** For `z.union([s, other])` or `s.or(other)`, use
   `const r = s.safeParse(x); const data = r.success ? r.data : other.parse(x);`.
-- **Standard Schema.** For `s["~standard"]` (0 / 0), supply the consumer's
-  validation callback, e.g. `x => s.safeParse(x)`, or adapt results to its
-  protocol. For libraries requiring a real Zod instance, keep an application
-  schema for the envelope, e.g. `z.object({ request: z.unknown() }).parse(x)`,
+- **Standard Schema v1 stays** (0 / 0 direct). Hand `s` to a Standard Schema
+  consumer unchanged. `s["~standard"].validate(x)` uses the same synchronous
+  Rust check and returns `{ value }` or `{ issues }` with messages and paths.
+  The vendor is `"apicity"`. Input and output inference follow
+  `StandardSchemaV1` from `@standard-schema/spec` 1.1.0, checked at compile
+  time. The separate Standard JSON Schema converter is unavailable.
+  Use `s.toJSONSchema()` for the CLI document.
+- **Zod-only consumers.** For libraries requiring a real Zod instance, keep
+  an application schema for the envelope, e.g.
+  `const envelope = z.object({ request: z.unknown() }).parse(x)`,
   then call `s.parse(envelope.request)`. No package builder or runtime
   schema factory is provided.
 
@@ -189,7 +196,9 @@ by the package or validates a component separately.
   `field.element` (4 / 0), `field.value` (1 / 0), `field.unwrap()` (97 / 0,
   one nested Videobook use), `field.isOptional()` (0 / 0) and
   `field.description` (437 / 0). Inspect only the members meaningful for the
-  kind. Enum options are values, union options are schemas.
+  kind. Enum options are values, union options are schemas. The current
+  declarations mark kind-specific fields optional. In TypeScript, guard
+  them first, e.g. `if (s.shape) s.shape.symbol.parse("ETH")`.
 - **Metadata.** `describe` (0 / 0, one nested Videobook call), `register`
   and `meta` (0 / 0). Store application metadata separately, e.g.
   `labels.set(s, "Price request")` with `const labels = new WeakMap()`.

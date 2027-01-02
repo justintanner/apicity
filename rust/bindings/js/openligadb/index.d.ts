@@ -121,64 +121,123 @@ export interface OpenLigaDBOptions extends ClientOptions {
 }
 
 /** The request of `GET getavailableleagues.bySeason`. */
-export type GetavailableleaguesBySeasonRequest = zod.OpenLigaDBSeasonRequest;
+export type GetavailableleaguesBySeasonRequest = {
+  season: number;
+};
 
 /** The request of `GET getavailablegroups`. */
-export type GetavailablegroupsRequest = zod.OpenLigaDBLeagueSeasonRequest;
+export type GetavailablegroupsRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+};
 
 /** The request of `GET getcurrentgroup`. */
-export type GetcurrentgroupRequest = zod.OpenLigaDBCurrentGroupRequest;
+export type GetcurrentgroupRequest = {
+  leagueShortcut: string;
+};
 
 /** The request of `GET getlastchangedate`. */
-export type GetlastchangedateRequest = zod.OpenLigaDBLastChangeDateRequest;
+export type GetlastchangedateRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+  groupOrderId: number;
+};
 
 /** The request of `GET getresultinfos`. */
-export type GetresultinfosRequest = zod.OpenLigaDBResultInfosRequest;
+export type GetresultinfosRequest = {
+  leagueId: number;
+};
 
 /** The request of `GET getavailableteams`. */
-export type GetavailableteamsRequest = zod.OpenLigaDBLeagueSeasonRequest;
+export type GetavailableteamsRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+};
 
 /** The request of `GET getbltable`. */
-export type GetbltableRequest = zod.OpenLigaDBLeagueSeasonRequest;
+export type GetbltableRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+};
 
 /** The request of `GET getgoalgetters`. */
-export type GetgoalgettersRequest = zod.OpenLigaDBLeagueSeasonRequest;
+export type GetgoalgettersRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+};
 
 /** The request of `GET getgrouptable`. */
-export type GetgrouptableRequest = zod.OpenLigaDBLeagueSeasonRequest;
+export type GetgrouptableRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+};
 
 /** The request of `GET getmatchdata.byId`. */
-export type GetmatchdataByIdRequest = zod.OpenLigaDBMatchByIdRequest;
+export type GetmatchdataByIdRequest = {
+  matchId: number;
+};
 
 /** The request of `GET getmatchdata.byLeagueSeason`. */
-export type GetmatchdataByLeagueSeasonRequest = zod.OpenLigaDBLeagueSeasonRequest;
+export type GetmatchdataByLeagueSeasonRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+};
 
 /** The request of `GET getmatchdata.byLeagueSeasonGroup`. */
-export type GetmatchdataByLeagueSeasonGroupRequest = zod.OpenLigaDBMatchesByLeagueSeasonGroupRequest;
+export type GetmatchdataByLeagueSeasonGroupRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+  groupOrderId: number;
+};
 
 /** The request of `GET getmatchdata.byLeagueSeasonTeam`. */
-export type GetmatchdataByLeagueSeasonTeamRequest = zod.OpenLigaDBMatchesByLeagueSeasonTeamRequest;
+export type GetmatchdataByLeagueSeasonTeamRequest = {
+  leagueShortcut: string;
+  leagueSeason: number;
+  teamFilterstring: string;
+};
 
 /** The request of `GET getmatchdata.byTeams`. */
-export type GetmatchdataByTeamsRequest = zod.OpenLigaDBMatchesByTeamsRequest;
+export type GetmatchdataByTeamsRequest = {
+  teamId1: number;
+  teamId2: number;
+};
 
 /** The request of `GET getnextmatchbyleagueteam`. */
-export type GetnextmatchbyleagueteamRequest = zod.OpenLigaDBLastMatchByLeagueTeamRequest;
+export type GetnextmatchbyleagueteamRequest = {
+  leagueId: number;
+  teamId: number;
+};
 
 /** The request of `GET getnextmatchbyleagueshortcut`. */
-export type GetnextmatchbyleagueshortcutRequest = zod.OpenLigaDBLastMatchByLeagueShortcutRequest;
+export type GetnextmatchbyleagueshortcutRequest = {
+  leagueShortcut: string;
+};
 
 /** The request of `GET getlastmatchbyleagueshortcut`. */
-export type GetlastmatchbyleagueshortcutRequest = zod.OpenLigaDBLastMatchByLeagueShortcutRequest;
+export type GetlastmatchbyleagueshortcutRequest = {
+  leagueShortcut: string;
+};
 
 /** The request of `GET getlastmatchbyleagueteam`. */
-export type GetlastmatchbyleagueteamRequest = zod.OpenLigaDBLastMatchByLeagueTeamRequest;
+export type GetlastmatchbyleagueteamRequest = {
+  leagueId: number;
+  teamId: number;
+};
 
 /** The request of `GET getmatchesbyteam`. */
-export type GetmatchesbyteamRequest = zod.OpenLigaDBMatchesByTeamRequest;
+export type GetmatchesbyteamRequest = {
+  weekCountPast: number;
+  weekCountFuture: number;
+  teamFilterstring: string;
+};
 
 /** The request of `GET getmatchesbyteamid`. */
-export type GetmatchesbyteamidRequest = zod.OpenLigaDBMatchesByTeamIdRequest;
+export type GetmatchesbyteamidRequest = {
+  weekCountPast: number;
+  weekCountFuture: number;
+  teamId: number;
+};
 
 /** The object `createOpenLigaDB` returns: every endpoint at its path. */
 export type OpenLigaDBProvider = {
@@ -220,7 +279,7 @@ export type OpenLigaDBProvider = {
     bySeason: {
       (request: GetavailableleaguesBySeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableLeaguesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetavailableleaguesBySeasonRequest>;
+      readonly schema: typeof zod.OpenLigaDBSeasonRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -232,7 +291,7 @@ export type OpenLigaDBProvider = {
   getavailablegroups: {
     (request: GetavailablegroupsRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableGroupsResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetavailablegroupsRequest>;
+    readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -243,7 +302,7 @@ export type OpenLigaDBProvider = {
   getcurrentgroup: {
     (request: GetcurrentgroupRequest, signal?: AbortSignal): Promise<OpenLigaDBGroup>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetcurrentgroupRequest>;
+    readonly schema: typeof zod.OpenLigaDBCurrentGroupRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -254,7 +313,7 @@ export type OpenLigaDBProvider = {
   getlastchangedate: {
     (request: GetlastchangedateRequest, signal?: AbortSignal): Promise<string>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetlastchangedateRequest>;
+    readonly schema: typeof zod.OpenLigaDBLastChangeDateRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -265,7 +324,7 @@ export type OpenLigaDBProvider = {
   getresultinfos: {
     (request: GetresultinfosRequest, signal?: AbortSignal): Promise<OpenLigaDBResultInfo>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetresultinfosRequest>;
+    readonly schema: typeof zod.OpenLigaDBResultInfosRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -276,7 +335,7 @@ export type OpenLigaDBProvider = {
   getavailableteams: {
     (request: GetavailableteamsRequest, signal?: AbortSignal): Promise<OpenLigaDBAvailableTeamsResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetavailableteamsRequest>;
+    readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -287,7 +346,7 @@ export type OpenLigaDBProvider = {
   getbltable: {
     (request: GetbltableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetbltableRequest>;
+    readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -298,7 +357,7 @@ export type OpenLigaDBProvider = {
   getgrouptable: {
     (request: GetgrouptableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetgrouptableRequest>;
+    readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -309,7 +368,7 @@ export type OpenLigaDBProvider = {
   getgoalgetters: {
     (request: GetgoalgettersRequest, signal?: AbortSignal): Promise<OpenLigaDBGoalGettersResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetgoalgettersRequest>;
+    readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -320,7 +379,7 @@ export type OpenLigaDBProvider = {
   getnextmatchbyleagueteam: {
     (request: GetnextmatchbyleagueteamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetnextmatchbyleagueteamRequest>;
+    readonly schema: typeof zod.OpenLigaDBLastMatchByLeagueTeamRequestSchema;
   };
   /**
    * `GET https://api.openligadb.de/getnextmatchbyleagueshortcut/{leagueShortcut}`
@@ -329,7 +388,7 @@ export type OpenLigaDBProvider = {
   getnextmatchbyleagueshortcut: {
     (request: GetnextmatchbyleagueshortcutRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetnextmatchbyleagueshortcutRequest>;
+    readonly schema: typeof zod.OpenLigaDBLastMatchByLeagueShortcutRequestSchema;
   };
   /**
    * `GET https://api.openligadb.de/getlastmatchbyleagueshortcut/{leagueShortcut}`
@@ -338,7 +397,7 @@ export type OpenLigaDBProvider = {
   getlastmatchbyleagueshortcut: {
     (request: GetlastmatchbyleagueshortcutRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetlastmatchbyleagueshortcutRequest>;
+    readonly schema: typeof zod.OpenLigaDBLastMatchByLeagueShortcutRequestSchema;
   };
   /**
    * `GET https://api.openligadb.de/getlastmatchbyleagueteam/{leagueId}/{teamId}`
@@ -347,7 +406,7 @@ export type OpenLigaDBProvider = {
   getlastmatchbyleagueteam: {
     (request: GetlastmatchbyleagueteamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetlastmatchbyleagueteamRequest>;
+    readonly schema: typeof zod.OpenLigaDBLastMatchByLeagueTeamRequestSchema;
   };
   /**
    * `GET https://api.openligadb.de/getmatchesbyteam/{teamFilterstring}/{weekCountPast}/{weekCountFuture}`
@@ -356,7 +415,7 @@ export type OpenLigaDBProvider = {
   getmatchesbyteam: {
     (request: GetmatchesbyteamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetmatchesbyteamRequest>;
+    readonly schema: typeof zod.OpenLigaDBMatchesByTeamRequestSchema;
   };
   /**
    * `GET https://api.openligadb.de/getmatchesbyteamid/{teamId}/{weekCountPast}/{weekCountFuture}`
@@ -365,7 +424,7 @@ export type OpenLigaDBProvider = {
   getmatchesbyteamid: {
     (request: GetmatchesbyteamidRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamIdResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetmatchesbyteamidRequest>;
+    readonly schema: typeof zod.OpenLigaDBMatchesByTeamIdRequestSchema;
   };
   get: {
     /**
@@ -375,7 +434,7 @@ export type OpenLigaDBProvider = {
     getbltable: {
       (request: GetbltableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetbltableRequest>;
+      readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -386,7 +445,7 @@ export type OpenLigaDBProvider = {
     getgrouptable: {
       (request: GetgrouptableRequest, signal?: AbortSignal): Promise<OpenLigaDBBlTableResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetgrouptableRequest>;
+      readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -397,7 +456,7 @@ export type OpenLigaDBProvider = {
     getgoalgetters: {
       (request: GetgoalgettersRequest, signal?: AbortSignal): Promise<OpenLigaDBGoalGettersResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetgoalgettersRequest>;
+      readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -410,7 +469,7 @@ export type OpenLigaDBProvider = {
     byId: {
       (request: GetmatchdataByIdRequest, signal?: AbortSignal): Promise<OpenLigaDBMatch>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetmatchdataByIdRequest>;
+      readonly schema: typeof zod.OpenLigaDBMatchByIdRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -421,7 +480,7 @@ export type OpenLigaDBProvider = {
     byLeagueSeason: {
       (request: GetmatchdataByLeagueSeasonRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetmatchdataByLeagueSeasonRequest>;
+      readonly schema: typeof zod.OpenLigaDBLeagueSeasonRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -432,7 +491,7 @@ export type OpenLigaDBProvider = {
     byLeagueSeasonGroup: {
       (request: GetmatchdataByLeagueSeasonGroupRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonGroupResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetmatchdataByLeagueSeasonGroupRequest>;
+      readonly schema: typeof zod.OpenLigaDBMatchesByLeagueSeasonGroupRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -443,7 +502,7 @@ export type OpenLigaDBProvider = {
     byLeagueSeasonTeam: {
       (request: GetmatchdataByLeagueSeasonTeamRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByLeagueSeasonTeamResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetmatchdataByLeagueSeasonTeamRequest>;
+      readonly schema: typeof zod.OpenLigaDBMatchesByLeagueSeasonTeamRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -454,7 +513,7 @@ export type OpenLigaDBProvider = {
     byTeams: {
       (request: GetmatchdataByTeamsRequest, signal?: AbortSignal): Promise<OpenLigaDBMatchesByTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetmatchdataByTeamsRequest>;
+      readonly schema: typeof zod.OpenLigaDBMatchesByTeamsRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };

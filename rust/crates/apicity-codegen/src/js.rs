@@ -434,13 +434,7 @@ pub fn index_js(provider: &Provider) -> String {
     }
     out.push_str(helpers::import_js(provider, "index"));
     out.push_str("import { ERRORS, PROVIDER } from \"./provider.js\";\n");
-    let exports = &provider.surface.exports.index;
-    if !exports.is_empty() {
-        out.push_str(&format!(
-            "export {{\n  {},\n}} from \"./zod.js\";\n",
-            exports.join(",\n  ")
-        ));
-    }
+    out.push_str(&crate::surface::index_exports(provider));
     out.push_str(&beside::exports_js(provider));
     out.push('\n');
     for name in surface::error_class_names(provider) {

@@ -243,6 +243,46 @@ export type {
   RequestSchema,
 };
 
+export {
+  PolymarketBytes32HexSchema,
+  PolymarketClobBalanceAllowanceQuerySchema,
+  PolymarketClobBatchPricesHistoryRequestSchema,
+  PolymarketClobBuilderTradesQuerySchema,
+  PolymarketClobCancelMarketOrdersRequestSchema,
+  PolymarketClobCancelOrderRequestSchema,
+  PolymarketClobCancelOrdersRequestSchema,
+  PolymarketClobDropNotificationsQuerySchema,
+  PolymarketClobHeartbeatRequestSchema,
+  PolymarketClobL1HeadersSchema,
+  PolymarketClobLiveActivityRequestSchema,
+  PolymarketClobNotificationsQuerySchema,
+  PolymarketClobOrderScoringQuerySchema,
+  PolymarketClobOrderTypeSchema,
+  PolymarketClobOrdersScoringQuerySchema,
+  PolymarketClobOrdersScoringRequestSchema,
+  PolymarketClobPlaceOrderRequestSchema,
+  PolymarketClobPostOrderRequestSchema,
+  PolymarketClobPostOrdersRequestSchema,
+  PolymarketClobPriceHistoryIntervalSchema,
+  PolymarketClobPricesBatchRequestSchema,
+  PolymarketClobPricesQuerySchema,
+  PolymarketClobRebatesCurrentQuerySchema,
+  PolymarketClobRewardPercentagesQuerySchema,
+  PolymarketClobRewardsCurrentQuerySchema,
+  PolymarketClobRewardsMarketQuerySchema,
+  PolymarketClobRewardsMultiMarketsQuerySchema,
+  PolymarketClobRewardsUserMarketsQuerySchema,
+  PolymarketClobRewardsUserQuerySchema,
+  PolymarketClobRewardsUserTotalQuerySchema,
+  PolymarketClobSideSchema,
+  PolymarketClobSignatureTypeSchema,
+  PolymarketClobSignedOrderSchema,
+  PolymarketClobTokenBatchRequestSchema,
+  PolymarketClobTokenIdsQuerySchema,
+  PolymarketClobUserOrdersQuerySchema,
+  PolymarketClobUserTradesQuerySchema,
+  PolymarketOptionsSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export declare class PolymarketError extends ApicityError {
   constructor(message: string, status: number, body?: unknown);
@@ -255,55 +295,55 @@ export interface PolymarketOptions extends ClientOptions {
 }
 
 /** The request of `POST clob.auth.apiKey`. */
-export type PostClobAuthApiKeyRequest = zod.PolymarketClobL1Headers;
+export type PostClobAuthApiKeyRequest = zod.SchemaTypes<typeof zod.PolymarketClobL1HeadersSchema>["input"];
 
 /** The request of `PUT clob.balanceAllowance`. */
-export type PutClobBalanceAllowanceRequest = zod.PolymarketClobBalanceAllowanceQuery;
+export type PutClobBalanceAllowanceRequest = zod.SchemaTypes<typeof zod.PolymarketClobBalanceAllowanceQuerySchema>["input"];
 
 /** The request of `POST clob.batchPricesHistory`. */
-export type PostClobBatchPricesHistoryRequest = zod.PolymarketClobBatchPricesHistoryRequest;
+export type PostClobBatchPricesHistoryRequest = zod.SchemaTypes<typeof zod.PolymarketClobBatchPricesHistoryRequestSchema>["input"];
 
 /** The request of `POST clob.books`. */
-export type PostClobBooksRequest = zod.PolymarketClobTokenBatchRequest;
+export type PostClobBooksRequest = zod.SchemaTypes<typeof zod.PolymarketClobTokenBatchRequestSchema>["input"];
 
 /** The request of `DELETE clob.cancelMarketOrders`. */
-export type DeleteClobCancelMarketOrdersRequest = zod.PolymarketClobCancelMarketOrdersRequest;
+export type DeleteClobCancelMarketOrdersRequest = zod.SchemaTypes<typeof zod.PolymarketClobCancelMarketOrdersRequestSchema>["input"];
 
 /** The request of `POST clob.lastTradesPrices`. */
-export type PostClobLastTradesPricesRequest = zod.PolymarketClobTokenBatchRequest;
+export type PostClobLastTradesPricesRequest = zod.SchemaTypes<typeof zod.PolymarketClobTokenBatchRequestSchema>["input"];
 
 /** The request of `POST clob.marketsLiveActivity`. */
-export type PostClobMarketsLiveActivityRequest = zod.PolymarketClobLiveActivityRequest;
+export type PostClobMarketsLiveActivityRequest = zod.SchemaTypes<typeof zod.PolymarketClobLiveActivityRequestSchema>["input"];
 
 /** The request of `POST clob.midpoints`. */
-export type PostClobMidpointsRequest = zod.PolymarketClobTokenBatchRequest;
+export type PostClobMidpointsRequest = zod.SchemaTypes<typeof zod.PolymarketClobTokenBatchRequestSchema>["input"];
 
 /** The request of `DELETE clob.order`. */
-export type DeleteClobOrderRequest = zod.PolymarketClobCancelOrderRequest;
+export type DeleteClobOrderRequest = zod.SchemaTypes<typeof zod.PolymarketClobCancelOrderRequestSchema>["input"];
 
 /** The request of `POST clob.order`. */
-export type PostClobOrderRequest = zod.PolymarketClobPostOrderRequest;
+export type PostClobOrderRequest = zod.SchemaTypes<typeof zod.PolymarketClobPostOrderRequestSchema>["input"];
 
 /** The request of `DELETE clob.orders`. */
-export type DeleteClobOrdersRequest = zod.PolymarketClobCancelOrdersRequest;
+export type DeleteClobOrdersRequest = zod.SchemaTypes<typeof zod.PolymarketClobCancelOrdersRequestSchema>["input"];
 
 /** The request of `POST clob.orders`. */
-export type PostClobOrdersRequest = zod.PolymarketClobPostOrdersRequest;
+export type PostClobOrdersRequest = zod.SchemaTypes<typeof zod.PolymarketClobPostOrdersRequestSchema>["input"];
 
 /** The request of `POST clob.ordersScoring`. */
-export type PostClobOrdersScoringRequest = zod.PolymarketClobOrdersScoringRequest;
+export type PostClobOrdersScoringRequest = zod.SchemaTypes<typeof zod.PolymarketClobOrdersScoringRequestSchema>["input"];
 
 /** The request of `POST clob.placeOrder`. */
-export type PostClobPlaceOrderRequest = zod.PolymarketClobPlaceOrderRequest;
+export type PostClobPlaceOrderRequest = zod.SchemaTypes<typeof zod.PolymarketClobPlaceOrderRequestSchema>["input"];
 
 /** The request of `POST clob.prices`. */
-export type PostClobPricesRequest = zod.PolymarketClobPricesBatchRequest;
+export type PostClobPricesRequest = zod.SchemaTypes<typeof zod.PolymarketClobPricesBatchRequestSchema>["input"];
 
 /** The request of `POST clob.spreads`. */
-export type PostClobSpreadsRequest = zod.PolymarketClobTokenBatchRequest;
+export type PostClobSpreadsRequest = zod.SchemaTypes<typeof zod.PolymarketClobTokenBatchRequestSchema>["input"];
 
 /** The request of `POST clob.v1.heartbeats`. */
-export type PostClobV1HeartbeatsRequest = zod.PolymarketClobHeartbeatRequest;
+export type PostClobV1HeartbeatsRequest = zod.SchemaTypes<typeof zod.PolymarketClobHeartbeatRequestSchema>["input"];
 
 /** The object `createPolymarket` returns: every endpoint at its path. */
 export type PolymarketProvider = {
@@ -1004,7 +1044,7 @@ export type PolymarketProvider = {
         apiKey: {
           (request: PostClobAuthApiKeyRequest, signal?: AbortSignal): Promise<PolymarketClobApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostClobAuthApiKeyRequest>;
+          readonly schema: typeof zod.PolymarketClobL1HeadersSchema;
         };
         /**
          * `POST https://clob.polymarket.com/auth/builder-api-key`
@@ -1021,7 +1061,7 @@ export type PolymarketProvider = {
       order: {
         (request: PostClobOrderRequest, signal?: AbortSignal): Promise<PolymarketClobPostOrderResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobOrderRequest>;
+        readonly schema: typeof zod.PolymarketClobPostOrderRequestSchema;
       };
       /**
        * `POST https://clob.polymarket.com/order`
@@ -1030,7 +1070,7 @@ export type PolymarketProvider = {
       placeOrder: {
         (request: PostClobPlaceOrderRequest, signal?: AbortSignal): Promise<unknown>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobPlaceOrderRequest>;
+        readonly schema: typeof zod.PolymarketClobPlaceOrderRequestSchema;
       };
       /**
        * `POST https://clob.polymarket.com/orders`
@@ -1039,7 +1079,7 @@ export type PolymarketProvider = {
       orders: {
         (request: PostClobOrdersRequest, signal?: AbortSignal): Promise<PolymarketClobPostOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobOrdersRequest>;
+        readonly schema: typeof zod.PolymarketClobPostOrdersRequestSchema;
       };
       /**
        * `POST https://clob.polymarket.com/books`
@@ -1048,7 +1088,7 @@ export type PolymarketProvider = {
       books: {
         (request: PostClobBooksRequest, signal?: AbortSignal): Promise<PolymarketClobBooksBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobBooksRequest>;
+        readonly schema: typeof zod.PolymarketClobTokenBatchRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1059,7 +1099,7 @@ export type PolymarketProvider = {
       prices: {
         (request: PostClobPricesRequest, signal?: AbortSignal): Promise<PolymarketClobPricesBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobPricesRequest>;
+        readonly schema: typeof zod.PolymarketClobPricesBatchRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1070,7 +1110,7 @@ export type PolymarketProvider = {
       midpoints: {
         (request: PostClobMidpointsRequest, signal?: AbortSignal): Promise<PolymarketClobMidpointsBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobMidpointsRequest>;
+        readonly schema: typeof zod.PolymarketClobTokenBatchRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1081,7 +1121,7 @@ export type PolymarketProvider = {
       spreads: {
         (request: PostClobSpreadsRequest, signal?: AbortSignal): Promise<PolymarketClobSpreadsBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobSpreadsRequest>;
+        readonly schema: typeof zod.PolymarketClobTokenBatchRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1092,7 +1132,7 @@ export type PolymarketProvider = {
       lastTradesPrices: {
         (request: PostClobLastTradesPricesRequest, signal?: AbortSignal): Promise<PolymarketClobLastTradesPricesBatchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobLastTradesPricesRequest>;
+        readonly schema: typeof zod.PolymarketClobTokenBatchRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1103,7 +1143,7 @@ export type PolymarketProvider = {
       batchPricesHistory: {
         (request: PostClobBatchPricesHistoryRequest, signal?: AbortSignal): Promise<PolymarketClobBatchPricesHistoryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobBatchPricesHistoryRequest>;
+        readonly schema: typeof zod.PolymarketClobBatchPricesHistoryRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1114,7 +1154,7 @@ export type PolymarketProvider = {
       marketsLiveActivity: {
         (request: PostClobMarketsLiveActivityRequest, signal?: AbortSignal): Promise<PolymarketClobLiveActivityResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobMarketsLiveActivityRequest>;
+        readonly schema: typeof zod.PolymarketClobLiveActivityRequestSchema;
       };
       /**
        * `POST https://clob.polymarket.com/heartbeats`
@@ -1131,7 +1171,7 @@ export type PolymarketProvider = {
         heartbeats: {
           (request: PostClobV1HeartbeatsRequest, signal?: AbortSignal): Promise<PolymarketClobHeartbeatV1Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostClobV1HeartbeatsRequest>;
+          readonly schema: typeof zod.PolymarketClobHeartbeatRequestSchema;
         };
       };
       /**
@@ -1141,7 +1181,7 @@ export type PolymarketProvider = {
       ordersScoring: {
         (request: PostClobOrdersScoringRequest, signal?: AbortSignal): Promise<PolymarketClobOrdersScoringResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostClobOrdersScoringRequest>;
+        readonly schema: typeof zod.PolymarketClobOrdersScoringRequestSchema;
       };
     };
   };
@@ -1154,7 +1194,7 @@ export type PolymarketProvider = {
       balanceAllowance: {
         (request: PutClobBalanceAllowanceRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PutClobBalanceAllowanceRequest>;
+        readonly schema: typeof zod.PolymarketClobBalanceAllowanceQuerySchema;
       };
     };
   };
@@ -1183,7 +1223,7 @@ export type PolymarketProvider = {
       order: {
         (request: DeleteClobOrderRequest, signal?: AbortSignal): Promise<PolymarketClobCancelOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DeleteClobOrderRequest>;
+        readonly schema: typeof zod.PolymarketClobCancelOrderRequestSchema;
       };
       /**
        * `DELETE https://clob.polymarket.com/orders`
@@ -1192,7 +1232,7 @@ export type PolymarketProvider = {
       orders: {
         (request: DeleteClobOrdersRequest, signal?: AbortSignal): Promise<PolymarketClobCancelOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DeleteClobOrdersRequest>;
+        readonly schema: typeof zod.PolymarketClobCancelOrdersRequestSchema;
       };
       /**
        * `DELETE https://clob.polymarket.com/cancel-all`
@@ -1208,7 +1248,7 @@ export type PolymarketProvider = {
       cancelMarketOrders: {
         (request: DeleteClobCancelMarketOrdersRequest, signal?: AbortSignal): Promise<PolymarketClobCancelOrdersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DeleteClobCancelMarketOrdersRequest>;
+        readonly schema: typeof zod.PolymarketClobCancelMarketOrdersRequestSchema;
       };
       /**
        * `DELETE https://clob.polymarket.com/notifications{query}`

@@ -222,9 +222,9 @@ the rules of `cost` and `har` that are no tables, and the two programs.
 
 In the JavaScript clients:
 
-- `.schema` is not a zod object. It has `parse`, `safeParse`, `shape`,
-  `options`, `element` and `unwrap()` and writes its JSON Schema, but it cannot
-  be extended or handed to zod.
+- Each `.schema` uses the generated `Schema` class. It supports Standard
+  Schema v1 and synchronous Rust validation. For the changes to composition,
+  errors and inspection, see the [schema migration guide](suite/face/schema-breaks.md).
 - Answers have the types the packages declare, under the same names. The
   events of WebSocket sessions do not: they are objects with unknown fields.
 - A missing key or a bad base URL is an error at the first call. Four packages
@@ -349,6 +349,34 @@ export report, packed consumers, runtime and README checks, Polly and the
 recordings. The test expectations live in Vitest. The npm pack, release
 and verification scripts, HAR viewer and Telegram report also stay here.
 
+### Schema types
+
+The index and the `/zod` entry export the same schema instances. Import
+`SchemaTypes` from either entry to read the input and output types. For
+example, a field with a default can be optional on input and required in
+the result of `parse` or the success branch of `safeParse`.
+
+```ts
+import {
+  BinanceAvgPriceRequestSchema as price,
+  type SchemaTypes,
+} from "@apicity/binance/zod";
+
+type Input = SchemaTypes<typeof price>["input"];
+type Output = SchemaTypes<typeof price>["output"];
+const input: Input = { symbol: "ETH" };
+const output: Output = price.parse(input);
+const result = price["~standard"].validate(input);
+```
+
+`validate` uses the same synchronous check and returns `{ value }` or
+`{ issues }`. The optional Standard Schema `types` member is for inference.
+During migration, `migrate/schema-types.mjs` reads the built package
+declarations with TypeScript and writes both types and the public `/zod`
+aliases to `spec/schema-types/`. The generator emits these as declarations
+only. This preserves distinctions that JSON Schema cannot express and
+leaves the CLI documents unchanged.
+
 ### Measuring the packed packages
 
 From the repository root, use Node 22.17.1 and run `pnpm install --frozen-lockfile`
@@ -391,8 +419,15 @@ directions of assignment. For client calls it compares arguments and
 results independently of properties like `.schema`. The declaration counts
 follow TypeScript value symbols, including targets of type-only re-exports.
 The runtime counts come from importing both sets of modules, including
-default exports. For example, Telegram's type-only schema re-exports count
-as symbols but cannot be imported as JavaScript values on either side.
+default exports. Telegram's type-only schema re-exports in the reference
+count as symbols. The generated index also provides those values at runtime.
+This increases `runtime.added` as `schema.declarations.absent` falls.
+
+The scratch report `schema-diff.tsv` compares inputs and outputs separately,
+in both directions, for each exported schema. It checks the Standard Schema
+types, the parsed value and the success data of both sync and async methods.
+The `schema.types.*.zod` counts cover the type exports of the `/zod` entries.
+The schema objects themselves still differ in the general export report.
 
 `rust:callers` runs the tests project's compiler on the packed declarations.
 See scratch `tsc.txt` for all errors and `schema-errors.txt` for the estimate

@@ -26,12 +26,21 @@ export declare class ZodError extends Error {
   issues: Issue[];
 }
 
-/**
- * The request schema of an endpoint. It reads a value as the zod schema of
- * the TypeScript package does. Outside Node, `await init()` before the first
- * `safeParse` or `parse`.
- */
-export interface RequestSchema<Request> {
+/** The valid input and parsed output of a generated schema. */
+export type SchemaTypes<S extends RequestSchema<unknown>> =
+  NonNullable<S["~standard"]["types"]>;
+
+/** A generated schema. All four parsing methods delegate to the core. */
+export interface RequestSchema<Request, Input = Request> {
+  /** Standard Schema v1. The optional types member is for inference only. */
+  readonly "~standard": {
+    readonly version: 1;
+    readonly vendor: "apicity";
+    readonly types?: { readonly input: Input; readonly output: Request };
+    readonly validate: (value: unknown) =>
+      | { value: Request; issues?: undefined }
+      | { issues: Issue[] };
+  };
   toJSONSchema(): JsonSchema;
   safeParse(value: unknown): Parsed<Request>;
   parse(value: unknown): Request;

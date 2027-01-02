@@ -50,6 +50,16 @@ export type {
   RequestSchema,
 };
 
+export {
+  XMediaUploadAppendRequestSchema,
+  XMediaUploadInitializeRequestSchema,
+  XOAuthOptionsSchema,
+  XOAuthTokenRequestSchema,
+  XOptionsSchema,
+  XTweetCreateRequestSchema,
+  XTweetLookupRequestSchema,
+  XUsersMeRequestSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export declare class XError extends ApicityError {
   constructor(message: string, status: number, body?: unknown, code?: unknown);
@@ -62,22 +72,22 @@ export interface XOptions extends ClientOptions {
 }
 
 /** The request of `POST v2.media.upload.append`. */
-export type PostV2MediaUploadAppendRequest = zod.XMediaUploadAppendRequest;
+export type PostV2MediaUploadAppendRequest = zod.SchemaTypes<typeof zod.XMediaUploadAppendRequestSchema>["input"];
 
 /** The request of `POST v2.media.upload.initialize`. */
-export type PostV2MediaUploadInitializeRequest = zod.XMediaUploadInitializeRequest;
+export type PostV2MediaUploadInitializeRequest = zod.SchemaTypes<typeof zod.XMediaUploadInitializeRequestSchema>["input"];
 
 /** The request of `GET v2.users.me`. */
-export type GetV2UsersMeRequest = zod.XUsersMeRequest;
+export type GetV2UsersMeRequest = zod.SchemaTypes<typeof zod.XUsersMeRequestSchema>["input"];
 
 /** The request of `POST v2.tweets`. */
-export type PostV2TweetsRequest = zod.XTweetCreateRequest;
+export type PostV2TweetsRequest = zod.SchemaTypes<typeof zod.XTweetCreateRequestSchema>["input"];
 
 /** The request of `GET v2.tweets`. */
-export type GetV2TweetsRequest = zod.XTweetLookupRequest;
+export type GetV2TweetsRequest = zod.SchemaTypes<typeof zod.XTweetLookupRequestSchema>["input"];
 
 /** The request of `POST createXOAuth.post.v2.oauth2.token`. */
-export type CreateXoAuthPostV2Oauth2TokenRequest = zod.XOAuthTokenRequest;
+export type CreateXoAuthPostV2Oauth2TokenRequest = zod.SchemaTypes<typeof zod.XOAuthTokenRequestSchema>["input"];
 
 /** The object `createX` returns: every endpoint at its path. */
 export type XProvider = {
@@ -92,7 +102,7 @@ export type XProvider = {
           initialize: {
             (request?: PostV2MediaUploadInitializeRequest, signal?: AbortSignal): Promise<XMediaUploadInitializeResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV2MediaUploadInitializeRequest>;
+            readonly schema: typeof zod.XMediaUploadInitializeRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -103,7 +113,7 @@ export type XProvider = {
           append: {
             (id: string, request: PostV2MediaUploadAppendRequest, signal?: AbortSignal): Promise<XMediaUploadAppendResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV2MediaUploadAppendRequest>;
+            readonly schema: typeof zod.XMediaUploadAppendRequestSchema;
           };
           /**
            * `POST https://api.x.com/2/media/upload/{id}/finalize`
@@ -121,7 +131,7 @@ export type XProvider = {
       tweets: {
         (request?: PostV2TweetsRequest, signal?: AbortSignal): Promise<XTweetCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV2TweetsRequest>;
+        readonly schema: typeof zod.XTweetCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -136,7 +146,7 @@ export type XProvider = {
       tweets: {
         (id: string, request?: GetV2TweetsRequest, signal?: AbortSignal): Promise<XTweetLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<GetV2TweetsRequest>;
+        readonly schema: typeof zod.XTweetLookupRequestSchema;
       };
       media: {
         /**
@@ -157,7 +167,7 @@ export type XProvider = {
         me: {
           (request?: GetV2UsersMeRequest, signal?: AbortSignal): Promise<XUsersMeResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV2UsersMeRequest>;
+          readonly schema: typeof zod.XUsersMeRequestSchema;
         };
       };
     };
@@ -178,7 +188,7 @@ export type XOAuthProvider = {
         token: {
           (request: CreateXoAuthPostV2Oauth2TokenRequest, signal?: AbortSignal): Promise<XOAuthTokenResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CreateXoAuthPostV2Oauth2TokenRequest>;
+          readonly schema: typeof zod.XOAuthTokenRequestSchema;
         };
       };
     };

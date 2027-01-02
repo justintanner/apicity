@@ -5,7 +5,11 @@ export {
   YouTubeChannelsListRequestSchema,
   YouTubeGetTranscriptRequestSchema,
   YouTubeGetVideoMetadataRequestSchema,
+  YouTubeLocalizationsInputSchema,
   YouTubeOptionsSchema,
+  YouTubeRecordingDetailsInputSchema,
+  YouTubeVideoSnippetInputSchema,
+  YouTubeVideoStatusInputSchema,
   YouTubeVideosInsertRequestSchema,
 } from "./zod.js";
 

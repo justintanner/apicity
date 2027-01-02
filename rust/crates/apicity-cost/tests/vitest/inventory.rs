@@ -11,6 +11,16 @@ use serde_json::Value;
 use std::collections::{BTreeSet, HashSet};
 use std::path::Path;
 
+#[test]
+fn cost_and_har_stay_independent() {
+    let cost = include_str!("../../Cargo.toml");
+    let har = include_str!("../../../apicity-har/Cargo.toml");
+    assert!(cost.contains("apicity-cost"));
+    assert!(har.contains("apicity-har"));
+    assert!(!cost.contains("apicity-har"), "cost must not depend on har");
+    assert!(!har.contains("apicity-cost"), "har must not depend on cost");
+}
+
 fn spec(path: &str) -> Value {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../spec")

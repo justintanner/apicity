@@ -1126,7 +1126,7 @@ tests/unit/check-npm-auth.test.ts	09496030f6a7ccb72bed1b46a09aa695e304ebc376d37d
 tests/unit/check-npm-trust.test.ts	58e6eb84b48fa1d9289839c987e0749f5a67df6603975e5cef11691e0fe0e7a2	42	0	0	42	0
 tests/unit/check-op.test.ts	a0b6bea277feaa721a500d3889d4e33e54fcd6bc613ee8953448e1f8bd98d9af	9	0	0	9	0
 tests/unit/check-pack-freshness.test.ts	f73c8880dd0d3b078a0bf6127dbc55ad75501d507749f12869a764e162e9ba59	28	0	0	28	0
-tests/unit/ci-rust-workspace.test.ts	ffb9f2ecfe09f7855551c9ca8c860cce0a0c3fe97aadf03bb06446cd5ceab735	9	0	0	9	0
+tests/unit/ci-rust-workspace.test.ts	627a141b7e83c795426c5fcb5d429759ae517263be4123fd326648f98f77b4ea	9	0	0	9	0
 tests/unit/ci-workflow-concurrency.test.ts	b59d0dbe36cc089401be6ee4f31bc6f9f294441c6bade039012d0d65f8904841	4	0	0	4	0
 tests/unit/cli-argument-binding.test.ts	790f5a1d2bac70557b50a44f2ed7ae4a3bc3fc618efc66fb74d6ae8b7f86f965	49	0	0	0	49
 tests/unit/cli-call-shapes.test.ts	11eef2de4fa65dc0220a87f5dd24b29d76749fc70b78823a5a79b9081956c6fb	23	0	0	0	23
@@ -1455,10 +1455,10 @@ tests/unit/fal-minimax-music-v2p5.test.ts	b0b806d754deab436c021be0b6801911a14b85
 tests/unit/fal-mirelo-ai-sfx2-0-text-to-audio.test.ts	ab17bf5d71ad63c0441e3a67f8e7da4eeb66d1c2b9df5b14a1571368bb0c44a1	25	24	0	0	1
 tests/unit/fal-mirelo-ai-sfx2-0-video-to-audio.test.ts	e7e26acdc1113038e50e6f4a0af1ed5c3a47e4dd8535286886ea94a5806dc24b	28	27	0	0	1
 tests/unit/fal-mirelo-ai-sfx2-0-video-to-video.test.ts	92e873dd0048c84dc126ee7cbabeee52ff4b2fcf6a42770d1ced028d4942dd51	25	23	0	1	1
-tests/unit/fal-mureka-api-generate-instrumental.test.ts	60cb72d493b48bc8bdd851b4075d374cf14751b857b0d7b60bd1c5148c6acf4a	6	4	0	0	2
+tests/unit/fal-mureka-api-generate-instrumental.test.ts	60cb72d493b48bc8bdd851b4075d374cf14751b857b0d7b60bd1c5148c6acf4a	6	4	0	1	1
 tests/unit/fal-mureka-api-generate-lyrics.test.ts	d9babe01e8e2d5aead967bc8ce1c98d50627d9872d5805b29a8b5be868b1c974	7	7	0	0	0
 tests/unit/fal-mureka-api-generate-podcast.test.ts	328c25b68d3a3dd671b494e2370a0bb561b90936c89d5e17ecf762bbff52f6e7	5	5	0	0	0
-tests/unit/fal-mureka-api-generate-song.test.ts	93dc79d5f741f86ee4eae3bace79e8c6da1acdc902b59f474ee7ef9b7ccf1b90	12	10	0	0	2
+tests/unit/fal-mureka-api-generate-song.test.ts	93dc79d5f741f86ee4eae3bace79e8c6da1acdc902b59f474ee7ef9b7ccf1b90	12	10	0	1	1
 tests/unit/fal-mureka-v9p6-generate-instrumental.test.ts	e78f54a5153f742f27309204ca19fcfca8db3698e3026dfb6a17ad1bd0d83888	8	6	0	0	2
 tests/unit/fal-mureka-v9p6-generate-song.test.ts	dbab98f677b5e74edc285cf0141f011820bd44205c8b45e7385eadac9c04955c	9	7	0	0	2
 tests/unit/fal-nvidia-cosmos-3-super-image-to-video.test.ts	21a2fdae587ee6d32cd57e74222dde3d39a44a38856a41576ef5abcf78662d1c	16	14	0	1	1

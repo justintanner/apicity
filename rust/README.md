@@ -107,7 +107,8 @@ CI checks every branch push, including drafts. The endpoint report needs
 the push event. Open a draft early to get Rust checks. A topic branch
 without a PR gets CI alone.
 
-The Rust workflow checks pull requests that touch `rust/` or its workflow.
+The Rust workflow checks pull requests that touch `rust/`, its workflow
+or the shared inventory helper `.github/scripts/test-shards.mjs`.
 GitHub tests the whole PR diff against the path filter, so a later push
 that only changes other files still gets Rust checks. The PR run builds
 the merge with main. At delivery its tree matches the tested head because
@@ -123,13 +124,52 @@ targets and `apicity-test`. Cargo also builds the two command lines for their
 integration tests. Since PR #1331 no job tests `panic=abort` on Windows.
 Any job that ships a Windows program must build and test that profile.
 
-The three Cargo jobs restore the registry and compiled dependencies by
+The Linux, Node-free and Windows builds restore the registry and compiled dependencies by
 runner image and architecture, Rust version, release flags, lockfile,
 workspace manifest and WebAssembly build script. Only a successful push
 job on main can save a miss. It first removes workspace outputs for both
 targets so the next run always builds the checked-out sources. Other refs
 only restore. GitHub also scopes caches by ref, so main cannot read a
 branch or pull request cache. Publishing uses no cache.
+
+CI always builds and checks the TypeScript packages. It runs lint,
+type checks and drift checks alongside three Vitest replay shards.
+`inventory` rejects missing or duplicate files and prints a digest of
+every file, test position and name, including skipped and repeated names.
+The endpoint report waits for both paths.
+
+A TypeScript-only change waits for CI. A change to Rust sources also
+waits for Rust. For hand-written Rust, the jobs use the TypeScript packages
+and fixtures from the last follow. If the PR changes the spec, bindings
+or migration tools, they build the PR's TypeScript instead and
+`rust-parity` also checks spec drift. The `rust` job can rebuild and
+check the bindings in parallel with that check.
+
+Three groups of four runners share the work on Linux.
+
+- `rust-capture` records calls on the generated bindings. It retries failed
+  cases with the missing exports available from the packages. `rust-suite`
+  rejoins whole files in path order, assigns shared calls to the first
+  file to use them and checks every compressed byte against the capture.
+  A stale index fails the job and leaves the computed index in the
+  `stale-capture-replacement` artifact for one day. Regenerate the ledger
+  after refreshing the index.
+- `rust-packed` tests installed packages twice, with and without access
+  to source. `rust-suite` checks both file inventories and all gap counts
+  together with the package, public API and caller results from
+  `rust-parity`. The latter also checks the runtimes and browser bundles.
+- `rust-oracle` runs the two actual TypeScript command lines against
+  the stored answers with `APICITY_ORACLE=node` and only loopback. It
+  partitions Cargo's current list by exact test name. Live comparison catches
+  stale answers that replay from the committed files alone cannot detect.
+  The shards can restore the Node-free dependency cache and never save.
+
+In run 53258265930 the last TypeScript shard finished after 336 s. The
+capture and packed checks including the join took 607 s from the push.
+The single run and all three sharded inventories had the same 18,184
+test names. The JavaScript capture matched all 232,196 calls byte for
+byte. Checking the CLI answers took 852 s on one runner (53263133895)
+and 424 s on four (53265056757), with the same 260 tests.
 
 ### Node-free run and the ledger
 
@@ -149,6 +189,15 @@ recordings, and the captured Vitest suite (`apicity-test suite`). The command
 line and pay-gate differential tests read their committed TypeScript answers
 from `rust/spec/oracle` and start no Node unless `APICITY_ORACLE=node` or
 `APICITY_ORACLE=write` is set.
+
+A case must be able to fail. The tests refuse an answer that says "no endpoint
+at", because the command never ran, and one that says "fetch failed" without
+showing the address, because a wrong one would pass. Many endpoints go to a host
+of their own whatever `--base-url` says. Such a case needs `--verbose`, which
+prints the method and the address, or `APICITY_HAR_CAPTURE=all`, which records
+the headers and the body too; the sweeps over every endpoint add the second
+themselves. A case that is about the refusal goes into the short list in
+`crates/apicity-cli/tests/common/blank.rs`, with its reason.
 
 For a warm edit to one crate, run `bash rust/suite/pure.sh -p apicity-cost`
 from the repository root with the same prerequisites. Substitute the Cargo

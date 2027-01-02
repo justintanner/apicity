@@ -163,18 +163,32 @@ async function captureFile(work, file, cases, fallback, dict) {
   return { file, sha256: sha, area: area(file), tests, runs };
 }
 
-export async function render({ work, strict, fallback, out, check }) {
+export async function render({
+  work,
+  strict,
+  fallback,
+  out,
+  check,
+  shard,
+  join,
+  onDrift,
+}) {
+  // Only CI splits the capture. A normal follow still reads the original inputs.
+  const parts = shard || join ? await import("./capture-parts.mjs") : null;
+  const { files, capture } = join
+    ? parts.readParts(join)
+    : {
+        files: [...strict.keys()].sort(),
+        capture: (file, dict) =>
+          captureFile(work, file, strict.get(file), fallback.get(file), dict),
+      };
+  if (shard) return parts.writePart(out, files, capture);
+
   const dict = dictionary(work);
   const totals = {};
   let calls = 0;
-  for (const file of [...strict.keys()].sort()) {
-    const row = await captureFile(
-      work,
-      file,
-      strict.get(file),
-      fallback.get(file),
-      dict
-    );
+  for (const file of files) {
+    const row = await capture(file, dict);
     for (const test of row.tests) {
       totals[test.result] = (totals[test.result] ?? 0) + 1;
     }
@@ -184,7 +198,7 @@ export async function render({ work, strict, fallback, out, check }) {
   if (!calls) throw new Error("No calls captured");
   const outputs = dict.finish();
   const bytes = [...outputs.values()].reduce((sum, buf) => sum + buf.length, 0);
-  console.log(`${strict.size} files, ${calls} calls, ${bytes} bytes`, totals);
+  console.log(`${files.length} files, ${calls} calls, ${bytes} bytes`, totals);
   if (bytes > 40_000_000) throw new Error("Capture exceeds 40 MB");
   const existing = fs.existsSync(out) ? fs.readdirSync(out) : [];
   const stale = existing.filter(
@@ -198,7 +212,11 @@ export async function render({ work, strict, fallback, out, check }) {
       )
         stale.push(name);
     }
-    if (stale.length) throw new Error(`Capture differs: ${stale.join(", ")}`);
+    if (stale.length) {
+      if (onDrift && stale.includes("index.jsonl.gz"))
+        fs.writeFileSync(onDrift, outputs.get("index.jsonl.gz"));
+      throw new Error(`Capture differs: ${stale.join(", ")}`);
+    }
     return;
   }
   fs.mkdirSync(out, { recursive: true });

@@ -9,10 +9,12 @@ on:
     paths:
       - "rust/**"
       - ".github/workflows/rust.yml"
+      - ".github/scripts/test-shards.mjs"
   pull_request:
     paths:
       - "rust/**"
       - ".github/workflows/rust.yml"
+      - ".github/scripts/test-shards.mjs"
   workflow_dispatch:
 
 concurrency:
@@ -69,24 +71,23 @@ jobs:
             git restore --source="$oracle" --worktree -- . ':(exclude)rust' ':(exclude).github'
             echo "follow=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: pnpm/action-setup@v6
+      - &pnpm
+        uses: pnpm/action-setup@v6
         with:
           run_install: false
-      - uses: actions/setup-node@v7
+      - &node
+        uses: actions/setup-node@v7
         with:
           # The spec includes Unicode ranges from this version of Node.
           node-version: "22.17.1"
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
-      - name: Build the TypeScript packages used as the oracle
+      - &build_ts
+        name: Build the TypeScript packages used as the oracle
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
-
-      - name: Regenerate the spec and reject drift
-        if: steps.oracle.outputs.follow == 'true'
-        run: node rust/migrate/all.mjs --check
 
       - &image
         name: Identify the runner image
@@ -156,7 +157,7 @@ jobs:
   rust-pure:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
-    env:
+    env: &test_profile
       RUSTUP_TOOLCHAIN: "1.100.1"
       CARGO_BUILD_JOBS: "3"
       # Avoid fat LTO on every test binary on the shared runner.
@@ -223,35 +224,105 @@ jobs:
       - *clean
       - *save
 
+  # These runs differ in instrumentation, export fallback and whether
+  # source is available. Keep all three and split each one by Vitest file.
   rust-capture:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    strategy: &shards
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - *checkout
       - *oracle
-      - uses: pnpm/action-setup@v6
-        with:
-          run_install: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22.17.1"
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Build the TypeScript packages used as the oracle
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm run build
-
-      - name: Verify the captured Vitest suite with only loopback
+      - *pnpm
+      - *node
+      - *build_ts
+      - name: Capture one Vitest shard with only loopback
         shell: bash
         run: |
-          # Only namespace setup needs privilege. Run capture --check as the runner.
           sudo unshare --net bash -euc '
             ip link set lo up
             exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
           ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 \
-            node rust/suite/capture.mjs --check
+            node rust/suite/capture.mjs --shard ${{ matrix.shard }}/4 --out rust/target/part
+      - uses: actions/upload-artifact@v7
+        with:
+          name: capture-${{ matrix.shard }}
+          path: rust/target/part/
+          retention-days: 1
+          if-no-files-found: error
+
+  rust-packed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy: *shards
+    steps:
+      - *checkout
+      - *oracle
+      - *pnpm
+      - *node
+      - *build_ts
+      - name: Run both packed modes on the same files with only loopback
+        shell: bash
+        run: |
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 bash -euc '
+            node --max-old-space-size=8192 rust/suite/pack.mjs
+            node --max-old-space-size=8192 rust/suite/packed.mjs --shard "$1"
+            node --max-old-space-size=8192 rust/suite/packed.mjs --without-source --shard "$1"
+          ' -- ${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packed-${{ matrix.shard }}
+          path: |
+            rust/target/parity/with-source.json
+            rust/target/parity/without-source.json
+          retention-days: 1
+          if-no-files-found: error
+
+  # The Node-free tests read the committed answers. Compare them to the
+  # actual TypeScript programs too, using the same oracle as the other jobs.
+  rust-oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env: *test_profile
+    strategy: *shards
+    steps:
+      - *checkout
+      - *oracle
+      - *pnpm
+      - *node
+      - name: Build the TypeScript command lines
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r --filter "./packages/**" run build
+      # Share the dependency cache that rust-pure populates on main.
+      - *image
+      - *restore
+      - name: Build both CLI test binaries
+        working-directory: rust
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          cargo fetch --locked
+          cargo test --release --locked --offline -p apicity-cli -p apicity-paygate --no-run --timings
+      - name: Compare TypeScript CLI and pay-gate answers to the stored oracle
+        working-directory: rust
+        run: |
+          toolchain_bin="$(rustc +"$RUSTUP_TOOLCHAIN" --print sysroot)/bin"
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$toolchain_bin:$PATH" LANG=C.UTF-8 \
+            "CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS" \
+            "CARGO_PROFILE_RELEASE_LTO=$CARGO_PROFILE_RELEASE_LTO" \
+            "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$CARGO_PROFILE_RELEASE_CODEGEN_UNITS" \
+            "CARGO_PROFILE_RELEASE_PANIC=$CARGO_PROFILE_RELEASE_PANIC" \
+            APICITY_ORACLE=node bash suite/oracle.sh ${{ matrix.shard }} 4
+          git diff --exit-code -- spec/oracle
 
   rust-parity:
     runs-on: ubuntu-24.04
@@ -259,29 +330,33 @@ jobs:
     steps:
       - *checkout
       - *oracle
-      - uses: pnpm/action-setup@v6
-        with:
-          run_install: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22.17.1"
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+      - *pnpm
+      - *node
+      - *build_ts
 
-      - name: Build the TypeScript packages used as the oracle
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm run build
+      # The spec check needs this TypeScript build and the committed spec.
+      # Run it alongside the native and WebAssembly builds in the rust job.
+      - name: Regenerate the spec and reject drift
+        if: steps.oracle.outputs.follow == 'true'
+        run: node rust/migrate/all.mjs --check
 
-      - name: Check packed client parity with only loopback
+      - name: Check the package surface and callers with only loopback
         shell: bash
         run: |
-          # Only namespace setup needs privilege. Run parity --check as the runner.
           sudo unshare --net bash -euc '
             ip link set lo up
             exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
           ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 \
-            node rust/suite/parity.mjs --check
+            node rust/suite/parity.mjs --check --prepare
+      - uses: actions/upload-artifact@v7
+        with:
+          name: metadata
+          path: |
+            rust/target/parity/pack.json
+            rust/target/parity/face.json
+            rust/target/parity/callers.json
+          retention-days: 1
+          if-no-files-found: error
 
       - name: Check generated packages on five runtimes
         run: time pnpm run check:runtimes -- --generated
@@ -299,6 +374,45 @@ jobs:
             exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
           ' -- env -i "HOME=$HOME" "PATH=$PATH" "GITHUB_ACTIONS=$GITHUB_ACTIONS" LANG=C.UTF-8 \
             node rust/suite/browser.mjs
+
+  rust-suite:
+    runs-on: ubuntu-24.04
+    needs: [rust-capture, rust-packed, rust-parity]
+    steps:
+      - *checkout
+      - *oracle
+      - *pnpm
+      - *node
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: metadata
+          path: rust/target/parity
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: packed-*
+          path: rust/target/packed
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: capture-*
+          path: rust/target/capture
+      - name: Verify the full capture and parity baselines with only loopback
+        shell: bash
+        run: |
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 bash -euc '
+            node --test rust/suite/shards.test.mjs
+            node rust/suite/capture.mjs --check --join rust/target/capture --on-drift rust/target/index.jsonl.gz
+            node rust/suite/parity.mjs --check --join rust/target/packed
+          '
+      - uses: actions/upload-artifact@v7
+        if: failure() && hashFiles('rust/target/index.jsonl.gz') != ''
+        with:
+          name: stale-capture-replacement
+          path: rust/target/index.jsonl.gz
+          retention-days: 1
 
   rust-windows:
     runs-on: windows-2025

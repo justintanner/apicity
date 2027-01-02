@@ -19,8 +19,11 @@ serde_json.workspace = true
 indexmap.workspace = true
 
 [dev-dependencies]
-# The generated client, for the ported middleware tests of the packages.
+# The client it generates, for the tests that were the packages' own, and what
+# leads its requests to a server on localhost.
 apicity = { path = "../../bindings/rust/apicity" }
+apicity-transport.workspace = true
+ureq.workspace = true
 
 [lints]
 workspace = true

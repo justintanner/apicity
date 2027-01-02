@@ -1,0 +1,87 @@
+name: Measure ac-ib9svu har oracle
+
+on:
+  push:
+    branches:
+      - work/ac-ib9svu-measure
+
+permissions:
+  contents: read
+
+jobs:
+  har-oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      CARGO_BUILD_JOBS: "3"
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_PROFILE_RELEASE_PANIC: "unwind"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Build the TypeScript command lines
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r --filter "./packages/**" run build
+      - name: Identify the runner image
+        id: image
+        shell: bash
+        run: echo "name=${ImageOS:?}-${ImageVersion:?}" >> "$GITHUB_OUTPUT"
+      - name: Restore Cargo registry and compiled dependencies
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            rust/target/release
+            rust/target/wasm32-unknown-unknown/release
+          key: cargo-v1-${{ steps.image.outputs.name }}-${{ runner.arch }}-${{ env.RUSTUP_TOOLCHAIN }}-release-${{ env.CARGO_PROFILE_RELEASE_LTO }}-${{ env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS }}-${{ env.CARGO_PROFILE_RELEASE_PANIC }}-${{ hashFiles('rust/Cargo.lock', 'rust/Cargo.toml', 'rust/migrate/wasm.mjs') }}
+          restore-keys: |
+            cargo-v1-${{ steps.image.outputs.name }}-${{ runner.arch }}-${{ env.RUSTUP_TOOLCHAIN }}-release-${{ env.CARGO_PROFILE_RELEASE_LTO }}-${{ env.CARGO_PROFILE_RELEASE_CODEGEN_UNITS }}-${{ env.CARGO_PROFILE_RELEASE_PANIC }}-
+      - name: Build apicity-cli test binary
+        working-directory: rust
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          cargo fetch --locked
+          cargo test --release --locked --offline -p apicity-cli --test cli --no-run
+      - name: Rewrite and verify har oracle answers in loopback jail
+        working-directory: rust
+        run: |
+          toolchain_bin="$(rustc +"$RUSTUP_TOOLCHAIN" --print sysroot)/bin"
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$toolchain_bin:$PATH" LANG=C.UTF-8 \
+            "CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS" \
+            "CARGO_PROFILE_RELEASE_LTO=$CARGO_PROFILE_RELEASE_LTO" \
+            "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$CARGO_PROFILE_RELEASE_CODEGEN_UNITS" \
+            "CARGO_PROFILE_RELEASE_PANIC=$CARGO_PROFILE_RELEASE_PANIC" \
+            bash -euc '
+              APICITY_ORACLE=write cargo test --release --locked --offline -p apicity-cli --test cli
+              git status --short -- spec/oracle
+              before=$(sha256sum spec/oracle/har.jsonl.gz)
+              echo "written: $before"
+              APICITY_ORACLE=node cargo test --release --locked --offline -p apicity-cli --test cli -- har::
+              after=$(sha256sum spec/oracle/har.jsonl.gz)
+              test "$before" = "$after"
+              cargo test --release --locked --offline -p apicity-cli --test cli -- answers::
+              cargo test --release --locked --offline -p apicity-cli --test cli -- har::
+            '
+      - uses: actions/upload-artifact@v7
+        with:
+          name: har-oracle
+          path: rust/spec/oracle/har.jsonl.gz
+          retention-days: 1
+          if-no-files-found: error

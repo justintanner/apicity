@@ -23,14 +23,15 @@ jobs:
   test:
     # Pin as of 2026-10-19 to prevent ubuntu-latest image migrations.
     runs-on: ubuntu-24.04
-    env:
+    env: &test_env
       # Defense-in-depth: lint and tests run against source, never dist, so they
       # must not trigger a build. The prelint / pretest:run hooks that used to
       # rebuild everything were removed; this keeps it that way if a pre/post
       # hook is ever reintroduced.
       npm_config_enable_pre_post_scripts: "false"
     steps:
-      - name: Checkout repository
+      - &checkout
+        name: Checkout repository
         uses: actions/checkout@v7
 
       # The release-notes regression test renders v0.8.3..v0.8.4 from real
@@ -45,7 +46,8 @@ jobs:
       # genuinely connected (`git merge-base --is-ancestor` succeeds). Depth 5
       # prints the right 5 commits only because the two tags truncate into
       # disjoint graphs — correct by coincidence, not by ancestry.
-      - name: Fetch release-notes regression tags
+      - &tags
+        name: Fetch release-notes regression tags
         run: |
           git fetch --no-tags --depth=6 origin \
             +refs/tags/v0.8.3:refs/tags/v0.8.3 \
@@ -56,26 +58,30 @@ jobs:
 
       # CI replays cassettes only. Re-recording is a deliberate, local-only act
       # behind `pnpm run dev:record` / `dev:rerecord`; never let it run in CI.
-      - name: Guard against cassette re-recording
+      - &replay_guard
+        name: Guard against cassette re-recording
         run: |
           if [ "${POLLY_MODE:-replay}" != "replay" ]; then
             echo "::error::POLLY_MODE=$POLLY_MODE in CI — cassette re-recording is forbidden; CI must replay only."
             exit 1
           fi
 
-      - name: Setup pnpm
+      - &pnpm
+        name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
           run_install: false
 
-      - name: Setup Node.js
+      - &node
+        name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
-      - name: Install dependencies
+      - &install
+        name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Audit dependencies
@@ -111,10 +117,12 @@ jobs:
       - name: Type-check README code blocks
         run: pnpm run check:readme-types
 
-      - name: Build packages
+      - &build
+        name: Build packages
         run: pnpm run build
 
-      - name: Verify provider artifacts
+      - &verify
+        name: Verify provider artifacts
         run: |
           test -f packages/provider/kimicoding/dist/src/index.js
           test -f packages/provider/kimicoding/dist/src/index.d.ts
@@ -162,12 +170,58 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+  # Start the replays alongside the drift, lint and type checks. Each
+  # runner needs its own staged CLI, release tags and recording guard.
+  replay:
+    runs-on: ubuntu-24.04
+    env: *test_env
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - *checkout
+      - *tags
+      - *replay_guard
+      - *pnpm
+      - *node
+      - *install
+      - *build
+      - *verify
       - name: Integration tests (replay)
-        run: pnpm run test:run
+        run: >-
+          pnpm run test:run --shard=${{ matrix.shard }}/3
+          --reporter=default --reporter=./.github/scripts/test-names.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: replay-${{ matrix.shard }}
+          path: test-names.json
+          retention-days: 1
+          if-no-files-found: error
+
+  inventory:
+    runs-on: ubuntu-24.04
+    needs: replay
+    steps:
+      - *checkout
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: replay-*
+          path: reports
+      - name: Verify the complete TypeScript replay inventory
+        run: |
+          node --input-type=module - <<'JS'
+          import { inventory, join } from "./.github/scripts/test-shards.mjs";
+          inventory(join("reports", "test-names.json"));
+          JS
 
   endpoint-telegram:
     if: github.event_name == 'push'
-    needs: test
+    needs: [test, inventory]
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository

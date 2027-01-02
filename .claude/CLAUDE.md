@@ -48,10 +48,12 @@ release build without LTO, 0.9 for WebAssembly and under a second for code
 generation. Hand-written fixes took about 12 minutes and PR CI took 24.
 Allow extra time for the capture, oracle, ledger, and reproducibility checks.
 
-A PR that changes `rust/` or `.github/workflows/rust.yml` must pass all five
-Rust workflow jobs (`rust`, `rust-pure`, `rust-capture`, `rust-parity`, and
-`rust-windows`). Once Rust lands on `main`, Rust PRs target `main` and go
-through the normal merge gate.
+Open a draft early. PRs changing `rust/`, `.github/workflows/rust.yml`
+or `.github/scripts/test-shards.mjs` must pass all Rust jobs and shards
+(`rust`, `rust-pure`, `rust-capture`, `rust-packed`, `rust-parity`,
+`rust-suite`, `rust-oracle` and `rust-windows`). The oracle shards check
+the stored answers against both TypeScript command lines. Target `main`
+and use the normal merge gate.
 
 ## apicity CLI
 
@@ -480,7 +482,7 @@ API keys are resolved at runtime via the [1Password CLI](https://developer.1pass
 
 ### CI
 
-GitHub Actions (`ci.yml`) runs two jobs on every branch push. **test** guards against cassette re-recording, installs dependencies, audits, type-checks README code blocks, builds, verifies artifacts, checks packed providers and supported runtimes, lints and runs integration tests via Polly.js replay. **endpoint-telegram** sends one Telegram message per changed recording. The harness viewer is local only.
+GitHub Actions (`ci.yml`) checks every branch push. **test** guards against cassette re-recording, installs dependencies, audits, type-checks README code blocks, builds, verifies artifacts, checks packed providers and supported runtimes, type-checks the tests and lints. Three **replay** shards run the full Vitest suite alongside it. **inventory** verifies their file lists. **endpoint-telegram** waits for both test and inventory before sending one Telegram message per changed recording. The harness viewer is local only.
 
 **Audit exceptions.** `pnpm run audit` reads `scripts/audit-exceptions.json`.
 An entry lets one advisory (a GHSA id on one package) through the gate until
@@ -647,10 +649,11 @@ stay in sync. `pnpm run lint` includes `gen:shared:check` and fails on drift.
   and imported by a node16 consumer with `skipLibCheck: false`) + the
   supported-runtimes check (`check:runtimes`: the packed packages on the oldest
   Node each `engines` allows, Bun, Deno and `workerd`; known gaps in
-  `docs/runtimes.md`) + the tests-project typecheck (`typecheck:tests`) + lint +
-  integration tests via Polly.js replay. Equivalent to `ci:local` plus
-  `check:runtimes`, which stays out of `ci:local` because it downloads the
-  runtimes.
+  `docs/runtimes.md`) + the tests-project typecheck (`typecheck:tests`) + lint.
+- **replay** and **inventory** (every branch push) run Polly.js replay
+  across three Vitest shards and reject missing or duplicate files.
+  Together with **test** this covers `ci:local` plus `check:runtimes`,
+  which stays out of `ci:local` because it downloads the runtimes.
 - **endpoint-telegram** (every push, any branch) — diffs recordings since the previous push
   and sends one Telegram message per changed recording (full headers, payloads,
   response, inline media). Skips cleanly when nothing changed, and leaves out a

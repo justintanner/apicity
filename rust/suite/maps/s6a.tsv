@@ -56,6 +56,14 @@ tests/unit/cli-call-shapes.test.ts	call-shape rules > treats a factory-substitut
 tests/unit/cli-call-shapes.test.ts	parameter rules > keeps every SDK-gated row on the request-object convention	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_call_shapes_spec_invariants
 tests/unit/cli-call-shapes.test.ts	parameter rules > pins the rows that declare an argument	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_call_shapes_spec_invariants
 tests/unit/cli-catalog-resolution.test.ts	catalog resolution > exposes a runtime .schema on every POST, PUT, and PATCH row except the body-less set	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_catalog_write_endpoints_have_schemas
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/src/catalog.rs::every_catalog_row_reaches_its_own_address_and_method
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/tests/cli/answers.rs::every_stored_answer_proves_something
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_with_every_parameter_does_the_same
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_websocket_endpoint_is_refused_the_same
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/tests/cli/uploads.rs::a_file_is_sent_the_same
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/tests/cli/uploads.rs::skill_files_are_sent_the_same
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_grammar_websocket_refusal_and_sibling_post
+tests/unit/cli-catalog-resolution.test.ts	catalog resolution > resolves every endpoint-docs.tsv row, or names the reason	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::google_veo_predict_and_saves_mp4
 tests/unit/cli-catalog-resolution.test.ts	catalog resolution > shows a JSON Schema in apicity describe for all six newly-schematized write endpoints	rust/crates/apicity-cli/tests/cli/discovery.rs::describe_is_the_same_for_every_endpoint_as_json
 tests/unit/cli-catalog-resolution.test.ts	paid-gate invariants through the resolver (no network) > lets every unlisted Suno row reach the transport with the gate armed	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_catalog_resolution_sdk_and_suno_paygate
 tests/unit/cli-catalog-resolution.test.ts	paid-gate invariants through the resolver (no network) > marks exactly the registry rows sdk-gated and every paid row gated in the CLI catalog	rust/crates/apicity-cli/tests/cli/discovery.rs::commands_lists_the_same_catalog_in_every_form
@@ -283,6 +291,10 @@ tests/unit/cli-output-downloads.test.ts	an upload ticket > comes back from fal s
 tests/unit/cli-output-downloads.test.ts	an upload ticket > comes back from fal storage.upload.initiate with neither URL fetched	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_output_downloads_upload_tickets_and_pages
 tests/unit/cli-output-downloads.test.ts	an upload ticket > comes back from fal storage.upload.initiateMultipart with neither URL fetched	rust/crates/apicity-cli/src/output.rs::the_walk_finds_links_lists_and_inline_media
 tests/unit/cli-output-downloads.test.ts	an upload ticket > comes back from fal storage.upload.initiateMultipart with neither URL fetched	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_output_downloads_upload_tickets_and_pages
+tests/unit/cli-output-downloads.test.ts	inline base64 and GCS media outputs (Veo) > downloads a gcsUri via the GCS JSON media API with optional bearer auth	rust/crates/apicity-cli/src/output.rs::a_gcs_object_is_fetched_with_the_token_and_saved
+tests/unit/cli-output-downloads.test.ts	inline base64 and GCS media outputs (Veo) > downloads a gcsUri via the GCS JSON media API with optional bearer auth	rust/crates/apicity-cli/src/output.rs::a_gcs_uri_becomes_a_json_api_url
+tests/unit/cli-output-downloads.test.ts	inline base64 and GCS media outputs (Veo) > downloads a gcsUri via the GCS JSON media API with optional bearer auth	rust/crates/apicity-cli/src/persist.rs::only_google_is_sent_its_token
+tests/unit/cli-output-downloads.test.ts	inline base64 and GCS media outputs (Veo) > downloads a gcsUri via the GCS JSON media API with optional bearer auth	rust/crates/apicity-cli/tests/cli/media.rs::inline_media_is_saved_the_same
 tests/unit/cli-output-downloads.test.ts	inline base64 and GCS media outputs (Veo) > records gcsUri_savedTo error without throwing when GCS download fails	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_output_downloads_inline_media
 tests/unit/cli-output-downloads.test.ts	several downloads from one result > keep one file per URL when they finish in the same millisecond	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_output_downloads_lists_and_result_json
 tests/unit/cli-output.test.ts	apicity help exit-codes > names every code the CLI can raise	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::cli_output_help_exit_codes_matches_readme
@@ -335,17 +347,26 @@ tests/unit/ids-in-addresses.test.ts	an id in an address > refuses a .. order id 
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: a directory in fal's serverless files	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::ids_in_addresses_dot_segments_and_fal_dir
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: agnes	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: alibaba	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: anthropic	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: anthropic	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::ids_in_addresses_unreached_endpoints
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: b2	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: bach	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: binance	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: dolthub	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: dropbox	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: elevenlabs	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: elevenlabs	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::ids_in_addresses_unreached_endpoints
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: endless	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: fal	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: fal	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::fal_upload_local_keeps_target_path_in_place
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: firecrawl	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: fireworks	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: flow2api	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: free-media-upload	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: google	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: google	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::ids_in_addresses_unreached_endpoints
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: googleflow	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: kie	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: kimicoding	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: machgen	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: meta	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
@@ -354,7 +375,13 @@ tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: om
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: openai	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: openf1	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: openligadb	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: polymarket	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: polymarket	rust/crates/apicity-cli/tests/cli/vitest_discovery.rs::ids_in_addresses_unreached_endpoints
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: quo	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: s3	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: s3	rust/crates/apicity-core/src/drivers/s3/express.rs::a_name_without_a_zone_is_refused_before_any_request
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: s3	rust/crates/apicity-core/src/drivers/s3/lambda.rs::a_route_that_is_no_part_of_a_host_is_refused
+tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: simplefunctions	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: telegram	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: thesportsdb	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same
 tests/unit/ids-in-addresses.test.ts	an id in an address > stays in its place: tiktok-creative-center	rust/crates/apicity-cli/tests/cli/every_endpoint.rs::every_endpoint_keeps_each_id_in_its_place_the_same

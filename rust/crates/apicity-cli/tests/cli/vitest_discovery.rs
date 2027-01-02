@@ -16,12 +16,15 @@ use std::path::Path;
 use std::sync::Arc;
 
 use crate::common;
-use common::calls::{to_server, with_media, Call, NamedResponder};
+use common::calls::{run_call, to_server, with_media, Call, NamedResponder};
 use common::oracle::Oracle;
-use common::server::{Answer, Pace, Seen};
+use common::server::{Answer, Pace, Seen, Server};
+use common::sweep::Swept;
 use common::tokens::{grant, grant_payload, now_seconds, SECRET};
-use common::vectors::with_credentials;
-use common::{case, line, repo_root, run, run_in, Case, Cli, Sandbox};
+use common::vectors::{
+    calls_named, first_of_each_provider, loose_headers, ordinary_answer, with_credentials,
+};
+use common::{both_forms, case, line, repo_root, run, run_in, Case, Cli, Sandbox};
 use serde_json::Value;
 
 static ORACLE: Oracle = Oracle::new(module_path!());
@@ -596,36 +599,65 @@ fn cli_catalog_resolution_sdk_and_suno_paygate() {
         .file("work/secret.txt", SECRET),
     );
 
-    // Unlisted cli-gated Suno row accepts a provider grant, whereas an sdk-gated
-    // Suno row refuses the same grant.
+    // Every unlisted cli-gated Suno row accepts a provider grant and reaches the
+    // server, whereas an sdk-gated Suno row refuses the same grant.
     let now = now_seconds();
     let token = grant(&grant_payload("kie", now));
-    for (dot_path, data) in [
-        (
-            "api.v1.generate.addInstrumental",
-            r#"{"uploadUrl":"https://example.com/a.mp3","title":"t"}"#,
-        ),
-        ("api.v1.generate", r#"{"prompt":"p"}"#),
-    ] {
-        cases.push(
-            with_credentials(
-                to_server(case(&[
-                    "kie",
-                    dot_path,
-                    "--method",
-                    "POST",
-                    "--data",
-                    data,
-                    "--paygate-secret-file",
-                    "secret.txt",
-                ])),
-                "kie",
-            )
-            .file("work/secret.txt", SECRET)
-            .file("home/.config/apicity/paygate-grants/kie.grant", &token)
-            .bind("{grant:kie}", &token),
-        );
+    let suno_cli_gated: BTreeSet<&str> = [
+        "api.v1.generate.addInstrumental",
+        "api.v1.generate.addVocals",
+        "api.v1.generate.extend",
+        "api.v1.generate.getTimestampedLyrics",
+        "api.v1.generate.mashup",
+        "api.v1.generate.replaceSection",
+        "api.v1.generate.sounds",
+        "api.v1.generate.uploadCover",
+        "api.v1.generate.uploadExtend",
+        "api.v1.lyrics",
+        "api.v1.style.generate",
+    ]
+    .into_iter()
+    .collect();
+    let mut matched_cli_suno: BTreeSet<String> = BTreeSet::new();
+    for swept in calls_named("full", &[ordinary_answer()]) {
+        if swept.case.args.first().map(String::as_str) == Some("kie")
+            && swept
+                .case
+                .args
+                .get(1)
+                .is_some_and(|dp| suno_cli_gated.contains(dp.as_str()))
+        {
+            matched_cli_suno.insert(swept.case.args[1].clone());
+            cases.push(
+                swept
+                    .case
+                    .arg("--paygate-secret-file")
+                    .arg("secret.txt")
+                    .file("work/secret.txt", SECRET)
+                    .file("home/.config/apicity/paygate-grants/kie.grant", &token)
+                    .bind("{grant:kie}", &token),
+            );
+        }
     }
+    assert_eq!(matched_cli_suno.len(), suno_cli_gated.len());
+    cases.push(
+        with_credentials(
+            to_server(case(&[
+                "kie",
+                "api.v1.generate",
+                "--method",
+                "POST",
+                "--data",
+                r#"{"prompt":"p"}"#,
+                "--paygate-secret-file",
+                "secret.txt",
+            ])),
+            "kie",
+        )
+        .file("work/secret.txt", SECRET)
+        .file("home/.config/apicity/paygate-grants/kie.grant", &token)
+        .bind("{grant:kie}", &token),
+    );
 
     ORACLE.assert_same_calls("sdk-gated and Suno paygate invariants", answered(cases));
 }
@@ -653,6 +685,116 @@ fn cli_catalog_configured_fixtures_match_providers() {
         line("describe alibaba apiWs.v1.inference"),
     ];
     ORACLE.assert_same_batched("catalog configured fixtures and selection", cases);
+
+    // Also prove actual endpoint calls agree with `configured` for every
+    // provider: nothing configured, everything configured, and partial config.
+    let providers_none: Value =
+        serde_json::from_str(&run(Cli::Rust, &line("providers --json")).stdout)
+            .expect("providers JSON");
+    let configured_when_empty: BTreeMap<String, bool> = providers_none["data"]
+        .as_array()
+        .expect("providers array")
+        .iter()
+        .map(|row| {
+            (
+                row["provider"].as_str().unwrap().to_string(),
+                row["configured"].as_bool().unwrap(),
+            )
+        })
+        .collect();
+
+    // Pick one representative call per provider (using a public endpoint for
+    // the four optional-credential providers so empty credentials never fail
+    // with upstream/local auth). Pass --verbose so fixed-host providers still
+    // log the built URL rather than ending in a blind fetch failure.
+    let mut sample_by_provider: BTreeMap<String, Swept> = BTreeMap::new();
+    for mut swept in first_of_each_provider(calls_named("min", &[ordinary_answer()]), 1) {
+        swept.case = swept.case.arg("--verbose");
+        sample_by_provider.insert(swept.case.args[0].clone(), swept);
+    }
+    for (prov, dp, method, extra) in [
+        ("polymarket", "gamma.markets", "GET", &[][..]),
+        (
+            "simplefunctions",
+            "api.agent.feed",
+            "GET",
+            &["--topic=general"][..],
+        ),
+        ("thesportsdb", "v1.allCountries", "GET", &[][..]),
+        (
+            "youtube",
+            "videoMetadata",
+            "GET",
+            &["--data", r#"{"videoId":"dQw4w9WgXcQ"}"#][..],
+        ),
+    ] {
+        let mut c = case(&[prov, dp, "--method", method]);
+        if prov != "thesportsdb" {
+            c = to_server(c);
+        }
+        for arg in extra {
+            c = c.arg(arg);
+        }
+        c = c.arg("--verbose");
+        sample_by_provider.insert(
+            prov.to_string(),
+            Swept {
+                case: with_credentials(c, prov),
+                answer: ordinary_answer(),
+                loose_headers: loose_headers(prov),
+            },
+        );
+    }
+    assert_eq!(sample_by_provider.len(), configured_when_empty.len());
+
+    let mut sweep_calls: Vec<Swept> = Vec::new();
+    for (provider, base) in &sample_by_provider {
+        // 1. Nothing configured: unconfigured providers exit 3 (auth); always-
+        // configured providers build and attempt their request (exit != 3).
+        let mut empty = base.clone();
+        empty.case.env.clear();
+        let outcome_empty = run(Cli::Rust, &empty.case);
+        let expect_configured = configured_when_empty[provider];
+        assert_eq!(
+            outcome_empty.code != 3,
+            expect_configured,
+            "{provider} empty env: configured={expect_configured}, code={}, stderr={}",
+            outcome_empty.code,
+            outcome_empty.stderr
+        );
+        sweep_calls.push(empty);
+
+        // 2. Everything configured: no provider exits 3 (auth).
+        let outcome_full = run(Cli::Rust, &base.case);
+        assert_ne!(
+            outcome_full.code, 3,
+            "{provider} configured env exited 3: {}",
+            outcome_full.stderr
+        );
+        sweep_calls.push(base.clone());
+    }
+
+    // 3. Partial config: OPENAI_API_KEY + S3_ACCESS_KEY_ID only -> openai runs
+    // (code != 3), s3 fails with exit 3 (auth).
+    let mut partial_openai = sample_by_provider["openai"].clone();
+    partial_openai.case.env.clear();
+    partial_openai.case = partial_openai
+        .case
+        .env("OPENAI_API_KEY", "dummy-openai")
+        .env("S3_ACCESS_KEY_ID", "dummy-s3-id");
+    assert_ne!(run(Cli::Rust, &partial_openai.case).code, 3);
+    sweep_calls.push(partial_openai);
+
+    let mut partial_s3 = sample_by_provider["s3"].clone();
+    partial_s3.case.env.clear();
+    partial_s3.case = partial_s3
+        .case
+        .env("OPENAI_API_KEY", "dummy-openai")
+        .env("S3_ACCESS_KEY_ID", "dummy-s3-id");
+    assert_eq!(run(Cli::Rust, &partial_s3.case).code, 3);
+    sweep_calls.push(partial_s3);
+
+    ORACLE.assert_same_sweep("configured agrees with building client", sweep_calls);
 }
 
 // ---------------------------------------------------------------------------
@@ -703,14 +845,64 @@ fn cli_discovery_op_token_alias_and_forwarding() {
         "env:T",
         "--json",
     ]));
+    // Vault + APICITY_OP_SERVICE_TOKEN inside the env file marks all 38
+    // providers configured.
+    let vault_in_env_file = line("providers --json").file(
+        "home/.config/apicity/.env",
+        "APICITY_OP_VAULT=Apicity\nAPICITY_OP_SERVICE_TOKEN=env:T\n",
+    );
+    let out = run(Cli::Rust, &vault_in_env_file);
+    assert_eq!(out.code, 0, "{}", out.stderr);
+    let parsed: Value = serde_json::from_str(&out.stdout).expect("providers JSON");
+    let rows = parsed["data"].as_array().expect("providers array");
+    assert_eq!(rows.len(), 38);
+    assert!(
+        rows.iter()
+            .all(|row| row["configured"] == Value::Bool(true)),
+        "expected all 38 providers configured from env file vault+token"
+    );
+    cases.push(vault_in_env_file);
     ORACLE.assert_same_batched("op token alias precedence and forwarding", cases);
+}
+
+#[test]
+fn cli_discovery_free_sdk_gate_reasons() {
+    let mut cases: Vec<Case> = Vec::new();
+    let mut count = 0usize;
+    for provider in apicity_spec::providers() {
+        for ep in &provider.endpoints {
+            if ep.paid && ep.billing == "free" {
+                count += 1;
+                let c = case(&[
+                    "describe",
+                    &ep.provider,
+                    &ep.dot_path,
+                    "--method",
+                    &ep.method,
+                ]);
+                let tty_out = run(Cli::Rust, &c.clone().tty());
+                assert_eq!(tty_out.code, 0, "{}", tty_out.stderr);
+                assert!(
+                    tty_out.stdout.contains("gateReason:"),
+                    "terminal describe missing gateReason for {} {}: {}",
+                    ep.provider,
+                    ep.dot_path,
+                    tty_out.stdout
+                );
+                cases.push(c);
+            }
+        }
+    }
+    assert_eq!(count, 5, "expected five documented-free SDK-gated rows");
+    ORACLE.assert_same_batched("documented-free SDK gate reasons", both_forms(cases));
 }
 
 #[test]
 fn cli_discovery_never_runs_op() {
     // Fake `op` on sandbox PATH leaves a marker file if executed. Discovery
-    // commands must agree with TypeScript and leave no marker.
-    let op_script = "#!/bin/sh\necho ran >> '{sandbox}/work/op-ran'\necho 2.39.0\n";
+    // commands must agree with TypeScript and leave no marker; an actual call
+    // with the same vault/token must leave the marker (proving the hook works).
+    let op_script = "#!/bin/sh\necho ran >> '{sandbox}/work/op-ran'\necho '[]'\n";
     let make = |args: &[&str]| {
         case(args)
             .env("APICITY_OP_VAULT", "Apicity")
@@ -733,12 +925,44 @@ fn cli_discovery_never_runs_op() {
             c.label()
         );
     }
+
+    // Positive control: a real endpoint call with vault+token DOES invoke op
+    // and writes the marker file.
+    let invoke = to_server(case(&[
+        "openai",
+        "v1.models",
+        "--method",
+        "GET",
+        "--op-vault",
+        "Apicity",
+        "--op-token",
+        "env:OP_TEST_TOK",
+    ]))
+    .env("OP_TEST_TOK", "ops_fake")
+    .file("bin/op", op_script);
+    let sandbox = Sandbox::new();
+    let _ = run_in(Cli::Rust, &invoke, &sandbox);
+    assert!(
+        sandbox.work().join("op-ran").exists(),
+        "positive control must prove bin/op marker is written when op runs"
+    );
 }
 
 #[test]
 fn cli_discovery_help_environment_matches_skill() {
     let outcome = run(Cli::Rust, &line("help environment"));
     assert_eq!(outcome.code, 0, "{}", outcome.stderr);
+    // Extract whole uppercase env-var identifiers from `help environment` so a
+    // shorter prefix cannot match a longer variable name.
+    let help_vars: BTreeSet<&str> = outcome
+        .stdout
+        .split(|c: char| !(c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_'))
+        .filter(|tok| {
+            tok.len() >= 2
+                && tok.as_bytes()[0].is_ascii_uppercase()
+                && tok.bytes().any(|b| b == b'_')
+        })
+        .collect();
     let skill = fs::read_to_string(repo_root().join("skills/apicity/SKILL.md"))
         .expect("SKILL.md must be readable");
     let start = skill
@@ -769,8 +993,8 @@ fn cli_discovery_help_environment_matches_skill() {
     assert!(!vars.is_empty(), "must extract variables from SKILL.md");
     for var in vars {
         assert!(
-            outcome.stdout.contains(var),
-            "help environment missing {var} named in SKILL.md"
+            help_vars.contains(var),
+            "help environment missing whole variable {var} named in SKILL.md"
         );
     }
 }
@@ -793,22 +1017,34 @@ fn cli_discovery_aliases_and_flag_placement() {
 
 #[test]
 fn cli_dispatch_no_provider_builtin_collision() {
-    let builtins: BTreeSet<&str> = [
-        "commands",
-        "describe",
-        "providers",
-        "frontier",
-        "skill",
-        "setup",
-        "har",
-        "doctor",
-        "help",
-        "version",
-    ]
-    .into_iter()
-    .collect();
+    // Read the built-in command names from the program's own --help output so
+    // any newly added built-in command is checked automatically.
+    let help = run(Cli::Rust, &line("--help"));
+    assert_eq!(help.code, 0, "{}", help.stderr);
+    let mut builtins: BTreeSet<String> = BTreeSet::new();
+    let mut in_commands = false;
+    for row in help.stdout.lines() {
+        if row.trim() == "Commands:" {
+            in_commands = true;
+            continue;
+        }
+        if in_commands {
+            if row.trim().is_empty() {
+                break;
+            }
+            if let Some(first) = row.split_whitespace().next() {
+                if first != "apicity" {
+                    builtins.insert(first.to_string());
+                }
+            }
+        }
+    }
+    assert!(
+        builtins.contains("commands") && builtins.contains("help") && builtins.len() >= 10,
+        "unexpected parsed built-ins from --help: {builtins:?}"
+    );
     let collisions: Vec<&str> = apicity_spec::provider_names()
-        .filter(|name| builtins.contains(name))
+        .filter(|name| builtins.contains(*name))
         .collect();
     assert!(collisions.is_empty(), "collisions: {collisions:?}");
 }
@@ -1126,7 +1362,18 @@ fn cli_grammar_field_and_injected_placeholders() {
 
 #[test]
 fn cli_grammar_websocket_refusal_and_sibling_post() {
-    let op_script = "#!/bin/sh\necho ran >> '{sandbox}/work/op-ran'\necho 2.39.0\n";
+    // Describe every real WebSocket row (and the POST+WS xai sibling) first.
+    let describe_cases = vec![
+        line("describe alibaba apiWs.v1.inference --json"),
+        line("describe alibaba apiWs.v1.realtime --json"),
+        line("describe alibaba apiWs.v1.live --json"),
+        line("describe fal microsoft.maiTranscribe2Streaming.realtime --json"),
+        line("describe xai v1.stt --method POST --json"),
+        line("describe xai v1.stt --method WS --json"),
+    ];
+    ORACLE.assert_same_batched("WebSocket describe rows", describe_cases);
+
+    let op_script = "#!/bin/sh\necho ran >> '{sandbox}/work/op-ran'\necho '[]'\n";
     let ws_before_creds = case(&[
         "alibaba",
         "apiWs.v1.inference",
@@ -1144,8 +1391,27 @@ fn cli_grammar_websocket_refusal_and_sibling_post() {
     .stdin("{}")
     .file("bin/op", op_script);
 
+    // Passing a missing --data-file must still give the WebSocket refusal (not
+    // a file-not-found error), proving the body is never read before refusing.
+    let ws_before_body_file = case(&[
+        "alibaba",
+        "apiWs.v1.inference",
+        "--data-file",
+        "does-not-exist.json",
+        "--op-vault",
+        "Apicity",
+        "--op-token",
+        "tok",
+    ])
+    .env(
+        "DASHSCOPE_API_KEY",
+        "op://Apicity/DASHSCOPE_API_KEY/password",
+    )
+    .file("bin/op", op_script);
+
     let cases = vec![
         ws_before_creds.clone(),
+        ws_before_body_file.clone(),
         // WS-only endpoints refused without --method WS too.
         case(&["alibaba", "apiWs.v1.inference", "--data", "{}"]),
         case(&[
@@ -1166,18 +1432,31 @@ fn cli_grammar_websocket_refusal_and_sibling_post() {
             "--data",
             r#"{"type":"input_audio_buffer.commit"}"#,
         ]),
-        // POST+WS sibling: bare call picks POST; --method WS refuses.
-        to_server(case(&["xai", "v1.stt", "--data", r#"{"model":"grok"}"#]))
-            .env("XAI_API_KEY", FAKE),
+        // POST+WS sibling: bare call picks POST and sends the request; --method WS refuses.
+        to_server(case(&[
+            "xai",
+            "v1.stt",
+            "--data",
+            r#"{"model":"grok","url":"https://example.com/a.mp3"}"#,
+        ]))
+        .env("XAI_API_KEY", FAKE),
         case(&["xai", "v1.stt", "--method", "WS", "--data", "{}"]),
     ];
     ORACLE.assert_same_calls("WebSocket refusal and POST sibling", answered(cases));
 
-    // Verify WS refusal did not invoke op.
-    let sandbox = Sandbox::new();
-    let outcome = run_in(Cli::Rust, &ws_before_creds, &sandbox);
-    assert_eq!(outcome.code, 1);
-    assert!(!sandbox.work().join("op-ran").exists());
+    // Verify WS refusal neither invoked op nor failed trying to read the missing file.
+    for c in [&ws_before_creds, &ws_before_body_file] {
+        let sandbox = Sandbox::new();
+        let outcome = run_in(Cli::Rust, c, &sandbox);
+        assert_eq!(outcome.code, 1, "{}", outcome.stderr);
+        assert!(
+            outcome.stderr.contains("WebSocket"),
+            "{}: {}",
+            c.label(),
+            outcome.stderr
+        );
+        assert!(!sandbox.work().join("op-ran").exists());
+    }
 }
 
 #[test]
@@ -1555,21 +1834,197 @@ fn cli_output_help_exit_codes_matches_readme() {
     ] {
         assert!(table.contains(code), "exit table missing {code}");
     }
+}
 
-    // DNS failure inside the network jail exits 6 (`network`).
-    let dns_call = Call::new(
-        case(&[
-            "openai",
-            "v1.models",
-            "--method",
-            "GET",
-            "--base-url",
-            "http://no-such-host.invalid",
-        ])
-        .env("OPENAI_API_KEY", FAKE),
-        Answer::json("{}"),
-    );
-    ORACLE.assert_same_calls("DNS failure exits 6 network", vec![dns_call]);
+#[test]
+fn cli_output_exit_codes_all_nine_and_network() {
+    let openai_get =
+        || to_server(line("openai v1.models --method GET")).env("OPENAI_API_KEY", FAKE);
+
+    // Real CLI commands that reach every exit status 0 through 8, including
+    // both exit-6 `network` triggers (refused port + DNS failure) and a
+    // statusless exit-7 `api` exception.
+    let expected_codes: Vec<(i32, Option<&str>, Call)> = vec![
+        (0, None, Call::new(openai_get(), Answer::json(r#"{"ok":true}"#))),
+        (
+            1,
+            Some("usage"),
+            Call::new(openai_get().arg("--nope").arg("1"), Answer::json("{}")),
+        ),
+        (
+            2,
+            Some("not_found"),
+            Call::new(
+                openai_get(),
+                Answer::status_json(404, r#"{"error":{"message":"no such model"}}"#),
+            ),
+        ),
+        (
+            3,
+            Some("auth"),
+            Call::new(
+                to_server(line("openai v1.models --method GET")),
+                Answer::json("{}"),
+            ),
+        ),
+        (
+            3,
+            Some("auth"),
+            Call::new(
+                openai_get(),
+                Answer::status_json(401, r#"{"error":{"message":"bad key"}}"#),
+            ),
+        ),
+        (
+            4,
+            Some("forbidden"),
+            Call::new(
+                openai_get(),
+                Answer::status_json(403, r#"{"error":{"message":"not allowed"}}"#),
+            ),
+        ),
+        (
+            4,
+            Some("paygate"),
+            Call::new(
+                to_server(case(&[
+                    "kie",
+                    "api.v1.jobs.createTask",
+                    "--paygate-secret-file",
+                    "secret.txt",
+                    "--data",
+                    "{}",
+                ]))
+                .env("KIE_API_KEY", FAKE)
+                .file("work/secret.txt", SECRET),
+                Answer::json("{}"),
+            ),
+        ),
+        (
+            5,
+            Some("rate_limit"),
+            Call::new(
+                openai_get(),
+                Answer::status_json(429, r#"{"error":{"message":"slow down"}}"#),
+            ),
+        ),
+        (
+            6,
+            Some("network"),
+            Call::new(
+                case(&[
+                    "fal",
+                    "storage.upload.completeMultipart",
+                    "--verbose",
+                    "--data",
+                    r#"{"upload_url":"http://127.0.0.1:9/up","parts":[{"partNumber":1,"etag":"e"}]}"#,
+                ])
+                .env("FAL_API_KEY", FAKE),
+                Answer::json("{}"),
+            ),
+        ),
+        (
+            6,
+            Some("network"),
+            Call::new(
+                case(&[
+                    "fal",
+                    "storage.upload.completeMultipart",
+                    "--verbose",
+                    "--data",
+                    r#"{"upload_url":"http://no-such-host.invalid/up","parts":[{"partNumber":1,"etag":"e"}]}"#,
+                ])
+                .env("FAL_API_KEY", FAKE),
+                Answer::json("{}"),
+            ),
+        ),
+        (
+            6,
+            Some("network"),
+            Call::new(
+                case(&[
+                    "fal",
+                    "storage.upload.initiate",
+                    "--verbose",
+                    "--data",
+                    r#"{"content_type":"image/png","file_name":"a.png"}"#,
+                ])
+                .env("FAL_API_KEY", FAKE),
+                Answer::json("{}"),
+            ),
+        ),
+        (
+            7,
+            Some("api"),
+            Call::new(
+                openai_get(),
+                Answer::status_json(500, r#"{"error":{"message":"upstream exploded"}}"#),
+            ),
+        ),
+        (
+            7,
+            Some("api"),
+            Call::new(
+                case(&[
+                    "zaicoding",
+                    "api.coding.paas.v4.chat.completions",
+                    "--data",
+                    r#"{"model":"glm-4.5","stream":true,"messages":[]}"#,
+                ])
+                .env("ZAI_CODING_PLAN_API_KEY", FAKE),
+                Answer::json("{}"),
+            ),
+        ),
+        (
+            8,
+            Some("ambiguous"),
+            Call::new(
+                to_server(case(&["openai", "v1.files", "--id", "file_abc"]))
+                    .env("OPENAI_API_KEY", FAKE),
+                Answer::json("{}"),
+            ),
+        ),
+    ];
+
+    let calls: Vec<Call> = expected_codes.iter().map(|(_, _, c)| c.clone()).collect();
+    ORACLE.assert_same_calls("all nine exit codes and exit 6 network", calls);
+
+    let mut reached: BTreeSet<i32> = BTreeSet::new();
+    for (want_exit, want_code, call) in &expected_codes {
+        let server = Server::start(call.respond.clone());
+        let res = run_call(Cli::Rust, call, &server);
+        assert_eq!(
+            res.outcome.code,
+            *want_exit,
+            "{}: stderr={}",
+            call.case.label(),
+            res.outcome.stderr
+        );
+        reached.insert(res.outcome.code);
+        if let Some(code) = want_code {
+            assert!(res.outcome.stdout.is_empty(), "{}", call.case.label());
+            if *want_exit == 6 {
+                assert!(
+                    res.outcome
+                        .stderr
+                        .lines()
+                        .any(|l| l.starts_with("[apicity] ") && l.contains(" http")),
+                    "exit-6 network call must log target URL under --verbose: {}",
+                    res.outcome.stderr
+                );
+            }
+            let json_line = res
+                .outcome
+                .stderr
+                .lines()
+                .rfind(|l| !l.trim().is_empty())
+                .expect("non-empty stderr");
+            let env: Value = serde_json::from_str(json_line).expect("JSON error envelope");
+            assert_eq!(env["ok"], Value::Bool(false));
+            assert_eq!(env["code"], Value::String((*code).to_string()));
+        }
+    }
+    assert_eq!(reached, (0..=8).collect::<BTreeSet<i32>>());
 }
 
 // ---------------------------------------------------------------------------
@@ -1638,15 +2093,35 @@ fn cli_output_downloads_inline_media() {
     const B64_A: &str = "bm90IHJlYWxseSBhbiBpbWFnZQ==";
     const B64_B: &str = "YW5vdGhlciBpbWFnZQ==";
 
-    let google_gen = |body: &str| {
+    let flow2api_gen = |body: &str| {
         Call::new(
             to_server(case(&[
-                "google",
+                "flow2api",
                 "v1beta.models.generateContent",
                 "--model",
                 "gemini-x",
                 "--data",
-                r#"{"contents":[]}"#,
+                r#"{"contents":[{"parts":[{"text":"a cat"}]}]}"#,
+                "--output-dir",
+                "out",
+            ]))
+            .env("FLOW2API_API_KEY", FAKE),
+            Answer::json(body),
+        )
+    };
+    let veo_fetch = |body: &str| {
+        Call::new(
+            to_server(case(&[
+                "google",
+                "v1.projects.locations.publishers.google.models.fetchPredictOperation",
+                "--project",
+                "apicity-youtube",
+                "--location",
+                "us-central1",
+                "--model",
+                "veo-3.1-lite-generate-001",
+                "--data",
+                r#"{"operationName":"projects/apicity-youtube/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-1"}"#,
                 "--output-dir",
                 "out",
             ]))
@@ -1716,16 +2191,24 @@ fn cli_output_downloads_inline_media() {
     );
 
     let calls = vec![
-        // Gemini inlineData: jpeg, wav, and non-media data strings left alone.
-        google_gen(&format!(
+        // Gemini inlineData: png, jpeg, wav, and non-media data strings left alone
+        // (via flow2api v1beta.models.generateContent, which accepts --base-url).
+        flow2api_gen(&format!(
+            r#"{{"candidates":[{{"content":{{"parts":[{{"inlineData":{{"mimeType":"image/png","data":"{B64_A}"}}}}]}}}}]}}"#
+        )),
+        flow2api_gen(&format!(
             r#"{{"candidates":[{{"content":{{"parts":[{{"inlineData":{{"mimeType":"image/jpeg","data":"{B64_A}"}}}}]}}}}]}}"#
         )),
-        google_gen(&format!(
+        flow2api_gen(&format!(
             r#"{{"candidates":[{{"content":{{"parts":[{{"inlineData":{{"mimeType":"audio/wav","data":"{B64_A}"}}}}]}}}}]}}"#
         )),
-        google_gen(&format!(
+        flow2api_gen(&format!(
             r#"{{"data":"{B64_A}","item":{{"mimeType":"image/png","data":"{B64_A}"}},"inlineData":{{"data":"{B64_A}"}}}}"#
         )),
+        // Veo gcsUri download failure records gcsUri_savedTo error without throwing.
+        veo_fetch(
+            r#"{"name":"op-1","done":true,"response":{"videos":[{"gcsUri":"gs://bucket/dir/clip.mp4","mimeType":"video/mp4"}]}}"#,
+        ),
         // Nunchux v1.videos.generations b64_json saves as .mp4; null left alone.
         Call::new(
             to_server(case(&[
@@ -1826,7 +2309,22 @@ fn cli_output_downloads_inline_media() {
             .env("ELEVENLABS_API_KEY", FAKE),
             Answer::new(200, "application/jsonl", eleven_stream_chunks.as_bytes()),
         ),
-        // ElevenLabs empty audio_base_64 preview left untouched.
+        // ElevenLabs previews[].audio_base_64: two previews typed by media_type
+        // (audio/mpeg -> .mp3 and audio/wav -> .wav) plus empty preview left untouched.
+        Call::new(
+            to_server(case(&[
+                "elevenlabs",
+                "v1.textToVoice.design",
+                "--data",
+                r#"{"voice_description":"warm","text":"hello"}"#,
+                "--output-dir",
+                "out",
+            ]))
+            .env("ELEVENLABS_API_KEY", FAKE),
+            Answer::json(&format!(
+                r#"{{"previews":[{{"audio_base_64":"{B64_A}","generated_voice_id":"voice-1","media_type":"audio/mpeg"}},{{"audio_base_64":"{B64_B}","generated_voice_id":"voice-2","media_type":"audio/wav"}}]}}"#
+            )),
+        ),
         Call::new(
             to_server(case(&[
                 "elevenlabs",
@@ -1842,7 +2340,24 @@ fn cli_output_downloads_inline_media() {
             ),
         ),
     ];
-    ORACLE.assert_same_calls("inline media outputs", calls);
+    ORACLE.assert_same_calls("inline media outputs", calls.clone());
+    // Prove every inline-media case actually reached the server and exited 0.
+    for call in &calls {
+        let server = Server::start(call.respond.clone());
+        let res = run_call(Cli::Rust, call, &server);
+        assert_eq!(
+            res.outcome.code,
+            0,
+            "{}: {}",
+            call.case.label(),
+            res.outcome.stderr
+        );
+        assert!(
+            !res.requests.trim().is_empty(),
+            "{}: no request reached server",
+            call.case.label()
+        );
+    }
 }
 
 #[test]

@@ -98,13 +98,52 @@ same code serves the blocking transport, the command line and WebAssembly.
 ## Test it
 
 `apicity-test` is the test suite in Rust. It replays what the TypeScript
-packages did, and every recording in `tests/recordings`.
+packages did, every recording in `tests/recordings`, and the captured Vitest
+calls in `rust/spec/suite`.
+
+### Node-free run and the ledger
+
+With Rust `1.100.1`, `node` absent from `PATH`, and a loopback-only network
+jail (after `cargo fetch --locked` outside the jail), `rust/suite/pure.sh`
+runs the pure-Rust suite from `rust/` and exits with an error if `node` can be
+started:
 
 ```bash
-./target/release/apicity-test all          # vectors, sessions, recordings
-cargo test --release --workspace           # the crates' own tests
-APICITY_TEST_ROUND=1 cargo test --release -p apicity-cli --test grammar \
-  --test odd_requests                      # other random calls than usual
+cargo test --release --workspace --locked --offline
+./target/release/apicity-test all
+./target/release/apicity-test ledger --check
+```
+
+`apicity-test all` runs four native parts: vectors, WebSocket sessions,
+recordings, and the captured Vitest suite (`apicity-test suite`). The command
+line and pay-gate differential tests read their committed TypeScript answers
+from `rust/spec/oracle` and start no Node unless `APICITY_ORACLE=node` or
+`APICITY_ORACLE=write` is set.
+
+`rust/suite/ledger.tsv` is generated (`./target/release/apicity-test ledger --write`,
+run by `pnpm run rust:follow`) with one row per Vitest file under
+`tests/{integration,functional,unit}/**/*.test.{ts,tsx}`: path, SHA-256, total
+tests, replayed, mapped, excused, and open. Hand-written excuses live under
+`rust/suite/reasons/<name>.tsv` (`file`, `test` or `*`, `code`, `sentence`)
+and Rust test maps under `rust/suite/maps/<name>.tsv` (`file`, `test` or `*`,
+`<path to .rs>::<fn name>`; for command-line tests,
+`rust/crates/apicity-cli/tests/cli/<name>.rs::<fn name>`). Allowed codes (closed list): `zod-object`,
+`typescript-export`, `typescript-internal`, `typescript-types`,
+`documented-difference`, `data`, `javascript-tool`, `live-provider`,
+`run-dependent`, and `open` (temporary, naming the child bead). A test whose
+capture result is `failed` cannot take a final code (Rule L-1): only `open` or
+`documented-difference` quoting a line from the accepted differences list here.
+What is permanently excused by class: tests of JavaScript tooling, the Polly
+recording harness, and recording helpers (`javascript-tool`), pure TypeScript
+type tests (`typescript-types`), and opt-in live provider captures
+(`live-provider`). Run `./target/release/apicity-test ledger --status` to print
+totals without failing.
+
+### Oracle and bindings checks (require Node)
+
+```bash
+APICITY_ORACLE=node APICITY_TEST_ROUND=1 cargo test --release -p apicity-cli \
+  --test cli -- grammar:: odd_requests::   # other random calls than usual
 node bindings/js/test/vectors.test.mjs     # the same vectors in JavaScript
 ```
 
@@ -141,7 +180,7 @@ unshare -rn sh -c 'ip link set lo up && cargo test --release --offline -p apicit
 
 On Windows, `cargo test --release --workspace` runs every crate's unit tests,
 the `apicity-paygate` differential suite against Node, and the Windows CLI
-integration tests (`crates/apicity-cli/tests/windows.rs`); the Unix
+integration tests (`crates/apicity-cli/tests/cli/windows.rs`); the Unix
 differential tests require a POSIX pseudo-terminal and network jail.
 
 ## Generate it again
@@ -157,10 +196,14 @@ pnpm run rust:follow
 ```
 
 This builds the TypeScript packages, regenerates the spec with `--traces`,
-updates the workspace version in `Cargo.toml` and `Cargo.lock`, builds the
-release binaries and WebAssembly modules, and generates the bindings.
-It then checks that the spec and bindings reproduce before you commit them.
-Include any necessary hand-written changes in the same PR.
+updates the workspace version in `Cargo.toml` and `Cargo.lock`, fetches crates,
+builds the release binaries and WebAssembly modules, generates the bindings,
+captures the Vitest suite (`rust/spec/suite`), refreshes the committed Node
+program oracle answers (`rust/spec/oracle` via `APICITY_ORACLE=write`), and
+rewrites `rust/suite/ledger.tsv`. It then verifies spec, bindings, capture,
+oracle, and ledger reproducibility and runs `rust/suite/pure.sh` with Node
+absent from `PATH`, printing the minutes of each stage. Include any necessary
+hand-written changes in the same PR.
 
 CI checks the spec against the commit. It builds and tests the three
 WebAssembly modules on Linux. `migrate/wasm.mjs` uses the workspace release

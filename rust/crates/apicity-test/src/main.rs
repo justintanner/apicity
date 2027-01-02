@@ -9,6 +9,7 @@ mod bench_library;
 mod compare;
 mod gate;
 mod helpers;
+mod ledger;
 mod load;
 mod markers;
 mod outcome;
@@ -68,6 +69,10 @@ struct Options {
     max_failures: usize,
     rounds: usize,
     json: bool,
+    check: bool,
+    status: bool,
+    write: bool,
+    no_open: bool,
 }
 
 fn default_root() -> PathBuf {
@@ -89,6 +94,10 @@ fn parse_options() -> Result<Options, String> {
         max_failures: 20,
         rounds: 20,
         json: false,
+        check: false,
+        status: false,
+        write: false,
+        no_open: false,
     };
     let mut args = std::env::args().skip(1);
     let mut positional = 0;
@@ -112,6 +121,10 @@ fn parse_options() -> Result<Options, String> {
                 options.rounds = value.parse().map_err(|_| "bad --rounds")?;
             }
             "--json" => options.json = true,
+            "--check" => options.check = true,
+            "--status" => options.status = true,
+            "--write" => options.write = true,
+            "--no-open" => options.no_open = true,
             other if other.starts_with('-') => return Err(format!("unknown flag {other}")),
             other => {
                 if positional == 0 {
@@ -153,6 +166,29 @@ fn main() -> ExitCode {
         }
     };
     let total = Instant::now();
+    if options.command == "ledger" {
+        let modes =
+            usize::from(options.check) + usize::from(options.status) + usize::from(options.write);
+        if modes > 1 {
+            eprintln!("apicity-test ledger: pass at most one of --check, --status, --write");
+            return ExitCode::from(2);
+        }
+        let mode = if options.status {
+            ledger::Mode::Status
+        } else if options.write {
+            ledger::Mode::Write
+        } else {
+            ledger::Mode::Check
+        };
+        return match ledger::run(&options.root, mode, options.no_open, options.max_failures) {
+            Ok(true) => ExitCode::SUCCESS,
+            Ok(false) => ExitCode::from(1),
+            Err(message) => {
+                eprintln!("apicity-test ledger: {message}");
+                ExitCode::from(2)
+            }
+        };
+    }
     let catalog = match load::load_catalog(&options.root.join("spec")) {
         Ok(catalog) => catalog,
         Err(message) => {

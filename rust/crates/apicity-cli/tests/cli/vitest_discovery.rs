@@ -2338,14 +2338,13 @@ fn wavespeed_media(result: &str) -> Call {
 
 #[test]
 fn cli_output_downloads_upload_tickets_and_pages() {
-    // fal storage.upload.initiate / initiateMultipart use restBaseURL
-    // (https://rest.fal.ai), which --base-url does not move; these two cases
-    // prove the CLI dispatches both endpoints to rest.fal.ai while the two
-    // local-server ticket cases below prove the media walk skips upload
-    // tickets without fetching either file_url or upload_url.
-    ORACLE.assert_same(
-        "fal upload ticket addresses",
-        vec![
+    let calls = vec![
+        // fal storage.upload.initiate / initiateMultipart use restBaseURL
+        // (https://rest.fal.ai), which --base-url does not move; these two cases
+        // prove the CLI dispatches both endpoints to rest.fal.ai while the two
+        // local-server ticket cases below prove the media walk skips upload
+        // tickets without fetching either file_url or upload_url.
+        Call::new(
             case(&[
                 "fal",
                 "storage.upload.initiate",
@@ -2354,6 +2353,9 @@ fn cli_output_downloads_upload_tickets_and_pages() {
                 r#"{"file_name":"cat1.jpg","content_type":"image/jpeg"}"#,
             ])
             .env("FAL_API_KEY", FAKE),
+            Answer::json("{}"),
+        ),
+        Call::new(
             case(&[
                 "fal",
                 "storage.upload.initiateMultipart",
@@ -2362,9 +2364,8 @@ fn cli_output_downloads_upload_tickets_and_pages() {
                 r#"{"file_name":"cat1.jpg","content_type":"image/jpeg"}"#,
             ])
             .env("FAL_API_KEY", FAKE),
-        ],
-    );
-    let calls = vec![
+            Answer::json("{}"),
+        ),
         // Upload tickets: upload_url / uploadUrl suppress fetching file_url.
         wavespeed_media(
             r#"{"file_url":"{server}/media/preview.png","upload_url":"{server}/media/put?sig=test"}"#,

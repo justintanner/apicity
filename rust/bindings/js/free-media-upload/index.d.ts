@@ -43,6 +43,17 @@ export type {
   RequestSchema,
 };
 
+export {
+  CatboxUploadRequestSchema,
+  FilebinUploadRequestSchema,
+  FreeOptionsSchema,
+  GofileUploadRequestSchema,
+  LitterboxUploadRequestSchema,
+  TempshUploadRequestSchema,
+  TflinkUploadRequestSchema,
+  TmpfilesUploadRequestSchema,
+  UguuUploadRequestSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export {
   createRateLimiter,
@@ -70,28 +81,28 @@ export interface FreeMediaUploadOptions extends ClientOptions {
 }
 
 /** The request of `POST catbox.upload`. */
-export type CatboxUploadRequest = zod.CatboxUploadRequest;
+export type CatboxUploadRequest = zod.SchemaTypes<typeof zod.CatboxUploadRequestSchema>["input"];
 
 /** The request of `POST filebin.upload`. */
-export type FilebinUploadRequest = zod.FilebinUploadRequest;
+export type FilebinUploadRequest = zod.SchemaTypes<typeof zod.FilebinUploadRequestSchema>["input"];
 
 /** The request of `POST gofile.upload`. */
-export type GofileUploadRequest = zod.GofileUploadRequest;
+export type GofileUploadRequest = zod.SchemaTypes<typeof zod.GofileUploadRequestSchema>["input"];
 
 /** The request of `POST litterbox.upload`. */
-export type LitterboxUploadRequest = zod.LitterboxUploadRequest;
+export type LitterboxUploadRequest = zod.SchemaTypes<typeof zod.LitterboxUploadRequestSchema>["input"];
 
 /** The request of `POST tempsh.upload`. */
-export type TempshUploadRequest = zod.TempshUploadRequest;
+export type TempshUploadRequest = zod.SchemaTypes<typeof zod.TempshUploadRequestSchema>["input"];
 
 /** The request of `POST tflink.upload`. */
-export type TflinkUploadRequest = zod.TflinkUploadRequest;
+export type TflinkUploadRequest = zod.SchemaTypes<typeof zod.TflinkUploadRequestSchema>["input"];
 
 /** The request of `POST tmpfiles.api.v1.upload`. */
-export type TmpfilesApiV1UploadRequest = zod.TmpfilesUploadRequest;
+export type TmpfilesApiV1UploadRequest = zod.SchemaTypes<typeof zod.TmpfilesUploadRequestSchema>["input"];
 
 /** The request of `POST uguu.upload`. */
-export type UguuUploadRequest = zod.UguuUploadRequest;
+export type UguuUploadRequest = zod.SchemaTypes<typeof zod.UguuUploadRequestSchema>["input"];
 
 /** The object `createFreeMediaUpload` returns: every endpoint at its path. */
 export type FreeMediaUploadProvider = {
@@ -105,7 +116,7 @@ export type FreeMediaUploadProvider = {
         upload: {
           (request: TmpfilesApiV1UploadRequest, signal?: AbortSignal): Promise<TmpfilesUploadResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<TmpfilesApiV1UploadRequest>;
+          readonly schema: typeof zod.TmpfilesUploadRequestSchema;
         };
       };
     };
@@ -118,7 +129,7 @@ export type FreeMediaUploadProvider = {
     upload: {
       (request: UguuUploadRequest, signal?: AbortSignal): Promise<UguuUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UguuUploadRequest>;
+      readonly schema: typeof zod.UguuUploadRequestSchema;
     };
   };
   catbox: {
@@ -129,7 +140,7 @@ export type FreeMediaUploadProvider = {
     upload: {
       (request: CatboxUploadRequest, signal?: AbortSignal): Promise<string>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CatboxUploadRequest>;
+      readonly schema: typeof zod.CatboxUploadRequestSchema;
     };
   };
   litterbox: {
@@ -140,7 +151,7 @@ export type FreeMediaUploadProvider = {
     upload: {
       (request: LitterboxUploadRequest, signal?: AbortSignal): Promise<string>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<LitterboxUploadRequest>;
+      readonly schema: typeof zod.LitterboxUploadRequestSchema;
     };
   };
   gofile: {
@@ -151,7 +162,7 @@ export type FreeMediaUploadProvider = {
     upload: {
       (request: GofileUploadRequest, signal?: AbortSignal): Promise<GofileUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GofileUploadRequest>;
+      readonly schema: typeof zod.GofileUploadRequestSchema;
     };
   };
   filebin: {
@@ -162,7 +173,7 @@ export type FreeMediaUploadProvider = {
     upload: {
       (request: FilebinUploadRequest, signal?: AbortSignal): Promise<FilebinUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilebinUploadRequest>;
+      readonly schema: typeof zod.FilebinUploadRequestSchema;
     };
   };
   tempsh: {
@@ -173,7 +184,7 @@ export type FreeMediaUploadProvider = {
     upload: {
       (request: TempshUploadRequest, signal?: AbortSignal): Promise<string>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<TempshUploadRequest>;
+      readonly schema: typeof zod.TempshUploadRequestSchema;
     };
   };
   tflink: {
@@ -184,7 +195,7 @@ export type FreeMediaUploadProvider = {
     upload: {
       (request: TflinkUploadRequest, signal?: AbortSignal): Promise<TflinkUploadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<TflinkUploadRequest>;
+      readonly schema: typeof zod.TflinkUploadRequestSchema;
     };
   };
 };

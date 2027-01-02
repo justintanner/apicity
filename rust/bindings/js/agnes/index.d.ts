@@ -53,10 +53,10 @@ export interface AgnesOptions extends ClientOptions {
 }
 
 /** The request of `POST v1.videos`. */
-export type V1VideosRequest = zod.AgnesV1VideosRequest;
+export type V1VideosRequest = zod.SchemaTypes<typeof zod.AgnesV1VideosRequestSchema>["input"];
 
 /** The request of `GET agnesapi`. */
-export type AgnesapiRequest = zod.AgnesAgnesapiRequest;
+export type AgnesapiRequest = zod.SchemaTypes<typeof zod.AgnesAgnesapiRequestSchema>["input"];
 
 /** The object `createAgnes` returns: every endpoint at its path. */
 export type AgnesProvider = {
@@ -68,7 +68,7 @@ export type AgnesProvider = {
     videos: {
       (request: V1VideosRequest, signal?: AbortSignal): Promise<AgnesVideoCreateResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1VideosRequest>;
+      readonly schema: typeof zod.AgnesV1VideosRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -80,7 +80,7 @@ export type AgnesProvider = {
   agnesapi: {
     (request: AgnesapiRequest, signal?: AbortSignal): Promise<AgnesVideoTask>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AgnesapiRequest>;
+    readonly schema: typeof zod.AgnesAgnesapiRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };

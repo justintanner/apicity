@@ -284,6 +284,7 @@ export {
   BinanceCoinMOpenInterestRequestSchema,
   BinanceCoinMPremiumIndexKlinesRequestSchema,
   BinanceCoinMPremiumIndexRequestSchema,
+  BinanceCoinMStatsBaseRequestSchema,
   BinanceCoinMStatsContractTypeSchema,
   BinanceCoinMStatsPeriodSchema,
   BinanceCoinMTakerBuySellVolRequestSchema,
@@ -293,6 +294,7 @@ export {
   BinanceCoinMTradesRequestSchema,
   BinanceDepthRequestSchema,
   BinanceExchangeInfoRequestSchema,
+  BinanceExecutionRulesRequestSchema,
   BinanceFapiAggTradesRequestSchema,
   BinanceFapiAssetIndexRequestSchema,
   BinanceFapiConstituentsRequestSchema,
@@ -358,229 +360,229 @@ export interface BinanceOptions extends ClientOptions {
 }
 
 /** The request of `GET api.v3.referencePrice`. */
-export type ApiV3ReferencePriceRequest = zod.BinanceReferencePriceRequest;
+export type ApiV3ReferencePriceRequest = zod.SchemaTypes<typeof zod.BinanceReferencePriceRequestSchema>["input"];
 
 /** The request of `GET api.v3.referencePrice.calculation`. */
-export type ApiV3ReferencePriceCalculationRequest = zod.BinanceReferencePriceCalculationRequest;
+export type ApiV3ReferencePriceCalculationRequest = zod.SchemaTypes<typeof zod.BinanceReferencePriceCalculationRequestSchema>["input"];
 
 /** The request of `GET api.v3.exchangeInfo`. */
-export type ApiV3ExchangeInfoRequest = zod.BinanceExchangeInfoRequest;
+export type ApiV3ExchangeInfoRequest = zod.SchemaTypes<typeof zod.BinanceExchangeInfoRequestSchema>["input"];
 
 /** The request of `GET api.v3.executionRules`. */
-export type ApiV3ExecutionRulesRequest = zod.BinanceExecutionRulesRequest;
+export type ApiV3ExecutionRulesRequest = zod.SchemaTypes<typeof zod.BinanceExecutionRulesRequestSchema>["input"];
 
 /** The request of `GET api.v3.depth`. */
-export type ApiV3DepthRequest = zod.BinanceDepthRequest;
+export type ApiV3DepthRequest = zod.SchemaTypes<typeof zod.BinanceDepthRequestSchema>["input"];
 
 /** The request of `GET api.v3.trades`. */
-export type ApiV3TradesRequest = zod.BinanceTradesRequest;
+export type ApiV3TradesRequest = zod.SchemaTypes<typeof zod.BinanceTradesRequestSchema>["input"];
 
 /** The request of `GET api.v3.historicalTrades`. */
-export type ApiV3HistoricalTradesRequest = zod.BinanceHistoricalTradesRequest;
+export type ApiV3HistoricalTradesRequest = zod.SchemaTypes<typeof zod.BinanceHistoricalTradesRequestSchema>["input"];
 
 /** The request of `GET api.v3.historicalBlockTrades`. */
-export type ApiV3HistoricalBlockTradesRequest = zod.BinanceHistoricalBlockTradesRequest;
+export type ApiV3HistoricalBlockTradesRequest = zod.SchemaTypes<typeof zod.BinanceHistoricalBlockTradesRequestSchema>["input"];
 
 /** The request of `GET api.v3.aggTrades`. */
-export type ApiV3AggTradesRequest = zod.BinanceAggTradesRequest;
+export type ApiV3AggTradesRequest = zod.SchemaTypes<typeof zod.BinanceAggTradesRequestSchema>["input"];
 
 /** The request of `GET api.v3.klines`. */
-export type ApiV3KlinesRequest = zod.BinanceKlinesRequest;
+export type ApiV3KlinesRequest = zod.SchemaTypes<typeof zod.BinanceKlinesRequestSchema>["input"];
 
 /** The request of `GET api.v3.uiKlines`. */
-export type ApiV3UiKlinesRequest = zod.BinanceKlinesRequest;
+export type ApiV3UiKlinesRequest = zod.SchemaTypes<typeof zod.BinanceKlinesRequestSchema>["input"];
 
 /** The request of `GET api.v3.avgPrice`. */
-export type ApiV3AvgPriceRequest = zod.BinanceAvgPriceRequest;
+export type ApiV3AvgPriceRequest = zod.SchemaTypes<typeof zod.BinanceAvgPriceRequestSchema>["input"];
 
 /** The request of `GET api.v3.ticker.twentyFourHr`. */
-export type ApiV3TickerTwentyFourHrRequest = zod.BinanceTicker24hrRequest;
+export type ApiV3TickerTwentyFourHrRequest = zod.SchemaTypes<typeof zod.BinanceTicker24hrRequestSchema>["input"];
 
 /** The request of `GET api.v3.ticker.tradingDay`. */
-export type ApiV3TickerTradingDayRequest = zod.BinanceTickerTradingDayRequest;
+export type ApiV3TickerTradingDayRequest = zod.SchemaTypes<typeof zod.BinanceTickerTradingDayRequestSchema>["input"];
 
 /** The request of `GET api.v3.ticker.price`. */
-export type ApiV3TickerPriceRequest = zod.BinanceTickerPriceRequest;
+export type ApiV3TickerPriceRequest = zod.SchemaTypes<typeof zod.BinanceTickerPriceRequestSchema>["input"];
 
 /** The request of `GET api.v3.ticker.bookTicker`. */
-export type ApiV3TickerBookTickerRequest = zod.BinanceTickerBookTickerRequest;
+export type ApiV3TickerBookTickerRequest = zod.SchemaTypes<typeof zod.BinanceTickerBookTickerRequestSchema>["input"];
 
 /** The request of `GET api.v3.ticker`. */
-export type ApiV3TickerRequest = zod.BinanceTickerRequest;
+export type ApiV3TickerRequest = zod.SchemaTypes<typeof zod.BinanceTickerRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.ticker`. */
-export type EapiV1TickerRequest = zod.BinanceOptionTickerRequest;
+export type EapiV1TickerRequest = zod.SchemaTypes<typeof zod.BinanceOptionTickerRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.exerciseHistory`. */
-export type EapiV1ExerciseHistoryRequest = zod.BinanceOptionExerciseHistoryRequest;
+export type EapiV1ExerciseHistoryRequest = zod.SchemaTypes<typeof zod.BinanceOptionExerciseHistoryRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.openInterest`. */
-export type EapiV1OpenInterestRequest = zod.BinanceOptionOpenInterestRequest;
+export type EapiV1OpenInterestRequest = zod.SchemaTypes<typeof zod.BinanceOptionOpenInterestRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.depth`. */
-export type EapiV1DepthRequest = zod.BinanceOptionDepthRequest;
+export type EapiV1DepthRequest = zod.SchemaTypes<typeof zod.BinanceOptionDepthRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.trades`. */
-export type EapiV1TradesRequest = zod.BinanceOptionTradesRequest;
+export type EapiV1TradesRequest = zod.SchemaTypes<typeof zod.BinanceOptionTradesRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.blockTrades`. */
-export type EapiV1BlockTradesRequest = zod.BinanceOptionBlockTradesRequest;
+export type EapiV1BlockTradesRequest = zod.SchemaTypes<typeof zod.BinanceOptionBlockTradesRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.index`. */
-export type EapiV1IndexRequest = zod.BinanceOptionIndexRequest;
+export type EapiV1IndexRequest = zod.SchemaTypes<typeof zod.BinanceOptionIndexRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.klines`. */
-export type EapiV1KlinesRequest = zod.BinanceOptionKlinesRequest;
+export type EapiV1KlinesRequest = zod.SchemaTypes<typeof zod.BinanceOptionKlinesRequestSchema>["input"];
 
 /** The request of `GET eapi.v1.mark`. */
-export type EapiV1MarkRequest = zod.BinanceOptionMarkPriceRequest;
+export type EapiV1MarkRequest = zod.SchemaTypes<typeof zod.BinanceOptionMarkPriceRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.depth`. */
-export type DapiV1DepthRequest = zod.BinanceCoinMDepthRequest;
+export type DapiV1DepthRequest = zod.SchemaTypes<typeof zod.BinanceCoinMDepthRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.trades`. */
-export type DapiV1TradesRequest = zod.BinanceCoinMTradesRequest;
+export type DapiV1TradesRequest = zod.SchemaTypes<typeof zod.BinanceCoinMTradesRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.aggTrades`. */
-export type DapiV1AggTradesRequest = zod.BinanceCoinMAggTradesRequest;
+export type DapiV1AggTradesRequest = zod.SchemaTypes<typeof zod.BinanceCoinMAggTradesRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.premiumIndex`. */
-export type DapiV1PremiumIndexRequest = zod.BinanceCoinMPremiumIndexRequest;
+export type DapiV1PremiumIndexRequest = zod.SchemaTypes<typeof zod.BinanceCoinMPremiumIndexRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.fundingRate`. */
-export type DapiV1FundingRateRequest = zod.BinanceCoinMFundingRateRequest;
+export type DapiV1FundingRateRequest = zod.SchemaTypes<typeof zod.BinanceCoinMFundingRateRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.klines`. */
-export type DapiV1KlinesRequest = zod.BinanceCoinMKlinesRequest;
+export type DapiV1KlinesRequest = zod.SchemaTypes<typeof zod.BinanceCoinMKlinesRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.continuousKlines`. */
-export type DapiV1ContinuousKlinesRequest = zod.BinanceCoinMContinuousKlinesRequest;
+export type DapiV1ContinuousKlinesRequest = zod.SchemaTypes<typeof zod.BinanceCoinMContinuousKlinesRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.indexPriceKlines`. */
-export type DapiV1IndexPriceKlinesRequest = zod.BinanceCoinMIndexPriceKlinesRequest;
+export type DapiV1IndexPriceKlinesRequest = zod.SchemaTypes<typeof zod.BinanceCoinMIndexPriceKlinesRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.markPriceKlines`. */
-export type DapiV1MarkPriceKlinesRequest = zod.BinanceCoinMKlinesRequest;
+export type DapiV1MarkPriceKlinesRequest = zod.SchemaTypes<typeof zod.BinanceCoinMKlinesRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.premiumIndexKlines`. */
-export type DapiV1PremiumIndexKlinesRequest = zod.BinanceCoinMKlinesRequest;
+export type DapiV1PremiumIndexKlinesRequest = zod.SchemaTypes<typeof zod.BinanceCoinMKlinesRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.ticker.twentyFourHr`. */
-export type DapiV1TickerTwentyFourHrRequest = zod.BinanceCoinMTickerRequest;
+export type DapiV1TickerTwentyFourHrRequest = zod.SchemaTypes<typeof zod.BinanceCoinMTickerRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.ticker.price`. */
-export type DapiV1TickerPriceRequest = zod.BinanceCoinMTickerRequest;
+export type DapiV1TickerPriceRequest = zod.SchemaTypes<typeof zod.BinanceCoinMTickerRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.ticker.bookTicker`. */
-export type DapiV1TickerBookTickerRequest = zod.BinanceCoinMTickerRequest;
+export type DapiV1TickerBookTickerRequest = zod.SchemaTypes<typeof zod.BinanceCoinMTickerRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.openInterest`. */
-export type DapiV1OpenInterestRequest = zod.BinanceCoinMOpenInterestRequest;
+export type DapiV1OpenInterestRequest = zod.SchemaTypes<typeof zod.BinanceCoinMOpenInterestRequestSchema>["input"];
 
 /** The request of `GET dapi.v1.constituents`. */
-export type DapiV1ConstituentsRequest = zod.BinanceCoinMConstituentsRequest;
+export type DapiV1ConstituentsRequest = zod.SchemaTypes<typeof zod.BinanceCoinMConstituentsRequestSchema>["input"];
 
 /** The request of `GET coinMFutures.data.openInterestHist`. */
-export type CoinMFuturesDataOpenInterestHistRequest = zod.BinanceCoinMOpenInterestHistRequest;
+export type CoinMFuturesDataOpenInterestHistRequest = zod.SchemaTypes<typeof zod.BinanceCoinMOpenInterestHistRequestSchema>["input"];
 
 /** The request of `GET coinMFutures.data.topLongShortPositionRatio`. */
-export type CoinMFuturesDataTopLongShortPositionRatioRequest = zod.BinanceCoinMGlobalLongShortAccountRatioRequest;
+export type CoinMFuturesDataTopLongShortPositionRatioRequest = zod.SchemaTypes<typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema>["input"];
 
 /** The request of `GET coinMFutures.data.topLongShortAccountRatio`. */
-export type CoinMFuturesDataTopLongShortAccountRatioRequest = zod.BinanceCoinMGlobalLongShortAccountRatioRequest;
+export type CoinMFuturesDataTopLongShortAccountRatioRequest = zod.SchemaTypes<typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema>["input"];
 
 /** The request of `GET coinMFutures.data.globalLongShortAccountRatio`. */
-export type CoinMFuturesDataGlobalLongShortAccountRatioRequest = zod.BinanceCoinMGlobalLongShortAccountRatioRequest;
+export type CoinMFuturesDataGlobalLongShortAccountRatioRequest = zod.SchemaTypes<typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema>["input"];
 
 /** The request of `GET coinMFutures.data.takerBuySellVol`. */
-export type CoinMFuturesDataTakerBuySellVolRequest = zod.BinanceCoinMTakerBuySellVolRequest;
+export type CoinMFuturesDataTakerBuySellVolRequest = zod.SchemaTypes<typeof zod.BinanceCoinMTakerBuySellVolRequestSchema>["input"];
 
 /** The request of `GET coinMFutures.data.basis`. */
-export type CoinMFuturesDataBasisRequest = zod.BinanceCoinMBasisRequest;
+export type CoinMFuturesDataBasisRequest = zod.SchemaTypes<typeof zod.BinanceCoinMBasisRequestSchema>["input"];
 
 /** The request of `GET coinMFutures.data.deliveryPrice`. */
-export type CoinMFuturesDataDeliveryPriceRequest = zod.BinanceCoinMDeliveryPriceRequest;
+export type CoinMFuturesDataDeliveryPriceRequest = zod.SchemaTypes<typeof zod.BinanceCoinMDeliveryPriceRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.depth`. */
-export type FapiV1DepthRequest = zod.BinanceFapiDepthRequest;
+export type FapiV1DepthRequest = zod.SchemaTypes<typeof zod.BinanceFapiDepthRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.rpiDepth`. */
-export type FapiV1RpiDepthRequest = zod.BinanceFapiRpiDepthRequest;
+export type FapiV1RpiDepthRequest = zod.SchemaTypes<typeof zod.BinanceFapiRpiDepthRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.trades`. */
-export type FapiV1TradesRequest = zod.BinanceFapiTradesRequest;
+export type FapiV1TradesRequest = zod.SchemaTypes<typeof zod.BinanceFapiTradesRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.aggTrades`. */
-export type FapiV1AggTradesRequest = zod.BinanceFapiAggTradesRequest;
+export type FapiV1AggTradesRequest = zod.SchemaTypes<typeof zod.BinanceFapiAggTradesRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.klines`. */
-export type FapiV1KlinesRequest = zod.BinanceFapiKlinesRequest;
+export type FapiV1KlinesRequest = zod.SchemaTypes<typeof zod.BinanceFapiKlinesRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.continuousKlines`. */
-export type FapiV1ContinuousKlinesRequest = zod.BinanceFapiContinuousKlinesRequest;
+export type FapiV1ContinuousKlinesRequest = zod.SchemaTypes<typeof zod.BinanceFapiContinuousKlinesRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.indexPriceKlines`. */
-export type FapiV1IndexPriceKlinesRequest = zod.BinanceFapiIndexPriceKlinesRequest;
+export type FapiV1IndexPriceKlinesRequest = zod.SchemaTypes<typeof zod.BinanceFapiIndexPriceKlinesRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.markPriceKlines`. */
-export type FapiV1MarkPriceKlinesRequest = zod.BinanceFapiKlinesRequest;
+export type FapiV1MarkPriceKlinesRequest = zod.SchemaTypes<typeof zod.BinanceFapiKlinesRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.premiumIndexKlines`. */
-export type FapiV1PremiumIndexKlinesRequest = zod.BinanceFapiKlinesRequest;
+export type FapiV1PremiumIndexKlinesRequest = zod.SchemaTypes<typeof zod.BinanceFapiKlinesRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.premiumIndex`. */
-export type FapiV1PremiumIndexRequest = zod.BinanceFapiPremiumIndexRequest;
+export type FapiV1PremiumIndexRequest = zod.SchemaTypes<typeof zod.BinanceFapiPremiumIndexRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.fundingRate`. */
-export type FapiV1FundingRateRequest = zod.BinanceFapiFundingRateRequest;
+export type FapiV1FundingRateRequest = zod.SchemaTypes<typeof zod.BinanceFapiFundingRateRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.ticker.twentyFourHr`. */
-export type FapiV1TickerTwentyFourHrRequest = zod.BinanceFapiTicker24hrRequest;
+export type FapiV1TickerTwentyFourHrRequest = zod.SchemaTypes<typeof zod.BinanceFapiTicker24hrRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.ticker.bookTicker`. */
-export type FapiV1TickerBookTickerRequest = zod.BinanceFapiTickerBookTickerRequest;
+export type FapiV1TickerBookTickerRequest = zod.SchemaTypes<typeof zod.BinanceFapiTickerBookTickerRequestSchema>["input"];
 
 /** The request of `GET fapi.v2.ticker.price`. */
-export type FapiV2TickerPriceRequest = zod.BinanceFapiV2TickerPriceRequest;
+export type FapiV2TickerPriceRequest = zod.SchemaTypes<typeof zod.BinanceFapiV2TickerPriceRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.openInterest`. */
-export type FapiV1OpenInterestRequest = zod.BinanceFapiOpenInterestRequest;
+export type FapiV1OpenInterestRequest = zod.SchemaTypes<typeof zod.BinanceFapiOpenInterestRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.indexInfo`. */
-export type FapiV1IndexInfoRequest = zod.BinanceFapiIndexInfoRequest;
+export type FapiV1IndexInfoRequest = zod.SchemaTypes<typeof zod.BinanceFapiIndexInfoRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.assetIndex`. */
-export type FapiV1AssetIndexRequest = zod.BinanceFapiAssetIndexRequest;
+export type FapiV1AssetIndexRequest = zod.SchemaTypes<typeof zod.BinanceFapiAssetIndexRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.constituents`. */
-export type FapiV1ConstituentsRequest = zod.BinanceFapiConstituentsRequest;
+export type FapiV1ConstituentsRequest = zod.SchemaTypes<typeof zod.BinanceFapiConstituentsRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.insuranceBalance`. */
-export type FapiV1InsuranceBalanceRequest = zod.BinanceFapiInsuranceBalanceRequest;
+export type FapiV1InsuranceBalanceRequest = zod.SchemaTypes<typeof zod.BinanceFapiInsuranceBalanceRequestSchema>["input"];
 
 /** The request of `GET fapi.v1.symbolAdlRisk`. */
-export type FapiV1SymbolAdlRiskRequest = zod.BinanceFapiSymbolAdlRiskRequest;
+export type FapiV1SymbolAdlRiskRequest = zod.SchemaTypes<typeof zod.BinanceFapiSymbolAdlRiskRequestSchema>["input"];
 
 /** The request of `GET futures.data.deliveryPrice`. */
-export type FuturesDataDeliveryPriceRequest = zod.BinanceFuturesDataDeliveryPriceRequest;
+export type FuturesDataDeliveryPriceRequest = zod.SchemaTypes<typeof zod.BinanceFuturesDataDeliveryPriceRequestSchema>["input"];
 
 /** The request of `GET futures.data.openInterestHist`. */
-export type FuturesDataOpenInterestHistRequest = zod.BinanceFuturesDataOpenInterestHistRequest;
+export type FuturesDataOpenInterestHistRequest = zod.SchemaTypes<typeof zod.BinanceFuturesDataOpenInterestHistRequestSchema>["input"];
 
 /** The request of `GET futures.data.topLongShortPositionRatio`. */
-export type FuturesDataTopLongShortPositionRatioRequest = zod.BinanceFuturesDataLongShortRatioRequest;
+export type FuturesDataTopLongShortPositionRatioRequest = zod.SchemaTypes<typeof zod.BinanceFuturesDataLongShortRatioRequestSchema>["input"];
 
 /** The request of `GET futures.data.topLongShortAccountRatio`. */
-export type FuturesDataTopLongShortAccountRatioRequest = zod.BinanceFuturesDataLongShortRatioRequest;
+export type FuturesDataTopLongShortAccountRatioRequest = zod.SchemaTypes<typeof zod.BinanceFuturesDataLongShortRatioRequestSchema>["input"];
 
 /** The request of `GET futures.data.globalLongShortAccountRatio`. */
-export type FuturesDataGlobalLongShortAccountRatioRequest = zod.BinanceFuturesDataLongShortRatioRequest;
+export type FuturesDataGlobalLongShortAccountRatioRequest = zod.SchemaTypes<typeof zod.BinanceFuturesDataLongShortRatioRequestSchema>["input"];
 
 /** The request of `GET futures.data.takerlongshortRatio`. */
-export type FuturesDataTakerlongshortRatioRequest = zod.BinanceFuturesDataLongShortRatioRequest;
+export type FuturesDataTakerlongshortRatioRequest = zod.SchemaTypes<typeof zod.BinanceFuturesDataLongShortRatioRequestSchema>["input"];
 
 /** The request of `GET futures.data.basis`. */
-export type FuturesDataBasisRequest = zod.BinanceFuturesDataBasisRequest;
+export type FuturesDataBasisRequest = zod.SchemaTypes<typeof zod.BinanceFuturesDataBasisRequestSchema>["input"];
 
 /** The object `createBinance` returns: every endpoint at its path. */
 export type BinanceProvider = {
@@ -593,7 +595,7 @@ export type BinanceProvider = {
       aggTrades: {
         (request: ApiV3AggTradesRequest, signal?: AbortSignal): Promise<BinanceAggTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3AggTradesRequest>;
+        readonly schema: typeof zod.BinanceAggTradesRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/avgPrice{query}`
@@ -602,7 +604,7 @@ export type BinanceProvider = {
       avgPrice: {
         (request: ApiV3AvgPriceRequest, signal?: AbortSignal): Promise<BinanceAvgPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3AvgPriceRequest>;
+        readonly schema: typeof zod.BinanceAvgPriceRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/depth{query}`
@@ -611,7 +613,7 @@ export type BinanceProvider = {
       depth: {
         (request: ApiV3DepthRequest, signal?: AbortSignal): Promise<BinanceDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3DepthRequest>;
+        readonly schema: typeof zod.BinanceDepthRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/exchangeInfo{query}`
@@ -620,7 +622,7 @@ export type BinanceProvider = {
       exchangeInfo: {
         (request?: ApiV3ExchangeInfoRequest, signal?: AbortSignal): Promise<BinanceExchangeInfoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3ExchangeInfoRequest>;
+        readonly schema: typeof zod.BinanceExchangeInfoRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/executionRules{query}`
@@ -629,7 +631,7 @@ export type BinanceProvider = {
       executionRules: {
         (request?: ApiV3ExecutionRulesRequest, signal?: AbortSignal): Promise<BinanceExecutionRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3ExecutionRulesRequest>;
+        readonly schema: typeof zod.BinanceExecutionRulesRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/historicalBlockTrades{query}`
@@ -638,7 +640,7 @@ export type BinanceProvider = {
       historicalBlockTrades: {
         (request: ApiV3HistoricalBlockTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalBlockTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3HistoricalBlockTradesRequest>;
+        readonly schema: typeof zod.BinanceHistoricalBlockTradesRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/historicalTrades{query}`
@@ -647,7 +649,7 @@ export type BinanceProvider = {
       historicalTrades: {
         (request: ApiV3HistoricalTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3HistoricalTradesRequest>;
+        readonly schema: typeof zod.BinanceHistoricalTradesRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/klines{query}`
@@ -656,7 +658,7 @@ export type BinanceProvider = {
       klines: {
         (request: ApiV3KlinesRequest, signal?: AbortSignal): Promise<BinanceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3KlinesRequest>;
+        readonly schema: typeof zod.BinanceKlinesRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/ping`
@@ -672,7 +674,7 @@ export type BinanceProvider = {
       referencePrice: {
         (request: ApiV3ReferencePriceRequest, signal?: AbortSignal): Promise<BinanceReferencePriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3ReferencePriceRequest>;
+        readonly schema: typeof zod.BinanceReferencePriceRequestSchema;
       } & {
         /**
          * `GET https://api.binance.com/api/v3/referencePrice/calculation{query}`
@@ -681,7 +683,7 @@ export type BinanceProvider = {
         calculation: {
           (request: ApiV3ReferencePriceCalculationRequest, signal?: AbortSignal): Promise<BinanceReferencePriceCalculationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ReferencePriceCalculationRequest>;
+          readonly schema: typeof zod.BinanceReferencePriceCalculationRequestSchema;
         };
       };
       /**
@@ -698,7 +700,7 @@ export type BinanceProvider = {
       ticker: {
         (request?: ApiV3TickerRequest, signal?: AbortSignal): Promise<BinanceTickerResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3TickerRequest>;
+        readonly schema: typeof zod.BinanceTickerRequestSchema;
       } & {
         /**
          * `GET https://api.binance.com/api/v3/ticker/bookTicker{query}`
@@ -707,7 +709,7 @@ export type BinanceProvider = {
         bookTicker: {
           (request?: ApiV3TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceTickerBookTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3TickerBookTickerRequest>;
+          readonly schema: typeof zod.BinanceTickerBookTickerRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/ticker/price{query}`
@@ -716,7 +718,7 @@ export type BinanceProvider = {
         price: {
           (request?: ApiV3TickerPriceRequest, signal?: AbortSignal): Promise<BinanceTickerPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3TickerPriceRequest>;
+          readonly schema: typeof zod.BinanceTickerPriceRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/ticker/tradingDay{query}`
@@ -725,7 +727,7 @@ export type BinanceProvider = {
         tradingDay: {
           (request?: ApiV3TickerTradingDayRequest, signal?: AbortSignal): Promise<BinanceTickerTradingDayResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3TickerTradingDayRequest>;
+          readonly schema: typeof zod.BinanceTickerTradingDayRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/ticker/24hr{query}`
@@ -734,7 +736,7 @@ export type BinanceProvider = {
         twentyFourHr: {
           (request?: ApiV3TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceTicker24hrResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3TickerTwentyFourHrRequest>;
+          readonly schema: typeof zod.BinanceTicker24hrRequestSchema;
         };
       };
       /**
@@ -744,7 +746,7 @@ export type BinanceProvider = {
       trades: {
         (request: ApiV3TradesRequest, signal?: AbortSignal): Promise<BinanceTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3TradesRequest>;
+        readonly schema: typeof zod.BinanceTradesRequestSchema;
       };
       /**
        * `GET https://api.binance.com/api/v3/uiKlines{query}`
@@ -753,7 +755,7 @@ export type BinanceProvider = {
       uiKlines: {
         (request: ApiV3UiKlinesRequest, signal?: AbortSignal): Promise<BinanceUiKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV3UiKlinesRequest>;
+        readonly schema: typeof zod.BinanceKlinesRequestSchema;
       };
     };
   };
@@ -766,7 +768,7 @@ export type BinanceProvider = {
       blockTrades: {
         (request?: EapiV1BlockTradesRequest, signal?: AbortSignal): Promise<BinanceOptionBlockTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1BlockTradesRequest>;
+        readonly schema: typeof zod.BinanceOptionBlockTradesRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/depth{query}`
@@ -775,7 +777,7 @@ export type BinanceProvider = {
       depth: {
         (request: EapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceOptionDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1DepthRequest>;
+        readonly schema: typeof zod.BinanceOptionDepthRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/exchangeInfo`
@@ -791,7 +793,7 @@ export type BinanceProvider = {
       exerciseHistory: {
         (request?: EapiV1ExerciseHistoryRequest, signal?: AbortSignal): Promise<BinanceOptionExerciseHistoryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1ExerciseHistoryRequest>;
+        readonly schema: typeof zod.BinanceOptionExerciseHistoryRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/index{query}`
@@ -800,7 +802,7 @@ export type BinanceProvider = {
       index: {
         (request: EapiV1IndexRequest, signal?: AbortSignal): Promise<BinanceOptionIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1IndexRequest>;
+        readonly schema: typeof zod.BinanceOptionIndexRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/klines{query}`
@@ -809,7 +811,7 @@ export type BinanceProvider = {
       klines: {
         (request: EapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceOptionKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1KlinesRequest>;
+        readonly schema: typeof zod.BinanceOptionKlinesRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/mark{query}`
@@ -818,7 +820,7 @@ export type BinanceProvider = {
       mark: {
         (request?: EapiV1MarkRequest, signal?: AbortSignal): Promise<BinanceOptionMarkPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1MarkRequest>;
+        readonly schema: typeof zod.BinanceOptionMarkPriceRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/openInterest{query}`
@@ -827,7 +829,7 @@ export type BinanceProvider = {
       openInterest: {
         (request: EapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceOptionOpenInterestResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1OpenInterestRequest>;
+        readonly schema: typeof zod.BinanceOptionOpenInterestRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/ping`
@@ -843,7 +845,7 @@ export type BinanceProvider = {
       ticker: {
         (request?: EapiV1TickerRequest, signal?: AbortSignal): Promise<BinanceOptionTickerResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1TickerRequest>;
+        readonly schema: typeof zod.BinanceOptionTickerRequestSchema;
       };
       /**
        * `GET https://eapi.binance.com/eapi/v1/time`
@@ -859,7 +861,7 @@ export type BinanceProvider = {
       trades: {
         (request: EapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceOptionTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<EapiV1TradesRequest>;
+        readonly schema: typeof zod.BinanceOptionTradesRequestSchema;
       };
     };
   };
@@ -872,7 +874,7 @@ export type BinanceProvider = {
       aggTrades: {
         (request: FapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceFapiAggTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1AggTradesRequest>;
+        readonly schema: typeof zod.BinanceFapiAggTradesRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/assetIndex{query}`
@@ -881,7 +883,7 @@ export type BinanceProvider = {
       assetIndex: {
         (request?: FapiV1AssetIndexRequest, signal?: AbortSignal): Promise<BinanceFapiAssetIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1AssetIndexRequest>;
+        readonly schema: typeof zod.BinanceFapiAssetIndexRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/constituents{query}`
@@ -890,7 +892,7 @@ export type BinanceProvider = {
       constituents: {
         (request: FapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceFapiConstituentsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1ConstituentsRequest>;
+        readonly schema: typeof zod.BinanceFapiConstituentsRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/continuousKlines{query}`
@@ -899,7 +901,7 @@ export type BinanceProvider = {
       continuousKlines: {
         (request: FapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiContinuousKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1ContinuousKlinesRequest>;
+        readonly schema: typeof zod.BinanceFapiContinuousKlinesRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/depth{query}`
@@ -908,7 +910,7 @@ export type BinanceProvider = {
       depth: {
         (request: FapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceFapiDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1DepthRequest>;
+        readonly schema: typeof zod.BinanceFapiDepthRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/exchangeInfo`
@@ -931,7 +933,7 @@ export type BinanceProvider = {
       fundingRate: {
         (request?: FapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceFapiFundingRateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1FundingRateRequest>;
+        readonly schema: typeof zod.BinanceFapiFundingRateRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/indexInfo{query}`
@@ -940,7 +942,7 @@ export type BinanceProvider = {
       indexInfo: {
         (request?: FapiV1IndexInfoRequest, signal?: AbortSignal): Promise<BinanceFapiIndexInfoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1IndexInfoRequest>;
+        readonly schema: typeof zod.BinanceFapiIndexInfoRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/indexPriceKlines{query}`
@@ -949,7 +951,7 @@ export type BinanceProvider = {
       indexPriceKlines: {
         (request: FapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiIndexPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1IndexPriceKlinesRequest>;
+        readonly schema: typeof zod.BinanceFapiIndexPriceKlinesRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/insuranceBalance{query}`
@@ -958,7 +960,7 @@ export type BinanceProvider = {
       insuranceBalance: {
         (request?: FapiV1InsuranceBalanceRequest, signal?: AbortSignal): Promise<BinanceFapiInsuranceBalanceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1InsuranceBalanceRequest>;
+        readonly schema: typeof zod.BinanceFapiInsuranceBalanceRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/klines{query}`
@@ -967,7 +969,7 @@ export type BinanceProvider = {
       klines: {
         (request: FapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceFapiKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1KlinesRequest>;
+        readonly schema: typeof zod.BinanceFapiKlinesRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/markPriceKlines{query}`
@@ -976,7 +978,7 @@ export type BinanceProvider = {
       markPriceKlines: {
         (request: FapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiMarkPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1MarkPriceKlinesRequest>;
+        readonly schema: typeof zod.BinanceFapiKlinesRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/openInterest{query}`
@@ -985,7 +987,7 @@ export type BinanceProvider = {
       openInterest: {
         (request: FapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceFapiOpenInterestResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1OpenInterestRequest>;
+        readonly schema: typeof zod.BinanceFapiOpenInterestRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/ping`
@@ -1001,7 +1003,7 @@ export type BinanceProvider = {
       premiumIndex: {
         (request?: FapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1PremiumIndexRequest>;
+        readonly schema: typeof zod.BinanceFapiPremiumIndexRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/premiumIndexKlines{query}`
@@ -1010,7 +1012,7 @@ export type BinanceProvider = {
       premiumIndexKlines: {
         (request: FapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1PremiumIndexKlinesRequest>;
+        readonly schema: typeof zod.BinanceFapiKlinesRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/rpiDepth{query}`
@@ -1019,7 +1021,7 @@ export type BinanceProvider = {
       rpiDepth: {
         (request: FapiV1RpiDepthRequest, signal?: AbortSignal): Promise<BinanceFapiRpiDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1RpiDepthRequest>;
+        readonly schema: typeof zod.BinanceFapiRpiDepthRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/symbolAdlRisk{query}`
@@ -1028,7 +1030,7 @@ export type BinanceProvider = {
       symbolAdlRisk: {
         (request?: FapiV1SymbolAdlRiskRequest, signal?: AbortSignal): Promise<BinanceFapiSymbolAdlRiskResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1SymbolAdlRiskRequest>;
+        readonly schema: typeof zod.BinanceFapiSymbolAdlRiskRequestSchema;
       };
       ticker: {
         /**
@@ -1038,7 +1040,7 @@ export type BinanceProvider = {
         bookTicker: {
           (request?: FapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceFapiTickerBookTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1TickerBookTickerRequest>;
+          readonly schema: typeof zod.BinanceFapiTickerBookTickerRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/ticker/24hr{query}`
@@ -1047,7 +1049,7 @@ export type BinanceProvider = {
         twentyFourHr: {
           (request?: FapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceFapiTicker24hrResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1TickerTwentyFourHrRequest>;
+          readonly schema: typeof zod.BinanceFapiTicker24hrRequestSchema;
         };
       };
       /**
@@ -1064,7 +1066,7 @@ export type BinanceProvider = {
       trades: {
         (request: FapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceFapiTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FapiV1TradesRequest>;
+        readonly schema: typeof zod.BinanceFapiTradesRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/fapi/v1/tradingSchedule`
@@ -1083,7 +1085,7 @@ export type BinanceProvider = {
         price: {
           (request?: FapiV2TickerPriceRequest, signal?: AbortSignal): Promise<BinanceFapiV2TickerPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV2TickerPriceRequest>;
+          readonly schema: typeof zod.BinanceFapiV2TickerPriceRequestSchema;
         };
       };
     };
@@ -1097,7 +1099,7 @@ export type BinanceProvider = {
       aggTrades: {
         (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1AggTradesRequest>;
+        readonly schema: typeof zod.BinanceCoinMAggTradesRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/constituents{query}`
@@ -1106,7 +1108,7 @@ export type BinanceProvider = {
       constituents: {
         (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
+        readonly schema: typeof zod.BinanceCoinMConstituentsRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/continuousKlines{query}`
@@ -1115,7 +1117,7 @@ export type BinanceProvider = {
       continuousKlines: {
         (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
+        readonly schema: typeof zod.BinanceCoinMContinuousKlinesRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/depth{query}`
@@ -1124,7 +1126,7 @@ export type BinanceProvider = {
       depth: {
         (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1DepthRequest>;
+        readonly schema: typeof zod.BinanceCoinMDepthRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/exchangeInfo`
@@ -1147,7 +1149,7 @@ export type BinanceProvider = {
       fundingRate: {
         (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1FundingRateRequest>;
+        readonly schema: typeof zod.BinanceCoinMFundingRateRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/indexPriceKlines{query}`
@@ -1156,7 +1158,7 @@ export type BinanceProvider = {
       indexPriceKlines: {
         (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
+        readonly schema: typeof zod.BinanceCoinMIndexPriceKlinesRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/klines{query}`
@@ -1165,7 +1167,7 @@ export type BinanceProvider = {
       klines: {
         (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1KlinesRequest>;
+        readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/markPriceKlines{query}`
@@ -1174,7 +1176,7 @@ export type BinanceProvider = {
       markPriceKlines: {
         (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
+        readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/openInterest{query}`
@@ -1183,7 +1185,7 @@ export type BinanceProvider = {
       openInterest: {
         (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
+        readonly schema: typeof zod.BinanceCoinMOpenInterestRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/ping`
@@ -1199,7 +1201,7 @@ export type BinanceProvider = {
       premiumIndex: {
         (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
+        readonly schema: typeof zod.BinanceCoinMPremiumIndexRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/dapi/v1/premiumIndexKlines{query}`
@@ -1208,7 +1210,7 @@ export type BinanceProvider = {
       premiumIndexKlines: {
         (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
+        readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
       };
       ticker: {
         /**
@@ -1218,7 +1220,7 @@ export type BinanceProvider = {
         bookTicker: {
           (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
+          readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/ticker/price{query}`
@@ -1227,7 +1229,7 @@ export type BinanceProvider = {
         price: {
           (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
+          readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/ticker/24hr{query}`
@@ -1236,7 +1238,7 @@ export type BinanceProvider = {
         twentyFourHr: {
           (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
+          readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
         };
       };
       /**
@@ -1253,7 +1255,7 @@ export type BinanceProvider = {
       trades: {
         (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DapiV1TradesRequest>;
+        readonly schema: typeof zod.BinanceCoinMTradesRequestSchema;
       };
     };
   };
@@ -1266,7 +1268,7 @@ export type BinanceProvider = {
       basis: {
         (request: FuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceFuturesDataBasisResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FuturesDataBasisRequest>;
+        readonly schema: typeof zod.BinanceFuturesDataBasisRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/futures/data/delivery-price{query}`
@@ -1275,7 +1277,7 @@ export type BinanceProvider = {
       deliveryPrice: {
         (request: FuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceFuturesDataDeliveryPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FuturesDataDeliveryPriceRequest>;
+        readonly schema: typeof zod.BinanceFuturesDataDeliveryPriceRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/futures/data/globalLongShortAccountRatio{query}`
@@ -1284,7 +1286,7 @@ export type BinanceProvider = {
       globalLongShortAccountRatio: {
         (request: FuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FuturesDataGlobalLongShortAccountRatioRequest>;
+        readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/futures/data/openInterestHist{query}`
@@ -1293,7 +1295,7 @@ export type BinanceProvider = {
       openInterestHist: {
         (request: FuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceFuturesDataOpenInterestHistResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FuturesDataOpenInterestHistRequest>;
+        readonly schema: typeof zod.BinanceFuturesDataOpenInterestHistRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/futures/data/takerlongshortRatio{query}`
@@ -1302,7 +1304,7 @@ export type BinanceProvider = {
       takerlongshortRatio: {
         (request: FuturesDataTakerlongshortRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataTakerlongshortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FuturesDataTakerlongshortRatioRequest>;
+        readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/futures/data/topLongShortAccountRatio{query}`
@@ -1311,7 +1313,7 @@ export type BinanceProvider = {
       topLongShortAccountRatio: {
         (request: FuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FuturesDataTopLongShortAccountRatioRequest>;
+        readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
       };
       /**
        * `GET https://fapi.binance.com/futures/data/topLongShortPositionRatio{query}`
@@ -1320,7 +1322,7 @@ export type BinanceProvider = {
       topLongShortPositionRatio: {
         (request: FuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FuturesDataTopLongShortPositionRatioRequest>;
+        readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
       };
     };
   };
@@ -1333,7 +1335,7 @@ export type BinanceProvider = {
       basis: {
         (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
+        readonly schema: typeof zod.BinanceCoinMBasisRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/futures/data/delivery-price{query}`
@@ -1342,7 +1344,7 @@ export type BinanceProvider = {
       deliveryPrice: {
         (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
+        readonly schema: typeof zod.BinanceCoinMDeliveryPriceRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/futures/data/globalLongShortAccountRatio{query}`
@@ -1351,7 +1353,7 @@ export type BinanceProvider = {
       globalLongShortAccountRatio: {
         (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
+        readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/futures/data/openInterestHist{query}`
@@ -1360,7 +1362,7 @@ export type BinanceProvider = {
       openInterestHist: {
         (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
+        readonly schema: typeof zod.BinanceCoinMOpenInterestHistRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/futures/data/takerBuySellVol{query}`
@@ -1369,7 +1371,7 @@ export type BinanceProvider = {
       takerBuySellVol: {
         (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
+        readonly schema: typeof zod.BinanceCoinMTakerBuySellVolRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/futures/data/topLongShortAccountRatio{query}`
@@ -1378,7 +1380,7 @@ export type BinanceProvider = {
       topLongShortAccountRatio: {
         (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
+        readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
       };
       /**
        * `GET https://dapi.binance.com/futures/data/topLongShortPositionRatio{query}`
@@ -1387,7 +1389,7 @@ export type BinanceProvider = {
       topLongShortPositionRatio: {
         (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
+        readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
       };
     };
   };
@@ -1441,7 +1443,7 @@ export type BinanceProvider = {
           aggTrades: {
             (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1AggTradesRequest>;
+            readonly schema: typeof zod.BinanceCoinMAggTradesRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/constituents{query}`
@@ -1450,7 +1452,7 @@ export type BinanceProvider = {
           constituents: {
             (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
+            readonly schema: typeof zod.BinanceCoinMConstituentsRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/continuousKlines{query}`
@@ -1459,7 +1461,7 @@ export type BinanceProvider = {
           continuousKlines: {
             (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
+            readonly schema: typeof zod.BinanceCoinMContinuousKlinesRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/depth{query}`
@@ -1468,7 +1470,7 @@ export type BinanceProvider = {
           depth: {
             (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1DepthRequest>;
+            readonly schema: typeof zod.BinanceCoinMDepthRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/exchangeInfo`
@@ -1491,7 +1493,7 @@ export type BinanceProvider = {
           fundingRate: {
             (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1FundingRateRequest>;
+            readonly schema: typeof zod.BinanceCoinMFundingRateRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/indexPriceKlines{query}`
@@ -1500,7 +1502,7 @@ export type BinanceProvider = {
           indexPriceKlines: {
             (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
+            readonly schema: typeof zod.BinanceCoinMIndexPriceKlinesRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/klines{query}`
@@ -1509,7 +1511,7 @@ export type BinanceProvider = {
           klines: {
             (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1KlinesRequest>;
+            readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/markPriceKlines{query}`
@@ -1518,7 +1520,7 @@ export type BinanceProvider = {
           markPriceKlines: {
             (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
+            readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/openInterest{query}`
@@ -1527,7 +1529,7 @@ export type BinanceProvider = {
           openInterest: {
             (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
+            readonly schema: typeof zod.BinanceCoinMOpenInterestRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/ping`
@@ -1543,7 +1545,7 @@ export type BinanceProvider = {
           premiumIndex: {
             (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
+            readonly schema: typeof zod.BinanceCoinMPremiumIndexRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/premiumIndexKlines{query}`
@@ -1552,7 +1554,7 @@ export type BinanceProvider = {
           premiumIndexKlines: {
             (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
+            readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
           };
           ticker: {
             /**
@@ -1562,7 +1564,7 @@ export type BinanceProvider = {
             bookTicker: {
               (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
+              readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/ticker/price{query}`
@@ -1571,7 +1573,7 @@ export type BinanceProvider = {
             price: {
               (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
+              readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/ticker/24hr{query}`
@@ -1580,7 +1582,7 @@ export type BinanceProvider = {
             twentyFourHr: {
               (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
+              readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
             };
           };
           /**
@@ -1597,7 +1599,7 @@ export type BinanceProvider = {
           trades: {
             (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1TradesRequest>;
+            readonly schema: typeof zod.BinanceCoinMTradesRequestSchema;
           };
         };
       };
@@ -1610,7 +1612,7 @@ export type BinanceProvider = {
           basis: {
             (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
+            readonly schema: typeof zod.BinanceCoinMBasisRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/futures/data/delivery-price{query}`
@@ -1619,7 +1621,7 @@ export type BinanceProvider = {
           deliveryPrice: {
             (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
+            readonly schema: typeof zod.BinanceCoinMDeliveryPriceRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/futures/data/globalLongShortAccountRatio{query}`
@@ -1628,7 +1630,7 @@ export type BinanceProvider = {
           globalLongShortAccountRatio: {
             (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
+            readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/futures/data/openInterestHist{query}`
@@ -1637,7 +1639,7 @@ export type BinanceProvider = {
           openInterestHist: {
             (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
+            readonly schema: typeof zod.BinanceCoinMOpenInterestHistRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/futures/data/takerBuySellVol{query}`
@@ -1646,7 +1648,7 @@ export type BinanceProvider = {
           takerBuySellVol: {
             (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
+            readonly schema: typeof zod.BinanceCoinMTakerBuySellVolRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/futures/data/topLongShortAccountRatio{query}`
@@ -1655,7 +1657,7 @@ export type BinanceProvider = {
           topLongShortAccountRatio: {
             (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
+            readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/futures/data/topLongShortPositionRatio{query}`
@@ -1664,7 +1666,7 @@ export type BinanceProvider = {
           topLongShortPositionRatio: {
             (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
+            readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
           };
         };
       };
@@ -1693,7 +1695,7 @@ export type BinanceProvider = {
         aggTrades: {
           (request: ApiV3AggTradesRequest, signal?: AbortSignal): Promise<BinanceAggTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3AggTradesRequest>;
+          readonly schema: typeof zod.BinanceAggTradesRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/avgPrice{query}`
@@ -1702,7 +1704,7 @@ export type BinanceProvider = {
         avgPrice: {
           (request: ApiV3AvgPriceRequest, signal?: AbortSignal): Promise<BinanceAvgPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3AvgPriceRequest>;
+          readonly schema: typeof zod.BinanceAvgPriceRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/depth{query}`
@@ -1711,7 +1713,7 @@ export type BinanceProvider = {
         depth: {
           (request: ApiV3DepthRequest, signal?: AbortSignal): Promise<BinanceDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3DepthRequest>;
+          readonly schema: typeof zod.BinanceDepthRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/exchangeInfo{query}`
@@ -1720,7 +1722,7 @@ export type BinanceProvider = {
         exchangeInfo: {
           (request?: ApiV3ExchangeInfoRequest, signal?: AbortSignal): Promise<BinanceExchangeInfoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ExchangeInfoRequest>;
+          readonly schema: typeof zod.BinanceExchangeInfoRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/executionRules{query}`
@@ -1729,7 +1731,7 @@ export type BinanceProvider = {
         executionRules: {
           (request?: ApiV3ExecutionRulesRequest, signal?: AbortSignal): Promise<BinanceExecutionRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ExecutionRulesRequest>;
+          readonly schema: typeof zod.BinanceExecutionRulesRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/historicalBlockTrades{query}`
@@ -1738,7 +1740,7 @@ export type BinanceProvider = {
         historicalBlockTrades: {
           (request: ApiV3HistoricalBlockTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalBlockTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3HistoricalBlockTradesRequest>;
+          readonly schema: typeof zod.BinanceHistoricalBlockTradesRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/historicalTrades{query}`
@@ -1747,7 +1749,7 @@ export type BinanceProvider = {
         historicalTrades: {
           (request: ApiV3HistoricalTradesRequest, signal?: AbortSignal): Promise<BinanceHistoricalTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3HistoricalTradesRequest>;
+          readonly schema: typeof zod.BinanceHistoricalTradesRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/klines{query}`
@@ -1756,7 +1758,7 @@ export type BinanceProvider = {
         klines: {
           (request: ApiV3KlinesRequest, signal?: AbortSignal): Promise<BinanceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3KlinesRequest>;
+          readonly schema: typeof zod.BinanceKlinesRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/ping`
@@ -1772,7 +1774,7 @@ export type BinanceProvider = {
         referencePrice: {
           (request: ApiV3ReferencePriceRequest, signal?: AbortSignal): Promise<BinanceReferencePriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ReferencePriceRequest>;
+          readonly schema: typeof zod.BinanceReferencePriceRequestSchema;
         } & {
           /**
            * `GET https://api.binance.com/api/v3/referencePrice/calculation{query}`
@@ -1781,7 +1783,7 @@ export type BinanceProvider = {
           calculation: {
             (request: ApiV3ReferencePriceCalculationRequest, signal?: AbortSignal): Promise<BinanceReferencePriceCalculationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3ReferencePriceCalculationRequest>;
+            readonly schema: typeof zod.BinanceReferencePriceCalculationRequestSchema;
           };
         };
         /**
@@ -1798,7 +1800,7 @@ export type BinanceProvider = {
         ticker: {
           (request?: ApiV3TickerRequest, signal?: AbortSignal): Promise<BinanceTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3TickerRequest>;
+          readonly schema: typeof zod.BinanceTickerRequestSchema;
         } & {
           /**
            * `GET https://api.binance.com/api/v3/ticker/bookTicker{query}`
@@ -1807,7 +1809,7 @@ export type BinanceProvider = {
           bookTicker: {
             (request?: ApiV3TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceTickerBookTickerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3TickerBookTickerRequest>;
+            readonly schema: typeof zod.BinanceTickerBookTickerRequestSchema;
           };
           /**
            * `GET https://api.binance.com/api/v3/ticker/price{query}`
@@ -1816,7 +1818,7 @@ export type BinanceProvider = {
           price: {
             (request?: ApiV3TickerPriceRequest, signal?: AbortSignal): Promise<BinanceTickerPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3TickerPriceRequest>;
+            readonly schema: typeof zod.BinanceTickerPriceRequestSchema;
           };
           /**
            * `GET https://api.binance.com/api/v3/ticker/tradingDay{query}`
@@ -1825,7 +1827,7 @@ export type BinanceProvider = {
           tradingDay: {
             (request?: ApiV3TickerTradingDayRequest, signal?: AbortSignal): Promise<BinanceTickerTradingDayResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3TickerTradingDayRequest>;
+            readonly schema: typeof zod.BinanceTickerTradingDayRequestSchema;
           };
           /**
            * `GET https://api.binance.com/api/v3/ticker/24hr{query}`
@@ -1834,7 +1836,7 @@ export type BinanceProvider = {
           twentyFourHr: {
             (request?: ApiV3TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceTicker24hrResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3TickerTwentyFourHrRequest>;
+            readonly schema: typeof zod.BinanceTicker24hrRequestSchema;
           };
         };
         /**
@@ -1844,7 +1846,7 @@ export type BinanceProvider = {
         trades: {
           (request: ApiV3TradesRequest, signal?: AbortSignal): Promise<BinanceTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3TradesRequest>;
+          readonly schema: typeof zod.BinanceTradesRequestSchema;
         };
         /**
          * `GET https://api.binance.com/api/v3/uiKlines{query}`
@@ -1853,7 +1855,7 @@ export type BinanceProvider = {
         uiKlines: {
           (request: ApiV3UiKlinesRequest, signal?: AbortSignal): Promise<BinanceUiKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3UiKlinesRequest>;
+          readonly schema: typeof zod.BinanceKlinesRequestSchema;
         };
       };
     };
@@ -1866,7 +1868,7 @@ export type BinanceProvider = {
         blockTrades: {
           (request?: EapiV1BlockTradesRequest, signal?: AbortSignal): Promise<BinanceOptionBlockTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1BlockTradesRequest>;
+          readonly schema: typeof zod.BinanceOptionBlockTradesRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/depth{query}`
@@ -1875,7 +1877,7 @@ export type BinanceProvider = {
         depth: {
           (request: EapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceOptionDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1DepthRequest>;
+          readonly schema: typeof zod.BinanceOptionDepthRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/exchangeInfo`
@@ -1891,7 +1893,7 @@ export type BinanceProvider = {
         exerciseHistory: {
           (request?: EapiV1ExerciseHistoryRequest, signal?: AbortSignal): Promise<BinanceOptionExerciseHistoryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1ExerciseHistoryRequest>;
+          readonly schema: typeof zod.BinanceOptionExerciseHistoryRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/index{query}`
@@ -1900,7 +1902,7 @@ export type BinanceProvider = {
         index: {
           (request: EapiV1IndexRequest, signal?: AbortSignal): Promise<BinanceOptionIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1IndexRequest>;
+          readonly schema: typeof zod.BinanceOptionIndexRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/klines{query}`
@@ -1909,7 +1911,7 @@ export type BinanceProvider = {
         klines: {
           (request: EapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceOptionKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1KlinesRequest>;
+          readonly schema: typeof zod.BinanceOptionKlinesRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/mark{query}`
@@ -1918,7 +1920,7 @@ export type BinanceProvider = {
         mark: {
           (request?: EapiV1MarkRequest, signal?: AbortSignal): Promise<BinanceOptionMarkPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1MarkRequest>;
+          readonly schema: typeof zod.BinanceOptionMarkPriceRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/openInterest{query}`
@@ -1927,7 +1929,7 @@ export type BinanceProvider = {
         openInterest: {
           (request: EapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceOptionOpenInterestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1OpenInterestRequest>;
+          readonly schema: typeof zod.BinanceOptionOpenInterestRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/ping`
@@ -1943,7 +1945,7 @@ export type BinanceProvider = {
         ticker: {
           (request?: EapiV1TickerRequest, signal?: AbortSignal): Promise<BinanceOptionTickerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1TickerRequest>;
+          readonly schema: typeof zod.BinanceOptionTickerRequestSchema;
         };
         /**
          * `GET https://eapi.binance.com/eapi/v1/time`
@@ -1959,7 +1961,7 @@ export type BinanceProvider = {
         trades: {
           (request: EapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceOptionTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<EapiV1TradesRequest>;
+          readonly schema: typeof zod.BinanceOptionTradesRequestSchema;
         };
       };
     };
@@ -1972,7 +1974,7 @@ export type BinanceProvider = {
         aggTrades: {
           (request: FapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceFapiAggTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1AggTradesRequest>;
+          readonly schema: typeof zod.BinanceFapiAggTradesRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/assetIndex{query}`
@@ -1981,7 +1983,7 @@ export type BinanceProvider = {
         assetIndex: {
           (request?: FapiV1AssetIndexRequest, signal?: AbortSignal): Promise<BinanceFapiAssetIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1AssetIndexRequest>;
+          readonly schema: typeof zod.BinanceFapiAssetIndexRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/constituents{query}`
@@ -1990,7 +1992,7 @@ export type BinanceProvider = {
         constituents: {
           (request: FapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceFapiConstituentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1ConstituentsRequest>;
+          readonly schema: typeof zod.BinanceFapiConstituentsRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/continuousKlines{query}`
@@ -1999,7 +2001,7 @@ export type BinanceProvider = {
         continuousKlines: {
           (request: FapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiContinuousKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1ContinuousKlinesRequest>;
+          readonly schema: typeof zod.BinanceFapiContinuousKlinesRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/depth{query}`
@@ -2008,7 +2010,7 @@ export type BinanceProvider = {
         depth: {
           (request: FapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceFapiDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1DepthRequest>;
+          readonly schema: typeof zod.BinanceFapiDepthRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/exchangeInfo`
@@ -2031,7 +2033,7 @@ export type BinanceProvider = {
         fundingRate: {
           (request?: FapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceFapiFundingRateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1FundingRateRequest>;
+          readonly schema: typeof zod.BinanceFapiFundingRateRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/indexInfo{query}`
@@ -2040,7 +2042,7 @@ export type BinanceProvider = {
         indexInfo: {
           (request?: FapiV1IndexInfoRequest, signal?: AbortSignal): Promise<BinanceFapiIndexInfoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1IndexInfoRequest>;
+          readonly schema: typeof zod.BinanceFapiIndexInfoRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/indexPriceKlines{query}`
@@ -2049,7 +2051,7 @@ export type BinanceProvider = {
         indexPriceKlines: {
           (request: FapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiIndexPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1IndexPriceKlinesRequest>;
+          readonly schema: typeof zod.BinanceFapiIndexPriceKlinesRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/insuranceBalance{query}`
@@ -2058,7 +2060,7 @@ export type BinanceProvider = {
         insuranceBalance: {
           (request?: FapiV1InsuranceBalanceRequest, signal?: AbortSignal): Promise<BinanceFapiInsuranceBalanceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1InsuranceBalanceRequest>;
+          readonly schema: typeof zod.BinanceFapiInsuranceBalanceRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/klines{query}`
@@ -2067,7 +2069,7 @@ export type BinanceProvider = {
         klines: {
           (request: FapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceFapiKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1KlinesRequest>;
+          readonly schema: typeof zod.BinanceFapiKlinesRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/markPriceKlines{query}`
@@ -2076,7 +2078,7 @@ export type BinanceProvider = {
         markPriceKlines: {
           (request: FapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiMarkPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1MarkPriceKlinesRequest>;
+          readonly schema: typeof zod.BinanceFapiKlinesRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/openInterest{query}`
@@ -2085,7 +2087,7 @@ export type BinanceProvider = {
         openInterest: {
           (request: FapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceFapiOpenInterestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1OpenInterestRequest>;
+          readonly schema: typeof zod.BinanceFapiOpenInterestRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/ping`
@@ -2101,7 +2103,7 @@ export type BinanceProvider = {
         premiumIndex: {
           (request?: FapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1PremiumIndexRequest>;
+          readonly schema: typeof zod.BinanceFapiPremiumIndexRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/premiumIndexKlines{query}`
@@ -2110,7 +2112,7 @@ export type BinanceProvider = {
         premiumIndexKlines: {
           (request: FapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceFapiPremiumIndexKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1PremiumIndexKlinesRequest>;
+          readonly schema: typeof zod.BinanceFapiKlinesRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/rpiDepth{query}`
@@ -2119,7 +2121,7 @@ export type BinanceProvider = {
         rpiDepth: {
           (request: FapiV1RpiDepthRequest, signal?: AbortSignal): Promise<BinanceFapiRpiDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1RpiDepthRequest>;
+          readonly schema: typeof zod.BinanceFapiRpiDepthRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/symbolAdlRisk{query}`
@@ -2128,7 +2130,7 @@ export type BinanceProvider = {
         symbolAdlRisk: {
           (request?: FapiV1SymbolAdlRiskRequest, signal?: AbortSignal): Promise<BinanceFapiSymbolAdlRiskResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1SymbolAdlRiskRequest>;
+          readonly schema: typeof zod.BinanceFapiSymbolAdlRiskRequestSchema;
         };
         ticker: {
           /**
@@ -2138,7 +2140,7 @@ export type BinanceProvider = {
           bookTicker: {
             (request?: FapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceFapiTickerBookTickerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<FapiV1TickerBookTickerRequest>;
+            readonly schema: typeof zod.BinanceFapiTickerBookTickerRequestSchema;
           };
           /**
            * `GET https://fapi.binance.com/fapi/v1/ticker/24hr{query}`
@@ -2147,7 +2149,7 @@ export type BinanceProvider = {
           twentyFourHr: {
             (request?: FapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceFapiTicker24hrResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<FapiV1TickerTwentyFourHrRequest>;
+            readonly schema: typeof zod.BinanceFapiTicker24hrRequestSchema;
           };
         };
         /**
@@ -2164,7 +2166,7 @@ export type BinanceProvider = {
         trades: {
           (request: FapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceFapiTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FapiV1TradesRequest>;
+          readonly schema: typeof zod.BinanceFapiTradesRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/fapi/v1/tradingSchedule`
@@ -2183,7 +2185,7 @@ export type BinanceProvider = {
           price: {
             (request?: FapiV2TickerPriceRequest, signal?: AbortSignal): Promise<BinanceFapiV2TickerPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<FapiV2TickerPriceRequest>;
+            readonly schema: typeof zod.BinanceFapiV2TickerPriceRequestSchema;
           };
         };
       };
@@ -2197,7 +2199,7 @@ export type BinanceProvider = {
         aggTrades: {
           (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1AggTradesRequest>;
+          readonly schema: typeof zod.BinanceCoinMAggTradesRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/constituents{query}`
@@ -2206,7 +2208,7 @@ export type BinanceProvider = {
         constituents: {
           (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
+          readonly schema: typeof zod.BinanceCoinMConstituentsRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/continuousKlines{query}`
@@ -2215,7 +2217,7 @@ export type BinanceProvider = {
         continuousKlines: {
           (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
+          readonly schema: typeof zod.BinanceCoinMContinuousKlinesRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/depth{query}`
@@ -2224,7 +2226,7 @@ export type BinanceProvider = {
         depth: {
           (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1DepthRequest>;
+          readonly schema: typeof zod.BinanceCoinMDepthRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/exchangeInfo`
@@ -2247,7 +2249,7 @@ export type BinanceProvider = {
         fundingRate: {
           (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1FundingRateRequest>;
+          readonly schema: typeof zod.BinanceCoinMFundingRateRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/indexPriceKlines{query}`
@@ -2256,7 +2258,7 @@ export type BinanceProvider = {
         indexPriceKlines: {
           (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
+          readonly schema: typeof zod.BinanceCoinMIndexPriceKlinesRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/klines{query}`
@@ -2265,7 +2267,7 @@ export type BinanceProvider = {
         klines: {
           (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1KlinesRequest>;
+          readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/markPriceKlines{query}`
@@ -2274,7 +2276,7 @@ export type BinanceProvider = {
         markPriceKlines: {
           (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
+          readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/openInterest{query}`
@@ -2283,7 +2285,7 @@ export type BinanceProvider = {
         openInterest: {
           (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
+          readonly schema: typeof zod.BinanceCoinMOpenInterestRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/ping`
@@ -2299,7 +2301,7 @@ export type BinanceProvider = {
         premiumIndex: {
           (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
+          readonly schema: typeof zod.BinanceCoinMPremiumIndexRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/dapi/v1/premiumIndexKlines{query}`
@@ -2308,7 +2310,7 @@ export type BinanceProvider = {
         premiumIndexKlines: {
           (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
+          readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
         };
         ticker: {
           /**
@@ -2318,7 +2320,7 @@ export type BinanceProvider = {
           bookTicker: {
             (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
+            readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/ticker/price{query}`
@@ -2327,7 +2329,7 @@ export type BinanceProvider = {
           price: {
             (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
+            readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
           };
           /**
            * `GET https://dapi.binance.com/dapi/v1/ticker/24hr{query}`
@@ -2336,7 +2338,7 @@ export type BinanceProvider = {
           twentyFourHr: {
             (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
+            readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
           };
         };
         /**
@@ -2353,7 +2355,7 @@ export type BinanceProvider = {
         trades: {
           (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DapiV1TradesRequest>;
+          readonly schema: typeof zod.BinanceCoinMTradesRequestSchema;
         };
       };
     };
@@ -2366,7 +2368,7 @@ export type BinanceProvider = {
         basis: {
           (request: FuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceFuturesDataBasisResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FuturesDataBasisRequest>;
+          readonly schema: typeof zod.BinanceFuturesDataBasisRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/futures/data/delivery-price{query}`
@@ -2375,7 +2377,7 @@ export type BinanceProvider = {
         deliveryPrice: {
           (request: FuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceFuturesDataDeliveryPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FuturesDataDeliveryPriceRequest>;
+          readonly schema: typeof zod.BinanceFuturesDataDeliveryPriceRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/futures/data/globalLongShortAccountRatio{query}`
@@ -2384,7 +2386,7 @@ export type BinanceProvider = {
         globalLongShortAccountRatio: {
           (request: FuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FuturesDataGlobalLongShortAccountRatioRequest>;
+          readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/futures/data/openInterestHist{query}`
@@ -2393,7 +2395,7 @@ export type BinanceProvider = {
         openInterestHist: {
           (request: FuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceFuturesDataOpenInterestHistResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FuturesDataOpenInterestHistRequest>;
+          readonly schema: typeof zod.BinanceFuturesDataOpenInterestHistRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/futures/data/takerlongshortRatio{query}`
@@ -2402,7 +2404,7 @@ export type BinanceProvider = {
         takerlongshortRatio: {
           (request: FuturesDataTakerlongshortRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataTakerlongshortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FuturesDataTakerlongshortRatioRequest>;
+          readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/futures/data/topLongShortAccountRatio{query}`
@@ -2411,7 +2413,7 @@ export type BinanceProvider = {
         topLongShortAccountRatio: {
           (request: FuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FuturesDataTopLongShortAccountRatioRequest>;
+          readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
         };
         /**
          * `GET https://fapi.binance.com/futures/data/topLongShortPositionRatio{query}`
@@ -2420,7 +2422,7 @@ export type BinanceProvider = {
         topLongShortPositionRatio: {
           (request: FuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceFuturesDataLongShortRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<FuturesDataTopLongShortPositionRatioRequest>;
+          readonly schema: typeof zod.BinanceFuturesDataLongShortRatioRequestSchema;
         };
       };
     };
@@ -2433,7 +2435,7 @@ export type BinanceProvider = {
         basis: {
           (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
+          readonly schema: typeof zod.BinanceCoinMBasisRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/futures/data/delivery-price{query}`
@@ -2442,7 +2444,7 @@ export type BinanceProvider = {
         deliveryPrice: {
           (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
+          readonly schema: typeof zod.BinanceCoinMDeliveryPriceRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/futures/data/globalLongShortAccountRatio{query}`
@@ -2451,7 +2453,7 @@ export type BinanceProvider = {
         globalLongShortAccountRatio: {
           (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
+          readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/futures/data/openInterestHist{query}`
@@ -2460,7 +2462,7 @@ export type BinanceProvider = {
         openInterestHist: {
           (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
+          readonly schema: typeof zod.BinanceCoinMOpenInterestHistRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/futures/data/takerBuySellVol{query}`
@@ -2469,7 +2471,7 @@ export type BinanceProvider = {
         takerBuySellVol: {
           (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
+          readonly schema: typeof zod.BinanceCoinMTakerBuySellVolRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/futures/data/topLongShortAccountRatio{query}`
@@ -2478,7 +2480,7 @@ export type BinanceProvider = {
         topLongShortAccountRatio: {
           (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
+          readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
         };
         /**
          * `GET https://dapi.binance.com/futures/data/topLongShortPositionRatio{query}`
@@ -2487,7 +2489,7 @@ export type BinanceProvider = {
         topLongShortPositionRatio: {
           (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
+          readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
         };
       };
     };
@@ -2541,7 +2543,7 @@ export type BinanceProvider = {
             aggTrades: {
               (request: DapiV1AggTradesRequest, signal?: AbortSignal): Promise<BinanceCoinMAggTradesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1AggTradesRequest>;
+              readonly schema: typeof zod.BinanceCoinMAggTradesRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/constituents{query}`
@@ -2550,7 +2552,7 @@ export type BinanceProvider = {
             constituents: {
               (request: DapiV1ConstituentsRequest, signal?: AbortSignal): Promise<BinanceCoinMConstituentsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1ConstituentsRequest>;
+              readonly schema: typeof zod.BinanceCoinMConstituentsRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/continuousKlines{query}`
@@ -2559,7 +2561,7 @@ export type BinanceProvider = {
             continuousKlines: {
               (request: DapiV1ContinuousKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMContinuousKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1ContinuousKlinesRequest>;
+              readonly schema: typeof zod.BinanceCoinMContinuousKlinesRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/depth{query}`
@@ -2568,7 +2570,7 @@ export type BinanceProvider = {
             depth: {
               (request: DapiV1DepthRequest, signal?: AbortSignal): Promise<BinanceCoinMDepthResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1DepthRequest>;
+              readonly schema: typeof zod.BinanceCoinMDepthRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/exchangeInfo`
@@ -2591,7 +2593,7 @@ export type BinanceProvider = {
             fundingRate: {
               (request: DapiV1FundingRateRequest, signal?: AbortSignal): Promise<BinanceCoinMFundingRateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1FundingRateRequest>;
+              readonly schema: typeof zod.BinanceCoinMFundingRateRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/indexPriceKlines{query}`
@@ -2600,7 +2602,7 @@ export type BinanceProvider = {
             indexPriceKlines: {
               (request: DapiV1IndexPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMIndexPriceKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1IndexPriceKlinesRequest>;
+              readonly schema: typeof zod.BinanceCoinMIndexPriceKlinesRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/klines{query}`
@@ -2609,7 +2611,7 @@ export type BinanceProvider = {
             klines: {
               (request: DapiV1KlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1KlinesRequest>;
+              readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/markPriceKlines{query}`
@@ -2618,7 +2620,7 @@ export type BinanceProvider = {
             markPriceKlines: {
               (request: DapiV1MarkPriceKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMMarkPriceKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1MarkPriceKlinesRequest>;
+              readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/openInterest{query}`
@@ -2627,7 +2629,7 @@ export type BinanceProvider = {
             openInterest: {
               (request: DapiV1OpenInterestRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1OpenInterestRequest>;
+              readonly schema: typeof zod.BinanceCoinMOpenInterestRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/ping`
@@ -2643,7 +2645,7 @@ export type BinanceProvider = {
             premiumIndex: {
               (request?: DapiV1PremiumIndexRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1PremiumIndexRequest>;
+              readonly schema: typeof zod.BinanceCoinMPremiumIndexRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/dapi/v1/premiumIndexKlines{query}`
@@ -2652,7 +2654,7 @@ export type BinanceProvider = {
             premiumIndexKlines: {
               (request: DapiV1PremiumIndexKlinesRequest, signal?: AbortSignal): Promise<BinanceCoinMPremiumIndexKlinesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1PremiumIndexKlinesRequest>;
+              readonly schema: typeof zod.BinanceCoinMKlinesRequestSchema;
             };
             ticker: {
               /**
@@ -2662,7 +2664,7 @@ export type BinanceProvider = {
               bookTicker: {
                 (request?: DapiV1TickerBookTickerRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerBookTickerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<DapiV1TickerBookTickerRequest>;
+                readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
               };
               /**
                * `GET https://dapi.binance.com/dapi/v1/ticker/price{query}`
@@ -2671,7 +2673,7 @@ export type BinanceProvider = {
               price: {
                 (request?: DapiV1TickerPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMTickerPriceResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<DapiV1TickerPriceRequest>;
+                readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
               };
               /**
                * `GET https://dapi.binance.com/dapi/v1/ticker/24hr{query}`
@@ -2680,7 +2682,7 @@ export type BinanceProvider = {
               twentyFourHr: {
                 (request?: DapiV1TickerTwentyFourHrRequest, signal?: AbortSignal): Promise<BinanceCoinMTicker24hrResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<DapiV1TickerTwentyFourHrRequest>;
+                readonly schema: typeof zod.BinanceCoinMTickerRequestSchema;
               };
             };
             /**
@@ -2697,7 +2699,7 @@ export type BinanceProvider = {
             trades: {
               (request: DapiV1TradesRequest, signal?: AbortSignal): Promise<BinanceCoinMTradesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<DapiV1TradesRequest>;
+              readonly schema: typeof zod.BinanceCoinMTradesRequestSchema;
             };
           };
         };
@@ -2710,7 +2712,7 @@ export type BinanceProvider = {
             basis: {
               (request: CoinMFuturesDataBasisRequest, signal?: AbortSignal): Promise<BinanceCoinMBasisResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<CoinMFuturesDataBasisRequest>;
+              readonly schema: typeof zod.BinanceCoinMBasisRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/futures/data/delivery-price{query}`
@@ -2719,7 +2721,7 @@ export type BinanceProvider = {
             deliveryPrice: {
               (request: CoinMFuturesDataDeliveryPriceRequest, signal?: AbortSignal): Promise<BinanceCoinMDeliveryPriceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<CoinMFuturesDataDeliveryPriceRequest>;
+              readonly schema: typeof zod.BinanceCoinMDeliveryPriceRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/futures/data/globalLongShortAccountRatio{query}`
@@ -2728,7 +2730,7 @@ export type BinanceProvider = {
             globalLongShortAccountRatio: {
               (request: CoinMFuturesDataGlobalLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMGlobalLongShortAccountRatioResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<CoinMFuturesDataGlobalLongShortAccountRatioRequest>;
+              readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/futures/data/openInterestHist{query}`
@@ -2737,7 +2739,7 @@ export type BinanceProvider = {
             openInterestHist: {
               (request: CoinMFuturesDataOpenInterestHistRequest, signal?: AbortSignal): Promise<BinanceCoinMOpenInterestHistResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<CoinMFuturesDataOpenInterestHistRequest>;
+              readonly schema: typeof zod.BinanceCoinMOpenInterestHistRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/futures/data/takerBuySellVol{query}`
@@ -2746,7 +2748,7 @@ export type BinanceProvider = {
             takerBuySellVol: {
               (request: CoinMFuturesDataTakerBuySellVolRequest, signal?: AbortSignal): Promise<BinanceCoinMTakerBuySellVolResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<CoinMFuturesDataTakerBuySellVolRequest>;
+              readonly schema: typeof zod.BinanceCoinMTakerBuySellVolRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/futures/data/topLongShortAccountRatio{query}`
@@ -2755,7 +2757,7 @@ export type BinanceProvider = {
             topLongShortAccountRatio: {
               (request: CoinMFuturesDataTopLongShortAccountRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortAccountRatioResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<CoinMFuturesDataTopLongShortAccountRatioRequest>;
+              readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
             };
             /**
              * `GET https://dapi.binance.com/futures/data/topLongShortPositionRatio{query}`
@@ -2764,7 +2766,7 @@ export type BinanceProvider = {
             topLongShortPositionRatio: {
               (request: CoinMFuturesDataTopLongShortPositionRatioRequest, signal?: AbortSignal): Promise<BinanceCoinMTopLongShortPositionRatioResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<CoinMFuturesDataTopLongShortPositionRatioRequest>;
+              readonly schema: typeof zod.BinanceCoinMGlobalLongShortAccountRatioRequestSchema;
             };
           };
         };

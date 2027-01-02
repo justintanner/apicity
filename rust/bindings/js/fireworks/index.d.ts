@@ -212,6 +212,69 @@ export type {
   TranscriptionFeed,
 };
 
+export {
+  AnthropicInputContentBlockSchema,
+  AnthropicInputMessageSchema,
+  AnthropicMessagesRequestSchema,
+  AnthropicThinkingConfigSchema,
+  AnthropicToolDefinitionSchema,
+  FireworksAudioBatchTranscriptionRequestSchema,
+  FireworksAudioBatchTranslationRequestSchema,
+  FireworksAwsS3ConfigSchema,
+  FireworksAzureBlobStorageConfigSchema,
+  FireworksBaseTrainingConfigSchema,
+  FireworksBatchInferenceParametersSchema,
+  FireworksBatchJobCreateRequestSchema,
+  FireworksChatRequestSchema,
+  FireworksCompletionRequestSchema,
+  FireworksCreateApiKeyRequestSchema,
+  FireworksCreateDatasetRequestSchema,
+  FireworksCreateDeployedModelRequestSchema,
+  FireworksCreateDeploymentRequestSchema,
+  FireworksCreateEvaluationJobRequestSchema,
+  FireworksCreateEvaluatorRequestSchema,
+  FireworksCreateModelRequestSchema,
+  FireworksCreateSecretRequestSchema,
+  FireworksCreateUserRequestSchema,
+  FireworksCriterionSchema,
+  FireworksDatasetGetUploadEndpointRequestSchema,
+  FireworksDatasetValidateUploadRequestSchema,
+  FireworksDeleteApiKeyRequestSchema,
+  FireworksDpoJobCreateRequestSchema,
+  FireworksEmbeddingRequestSchema,
+  FireworksEmptySchema,
+  FireworksEvaluatorSourceSchema,
+  FireworksGetUploadEndpointEvaluatorRequestSchema,
+  FireworksGetUploadEndpointRequestSchema,
+  FireworksMessageSchema,
+  FireworksOptionsSchema,
+  FireworksPrepareModelRequestSchema,
+  FireworksRFTCreateRequestSchema,
+  FireworksRFTInferenceParamsSchema,
+  FireworksRLLossConfigSchema,
+  FireworksRerankRequestSchema,
+  FireworksResponseFormatSchema,
+  FireworksRlorRewardWeightSchema,
+  FireworksRlorTrainerJobCreateRequestSchema,
+  FireworksRlorTrainerJobExecuteStepRequestSchema,
+  FireworksSFTCreateRequestSchema,
+  FireworksSFTResumeRequestSchema,
+  FireworksScaleDeploymentRequestSchema,
+  FireworksStreamingTranscriptionOptionsSchema,
+  FireworksToolFunctionSchema,
+  FireworksToolSchema,
+  FireworksTranscriptionRequestSchema,
+  FireworksTranslationRequestSchema,
+  FireworksUpdateDatasetRequestSchema,
+  FireworksUpdateDeployedModelRequestSchema,
+  FireworksUpdateDeploymentRequestSchema,
+  FireworksUpdateEvaluatorRequestSchema,
+  FireworksUpdateModelRequestSchema,
+  FireworksUpdateSecretRequestSchema,
+  FireworksUpdateUserRequestSchema,
+  FireworksValidateUploadRequestSchema,
+  FireworksWandbConfigSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export {
   createRateLimiter,
@@ -231,157 +294,157 @@ export interface FireworksOptions extends ClientOptions {
 }
 
 /** The request of `DELETE inference.v1.accounts.apiKeys`. */
-export type InferenceV1AccountsApiKeysDeleteRequest = zod.FireworksDeleteApiKeyRequest;
+export type InferenceV1AccountsApiKeysDeleteRequest = zod.SchemaTypes<typeof zod.FireworksDeleteApiKeyRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.apiKeys.create`. */
-export type InferenceV1AccountsApiKeysCreateRequest = zod.FireworksCreateApiKeyRequest;
+export type InferenceV1AccountsApiKeysCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateApiKeyRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.batchInferenceJobs.create`. */
-export type InferenceV1AccountsBatchInferenceJobsCreateRequest = zod.FireworksBatchJobCreateRequest;
+export type InferenceV1AccountsBatchInferenceJobsCreateRequest = zod.SchemaTypes<typeof zod.FireworksBatchJobCreateRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.datasets.create`. */
-export type InferenceV1AccountsDatasetsCreateRequest = zod.FireworksCreateDatasetRequest;
+export type InferenceV1AccountsDatasetsCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateDatasetRequestSchema>["input"];
 
 /** The request of `GET inference.v1.accounts.datasets.getDownloadEndpoint`. */
-export type InferenceV1AccountsDatasetsGetDownloadEndpointRequest = zod.FireworksEmpty;
+export type InferenceV1AccountsDatasetsGetDownloadEndpointRequest = zod.SchemaTypes<typeof zod.FireworksEmptySchema>["input"];
 
 /** The request of `POST inference.v1.accounts.datasets.getUploadEndpoint`. */
-export type InferenceV1AccountsDatasetsGetUploadEndpointRequest = zod.FireworksDatasetGetUploadEndpointRequest;
+export type InferenceV1AccountsDatasetsGetUploadEndpointRequest = zod.SchemaTypes<typeof zod.FireworksDatasetGetUploadEndpointRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.datasets.update`. */
-export type InferenceV1AccountsDatasetsUpdateRequest = zod.FireworksUpdateDatasetRequest;
+export type InferenceV1AccountsDatasetsUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateDatasetRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.datasets.validateUpload`. */
-export type InferenceV1AccountsDatasetsValidateUploadRequest = zod.FireworksDatasetValidateUploadRequest;
+export type InferenceV1AccountsDatasetsValidateUploadRequest = zod.SchemaTypes<typeof zod.FireworksDatasetValidateUploadRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.deployedModels.create`. */
-export type InferenceV1AccountsDeployedModelsCreateRequest = zod.FireworksCreateDeployedModelRequest;
+export type InferenceV1AccountsDeployedModelsCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateDeployedModelRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.deployedModels.update`. */
-export type InferenceV1AccountsDeployedModelsUpdateRequest = zod.FireworksUpdateDeployedModelRequest;
+export type InferenceV1AccountsDeployedModelsUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateDeployedModelRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.deployments.create`. */
-export type InferenceV1AccountsDeploymentsCreateRequest = zod.FireworksCreateDeploymentRequest;
+export type InferenceV1AccountsDeploymentsCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateDeploymentRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.deployments.scale`. */
-export type InferenceV1AccountsDeploymentsScaleRequest = zod.FireworksScaleDeploymentRequest;
+export type InferenceV1AccountsDeploymentsScaleRequest = zod.SchemaTypes<typeof zod.FireworksScaleDeploymentRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.deployments.update`. */
-export type InferenceV1AccountsDeploymentsUpdateRequest = zod.FireworksUpdateDeploymentRequest;
+export type InferenceV1AccountsDeploymentsUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateDeploymentRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.dpoJobs.create`. */
-export type InferenceV1AccountsDpoJobsCreateRequest = zod.FireworksDpoJobCreateRequest;
+export type InferenceV1AccountsDpoJobsCreateRequest = zod.SchemaTypes<typeof zod.FireworksDpoJobCreateRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.evaluationJobs.create`. */
-export type InferenceV1AccountsEvaluationJobsCreateRequest = zod.FireworksCreateEvaluationJobRequest;
+export type InferenceV1AccountsEvaluationJobsCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateEvaluationJobRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.evaluators.create`. */
-export type InferenceV1AccountsEvaluatorsCreateRequest = zod.FireworksCreateEvaluatorRequest;
+export type InferenceV1AccountsEvaluatorsCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateEvaluatorRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.evaluators.getUploadEndpoint`. */
-export type InferenceV1AccountsEvaluatorsGetUploadEndpointRequest = zod.FireworksGetUploadEndpointEvaluatorRequest;
+export type InferenceV1AccountsEvaluatorsGetUploadEndpointRequest = zod.SchemaTypes<typeof zod.FireworksGetUploadEndpointEvaluatorRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.evaluators.update`. */
-export type InferenceV1AccountsEvaluatorsUpdateRequest = zod.FireworksUpdateEvaluatorRequest;
+export type InferenceV1AccountsEvaluatorsUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateEvaluatorRequestSchema>["input"];
 
 /** The request of `DELETE inference.v1.accounts.models`. */
-export type InferenceV1AccountsModelsDeleteRequest = zod.FireworksEmpty;
+export type InferenceV1AccountsModelsDeleteRequest = zod.SchemaTypes<typeof zod.FireworksEmptySchema>["input"];
 
 /** The request of `GET inference.v1.accounts.models`. */
-export type InferenceV1AccountsModelsGetRequest = zod.FireworksEmpty;
+export type InferenceV1AccountsModelsGetRequest = zod.SchemaTypes<typeof zod.FireworksEmptySchema>["input"];
 
 /** The request of `POST inference.v1.accounts.models.create`. */
-export type InferenceV1AccountsModelsCreateRequest = zod.FireworksCreateModelRequest;
+export type InferenceV1AccountsModelsCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateModelRequestSchema>["input"];
 
 /** The request of `GET inference.v1.accounts.models.getDownloadEndpoint`. */
-export type InferenceV1AccountsModelsGetDownloadEndpointRequest = zod.FireworksEmpty;
+export type InferenceV1AccountsModelsGetDownloadEndpointRequest = zod.SchemaTypes<typeof zod.FireworksEmptySchema>["input"];
 
 /** The request of `POST inference.v1.accounts.models.getUploadEndpoint`. */
-export type InferenceV1AccountsModelsGetUploadEndpointRequest = zod.FireworksGetUploadEndpointRequest;
+export type InferenceV1AccountsModelsGetUploadEndpointRequest = zod.SchemaTypes<typeof zod.FireworksGetUploadEndpointRequestSchema>["input"];
 
 /** The request of `GET inference.v1.accounts.models.list`. */
-export type InferenceV1AccountsModelsListRequest = zod.FireworksEmpty;
+export type InferenceV1AccountsModelsListRequest = zod.SchemaTypes<typeof zod.FireworksEmptySchema>["input"];
 
 /** The request of `POST inference.v1.accounts.models.prepare`. */
-export type InferenceV1AccountsModelsPrepareRequest = zod.FireworksPrepareModelRequest;
+export type InferenceV1AccountsModelsPrepareRequest = zod.SchemaTypes<typeof zod.FireworksPrepareModelRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.models.update`. */
-export type InferenceV1AccountsModelsUpdateRequest = zod.FireworksUpdateModelRequest;
+export type InferenceV1AccountsModelsUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateModelRequestSchema>["input"];
 
 /** The request of `GET inference.v1.accounts.models.validateUpload`. */
-export type InferenceV1AccountsModelsValidateUploadRequest = zod.FireworksValidateUploadRequest;
+export type InferenceV1AccountsModelsValidateUploadRequest = zod.SchemaTypes<typeof zod.FireworksValidateUploadRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.reinforcementFineTuningJobs.create`. */
-export type InferenceV1AccountsReinforcementFineTuningJobsCreateRequest = zod.FireworksRFTCreateRequest;
+export type InferenceV1AccountsReinforcementFineTuningJobsCreateRequest = zod.SchemaTypes<typeof zod.FireworksRFTCreateRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.rlorTrainerJobs.create`. */
-export type InferenceV1AccountsRlorTrainerJobsCreateRequest = zod.FireworksRlorTrainerJobCreateRequest;
+export type InferenceV1AccountsRlorTrainerJobsCreateRequest = zod.SchemaTypes<typeof zod.FireworksRlorTrainerJobCreateRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.rlorTrainerJobs.executeTrainStep`. */
-export type InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest = zod.FireworksRlorTrainerJobExecuteStepRequest;
+export type InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest = zod.SchemaTypes<typeof zod.FireworksRlorTrainerJobExecuteStepRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.secrets.create`. */
-export type InferenceV1AccountsSecretsCreateRequest = zod.FireworksCreateSecretRequest;
+export type InferenceV1AccountsSecretsCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateSecretRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.secrets.update`. */
-export type InferenceV1AccountsSecretsUpdateRequest = zod.FireworksUpdateSecretRequest;
+export type InferenceV1AccountsSecretsUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateSecretRequestSchema>["input"];
 
 /** The request of `DELETE inference.v1.accounts.supervisedFineTuningJobs`. */
-export type InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest = zod.FireworksEmpty;
+export type InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest = zod.SchemaTypes<typeof zod.FireworksEmptySchema>["input"];
 
 /** The request of `POST inference.v1.accounts.supervisedFineTuningJobs.create`. */
-export type InferenceV1AccountsSupervisedFineTuningJobsCreateRequest = zod.FireworksSFTCreateRequest;
+export type InferenceV1AccountsSupervisedFineTuningJobsCreateRequest = zod.SchemaTypes<typeof zod.FireworksSFTCreateRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.supervisedFineTuningJobs.resume`. */
-export type InferenceV1AccountsSupervisedFineTuningJobsResumeRequest = zod.FireworksSFTResumeRequest;
+export type InferenceV1AccountsSupervisedFineTuningJobsResumeRequest = zod.SchemaTypes<typeof zod.FireworksSFTResumeRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.users.create`. */
-export type InferenceV1AccountsUsersCreateRequest = zod.FireworksCreateUserRequest;
+export type InferenceV1AccountsUsersCreateRequest = zod.SchemaTypes<typeof zod.FireworksCreateUserRequestSchema>["input"];
 
 /** The request of `PATCH inference.v1.accounts.users.update`. */
-export type InferenceV1AccountsUsersUpdateRequest = zod.FireworksUpdateUserRequest;
+export type InferenceV1AccountsUsersUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateUserRequestSchema>["input"];
 
 /** The request of `POST inference.v1.accounts.users.update`. */
-export type PostInferenceV1AccountsUsersUpdateRequest = zod.FireworksUpdateUserRequest;
+export type PostInferenceV1AccountsUsersUpdateRequest = zod.SchemaTypes<typeof zod.FireworksUpdateUserRequestSchema>["input"];
 
 /** The request of `POST inference.v1.audio.batch.transcriptions`. */
-export type InferenceV1AudioBatchTranscriptionsRequest = zod.FireworksAudioBatchTranscriptionRequest;
+export type InferenceV1AudioBatchTranscriptionsRequest = zod.SchemaTypes<typeof zod.FireworksAudioBatchTranscriptionRequestSchema>["input"];
 
 /** The request of `POST inference.v1.audio.batch.translations`. */
-export type InferenceV1AudioBatchTranslationsRequest = zod.FireworksAudioBatchTranslationRequest;
+export type InferenceV1AudioBatchTranslationsRequest = zod.SchemaTypes<typeof zod.FireworksAudioBatchTranslationRequestSchema>["input"];
 
 /** The request of `POST inference.v1.audio.transcriptions`. */
-export type InferenceV1AudioTranscriptionsRequest = zod.FireworksTranscriptionRequest;
+export type InferenceV1AudioTranscriptionsRequest = zod.SchemaTypes<typeof zod.FireworksTranscriptionRequestSchema>["input"];
 
 /** The request of `POST inference.v1.audio.translations`. */
-export type InferenceV1AudioTranslationsRequest = zod.FireworksTranslationRequest;
+export type InferenceV1AudioTranslationsRequest = zod.SchemaTypes<typeof zod.FireworksTranslationRequestSchema>["input"];
 
 /** The request of `POST inference.v1.chat.completions`. */
-export type InferenceV1ChatCompletionsRequest = zod.FireworksChatRequest;
+export type InferenceV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.FireworksChatRequestSchema>["input"];
 
 /** The request of `POST inference.v1.completions`. */
-export type InferenceV1CompletionsRequest = zod.FireworksCompletionRequest;
+export type InferenceV1CompletionsRequest = zod.SchemaTypes<typeof zod.FireworksCompletionRequestSchema>["input"];
 
 /** The request of `POST inference.v1.embeddings`. */
-export type InferenceV1EmbeddingsRequest = zod.FireworksEmbeddingRequest;
+export type InferenceV1EmbeddingsRequest = zod.SchemaTypes<typeof zod.FireworksEmbeddingRequestSchema>["input"];
 
 /** The request of `POST inference.v1.messages`. */
-export type InferenceV1MessagesRequest = zod.AnthropicMessagesRequest;
+export type InferenceV1MessagesRequest = zod.SchemaTypes<typeof zod.AnthropicMessagesRequestSchema>["input"];
 
 /** The request of `POST inference.v1.rerank`. */
-export type InferenceV1RerankRequest = zod.FireworksRerankRequest;
+export type InferenceV1RerankRequest = zod.SchemaTypes<typeof zod.FireworksRerankRequestSchema>["input"];
 
 /** The request of `POST stream.inference.v1.completions`. */
-export type PostStreamInferenceV1CompletionsRequest = zod.FireworksCompletionRequest;
+export type PostStreamInferenceV1CompletionsRequest = zod.SchemaTypes<typeof zod.FireworksCompletionRequestSchema>["input"];
 
 /** The request of `POST stream.inference.v1.messages`. */
-export type PostStreamInferenceV1MessagesRequest = zod.AnthropicMessagesRequest;
+export type PostStreamInferenceV1MessagesRequest = zod.SchemaTypes<typeof zod.AnthropicMessagesRequestSchema>["input"];
 
 /** The request of `POST stream.inference.v1.chat.completions`. */
-export type PostStreamInferenceV1ChatCompletionsRequest = zod.FireworksChatRequest;
+export type PostStreamInferenceV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.FireworksChatRequestSchema>["input"];
 
 /** The request of `WS inference.v1.audio.transcriptions.streaming`. */
-export type InferenceV1AudioTranscriptionsStreamingRequest = zod.FireworksStreamingTranscriptionOptions;
+export type InferenceV1AudioTranscriptionsStreamingRequest = zod.SchemaTypes<typeof zod.FireworksStreamingTranscriptionOptionsSchema>["input"];
 
 /** The object `createFireworks` returns: every endpoint at its path. */
 export type FireworksProvider = {
@@ -395,7 +458,7 @@ export type FireworksProvider = {
         completions: {
           (request: InferenceV1ChatCompletionsRequest, signal?: AbortSignal): Promise<FireworksChatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<InferenceV1ChatCompletionsRequest>;
+          readonly schema: typeof zod.FireworksChatRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -407,7 +470,7 @@ export type FireworksProvider = {
       completions: {
         (request: InferenceV1CompletionsRequest, signal?: AbortSignal): Promise<FireworksCompletionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<InferenceV1CompletionsRequest>;
+        readonly schema: typeof zod.FireworksCompletionRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -418,7 +481,7 @@ export type FireworksProvider = {
       embeddings: {
         (request: InferenceV1EmbeddingsRequest, signal?: AbortSignal): Promise<FireworksEmbeddingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<InferenceV1EmbeddingsRequest>;
+        readonly schema: typeof zod.FireworksEmbeddingRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -429,7 +492,7 @@ export type FireworksProvider = {
       rerank: {
         (request: InferenceV1RerankRequest, signal?: AbortSignal): Promise<FireworksRerankResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<InferenceV1RerankRequest>;
+        readonly schema: typeof zod.FireworksRerankRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -440,7 +503,7 @@ export type FireworksProvider = {
       messages: {
         (request: InferenceV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessagesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<InferenceV1MessagesRequest>;
+        readonly schema: typeof zod.AnthropicMessagesRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -452,7 +515,7 @@ export type FireworksProvider = {
         transcriptions: {
           (request: InferenceV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksTranscriptionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<InferenceV1AudioTranscriptionsRequest>;
+          readonly schema: typeof zod.FireworksTranscriptionRequestSchema;
         } & {
           /**
            * `WS wss://audio-streaming.api.fireworks.ai/v1/audio/transcriptions/streaming`
@@ -461,7 +524,7 @@ export type FireworksProvider = {
           streaming: {
             (options?: InferenceV1AudioTranscriptionsStreamingRequest): TranscriptionFeed;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AudioTranscriptionsStreamingRequest>;
+            readonly schema: typeof zod.FireworksStreamingTranscriptionOptionsSchema;
           };
         };
         /**
@@ -471,7 +534,7 @@ export type FireworksProvider = {
         translations: {
           (request: InferenceV1AudioTranslationsRequest, signal?: AbortSignal): Promise<FireworksTranslationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<InferenceV1AudioTranslationsRequest>;
+          readonly schema: typeof zod.FireworksTranslationRequestSchema;
         };
         batch: {
           /**
@@ -481,7 +544,7 @@ export type FireworksProvider = {
           transcriptions: {
             (request: InferenceV1AudioBatchTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AudioBatchTranscriptionsRequest>;
+            readonly schema: typeof zod.FireworksAudioBatchTranscriptionRequestSchema;
           };
           /**
            * `POST https://api.fireworks.ai/inference/v1/audio/translations`
@@ -490,7 +553,7 @@ export type FireworksProvider = {
           translations: {
             (request: InferenceV1AudioBatchTranslationsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AudioBatchTranslationsRequest>;
+            readonly schema: typeof zod.FireworksAudioBatchTranslationRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/batch_job/{batchId}`
@@ -535,7 +598,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<FireworksUser>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsUsersCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateUserRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/users/{userId}`
@@ -551,7 +614,7 @@ export type FireworksProvider = {
           update: {
             (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
+            readonly schema: typeof zod.FireworksUpdateUserRequestSchema;
           } & {
             /**
              * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/users/{userId}`
@@ -560,7 +623,7 @@ export type FireworksProvider = {
             post: {
               (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateUserRequestSchema;
             };
           };
           /**
@@ -570,7 +633,7 @@ export type FireworksProvider = {
           post: {
             (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<FireworksUser>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsUsersCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateUserRequestSchema;
           };
         };
         apiKeys: {
@@ -590,7 +653,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, userId: string, request: InferenceV1AccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<FireworksApiKey>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsApiKeysCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateApiKeyRequestSchema;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/users/{userId}/apiKeys:delete`
@@ -599,7 +662,7 @@ export type FireworksProvider = {
           delete: {
             (accountId: string, userId: string, request: InferenceV1AccountsApiKeysDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsApiKeysDeleteRequest>;
+            readonly schema: typeof zod.FireworksDeleteApiKeyRequestSchema;
           };
         };
         secrets: {
@@ -619,7 +682,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsSecretsCreateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsSecretsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateSecretRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/secrets/{secretId}`
@@ -635,7 +698,7 @@ export type FireworksProvider = {
           update: {
             (accountId: string, secretId: string, request: InferenceV1AccountsSecretsUpdateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsSecretsUpdateRequest>;
+            readonly schema: typeof zod.FireworksUpdateSecretRequestSchema;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/secrets/{secretId}`
@@ -653,7 +716,7 @@ export type FireworksProvider = {
           list: {
             (accountId: string, request?: InferenceV1AccountsModelsListRequest, signal?: AbortSignal): Promise<FireworksListModelsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsListRequest>;
+            readonly schema: typeof zod.FireworksEmptySchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -664,7 +727,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateModelRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}`
@@ -673,7 +736,7 @@ export type FireworksProvider = {
           get: {
             (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsGetRequest>;
+            readonly schema: typeof zod.FireworksEmptySchema;
           };
           /**
            * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}`
@@ -682,7 +745,7 @@ export type FireworksProvider = {
           update: {
             (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
+            readonly schema: typeof zod.FireworksUpdateModelRequestSchema;
           } & {
             /**
              * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}`
@@ -691,7 +754,7 @@ export type FireworksProvider = {
             post: {
               (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateModelRequestSchema;
             };
           };
           /**
@@ -701,7 +764,7 @@ export type FireworksProvider = {
           delete: {
             (accountId: string, modelId: string, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsDeleteRequest>;
+            readonly schema: typeof zod.FireworksEmptySchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:prepare`
@@ -710,7 +773,7 @@ export type FireworksProvider = {
           prepare: {
             (accountId: string, modelId: string, request: InferenceV1AccountsModelsPrepareRequest, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsPrepareRequest>;
+            readonly schema: typeof zod.FireworksPrepareModelRequestSchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:getUploadEndpoint`
@@ -719,7 +782,7 @@ export type FireworksProvider = {
           getUploadEndpoint: {
             (accountId: string, modelId: string, request: InferenceV1AccountsModelsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsGetUploadEndpointRequest>;
+            readonly schema: typeof zod.FireworksGetUploadEndpointRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:getDownloadEndpoint`
@@ -728,7 +791,7 @@ export type FireworksProvider = {
           getDownloadEndpoint: {
             (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetDownloadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsGetDownloadEndpointRequest>;
+            readonly schema: typeof zod.FireworksEmptySchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:validateUpload`
@@ -737,7 +800,7 @@ export type FireworksProvider = {
           validateUpload: {
             (accountId: string, modelId: string, request?: InferenceV1AccountsModelsValidateUploadRequest, signal?: AbortSignal): Promise<FireworksValidateUploadResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsValidateUploadRequest>;
+            readonly schema: typeof zod.FireworksValidateUploadRequestSchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/models`
@@ -746,7 +809,7 @@ export type FireworksProvider = {
           post: {
             (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<FireworksModel>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsModelsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateModelRequestSchema;
           };
         };
         datasets: {
@@ -766,7 +829,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsDatasetsCreateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDatasetsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateDatasetRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}`
@@ -782,7 +845,7 @@ export type FireworksProvider = {
           update: {
             (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsUpdateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDatasetsUpdateRequest>;
+            readonly schema: typeof zod.FireworksUpdateDatasetRequestSchema;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}`
@@ -798,7 +861,7 @@ export type FireworksProvider = {
           getUploadEndpoint: {
             (accountId: string, datasetId: string, request: InferenceV1AccountsDatasetsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetUploadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetUploadEndpointRequest>;
+            readonly schema: typeof zod.FireworksDatasetGetUploadEndpointRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}:getDownloadEndpoint`
@@ -807,7 +870,7 @@ export type FireworksProvider = {
           getDownloadEndpoint: {
             (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetDownloadEndpointResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetDownloadEndpointRequest>;
+            readonly schema: typeof zod.FireworksEmptySchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}:validateUpload`
@@ -816,7 +879,7 @@ export type FireworksProvider = {
           validateUpload: {
             (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsValidateUploadRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDatasetsValidateUploadRequest>;
+            readonly schema: typeof zod.FireworksDatasetValidateUploadRequestSchema;
           };
         };
         batchInferenceJobs: {
@@ -827,7 +890,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsBatchInferenceJobsCreateRequest, signal?: AbortSignal): Promise<FireworksBatchJob>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsBatchInferenceJobsCreateRequest>;
+            readonly schema: typeof zod.FireworksBatchJobCreateRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/batchInferenceJobs/{jobId}`
@@ -861,7 +924,7 @@ export type FireworksProvider = {
           create: {
             (request: InferenceV1AccountsSupervisedFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsCreateRequest>;
+            readonly schema: typeof zod.FireworksSFTCreateRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/supervisedFineTuningJobs`
@@ -886,7 +949,7 @@ export type FireworksProvider = {
           delete: {
             (request?: InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest>;
+            readonly schema: typeof zod.FireworksEmptySchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{param}/supervisedFineTuningJobs/{param}:resume`
@@ -895,7 +958,7 @@ export type FireworksProvider = {
           resume: {
             (request: InferenceV1AccountsSupervisedFineTuningJobsResumeRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsResumeRequest>;
+            readonly schema: typeof zod.FireworksSFTResumeRequestSchema;
           };
         };
         deployments: {
@@ -915,7 +978,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateDeploymentRequestSchema;
           } & {
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/deployments`
@@ -924,7 +987,7 @@ export type FireworksProvider = {
             post: {
               (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateDeploymentRequestSchema;
             };
           };
           /**
@@ -941,7 +1004,7 @@ export type FireworksProvider = {
           update: {
             (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
+            readonly schema: typeof zod.FireworksUpdateDeploymentRequestSchema;
           } & {
             /**
              * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/deployments/{deploymentId}`
@@ -950,7 +1013,7 @@ export type FireworksProvider = {
             post: {
               (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateDeploymentRequestSchema;
             };
           };
           /**
@@ -967,7 +1030,7 @@ export type FireworksProvider = {
           scale: {
             (accountId: string, deploymentId: string, request: InferenceV1AccountsDeploymentsScaleRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDeploymentsScaleRequest>;
+            readonly schema: typeof zod.FireworksScaleDeploymentRequestSchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/deployments/{deploymentId}:undelete`
@@ -983,7 +1046,7 @@ export type FireworksProvider = {
           post: {
             (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateDeploymentRequestSchema;
           } & {
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/deployments`
@@ -992,7 +1055,7 @@ export type FireworksProvider = {
             post: {
               (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateDeploymentRequestSchema;
             };
           };
         };
@@ -1013,7 +1076,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsDeployedModelsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateDeployedModelRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/deployedModels/{deployedModelId}`
@@ -1029,7 +1092,7 @@ export type FireworksProvider = {
           update: {
             (accountId: string, deployedModelId: string, request?: InferenceV1AccountsDeployedModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsUpdateRequest>;
+            readonly schema: typeof zod.FireworksUpdateDeployedModelRequestSchema;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/deployedModels/{deployedModelId}`
@@ -1074,7 +1137,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsDpoJobsCreateRequest, signal?: AbortSignal): Promise<FireworksDpoJob>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsDpoJobsCreateRequest>;
+            readonly schema: typeof zod.FireworksDpoJobCreateRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/dpoJobs/{jobId}`
@@ -1122,7 +1185,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsEvaluatorsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateEvaluatorRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluators`
@@ -1147,7 +1210,7 @@ export type FireworksProvider = {
           update: {
             (accountId: string, evaluatorId: string, request?: InferenceV1AccountsEvaluatorsUpdateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsUpdateRequest>;
+            readonly schema: typeof zod.FireworksUpdateEvaluatorRequestSchema;
           };
           /**
            * `DELETE https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}`
@@ -1163,7 +1226,7 @@ export type FireworksProvider = {
           getUploadEndpoint: {
             (accountId: string, evaluatorId: string, request: InferenceV1AccountsEvaluatorsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointEvaluatorResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsGetUploadEndpointRequest>;
+            readonly schema: typeof zod.FireworksGetUploadEndpointEvaluatorRequestSchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:validateUpload`
@@ -1195,7 +1258,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsEvaluationJobsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluationJob>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsEvaluationJobsCreateRequest>;
+            readonly schema: typeof zod.FireworksCreateEvaluationJobRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/evaluationJobs`
@@ -1236,7 +1299,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsReinforcementFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRFTJob>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsReinforcementFineTuningJobsCreateRequest>;
+            readonly schema: typeof zod.FireworksRFTCreateRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/reinforcementFineTuningJobs`
@@ -1277,7 +1340,7 @@ export type FireworksProvider = {
           create: {
             (accountId: string, request: InferenceV1AccountsRlorTrainerJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsCreateRequest>;
+            readonly schema: typeof zod.FireworksRlorTrainerJobCreateRequestSchema;
           };
           /**
            * `GET https://api.fireworks.ai/v1/accounts/{accountId}/rlorTrainerJobs`
@@ -1309,7 +1372,7 @@ export type FireworksProvider = {
           executeTrainStep: {
             (accountId: string, jobId: string, request: InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest>;
+            readonly schema: typeof zod.FireworksRlorTrainerJobExecuteStepRequestSchema;
           };
           /**
            * `POST https://api.fireworks.ai/v1/accounts/{accountId}/rlorTrainerJobs/{jobId}:resume`
@@ -1333,7 +1396,7 @@ export type FireworksProvider = {
           completions: {
             (request: InferenceV1ChatCompletionsRequest, signal?: AbortSignal): Promise<FireworksChatResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.FireworksChatRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1345,7 +1408,7 @@ export type FireworksProvider = {
         completions: {
           (request: InferenceV1CompletionsRequest, signal?: AbortSignal): Promise<FireworksCompletionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<InferenceV1CompletionsRequest>;
+          readonly schema: typeof zod.FireworksCompletionRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1356,7 +1419,7 @@ export type FireworksProvider = {
         embeddings: {
           (request: InferenceV1EmbeddingsRequest, signal?: AbortSignal): Promise<FireworksEmbeddingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<InferenceV1EmbeddingsRequest>;
+          readonly schema: typeof zod.FireworksEmbeddingRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1367,7 +1430,7 @@ export type FireworksProvider = {
         rerank: {
           (request: InferenceV1RerankRequest, signal?: AbortSignal): Promise<FireworksRerankResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<InferenceV1RerankRequest>;
+          readonly schema: typeof zod.FireworksRerankRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1378,7 +1441,7 @@ export type FireworksProvider = {
         messages: {
           (request: InferenceV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<InferenceV1MessagesRequest>;
+          readonly schema: typeof zod.AnthropicMessagesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1390,7 +1453,7 @@ export type FireworksProvider = {
           transcriptions: {
             (request: InferenceV1AudioTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksTranscriptionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AudioTranscriptionsRequest>;
+            readonly schema: typeof zod.FireworksTranscriptionRequestSchema;
           } & {
             /**
              * `WS wss://audio-streaming.api.fireworks.ai/v1/audio/transcriptions/streaming`
@@ -1399,7 +1462,7 @@ export type FireworksProvider = {
             streaming: {
               (options?: InferenceV1AudioTranscriptionsStreamingRequest): TranscriptionFeed;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AudioTranscriptionsStreamingRequest>;
+              readonly schema: typeof zod.FireworksStreamingTranscriptionOptionsSchema;
             };
           };
           /**
@@ -1409,7 +1472,7 @@ export type FireworksProvider = {
           translations: {
             (request: InferenceV1AudioTranslationsRequest, signal?: AbortSignal): Promise<FireworksTranslationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<InferenceV1AudioTranslationsRequest>;
+            readonly schema: typeof zod.FireworksTranslationRequestSchema;
           };
           batch: {
             /**
@@ -1419,7 +1482,7 @@ export type FireworksProvider = {
             transcriptions: {
               (request: InferenceV1AudioBatchTranscriptionsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AudioBatchTranscriptionsRequest>;
+              readonly schema: typeof zod.FireworksAudioBatchTranscriptionRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/inference/v1/audio/translations`
@@ -1428,7 +1491,7 @@ export type FireworksProvider = {
             translations: {
               (request: InferenceV1AudioBatchTranslationsRequest, signal?: AbortSignal): Promise<FireworksAudioBatchSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AudioBatchTranslationsRequest>;
+              readonly schema: typeof zod.FireworksAudioBatchTranslationRequestSchema;
             };
           };
         };
@@ -1441,7 +1504,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsUsersCreateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsUsersCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateUserRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/users/{userId}`
@@ -1450,7 +1513,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, userId: string, request: PostInferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostInferenceV1AccountsUsersUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateUserRequestSchema;
             } & {
               /**
                * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/users/{userId}`
@@ -1469,7 +1532,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsModelsCreateRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateModelRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:prepare`
@@ -1478,7 +1541,7 @@ export type FireworksProvider = {
             prepare: {
               (accountId: string, modelId: string, request: InferenceV1AccountsModelsPrepareRequest, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsPrepareRequest>;
+              readonly schema: typeof zod.FireworksPrepareModelRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:getUploadEndpoint`
@@ -1487,7 +1550,7 @@ export type FireworksProvider = {
             getUploadEndpoint: {
               (accountId: string, modelId: string, request: InferenceV1AccountsModelsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsGetUploadEndpointRequest>;
+              readonly schema: typeof zod.FireworksGetUploadEndpointRequestSchema;
             };
           };
           deployments: {
@@ -1498,7 +1561,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateDeploymentRequestSchema;
             } & {
               /**
                * `POST https://api.fireworks.ai/v1/accounts/{accountId}/deployments`
@@ -1507,7 +1570,7 @@ export type FireworksProvider = {
               post: {
                 (accountId: string, request: InferenceV1AccountsDeploymentsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<InferenceV1AccountsDeploymentsCreateRequest>;
+                readonly schema: typeof zod.FireworksCreateDeploymentRequestSchema;
               };
             };
             /**
@@ -1526,7 +1589,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsDeployedModelsCreateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateDeployedModelRequestSchema;
             };
           };
           apiKeys: {
@@ -1537,7 +1600,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, userId: string, request: InferenceV1AccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<FireworksApiKey>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsApiKeysCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateApiKeyRequestSchema;
             };
           };
           secrets: {
@@ -1548,7 +1611,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsSecretsCreateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsSecretsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateSecretRequestSchema;
             };
           };
           datasets: {
@@ -1559,7 +1622,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsDatasetsCreateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDatasetsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateDatasetRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}:getUploadEndpoint`
@@ -1568,7 +1631,7 @@ export type FireworksProvider = {
             getUploadEndpoint: {
               (accountId: string, datasetId: string, request: InferenceV1AccountsDatasetsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetUploadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetUploadEndpointRequest>;
+              readonly schema: typeof zod.FireworksDatasetGetUploadEndpointRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/datasets/{datasetId}:validateUpload`
@@ -1577,7 +1640,7 @@ export type FireworksProvider = {
             validateUpload: {
               (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsValidateUploadRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDatasetsValidateUploadRequest>;
+              readonly schema: typeof zod.FireworksDatasetValidateUploadRequestSchema;
             };
           };
           batchInferenceJobs: {
@@ -1588,7 +1651,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsBatchInferenceJobsCreateRequest, signal?: AbortSignal): Promise<FireworksBatchJob>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsBatchInferenceJobsCreateRequest>;
+              readonly schema: typeof zod.FireworksBatchJobCreateRequestSchema;
             };
           };
           supervisedFineTuningJobs: {
@@ -1599,7 +1662,7 @@ export type FireworksProvider = {
             create: {
               (request: InferenceV1AccountsSupervisedFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsCreateRequest>;
+              readonly schema: typeof zod.FireworksSFTCreateRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{param}/supervisedFineTuningJobs/{param}:resume`
@@ -1608,7 +1671,7 @@ export type FireworksProvider = {
             resume: {
               (request: InferenceV1AccountsSupervisedFineTuningJobsResumeRequest, signal?: AbortSignal): Promise<FireworksSFTJob>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsResumeRequest>;
+              readonly schema: typeof zod.FireworksSFTResumeRequestSchema;
             };
           };
           dpoJobs: {
@@ -1619,7 +1682,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsDpoJobsCreateRequest, signal?: AbortSignal): Promise<FireworksDpoJob>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDpoJobsCreateRequest>;
+              readonly schema: typeof zod.FireworksDpoJobCreateRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/dpoJobs/{jobId}:resume`
@@ -1637,7 +1700,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsEvaluatorsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateEvaluatorRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:getUploadEndpoint`
@@ -1646,7 +1709,7 @@ export type FireworksProvider = {
             getUploadEndpoint: {
               (accountId: string, evaluatorId: string, request: InferenceV1AccountsEvaluatorsGetUploadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetUploadEndpointEvaluatorResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsGetUploadEndpointRequest>;
+              readonly schema: typeof zod.FireworksGetUploadEndpointEvaluatorRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:validateUpload`
@@ -1664,7 +1727,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsEvaluationJobsCreateRequest, signal?: AbortSignal): Promise<FireworksEvaluationJob>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsEvaluationJobsCreateRequest>;
+              readonly schema: typeof zod.FireworksCreateEvaluationJobRequestSchema;
             };
           };
           reinforcementFineTuningJobs: {
@@ -1675,7 +1738,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsReinforcementFineTuningJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRFTJob>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsReinforcementFineTuningJobsCreateRequest>;
+              readonly schema: typeof zod.FireworksRFTCreateRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/reinforcementFineTuningJobs/{jobId}:resume`
@@ -1693,7 +1756,7 @@ export type FireworksProvider = {
             create: {
               (accountId: string, request: InferenceV1AccountsRlorTrainerJobsCreateRequest, signal?: AbortSignal): Promise<FireworksRlorTrainerJob>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsCreateRequest>;
+              readonly schema: typeof zod.FireworksRlorTrainerJobCreateRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/rlorTrainerJobs/{jobId}:executeTrainStep`
@@ -1702,7 +1765,7 @@ export type FireworksProvider = {
             executeTrainStep: {
               (accountId: string, jobId: string, request: InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsRlorTrainerJobsExecuteTrainStepRequest>;
+              readonly schema: typeof zod.FireworksRlorTrainerJobExecuteStepRequestSchema;
             };
             /**
              * `POST https://api.fireworks.ai/v1/accounts/{accountId}/rlorTrainerJobs/{jobId}:resume`
@@ -1726,7 +1789,7 @@ export type FireworksProvider = {
             completions: {
               (request: PostStreamInferenceV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<FireworksChatStreamChunk>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostStreamInferenceV1ChatCompletionsRequest>;
+              readonly schema: typeof zod.FireworksChatRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1738,7 +1801,7 @@ export type FireworksProvider = {
           completions: {
             (request: PostStreamInferenceV1CompletionsRequest, signal?: AbortSignal): AsyncIterable<FireworksCompletionStreamChunk>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostStreamInferenceV1CompletionsRequest>;
+            readonly schema: typeof zod.FireworksCompletionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1749,7 +1812,7 @@ export type FireworksProvider = {
           messages: {
             (request: PostStreamInferenceV1MessagesRequest, signal?: AbortSignal): AsyncIterable<AnthropicStreamEvent>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostStreamInferenceV1MessagesRequest>;
+            readonly schema: typeof zod.AnthropicMessagesRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1832,7 +1895,7 @@ export type FireworksProvider = {
             list: {
               (accountId: string, request?: InferenceV1AccountsModelsListRequest, signal?: AbortSignal): Promise<FireworksListModelsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsListRequest>;
+              readonly schema: typeof zod.FireworksEmptySchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1843,7 +1906,7 @@ export type FireworksProvider = {
             get: {
               (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsGetRequest>;
+              readonly schema: typeof zod.FireworksEmptySchema;
             };
             /**
              * `GET https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:getDownloadEndpoint`
@@ -1852,7 +1915,7 @@ export type FireworksProvider = {
             getDownloadEndpoint: {
               (accountId: string, modelId: string, request?: InferenceV1AccountsModelsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksGetDownloadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsGetDownloadEndpointRequest>;
+              readonly schema: typeof zod.FireworksEmptySchema;
             };
             /**
              * `GET https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}:validateUpload`
@@ -1861,7 +1924,7 @@ export type FireworksProvider = {
             validateUpload: {
               (accountId: string, modelId: string, request?: InferenceV1AccountsModelsValidateUploadRequest, signal?: AbortSignal): Promise<FireworksValidateUploadResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsValidateUploadRequest>;
+              readonly schema: typeof zod.FireworksValidateUploadRequestSchema;
             };
           };
           datasets: {
@@ -1888,7 +1951,7 @@ export type FireworksProvider = {
             getDownloadEndpoint: {
               (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsGetDownloadEndpointRequest, signal?: AbortSignal): Promise<FireworksDatasetGetDownloadEndpointResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDatasetsGetDownloadEndpointRequest>;
+              readonly schema: typeof zod.FireworksEmptySchema;
             };
           };
           batchInferenceJobs: {
@@ -2135,7 +2198,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateUserRequestSchema;
             } & {
               /**
                * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/users/{userId}`
@@ -2144,7 +2207,7 @@ export type FireworksProvider = {
               post: {
                 (accountId: string, userId: string, request: InferenceV1AccountsUsersUpdateRequest, signal?: AbortSignal): Promise<FireworksUser>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<InferenceV1AccountsUsersUpdateRequest>;
+                readonly schema: typeof zod.FireworksUpdateUserRequestSchema;
               };
             };
           };
@@ -2156,7 +2219,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateModelRequestSchema;
             } & {
               /**
                * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/models/{modelId}`
@@ -2165,7 +2228,7 @@ export type FireworksProvider = {
               post: {
                 (accountId: string, modelId: string, request?: InferenceV1AccountsModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksModel>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<InferenceV1AccountsModelsUpdateRequest>;
+                readonly schema: typeof zod.FireworksUpdateModelRequestSchema;
               };
             };
           };
@@ -2177,7 +2240,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, datasetId: string, request?: InferenceV1AccountsDatasetsUpdateRequest, signal?: AbortSignal): Promise<FireworksDataset>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDatasetsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateDatasetRequestSchema;
             };
           };
           deployments: {
@@ -2188,7 +2251,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateDeploymentRequestSchema;
             } & {
               /**
                * `PATCH https://api.fireworks.ai/v1/accounts/{accountId}/deployments/{deploymentId}`
@@ -2197,7 +2260,7 @@ export type FireworksProvider = {
               post: {
                 (accountId: string, deploymentId: string, request?: InferenceV1AccountsDeploymentsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployment>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<InferenceV1AccountsDeploymentsUpdateRequest>;
+                readonly schema: typeof zod.FireworksUpdateDeploymentRequestSchema;
               };
             };
             /**
@@ -2207,7 +2270,7 @@ export type FireworksProvider = {
             scale: {
               (accountId: string, deploymentId: string, request: InferenceV1AccountsDeploymentsScaleRequest, signal?: AbortSignal): Promise<Record<string, unknown>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeploymentsScaleRequest>;
+              readonly schema: typeof zod.FireworksScaleDeploymentRequestSchema;
             };
           };
           deployedModels: {
@@ -2218,7 +2281,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, deployedModelId: string, request?: InferenceV1AccountsDeployedModelsUpdateRequest, signal?: AbortSignal): Promise<FireworksDeployedModel>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsDeployedModelsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateDeployedModelRequestSchema;
             };
           };
           secrets: {
@@ -2229,7 +2292,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, secretId: string, request: InferenceV1AccountsSecretsUpdateRequest, signal?: AbortSignal): Promise<FireworksSecret>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsSecretsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateSecretRequestSchema;
             };
           };
           evaluators: {
@@ -2240,7 +2303,7 @@ export type FireworksProvider = {
             update: {
               (accountId: string, evaluatorId: string, request?: InferenceV1AccountsEvaluatorsUpdateRequest, signal?: AbortSignal): Promise<FireworksEvaluator>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsEvaluatorsUpdateRequest>;
+              readonly schema: typeof zod.FireworksUpdateEvaluatorRequestSchema;
             };
           };
         };
@@ -2259,7 +2322,7 @@ export type FireworksProvider = {
             delete: {
               (accountId: string, userId: string, request: InferenceV1AccountsApiKeysDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsApiKeysDeleteRequest>;
+              readonly schema: typeof zod.FireworksDeleteApiKeyRequestSchema;
             };
           };
           secrets: {
@@ -2279,7 +2342,7 @@ export type FireworksProvider = {
             delete: {
               (accountId: string, modelId: string, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsModelsDeleteRequest>;
+              readonly schema: typeof zod.FireworksEmptySchema;
             };
           };
           datasets: {
@@ -2308,7 +2371,7 @@ export type FireworksProvider = {
             delete: {
               (request?: InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest, signal?: AbortSignal): Promise<Record<string, never>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AccountsSupervisedFineTuningJobsDeleteRequest>;
+              readonly schema: typeof zod.FireworksEmptySchema;
             };
           };
           deployments: {
@@ -2390,7 +2453,7 @@ export type FireworksProvider = {
             streaming: {
               (options?: InferenceV1AudioTranscriptionsStreamingRequest): TranscriptionFeed;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<InferenceV1AudioTranscriptionsStreamingRequest>;
+              readonly schema: typeof zod.FireworksStreamingTranscriptionOptionsSchema;
             };
           };
         };

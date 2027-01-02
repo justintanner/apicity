@@ -86,16 +86,16 @@ export interface MachGenOptions extends ClientOptions {
 }
 
 /** The request of `POST api.v0.generate`. */
-export type ApiV0GenerateRequest = zod.MachGenGenerateRequest;
+export type ApiV0GenerateRequest = zod.SchemaTypes<typeof zod.MachGenGenerateRequestSchema>["input"];
 
 /** The request of `POST api.v0.upscale.quote`. */
-export type ApiV0UpscaleQuoteRequest = zod.MachGenUpscaleQuoteRequest;
+export type ApiV0UpscaleQuoteRequest = zod.SchemaTypes<typeof zod.MachGenUpscaleQuoteRequestSchema>["input"];
 
 /** The request of `POST api.v0.adapters.create`. */
-export type ApiV0AdaptersCreateRequest = zod.MachGenAdapterCreateRequest;
+export type ApiV0AdaptersCreateRequest = zod.SchemaTypes<typeof zod.MachGenAdapterCreateRequestSchema>["input"];
 
 /** The request of `POST api.v0.upload`. */
-export type ApiV0UploadRequest = zod.MachGenUploadRequest;
+export type ApiV0UploadRequest = zod.SchemaTypes<typeof zod.MachGenUploadRequestSchema>["input"];
 
 /** The object `createMachGen` returns: every endpoint at its path. */
 export type MachGenProvider = {
@@ -108,7 +108,7 @@ export type MachGenProvider = {
       upload: {
         (request: ApiV0UploadRequest, signal?: AbortSignal): Promise<MachGenUploadResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV0UploadRequest>;
+        readonly schema: typeof zod.MachGenUploadRequestSchema;
       };
       /**
        * `POST https://api.machgen.ai/api/v0/generate`
@@ -117,7 +117,7 @@ export type MachGenProvider = {
       generate: {
         (request: ApiV0GenerateRequest, signal?: AbortSignal): Promise<MachGenGenerateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiV0GenerateRequest>;
+        readonly schema: typeof zod.MachGenGenerateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -150,7 +150,7 @@ export type MachGenProvider = {
         quote: {
           (request: ApiV0UpscaleQuoteRequest, signal?: AbortSignal): Promise<MachGenUpscaleQuoteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV0UpscaleQuoteRequest>;
+          readonly schema: typeof zod.MachGenUpscaleQuoteRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -163,7 +163,7 @@ export type MachGenProvider = {
         create: {
           (request: ApiV0AdaptersCreateRequest, signal?: AbortSignal): Promise<MachGenAdapterUpload>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV0AdaptersCreateRequest>;
+          readonly schema: typeof zod.MachGenAdapterCreateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };

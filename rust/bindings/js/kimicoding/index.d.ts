@@ -63,8 +63,34 @@ export type {
 };
 
 export {
+  Base64ImageSourceSchema,
+  ChatMessageSchema,
+  ChatRequestSchema,
+  ContentBlockSchema,
+  CountTokensRequestSchema,
+  EmbeddingRequestSchema,
+  ImageContentBlockSchema,
+  ImageSourceSchema,
   KIMI_CODING_MODELS,
   KIMI_CODING_REASONING_EFFORTS,
+  KimiCodingOptionsSchema,
+  OpenAiChatCompletionRequestSchema,
+  OpenAiChatContentPartSchema,
+  OpenAiChatImageUrlPartSchema,
+  OpenAiChatMessageSchema,
+  OpenAiChatTextPartSchema,
+  OpenAiChatToolCallSchema,
+  OpenAiToolChoiceSchema,
+  OpenAiToolFunctionSchema,
+  OpenAiToolSchema,
+  SystemPromptSchema,
+  TextContentBlockSchema,
+  ThinkingConfigSchema,
+  ToolChoiceSchema,
+  ToolResultContentBlockSchema,
+  ToolSchema,
+  ToolUseContentBlockSchema,
+  UrlImageSourceSchema,
 } from "./zod.js";
 export type * from "./zod.js";
 export {
@@ -94,22 +120,22 @@ export interface KimiCodingOptions extends ClientOptions {
 }
 
 /** The request of `POST coding.v1.chat.completions`. */
-export type PostCodingV1ChatCompletionsRequest = zod.OpenAiChatCompletionRequest;
+export type PostCodingV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.OpenAiChatCompletionRequestSchema>["input"];
 
 /** The request of `POST coding.v1.countTokens`. */
-export type PostCodingV1CountTokensRequest = zod.CountTokensRequest;
+export type PostCodingV1CountTokensRequest = zod.SchemaTypes<typeof zod.CountTokensRequestSchema>["input"];
 
 /** The request of `POST coding.v1.embeddings`. */
-export type PostCodingV1EmbeddingsRequest = zod.EmbeddingRequest;
+export type PostCodingV1EmbeddingsRequest = zod.SchemaTypes<typeof zod.EmbeddingRequestSchema>["input"];
 
 /** The request of `POST coding.v1.messages`. */
-export type PostCodingV1MessagesRequest = zod.ChatRequest;
+export type PostCodingV1MessagesRequest = zod.SchemaTypes<typeof zod.ChatRequestSchema>["input"];
 
 /** The request of `POST stream.coding.v1.messages`. */
-export type PostStreamCodingV1MessagesRequest = zod.ChatRequest;
+export type PostStreamCodingV1MessagesRequest = zod.SchemaTypes<typeof zod.ChatRequestSchema>["input"];
 
 /** The request of `POST stream.coding.v1.chat.completions`. */
-export type PostStreamCodingV1ChatCompletionsRequest = zod.OpenAiChatCompletionRequest;
+export type PostStreamCodingV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.OpenAiChatCompletionRequestSchema>["input"];
 
 /** The object `createKimiCoding` returns: every endpoint at its path. */
 export type KimiCodingProvider = {
@@ -123,7 +149,7 @@ export type KimiCodingProvider = {
         messages: {
           (request: PostCodingV1MessagesRequest, signal?: AbortSignal): Promise<AnthropicMessage>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostCodingV1MessagesRequest>;
+          readonly schema: typeof zod.ChatRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -134,7 +160,7 @@ export type KimiCodingProvider = {
         embeddings: {
           (request: PostCodingV1EmbeddingsRequest, signal?: AbortSignal): Promise<EmbeddingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostCodingV1EmbeddingsRequest>;
+          readonly schema: typeof zod.EmbeddingRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -145,7 +171,7 @@ export type KimiCodingProvider = {
         countTokens: {
           (request: PostCodingV1CountTokensRequest, signal?: AbortSignal): Promise<CountTokensResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostCodingV1CountTokensRequest>;
+          readonly schema: typeof zod.CountTokensRequestSchema;
         };
         chat: {
           /**
@@ -155,7 +181,7 @@ export type KimiCodingProvider = {
           completions: {
             (request: PostCodingV1ChatCompletionsRequest, signal?: AbortSignal): Promise<OpenAiChatCompletion>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostCodingV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.OpenAiChatCompletionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -172,7 +198,7 @@ export type KimiCodingProvider = {
           messages: {
             (request: PostStreamCodingV1MessagesRequest, signal?: AbortSignal): AsyncIterable<AnthropicStreamEvent>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostStreamCodingV1MessagesRequest>;
+            readonly schema: typeof zod.ChatRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -184,7 +210,7 @@ export type KimiCodingProvider = {
             completions: {
               (request: PostStreamCodingV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<OpenAiChatCompletionChunk>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostStreamCodingV1ChatCompletionsRequest>;
+              readonly schema: typeof zod.OpenAiChatCompletionRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };

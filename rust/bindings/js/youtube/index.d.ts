@@ -50,7 +50,11 @@ export {
   YouTubeChannelsListRequestSchema,
   YouTubeGetTranscriptRequestSchema,
   YouTubeGetVideoMetadataRequestSchema,
+  YouTubeLocalizationsInputSchema,
   YouTubeOptionsSchema,
+  YouTubeRecordingDetailsInputSchema,
+  YouTubeVideoSnippetInputSchema,
+  YouTubeVideoStatusInputSchema,
   YouTubeVideosInsertRequestSchema,
 } from "./zod.js";
 export type * from "./zod.js";
@@ -65,16 +69,16 @@ export interface YouTubeOptions extends ClientOptions {
 }
 
 /** The request of `GET channels.list`. */
-export type ChannelsListRequest = zod.YouTubeChannelsListRequest;
+export type ChannelsListRequest = zod.SchemaTypes<typeof zod.YouTubeChannelsListRequestSchema>["input"];
 
 /** The request of `GET transcripts`. */
-export type TranscriptsGetRequest = zod.YouTubeGetTranscriptRequest;
+export type TranscriptsGetRequest = zod.SchemaTypes<typeof zod.YouTubeGetTranscriptRequestSchema>["input"];
 
 /** The request of `GET videoMetadata`. */
-export type VideoMetadataRequest = zod.YouTubeGetVideoMetadataRequest;
+export type VideoMetadataRequest = zod.SchemaTypes<typeof zod.YouTubeGetVideoMetadataRequestSchema>["input"];
 
 /** The request of `POST videos.insert`. */
-export type VideosInsertRequest = zod.YouTubeVideosInsertRequest;
+export type VideosInsertRequest = zod.SchemaTypes<typeof zod.YouTubeVideosInsertRequestSchema>["input"];
 
 /** The object `createYouTube` returns: every endpoint at its path. */
 export type YouTubeProvider = {
@@ -95,7 +99,7 @@ export type YouTubeProvider = {
     insert: {
       (request: VideosInsertRequest, signal?: AbortSignal): Promise<YouTubeVideosInsertResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<VideosInsertRequest>;
+      readonly schema: typeof zod.YouTubeVideosInsertRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -108,7 +112,7 @@ export type YouTubeProvider = {
     list: {
       (request: ChannelsListRequest, signal?: AbortSignal): Promise<YouTubeChannelsListResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ChannelsListRequest>;
+      readonly schema: typeof zod.YouTubeChannelsListRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -121,7 +125,7 @@ export type YouTubeProvider = {
     get: {
       (request: TranscriptsGetRequest, signal?: AbortSignal): Promise<YouTubeGetTranscriptResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<TranscriptsGetRequest>;
+      readonly schema: typeof zod.YouTubeGetTranscriptRequestSchema;
     };
   };
   /**
@@ -131,7 +135,7 @@ export type YouTubeProvider = {
   videoMetadata: {
     (request: VideoMetadataRequest, signal?: AbortSignal): Promise<YouTubeGetVideoMetadataResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<VideoMetadataRequest>;
+    readonly schema: typeof zod.YouTubeGetVideoMetadataRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };

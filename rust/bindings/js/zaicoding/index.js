@@ -3,6 +3,8 @@ import { createClient } from "../runtime/core.js";
 import { ERRORS, PROVIDER } from "./provider.js";
 export {
   ZAICODING_RATE_LIMITS,
+  ZaiCodingChatRequestSchema,
+  ZaiCodingMessageSchema,
 } from "./zod.js";
 export {
   createRateLimiter,

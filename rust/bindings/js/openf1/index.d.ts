@@ -200,61 +200,356 @@ export interface OpenF1Options extends ClientOptions {
 }
 
 /** The request of `GET v1.carData`. */
-export type V1CarDataRequest = zod.OpenF1CarDataRequest;
+export type V1CarDataRequest = {
+  brake?: number | Array<number>;
+  date?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  drs?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  n_gear?: number | Array<number>;
+  rpm?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  speed?: number | Array<number>;
+  throttle?: number | Array<number>;
+  filters?: Array<{
+    field: "brake" | "date" | "driver_number" | "drs" | "meeting_key" | "n_gear" | "rpm" | "session_key" | "speed" | "throttle";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.intervals`. */
-export type V1IntervalsRequest = zod.OpenF1IntervalsRequest;
+export type V1IntervalsRequest = {
+  date?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  gap_to_leader?: string | number | Array<string | number>;
+  interval?: string | number | Array<string | number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "date" | "driver_number" | "gap_to_leader" | "interval" | "meeting_key" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.drivers`. */
-export type V1DriversRequest = zod.OpenF1DriversRequest;
+export type V1DriversRequest = {
+  broadcast_name?: string | Array<string>;
+  country_code?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  first_name?: string | Array<string>;
+  full_name?: string | Array<string>;
+  headshot_url?: string | Array<string>;
+  last_name?: string | Array<string>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  name_acronym?: string | Array<string>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  team_colour?: string | Array<string>;
+  team_name?: string | Array<string>;
+  filters?: Array<{
+    field: "broadcast_name" | "country_code" | "driver_number" | "first_name" | "full_name" | "headshot_url" | "last_name" | "meeting_key" | "name_acronym" | "session_key" | "team_colour" | "team_name";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.meetings`. */
-export type V1MeetingsRequest = zod.OpenF1MeetingsRequest;
+export type V1MeetingsRequest = {
+  circuit_key?: number | Array<number>;
+  circuit_image?: string | Array<string>;
+  circuit_info_url?: string | Array<string>;
+  circuit_short_name?: string | Array<string>;
+  circuit_type?: string | Array<string>;
+  country_code?: string | Array<string>;
+  country_flag?: string | Array<string>;
+  country_key?: number | Array<number>;
+  country_name?: string | Array<string>;
+  date_end?: string | Array<string>;
+  date_start?: string | Array<string>;
+  gmt_offset?: string | Array<string>;
+  is_cancelled?: boolean | Array<boolean>;
+  location?: string | Array<string>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  meeting_name?: string | Array<string>;
+  meeting_official_name?: string | Array<string>;
+  year?: number | Array<number>;
+  filters?: Array<{
+    field: "circuit_key" | "circuit_image" | "circuit_info_url" | "circuit_short_name" | "circuit_type" | "country_code" | "country_flag" | "country_key" | "country_name" | "date_end" | "date_start" | "gmt_offset" | "is_cancelled" | "location" | "meeting_key" | "meeting_name" | "meeting_official_name" | "year";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.championshipDrivers`. */
-export type V1ChampionshipDriversRequest = zod.OpenF1ChampionshipDriverRequest;
+export type V1ChampionshipDriversRequest = {
+  driver_number?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  points_current?: number | Array<number>;
+  points_start?: number | Array<number>;
+  position_current?: number | Array<number>;
+  position_start?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "driver_number" | "meeting_key" | "points_current" | "points_start" | "position_current" | "position_start" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.championshipTeams`. */
-export type V1ChampionshipTeamsRequest = zod.OpenF1ChampionshipTeamRequest;
+export type V1ChampionshipTeamsRequest = {
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  points_current?: number | Array<number>;
+  points_start?: number | Array<number>;
+  position_current?: number | Array<number>;
+  position_start?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  team_name?: string | Array<string>;
+  filters?: Array<{
+    field: "meeting_key" | "points_current" | "points_start" | "position_current" | "position_start" | "session_key" | "team_name";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.laps`. */
-export type V1LapsRequest = zod.OpenF1LapRequest;
+export type V1LapsRequest = {
+  date_start?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  duration_sector_1?: number | Array<number>;
+  duration_sector_2?: number | Array<number>;
+  duration_sector_3?: number | Array<number>;
+  i1_speed?: number | Array<number>;
+  i2_speed?: number | Array<number>;
+  is_pit_out_lap?: boolean | Array<boolean>;
+  lap_duration?: number | Array<number>;
+  lap_number?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  segments_sector_1?: number | Array<number>;
+  segments_sector_2?: number | Array<number>;
+  segments_sector_3?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  st_speed?: number | Array<number>;
+  filters?: Array<{
+    field: "date_start" | "driver_number" | "duration_sector_1" | "duration_sector_2" | "duration_sector_3" | "i1_speed" | "i2_speed" | "is_pit_out_lap" | "lap_duration" | "lap_number" | "meeting_key" | "segments_sector_1" | "segments_sector_2" | "segments_sector_3" | "session_key" | "st_speed";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.location`. */
-export type V1LocationRequest = zod.OpenF1LocationRequest;
+export type V1LocationRequest = {
+  date?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  x?: number | Array<number>;
+  y?: number | Array<number>;
+  z?: number | Array<number>;
+  filters?: Array<{
+    field: "date" | "driver_number" | "meeting_key" | "session_key" | "x" | "y" | "z";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.overtakes`. */
-export type V1OvertakesRequest = zod.OpenF1OvertakeRequest;
+export type V1OvertakesRequest = {
+  date?: string | Array<string>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  overtaken_driver_number?: number | Array<number>;
+  overtaking_driver_number?: number | Array<number>;
+  position?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "date" | "meeting_key" | "overtaken_driver_number" | "overtaking_driver_number" | "position" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.position`. */
-export type V1PositionRequest = zod.OpenF1PositionRequest;
+export type V1PositionRequest = {
+  date?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  position?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "date" | "driver_number" | "meeting_key" | "position" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.pit`. */
-export type V1PitRequest = zod.OpenF1PitStopRequest;
+export type V1PitRequest = {
+  date?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  lane_duration?: number | Array<number>;
+  lap_number?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  pit_duration?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  stop_duration?: number | Array<number>;
+  filters?: Array<{
+    field: "date" | "driver_number" | "lane_duration" | "lap_number" | "meeting_key" | "pit_duration" | "session_key" | "stop_duration";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.raceControl`. */
-export type V1RaceControlRequest = zod.OpenF1RaceControlMessageRequest;
+export type V1RaceControlRequest = {
+  category?: string | Array<string>;
+  date?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  flag?: string | Array<string>;
+  lap_number?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  message?: string | Array<string>;
+  qualifying_phase?: number | Array<number>;
+  scope?: string | Array<string>;
+  sector?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "category" | "date" | "driver_number" | "flag" | "lap_number" | "meeting_key" | "message" | "qualifying_phase" | "scope" | "sector" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.sessionResult`. */
-export type V1SessionResultRequest = zod.OpenF1SessionResultRequest;
+export type V1SessionResultRequest = {
+  dnf?: boolean | Array<boolean>;
+  dns?: boolean | Array<boolean>;
+  dsq?: boolean | Array<boolean>;
+  driver_number?: number | Array<number>;
+  duration?: string | number | Array<string | number>;
+  gap_to_leader?: string | number | Array<string | number>;
+  number_of_laps?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  position?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "dnf" | "dns" | "dsq" | "driver_number" | "duration" | "gap_to_leader" | "number_of_laps" | "meeting_key" | "position" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.sessions`. */
-export type V1SessionsRequest = zod.OpenF1SessionRequest;
+export type V1SessionsRequest = {
+  circuit_key?: number | Array<number>;
+  circuit_short_name?: string | Array<string>;
+  country_code?: string | Array<string>;
+  country_key?: number | Array<number>;
+  country_name?: string | Array<string>;
+  date_end?: string | Array<string>;
+  date_start?: string | Array<string>;
+  gmt_offset?: string | Array<string>;
+  is_cancelled?: boolean | Array<boolean>;
+  location?: string | Array<string>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  session_name?: string | Array<string>;
+  session_type?: string | Array<string>;
+  year?: number | Array<number>;
+  filters?: Array<{
+    field: "circuit_key" | "circuit_short_name" | "country_code" | "country_key" | "country_name" | "date_end" | "date_start" | "gmt_offset" | "is_cancelled" | "location" | "meeting_key" | "session_key" | "session_name" | "session_type" | "year";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.startingGrid`. */
-export type V1StartingGridRequest = zod.OpenF1StartingGridEntryRequest;
+export type V1StartingGridRequest = {
+  driver_number?: number | Array<number>;
+  lap_duration?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  position?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "driver_number" | "lap_duration" | "meeting_key" | "position" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.stints`. */
-export type V1StintsRequest = zod.OpenF1StintRequest;
+export type V1StintsRequest = {
+  compound?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  lap_end?: number | Array<number>;
+  lap_start?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  stint_number?: number | Array<number>;
+  tyre_age_at_start?: number | Array<number>;
+  filters?: Array<{
+    field: "compound" | "driver_number" | "lap_end" | "lap_start" | "meeting_key" | "session_key" | "stint_number" | "tyre_age_at_start";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.teamRadio`. */
-export type V1TeamRadioRequest = zod.OpenF1TeamRadioRequest;
+export type V1TeamRadioRequest = {
+  date?: string | Array<string>;
+  driver_number?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  recording_url?: string | Array<string>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  filters?: Array<{
+    field: "date" | "driver_number" | "meeting_key" | "recording_url" | "session_key";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `GET v1.weather`. */
-export type V1WeatherRequest = zod.OpenF1WeatherRequest;
+export type V1WeatherRequest = {
+  air_temperature?: number | Array<number>;
+  date?: string | Array<string>;
+  humidity?: number | Array<number>;
+  meeting_key?: (number | "latest") | Array<number | "latest">;
+  pressure?: number | Array<number>;
+  rainfall?: number | Array<number>;
+  session_key?: (number | "latest") | Array<number | "latest">;
+  track_temperature?: number | Array<number>;
+  wind_direction?: number | Array<number>;
+  wind_speed?: number | Array<number>;
+  filters?: Array<{
+    field: "air_temperature" | "date" | "humidity" | "meeting_key" | "pressure" | "rainfall" | "session_key" | "track_temperature" | "wind_direction" | "wind_speed";
+    op: "=" | "<" | "<=" | ">" | ">=";
+    value: string | number | boolean;
+  }>;
+  csv?: boolean;
+};
 
 /** The request of `POST token`. */
-export type TokenRequest = zod.OpenF1TokenRequest;
+export type TokenRequest = {
+  username: string;
+  password: string;
+};
 
 /** The object `createOpenF1` returns: every endpoint at its path. */
 export type OpenF1Provider = {
@@ -265,7 +560,7 @@ export type OpenF1Provider = {
   token: {
     (request: TokenRequest, signal?: AbortSignal): Promise<OpenF1TokenResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<TokenRequest>;
+    readonly schema: typeof zod.OpenF1TokenRequestSchema;
   };
   v1: {
     /**
@@ -277,7 +572,7 @@ export type OpenF1Provider = {
       (request?: V1CarDataRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1CarDataResponse>;
       (request?: V1CarDataRequest, signal?: AbortSignal): Promise<string | OpenF1CarDataResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1CarDataRequest>;
+      readonly schema: typeof zod.OpenF1CarDataRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/championship_drivers{query}`
@@ -288,7 +583,7 @@ export type OpenF1Provider = {
       (request?: V1ChampionshipDriversRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1ChampionshipDriverResponse>;
       (request?: V1ChampionshipDriversRequest, signal?: AbortSignal): Promise<string | OpenF1ChampionshipDriverResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1ChampionshipDriversRequest>;
+      readonly schema: typeof zod.OpenF1ChampionshipDriverRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/championship_teams{query}`
@@ -299,7 +594,7 @@ export type OpenF1Provider = {
       (request?: V1ChampionshipTeamsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1ChampionshipTeamResponse>;
       (request?: V1ChampionshipTeamsRequest, signal?: AbortSignal): Promise<string | OpenF1ChampionshipTeamResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1ChampionshipTeamsRequest>;
+      readonly schema: typeof zod.OpenF1ChampionshipTeamRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/drivers{query}`
@@ -310,7 +605,7 @@ export type OpenF1Provider = {
       (request?: V1DriversRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1DriversResponse>;
       (request?: V1DriversRequest, signal?: AbortSignal): Promise<string | OpenF1DriversResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1DriversRequest>;
+      readonly schema: typeof zod.OpenF1DriversRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/intervals{query}`
@@ -321,7 +616,7 @@ export type OpenF1Provider = {
       (request?: V1IntervalsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1IntervalsResponse>;
       (request?: V1IntervalsRequest, signal?: AbortSignal): Promise<string | OpenF1IntervalsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1IntervalsRequest>;
+      readonly schema: typeof zod.OpenF1IntervalsRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/laps{query}`
@@ -332,7 +627,7 @@ export type OpenF1Provider = {
       (request?: V1LapsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1LapResponse>;
       (request?: V1LapsRequest, signal?: AbortSignal): Promise<string | OpenF1LapResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LapsRequest>;
+      readonly schema: typeof zod.OpenF1LapRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/location{query}`
@@ -343,7 +638,7 @@ export type OpenF1Provider = {
       (request?: V1LocationRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1LocationResponse>;
       (request?: V1LocationRequest, signal?: AbortSignal): Promise<string | OpenF1LocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LocationRequest>;
+      readonly schema: typeof zod.OpenF1LocationRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/meetings{query}`
@@ -354,7 +649,7 @@ export type OpenF1Provider = {
       (request?: V1MeetingsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1MeetingsResponse>;
       (request?: V1MeetingsRequest, signal?: AbortSignal): Promise<string | OpenF1MeetingsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1MeetingsRequest>;
+      readonly schema: typeof zod.OpenF1MeetingsRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/overtakes{query}`
@@ -365,7 +660,7 @@ export type OpenF1Provider = {
       (request?: V1OvertakesRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1OvertakeResponse>;
       (request?: V1OvertakesRequest, signal?: AbortSignal): Promise<string | OpenF1OvertakeResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1OvertakesRequest>;
+      readonly schema: typeof zod.OpenF1OvertakeRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/position{query}`
@@ -376,7 +671,7 @@ export type OpenF1Provider = {
       (request?: V1PositionRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1PositionResponse>;
       (request?: V1PositionRequest, signal?: AbortSignal): Promise<string | OpenF1PositionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1PositionRequest>;
+      readonly schema: typeof zod.OpenF1PositionRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/pit{query}`
@@ -387,7 +682,7 @@ export type OpenF1Provider = {
       (request?: V1PitRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1PitStopResponse>;
       (request?: V1PitRequest, signal?: AbortSignal): Promise<string | OpenF1PitStopResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1PitRequest>;
+      readonly schema: typeof zod.OpenF1PitStopRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/race_control{query}`
@@ -398,7 +693,7 @@ export type OpenF1Provider = {
       (request?: V1RaceControlRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1RaceControlMessageResponse>;
       (request?: V1RaceControlRequest, signal?: AbortSignal): Promise<string | OpenF1RaceControlMessageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1RaceControlRequest>;
+      readonly schema: typeof zod.OpenF1RaceControlMessageRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/session_result{query}`
@@ -409,7 +704,7 @@ export type OpenF1Provider = {
       (request?: V1SessionResultRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1SessionResultResponse>;
       (request?: V1SessionResultRequest, signal?: AbortSignal): Promise<string | OpenF1SessionResultResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SessionResultRequest>;
+      readonly schema: typeof zod.OpenF1SessionResultRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/sessions{query}`
@@ -420,7 +715,7 @@ export type OpenF1Provider = {
       (request?: V1SessionsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1SessionResponse>;
       (request?: V1SessionsRequest, signal?: AbortSignal): Promise<string | OpenF1SessionResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SessionsRequest>;
+      readonly schema: typeof zod.OpenF1SessionRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/starting_grid{query}`
@@ -431,7 +726,7 @@ export type OpenF1Provider = {
       (request?: V1StartingGridRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1StartingGridEntryResponse>;
       (request?: V1StartingGridRequest, signal?: AbortSignal): Promise<string | OpenF1StartingGridEntryResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1StartingGridRequest>;
+      readonly schema: typeof zod.OpenF1StartingGridEntryRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/stints{query}`
@@ -442,7 +737,7 @@ export type OpenF1Provider = {
       (request?: V1StintsRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1StintResponse>;
       (request?: V1StintsRequest, signal?: AbortSignal): Promise<string | OpenF1StintResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1StintsRequest>;
+      readonly schema: typeof zod.OpenF1StintRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/team_radio{query}`
@@ -453,7 +748,7 @@ export type OpenF1Provider = {
       (request?: V1TeamRadioRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1TeamRadioResponse>;
       (request?: V1TeamRadioRequest, signal?: AbortSignal): Promise<string | OpenF1TeamRadioResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1TeamRadioRequest>;
+      readonly schema: typeof zod.OpenF1TeamRadioRequestSchema;
     };
     /**
      * `GET https://api.openf1.org/v1/weather{query}`
@@ -464,7 +759,7 @@ export type OpenF1Provider = {
       (request?: V1WeatherRequest & { csv?: false }, signal?: AbortSignal): Promise<OpenF1WeatherResponse>;
       (request?: V1WeatherRequest, signal?: AbortSignal): Promise<string | OpenF1WeatherResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1WeatherRequest>;
+      readonly schema: typeof zod.OpenF1WeatherRequestSchema;
     };
   };
 };

@@ -53,7 +53,7 @@ export interface FirecrawlOptions extends ClientOptions {
 }
 
 /** The request of `POST v2.scrape`. */
-export type V2ScrapeRequest = zod.FirecrawlV2ScrapeRequest;
+export type V2ScrapeRequest = zod.SchemaTypes<typeof zod.FirecrawlV2ScrapeRequestSchema>["input"];
 
 /** The object `createFirecrawl` returns: every endpoint at its path. */
 export type FirecrawlProvider = {
@@ -65,7 +65,7 @@ export type FirecrawlProvider = {
     scrape: {
       (request: V2ScrapeRequest, signal?: AbortSignal): Promise<FirecrawlV2ScrapeResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V2ScrapeRequest>;
+      readonly schema: typeof zod.FirecrawlV2ScrapeRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };

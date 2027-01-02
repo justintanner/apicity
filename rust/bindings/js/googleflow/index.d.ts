@@ -77,6 +77,7 @@ export {
   GoogleFlowVideosResponseSchema,
   GoogleFlowVideosUpscaleRequestSchema,
   GoogleFlowVideosUpscaleResponseSchema,
+  GoogleFlowVoicePresetSchema,
   GoogleFlowVoiceSchema,
   GoogleFlowVoicesCreateRequestSchema,
   GoogleFlowVoicesCreateResponseSchema,
@@ -96,82 +97,82 @@ export interface GoogleFlowOptions extends ClientOptions {
 }
 
 /** The request of `DELETE v1.accounts`. */
-export type DeleteV1AccountsRequest = zod.GoogleFlowCharactersListRequest;
+export type DeleteV1AccountsRequest = zod.SchemaTypes<typeof zod.GoogleFlowCharactersListRequestSchema>["input"];
 
 /** The request of `GET v1.accounts`. */
-export type GetV1AccountsRequest = zod.GoogleFlowNoRequest;
+export type GetV1AccountsRequest = zod.SchemaTypes<typeof zod.GoogleFlowNoRequestSchema>["input"];
 
 /** The request of `POST v1.accounts`. */
-export type V1AccountsRequest = zod.GoogleFlowAccountsCreateRequest;
+export type V1AccountsRequest = zod.SchemaTypes<typeof zod.GoogleFlowAccountsCreateRequestSchema>["input"];
 
 /** The request of `GET v1.accounts.captchaProviders`. */
-export type GetV1AccountsCaptchaProvidersRequest = zod.GoogleFlowNoRequest;
+export type GetV1AccountsCaptchaProvidersRequest = zod.SchemaTypes<typeof zod.GoogleFlowNoRequestSchema>["input"];
 
 /** The request of `POST v1.accounts.captchaProviders`. */
-export type V1AccountsCaptchaProvidersRequest = zod.GoogleFlowCaptchaProvidersRequest;
+export type V1AccountsCaptchaProvidersRequest = zod.SchemaTypes<typeof zod.GoogleFlowCaptchaProvidersRequestSchema>["input"];
 
 /** The request of `GET v1.accounts.captchaStats`. */
-export type GetV1AccountsCaptchaStatsRequest = zod.GoogleFlowCaptchaStatsRequest;
+export type GetV1AccountsCaptchaStatsRequest = zod.SchemaTypes<typeof zod.GoogleFlowCaptchaStatsRequestSchema>["input"];
 
 /** The request of `GET v1.accounts.retrieve`. */
-export type GetV1AccountsRetrieveRequest = zod.GoogleFlowCharactersListRequest;
+export type GetV1AccountsRetrieveRequest = zod.SchemaTypes<typeof zod.GoogleFlowCharactersListRequestSchema>["input"];
 
 /** The request of `POST v1.assets`. */
-export type V1AssetsRequest = zod.GoogleFlowAssetUploadRequest;
+export type V1AssetsRequest = zod.SchemaTypes<typeof zod.GoogleFlowAssetUploadRequestSchema>["input"];
 
 /** The request of `GET v1.assets.retrieve`. */
-export type GetV1AssetsRetrieveRequest = zod.GoogleFlowMediaGenerationIdRequest;
+export type GetV1AssetsRetrieveRequest = zod.SchemaTypes<typeof zod.GoogleFlowMediaGenerationIdRequestSchema>["input"];
 
 /** The request of `DELETE v1.characters`. */
-export type DeleteV1CharactersRequest = zod.GoogleFlowRefRequest;
+export type DeleteV1CharactersRequest = zod.SchemaTypes<typeof zod.GoogleFlowRefRequestSchema>["input"];
 
 /** The request of `GET v1.characters`. */
-export type GetV1CharactersRequest = zod.GoogleFlowCharactersListRequest;
+export type GetV1CharactersRequest = zod.SchemaTypes<typeof zod.GoogleFlowCharactersListRequestSchema>["input"];
 
 /** The request of `POST v1.characters`. */
-export type V1CharactersRequest = zod.GoogleFlowCharactersCreateRequest;
+export type V1CharactersRequest = zod.SchemaTypes<typeof zod.GoogleFlowCharactersCreateRequestSchema>["input"];
 
 /** The request of `GET v1.characters.retrieve`. */
-export type GetV1CharactersRetrieveRequest = zod.GoogleFlowRefRequest;
+export type GetV1CharactersRetrieveRequest = zod.SchemaTypes<typeof zod.GoogleFlowRefRequestSchema>["input"];
 
 /** The request of `POST v1.images`. */
-export type V1ImagesRequest = zod.GoogleFlowImagesRequest;
+export type V1ImagesRequest = zod.SchemaTypes<typeof zod.GoogleFlowImagesRequestSchema>["input"];
 
 /** The request of `POST v1.images.upscale`. */
-export type V1ImagesUpscaleRequest = zod.GoogleFlowImagesUpscaleRequest;
+export type V1ImagesUpscaleRequest = zod.SchemaTypes<typeof zod.GoogleFlowImagesUpscaleRequestSchema>["input"];
 
 /** The request of `GET v1.jobs`. */
-export type GetV1JobsRequest = zod.GoogleFlowJobsRequest;
+export type GetV1JobsRequest = zod.SchemaTypes<typeof zod.GoogleFlowJobsRequestSchema>["input"];
 
 /** The request of `GET v1.jobs.retrieve`. */
-export type GetV1JobsRetrieveRequest = zod.GoogleFlowJobIdRequest;
+export type GetV1JobsRetrieveRequest = zod.SchemaTypes<typeof zod.GoogleFlowJobIdRequestSchema>["input"];
 
 /** The request of `POST v1.videos`. */
-export type V1VideosRequest = zod.GoogleFlowVideosRequest;
+export type V1VideosRequest = zod.SchemaTypes<typeof zod.GoogleFlowVideosRequestSchema>["input"];
 
 /** The request of `POST v1.videos.concatenate`. */
-export type V1VideosConcatenateRequest = zod.GoogleFlowVideosConcatenateRequest;
+export type V1VideosConcatenateRequest = zod.SchemaTypes<typeof zod.GoogleFlowVideosConcatenateRequestSchema>["input"];
 
 /** The request of `POST v1.videos.extend`. */
-export type V1VideosExtendRequest = zod.GoogleFlowVideosExtendRequest;
+export type V1VideosExtendRequest = zod.SchemaTypes<typeof zod.GoogleFlowVideosExtendRequestSchema>["input"];
 
 /** The request of `POST v1.videos.gif`. */
-export type V1VideosGifRequest = zod.GoogleFlowMediaGenerationIdRequest;
+export type V1VideosGifRequest = zod.SchemaTypes<typeof zod.GoogleFlowMediaGenerationIdRequestSchema>["input"];
 
 /** The request of `POST v1.videos.upscale`. */
-export type V1VideosUpscaleRequest = zod.GoogleFlowVideosUpscaleRequest;
+export type V1VideosUpscaleRequest = zod.SchemaTypes<typeof zod.GoogleFlowVideosUpscaleRequestSchema>["input"];
 
 /** The request of `DELETE v1.voices`. */
-export type DeleteV1VoicesRequest = zod.GoogleFlowRefRequest;
+export type DeleteV1VoicesRequest = zod.SchemaTypes<typeof zod.GoogleFlowRefRequestSchema>["input"];
 
 /** The request of `GET v1.voices`. */
-export type GetV1VoicesRequest = zod.GoogleFlowVoicesListRequest;
+export type GetV1VoicesRequest = zod.SchemaTypes<typeof zod.GoogleFlowVoicesListRequestSchema>["input"];
 
 /** The request of `POST v1.voices`. */
-export type V1VoicesRequest = zod.GoogleFlowVoicesCreateRequest;
+export type V1VoicesRequest = zod.SchemaTypes<typeof zod.GoogleFlowVoicesCreateRequestSchema>["input"];
 
 /** The request of `GET v1.voices.retrieve`. */
-export type GetV1VoicesRetrieveRequest = zod.GoogleFlowRefRequest;
+export type GetV1VoicesRetrieveRequest = zod.SchemaTypes<typeof zod.GoogleFlowRefRequestSchema>["input"];
 
 /** The object `createGoogleFlow` returns: every endpoint at its path. */
 export type GoogleFlowProvider = {
@@ -183,7 +184,7 @@ export type GoogleFlowProvider = {
     accounts: {
       (request: V1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1AccountsRequest>;
+      readonly schema: typeof zod.GoogleFlowAccountsCreateRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -194,7 +195,7 @@ export type GoogleFlowProvider = {
       captchaProviders: {
         (request?: V1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1AccountsCaptchaProvidersRequest>;
+        readonly schema: typeof zod.GoogleFlowCaptchaProvidersRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -206,7 +207,7 @@ export type GoogleFlowProvider = {
     assets: {
       (request: V1AssetsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1AssetsRequest>;
+      readonly schema: typeof zod.GoogleFlowAssetUploadRequestSchema;
     };
     /**
      * `POST https://api.useapi.net/v1/google-flow/characters`
@@ -215,7 +216,7 @@ export type GoogleFlowProvider = {
     characters: {
       (request: V1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1CharactersRequest>;
+      readonly schema: typeof zod.GoogleFlowCharactersCreateRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -226,7 +227,7 @@ export type GoogleFlowProvider = {
     voices: {
       (request: V1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1VoicesRequest>;
+      readonly schema: typeof zod.GoogleFlowVoicesCreateRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -237,7 +238,7 @@ export type GoogleFlowProvider = {
     images: {
       (request: V1ImagesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1ImagesRequest>;
+      readonly schema: typeof zod.GoogleFlowImagesRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -248,7 +249,7 @@ export type GoogleFlowProvider = {
       upscale: {
         (request: V1ImagesUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1ImagesUpscaleRequest>;
+        readonly schema: typeof zod.GoogleFlowImagesUpscaleRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -260,7 +261,7 @@ export type GoogleFlowProvider = {
     videos: {
       (request: V1VideosRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1VideosRequest>;
+      readonly schema: typeof zod.GoogleFlowVideosRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -271,7 +272,7 @@ export type GoogleFlowProvider = {
       upscale: {
         (request: V1VideosUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VideosUpscaleRequest>;
+        readonly schema: typeof zod.GoogleFlowVideosUpscaleRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -282,7 +283,7 @@ export type GoogleFlowProvider = {
       gif: {
         (request: V1VideosGifRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VideosGifRequest>;
+        readonly schema: typeof zod.GoogleFlowMediaGenerationIdRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -293,7 +294,7 @@ export type GoogleFlowProvider = {
       extend: {
         (request: V1VideosExtendRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VideosExtendRequest>;
+        readonly schema: typeof zod.GoogleFlowVideosExtendRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -304,7 +305,7 @@ export type GoogleFlowProvider = {
       concatenate: {
         (request: V1VideosConcatenateRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VideosConcatenateRequest>;
+        readonly schema: typeof zod.GoogleFlowVideosConcatenateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -319,7 +320,7 @@ export type GoogleFlowProvider = {
       accounts: {
         (request: V1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1AccountsRequest>;
+        readonly schema: typeof zod.GoogleFlowAccountsCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -330,7 +331,7 @@ export type GoogleFlowProvider = {
         captchaProviders: {
           (request?: V1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1AccountsCaptchaProvidersRequest>;
+          readonly schema: typeof zod.GoogleFlowCaptchaProvidersRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -342,7 +343,7 @@ export type GoogleFlowProvider = {
       assets: {
         (request: V1AssetsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1AssetsRequest>;
+        readonly schema: typeof zod.GoogleFlowAssetUploadRequestSchema;
       };
       /**
        * `POST https://api.useapi.net/v1/google-flow/characters`
@@ -351,7 +352,7 @@ export type GoogleFlowProvider = {
       characters: {
         (request: V1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1CharactersRequest>;
+        readonly schema: typeof zod.GoogleFlowCharactersCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -362,7 +363,7 @@ export type GoogleFlowProvider = {
       voices: {
         (request: V1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VoicesRequest>;
+        readonly schema: typeof zod.GoogleFlowVoicesCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -373,7 +374,7 @@ export type GoogleFlowProvider = {
       images: {
         (request: V1ImagesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1ImagesRequest>;
+        readonly schema: typeof zod.GoogleFlowImagesRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -384,7 +385,7 @@ export type GoogleFlowProvider = {
         upscale: {
           (request: V1ImagesUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ImagesUpscaleRequest>;
+          readonly schema: typeof zod.GoogleFlowImagesUpscaleRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -396,7 +397,7 @@ export type GoogleFlowProvider = {
       videos: {
         (request: V1VideosRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VideosRequest>;
+        readonly schema: typeof zod.GoogleFlowVideosRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -407,7 +408,7 @@ export type GoogleFlowProvider = {
         upscale: {
           (request: V1VideosUpscaleRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VideosUpscaleRequest>;
+          readonly schema: typeof zod.GoogleFlowVideosUpscaleRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -418,7 +419,7 @@ export type GoogleFlowProvider = {
         gif: {
           (request: V1VideosGifRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VideosGifRequest>;
+          readonly schema: typeof zod.GoogleFlowMediaGenerationIdRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -429,7 +430,7 @@ export type GoogleFlowProvider = {
         extend: {
           (request: V1VideosExtendRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VideosExtendRequest>;
+          readonly schema: typeof zod.GoogleFlowVideosExtendRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -440,7 +441,7 @@ export type GoogleFlowProvider = {
         concatenate: {
           (request: V1VideosConcatenateRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VideosConcatenateRequest>;
+          readonly schema: typeof zod.GoogleFlowVideosConcatenateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -456,7 +457,7 @@ export type GoogleFlowProvider = {
       accounts: {
         (request?: GetV1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<GetV1AccountsRequest>;
+        readonly schema: typeof zod.GoogleFlowNoRequestSchema;
       } & {
         /**
          * `GET https://api.useapi.net/v1/google-flow/accounts/{email}`
@@ -465,7 +466,7 @@ export type GoogleFlowProvider = {
         retrieve: {
           (request: GetV1AccountsRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1AccountsRetrieveRequest>;
+          readonly schema: typeof zod.GoogleFlowCharactersListRequestSchema;
         };
         /**
          * `GET https://api.useapi.net/v1/google-flow/accounts/captcha-providers`
@@ -474,7 +475,7 @@ export type GoogleFlowProvider = {
         captchaProviders: {
           (request?: GetV1AccountsCaptchaProvidersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1AccountsCaptchaProvidersRequest>;
+          readonly schema: typeof zod.GoogleFlowNoRequestSchema;
         };
         /**
          * `GET https://api.useapi.net/v1/google-flow/accounts/captcha-stats{query}`
@@ -483,7 +484,7 @@ export type GoogleFlowProvider = {
         captchaStats: {
           (request?: GetV1AccountsCaptchaStatsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1AccountsCaptchaStatsRequest>;
+          readonly schema: typeof zod.GoogleFlowCaptchaStatsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -496,7 +497,7 @@ export type GoogleFlowProvider = {
         retrieve: {
           (request: GetV1AssetsRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1AssetsRetrieveRequest>;
+          readonly schema: typeof zod.GoogleFlowMediaGenerationIdRequestSchema;
         };
       };
       /**
@@ -506,7 +507,7 @@ export type GoogleFlowProvider = {
       characters: {
         (request: GetV1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<GetV1CharactersRequest>;
+        readonly schema: typeof zod.GoogleFlowCharactersListRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -517,7 +518,7 @@ export type GoogleFlowProvider = {
         retrieve: {
           (request: GetV1CharactersRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1CharactersRetrieveRequest>;
+          readonly schema: typeof zod.GoogleFlowRefRequestSchema;
         };
       };
       /**
@@ -527,7 +528,7 @@ export type GoogleFlowProvider = {
       voices: {
         (request: GetV1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<GetV1VoicesRequest>;
+        readonly schema: typeof zod.GoogleFlowVoicesListRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -538,7 +539,7 @@ export type GoogleFlowProvider = {
         retrieve: {
           (request: GetV1VoicesRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1VoicesRetrieveRequest>;
+          readonly schema: typeof zod.GoogleFlowRefRequestSchema;
         };
       };
       /**
@@ -548,7 +549,7 @@ export type GoogleFlowProvider = {
       jobs: {
         (request?: GetV1JobsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<GetV1JobsRequest>;
+        readonly schema: typeof zod.GoogleFlowJobsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -559,7 +560,7 @@ export type GoogleFlowProvider = {
         retrieve: {
           (request: GetV1JobsRetrieveRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetV1JobsRetrieveRequest>;
+          readonly schema: typeof zod.GoogleFlowJobIdRequestSchema;
         };
       };
     };
@@ -573,7 +574,7 @@ export type GoogleFlowProvider = {
       accounts: {
         (request: DeleteV1AccountsRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DeleteV1AccountsRequest>;
+        readonly schema: typeof zod.GoogleFlowCharactersListRequestSchema;
       };
       /**
        * `DELETE https://api.useapi.net/v1/google-flow/characters/{ref}`
@@ -582,7 +583,7 @@ export type GoogleFlowProvider = {
       characters: {
         (request: DeleteV1CharactersRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DeleteV1CharactersRequest>;
+        readonly schema: typeof zod.GoogleFlowRefRequestSchema;
       };
       /**
        * `DELETE https://api.useapi.net/v1/google-flow/voices/{ref}`
@@ -591,7 +592,7 @@ export type GoogleFlowProvider = {
       voices: {
         (request: DeleteV1VoicesRequest, signal?: AbortSignal): Promise<GoogleFlowResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DeleteV1VoicesRequest>;
+        readonly schema: typeof zod.GoogleFlowRefRequestSchema;
       };
     };
   };

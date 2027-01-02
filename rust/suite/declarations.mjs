@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { REPO } from "../migrate/trace/lib/paths.mjs";
@@ -39,6 +40,58 @@ export async function declarations(dir) {
     resolved.set(specifier, { js, types: file });
   }
   return resolved;
+}
+
+// Two unbound type parameters with the same spelling are distinct compiler
+// symbols. Bind the parameters of the generic schema types, comparing
+// their defaults and every fal endpoint literal as well as a fallback.
+export function schemaConsumer(dir) {
+  const file = path.join(dir, "schema-consumer.ts");
+  fs.writeFileSync(
+    file,
+    `
+    import type { FalEndpointId, FalQueueSubmitRequest } from "@apicity/fal/zod";
+    import type { OpenF1ComparisonFilter } from "@apicity/openf1";
+    type Contracts = {
+      FalQueueSubmitRequest: {
+        generic: <Id extends string>() => FalQueueSubmitRequest<Id>;
+        byId: { [K in FalEndpointId]: FalQueueSubmitRequest<K> };
+        fallback: FalQueueSubmitRequest<"unknown-id">;
+        default: FalQueueSubmitRequest;
+      };
+      OpenF1ComparisonFilter: {
+        generic: <Field extends string>() => OpenF1ComparisonFilter<Field>;
+        default: OpenF1ComparisonFilter;
+      };
+    };
+  `
+  );
+  return file;
+}
+
+export function schemaGenerics(program, files) {
+  const checker = program.getTypeChecker();
+  const bound = new Map();
+  for (const file of files) {
+    const source = program.getSourceFile(file);
+    const errors = program.getSemanticDiagnostics(source);
+    if (errors.length)
+      throw new Error(
+        ts.flattenDiagnosticMessageText(errors[0].messageText, "\n")
+      );
+    const contracts = source.statements.find(ts.isTypeAliasDeclaration);
+    const aliases = checker.getSymbolsInScope(source, ts.SymbolFlags.Alias);
+    for (const prop of checker.getTypeAtLocation(contracts).getProperties()) {
+      const alias = aliases.find(
+        (symbol) => symbol.getName() === prop.getName()
+      );
+      const target = checker.getAliasedSymbol(alias);
+      if (bound.has(target))
+        throw new Error("Schema consumers must resolve distinct packages");
+      bound.set(target, checker.getTypeOfSymbol(prop));
+    }
+  }
+  return bound;
 }
 
 // Both installations deliberately have identical names AND versions.

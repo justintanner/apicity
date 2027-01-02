@@ -48,6 +48,7 @@ export {
   GoogleFlowVideosResponseSchema,
   GoogleFlowVideosUpscaleRequestSchema,
   GoogleFlowVideosUpscaleResponseSchema,
+  GoogleFlowVoicePresetSchema,
   GoogleFlowVoiceSchema,
   GoogleFlowVoicesCreateRequestSchema,
   GoogleFlowVoicesCreateResponseSchema,

@@ -1,0 +1,9 @@
+{"schemas":{
+"OmkarCountrySchema":{"input":"string"},
+"OmkarExploreCategorySchema":{"input":"\"all\" | \"relationship\" | \"singing-dancing\" | \"comedy\" | \"sports\" | \"anime-comics\" | \"shows\" | \"lipsync\" | \"daily-life\" | \"beauty-care\" | \"games\" | \"society\" | \"outfit\" | \"cars\" | \"food\" | \"animals\" | \"family\" | \"drama\" | \"fitness-health\" | \"education\" | \"technology\""},
+"OmkarFeedExploreRequestSchema":{"input":"{\n  country?: string | undefined;\n  category?: \"all\" | \"relationship\" | \"singing-dancing\" | \"comedy\" | \"sports\" | \"anime-comics\" | \"shows\" | \"lipsync\" | \"daily-life\" | \"beauty-care\" | \"games\" | \"society\" | \"outfit\" | \"cars\" | \"food\" | \"animals\" | \"family\" | \"drama\" | \"fitness-health\" | \"education\" | \"technology\" | undefined;\n}"},
+"OmkarFeedTrendingRequestSchema":{"input":"{\n  country?: string | undefined;\n}"}
+},
+"types":{
+
+}}

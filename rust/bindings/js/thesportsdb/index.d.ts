@@ -285,235 +285,263 @@ export interface TheSportsDBOptions extends ClientOptions {
 }
 
 /** The request of `GET v1.eventResults`. */
-export type V1EventResultsRequest = zod.TheSportsDBEventLookupRequest;
+export type V1EventResultsRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookupEvent`. */
-export type V1LookupEventRequest = zod.TheSportsDBEventLookupRequest;
+export type V1LookupEventRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookupEventStats`. */
-export type V1LookupEventStatsRequest = zod.TheSportsDBEventLookupRequest;
+export type V1LookupEventStatsRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookup.equipment`. */
-export type V1LookupEquipmentRequest = zod.TheSportsDBEquipmentLookupRequest;
+export type V1LookupEquipmentRequest = zod.SchemaTypes<typeof zod.TheSportsDBEquipmentLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookup.league`. */
-export type V1LookupLeagueRequest = zod.TheSportsDBLeagueLookupRequest;
+export type V1LookupLeagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookup.table`. */
-export type V1LookupTableRequest = zod.TheSportsDBTableLookupRequest;
+export type V1LookupTableRequest = zod.SchemaTypes<typeof zod.TheSportsDBTableLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookup.team`. */
-export type V1LookupTeamRequest = zod.TheSportsDBTeamLookupRequest;
+export type V1LookupTeamRequest = zod.SchemaTypes<typeof zod.TheSportsDBTeamLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookup.venue`. */
-export type V1LookupVenueRequest = zod.TheSportsDBVenueLookupRequest;
+export type V1LookupVenueRequest = zod.SchemaTypes<typeof zod.TheSportsDBVenueLookupRequestSchema>["input"];
 
 /** The request of `GET v1.eventsday`. */
-export type V1EventsdayRequest = zod.TheSportsDBEventsDayRequest;
+export type V1EventsdayRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventsDayRequestSchema>["input"];
 
 /** The request of `GET v1.eventshighlights`. */
-export type V1EventshighlightsRequest = zod.TheSportsDBEventsHighlightsRequest;
+export type V1EventshighlightsRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventsHighlightsRequestSchema>["input"];
 
 /** The request of `GET v1.eventslast`. */
-export type V1EventslastRequest = zod.TheSportsDBTeamEventsRequest;
+export type V1EventslastRequest = zod.SchemaTypes<typeof zod.TheSportsDBTeamEventsRequestSchema>["input"];
 
 /** The request of `GET v1.eventsnext`. */
-export type V1EventsnextRequest = zod.TheSportsDBTeamEventsRequest;
+export type V1EventsnextRequest = zod.SchemaTypes<typeof zod.TheSportsDBTeamEventsRequestSchema>["input"];
 
 /** The request of `GET v1.eventsnextleague`. */
-export type V1EventsnextleagueRequest = zod.TheSportsDBLeagueEventsRequest;
+export type V1EventsnextleagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueEventsRequestSchema>["input"];
 
 /** The request of `GET v1.eventspastleague`. */
-export type V1EventspastleagueRequest = zod.TheSportsDBLeagueEventsRequest;
+export type V1EventspastleagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueEventsRequestSchema>["input"];
 
 /** The request of `GET v1.eventsseason`. */
-export type V1EventsseasonRequest = zod.TheSportsDBEventsSeasonRequest;
+export type V1EventsseasonRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventsSeasonRequestSchema>["input"];
 
 /** The request of `GET v1.eventstv`. */
-export type V1EventstvRequest = zod.TheSportsDBEventsTVRequest;
+export type V1EventstvRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventsTVRequestSchema>["input"];
 
 /** The request of `GET v1.lookupAllPlayers`. */
-export type V1LookupAllPlayersRequest = zod.TheSportsDBLookupAllPlayersRequest;
+export type V1LookupAllPlayersRequest = zod.SchemaTypes<typeof zod.TheSportsDBLookupAllPlayersRequestSchema>["input"];
 
 /** The request of `GET v1.lookupLineup`. */
-export type V1LookupLineupRequest = zod.TheSportsDBEventLookupRequest;
+export type V1LookupLineupRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookupTimeline`. */
-export type V1LookupTimelineRequest = zod.TheSportsDBEventLookupRequest;
+export type V1LookupTimelineRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventLookupRequestSchema>["input"];
 
 /** The request of `GET v1.lookupTv`. */
-export type V1LookupTvRequest = zod.TheSportsDBEventLookupRequest;
+export type V1LookupTvRequest = zod.SchemaTypes<typeof zod.TheSportsDBEventLookupRequestSchema>["input"];
 
 /** The request of `GET v1.searchAllLeagues`. */
-export type V1SearchAllLeaguesRequest = zod.TheSportsDBSearchAllLeaguesRequest;
+export type V1SearchAllLeaguesRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchAllLeaguesRequestSchema>["input"];
 
 /** The request of `GET v1.searchAllSeasons`. */
-export type V1SearchAllSeasonsRequest = zod.TheSportsDBSearchAllSeasonsRequest;
+export type V1SearchAllSeasonsRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchAllSeasonsRequestSchema>["input"];
 
 /** The request of `GET v1.searchAllTeams`. */
-export type V1SearchAllTeamsRequest = zod.TheSportsDBSearchAllTeamsRequest;
+export type V1SearchAllTeamsRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchAllTeamsRequestSchema>["input"];
 
 /** The request of `GET v1.searchEvents`. */
-export type V1SearchEventsRequest = zod.TheSportsDBSearchEventsRequest;
+export type V1SearchEventsRequest = {
+  event: string;
+  season?: string;
+  date?: string;
+  filename?: string;
+};
 
 /** The request of `GET v1.searchFilename`. */
-export type V1SearchFilenameRequest = zod.TheSportsDBSearchFilenameRequest;
+export type V1SearchFilenameRequest = {
+  filename: string;
+  season?: string;
+};
 
 /** The request of `GET v1.searchPlayers`. */
-export type V1SearchPlayersRequest = zod.TheSportsDBSearchPlayersRequest;
+export type V1SearchPlayersRequest = {
+  player: string;
+};
 
 /** The request of `GET v1.searchTeams`. */
-export type V1SearchTeamsRequest = zod.TheSportsDBSearchTeamsRequest;
+export type V1SearchTeamsRequest = {
+  team: string;
+};
 
 /** The request of `GET v1.searchVenues`. */
-export type V1SearchVenuesRequest = zod.TheSportsDBSearchVenuesRequest;
+export type V1SearchVenuesRequest = {
+  venue: string;
+};
 
 /** The request of `GET v2.filter.tv.channel`. */
-export type V2FilterTvChannelRequest = zod.TheSportsDBFilterTvChannelRequest;
+export type V2FilterTvChannelRequest = zod.SchemaTypes<typeof zod.TheSportsDBFilterTvChannelRequestSchema>["input"];
 
 /** The request of `GET v2.filter.tv.channelid`. */
-export type V2FilterTvChannelidRequest = zod.TheSportsDBFilterTvChannelIdRequest;
+export type V2FilterTvChannelidRequest = zod.SchemaTypes<typeof zod.TheSportsDBFilterTvChannelIdRequestSchema>["input"];
 
 /** The request of `GET v2.filter.tv.country`. */
-export type V2FilterTvCountryRequest = zod.TheSportsDBFilterTvCountryRequest;
+export type V2FilterTvCountryRequest = zod.SchemaTypes<typeof zod.TheSportsDBFilterTvCountryRequestSchema>["input"];
 
 /** The request of `GET v2.filter.tv.day`. */
-export type V2FilterTvDayRequest = zod.TheSportsDBFilterTvDayRequest;
+export type V2FilterTvDayRequest = zod.SchemaTypes<typeof zod.TheSportsDBFilterTvDayRequestSchema>["input"];
 
 /** The request of `GET v2.filter.tv.sport`. */
-export type V2FilterTvSportRequest = zod.TheSportsDBFilterTvSportRequest;
+export type V2FilterTvSportRequest = zod.SchemaTypes<typeof zod.TheSportsDBFilterTvSportRequestSchema>["input"];
 
 /** The request of `GET v2.list.players`. */
-export type V2ListPlayersRequest = zod.TheSportsDBTeamIdRequest;
+export type V2ListPlayersRequest = zod.SchemaTypes<typeof zod.TheSportsDBTeamIdRequestSchema>["input"];
 
 /** The request of `GET v2.list.seasonposters`. */
-export type V2ListSeasonpostersRequest = zod.TheSportsDBLeagueIdRequest;
+export type V2ListSeasonpostersRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueIdRequestSchema>["input"];
 
 /** The request of `GET v2.list.seasons`. */
-export type V2ListSeasonsRequest = zod.TheSportsDBLeagueIdRequest;
+export type V2ListSeasonsRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueIdRequestSchema>["input"];
 
 /** The request of `GET v2.list.teams`. */
-export type V2ListTeamsRequest = zod.TheSportsDBLeagueIdRequest;
+export type V2ListTeamsRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueIdRequestSchema>["input"];
 
 /** The request of `GET v2.livescore.byLeague`. */
-export type V2LivescoreByLeagueRequest = zod.TheSportsDBLiveScoreLeagueRequest;
+export type V2LivescoreByLeagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBLiveScoreLeagueRequestSchema>["input"];
 
 /** The request of `GET v2.livescore.bySport`. */
-export type V2LivescoreBySportRequest = zod.TheSportsDBLiveScoreSportRequest;
+export type V2LivescoreBySportRequest = zod.SchemaTypes<typeof zod.TheSportsDBLiveScoreSportRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.event`. */
-export type V2LookupEventRequest = zod.TheSportsDBV2EventLookupRequest;
+export type V2LookupEventRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2EventLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.eventHighlights`. */
-export type V2LookupEventHighlightsRequest = zod.TheSportsDBV2EventLookupRequest;
+export type V2LookupEventHighlightsRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2EventLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.eventLineup`. */
-export type V2LookupEventLineupRequest = zod.TheSportsDBV2EventLookupRequest;
+export type V2LookupEventLineupRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2EventLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.eventResults`. */
-export type V2LookupEventResultsRequest = zod.TheSportsDBV2EventLookupRequest;
+export type V2LookupEventResultsRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2EventLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.eventStats`. */
-export type V2LookupEventStatsRequest = zod.TheSportsDBV2EventLookupRequest;
+export type V2LookupEventStatsRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2EventLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.eventTimeline`. */
-export type V2LookupEventTimelineRequest = zod.TheSportsDBV2EventLookupRequest;
+export type V2LookupEventTimelineRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2EventLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.eventTv`. */
-export type V2LookupEventTvRequest = zod.TheSportsDBV2EventLookupRequest;
+export type V2LookupEventTvRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2EventLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.league`. */
-export type V2LookupLeagueRequest = zod.TheSportsDBV2LeagueLookupRequest;
+export type V2LookupLeagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2LeagueLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.player`. */
-export type V2LookupPlayerRequest = zod.TheSportsDBV2PlayerLookupRequest;
+export type V2LookupPlayerRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2PlayerLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.playerContracts`. */
-export type V2LookupPlayerContractsRequest = zod.TheSportsDBV2PlayerLookupRequest;
+export type V2LookupPlayerContractsRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2PlayerLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.playerHonours`. */
-export type V2LookupPlayerHonoursRequest = zod.TheSportsDBV2PlayerLookupRequest;
+export type V2LookupPlayerHonoursRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2PlayerLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.playerMilestones`. */
-export type V2LookupPlayerMilestonesRequest = zod.TheSportsDBV2PlayerLookupRequest;
+export type V2LookupPlayerMilestonesRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2PlayerLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.playerResults`. */
-export type V2LookupPlayerResultsRequest = zod.TheSportsDBV2PlayerLookupRequest;
+export type V2LookupPlayerResultsRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2PlayerLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.playerStats`. */
-export type V2LookupPlayerStatsRequest = zod.TheSportsDBV2PlayerLookupRequest;
+export type V2LookupPlayerStatsRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2PlayerLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.playerTeams`. */
-export type V2LookupPlayerTeamsRequest = zod.TheSportsDBV2PlayerLookupRequest;
+export type V2LookupPlayerTeamsRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2PlayerLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.team`. */
-export type V2LookupTeamRequest = zod.TheSportsDBV2TeamLookupRequest;
+export type V2LookupTeamRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2TeamLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.teamEquipment`. */
-export type V2LookupTeamEquipmentRequest = zod.TheSportsDBV2TeamLookupRequest;
+export type V2LookupTeamEquipmentRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2TeamLookupRequestSchema>["input"];
 
 /** The request of `GET v2.lookup.venue`. */
-export type V2LookupVenueRequest = zod.TheSportsDBV2VenueLookupRequest;
+export type V2LookupVenueRequest = zod.SchemaTypes<typeof zod.TheSportsDBV2VenueLookupRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.full.team`. */
-export type V2ScheduleFullTeamRequest = zod.TheSportsDBTeamScheduleRequest;
+export type V2ScheduleFullTeamRequest = zod.SchemaTypes<typeof zod.TheSportsDBTeamScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.league`. */
-export type V2ScheduleLeagueRequest = zod.TheSportsDBLeagueSeasonScheduleRequest;
+export type V2ScheduleLeagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueSeasonScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.next.league`. */
-export type V2ScheduleNextLeagueRequest = zod.TheSportsDBLeagueScheduleRequest;
+export type V2ScheduleNextLeagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.next.team`. */
-export type V2ScheduleNextTeamRequest = zod.TheSportsDBTeamScheduleRequest;
+export type V2ScheduleNextTeamRequest = zod.SchemaTypes<typeof zod.TheSportsDBTeamScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.next.venue`. */
-export type V2ScheduleNextVenueRequest = zod.TheSportsDBVenueScheduleRequest;
+export type V2ScheduleNextVenueRequest = zod.SchemaTypes<typeof zod.TheSportsDBVenueScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.previous.league`. */
-export type V2SchedulePreviousLeagueRequest = zod.TheSportsDBLeagueScheduleRequest;
+export type V2SchedulePreviousLeagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBLeagueScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.previous.team`. */
-export type V2SchedulePreviousTeamRequest = zod.TheSportsDBTeamScheduleRequest;
+export type V2SchedulePreviousTeamRequest = zod.SchemaTypes<typeof zod.TheSportsDBTeamScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.schedule.previous.venue`. */
-export type V2SchedulePreviousVenueRequest = zod.TheSportsDBVenueScheduleRequest;
+export type V2SchedulePreviousVenueRequest = zod.SchemaTypes<typeof zod.TheSportsDBVenueScheduleRequestSchema>["input"];
 
 /** The request of `GET v2.search.event`. */
-export type V2SearchEventRequest = zod.TheSportsDBSearchEventRequest;
+export type V2SearchEventRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchEventRequestSchema>["input"];
 
 /** The request of `GET v2.search.league`. */
-export type V2SearchLeagueRequest = zod.TheSportsDBSearchLeagueRequest;
+export type V2SearchLeagueRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchLeagueRequestSchema>["input"];
 
 /** The request of `GET v2.search.player`. */
-export type V2SearchPlayerRequest = zod.TheSportsDBSearchPlayerRequest;
+export type V2SearchPlayerRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchPlayerRequestSchema>["input"];
 
 /** The request of `GET v2.search.team`. */
-export type V2SearchTeamRequest = zod.TheSportsDBSearchTeamRequest;
+export type V2SearchTeamRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchTeamRequestSchema>["input"];
 
 /** The request of `GET v2.search.venue`. */
-export type V2SearchVenueRequest = zod.TheSportsDBSearchVenueRequest;
+export type V2SearchVenueRequest = zod.SchemaTypes<typeof zod.TheSportsDBSearchVenueRequestSchema>["input"];
 
 /** The request of `GET v1.lookupplayer`. */
-export type V1LookupplayerRequest = zod.TheSportsDBPlayerIdRequest;
+export type V1LookupplayerRequest = {
+  idPlayer: number;
+};
 
 /** The request of `GET v1.lookuphonours`. */
-export type V1LookuphonoursRequest = zod.TheSportsDBPlayerIdRequest;
+export type V1LookuphonoursRequest = {
+  idPlayer: number;
+};
 
 /** The request of `GET v1.lookupformerteams`. */
-export type V1LookupformerteamsRequest = zod.TheSportsDBPlayerIdRequest;
+export type V1LookupformerteamsRequest = {
+  idPlayer: number;
+};
 
 /** The request of `GET v1.lookupmilestones`. */
-export type V1LookupmilestonesRequest = zod.TheSportsDBPlayerIdRequest;
+export type V1LookupmilestonesRequest = {
+  idPlayer: number;
+};
 
 /** The request of `GET v1.lookupcontracts`. */
-export type V1LookupcontractsRequest = zod.TheSportsDBPlayerIdRequest;
+export type V1LookupcontractsRequest = {
+  idPlayer: number;
+};
 
 /** The request of `GET v1.playerresults`. */
-export type V1PlayerresultsRequest = zod.TheSportsDBPlayerIdRequest;
+export type V1PlayerresultsRequest = {
+  idPlayer: number;
+};
 
 /** The request of `GET v1.lookupplayerstats`. */
-export type V1LookupplayerstatsRequest = zod.TheSportsDBPlayerIdRequest;
+export type V1LookupplayerstatsRequest = {
+  idPlayer: number;
+};
 
 /** The object `createTheSportsDB` returns: every endpoint at its path. */
 export type TheSportsDBProvider = {
@@ -549,7 +577,7 @@ export type TheSportsDBProvider = {
       league: {
         (request: V1LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupLeagueRequest>;
+        readonly schema: typeof zod.TheSportsDBLeagueLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuptable.php{query}`
@@ -558,7 +586,7 @@ export type TheSportsDBProvider = {
       table: {
         (request: V1LookupTableRequest, signal?: AbortSignal): Promise<TheSportsDBTableLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupTableRequest>;
+        readonly schema: typeof zod.TheSportsDBTableLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupteam.php{query}`
@@ -567,7 +595,7 @@ export type TheSportsDBProvider = {
       team: {
         (request: V1LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupTeamRequest>;
+        readonly schema: typeof zod.TheSportsDBTeamLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupequipment.php{query}`
@@ -576,7 +604,7 @@ export type TheSportsDBProvider = {
       equipment: {
         (request: V1LookupEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBEquipmentLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupEquipmentRequest>;
+        readonly schema: typeof zod.TheSportsDBEquipmentLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupvenue.php{query}`
@@ -585,7 +613,7 @@ export type TheSportsDBProvider = {
       venue: {
         (request: V1LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupVenueRequest>;
+        readonly schema: typeof zod.TheSportsDBVenueLookupRequestSchema;
       };
     };
     /**
@@ -595,7 +623,7 @@ export type TheSportsDBProvider = {
     searchAllLeagues: {
       (request: V1SearchAllLeaguesRequest, signal?: AbortSignal): Promise<TheSportsDBSearchAllLeaguesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchAllLeaguesRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchAllLeaguesRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/search_all_seasons.php{query}`
@@ -604,7 +632,7 @@ export type TheSportsDBProvider = {
     searchAllSeasons: {
       (request: V1SearchAllSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchAllSeasonsRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchAllSeasonsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/search_all_teams.php{query}`
@@ -613,7 +641,7 @@ export type TheSportsDBProvider = {
     searchAllTeams: {
       (request?: V1SearchAllTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchAllTeamsRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchAllTeamsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookup_all_players.php{query}`
@@ -622,7 +650,7 @@ export type TheSportsDBProvider = {
     lookupAllPlayers: {
       (request: V1LookupAllPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupAllPlayersRequest>;
+      readonly schema: typeof zod.TheSportsDBLookupAllPlayersRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchteams.php{query}`
@@ -631,7 +659,7 @@ export type TheSportsDBProvider = {
     searchTeams: {
       (request: V1SearchTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchTeamsRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchTeamsRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -642,7 +670,7 @@ export type TheSportsDBProvider = {
     searchEvents: {
       (request: V1SearchEventsRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchEventsRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchEventsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchfilename.php{query}`
@@ -651,7 +679,7 @@ export type TheSportsDBProvider = {
     searchFilename: {
       (request: V1SearchFilenameRequest, signal?: AbortSignal): Promise<TheSportsDBFilenameSearchResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchFilenameRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchFilenameRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchplayers.php{query}`
@@ -660,7 +688,7 @@ export type TheSportsDBProvider = {
     searchPlayers: {
       (request: V1SearchPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchPlayersRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchPlayersRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchvenues.php{query}`
@@ -669,7 +697,7 @@ export type TheSportsDBProvider = {
     searchVenues: {
       (request: V1SearchVenuesRequest, signal?: AbortSignal): Promise<TheSportsDBVenuesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SearchVenuesRequest>;
+      readonly schema: typeof zod.TheSportsDBSearchVenuesRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsnext.php{query}`
@@ -678,7 +706,7 @@ export type TheSportsDBProvider = {
     eventsnext: {
       (request: V1EventsnextRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventsnextRequest>;
+      readonly schema: typeof zod.TheSportsDBTeamEventsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventslast.php{query}`
@@ -687,7 +715,7 @@ export type TheSportsDBProvider = {
     eventslast: {
       (request: V1EventslastRequest, signal?: AbortSignal): Promise<TheSportsDBResultsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventslastRequest>;
+      readonly schema: typeof zod.TheSportsDBTeamEventsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsnextleague.php{query}`
@@ -696,7 +724,7 @@ export type TheSportsDBProvider = {
     eventsnextleague: {
       (request: V1EventsnextleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventsnextleagueRequest>;
+      readonly schema: typeof zod.TheSportsDBLeagueEventsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventspastleague.php{query}`
@@ -705,7 +733,7 @@ export type TheSportsDBProvider = {
     eventspastleague: {
       (request: V1EventspastleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventspastleagueRequest>;
+      readonly schema: typeof zod.TheSportsDBLeagueEventsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsday.php{query}`
@@ -714,7 +742,7 @@ export type TheSportsDBProvider = {
     eventsday: {
       (request: V1EventsdayRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventsdayRequest>;
+      readonly schema: typeof zod.TheSportsDBEventsDayRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsseason.php{query}`
@@ -723,7 +751,7 @@ export type TheSportsDBProvider = {
     eventsseason: {
       (request: V1EventsseasonRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventsseasonRequest>;
+      readonly schema: typeof zod.TheSportsDBEventsSeasonRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventstv.php{query}`
@@ -732,7 +760,7 @@ export type TheSportsDBProvider = {
     eventstv: {
       (request?: V1EventstvRequest, signal?: AbortSignal): Promise<TheSportsDBTVEventsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventstvRequest>;
+      readonly schema: typeof zod.TheSportsDBEventsTVRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -743,7 +771,7 @@ export type TheSportsDBProvider = {
     eventshighlights: {
       (request: V1EventshighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBTVHighlightsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventshighlightsRequest>;
+      readonly schema: typeof zod.TheSportsDBEventsHighlightsRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupplayer.php?id={idPlayer}`
@@ -752,7 +780,7 @@ export type TheSportsDBProvider = {
     lookupplayer: {
       (request: V1LookupplayerRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupplayerRequest>;
+      readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuphonours.php?id={idPlayer}`
@@ -761,7 +789,7 @@ export type TheSportsDBProvider = {
     lookuphonours: {
       (request: V1LookuphonoursRequest, signal?: AbortSignal): Promise<TheSportsDBLookupHonoursResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookuphonoursRequest>;
+      readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupformerteams.php?id={idPlayer}`
@@ -770,7 +798,7 @@ export type TheSportsDBProvider = {
     lookupformerteams: {
       (request: V1LookupformerteamsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupFormerTeamsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupformerteamsRequest>;
+      readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupmilestones.php?id={idPlayer}`
@@ -779,7 +807,7 @@ export type TheSportsDBProvider = {
     lookupmilestones: {
       (request: V1LookupmilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBLookupMilestonesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupmilestonesRequest>;
+      readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupcontracts.php?id={idPlayer}`
@@ -788,7 +816,7 @@ export type TheSportsDBProvider = {
     lookupcontracts: {
       (request: V1LookupcontractsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupContractsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupcontractsRequest>;
+      readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/playerresults.php?id={idPlayer}`
@@ -797,7 +825,7 @@ export type TheSportsDBProvider = {
     playerresults: {
       (request: V1PlayerresultsRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerResultsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1PlayerresultsRequest>;
+      readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupplayerstats.php?id={idPlayer}`
@@ -806,7 +834,7 @@ export type TheSportsDBProvider = {
     lookupplayerstats: {
       (request: V1LookupplayerstatsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerStatsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupplayerstatsRequest>;
+      readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupevent.php{query}`
@@ -815,7 +843,7 @@ export type TheSportsDBProvider = {
     lookupEvent: {
       (request: V1LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupEventRequest>;
+      readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventresults.php{query}`
@@ -824,7 +852,7 @@ export type TheSportsDBProvider = {
     eventResults: {
       (request: V1EventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBEventResultsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1EventResultsRequest>;
+      readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuplineup.php{query}`
@@ -833,7 +861,7 @@ export type TheSportsDBProvider = {
     lookupLineup: {
       (request: V1LookupLineupRequest, signal?: AbortSignal): Promise<TheSportsDBLineupResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupLineupRequest>;
+      readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuptimeline.php{query}`
@@ -842,7 +870,7 @@ export type TheSportsDBProvider = {
     lookupTimeline: {
       (request: V1LookupTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBTimelineResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupTimelineRequest>;
+      readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupeventstats.php{query}`
@@ -851,7 +879,7 @@ export type TheSportsDBProvider = {
     lookupEventStats: {
       (request: V1LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBEventStatsResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupEventStatsRequest>;
+      readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
     };
     /**
      * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuptv.php{query}`
@@ -860,7 +888,7 @@ export type TheSportsDBProvider = {
     lookupTv: {
       (request: V1LookupTvRequest, signal?: AbortSignal): Promise<TheSportsDBTvEventResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1LookupTvRequest>;
+      readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
     };
   };
   v2: {
@@ -872,7 +900,7 @@ export type TheSportsDBProvider = {
       league: {
         (request: V2LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBV2LeagueLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupLeagueRequest>;
+        readonly schema: typeof zod.TheSportsDBV2LeagueLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/team/{idTeam}`
@@ -881,7 +909,7 @@ export type TheSportsDBProvider = {
       team: {
         (request: V2LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamInfoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupTeamRequest>;
+        readonly schema: typeof zod.TheSportsDBV2TeamLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/team_equipment/{idTeam}`
@@ -890,7 +918,7 @@ export type TheSportsDBProvider = {
       teamEquipment: {
         (request: V2LookupTeamEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamEquipmentsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupTeamEquipmentRequest>;
+        readonly schema: typeof zod.TheSportsDBV2TeamLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/player/{idPlayer}`
@@ -899,7 +927,7 @@ export type TheSportsDBProvider = {
       player: {
         (request: V2LookupPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupPlayerRequest>;
+        readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_contracts/{idPlayer}`
@@ -908,7 +936,7 @@ export type TheSportsDBProvider = {
       playerContracts: {
         (request: V2LookupPlayerContractsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerCareerHistoryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupPlayerContractsRequest>;
+        readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_results/{idPlayer}`
@@ -917,7 +945,7 @@ export type TheSportsDBProvider = {
       playerResults: {
         (request: V2LookupPlayerResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupPlayerResultsRequest>;
+        readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_honours/{idPlayer}`
@@ -926,7 +954,7 @@ export type TheSportsDBProvider = {
       playerHonours: {
         (request: V2LookupPlayerHonoursRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerHonourLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupPlayerHonoursRequest>;
+        readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_milestones/{idPlayer}`
@@ -935,7 +963,7 @@ export type TheSportsDBProvider = {
       playerMilestones: {
         (request: V2LookupPlayerMilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerMilestonesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupPlayerMilestonesRequest>;
+        readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_teams/{idPlayer}`
@@ -944,7 +972,7 @@ export type TheSportsDBProvider = {
       playerTeams: {
         (request: V2LookupPlayerTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBV2FormerTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupPlayerTeamsRequest>;
+        readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_stats/{idPlayer}`
@@ -953,7 +981,7 @@ export type TheSportsDBProvider = {
       playerStats: {
         (request: V2LookupPlayerStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupPlayerStatsRequest>;
+        readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/event/{idEvent}`
@@ -962,7 +990,7 @@ export type TheSportsDBProvider = {
       event: {
         (request: V2LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupEventRequest>;
+        readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_lineup/{idEvent}`
@@ -971,7 +999,7 @@ export type TheSportsDBProvider = {
       eventLineup: {
         (request: V2LookupEventLineupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLineupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupEventLineupRequest>;
+        readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_results/{idEvent}`
@@ -980,7 +1008,7 @@ export type TheSportsDBProvider = {
       eventResults: {
         (request: V2LookupEventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupEventResultsRequest>;
+        readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_stats/{idEvent}`
@@ -989,7 +1017,7 @@ export type TheSportsDBProvider = {
       eventStats: {
         (request: V2LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventStatisticsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupEventStatsRequest>;
+        readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_timeline/{idEvent}`
@@ -998,7 +1026,7 @@ export type TheSportsDBProvider = {
       eventTimeline: {
         (request: V2LookupEventTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventTimelineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupEventTimelineRequest>;
+        readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_tv/{idEvent}`
@@ -1007,7 +1035,7 @@ export type TheSportsDBProvider = {
       eventTv: {
         (request: V2LookupEventTvRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventBroadcastResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupEventTvRequest>;
+        readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_highlights/{idEvent}`
@@ -1016,7 +1044,7 @@ export type TheSportsDBProvider = {
       eventHighlights: {
         (request: V2LookupEventHighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupEventHighlightsRequest>;
+        readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/lookup/venue/{idVenue}`
@@ -1025,7 +1053,7 @@ export type TheSportsDBProvider = {
       venue: {
         (request: V2LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBV2VenueResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LookupVenueRequest>;
+        readonly schema: typeof zod.TheSportsDBV2VenueLookupRequestSchema;
       };
     };
     schedule: {
@@ -1037,7 +1065,7 @@ export type TheSportsDBProvider = {
         league: {
           (request: V2ScheduleNextLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ScheduleNextLeagueRequest>;
+          readonly schema: typeof zod.TheSportsDBLeagueScheduleRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1048,7 +1076,7 @@ export type TheSportsDBProvider = {
         team: {
           (request: V2ScheduleNextTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ScheduleNextTeamRequest>;
+          readonly schema: typeof zod.TheSportsDBTeamScheduleRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/schedule/next/venue/{idVenue}`
@@ -1057,7 +1085,7 @@ export type TheSportsDBProvider = {
         venue: {
           (request: V2ScheduleNextVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ScheduleNextVenueRequest>;
+          readonly schema: typeof zod.TheSportsDBVenueScheduleRequestSchema;
         };
       };
       previous: {
@@ -1068,7 +1096,7 @@ export type TheSportsDBProvider = {
         league: {
           (request: V2SchedulePreviousLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SchedulePreviousLeagueRequest>;
+          readonly schema: typeof zod.TheSportsDBLeagueScheduleRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/schedule/previous/team/{idTeam}`
@@ -1077,7 +1105,7 @@ export type TheSportsDBProvider = {
         team: {
           (request: V2SchedulePreviousTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SchedulePreviousTeamRequest>;
+          readonly schema: typeof zod.TheSportsDBTeamScheduleRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/schedule/previous/venue/{idVenue}`
@@ -1086,7 +1114,7 @@ export type TheSportsDBProvider = {
         venue: {
           (request: V2SchedulePreviousVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SchedulePreviousVenueRequest>;
+          readonly schema: typeof zod.TheSportsDBVenueScheduleRequestSchema;
         };
       };
       full: {
@@ -1097,7 +1125,7 @@ export type TheSportsDBProvider = {
         team: {
           (request: V2ScheduleFullTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ScheduleFullTeamRequest>;
+          readonly schema: typeof zod.TheSportsDBTeamScheduleRequestSchema;
         };
       };
       /**
@@ -1107,7 +1135,7 @@ export type TheSportsDBProvider = {
       league: {
         (request: V2ScheduleLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2ScheduleLeagueRequest>;
+        readonly schema: typeof zod.TheSportsDBLeagueSeasonScheduleRequestSchema;
       };
     };
     livescore: {
@@ -1118,7 +1146,7 @@ export type TheSportsDBProvider = {
       bySport: {
         (request: V2LivescoreBySportRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LivescoreBySportRequest>;
+        readonly schema: typeof zod.TheSportsDBLiveScoreSportRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1129,7 +1157,7 @@ export type TheSportsDBProvider = {
       byLeague: {
         (request: V2LivescoreByLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2LivescoreByLeagueRequest>;
+        readonly schema: typeof zod.TheSportsDBLiveScoreLeagueRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/livescore/all`
@@ -1147,7 +1175,7 @@ export type TheSportsDBProvider = {
       league: {
         (request: V2SearchLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2SearchLeagueRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchLeagueRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/search/team/{teamName}`
@@ -1156,7 +1184,7 @@ export type TheSportsDBProvider = {
       team: {
         (request: V2SearchTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2SearchTeamRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchTeamRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1167,7 +1195,7 @@ export type TheSportsDBProvider = {
       player: {
         (request: V2SearchPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2SearchPlayerRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchPlayerRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/search/event/{eventName}`
@@ -1176,7 +1204,7 @@ export type TheSportsDBProvider = {
       event: {
         (request: V2SearchEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2SearchEventRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchEventRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/search/venue/{venueName}`
@@ -1185,7 +1213,7 @@ export type TheSportsDBProvider = {
       venue: {
         (request: V2SearchVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2SearchVenueRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchVenueRequestSchema;
       };
     };
     all: {
@@ -1219,7 +1247,7 @@ export type TheSportsDBProvider = {
       teams: {
         (request: V2ListTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2ListTeamsRequest>;
+        readonly schema: typeof zod.TheSportsDBLeagueIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/list/seasons/{idLeague}`
@@ -1228,7 +1256,7 @@ export type TheSportsDBProvider = {
       seasons: {
         (request: V2ListSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2ListSeasonsRequest>;
+        readonly schema: typeof zod.TheSportsDBLeagueIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/list/seasonposters/{idLeague}`
@@ -1237,7 +1265,7 @@ export type TheSportsDBProvider = {
       seasonposters: {
         (request: V2ListSeasonpostersRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonPosterListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2ListSeasonpostersRequest>;
+        readonly schema: typeof zod.TheSportsDBLeagueIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v2/json/list/players/{idTeam}`
@@ -1246,7 +1274,7 @@ export type TheSportsDBProvider = {
       players: {
         (request: V2ListPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2ListPlayersRequest>;
+        readonly schema: typeof zod.TheSportsDBTeamIdRequestSchema;
       };
     };
     filter: {
@@ -1258,7 +1286,7 @@ export type TheSportsDBProvider = {
         day: {
           (request: V2FilterTvDayRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2FilterTvDayRequest>;
+          readonly schema: typeof zod.TheSportsDBFilterTvDayRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/country/{country}`
@@ -1267,7 +1295,7 @@ export type TheSportsDBProvider = {
         country: {
           (request: V2FilterTvCountryRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2FilterTvCountryRequest>;
+          readonly schema: typeof zod.TheSportsDBFilterTvCountryRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/sport/{sport}`
@@ -1276,7 +1304,7 @@ export type TheSportsDBProvider = {
         sport: {
           (request: V2FilterTvSportRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2FilterTvSportRequest>;
+          readonly schema: typeof zod.TheSportsDBFilterTvSportRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/channel/{channel}`
@@ -1285,7 +1313,7 @@ export type TheSportsDBProvider = {
         channel: {
           (request: V2FilterTvChannelRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2FilterTvChannelRequest>;
+          readonly schema: typeof zod.TheSportsDBFilterTvChannelRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/channelid/{idChannel}`
@@ -1294,7 +1322,7 @@ export type TheSportsDBProvider = {
         channelid: {
           (request: V2FilterTvChannelidRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2FilterTvChannelidRequest>;
+          readonly schema: typeof zod.TheSportsDBFilterTvChannelIdRequestSchema;
         };
       };
     };
@@ -1332,7 +1360,7 @@ export type TheSportsDBProvider = {
         league: {
           (request: V1LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1LookupLeagueRequest>;
+          readonly schema: typeof zod.TheSportsDBLeagueLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuptable.php{query}`
@@ -1341,7 +1369,7 @@ export type TheSportsDBProvider = {
         table: {
           (request: V1LookupTableRequest, signal?: AbortSignal): Promise<TheSportsDBTableLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1LookupTableRequest>;
+          readonly schema: typeof zod.TheSportsDBTableLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupteam.php{query}`
@@ -1350,7 +1378,7 @@ export type TheSportsDBProvider = {
         team: {
           (request: V1LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1LookupTeamRequest>;
+          readonly schema: typeof zod.TheSportsDBTeamLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupequipment.php{query}`
@@ -1359,7 +1387,7 @@ export type TheSportsDBProvider = {
         equipment: {
           (request: V1LookupEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBEquipmentLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1LookupEquipmentRequest>;
+          readonly schema: typeof zod.TheSportsDBEquipmentLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupvenue.php{query}`
@@ -1368,7 +1396,7 @@ export type TheSportsDBProvider = {
         venue: {
           (request: V1LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1LookupVenueRequest>;
+          readonly schema: typeof zod.TheSportsDBVenueLookupRequestSchema;
         };
       };
       /**
@@ -1378,7 +1406,7 @@ export type TheSportsDBProvider = {
       searchAllLeagues: {
         (request: V1SearchAllLeaguesRequest, signal?: AbortSignal): Promise<TheSportsDBSearchAllLeaguesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchAllLeaguesRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchAllLeaguesRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/search_all_seasons.php{query}`
@@ -1387,7 +1415,7 @@ export type TheSportsDBProvider = {
       searchAllSeasons: {
         (request: V1SearchAllSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchAllSeasonsRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchAllSeasonsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/search_all_teams.php{query}`
@@ -1396,7 +1424,7 @@ export type TheSportsDBProvider = {
       searchAllTeams: {
         (request?: V1SearchAllTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchAllTeamsRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchAllTeamsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookup_all_players.php{query}`
@@ -1405,7 +1433,7 @@ export type TheSportsDBProvider = {
       lookupAllPlayers: {
         (request: V1LookupAllPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupAllPlayersRequest>;
+        readonly schema: typeof zod.TheSportsDBLookupAllPlayersRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchteams.php{query}`
@@ -1414,7 +1442,7 @@ export type TheSportsDBProvider = {
       searchTeams: {
         (request: V1SearchTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchTeamsRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchTeamsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1425,7 +1453,7 @@ export type TheSportsDBProvider = {
       searchEvents: {
         (request: V1SearchEventsRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchEventsRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchEventsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchfilename.php{query}`
@@ -1434,7 +1462,7 @@ export type TheSportsDBProvider = {
       searchFilename: {
         (request: V1SearchFilenameRequest, signal?: AbortSignal): Promise<TheSportsDBFilenameSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchFilenameRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchFilenameRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchplayers.php{query}`
@@ -1443,7 +1471,7 @@ export type TheSportsDBProvider = {
       searchPlayers: {
         (request: V1SearchPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayersResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchPlayersRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchPlayersRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/searchvenues.php{query}`
@@ -1452,7 +1480,7 @@ export type TheSportsDBProvider = {
       searchVenues: {
         (request: V1SearchVenuesRequest, signal?: AbortSignal): Promise<TheSportsDBVenuesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SearchVenuesRequest>;
+        readonly schema: typeof zod.TheSportsDBSearchVenuesRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsnext.php{query}`
@@ -1461,7 +1489,7 @@ export type TheSportsDBProvider = {
       eventsnext: {
         (request: V1EventsnextRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventsnextRequest>;
+        readonly schema: typeof zod.TheSportsDBTeamEventsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventslast.php{query}`
@@ -1470,7 +1498,7 @@ export type TheSportsDBProvider = {
       eventslast: {
         (request: V1EventslastRequest, signal?: AbortSignal): Promise<TheSportsDBResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventslastRequest>;
+        readonly schema: typeof zod.TheSportsDBTeamEventsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsnextleague.php{query}`
@@ -1479,7 +1507,7 @@ export type TheSportsDBProvider = {
       eventsnextleague: {
         (request: V1EventsnextleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventsnextleagueRequest>;
+        readonly schema: typeof zod.TheSportsDBLeagueEventsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventspastleague.php{query}`
@@ -1488,7 +1516,7 @@ export type TheSportsDBProvider = {
       eventspastleague: {
         (request: V1EventspastleagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventspastleagueRequest>;
+        readonly schema: typeof zod.TheSportsDBLeagueEventsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsday.php{query}`
@@ -1497,7 +1525,7 @@ export type TheSportsDBProvider = {
       eventsday: {
         (request: V1EventsdayRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventsdayRequest>;
+        readonly schema: typeof zod.TheSportsDBEventsDayRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventsseason.php{query}`
@@ -1506,7 +1534,7 @@ export type TheSportsDBProvider = {
       eventsseason: {
         (request: V1EventsseasonRequest, signal?: AbortSignal): Promise<TheSportsDBEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventsseasonRequest>;
+        readonly schema: typeof zod.TheSportsDBEventsSeasonRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventstv.php{query}`
@@ -1515,7 +1543,7 @@ export type TheSportsDBProvider = {
       eventstv: {
         (request?: V1EventstvRequest, signal?: AbortSignal): Promise<TheSportsDBTVEventsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventstvRequest>;
+        readonly schema: typeof zod.TheSportsDBEventsTVRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1526,7 +1554,7 @@ export type TheSportsDBProvider = {
       eventshighlights: {
         (request: V1EventshighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBTVHighlightsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventshighlightsRequest>;
+        readonly schema: typeof zod.TheSportsDBEventsHighlightsRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupplayer.php?id={idPlayer}`
@@ -1535,7 +1563,7 @@ export type TheSportsDBProvider = {
       lookupplayer: {
         (request: V1LookupplayerRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupplayerRequest>;
+        readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuphonours.php?id={idPlayer}`
@@ -1544,7 +1572,7 @@ export type TheSportsDBProvider = {
       lookuphonours: {
         (request: V1LookuphonoursRequest, signal?: AbortSignal): Promise<TheSportsDBLookupHonoursResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookuphonoursRequest>;
+        readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupformerteams.php?id={idPlayer}`
@@ -1553,7 +1581,7 @@ export type TheSportsDBProvider = {
       lookupformerteams: {
         (request: V1LookupformerteamsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupFormerTeamsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupformerteamsRequest>;
+        readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupmilestones.php?id={idPlayer}`
@@ -1562,7 +1590,7 @@ export type TheSportsDBProvider = {
       lookupmilestones: {
         (request: V1LookupmilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBLookupMilestonesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupmilestonesRequest>;
+        readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupcontracts.php?id={idPlayer}`
@@ -1571,7 +1599,7 @@ export type TheSportsDBProvider = {
       lookupcontracts: {
         (request: V1LookupcontractsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupContractsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupcontractsRequest>;
+        readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/playerresults.php?id={idPlayer}`
@@ -1580,7 +1608,7 @@ export type TheSportsDBProvider = {
       playerresults: {
         (request: V1PlayerresultsRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PlayerresultsRequest>;
+        readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupplayerstats.php?id={idPlayer}`
@@ -1589,7 +1617,7 @@ export type TheSportsDBProvider = {
       lookupplayerstats: {
         (request: V1LookupplayerstatsRequest, signal?: AbortSignal): Promise<TheSportsDBLookupPlayerStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupplayerstatsRequest>;
+        readonly schema: typeof zod.TheSportsDBPlayerIdRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupevent.php{query}`
@@ -1598,7 +1626,7 @@ export type TheSportsDBProvider = {
       lookupEvent: {
         (request: V1LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupEventRequest>;
+        readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/eventresults.php{query}`
@@ -1607,7 +1635,7 @@ export type TheSportsDBProvider = {
       eventResults: {
         (request: V1EventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBEventResultsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1EventResultsRequest>;
+        readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuplineup.php{query}`
@@ -1616,7 +1644,7 @@ export type TheSportsDBProvider = {
       lookupLineup: {
         (request: V1LookupLineupRequest, signal?: AbortSignal): Promise<TheSportsDBLineupResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupLineupRequest>;
+        readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuptimeline.php{query}`
@@ -1625,7 +1653,7 @@ export type TheSportsDBProvider = {
       lookupTimeline: {
         (request: V1LookupTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBTimelineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupTimelineRequest>;
+        readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupeventstats.php{query}`
@@ -1634,7 +1662,7 @@ export type TheSportsDBProvider = {
       lookupEventStats: {
         (request: V1LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBEventStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupEventStatsRequest>;
+        readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
       };
       /**
        * `GET https://www.thesportsdb.com/api/v1/json/{apiKey}/lookuptv.php{query}`
@@ -1643,7 +1671,7 @@ export type TheSportsDBProvider = {
       lookupTv: {
         (request: V1LookupTvRequest, signal?: AbortSignal): Promise<TheSportsDBTvEventResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1LookupTvRequest>;
+        readonly schema: typeof zod.TheSportsDBEventLookupRequestSchema;
       };
     };
     v2: {
@@ -1655,7 +1683,7 @@ export type TheSportsDBProvider = {
         league: {
           (request: V2LookupLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBV2LeagueLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupLeagueRequest>;
+          readonly schema: typeof zod.TheSportsDBV2LeagueLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/team/{idTeam}`
@@ -1664,7 +1692,7 @@ export type TheSportsDBProvider = {
         team: {
           (request: V2LookupTeamRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamInfoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupTeamRequest>;
+          readonly schema: typeof zod.TheSportsDBV2TeamLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/team_equipment/{idTeam}`
@@ -1673,7 +1701,7 @@ export type TheSportsDBProvider = {
         teamEquipment: {
           (request: V2LookupTeamEquipmentRequest, signal?: AbortSignal): Promise<TheSportsDBV2TeamEquipmentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupTeamEquipmentRequest>;
+          readonly schema: typeof zod.TheSportsDBV2TeamLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/player/{idPlayer}`
@@ -1682,7 +1710,7 @@ export type TheSportsDBProvider = {
         player: {
           (request: V2LookupPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupPlayerRequest>;
+          readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_contracts/{idPlayer}`
@@ -1691,7 +1719,7 @@ export type TheSportsDBProvider = {
         playerContracts: {
           (request: V2LookupPlayerContractsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerCareerHistoryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupPlayerContractsRequest>;
+          readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_results/{idPlayer}`
@@ -1700,7 +1728,7 @@ export type TheSportsDBProvider = {
         playerResults: {
           (request: V2LookupPlayerResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerResultsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupPlayerResultsRequest>;
+          readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_honours/{idPlayer}`
@@ -1709,7 +1737,7 @@ export type TheSportsDBProvider = {
         playerHonours: {
           (request: V2LookupPlayerHonoursRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerHonourLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupPlayerHonoursRequest>;
+          readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_milestones/{idPlayer}`
@@ -1718,7 +1746,7 @@ export type TheSportsDBProvider = {
         playerMilestones: {
           (request: V2LookupPlayerMilestonesRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerMilestonesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupPlayerMilestonesRequest>;
+          readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_teams/{idPlayer}`
@@ -1727,7 +1755,7 @@ export type TheSportsDBProvider = {
         playerTeams: {
           (request: V2LookupPlayerTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBV2FormerTeamsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupPlayerTeamsRequest>;
+          readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/player_stats/{idPlayer}`
@@ -1736,7 +1764,7 @@ export type TheSportsDBProvider = {
         playerStats: {
           (request: V2LookupPlayerStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2PlayerStatsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupPlayerStatsRequest>;
+          readonly schema: typeof zod.TheSportsDBV2PlayerLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/event/{idEvent}`
@@ -1745,7 +1773,7 @@ export type TheSportsDBProvider = {
         event: {
           (request: V2LookupEventRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupEventRequest>;
+          readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_lineup/{idEvent}`
@@ -1754,7 +1782,7 @@ export type TheSportsDBProvider = {
         eventLineup: {
           (request: V2LookupEventLineupRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLineupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupEventLineupRequest>;
+          readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_results/{idEvent}`
@@ -1763,7 +1791,7 @@ export type TheSportsDBProvider = {
         eventResults: {
           (request: V2LookupEventResultsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventResultsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupEventResultsRequest>;
+          readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_stats/{idEvent}`
@@ -1772,7 +1800,7 @@ export type TheSportsDBProvider = {
         eventStats: {
           (request: V2LookupEventStatsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventStatisticsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupEventStatsRequest>;
+          readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_timeline/{idEvent}`
@@ -1781,7 +1809,7 @@ export type TheSportsDBProvider = {
         eventTimeline: {
           (request: V2LookupEventTimelineRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventTimelineResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupEventTimelineRequest>;
+          readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_tv/{idEvent}`
@@ -1790,7 +1818,7 @@ export type TheSportsDBProvider = {
         eventTv: {
           (request: V2LookupEventTvRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventBroadcastResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupEventTvRequest>;
+          readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/event_highlights/{idEvent}`
@@ -1799,7 +1827,7 @@ export type TheSportsDBProvider = {
         eventHighlights: {
           (request: V2LookupEventHighlightsRequest, signal?: AbortSignal): Promise<TheSportsDBV2EventLookupResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupEventHighlightsRequest>;
+          readonly schema: typeof zod.TheSportsDBV2EventLookupRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/lookup/venue/{idVenue}`
@@ -1808,7 +1836,7 @@ export type TheSportsDBProvider = {
         venue: {
           (request: V2LookupVenueRequest, signal?: AbortSignal): Promise<TheSportsDBV2VenueResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LookupVenueRequest>;
+          readonly schema: typeof zod.TheSportsDBV2VenueLookupRequestSchema;
         };
       };
       schedule: {
@@ -1820,7 +1848,7 @@ export type TheSportsDBProvider = {
           league: {
             (request: V2ScheduleNextLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2ScheduleNextLeagueRequest>;
+            readonly schema: typeof zod.TheSportsDBLeagueScheduleRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1831,7 +1859,7 @@ export type TheSportsDBProvider = {
           team: {
             (request: V2ScheduleNextTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2ScheduleNextTeamRequest>;
+            readonly schema: typeof zod.TheSportsDBTeamScheduleRequestSchema;
           };
           /**
            * `GET https://www.thesportsdb.com/api/v2/json/schedule/next/venue/{idVenue}`
@@ -1840,7 +1868,7 @@ export type TheSportsDBProvider = {
           venue: {
             (request: V2ScheduleNextVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2ScheduleNextVenueRequest>;
+            readonly schema: typeof zod.TheSportsDBVenueScheduleRequestSchema;
           };
         };
         previous: {
@@ -1851,7 +1879,7 @@ export type TheSportsDBProvider = {
           league: {
             (request: V2SchedulePreviousLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2SchedulePreviousLeagueRequest>;
+            readonly schema: typeof zod.TheSportsDBLeagueScheduleRequestSchema;
           };
           /**
            * `GET https://www.thesportsdb.com/api/v2/json/schedule/previous/team/{idTeam}`
@@ -1860,7 +1888,7 @@ export type TheSportsDBProvider = {
           team: {
             (request: V2SchedulePreviousTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2SchedulePreviousTeamRequest>;
+            readonly schema: typeof zod.TheSportsDBTeamScheduleRequestSchema;
           };
           /**
            * `GET https://www.thesportsdb.com/api/v2/json/schedule/previous/venue/{idVenue}`
@@ -1869,7 +1897,7 @@ export type TheSportsDBProvider = {
           venue: {
             (request: V2SchedulePreviousVenueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2SchedulePreviousVenueRequest>;
+            readonly schema: typeof zod.TheSportsDBVenueScheduleRequestSchema;
           };
         };
         full: {
@@ -1880,7 +1908,7 @@ export type TheSportsDBProvider = {
           team: {
             (request: V2ScheduleFullTeamRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2ScheduleFullTeamRequest>;
+            readonly schema: typeof zod.TheSportsDBTeamScheduleRequestSchema;
           };
         };
         /**
@@ -1890,7 +1918,7 @@ export type TheSportsDBProvider = {
         league: {
           (request: V2ScheduleLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBEventScheduleList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ScheduleLeagueRequest>;
+          readonly schema: typeof zod.TheSportsDBLeagueSeasonScheduleRequestSchema;
         };
       };
       livescore: {
@@ -1901,7 +1929,7 @@ export type TheSportsDBProvider = {
         bySport: {
           (request: V2LivescoreBySportRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LivescoreBySportRequest>;
+          readonly schema: typeof zod.TheSportsDBLiveScoreSportRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1912,7 +1940,7 @@ export type TheSportsDBProvider = {
         byLeague: {
           (request: V2LivescoreByLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLiveScoreList>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2LivescoreByLeagueRequest>;
+          readonly schema: typeof zod.TheSportsDBLiveScoreLeagueRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/livescore/all`
@@ -1930,7 +1958,7 @@ export type TheSportsDBProvider = {
         league: {
           (request: V2SearchLeagueRequest, signal?: AbortSignal): Promise<TheSportsDBLeagueSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SearchLeagueRequest>;
+          readonly schema: typeof zod.TheSportsDBSearchLeagueRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/search/team/{teamName}`
@@ -1939,7 +1967,7 @@ export type TheSportsDBProvider = {
         team: {
           (request: V2SearchTeamRequest, signal?: AbortSignal): Promise<TheSportsDBTeamSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SearchTeamRequest>;
+          readonly schema: typeof zod.TheSportsDBSearchTeamRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1950,7 +1978,7 @@ export type TheSportsDBProvider = {
         player: {
           (request: V2SearchPlayerRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SearchPlayerRequest>;
+          readonly schema: typeof zod.TheSportsDBSearchPlayerRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/search/event/{eventName}`
@@ -1959,7 +1987,7 @@ export type TheSportsDBProvider = {
         event: {
           (request: V2SearchEventRequest, signal?: AbortSignal): Promise<TheSportsDBEventSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SearchEventRequest>;
+          readonly schema: typeof zod.TheSportsDBSearchEventRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/search/venue/{venueName}`
@@ -1968,7 +1996,7 @@ export type TheSportsDBProvider = {
         venue: {
           (request: V2SearchVenueRequest, signal?: AbortSignal): Promise<TheSportsDBVenueSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2SearchVenueRequest>;
+          readonly schema: typeof zod.TheSportsDBSearchVenueRequestSchema;
         };
       };
       all: {
@@ -2002,7 +2030,7 @@ export type TheSportsDBProvider = {
         teams: {
           (request: V2ListTeamsRequest, signal?: AbortSignal): Promise<TheSportsDBTeamListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ListTeamsRequest>;
+          readonly schema: typeof zod.TheSportsDBLeagueIdRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/list/seasons/{idLeague}`
@@ -2011,7 +2039,7 @@ export type TheSportsDBProvider = {
         seasons: {
           (request: V2ListSeasonsRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ListSeasonsRequest>;
+          readonly schema: typeof zod.TheSportsDBLeagueIdRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/list/seasonposters/{idLeague}`
@@ -2020,7 +2048,7 @@ export type TheSportsDBProvider = {
         seasonposters: {
           (request: V2ListSeasonpostersRequest, signal?: AbortSignal): Promise<TheSportsDBSeasonPosterListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ListSeasonpostersRequest>;
+          readonly schema: typeof zod.TheSportsDBLeagueIdRequestSchema;
         };
         /**
          * `GET https://www.thesportsdb.com/api/v2/json/list/players/{idTeam}`
@@ -2029,7 +2057,7 @@ export type TheSportsDBProvider = {
         players: {
           (request: V2ListPlayersRequest, signal?: AbortSignal): Promise<TheSportsDBPlayerListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V2ListPlayersRequest>;
+          readonly schema: typeof zod.TheSportsDBTeamIdRequestSchema;
         };
       };
       filter: {
@@ -2041,7 +2069,7 @@ export type TheSportsDBProvider = {
           day: {
             (request: V2FilterTvDayRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2FilterTvDayRequest>;
+            readonly schema: typeof zod.TheSportsDBFilterTvDayRequestSchema;
           };
           /**
            * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/country/{country}`
@@ -2050,7 +2078,7 @@ export type TheSportsDBProvider = {
           country: {
             (request: V2FilterTvCountryRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2FilterTvCountryRequest>;
+            readonly schema: typeof zod.TheSportsDBFilterTvCountryRequestSchema;
           };
           /**
            * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/sport/{sport}`
@@ -2059,7 +2087,7 @@ export type TheSportsDBProvider = {
           sport: {
             (request: V2FilterTvSportRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2FilterTvSportRequest>;
+            readonly schema: typeof zod.TheSportsDBFilterTvSportRequestSchema;
           };
           /**
            * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/channel/{channel}`
@@ -2068,7 +2096,7 @@ export type TheSportsDBProvider = {
           channel: {
             (request: V2FilterTvChannelRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2FilterTvChannelRequest>;
+            readonly schema: typeof zod.TheSportsDBFilterTvChannelRequestSchema;
           };
           /**
            * `GET https://www.thesportsdb.com/api/v2/json/filter/tv/channelid/{idChannel}`
@@ -2077,7 +2105,7 @@ export type TheSportsDBProvider = {
           channelid: {
             (request: V2FilterTvChannelidRequest, signal?: AbortSignal): Promise<TheSportsDBEventFilterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V2FilterTvChannelidRequest>;
+            readonly schema: typeof zod.TheSportsDBFilterTvChannelIdRequestSchema;
           };
         };
       };

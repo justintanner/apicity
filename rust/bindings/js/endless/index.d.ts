@@ -59,10 +59,10 @@ export interface EndlessOptions extends ClientOptions {
 }
 
 /** The request of `GET social.tiktokTrends.public`. */
-export type SocialTiktokTrendsPublicRequest = zod.EndlessTikTokTrendsPublicRequest;
+export type SocialTiktokTrendsPublicRequest = zod.SchemaTypes<typeof zod.EndlessTikTokTrendsPublicRequestSchema>["input"];
 
 /** The request of `GET social.trends.public`. */
-export type SocialTrendsPublicRequest = zod.EndlessTrendsPublicRequest;
+export type SocialTrendsPublicRequest = zod.SchemaTypes<typeof zod.EndlessTrendsPublicRequestSchema>["input"];
 
 /** The object `createEndless` returns: every endpoint at its path. */
 export type EndlessProvider = {
@@ -75,7 +75,7 @@ export type EndlessProvider = {
       public: {
         (request: SocialTiktokTrendsPublicRequest, signal?: AbortSignal): Promise<EndlessTikTokTrendsPublicResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<SocialTiktokTrendsPublicRequest>;
+        readonly schema: typeof zod.EndlessTikTokTrendsPublicRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -88,7 +88,7 @@ export type EndlessProvider = {
       public: {
         (request: SocialTrendsPublicRequest, signal?: AbortSignal): Promise<EndlessTrendsPublicResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<SocialTrendsPublicRequest>;
+        readonly schema: typeof zod.EndlessTrendsPublicRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };

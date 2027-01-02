@@ -62,40 +62,161 @@ export type {
 };
 
 export {
+  AlibabaChatChoiceSchema,
+  AlibabaChatRequestSchema,
+  AlibabaChatResponseMessageSchema,
+  AlibabaChatResponseSchema,
+  AlibabaChatStreamChoiceSchema,
+  AlibabaChatStreamChunkSchema,
+  AlibabaChatStreamDeltaSchema,
+  AlibabaColorPaletteItemSchema,
+  AlibabaContentPartSchema,
+  AlibabaFinishReasonSchema,
+  AlibabaFunAsrRealtimeContextMessageSchema,
+  AlibabaFunAsrRealtimeFormatSchema,
+  AlibabaFunAsrRealtimeInputSchema,
+  AlibabaFunAsrRealtimeModelAliasSchema,
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaFunAsrRealtimeParametersSchema,
   AlibabaFunAsrRealtimeRunTaskPayloadSchema,
+  AlibabaFunctionDefinitionSchema,
+  AlibabaImageContentSchema,
+  AlibabaImageGenerationChoiceSchema,
+  AlibabaImageGenerationContentSchema,
+  AlibabaImageGenerationInputSchema,
+  AlibabaImageGenerationMessageSchema,
+  AlibabaImageGenerationParametersSchema,
+  AlibabaImageGenerationRequestSchema,
+  AlibabaImageGenerationResultMessageSchema,
+  AlibabaImageGenerationSubmitOutputSchema,
+  AlibabaImageGenerationSubmitResponseSchema,
+  AlibabaImageImageContentSchema,
+  AlibabaImageReferenceSlotsSchema,
+  AlibabaImageTextContentSchema,
+  AlibabaImageUrlPartSchema,
   AlibabaInferenceContinueTaskRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaLiveDelegationSchema,
+  AlibabaLiveEventIdSchema,
+  AlibabaLiveFunctionToolSchema,
+  AlibabaLiveHistoryMessageSchema,
   AlibabaLiveParamsSchema,
   AlibabaLiveSessionConfigSchema,
   AlibabaLiveSessionUpdateEventSchema,
+  AlibabaLiveTransportSchema,
   AlibabaLiveVoiceSchema,
+  AlibabaMessageSchema,
+  AlibabaModelListResponseSchema,
+  AlibabaModelSchema,
+  AlibabaMultimodalGenerationChoiceSchema,
+  AlibabaMultimodalGenerationEndpointSchema,
+  AlibabaMultimodalGenerationImagePartSchema,
+  AlibabaMultimodalGenerationInputSchema,
+  AlibabaMultimodalGenerationMessageSchema,
+  AlibabaMultimodalGenerationOutputSchema,
+  AlibabaMultimodalGenerationParametersSchema,
+  AlibabaMultimodalGenerationRequestSchema,
+  AlibabaMultimodalGenerationResponseSchema,
+  AlibabaMultimodalGenerationResultMessageSchema,
+  AlibabaMultimodalGenerationUsageSchema,
+  AlibabaOptionsSchema,
+  AlibabaQwenAsrMessageContextMessageSchema,
   AlibabaQwenAsrMessageInputSchema,
+  AlibabaQwenAsrMessageLanguageSchema,
+  AlibabaQwenAsrMessageModelAliasSchema,
   AlibabaQwenAsrMessageModelSchema,
   AlibabaQwenAsrMessageParametersSchema,
   AlibabaQwenAsrMessageRunTaskPayloadSchema,
   AlibabaQwenAsrStreamingInputSchema,
+  AlibabaQwenAsrStreamingModelAliasSchema,
   AlibabaQwenAsrStreamingModelSchema,
   AlibabaQwenAsrStreamingParametersSchema,
   AlibabaQwenAsrStreamingRunTaskPayloadSchema,
+  AlibabaQwenAudioAsrAudioPartSchema,
+  AlibabaQwenAudioAsrFormatSchema,
   AlibabaQwenAudioAsrInputSchema,
+  AlibabaQwenAudioAsrLanguageSchema,
+  AlibabaQwenAudioAsrMessageSchema,
+  AlibabaQwenAudioAsrModelAliasSchema,
   AlibabaQwenAudioAsrModelSchema,
   AlibabaQwenAudioAsrParametersSchema,
   AlibabaQwenAudioAsrRequestSchema,
+  AlibabaQwenAudioAsrResponseSchema,
+  AlibabaQwenAudioAsrSentenceSchema,
+  AlibabaQwenAudioAsrUsageSchema,
+  AlibabaQwenAudioAsrWordSchema,
+  AlibabaQwenAudioLiveModelAliasSchema,
   AlibabaQwenAudioLiveModelSchema,
+  AlibabaQwenAudioRealtimeModelAliasSchema,
   AlibabaQwenAudioRealtimeModelSchema,
+  AlibabaQwenAudioTtsModelAliasSchema,
   AlibabaQwenAudioTtsModelSchema,
+  AlibabaQwenImageEditImageSlotsSchema,
+  AlibabaQwenImageEditInputSchema,
+  AlibabaQwenImageEditMessageSchema,
+  AlibabaQwenImageEditModelSchema,
+  AlibabaQwenImageEditRequestSchema,
+  AlibabaQwenImageEditSlotsSchema,
+  AlibabaQwenImageEditStableModelSchema,
+  AlibabaQwenImageGenerationImageSlotsSchema,
+  AlibabaQwenImageGenerationInputSchema,
+  AlibabaQwenImageGenerationMessageSchema,
+  AlibabaQwenImageGenerationModelSchema,
+  AlibabaQwenImageGenerationRequestSchema,
+  AlibabaQwenImageGenerationSlotsSchema,
+  AlibabaQwenImageGenerationStableModelSchema,
+  AlibabaQwenImageModelSchema,
+  AlibabaQwenImageStableModelSchema,
+  AlibabaQwenImageTextSlotsSchema,
+  AlibabaRealtimeFunctionToolSchema,
   AlibabaRealtimeParamsSchema,
   AlibabaRealtimeSessionConfigSchema,
   AlibabaRealtimeSessionUpdateEventSchema,
+  AlibabaRealtimeTurnDetectionSchema,
+  AlibabaResponseFormatSchema,
+  AlibabaRoleSchema,
+  AlibabaSpeechSynthesizerAudioSchema,
+  AlibabaSpeechSynthesizerFormatSchema,
+  AlibabaSpeechSynthesizerHotFixSchema,
   AlibabaSpeechSynthesizerInputSchema,
+  AlibabaSpeechSynthesizerOutputSchema,
   AlibabaSpeechSynthesizerRequestSchema,
+  AlibabaSpeechSynthesizerResponseSchema,
+  AlibabaSpeechSynthesizerSampleRateSchema,
+  AlibabaSpeechSynthesizerSpeechModeSchema,
+  AlibabaSpeechSynthesizerUsageSchema,
+  AlibabaStreamOptionsSchema,
+  AlibabaTaskOutputSchema,
+  AlibabaTaskStatusResponseSchema,
+  AlibabaTaskStatusSchema,
+  AlibabaTaskUsageSchema,
+  AlibabaTextPartSchema,
+  AlibabaToolCallFunctionSchema,
+  AlibabaToolCallSchema,
+  AlibabaToolSchema,
+  AlibabaUploadPolicyDataSchema,
+  AlibabaUploadPolicyResponseSchema,
+  AlibabaUsageSchema,
+  AlibabaVideoMediaSchema,
+  AlibabaVideoMediaTypeSchema,
+  AlibabaVideoSynthesisInputSchema,
   AlibabaVideoSynthesisModelSchema,
+  AlibabaVideoSynthesisParametersSchema,
   AlibabaVideoSynthesisRequestObjectSchema,
   AlibabaVideoSynthesisRequestSchema,
+  AlibabaVideoSynthesisSubmitOutputSchema,
+  AlibabaVideoSynthesisSubmitResponseSchema,
+  AlibabaVoiceEnrollmentAudioSchema,
+  AlibabaVoiceEnrollmentCreateInputSchema,
+  AlibabaVoiceEnrollmentDeleteInputSchema,
   AlibabaVoiceEnrollmentInputSchema,
+  AlibabaVoiceEnrollmentListInputSchema,
+  AlibabaVoiceEnrollmentOutputSchema,
+  AlibabaVoiceEnrollmentQueryInputSchema,
   AlibabaVoiceEnrollmentRequestSchema,
+  AlibabaVoiceEnrollmentResponseSchema,
+  AlibabaVoiceEnrollmentUpdateInputSchema,
+  AlibabaVoiceEnrollmentVoiceSchema,
 } from "./zod.js";
 export type * from "./zod.js";
 export {
@@ -124,34 +245,34 @@ export interface AlibabaOptions extends ClientOptions {
 }
 
 /** The request of `POST api.v1.services.aigc.imageGeneration.generation`. */
-export type PostApiV1ServicesAigcImageGenerationGenerationRequest = zod.AlibabaImageGenerationRequest;
+export type PostApiV1ServicesAigcImageGenerationGenerationRequest = zod.SchemaTypes<typeof zod.AlibabaImageGenerationRequestSchema>["input"];
 
 /** The request of `POST api.v1.services.aigc.multimodalGeneration.generation`. */
-export type PostApiV1ServicesAigcMultimodalGenerationGenerationRequest = zod.AlibabaMultimodalGenerationEndpoint;
+export type PostApiV1ServicesAigcMultimodalGenerationGenerationRequest = zod.SchemaTypes<typeof zod.AlibabaMultimodalGenerationEndpointSchema>["input"];
 
 /** The request of `POST api.v1.services.aigc.videoGeneration.videoSynthesis`. */
-export type PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest = zod.AlibabaVideoSynthesisRequest;
+export type PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest = zod.SchemaTypes<typeof zod.AlibabaVideoSynthesisRequestSchema>["input"];
 
 /** The request of `POST api.v1.services.audio.tts.customization`. */
-export type PostApiV1ServicesAudioTtsCustomizationRequest = zod.AlibabaVoiceEnrollmentRequest;
+export type PostApiV1ServicesAudioTtsCustomizationRequest = zod.SchemaTypes<typeof zod.AlibabaVoiceEnrollmentRequestSchema>["input"];
 
 /** The request of `POST api.v1.services.audio.tts.speechSynthesizer`. */
-export type PostApiV1ServicesAudioTtsSpeechSynthesizerRequest = zod.AlibabaSpeechSynthesizerRequest;
+export type PostApiV1ServicesAudioTtsSpeechSynthesizerRequest = zod.SchemaTypes<typeof zod.AlibabaSpeechSynthesizerRequestSchema>["input"];
 
 /** The request of `POST compatibleMode.v1.chat.completions`. */
-export type PostCompatibleModeV1ChatCompletionsRequest = zod.AlibabaChatRequest;
+export type PostCompatibleModeV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.AlibabaChatRequestSchema>["input"];
 
 /** The request of `WS apiWs.v1.inference`. */
-export type WsApiWsV1InferenceRequest = zod.AlibabaInferenceRunTaskRequest;
+export type WsApiWsV1InferenceRequest = zod.SchemaTypes<typeof zod.AlibabaInferenceRunTaskRequestSchema>["input"];
 
 /** The request of `WS apiWs.v1.realtime`. */
-export type WsApiWsV1RealtimeRequest = zod.AlibabaRealtimeParams;
+export type WsApiWsV1RealtimeRequest = zod.SchemaTypes<typeof zod.AlibabaRealtimeParamsSchema>["input"];
 
 /** The request of `WS apiWs.v1.live`. */
-export type WsApiWsV1LiveRequest = zod.AlibabaLiveParams;
+export type WsApiWsV1LiveRequest = zod.SchemaTypes<typeof zod.AlibabaLiveParamsSchema>["input"];
 
 /** The request of `POST stream.compatibleMode.v1.chat.completions`. */
-export type PostStreamCompatibleModeV1ChatCompletionsRequest = zod.AlibabaChatRequest;
+export type PostStreamCompatibleModeV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.AlibabaChatRequestSchema>["input"];
 
 /** The object `createAlibaba` returns: every endpoint at its path. */
 export type AlibabaProvider = {
@@ -166,7 +287,7 @@ export type AlibabaProvider = {
           completions: {
             (request: PostCompatibleModeV1ChatCompletionsRequest, signal?: AbortSignal): Promise<AlibabaChatResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostCompatibleModeV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.AlibabaChatRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -184,7 +305,7 @@ export type AlibabaProvider = {
             completions: {
               (request: PostStreamCompatibleModeV1ChatCompletionsRequest, signal?: AbortSignal): AsyncIterable<AlibabaChatStreamChunk>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostStreamCompatibleModeV1ChatCompletionsRequest>;
+              readonly schema: typeof zod.AlibabaChatRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -204,7 +325,7 @@ export type AlibabaProvider = {
               videoSynthesis: {
                 (request: PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest, signal?: AbortSignal): Promise<AlibabaVideoSynthesisSubmitResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<PostApiV1ServicesAigcVideoGenerationVideoSynthesisRequest>;
+                readonly schema: typeof zod.AlibabaVideoSynthesisRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -216,7 +337,7 @@ export type AlibabaProvider = {
               generation: {
                 (request: PostApiV1ServicesAigcImageGenerationGenerationRequest, signal?: AbortSignal): Promise<AlibabaImageGenerationSubmitResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<PostApiV1ServicesAigcImageGenerationGenerationRequest>;
+                readonly schema: typeof zod.AlibabaImageGenerationRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -233,7 +354,7 @@ export type AlibabaProvider = {
                 (request: AlibabaQwenAudioAsrRequest, signal?: AbortSignal): Promise<AlibabaQwenAudioAsrResponse>;
                 (request: AlibabaMultimodalGenerationRequest, signal?: AbortSignal): Promise<AlibabaMultimodalGenerationResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<PostApiV1ServicesAigcMultimodalGenerationGenerationRequest>;
+                readonly schema: typeof zod.AlibabaMultimodalGenerationEndpointSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -248,7 +369,7 @@ export type AlibabaProvider = {
               speechSynthesizer: {
                 (request: PostApiV1ServicesAudioTtsSpeechSynthesizerRequest, signal?: AbortSignal): Promise<AlibabaSpeechSynthesizerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<PostApiV1ServicesAudioTtsSpeechSynthesizerRequest>;
+                readonly schema: typeof zod.AlibabaSpeechSynthesizerRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -259,7 +380,7 @@ export type AlibabaProvider = {
               customization: {
                 (request: PostApiV1ServicesAudioTtsCustomizationRequest, signal?: AbortSignal): Promise<AlibabaVoiceEnrollmentResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<PostApiV1ServicesAudioTtsCustomizationRequest>;
+                readonly schema: typeof zod.AlibabaVoiceEnrollmentRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -312,7 +433,7 @@ export type AlibabaProvider = {
         inference: {
           (options: AlibabaInferenceSessionOptions): Promise<AlibabaInferenceConnection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<WsApiWsV1InferenceRequest>;
+          readonly schema: typeof zod.AlibabaInferenceRunTaskRequestSchema;
         };
         /**
          * `WS wss://dashscope.aliyuncs.com/api-ws/v1/realtime`
@@ -321,7 +442,7 @@ export type AlibabaProvider = {
         realtime: {
           (options: AlibabaRealtimeSessionOptions): Promise<AlibabaRealtimeConnection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<WsApiWsV1RealtimeRequest>;
+          readonly schema: typeof zod.AlibabaRealtimeParamsSchema;
         };
         /**
          * `WS wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/live`
@@ -330,7 +451,7 @@ export type AlibabaProvider = {
         live: {
           (options: AlibabaLiveSessionOptions): Promise<AlibabaLiveConnection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<WsApiWsV1LiveRequest>;
+          readonly schema: typeof zod.AlibabaLiveParamsSchema;
         };
       };
     };

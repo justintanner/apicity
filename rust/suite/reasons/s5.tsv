@@ -31,8 +31,6 @@ tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > queu
 tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > times out queued requests using the wrapper override	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > rejects aborted queued requests	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > clears drain timers and rejects queued work on dispose	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
-tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > reschedules rpm drain after a concurrency release	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
-tests/functional/middleware.test.ts	kimicoding middleware > rate limiting > drains queued requests after the rpm window slides	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/middleware.test.ts	fireworks middleware > withRetry > returns result on first success	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/middleware.test.ts	fireworks middleware > withRetry > retries on transient error and succeeds	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/middleware.test.ts	fireworks middleware > withRetry > throws after exhausting retries	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
@@ -59,8 +57,6 @@ tests/functional/middleware.test.ts	fireworks middleware > rate limiting > queue
 tests/functional/middleware.test.ts	fireworks middleware > rate limiting > times out queued requests using the wrapper override	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/middleware.test.ts	fireworks middleware > rate limiting > rejects aborted queued requests	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/middleware.test.ts	fireworks middleware > rate limiting > clears drain timers and rejects queued work on dispose	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
-tests/functional/middleware.test.ts	fireworks middleware > rate limiting > reschedules rpm drain after a concurrency release	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
-tests/functional/middleware.test.ts	fireworks middleware > rate limiting > drains queued requests after the rpm window slides	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/schemas.test.ts	schema structure > fal/pricingEstimate exposes safeParse	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/schemas.test.ts	schema structure > fal/pricingEstimate exposes parse	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.
 tests/functional/schemas.test.ts	schema structure > fal/queueSubmit exposes safeParse	open	S5 (ac-fbapux): product test passes on generated bindings without calling the Rust core.

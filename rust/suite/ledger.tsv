@@ -1533,7 +1533,7 @@ tests/unit/har-promote.test.ts	e897f296e78af75c3a38510c55d6841e4b8272df85ad4c826
 tests/unit/har-provider-exchange.test.ts	2b090e9bee509598938f4aff1347e76563910f84f997297b2dd4d5171a6f5e5f	2	2	0	0	0
 tests/unit/har-provider-fetch.test.ts	930b7b561ac41f810ed302ff24bd2ced1ccbb1f3da48fb005273edd903f5cf1c	2	2	0	0	0
 tests/unit/har-report-golden.test.ts	7195bc23d5e06a6e21da54fd79757d9add509aec0ad704726644c78e2162f178	1	0	0	0	1
-tests/unit/har-request-secrets.test.ts	934a46e8564dcde111348a8661a888899cc7bf8bdf3b44c91ebb07f82e34dea9	43	22	2	19	0
+tests/unit/har-request-secrets.test.ts	934a46e8564dcde111348a8661a888899cc7bf8bdf3b44c91ebb07f82e34dea9	43	22	5	16	0
 tests/unit/har-stream-leftovers.test.ts	23fb00e96be1094d2eb8faeaaa3d3be5bd9a098ac0eedd7df05cee3059b6dab6	20	19	0	0	1
 tests/unit/harness-commit-changeset.test.ts	f9c8ac86524b9e3fa3052f4c10a132b9168ea23a2bc2feaf37e1f3bb2dcabd2a	6	4	0	2	0
 tests/unit/harness-interrupted-recording.test.ts	90c440ce655b75f9ecc2b52848606ae730b2b8055517034abbfc945789c097b0	25	21	0	4	0

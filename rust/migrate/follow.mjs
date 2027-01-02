@@ -755,7 +755,7 @@ export function computeParallelTestWorkers({
   availableParallelism = os.availableParallelism(),
 } = {}) {
   if (callerTestWorkers !== undefined && callerTestWorkers !== "") {
-    return String(callerTestWorkers);
+    return parsePositiveInt(callerTestWorkers, "APICITY_TEST_WORKERS");
   }
   const halfCores = Math.max(1, Math.floor(Math.max(1, availableParallelism) / 2));
   const parsedJobs = Number.parseInt(String(cargoBuildJobs ?? ""), 10);
@@ -1477,6 +1477,44 @@ function spawnCommand(label, command, args, { cwd, env, parallel, signal }) {
   });
 }
 
+function spawnPureRun(label, { cwd, env, signal }) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new Error(`${label} aborted because a sibling stage failed.`));
+      return;
+    }
+    const child = spawn("bash", ["suite/pure.sh"], {
+      cwd,
+      env,
+      stdio: "inherit",
+    });
+    const terminate = () => {
+      if (!child.killed) child.kill("SIGTERM");
+    };
+    const cleanup = () => {
+      signal?.removeEventListener("abort", terminate);
+    };
+    signal?.addEventListener("abort", terminate, { once: true });
+    child.on("error", (error) => {
+      cleanup();
+      reject(new Error(`${label} failed to start: ${error.message}`));
+    });
+    child.on("close", (code, signalName) => {
+      cleanup();
+      if (code === 0 && !signal?.aborted) resolve();
+      else if (signal?.aborted) {
+        reject(new Error(`${label} aborted because a sibling stage failed.`));
+      } else {
+        reject(
+          new Error(
+            `${label} failed (${signalName ? `signal ${signalName}` : `exit ${code}`}).`
+          )
+        );
+      }
+    });
+  });
+}
+
 export async function main(argv = process.argv.slice(2)) {
   let options;
   try {
@@ -1731,7 +1769,7 @@ export async function main(argv = process.argv.slice(2)) {
           ? parallelVitestWorkers
           : soloVitestWorkers;
         const [cmd, args] = inLoopbackJail(
-          process.execPath,
+          "node",
           [
             "rust/suite/capture.mjs",
             ...(vitestWorkers ? ["--max-workers", vitestWorkers] : []),
@@ -1800,7 +1838,7 @@ export async function main(argv = process.argv.slice(2)) {
           ? parallelVitestWorkers
           : soloVitestWorkers;
         const [cmd, args] = inLoopbackJail(
-          process.execPath,
+          "node",
           [
             "rust/suite/capture.mjs",
             "--check",
@@ -1849,10 +1887,9 @@ export async function main(argv = process.argv.slice(2)) {
           signal,
         });
       case "pure-run":
-        return spawnCommand(label, "bash", ["suite/pure.sh"], {
+        return spawnPureRun(label, {
           cwd: rust,
           env: pureEnv,
-          parallel,
           signal,
         });
       default:
@@ -1860,8 +1897,16 @@ export async function main(argv = process.argv.slice(2)) {
     }
   };
 
+  const parsedCargoBuildJobs = Number.parseInt(
+    String(cargo.CARGO_BUILD_JOBS ?? ""),
+    10
+  );
+  const cargoBuildJobsDisplay =
+    Number.isInteger(parsedCargoBuildJobs) && parsedCargoBuildJobs > 0
+      ? String(parsedCargoBuildJobs)
+      : "default";
   console.log(
-    `rust:follow settings: CARGO_BUILD_JOBS=${cargo.CARGO_BUILD_JOBS ?? "default"}, vitestWorkers=${soloVitestWorkers ?? "default"} (side-by-side: vitest=${parallelVitestWorkers ?? "default"}, oracle=${parallelWorkers})`
+    `rust:follow settings: CARGO_BUILD_JOBS=${cargoBuildJobsDisplay}, vitestWorkers=${soloVitestWorkers ?? "default"} (side-by-side: vitest=${parallelVitestWorkers ?? "default"}, oracle=${parallelWorkers})`
   );
 
   let result;

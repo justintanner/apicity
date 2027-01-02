@@ -66,18 +66,29 @@ has_only_loopback_linux() {
 
 now_ms() {
   local ms
+  if command -v perl >/dev/null 2>&1; then
+    ms="$(LC_ALL=C perl -MTime::HiRes=clock_gettime,CLOCK_MONOTONIC -e 'printf "%.0f\n", clock_gettime(CLOCK_MONOTONIC) * 1000' 2>/dev/null || true)"
+    if [[ "$ms" =~ ^[0-9]+$ ]]; then
+      echo "$ms"
+      return
+    fi
+  fi
+  if [[ -r /proc/uptime ]]; then
+    awk '{ printf "%.0f\n", $1 * 1000 }' /proc/uptime
+    return
+  fi
   ms="$(date +%s%3N 2>/dev/null || true)"
   if [[ "$ms" =~ ^[0-9]+$ ]]; then
     echo "$ms"
   elif command -v perl >/dev/null 2>&1; then
-    perl -MTime::HiRes=time -e 'printf "%d\n", time * 1000'
+    LC_ALL=C perl -MTime::HiRes=time -e 'printf "%.0f\n", time * 1000'
   else
     echo "$(($(date +%s) * 1000))"
   fi
 }
 
 format_secs() {
-  awk -v ms="$1" 'BEGIN { printf "%.3f", ms / 1000.0 }'
+  awk -v ms="$1" 'BEGIN { if (ms < 0) ms = 0; printf "%.3f", ms / 1000.0 }'
 }
 
 assert_no_node

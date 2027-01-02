@@ -43,7 +43,7 @@ pub struct Meant {
 
 /// The only cases that may prove nothing. Each entry must still be needed:
 /// `tests/cli/answers.rs` refuses one that no stored answer calls for.
-pub const MEANT: [Meant; 4] = [
+pub const MEANT: [Meant; 5] = [
     Meant {
         fault: Fault::Dead,
         answers: "grammar",
@@ -82,6 +82,12 @@ pub const MEANT: [Meant; 4] = [
         answers: "foundations",
         commands: &["describe toString openai"],
         why: "a word every JavaScript object has is no provider",
+    },
+    Meant {
+        fault: Fault::Dead,
+        answers: "vitest_discovery",
+        commands: &["describe openai v1.models --method POST"],
+        why: "checks that `describe` reports a method the dotPath does not answer as not_found",
     },
 ];
 

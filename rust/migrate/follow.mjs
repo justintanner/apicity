@@ -1061,6 +1061,22 @@ export function buildExecutionBatches(stages) {
 /**
  * Execute the full follow plan with stamp checking, optional side-by-side
  * execution of independent groups, and stamp updates on success.
+ *
+ * @param {{
+ *   stages?: readonly any[],
+ *   root: string,
+ *   stampDir?: string,
+ *   context: any,
+ *   options?: {
+ *     all?: boolean,
+ *     verify?: boolean,
+ *     parallel?: boolean,
+ *     stages?: readonly string[] | undefined,
+ *   },
+ *   runStage: (stage: any, info: { parallel: boolean, label: string, signal?: AbortSignal }) => Promise<void> | void,
+ *   labelFor?: (stage: any) => string,
+ *   log?: (line: string) => void,
+ * }} params
  */
 export async function executePlan({
   stages = STAGES,
@@ -1311,9 +1327,44 @@ function hasOnlyLoopbackLinux() {
   }
 }
 
-function inLoopbackJail(command, args) {
-  if (process.platform !== "linux" || hasOnlyLoopbackLinux()) {
-    return [command, args];
+let cachedLinuxJailMode;
+
+function detectLinuxJailMode() {
+  if (cachedLinuxJailMode !== undefined) return cachedLinuxJailMode;
+  if (spawnSync("unshare", ["-rn", "true"], { stdio: "ignore" }).status === 0) {
+    cachedLinuxJailMode = "unshare";
+  } else if (
+    spawnSync("sudo", ["-n", "true"], { stdio: "ignore" }).status === 0
+  ) {
+    cachedLinuxJailMode = "sudo-unshare";
+  } else {
+    cachedLinuxJailMode = "unshare";
+  }
+  return cachedLinuxJailMode;
+}
+
+export function buildLoopbackJailCommand(command, args, env, mode) {
+  if (mode === "sudo-unshare") {
+    const envArgs = [];
+    for (const [key, value] of Object.entries(env ?? {})) {
+      if (value !== undefined) envArgs.push(`${key}=${value}`);
+    }
+    return [
+      "sudo",
+      [
+        "unshare",
+        "--net",
+        "bash",
+        "-euc",
+        'ip link set lo up; exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"',
+        "--",
+        "env",
+        "-i",
+        ...envArgs,
+        command,
+        ...args,
+      ],
+    ];
   }
   return [
     "unshare",
@@ -1327,6 +1378,13 @@ function inLoopbackJail(command, args) {
       ...args,
     ],
   ];
+}
+
+function inLoopbackJail(command, args, env) {
+  if (process.platform !== "linux" || hasOnlyLoopbackLinux()) {
+    return [command, args];
+  }
+  return buildLoopbackJailCommand(command, args, env, detectLinuxJailMode());
 }
 
 function pipePrefixed(stream, target, prefix) {
@@ -1671,10 +1729,14 @@ export async function main(argv = process.argv.slice(2)) {
         const vitestWorkers = parallel
           ? parallelVitestWorkers
           : soloVitestWorkers;
-        const [cmd, args] = inLoopbackJail(process.execPath, [
-          "rust/suite/capture.mjs",
-          ...(vitestWorkers ? ["--max-workers", vitestWorkers] : []),
-        ]);
+        const [cmd, args] = inLoopbackJail(
+          process.execPath,
+          [
+            "rust/suite/capture.mjs",
+            ...(vitestWorkers ? ["--max-workers", vitestWorkers] : []),
+          ],
+          process.env
+        );
         return spawnCommand(label, cmd, args, {
           cwd: root,
           env: process.env,
@@ -1683,20 +1745,24 @@ export async function main(argv = process.argv.slice(2)) {
         });
       }
       case "oracle-answers": {
-        const [cmd, args] = inLoopbackJail(toolchainCargo, [
-          "test",
-          "--release",
-          "--locked",
-          "--offline",
-          "-p",
-          "apicity-cli",
-          "-p",
-          "apicity-paygate",
-          ...(parallel ? ["--", "--test-threads", parallelWorkers] : []),
-        ]);
         const env = { ...hostToolchainEnv, APICITY_ORACLE: "write" };
         if (parallel) env.APICITY_TEST_WORKERS = parallelWorkers;
         else if (callerTestWorkers) env.APICITY_TEST_WORKERS = callerTestWorkers;
+        const [cmd, args] = inLoopbackJail(
+          toolchainCargo,
+          [
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "apicity-cli",
+            "-p",
+            "apicity-paygate",
+            ...(parallel ? ["--", "--test-threads", parallelWorkers] : []),
+          ],
+          env
+        );
         return spawnCommand(label, cmd, args, {
           cwd: rust,
           env,
@@ -1732,11 +1798,15 @@ export async function main(argv = process.argv.slice(2)) {
         const vitestWorkers = parallel
           ? parallelVitestWorkers
           : soloVitestWorkers;
-        const [cmd, args] = inLoopbackJail(process.execPath, [
-          "rust/suite/capture.mjs",
-          "--check",
-          ...(vitestWorkers ? ["--max-workers", vitestWorkers] : []),
-        ]);
+        const [cmd, args] = inLoopbackJail(
+          process.execPath,
+          [
+            "rust/suite/capture.mjs",
+            "--check",
+            ...(vitestWorkers ? ["--max-workers", vitestWorkers] : []),
+          ],
+          process.env
+        );
         return spawnCommand(label, cmd, args, {
           cwd: root,
           env: process.env,
@@ -1745,20 +1815,24 @@ export async function main(argv = process.argv.slice(2)) {
         });
       }
       case "oracle-check": {
-        const [cmd, args] = inLoopbackJail(toolchainCargo, [
-          "test",
-          "--release",
-          "--locked",
-          "--offline",
-          "-p",
-          "apicity-cli",
-          "-p",
-          "apicity-paygate",
-          ...(parallel ? ["--", "--test-threads", parallelWorkers] : []),
-        ]);
         const env = { ...hostToolchainEnv, APICITY_ORACLE: "node" };
         if (parallel) env.APICITY_TEST_WORKERS = parallelWorkers;
         else if (callerTestWorkers) env.APICITY_TEST_WORKERS = callerTestWorkers;
+        const [cmd, args] = inLoopbackJail(
+          toolchainCargo,
+          [
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "apicity-cli",
+            "-p",
+            "apicity-paygate",
+            ...(parallel ? ["--", "--test-threads", parallelWorkers] : []),
+          ],
+          env
+        );
         return spawnCommand(label, cmd, args, {
           cwd: rust,
           env,

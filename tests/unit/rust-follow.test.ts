@@ -13,6 +13,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildExecutionBatches,
+  buildLoopbackJailCommand,
   CARGO_ENV_VARS,
   computeParallelTestWorkers,
   computeVitestWorkers,
@@ -1579,5 +1580,53 @@ describe("rust:follow stamp evaluation, invalidation, and side-by-side execution
     expect(siblingAborted).toBe(true);
     expect(readStamp(stampPathFor(stampDir, "pair-b"))).toBeNull();
     expect(readStamp(stampPathFor(stampDir, "pair-a"))).toBeNull();
+  });
+
+  it("wraps Linux loopback jail commands for both unshare -rn and sudo unshare --net", () => {
+    expect(
+      buildLoopbackJailCommand(
+        "/usr/bin/node",
+        ["rust/suite/capture.mjs"],
+        { PATH: "/usr/bin" },
+        "unshare"
+      )
+    ).toEqual([
+      "unshare",
+      [
+        "-rn",
+        "sh",
+        "-c",
+        'ip link set lo up && exec "$@"',
+        "--",
+        "/usr/bin/node",
+        "rust/suite/capture.mjs",
+      ],
+    ]);
+
+    expect(
+      buildLoopbackJailCommand(
+        "/rust/cargo",
+        ["test", "--release"],
+        { PATH: "/rust:/usr/bin", APICITY_ORACLE: "write", EMPTY: undefined },
+        "sudo-unshare"
+      )
+    ).toEqual([
+      "sudo",
+      [
+        "unshare",
+        "--net",
+        "bash",
+        "-euc",
+        'ip link set lo up; exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"',
+        "--",
+        "env",
+        "-i",
+        "PATH=/rust:/usr/bin",
+        "APICITY_ORACLE=write",
+        "/rust/cargo",
+        "test",
+        "--release",
+      ],
+    ]);
   });
 });

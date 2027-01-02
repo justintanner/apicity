@@ -190,6 +190,15 @@ line and pay-gate differential tests read their committed TypeScript answers
 from `rust/spec/oracle` and start no Node unless `APICITY_ORACLE=node` or
 `APICITY_ORACLE=write` is set.
 
+A case must be able to fail. The tests refuse an answer that says "no endpoint
+at", because the command never ran, and one that says "fetch failed" without
+showing the address, because a wrong one would pass. Many endpoints go to a host
+of their own whatever `--base-url` says. Such a case needs `--verbose`, which
+prints the method and the address, or `APICITY_HAR_CAPTURE=all`, which records
+the headers and the body too; the sweeps over every endpoint add the second
+themselves. A case that is about the refusal goes into the short list in
+`crates/apicity-cli/tests/common/blank.rs`, with its reason.
+
 For a warm edit to one crate, run `bash rust/suite/pure.sh -p apicity-cost`
 from the repository root with the same prerequisites. Substitute the Cargo
 package name you changed. Use the same profile settings for the initial

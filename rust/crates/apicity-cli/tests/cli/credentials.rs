@@ -96,7 +96,7 @@ fn a_literal_is_found_the_same() {
                 DEFAULT_ENV_FILE,
                 "FLOW2API_API_KEY=k\nFLOW2API_BASE_URL={server}/base\n",
             ),
-            line("flow2api v1.models --method GET").env("FLOW2API_API_KEY", "k"),
+            line("flow2api v1.models --method GET --verbose").env("FLOW2API_API_KEY", "k"),
         ]),
     );
 }

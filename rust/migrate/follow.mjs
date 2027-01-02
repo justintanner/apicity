@@ -732,12 +732,15 @@ export function computeParallelTestWorkers({
  * - When a Vitest stage runs alone on an idle machine, returns `undefined`
  *   (Vitest's default across available cores).
  * - When running side by side with the Cargo/oracle stage, caps Vitest to at
- *   most half the machine's cores (leaving room for `oracleWorkers` + OS/Dolt).
+ *   most half the machine's cores, the cores left by `oracleWorkers`, and
+ *   `CARGO_BUILD_JOBS` when set (leaving headroom for OS/bead-store on shared
+ *   boxes so widest concurrency stays <= 2 * CARGO_BUILD_JOBS).
  *
  * @param {{
  *   callerVitestWorkers?: string | undefined,
  *   parallel?: boolean | undefined,
  *   oracleWorkers?: string | number | undefined,
+ *   cargoBuildJobs?: string | undefined,
  *   availableParallelism?: number | undefined,
  * }} [options]
  */
@@ -745,6 +748,7 @@ export function computeVitestWorkers({
   callerVitestWorkers = undefined,
   parallel = false,
   oracleWorkers = undefined,
+  cargoBuildJobs = undefined,
   availableParallelism = os.availableParallelism(),
 } = {}) {
   if (callerVitestWorkers !== undefined && callerVitestWorkers !== "") {
@@ -758,7 +762,12 @@ export function computeVitestWorkers({
     Number.isInteger(parsedOracle) && parsedOracle > 0
       ? Math.max(1, cores - parsedOracle)
       : halfCores;
-  return String(Math.max(1, Math.min(halfCores, remaining)));
+  let budget = Math.min(halfCores, remaining);
+  const parsedJobs = Number.parseInt(String(cargoBuildJobs ?? ""), 10);
+  if (Number.isInteger(parsedJobs) && parsedJobs > 0) {
+    budget = Math.min(budget, parsedJobs);
+  }
+  return String(Math.max(1, budget));
 }
 
 function toPosix(filePath) {
@@ -1488,6 +1497,7 @@ export async function main(argv = process.argv.slice(2)) {
     callerVitestWorkers,
     parallel: true,
     oracleWorkers: parallelWorkers,
+    cargoBuildJobs: cargo.CARGO_BUILD_JOBS,
   });
 
   const runStage = async (stage, { parallel, label, signal }) => {

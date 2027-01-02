@@ -1119,9 +1119,28 @@ describe("rust:follow CLI flags and parallel worker budget", () => {
         callerVitestWorkers: undefined,
         parallel: true,
         oracleWorkers: "3",
+        cargoBuildJobs: "3",
+        availableParallelism: 10,
+      })
+    ).toBe("3");
+    expect(
+      computeVitestWorkers({
+        callerVitestWorkers: undefined,
+        parallel: true,
+        oracleWorkers: "5",
+        cargoBuildJobs: undefined,
         availableParallelism: 10,
       })
     ).toBe("5");
+    expect(
+      computeVitestWorkers({
+        callerVitestWorkers: undefined,
+        parallel: true,
+        oracleWorkers: "2",
+        cargoBuildJobs: undefined,
+        availableParallelism: 4,
+      })
+    ).toBe("2");
     expect(
       computeVitestWorkers({
         callerVitestWorkers: "3",

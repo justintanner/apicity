@@ -18,7 +18,7 @@ use crate::output::{
     download_urls_in_result, ext_from_output_format, guess_extension, write_binary,
     DownloadOptions, DOWNLOAD_STALL_TIMEOUT_MS,
 };
-use crate::session::Session;
+use crate::session::{Env, Session};
 use crate::verbose::{CallOutcome, VerboseLog};
 
 /// Providers whose `url` fields link to web pages, never to media. Each row
@@ -64,6 +64,13 @@ pub struct PersistOptions<'a> {
     pub verbose: Option<VerboseLog>,
 }
 
+/// The token a `gs://` link in a result is fetched with: Google's own, and
+/// for no other provider.
+fn gcs_auth_token(provider: &str, env: &Env) -> Option<String> {
+    let token = (provider == "google").then(|| env.truthy("GOOGLE_OAUTH_TOKEN"));
+    token.flatten().map(str::to_string)
+}
+
 /// Save what the call returned and answer the data to print; `None` is a
 /// call that returned nothing.
 pub fn persist_result(
@@ -86,14 +93,9 @@ pub fn persist_result(
     if !walkable || LINK_URL_PROVIDERS.contains(&endpoint.provider.as_str()) {
         return Ok(Some(value));
     }
-    let gcs_auth_token = if endpoint.provider == "google" {
-        session.env.truthy("GOOGLE_OAUTH_TOKEN").map(str::to_string)
-    } else {
-        None
-    };
     let options = DownloadOptions {
         stall_timeout_ms: DOWNLOAD_STALL_TIMEOUT_MS,
-        gcs_auth_token,
+        gcs_auth_token: gcs_auth_token(&endpoint.provider, &session.env),
         output_format: output_format
             .filter(|format| !format.is_empty())
             .map(str::to_string),
@@ -110,4 +112,22 @@ pub fn persist_result(
     Ok(Some(download_urls_in_result(
         value, output_dir, &base_hint, &options, &log,
     )))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_google_is_sent_its_token() {
+        let env = Env::from_pairs([("GOOGLE_OAUTH_TOKEN", "test-token")]);
+        assert_eq!(
+            gcs_auth_token("google", &env).as_deref(),
+            Some("test-token")
+        );
+        assert_eq!(gcs_auth_token("flow2api", &env), None);
+        let empty = Env::from_pairs([("GOOGLE_OAUTH_TOKEN", "")]);
+        assert_eq!(gcs_auth_token("google", &empty), None);
+        assert_eq!(gcs_auth_token("google", &Env::default()), None);
+    }
 }

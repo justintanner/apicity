@@ -796,8 +796,18 @@ fn download_gcs_one(
     target: &SaveTarget,
 ) -> Result<Option<String>, String> {
     let url = gcs_download_url(bucket, object);
+    download_gcs_from(&url, object, mime_type, target)
+}
+
+/// The same once the object has an address; only it is sent the token.
+fn download_gcs_from(
+    url: &str,
+    object: &str,
+    mime_type: Option<&Value>,
+    target: &SaveTarget,
+) -> Result<Option<String>, String> {
     let token = target.options.gcs_auth_token.as_deref();
-    let Some(body) = fetch_body(&url, token, target)? else {
+    let Some(body) = fetch_body(url, token, target)? else {
         return Ok(None);
     };
     let ext = ext_from_content_type(&body.content_type)
@@ -1001,6 +1011,9 @@ pub fn download_urls_in_result(
 
 #[cfg(test)]
 mod tests {
+    use std::io::Write;
+    use std::net::TcpListener;
+
     use super::*;
     use serde_json::json;
 
@@ -1087,5 +1100,139 @@ mod tests {
         );
         assert_eq!(gcs_parts("gs://bucket"), None);
         assert_eq!(gcs_parts("gs://bucket/"), None);
+    }
+
+    /// Answer one request on a port of this machine: `head`, then each chunk
+    /// after a pause. The connection stays open until the other end leaves
+    /// it. The thread ends with the text of the request.
+    fn serve_once(
+        head: &'static str,
+        chunks: Vec<&'static [u8]>,
+        pause: Duration,
+    ) -> (String, thread::JoinHandle<String>) {
+        let listener = TcpListener::bind("127.0.0.1:0").expect("a free port");
+        let address = listener.local_addr().expect("an address");
+        let serving = thread::spawn(move || {
+            let (mut socket, _) = listener.accept().expect("a download connects");
+            let mut request = Vec::new();
+            let mut byte = [0u8; 1];
+            while !request.ends_with(b"\r\n\r\n") && matches!(socket.read(&mut byte), Ok(1)) {
+                request.push(byte[0]);
+            }
+            let _ = socket.write_all(head.as_bytes());
+            for chunk in chunks {
+                thread::sleep(pause);
+                let _ = socket.write_all(chunk);
+            }
+            let _ = socket.read(&mut byte);
+            String::from_utf8_lossy(&request).into_owned()
+        });
+        (format!("http://{address}/clip"), serving)
+    }
+
+    /// An empty directory of the test's own, gone when this is dropped.
+    struct Folder(std::path::PathBuf);
+
+    impl Folder {
+        fn new(name: &str) -> Self {
+            let id = std::process::id();
+            let path = std::env::temp_dir().join(format!("apicity-output-{name}-{id}"));
+            fs::create_dir(&path).expect("a new directory");
+            Self(path)
+        }
+
+        fn path(&self) -> &str {
+            self.0.to_str().expect("a directory with a plain name")
+        }
+
+        fn is_empty(&self) -> bool {
+            let mut entries = fs::read_dir(&self.0).expect("a readable directory");
+            entries.next().is_none()
+        }
+    }
+
+    impl Drop for Folder {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn options_in(folder: &Folder, stall_timeout_ms: u64) -> DownloadOptions {
+        DownloadOptions {
+            stall_timeout_ms,
+            gcs_auth_token: None,
+            output_format: None,
+            cwd: folder.path().to_string(),
+        }
+    }
+
+    /// What is reported of a link to `url` after a download into `folder`.
+    fn saved_from(url: &str, folder: &Folder, stall_timeout_ms: u64) -> String {
+        let options = options_in(folder, stall_timeout_ms);
+        let result = json!({"video_url": url});
+        let out = folder.path();
+        let saved = download_urls_in_result(result, out, "test", &options, &|_, _, _| {});
+        let report = saved["video_url_savedTo"].as_str();
+        report.expect("a report beside the link").to_string()
+    }
+
+    #[test]
+    fn a_download_that_stalls_is_abandoned() {
+        const HEAD: &str = "HTTP/1.1 200 OK\r\ncontent-type: video/mp4\r\n\r\n";
+        // One goes quiet in its body, the other before its headers.
+        for (head, chunks) in [(HEAD, vec![&b"x"[..]]), ("", vec![])] {
+            let folder = Folder::new("stall");
+            let (url, serving) = serve_once(head, chunks, Duration::ZERO);
+            assert_eq!(
+                saved_from(&url, &folder, 200),
+                "error: download stalled: no data for 200 ms"
+            );
+            assert!(folder.is_empty(), "nothing is saved of it");
+            serving.join().expect("the server ends");
+        }
+        assert_eq!(DOWNLOAD_STALL_TIMEOUT_MS, 60_000);
+    }
+
+    /// The time counts from the last data, not from the start.
+    #[test]
+    fn a_slow_download_that_goes_on_is_saved() {
+        let head = "HTTP/1.1 200 OK\r\ncontent-type: audio/mpeg\r\ncontent-length: 8\r\n\r\n";
+        let folder = Folder::new("slow");
+        let pause = Duration::from_millis(200);
+        let (url, serving) = serve_once(head, vec![&b"x"[..]; 8], pause);
+        let started = Instant::now();
+        let saved = saved_from(&url, &folder, 1_000);
+        assert!(started.elapsed() > Duration::from_secs(1), "it was slow");
+        assert_eq!(fs::read(&saved).expect(&saved), b"xxxxxxxx");
+        serving.join().expect("the server ends");
+    }
+
+    #[test]
+    fn a_gcs_object_is_fetched_with_the_token_and_saved() {
+        let head = "HTTP/1.1 200 OK\r\ncontent-type: video/mp4\r\ncontent-length: 3\r\n\r\n";
+        for token in [Some("test-token"), None] {
+            let folder = Folder::new("gcs");
+            let (url, serving) = serve_once(head, vec![b"abc"], Duration::ZERO);
+            let options = DownloadOptions {
+                gcs_auth_token: token.map(str::to_string),
+                ..options_in(&folder, 5_000)
+            };
+            let target = SaveTarget {
+                base_hint: "test",
+                suffix: String::new(),
+                out_dir: folder.path(),
+                options: &options,
+                log: &|_, _, _| {},
+            };
+            let saved = download_gcs_from(&url, "out/sample", None, &target);
+            let saved = saved.expect("an answer").expect("a file");
+            assert!(saved.ends_with(".mp4"), "{saved}");
+            assert_eq!(fs::read(&saved).expect(&saved), b"abc");
+            let request = serving.join().expect("the server ends").to_lowercase();
+            let sent = request
+                .lines()
+                .find(|line| line.starts_with("authorization:"));
+            assert_eq!(sent, token.map(|_| "authorization: bearer test-token"));
+        }
     }
 }

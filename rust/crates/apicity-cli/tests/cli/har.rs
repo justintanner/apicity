@@ -18,7 +18,9 @@ use common::calls::{to_server, Call, NamedResponder};
 use common::oracle::Oracle;
 use common::server::{Answer, Pace, Seen};
 use common::sweep::Swept;
-use common::vectors::{calls_named, ordinary_answer, unwelcome_answers};
+use common::vectors::{
+    calls_named, ordinary_answer, recorded, unwelcome_answers, LOOKS_TWO_THINGS_UP,
+};
 use common::{both_forms, case, line, repo_root, Case};
 use serde_json::json;
 
@@ -26,7 +28,7 @@ static ORACLE: Oracle = Oracle::new(module_path!());
 
 fn captured(call: Swept) -> Swept {
     Swept {
-        case: call.case.env("APICITY_HAR_CAPTURE", "all"),
+        case: recorded(call.case),
         ..call
     }
 }
@@ -39,15 +41,11 @@ fn every_endpoint_is_recorded_the_same() {
 
 #[test]
 fn every_endpoint_records_an_unwelcome_answer_the_same() {
-    // Before an order is signed, the package looks two things up at once; the
-    // Rust one looks up the second when the first is there. So where the
-    // first fails, one request less is recorded.
-    let known = [("polymarket", "clob.placeOrder")];
     let calls = calls_named("min", &unwelcome_answers())
         .into_iter()
         .map(captured)
         .collect();
-    ORACLE.assert_same_sweep_except("recorded failures", calls, &known);
+    ORACLE.assert_same_sweep_except("recorded failures", calls, &[LOOKS_TWO_THINGS_UP]);
 }
 
 fn chat() -> Case {

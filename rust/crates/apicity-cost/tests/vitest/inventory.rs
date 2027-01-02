@@ -185,10 +185,16 @@ fn billing_records_are_exact_unique_and_current() {
     let mut seen = HashSet::new();
     let mut exact = HashSet::new();
     let mut metered = 0;
-    for policy in endpoint_billing_policies() {
+    for (i, policy) in endpoint_billing_policies().iter().enumerate() {
         let m = &policy.matcher;
-        assert!(rows.iter().any(|&row| matches(m, row)), "{m:?}");
-        assert!(seen.insert((&m.provider, &m.method, &m.dot_path)), "{m:?}");
+        assert!(
+            rows.iter().any(|&row| matches(m, row)),
+            "no endpoint for billing row {i}"
+        );
+        assert!(
+            seen.insert((&m.provider, &m.method, &m.dot_path)),
+            "duplicate billing row {i}"
+        );
         if let (Some(path), Some(method)) = (&m.dot_path, &m.method) {
             exact.insert((m.provider.as_str(), path.as_str(), method.as_str()));
         }
@@ -199,7 +205,7 @@ fn billing_records_are_exact_unique_and_current() {
                     .reason
                     .as_ref()
                     .is_some_and(|s| !s.is_empty()),
-                "{m:?}"
+                "missing reason on billing row {i}"
             );
         } else {
             metered += 1;

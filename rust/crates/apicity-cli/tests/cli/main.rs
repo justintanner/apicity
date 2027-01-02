@@ -26,4 +26,5 @@ mod paygate;
 mod stdout;
 mod uploads;
 mod vitest_credentials;
+mod vitest_har;
 mod windows;

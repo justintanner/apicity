@@ -62,7 +62,6 @@ describe("Rust workspace CI", () => {
     expect(ci.name).toBe("CI");
     expect(ci.on).toEqual({
       push: { branches: "**" },
-      pull_request: { branches: "**" },
     });
     expect(ci.jobs.test.needs).toBeUndefined();
     expect(ci.jobs["endpoint-telegram"].needs).toBe("test");
@@ -77,7 +76,7 @@ describe("Rust workspace CI", () => {
     const paths = ["rust/**", ".github/workflows/rust.yml"];
     expect(workspace.name).toBe("Rust");
     expect(workspace.on).toEqual({
-      push: { branches: "**", paths },
+      push: { branches: ["main", "stable"], paths },
       pull_request: { paths },
       workflow_dispatch: null,
     });
@@ -207,6 +206,7 @@ describe("Rust workspace CI", () => {
 
   it("builds the TypeScript oracle before checking the spec and bindings", () => {
     expect(rust["runs-on"]).toMatch(/^ubuntu-/);
+    expect(rust).not.toHaveProperty("env.CARGO_PROFILE_RELEASE_PANIC");
     for (const step of rust.steps) {
       if (step.run) execFileSync("bash", ["-n"], { input: step.run });
     }
@@ -215,7 +215,7 @@ describe("Rust workspace CI", () => {
     for (const command of [
       "pnpm run build",
       drift,
-      "cargo build",
+      "cargo build --manifest-path rust/Cargo.toml --release --workspace --locked",
       "node rust/migrate/wasm.mjs",
       "node --test suite/loading.test.mjs",
       "apicity-codegen --out",
@@ -233,16 +233,21 @@ describe("Rust workspace CI", () => {
 
   it("runs the Node-free Rust suite in its own job with only loopback", () => {
     expect(rustPure["runs-on"]).toMatch(/^ubuntu-/);
+    expect(rustPure).toHaveProperty(
+      "env.CARGO_PROFILE_RELEASE_PANIC",
+      "unwind"
+    );
     for (const step of rustPure.steps) {
       if (step.run) execFileSync("bash", ["-n"], { input: step.run });
     }
     const script = pureCommands.join("\n");
+    expect(script.match(/\bcargo (?:build|test)\b/g)).toEqual(["cargo build"]);
     let offset = 0;
     for (const command of [
       "rustup toolchain install",
       "cargo fetch --manifest-path rust/Cargo.toml --locked",
-      "cargo build --manifest-path rust/Cargo.toml --release --workspace --locked --offline",
-      "cargo test --manifest-path rust/Cargo.toml --release --workspace --locked --offline --no-run",
+      "cargo build --manifest-path rust/Cargo.toml --release --workspace --tests --bin apicity-test --locked --offline --timings",
+      '"CARGO_PROFILE_RELEASE_PANIC=$CARGO_PROFILE_RELEASE_PANIC"',
       "bash rust/suite/pure.sh",
     ]) {
       const position = script.indexOf(command, offset);
@@ -321,6 +326,7 @@ describe("Rust workspace CI", () => {
     const windows = workspace.jobs["rust-windows"];
     expect(windows).toBeDefined();
     expect(windows["runs-on"]).toMatch(/^windows-/);
+    expect(windows).toHaveProperty("env.CARGO_PROFILE_RELEASE_PANIC", "unwind");
     const script = windows.steps.flatMap((step) => step.run ?? []).join("\n");
     let offset = 0;
     for (const command of [

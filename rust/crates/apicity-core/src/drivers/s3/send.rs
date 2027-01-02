@@ -272,8 +272,10 @@ fn signed_headers(
     sign_headers(&signable, &signer)
 }
 
-/// What the provider and `fetch(url, init)` check before anything is sent,
-/// and the request that is.
+/// What the provider checks before `fetch(url, init)` sees the request,
+/// and the request handed to `fetch`. Things `fetch` itself refuses —
+/// credentials in the URL, invalid header names, wide header characters —
+/// are left on the request so transport and HAR capture refuse them alike.
 fn fetch_request(
     method: &str,
     url: &Url,
@@ -291,13 +293,7 @@ fn fetch_request(
     if let Some(message) = guard_headers::refusal(written) {
         return Err(Failure::type_error(message));
     }
-    if url.has_credentials() {
-        return Err(Failure::type_error(format!(
-            "Request cannot be constructed from a URL that includes credentials: {}",
-            url.href()
-        )));
-    }
-    let headers = fetch_headers(&pairs).map_err(|error| Failure::type_error(error.0))?;
+    let headers = fetch_headers(&pairs).unwrap_or(pairs);
     let body = match payload.blob {
         Some(blob) => Body::Bytes(blob),
         None => Body::None,
@@ -697,23 +693,27 @@ mod tests {
     }
 
     #[test]
-    fn fetch_refuses_credentials_in_the_url_and_bad_headers() {
+    fn guard_refuses_line_breaks_while_fetch_gets_credentials_and_bad_headers() {
         let with_user =
             options(json!({"region": "us-east-1", "endpoint": "https://user:pw@minio.example"}));
         let plan = RequestPlan::new("GET", "/".to_string());
-        assert_eq!(
-            failure_text(first_request(&with_user, &plan, Some(0))),
-            "TypeError: Request cannot be constructed from a URL that includes credentials: \
-             https://user:pw@minio.example/"
-        );
+        let request = first_request(&with_user, &plan, Some(0)).unwrap();
+        assert_eq!(request.url, "https://user:pw@minio.example/");
 
         let east = options(json!({"region": "us-east-1"}));
         let mut headers = HeaderBag::new();
         headers.set_text("x-amz-meta-a b", "v");
         let bad_name = RequestPlan::new("GET", "/".to_string()).headers(headers);
+        let request = first_request(&east, &bad_name, Some(0)).unwrap();
+        assert_eq!(header(&request, "x-amz-meta-a b"), Some("v"));
+
+        let mut headers = HeaderBag::new();
+        headers.set_text("x-amz-sdk-checksum-algorithm", "\u{4e2d}");
+        let wide = RequestPlan::new("GET", "/".to_string()).headers(headers);
+        let request = first_request(&east, &wide, Some(0)).unwrap();
         assert_eq!(
-            failure_text(first_request(&east, &bad_name, Some(0))),
-            "TypeError: Headers.append: \"x-amz-meta-a b\" is an invalid header name."
+            header(&request, "x-amz-sdk-checksum-algorithm"),
+            Some("\u{4e2d}")
         );
 
         let mut headers = HeaderBag::new();

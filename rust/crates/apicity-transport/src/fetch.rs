@@ -61,16 +61,50 @@ pub(crate) fn trimmed(value: &str) -> &str {
     value.trim_matches(['\t', '\n', '\r', ' '])
 }
 
-/// Why `fetch` refuses this header value, in Node's words.
-fn value_refusal(value: &str) -> Option<String> {
-    let wide = value
+/// The first UTF-16 code unit above 255, with its index: what stops WebIDL
+/// converting a string to a `ByteString`.
+fn byte_string_refusal(text: &str) -> Option<String> {
+    let (index, unit) = text
         .encode_utf16()
         .enumerate()
-        .find(|(_, unit)| *unit > 255);
-    if let Some((index, unit)) = wide {
+        .find(|(_, unit)| *unit > 255)?;
+    Some(format!(
+        "Cannot convert argument to a ByteString because the character at index {index} \
+         has a value of {unit} which is greater than 255."
+    ))
+}
+
+/// An HTTP token character: what a header name is made of.
+fn is_token_char(ch: char) -> bool {
+    ch.is_ascii_alphanumeric()
+        || matches!(
+            ch,
+            '!' | '#'
+                | '$'
+                | '%'
+                | '&'
+                | '\''
+                | '*'
+                | '+'
+                | '-'
+                | '.'
+                | '^'
+                | '_'
+                | '`'
+                | '|'
+                | '~'
+        )
+}
+
+fn is_valid_name(name: &str) -> bool {
+    !name.is_empty() && name.chars().all(is_token_char)
+}
+
+/// Why `Headers.append(name, value)` refuses this pair, in Node's words.
+fn append_refusal(name: &str, value: &str) -> Option<String> {
+    if !is_valid_name(name) {
         return Some(format!(
-            "Cannot convert argument to a ByteString because the character at index {index} \
-             has a value of {unit} which is greater than 255."
+            "Headers.append: \"{name}\" is an invalid header name."
         ));
     }
     let value = trimmed(value);
@@ -79,21 +113,33 @@ fn value_refusal(value: &str) -> Option<String> {
         .then(|| format!("Headers.append: \"{value}\" is an invalid header value."))
 }
 
-/// The first header that is refused. `fetch` converts every value to bytes
-/// before it looks at any of them, so a wide character anywhere comes first.
+/// The first header that is refused. `fetch` converts every name and value to
+/// bytes before `Headers.append` looks at any of them, so a wide character
+/// anywhere comes first.
 pub fn refused_header(headers: &[(String, String)]) -> Option<Refused> {
-    let is_wide = |value: &str| value.chars().any(|letter| letter as u32 > 255);
-    let bad = |(name, value): &(String, String)| {
-        let name = name.clone();
-        value_refusal(value).map(|reason| Refused::BadHeader { name, reason })
+    let wide = headers.iter().find_map(|(name, value)| {
+        byte_string_refusal(name)
+            .or_else(|| byte_string_refusal(value))
+            .map(|reason| Refused::BadHeader {
+                name: name.clone(),
+                reason,
+            })
+    });
+    let invalid = || {
+        headers.iter().find_map(|(name, value)| {
+            append_refusal(name, value).map(|reason| Refused::BadHeader {
+                name: name.clone(),
+                reason,
+            })
+        })
     };
-    let wide = headers
-        .iter()
-        .find(|(_, value)| is_wide(value))
-        .and_then(bad);
-    let not_ascii = || headers.iter().find(|(_, value)| !value.is_ascii());
-    wide.or_else(|| headers.iter().find_map(bad))
-        .or_else(|| not_ascii().map(|(name, _)| Refused::NotAscii { name: name.clone() }))
+    let not_ascii = || {
+        headers
+            .iter()
+            .find(|(_, value)| !value.is_ascii())
+            .map(|(name, _)| Refused::NotAscii { name: name.clone() })
+    };
+    wide.or_else(invalid).or_else(not_ascii)
 }
 
 /// Why this address is refused before anything else is looked at. One with a
@@ -286,6 +332,39 @@ mod tests {
             message.contains("index 0 has a value of 55357 which"),
             "{message}"
         );
+    }
+
+    #[test]
+    fn a_header_name_is_refused_in_the_words_of_fetch() {
+        let url = "http://one.example/";
+        let said = |headers: &[(&str, &str)]| refused(url, headers);
+        for name in ["x y", "", "x-\u{e9}", "a:b", "x-amz-meta-image/jpeg"] {
+            assert_eq!(
+                said(&[(name, "v")]),
+                Some(format!(
+                    "Headers.append: \"{name}\" is an invalid header name."
+                )),
+                "{name:?}"
+            );
+        }
+        assert_eq!(
+            said(&[("a", "x\ny"), ("b c", "v")]),
+            Some("Headers.append: \"x\ny\" is an invalid header value.".into())
+        );
+        let wide = "Cannot convert argument to a ByteString because the character at index";
+        assert_eq!(
+            said(&[("b c", "v"), ("z", "\u{4e2d}")]),
+            Some(format!(
+                "{wide} 0 has a value of 20013 which is greater than 255."
+            ))
+        );
+        assert_eq!(
+            said(&[("a\u{4e2d}", "\u{4e2d}")]),
+            Some(format!(
+                "{wide} 1 has a value of 20013 which is greater than 255."
+            ))
+        );
+        assert_eq!(said(&[("!#$%&'*+-.^_`|~09AZaz", "v")]), None);
     }
 
     #[test]

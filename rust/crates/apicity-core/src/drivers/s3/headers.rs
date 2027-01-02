@@ -62,24 +62,9 @@ impl HeaderBag {
     }
 }
 
-/// Why `new Headers(object)` threw: the message of its `TypeError`.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct HeadersError(pub String);
-
-/// The first UTF-16 code unit of `text` above 255, with its index: what
-/// stops WebIDL converting a string to a `ByteString`.
-fn first_wide_unit(text: &str) -> Option<(usize, u16)> {
-    text.encode_utf16()
-        .enumerate()
-        .find(|(_, unit)| *unit > 255)
-}
-
-fn byte_string_error(text: &str) -> Option<HeadersError> {
-    let (index, unit) = first_wide_unit(text)?;
-    Some(HeadersError(format!(
-        "Cannot convert argument to a ByteString because the character at index {index} has a \
-         value of {unit} which is greater than 255."
-    )))
+/// Whether every UTF-16 code unit of `text` fits in a `ByteString`.
+fn is_byte_string(text: &str) -> bool {
+    text.chars().all(|ch| (ch as u32) <= 255)
 }
 
 /// An HTTP token character: what a header name is made of.
@@ -121,21 +106,6 @@ fn is_valid_value(value: &str) -> bool {
     !value.contains(['\0', '\n', '\r'])
 }
 
-/// The checks `Headers.append` runs on one normalized pair.
-fn append_error(name: &str, value: &str) -> Option<HeadersError> {
-    if !is_valid_name(name) {
-        return Some(HeadersError(format!(
-            "Headers.append: \"{name}\" is an invalid header name."
-        )));
-    }
-    if !is_valid_value(value) {
-        return Some(HeadersError(format!(
-            "Headers.append: \"{value}\" is an invalid header value."
-        )));
-    }
-    None
-}
-
 /// Add one pair to a header list: a name already there (compared without
 /// case) takes the new value after `", "`.
 fn combine(list: &mut Vec<(String, String)>, name: String, value: &str) {
@@ -150,24 +120,25 @@ fn combine(list: &mut Vec<(String, String)>, name: String, value: &str) {
 
 /// `[...new Headers(object)]`: what `fetch` is handed, as the vectors record
 /// it. Names are lower-cased, same-named values are joined, and the list is
-/// sorted by name; a name or value `Headers` rejects is its `TypeError`.
-pub fn fetch_headers(pairs: &[(String, String)]) -> Result<Vec<(String, String)>, HeadersError> {
-    // WebIDL converts the whole record before the first append.
-    for (name, value) in pairs {
-        if let Some(error) = byte_string_error(name).or_else(|| byte_string_error(value)) {
-            return Err(error);
-        }
+/// sorted by name; returns `None` if `Headers` would refuse a name or value,
+/// so the caller can leave the raw pairs for `fetch` to refuse.
+pub fn fetch_headers(pairs: &[(String, String)]) -> Option<Vec<(String, String)>> {
+    if pairs
+        .iter()
+        .any(|(name, value)| !is_byte_string(name) || !is_byte_string(value))
+    {
+        return None;
     }
     let mut list: Vec<(String, String)> = Vec::new();
     for (name, value) in pairs {
         let value = normalize_value(value);
-        if let Some(error) = append_error(name, value) {
-            return Err(error);
+        if !is_valid_name(name) || !is_valid_value(value) {
+            return None;
         }
         combine(&mut list, name.to_ascii_lowercase(), value);
     }
     list.sort_by(|a, b| a.0.cmp(&b.0));
-    Ok(list)
+    Some(list)
 }
 
 /// An answer's `Headers`: lower-case names, values as the server sent them.
@@ -273,8 +244,8 @@ mod tests {
             .collect()
     }
 
-    fn fetched(items: &[(&str, &str)]) -> Result<Vec<(String, String)>, String> {
-        fetch_headers(&pairs(items)).map_err(|error| error.0)
+    fn fetched(items: &[(&str, &str)]) -> Option<Vec<(String, String)>> {
+        fetch_headers(&pairs(items))
     }
 
     #[test]
@@ -303,7 +274,7 @@ mod tests {
                 ("X-B", "1"),
                 ("x-a", "2")
             ]),
-            Ok(pairs(&[
+            Some(pairs(&[
                 ("content-type", "a, b"),
                 ("x-a", "2"),
                 ("x-b", "1")
@@ -317,15 +288,15 @@ mod tests {
                 ("b", ""),
                 ("B", "z")
             ]),
-            Ok(pairs(&[("b", ", z"), ("x-a", "1, 2, 3")]))
+            Some(pairs(&[("b", ", z"), ("x-a", "1, 2, 3")]))
         );
         assert_eq!(
             fetched(&[("x", " \t a b \r\n")]),
-            Ok(pairs(&[("x", "a b")]))
+            Some(pairs(&[("x", "a b")]))
         );
         assert_eq!(
             fetched(&[("a", "\u{b}x\u{c}"), ("b", "a \t b"), ("c", "\u{e9}\u{ff}")]),
-            Ok(pairs(&[
+            Some(pairs(&[
                 ("a", "\u{b}x\u{c}"),
                 ("b", "a \t b"),
                 ("c", "\u{e9}\u{ff}")
@@ -333,62 +304,28 @@ mod tests {
         );
         assert_eq!(
             fetched(&[("!#$%&'*+-.^_`|~09AZaz", "v")]),
-            Ok(pairs(&[("!#$%&'*+-.^_`|~09azaz", "v")]))
+            Some(pairs(&[("!#$%&'*+-.^_`|~09azaz", "v")]))
         );
     }
 
-    /// The messages are the ones Node 22 throws from `new Headers(object)`.
+    /// Pairs `new Headers(object)` refuses are left unnormalized (`None`) so
+    /// the transport and HAR capture refuse them in Node's words.
     #[test]
     fn fetch_headers_reject_what_the_headers_class_rejects() {
-        assert_eq!(
-            fetched(&[("x y", "v")]),
-            Err("Headers.append: \"x y\" is an invalid header name.".to_string())
-        );
-        assert_eq!(
-            fetched(&[("", "v")]),
-            Err("Headers.append: \"\" is an invalid header name.".to_string())
-        );
-        assert_eq!(
-            fetched(&[("x-\u{e9}", "v")]),
-            Err("Headers.append: \"x-\u{e9}\" is an invalid header name.".to_string())
-        );
-        assert_eq!(
-            fetched(&[("a:b", "v")]),
-            Err("Headers.append: \"a:b\" is an invalid header name.".to_string())
-        );
-        assert_eq!(
-            fetched(&[("x", " \ta\0b \n")]),
-            Err("Headers.append: \"a\0b\" is an invalid header value.".to_string())
-        );
-        assert_eq!(
-            fetched(&[("a", "x\ny"), ("b c", "v")]),
-            Err("Headers.append: \"x\ny\" is an invalid header value.".to_string())
-        );
-        let wide = "Cannot convert argument to a ByteString because the character at index";
-        assert_eq!(
-            fetched(&[("b c", "v"), ("z", "\u{4e2d}")]),
-            Err(format!(
-                "{wide} 0 has a value of 20013 which is greater than 255."
-            ))
-        );
-        assert_eq!(
-            fetched(&[("a\u{4e2d}", "\u{4e2d}")]),
-            Err(format!(
-                "{wide} 1 has a value of 20013 which is greater than 255."
-            ))
-        );
-        assert_eq!(
-            fetched(&[("x", "\u{1f600}")]),
-            Err(format!(
-                "{wide} 0 has a value of 55357 which is greater than 255."
-            ))
-        );
-        assert_eq!(
-            fetched(&[("a", "x\u{100}")]),
-            Err(format!(
-                "{wide} 1 has a value of 256 which is greater than 255."
-            ))
-        );
+        for bad in [
+            vec![("x y", "v")],
+            vec![("", "v")],
+            vec![("x-\u{e9}", "v")],
+            vec![("a:b", "v")],
+            vec![("x", " \ta\0b \n")],
+            vec![("a", "x\ny"), ("b c", "v")],
+            vec![("b c", "v"), ("z", "\u{4e2d}")],
+            vec![("a\u{4e2d}", "\u{4e2d}")],
+            vec![("x", "\u{1f600}")],
+            vec![("a", "x\u{100}")],
+        ] {
+            assert_eq!(fetched(&bad), None, "{bad:?}");
+        }
     }
 
     /// Expectations are Node 22 reading

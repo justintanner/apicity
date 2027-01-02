@@ -19,7 +19,8 @@ use common::oracle::Oracle;
 use common::server::{Answer, Pace, Seen};
 use common::sweep::Swept;
 use common::vectors::{
-    calls_named, ordinary_answer, recorded, unwelcome_answers, LOOKS_TWO_THINGS_UP,
+    calls_named, loose_headers, ordinary_answer, recorded, unwelcome_answers, with_credentials,
+    LOOKS_TWO_THINGS_UP,
 };
 use common::{both_forms, case, line, repo_root, Case};
 use serde_json::json;
@@ -227,6 +228,75 @@ fn a_key_no_header_can_carry_is_recorded_the_same() {
     ORACLE.assert_same_calls(
         "keys no header can carry",
         ["two\nlines", "\u{65e5}\u{672c}"].map(with_key).to_vec(),
+    );
+}
+
+/// Hand-written drivers (S3, B2, Polymarket) follow the same capture rule:
+/// a line break is refused before `fetch` and recorded as a local failure,
+/// while a header value/name or credentialed URL that `fetch` refuses ends
+/// the capture with no recording, and valid values are recorded.
+#[test]
+fn hand_written_drivers_record_refused_and_valid_headers_the_same() {
+    let s3_case = |command: &str, data: &str| {
+        let case = with_credentials(to_server(line(command)), "s3")
+            .arg("--data")
+            .arg(data);
+        Call::new(case, Answer::new(200, "", b"")).loose(loose_headers("s3"))
+    };
+    let b2_case = |data: &str| {
+        let case = with_credentials(
+            to_server(line(
+                "b2 buckets.putCors --method PUT --capture-har all --verbose",
+            )),
+            "b2",
+        )
+        .arg("--data")
+        .arg(data);
+        Call::new(case, Answer::new(200, "", b"")).loose(loose_headers("b2"))
+    };
+    let poly_case = |data: &str| {
+        let case = with_credentials(
+            line("polymarket clob.auth.apiKey --method POST --capture-har all --verbose"),
+            "polymarket",
+        )
+        .arg("--data")
+        .arg(data);
+        Call::new(case, Answer::json("{}"))
+    };
+    let s3_cred_url = Call::new(
+        line("s3 buckets.list --method GET --capture-har all --verbose")
+            .env("S3_ACCESS_KEY_ID", "AKIAFAKE")
+            .env("S3_SECRET_ACCESS_KEY", "fake/secret")
+            .env("S3_ENDPOINT", "http://user:pass@127.0.0.1:9"),
+        Answer::new(200, "", b""),
+    );
+    ORACLE.assert_same_calls(
+        "hand-written driver headers",
+        vec![
+            s3_case(
+                "s3 buckets.putPublicAccessBlock --method PUT --capture-har all --verbose",
+                r#"{"bucket":"b","body":"x","checksumAlgorithm":"中"}"#,
+            ),
+            s3_case(
+                "s3 buckets.putPublicAccessBlock --method PUT --capture-har all --verbose",
+                r#"{"bucket":"b","body":"x","checksumAlgorithm":"CRC32"}"#,
+            ),
+            s3_case(
+                "s3 buckets.putPublicAccessBlock --method PUT --capture-har all --verbose",
+                r#"{"bucket":"b","body":"x","checksumAlgorithm":"two\nlines"}"#,
+            ),
+            s3_case(
+                "s3 objects.put --method PUT --capture-har all --verbose",
+                r#"{"bucket":"b","key":"k","body":"x","metadata":{"bad name":"v"}}"#,
+            ),
+            s3_cred_url,
+            b2_case(r#"{"bucket":"b","body":"x","expectedBucketOwner":"中"}"#),
+            b2_case(r#"{"bucket":"b","body":"x","expectedBucketOwner":"123456789012"}"#),
+            poly_case(r#"{"address":"中","signature":"s","timestamp":"1"}"#),
+            poly_case(
+                r#"{"address":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","signature":"s","timestamp":"1"}"#,
+            ),
+        ],
     );
 }
 

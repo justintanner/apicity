@@ -27,6 +27,8 @@ const { values: options } = parseArgs({
     tool: { type: "string", default: "browser" },
     keep: { type: "string" },
     only: { type: "string", default: "" },
+    // a package whose schemas the program takes from the index instead
+    index: { type: "string", default: "" },
   },
 });
 const SIX = ["alibaba", "google", "kie", "machgen", "openai", "wavespeed"];
@@ -39,6 +41,12 @@ if (options.names) {
     const [, pkg] = /^@apicity\/([a-z]+)\/zod$/.exec(specifier) ?? [];
     if (SIX.includes(pkg) && /^V:\w+$/.test(name))
       (wanted[pkg] ??= []).push(name.slice(2));
+    if (
+      options.index &&
+      specifier === `@apicity/${options.index}` &&
+      /^V:\w+Schema$/.test(name)
+    )
+      (wanted[options.index] ??= []).push(name.slice(2));
   }
 } else wanted.binance = ["BinanceAvgPriceRequestSchema"];
 
@@ -53,7 +61,7 @@ const many =
   Object.entries(wanted)
     .map(
       ([pkg, names]) =>
-        `import { ${names.join(", ")} } from "@apicity/${pkg}/zod";`
+        `import { ${names.join(", ")} } from "@apicity/${pkg}${pkg === options.index ? "" : "/zod"}";`
     )
     .join("\n") +
   `

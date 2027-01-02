@@ -233,6 +233,17 @@ fn cli_argument_binding_xai_file_ids() {
         xai(&["--data", r#"["f1","f2"]"#]),
         xai(&["--fileIds", "f1"]),
         xai(&["--data", r#"{"fileIds":"f1"}"#]),
+        // Also covers `bindArguments > puts each argument at its declared position`:
+        // x GET v2.media.upload binds media_id at argument 0.
+        to_server(case(&[
+            "x",
+            "v2.media.upload",
+            "--method",
+            "GET",
+            "--data",
+            r#"{"media_id":"123"}"#,
+        ]))
+        .env("X_ACCESS_TOKEN", FAKE),
     ];
     ORACLE.assert_same_calls("xai batchGet fileIds binding", answered(cases));
 }
@@ -277,6 +288,17 @@ fn cli_argument_binding_elevenlabs_rag_index() {
             "--data",
             "{}",
         ]),
+        // Also covers `bindArguments > throws for a body the endpoint cannot take`:
+        // x GET v2.media.upload refuses an extra body field ("unknown request field: extra").
+        to_server(case(&[
+            "x",
+            "v2.media.upload",
+            "--method",
+            "GET",
+            "--data",
+            r#"{"media_id":"1","extra":true}"#,
+        ]))
+        .env("X_ACCESS_TOKEN", FAKE),
     ];
     ORACLE.assert_same_calls("elevenlabs ragIndex overview vs get", answered(cases));
 }
@@ -682,7 +704,10 @@ fn cli_catalog_configured_fixtures_match_providers() {
         line("describe openai v1.models --method POST"),
         line("describe xai v1.stt"),
         line("describe xai v1.stt --method WS"),
+        line("describe xai v1.stt --method ws"),
         line("describe alibaba apiWs.v1.inference"),
+        line("describe alibaba apiWs.v1.inference --method WS"),
+        line("describe openai v1.chat.completions"),
     ];
     ORACLE.assert_same_batched("catalog configured fixtures and selection", cases);
 
@@ -862,6 +887,69 @@ fn cli_discovery_op_token_alias_and_forwarding() {
         "expected all 38 providers configured from env file vault+token"
     );
     cases.push(vault_in_env_file);
+
+    // A vault without a token in the env file does not mark credentialed providers configured.
+    let vault_only_env_file =
+        line("providers --json").file("home/.config/apicity/.env", "APICITY_OP_VAULT=Apicity\n");
+    let vault_only_out = run(Cli::Rust, &vault_only_env_file);
+    assert_eq!(vault_only_out.code, 0, "{}", vault_only_out.stderr);
+    let vault_only_parsed: Value =
+        serde_json::from_str(&vault_only_out.stdout).expect("providers JSON");
+    let vault_only_rows = vault_only_parsed["data"]
+        .as_array()
+        .expect("providers array");
+    assert_eq!(
+        vault_only_rows
+            .iter()
+            .find(|r| r["provider"] == "openai")
+            .unwrap()["configured"],
+        Value::Bool(false)
+    );
+    assert_eq!(
+        vault_only_rows
+            .iter()
+            .find(|r| r["provider"] == "binance")
+            .unwrap()["configured"],
+        Value::Bool(true)
+    );
+    cases.push(vault_only_env_file);
+
+    // Command-line --env-file and 1Password flags across commands, providers, and describe.
+    cases.push(
+        case(&[
+            "commands",
+            "--provider",
+            "xai",
+            "--env-file",
+            "{sandbox}/home/named.env",
+            "--json",
+        ])
+        .file("home/named.env", "XAI_API_KEY=xai-file-literal\n"),
+    );
+    cases.push(line("providers --op-vault Apicity --op-token env:T --json"));
+    cases.push(line(
+        "describe kie api.v1.jobs.createTask --op-vault Apicity --op-service-token env:T --json",
+    ));
+
+    // Partial S3 env file lists all envVars, reports configured=false, and leaks no value.
+    let partial_s3_env_file = line("providers --json").file(
+        "home/.config/apicity/.env",
+        "S3_ACCESS_KEY_ID=AKIA-file-sentinel\n",
+    );
+    let partial_s3_out = run(Cli::Rust, &partial_s3_env_file);
+    assert_eq!(partial_s3_out.code, 0, "{}", partial_s3_out.stderr);
+    assert!(!partial_s3_out.stdout.contains("sentinel"));
+    let partial_s3_parsed: Value =
+        serde_json::from_str(&partial_s3_out.stdout).expect("providers JSON");
+    let s3_row = partial_s3_parsed["data"]
+        .as_array()
+        .expect("providers array")
+        .iter()
+        .find(|r| r["provider"] == "s3")
+        .expect("s3 row");
+    assert_eq!(s3_row["configured"], Value::Bool(false));
+    cases.push(partial_s3_env_file);
+
     ORACLE.assert_same_batched("op token alias precedence and forwarding", cases);
 }
 
@@ -997,17 +1085,124 @@ fn cli_discovery_help_environment_matches_skill() {
             "help environment missing whole variable {var} named in SKILL.md"
         );
     }
+
+    // Also verify `help environment` names exactly the always-configured providers
+    // reported by `providers --json`, grouped under `no credential` and
+    // `optional credential`, and names no provider credential variable.
+    let providers_out = run(Cli::Rust, &line("providers --json"));
+    assert_eq!(providers_out.code, 0, "{}", providers_out.stderr);
+    let providers_json: Value =
+        serde_json::from_str(&providers_out.stdout).expect("providers JSON");
+    let rows = providers_json["data"].as_array().expect("providers array");
+    let text = &outcome.stdout;
+    let provider_words: BTreeSet<&str> = text
+        .split(|c: char| !(c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'))
+        .filter(|tok| !tok.is_empty())
+        .collect();
+    let mut always_no_cred: Vec<String> = Vec::new();
+    let mut always_opt_cred: Vec<String> = Vec::new();
+    for row in rows {
+        let name = row["provider"].as_str().expect("provider string");
+        let configured = row["configured"].as_bool().expect("configured bool");
+        let env_vars = row["envVars"].as_array().expect("envVars array");
+        assert_eq!(
+            provider_words.contains(name),
+            configured,
+            "help environment mention mismatch for provider {name} (configured={configured})"
+        );
+        if configured {
+            if env_vars.is_empty() {
+                always_no_cred.push(name.to_string());
+            } else {
+                always_opt_cred.push(name.to_string());
+            }
+        }
+        for ev in env_vars {
+            let var = ev.as_str().expect("envVar string");
+            assert!(
+                !help_vars.contains(var),
+                "help environment must not list provider credential var {var} ({name})"
+            );
+        }
+    }
+    always_no_cred.sort();
+    always_opt_cred.sort();
+    assert!(!always_no_cred.is_empty());
+    let row_of = |label: &str| -> Vec<String> {
+        let prefix = format!("  {label}");
+        let mut items: Vec<String> = text
+            .lines()
+            .find(|l| l.starts_with(&prefix))
+            .map(|l| l[prefix.len()..].trim())
+            .unwrap_or("")
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(ToString::to_string)
+            .collect();
+        items.sort();
+        items
+    };
+    assert_eq!(row_of("no credential"), always_no_cred);
+    assert_eq!(row_of("optional credential"), always_opt_cred);
+    assert!(!text.contains("no credential at all"));
+    assert!(text.contains("Any other provider is reported as configured"));
+    assert!(text.contains("That check never runs `op`."));
 }
 
 #[test]
 fn cli_discovery_aliases_and_flag_placement() {
-    let cases = vec![
-        line("openligadb --json --quiet"),
-        line("openai v1.chat.completions --help --json"),
-        line("openai v1.chat.completions --help"),
-        line("openai v1.chat.completions --help --json --quiet"),
-        line("describe kie --quiet api.v1.jobs.createTask --json"),
+    let pairs = [
+        (
+            line("openligadb --json"),
+            line("commands --provider openligadb --json"),
+            false,
+        ),
+        (
+            line("openligadb"),
+            line("commands --provider openligadb"),
+            false,
+        ),
+        (
+            line("openligadb --json --quiet"),
+            line("commands --provider openligadb --json --quiet"),
+            false,
+        ),
+        (
+            line("openai v1.chat.completions --help --json"),
+            line("describe openai v1.chat.completions --method POST --json"),
+            true,
+        ),
+        (
+            line("openai v1.chat.completions --help"),
+            line("describe openai v1.chat.completions --method POST"),
+            true,
+        ),
+        (
+            line("openai v1.chat.completions --help --json --quiet"),
+            line("describe openai v1.chat.completions --method POST --json --quiet"),
+            true,
+        ),
     ];
+    let mut cases: Vec<Case> = Vec::new();
+    for (alias, builtin, expect_other_methods_note) in &pairs {
+        let alias_out = run(Cli::Rust, alias);
+        let builtin_out = run(Cli::Rust, builtin);
+        assert_eq!(alias_out.code, 0, "{}", alias_out.stderr);
+        assert_eq!(builtin_out.code, 0, "{}", builtin_out.stderr);
+        assert_eq!(alias_out.stdout, builtin_out.stdout, "{}", alias.label());
+        if *expect_other_methods_note {
+            assert!(
+                alias_out
+                    .stderr
+                    .contains("openai v1.chat.completions also answers DELETE, GET"),
+                "expected other-methods note on stderr: {}",
+                alias_out.stderr
+            );
+        }
+        cases.push(alias.clone());
+        cases.push(builtin.clone());
+    }
+    cases.push(line("describe kie --quiet api.v1.jobs.createTask --json"));
     ORACLE.assert_same_batched("discovery aliases and flag placement", cases);
 }
 
@@ -1099,6 +1294,14 @@ fn cli_file_input_xai_filename_and_markers() {
         )
     };
     let cases = vec![
+        // Binary file read through a symlink with unknown extension (.raw -> type "").
+        anthropic(r#"{"file":{"$file":"local/upload.raw"}}"#)
+            .arg("--json")
+            .bytes_file("work/binary", &[0, 0xff, 0x80, 10, 0])
+            .arrange(|root: &Path| {
+                symlink(root.join("work/binary"), root.join("work/local/upload.raw"))
+                    .expect("symlink");
+            }),
         // Positional --skillId on versions.create.
         to_server(case(&[
             "anthropic",
@@ -1118,6 +1321,8 @@ fn cli_file_input_xai_filename_and_markers() {
         xai(r#"{"file":{"$file":"local/report.txt"},"filename":{"$file":"local/report.txt"}}"#)
             .arg("--filename")
             .arg("ok.txt"),
+        // Curl-style @path string rejected as invalid $file marker.
+        anthropic(r#"{"file":"@local/report.txt"}"#),
         // Control chars in type, empty/numeric skill path, extra $file in skill item,
         // and misplaced $file on v1.messages.
         anthropic(r#"{"file":{"$file":"local/report.txt","type":"text/plain\r\n"}}"#),
@@ -1172,14 +1377,20 @@ fn cli_file_input_protected_paths_and_symlinks() {
             data,
         ]))
         .env("ANTHROPIC_API_KEY", "op://test/no-read/value")
+        .env("APICITY_ENV_FILE", "{sandbox}/work/settings")
+        .env("APICITY_PAYGATE_SECRET_FILE", "{sandbox}/work/secret")
         .file(
             "work/local/report.txt",
             "only the upload should see these bytes",
         )
+        .file("work/settings", "private-test-value")
+        .file("work/secret", "private-test-value")
+        .file("home/.config/apicity/private", "private-test-value")
     };
 
-    let cases = vec![
-        // Missing, directory, unreadable, oversized refused before op:// resolution.
+    // All 10 blocked inputs from cli-file-input.test.ts must exit 1 before
+    // resolving credentials and must never leak `private-test-value`.
+    let ten_blocked = vec![
         with_data(r#"{"file":{"$file":"missing"}}"#),
         with_data(r#"{"file":{"$file":"local"}}"#),
         with_data(r#"{"file":{"$file":"unreadable"}}"#)
@@ -1191,10 +1402,38 @@ fn cli_file_input_protected_paths_and_symlinks() {
                 )
                 .expect("chmod");
             }),
+        with_data(r#"{"file":{"$file":"hardlink"}}"#).arrange(|root: &Path| {
+            fs::hard_link(root.join("work/secret"), root.join("work/hardlink")).expect("hard_link");
+        }),
+        with_data(r#"{"file":{"$file":"/dev/null"}}"#),
         with_data(r#"{"file":{"$file":"large"}}"#).arrange(|root: &Path| {
             let f = fs::File::create(root.join("work/large")).expect("create");
             f.set_len(512 * 1024 * 1024 + 1).expect("set_len");
         }),
+        with_data(r#"{"file":{"$file":"settings"}}"#),
+        with_data(r#"{"file":{"$file":"secret"}}"#),
+        with_data(r#"{"file":{"$file":"{sandbox}/home/.config/apicity/private"}}"#),
+        with_data(r#"{"file":{"$file":"alias_private"}}"#).arrange(|root: &Path| {
+            symlink(
+                root.join("home/.config/apicity/private"),
+                root.join("work/alias_private"),
+            )
+            .expect("symlink");
+        }),
+    ];
+    for blocked in &ten_blocked {
+        let out = run(Cli::Rust, blocked);
+        assert_eq!(out.code, 1, "{}: {}", blocked.label(), out.stderr);
+        assert!(
+            !out.stderr.contains("private-test-value"),
+            "{} leaked private-test-value: {}",
+            blocked.label(),
+            out.stderr
+        );
+    }
+
+    let mut cases = ten_blocked;
+    cases.extend(vec![
         // Capture dir set inside the selected --env-file is protected.
         base()
             .file("work/settings", "APICITY_HAR_DIR={sandbox}/work/local\n")
@@ -1231,7 +1470,7 @@ fn cli_file_input_protected_paths_and_symlinks() {
             .arrange(|root: &Path| {
                 symlink(root.join("work/local"), root.join("work/alias")).expect("symlink");
             }),
-    ];
+    ]);
     ORACLE.assert_same_calls("file input protected paths and symlinks", answered(cases));
 }
 
@@ -1302,7 +1541,44 @@ fn cli_file_input_paygate_hash_and_har_capture() {
         .file("work/local/report.txt", bytes)
         .file("work/local/notes.txt", "second"),
     ];
-    ORACLE.assert_same_calls("file input paygate hash and HAR capture", answered(cases));
+    ORACLE.assert_same_calls(
+        "file input paygate hash and HAR capture",
+        answered(cases.clone()),
+    );
+
+    // Directly verify on the Rust CLI that local/report.txt and report.txt
+    // produce one identical requestHash, changed.txt differs, and the written
+    // HAR omits file bytes and local paths.
+    let refusal_hash = |c: &Case| -> String {
+        let sandbox = Sandbox::new();
+        let out = run_in(Cli::Rust, c, &sandbox);
+        assert_eq!(out.code, 4, "{}", out.stderr);
+        let json_line = out
+            .stderr
+            .lines()
+            .rfind(|l| l.trim_start().starts_with('{'))
+            .expect("JSON error envelope");
+        let env: Value = serde_json::from_str(json_line).expect("parse JSON envelope");
+        let har_path = env["meta"]["har"].as_str().expect("meta.har");
+        let real_har = if let Some(rel) = har_path.strip_prefix("<SANDBOX>/") {
+            sandbox.work().parent().expect("sandbox root").join(rel)
+        } else {
+            std::path::PathBuf::from(har_path)
+        };
+        let har_text = fs::read_to_string(&real_har).expect("HAR readable");
+        assert!(!har_text.contains(bytes));
+        assert!(!har_text.contains("local/report.txt"));
+        assert!(!out.stderr.contains(bytes));
+        env["meta"]["requestHash"]
+            .as_str()
+            .expect("requestHash")
+            .to_string()
+    };
+    let h_nested = refusal_hash(&cases[0]);
+    let h_root = refusal_hash(&cases[1]);
+    let h_changed = refusal_hash(&cases[2]);
+    assert_eq!(h_nested, h_root);
+    assert_ne!(h_nested, h_changed);
 }
 
 // ---------------------------------------------------------------------------
@@ -1368,6 +1644,7 @@ fn cli_grammar_websocket_refusal_and_sibling_post() {
         line("describe alibaba apiWs.v1.realtime --json"),
         line("describe alibaba apiWs.v1.live --json"),
         line("describe fal microsoft.maiTranscribe2Streaming.realtime --json"),
+        line("describe xai v1.stt --json"),
         line("describe xai v1.stt --method POST --json"),
         line("describe xai v1.stt --method WS --json"),
     ];
@@ -2046,6 +2323,7 @@ fn media_file(name: &str) -> Answer {
         "page" => {
             Answer::new(200, "text/html; charset=utf-8", b"<!DOCTYPE html><html>").pace(Pace::Open)
         }
+        other if other.starts_with("mask-") => Answer::new(200, "image/png", other.as_bytes()),
         _ => Answer::new(404, "text/plain", b"not found"),
     }
 }
@@ -2209,6 +2487,21 @@ fn cli_output_downloads_inline_media() {
         veo_fetch(
             r#"{"name":"op-1","done":true,"response":{"videos":[{"gcsUri":"gs://bucket/dir/clip.mp4","mimeType":"video/mp4"}]}}"#,
         ),
+        // OpenAI Images b64_json: two images under one output_format ("webp") save -1.webp and -2.webp.
+        Call::new(
+            to_server(case(&[
+                "openai",
+                "v1.images.generations",
+                "--data",
+                r#"{"model":"m","prompt":"p"}"#,
+                "--output-dir",
+                "out",
+            ]))
+            .env("OPENAI_API_KEY", FAKE),
+            Answer::json(&format!(
+                r#"{{"created":1,"output_format":"webp","data":[{{"b64_json":"{B64_A}"}},{{"b64_json":"{B64_B}"}}]}}"#
+            )),
+        ),
         // Nunchux v1.videos.generations b64_json saves as .mp4; null left alone.
         Call::new(
             to_server(case(&[
@@ -2363,6 +2656,18 @@ fn cli_output_downloads_inline_media() {
 #[test]
 fn cli_output_downloads_lists_and_result_json() {
     let calls = vec![
+        // Three distinct .png URLs in one result save three distinct -1/-2/-3.png files.
+        wavespeed_media(
+            r#"{"items":[{"url":"{server}/media/one.png"},{"url":"{server}/media/two.png"},{"url":"{server}/media/three.png"}]}"#,
+        ),
+        // resultUrls list saves every link in order as -1.png, -2.png.
+        wavespeed_media(
+            r#"{"data":{"resultUrls":["{server}/media/one.png","{server}/media/two.png"]}}"#,
+        ),
+        // Mixed outputs list keeps place of a web page, non-URL string, 404 error, and media file.
+        wavespeed_media(
+            r#"{"outputs":["{server}/media/page","a caption","{server}/media/gone","{server}/media/clip"]}"#,
+        ),
         // All-page / empty / malformed / non-string list items come back as sent.
         wavespeed_media(
             r#"{"page":{"outputs":["{server}/media/page"]},"json":{"resultJson":"{\"resultUrls\":[\"{server}/media/page\"]}"},"waiting":{"outputs":[],"resultJson":""},"broken":{"resultJson":"{\"resultUrls\":[\"{server}/media/one.png\""},"objects":{"outputs":[{"type":"text","text":"hello"}]}}"#,
@@ -2385,38 +2690,78 @@ fn cli_output_downloads_lists_and_result_json() {
 
 #[test]
 fn cli_output_downloads_finished_tasks() {
-    let kie_record = |body: &str| {
+    let kie_record = |task_id: &str, body: String| {
         Call::with(
             to_server(case(&[
                 "kie",
                 "api.v1.jobs.recordInfo",
                 "--taskId",
-                "task-1",
+                task_id,
                 "--output-dir",
                 "out",
                 "--json",
                 "--quiet",
             ]))
             .env("KIE_API_KEY", FAKE),
-            with_media(Answer::json(body), media_file),
+            with_media(Answer::json(&body), media_file),
         )
     };
+    let mask_segments = |count: usize, with_response: bool, task_id: &str| -> String {
+        let segs: Vec<String> = (1..=count)
+            .map(|i| format!(r#"{{"maskUrl":"{{server}}/media/mask-{i:02}.png"}}"#))
+            .collect();
+        let inner = format!(r#"{{"resultObject":{{"segments":[{}]}}}}"#, segs.join(","));
+        let inner_escaped = inner.replace('\\', r#"\\"#).replace('"', r#"\""#);
+        if with_response {
+            format!(
+                r#"{{"code":200,"msg":"success","data":{{"taskId":"{task_id}","state":"success","resultJson":"{inner_escaped}","response":{inner}}}}}"#
+            )
+        } else {
+            format!(
+                r#"{{"code":200,"msg":"success","data":{{"taskId":"{task_id}","state":"success","resultJson":"{inner_escaped}"}}}}"#
+            )
+        }
+    };
     let calls = vec![
-        // KIE resultUrls + resultJson + layers_data.url deduplicated to one download each.
+        // 1. KIE resultUrls + resultJson + layers_data.url deduplicated to 2 downloads (seedream-5-5).
         kie_record(
-            r#"{"code":200,"msg":"success","data":{"taskId":"task-1","state":"success","resultJson":"{\"resultUrls\":[\"{server}/media/one.png\",\"{server}/media/two.png\"]}","response":{"resultUrls":["{server}/media/one.png","{server}/media/two.png"],"resultObject":{"layers_data":[{"url":"{server}/media/one.png"},{"url":"{server}/media/two.png"}]}}}}"#,
+            "ddd95074ec8264624aace805c1435993",
+            r#"{"code":200,"msg":"success","data":{"taskId":"ddd95074ec8264624aace805c1435993","state":"success","resultJson":"{\"resultUrls\":[\"{server}/media/one.png\",\"{server}/media/two.png\"]}","response":{"resultUrls":["{server}/media/one.png","{server}/media/two.png"],"resultObject":{"layers_data":[{"url":"{server}/media/one.png"},{"url":"{server}/media/two.png"}]}}}}"#.to_string(),
         ),
-        // KIE maskUrl in both resultJson and response.resultObject.segments.
+        // 2. KIE maskUrl in both resultJson and response.resultObject.segments (segment-edit, 10 masks).
         kie_record(
-            r#"{"code":200,"msg":"success","data":{"taskId":"task-1","state":"success","resultJson":"{\"resultObject\":{\"segments\":[{\"maskUrl\":\"{server}/media/one.png\"},{\"maskUrl\":\"{server}/media/two.png\"}]}}","response":{"resultObject":{"segments":[{"maskUrl":"{server}/media/one.png"},{"maskUrl":"{server}/media/two.png"}]}}}}"#,
+            "307f3813e6f11f5c709c2880945d8bdd",
+            mask_segments(10, true, "307f3813e6f11f5c709c2880945d8bdd"),
         ),
-        // KIE maskUrl carried only inside resultJson (lifecycle recording shape).
+        // 3. KIE maskUrl in both resultJson and response.resultObject.segments (segment-map, 36 masks).
         kie_record(
-            r#"{"code":200,"msg":"success","data":{"taskId":"task-1","state":"success","resultJson":"{\"resultObject\":{\"segments\":[{\"maskUrl\":\"{server}/media/one.png\"},{\"maskUrl\":\"{server}/media/two.png\"},{\"maskUrl\":\"{server}/media/three.png\"}]}}"}}"#,
+            "a2714c68328b3780918a2592ed4f42c0",
+            mask_segments(36, true, "a2714c68328b3780918a2592ed4f42c0"),
         ),
-        // WaveSpeed outputs saved in order.
-        wavespeed_media(
-            r#"{"code":200,"data":{"id":"abc","status":"completed","outputs":["{server}/media/one.png","{server}/media/two.png","{server}/media/three.png","{server}/media/preview.png"]}}"#,
+        // 4. KIE maskUrl carried only inside resultJson (lifecycle, 9 masks).
+        kie_record(
+            "6251dd4cb45cc605f964799d9aa15c33",
+            mask_segments(9, false, "6251dd4cb45cc605f964799d9aa15c33"),
+        ),
+        // 5. WaveSpeed outputs saved in order (4 outputs).
+        Call::with(
+            to_server(case(&[
+                "wavespeed",
+                "api.v3.predictions.result",
+                "--id",
+                "eb33365bcd1e491f894233474dd5c78e",
+                "--output-dir",
+                "out",
+                "--json",
+                "--quiet",
+            ]))
+            .env("WAVESPEED_API_KEY", FAKE),
+            with_media(
+                Answer::json(
+                    r#"{"code":200,"data":{"id":"eb33365bcd1e491f894233474dd5c78e","status":"completed","outputs":["{server}/media/one.png","{server}/media/two.png","{server}/media/three.png","{server}/media/preview.png"]}}"#,
+                ),
+                media_file,
+            ),
         ),
     ];
     ORACLE.assert_same_calls("finished KIE and WaveSpeed task downloads", calls);
@@ -2429,11 +2774,17 @@ fn cli_output_downloads_finished_tasks() {
 #[test]
 fn cli_flow2api_base_url_and_hints() {
     let mut calls = answered(vec![
-        // FLOW2API_BASE_URL alone does not mark flow2api configured.
+        // FLOW2API_BASE_URL is a setting, not a credential: FLOW2API_BASE_URL alone
+        // does not configure flow2api, whereas FLOW2API_API_KEY alone does.
         line("providers --json").env("FLOW2API_BASE_URL", "http://flow2api.example.test:8000"),
+        line("providers --json").env("FLOW2API_API_KEY", FAKE),
         case(&["flow2api", "v1.models", "--method", "GET"])
             .env("FLOW2API_API_KEY", "")
             .env("FLOW2API_BASE_URL", "http://flow2api.example.test:8000"),
+        // FLOW2API_BASE_URL from the process environment is passed to the factory.
+        case(&["flow2api", "v1.models", "--method", "GET"])
+            .env("FLOW2API_API_KEY", FAKE)
+            .env("FLOW2API_BASE_URL", "{server}"),
         // --base-url wins over FLOW2API_BASE_URL.
         to_server(case(&["flow2api", "v1.models", "--method", "GET"]))
             .env("FLOW2API_API_KEY", FAKE)

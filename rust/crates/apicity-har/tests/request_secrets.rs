@@ -6,22 +6,18 @@
 //! hold `***` or nothing. Both tables are `har_secrets`'s, which the har
 //! vectors hold against `scripts/lib/har-secrets.mjs`. A finding names the
 //! file and the header or parameter, and leaves the stored value out.
-//!
-//! `APICITY_SECRETS_CORPUS`, when set, is a scratch tree outside the
-//! repository. The committed tree is still checked. The scratch tree is then
-//! reported and the test fails, so a planted value can be proved without
-//! committing one.
 
 mod common;
 
-use std::path::Path;
+use std::fs;
+use std::path::{Path, PathBuf};
 
 use apicity_har::har_secrets::{
     find_live_signed_url_params, find_unredacted_request_secrets,
-    persisted_request_header_placeholder,
+    persisted_request_header_placeholder, UnredactedRequestSecret, SIGNED_URL_QUERY_PARAMS,
 };
 use apicity_har::js::json::{self, parse as parse_json};
-use common::{files_under, repo_root};
+use common::repo_root;
 use serde_json::Value;
 
 /// Extensions the Vitest guard reads. Matched on the file name, case-sensitive.
@@ -53,13 +49,24 @@ struct Scan {
     guarded_headers: usize,
 }
 
-fn is_text_file(path: &Path) -> bool {
-    let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
-        return false;
-    };
-    TEXT_EXTENSIONS
-        .iter()
-        .any(|extension| name.ends_with(extension))
+// Unlike common::files_under, fail if even a nested directory cannot be read.
+fn text_files(dir: &Path, files: &mut Vec<PathBuf>) {
+    let entries = fs::read_dir(dir).unwrap_or_else(|error| panic!("{}: {error}", dir.display()));
+    for entry in entries {
+        let entry = entry.unwrap_or_else(|error| panic!("{}: {error}", dir.display()));
+        if entry.file_type().unwrap().is_dir() {
+            text_files(&entry.path(), files);
+        } else {
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            if TEXT_EXTENSIONS
+                .iter()
+                .any(|extension| name.ends_with(extension))
+            {
+                files.push(entry.path());
+            }
+        }
+    }
 }
 
 fn relative(root: &Path, path: &Path) -> String {
@@ -70,7 +77,7 @@ fn relative(root: &Path, path: &Path) -> String {
 }
 
 fn read_text(path: &Path) -> String {
-    match std::fs::read(path) {
+    match fs::read(path) {
         Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
         Err(error) => panic!("{}: {error}", path.display()),
     }
@@ -124,10 +131,6 @@ fn signed_url_leaks(root: &Path, path: &Path, document: &Value, leaks: &mut Vec<
     }
 }
 
-fn document_of(text: &str) -> Value {
-    parse_json(text).unwrap_or_else(|_| Value::String(text.to_string()))
-}
-
 /// One read of each text file. A recording HAR is parsed once and checked for
 /// both rules; every other text file is checked for signed-URL parameters.
 fn scan_corpus(root: &Path) -> Scan {
@@ -135,37 +138,30 @@ fn scan_corpus(root: &Path) -> Scan {
     let mut recording_hars = 0;
     let mut har_files = 0;
     let mut guarded_headers = 0;
-    let mut seen = std::collections::BTreeSet::new();
 
-    let recordings = root.join("tests/recordings");
-    for path in files_under(&recordings) {
-        if path.extension().and_then(|ext| ext.to_str()) != Some("har") {
-            continue;
-        }
-        recording_hars += 1;
-        let text = read_text(&path);
-        let har = parse_json(&text).unwrap_or_else(|error| {
-            panic!("{}: recording is not JSON ({error})", relative(root, &path))
-        });
-        header_leaks(root, &path, &har, &mut leaks);
-        guarded_headers += count_guarded_headers(&har);
-        if is_text_file(&path) {
-            har_files += 1;
-            signed_url_leaks(root, &path, &har, &mut leaks);
-            seen.insert(path);
-        }
-    }
-
-    for dir in TEXT_DIRS {
-        for path in files_under(&root.join(dir)) {
-            if !is_text_file(&path) || !seen.insert(path.clone()) {
-                continue;
-            }
-            if path.extension().and_then(|ext| ext.to_str()) == Some("har") {
-                har_files += 1;
-            }
+    for &dir in TEXT_DIRS {
+        let mut files = Vec::new();
+        text_files(&root.join(dir), &mut files);
+        assert!(
+            !files.is_empty(),
+            "the walk reached no text file under {dir}"
+        );
+        files.sort();
+        for path in files {
+            let is_har = path.to_string_lossy().ends_with(".har");
+            har_files += usize::from(is_har);
             let text = read_text(&path);
-            signed_url_leaks(root, &path, &document_of(&text), &mut leaks);
+            let document = if dir == "tests/recordings" && is_har {
+                recording_hars += 1;
+                let har = parse_json(&text)
+                    .unwrap_or_else(|_| panic!("{}: recording is not JSON", relative(root, &path)));
+                header_leaks(root, &path, &har, &mut leaks);
+                guarded_headers += count_guarded_headers(&har);
+                har
+            } else {
+                parse_json(&text).unwrap_or_else(|_| Value::String(text))
+            };
+            signed_url_leaks(root, &path, &document, &mut leaks);
         }
     }
 
@@ -212,18 +208,87 @@ fn committed_files_hold_no_live_request_secret() {
         Some("Bearer ***")
     );
 
-    let root = repo_root();
-    assert_committed_corpus(&scan_corpus(&root));
+    assert_committed_corpus(&scan_corpus(&repo_root()));
+}
 
-    // Proof hook. Unset on every committed run. A scratch tree lives outside
-    // the repository; this panic is the failing output the proof records.
-    if let Some(scratch) = std::env::var_os("APICITY_SECRETS_CORPUS") {
-        let planted = scan_corpus(Path::new(&scratch));
-        let report = if planted.leaks.is_empty() {
-            "scratch corpus held no live secret".to_string()
-        } else {
-            planted.leaks.join("\n")
-        };
-        panic!("scratch corpus:\n{report}");
+#[test]
+fn reports_only_planted_secrets_without_their_values() {
+    let root = Path::new(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("request-secrets-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    for dir in TEXT_DIRS {
+        fs::create_dir_all(root.join(dir)).unwrap();
     }
+
+    let har = serde_json::json!({"log": {"entries": [
+        {"request": {"headers": [{"name": "authorization", "value": "Bearer ***"}]}},
+        {"request": {"headers": [
+            {"name": "content-type", "value": "application/json"},
+            {"name": "authorization", "value": "Bearer planted-not-a-key"}
+        ]}}
+    ]}});
+    fs::write(root.join("tests/recordings/example.har"), har.to_string()).unwrap();
+
+    // Exercise one parameter from each storage family in both text and JSON.
+    let params = [
+        "X-Amz-Signature",
+        "OSSAccessKeyId",
+        "x-oss-security-token",
+        "X-Tos-Credential",
+        "X-Goog-Signature",
+    ];
+    for (family, names) in SIGNED_URL_QUERY_PARAMS {
+        assert!(
+            params
+                .iter()
+                .any(|param| names.iter().any(|name| name.eq_ignore_ascii_case(param))),
+            "missing a control for {family}"
+        );
+    }
+    let query = params
+        .map(|name| format!("{name}=planted-not-a-signature"))
+        .join("&");
+    let url = format!("https://bucket.example/b?{query}");
+    fs::write(
+        root.join("tests/failures/example.txt"),
+        format!("failed to fetch {url}\n"),
+    )
+    .unwrap();
+    let fixture = serde_json::json!({
+        "url": "https://bucket.example/a?X-Amz-Signature=***&X-Goog-Signature=",
+        "queryString": [{"name": "x-oss-security-token", "value": "***"}],
+        "nested": {"url": url}
+    });
+    fs::write(
+        root.join("tests/fixtures/example.json"),
+        fixture.to_string(),
+    )
+    .unwrap();
+
+    let scan = scan_corpus(&root);
+    fs::remove_dir_all(root).unwrap();
+    assert_eq!(
+        find_unredacted_request_secrets(&har),
+        [UnredactedRequestSecret {
+            entry_index: 1,
+            header_index: 1,
+            name: "authorization".to_string(),
+            placeholder: "Bearer ***",
+        }]
+    );
+    let mut expected = vec![
+        r#"tests/recordings/example.har: entry 1 request header authorization is not "Bearer ***""#
+            .to_string(),
+    ];
+    for location in [
+        "tests/failures/example.txt: $",
+        "tests/fixtures/example.json: $.nested.url",
+    ] {
+        expected.extend(params.map(|name| format!("{location} holds a value for {name}")));
+    }
+    assert!(scan
+        .leaks
+        .iter()
+        .all(|finding| !finding.contains("planted-")));
+    assert_eq!(scan.leaks, expected);
 }

@@ -26,4 +26,5 @@ mod oracle_batch;
 mod paygate;
 mod stdout;
 mod uploads;
+mod vitest_credentials;
 mod windows;

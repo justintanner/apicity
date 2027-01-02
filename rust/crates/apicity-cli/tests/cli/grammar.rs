@@ -3,7 +3,7 @@
 //! two parsers are compared where no hand-written case looks.
 //!
 //! No call can get through: there is no server, and both CLIs run in the
-//! network jail.
+//! network jail. `--verbose` shows the address each one was made to.
 
 #![cfg(unix)]
 
@@ -333,6 +333,8 @@ fn calls_with_random_words_answer_the_same() {
         if !dice.one_in(6) {
             args.push(format!("--method={method}"));
         }
+        // First, where no other flag can take it for its value.
+        args.push("--verbose".to_string());
         args.extend(call_words(&mut dice, endpoint));
         let (piped, filed) = (dice.pick(&BODIES), dice.pick(&BODIES));
         if is_known(dot_path, &args, [piped, filed]) {

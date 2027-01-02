@@ -219,502 +219,502 @@ export interface WaveSpeedOptions extends ClientOptions {
 }
 
 /** The request of `POST api.v3.aceMusic.aceMusicV1`. */
-export type ApiV3AceMusicAceMusicV1Request = zod.WaveSpeedAceMusicAceMusicV1Request;
+export type ApiV3AceMusicAceMusicV1Request = zod.SchemaTypes<typeof zod.WaveSpeedAceMusicAceMusicV1RequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0.textToVideo`. */
-export type ApiV3AlibabaWan3p0TextToVideoRequest = zod.WaveSpeedAlibabaWan3p0TextToVideoRequest;
+export type ApiV3AlibabaWan3p0TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0Prime.textToVideo`. */
-export type ApiV3AlibabaWan3p0PrimeTextToVideoRequest = zod.WaveSpeedAlibabaWan3p0PrimeTextToVideoRequest;
+export type ApiV3AlibabaWan3p0PrimeTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0PrimeTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.heygen.video1p0.imageToVideo`. */
-export type ApiV3HeygenVideo1p0ImageToVideoRequest = zod.WaveSpeedHeygenVideo1p0ImageToVideoRequest;
+export type ApiV3HeygenVideo1p0ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.heygen.video1p0.textToVideo`. */
-export type ApiV3HeygenVideo1p0TextToVideoRequest = zod.WaveSpeedHeygenVideo1p0TextToVideoRequest;
+export type ApiV3HeygenVideo1p0TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedHeygenVideo1p0TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3.textToVideo`. */
-export type ApiV3MinimaxH3TextToVideoRequest = zod.WaveSpeedMinimaxH3TextToVideoRequest;
+export type ApiV3MinimaxH3TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3Highspeed.textToVideo`. */
-export type ApiV3MinimaxH3HighspeedTextToVideoRequest = zod.WaveSpeedMinimaxH3HighspeedTextToVideoRequest;
+export type ApiV3MinimaxH3HighspeedTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3HighspeedTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3Lite.textToVideo`. */
-export type ApiV3MinimaxH3LiteTextToVideoRequest = zod.WaveSpeedMinimaxH3LiteTextToVideoRequest;
+export type ApiV3MinimaxH3LiteTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3LiteTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5.textToVideo`. */
-export type ApiV3BytedanceSeedance2p5TextToVideoRequest = zod.WaveSpeedBytedanceSeedance2p5TextToVideoRequest;
+export type ApiV3BytedanceSeedance2p5TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3.textToVideo`. */
-export type ApiV3BlackForestLabsFlux3TextToVideoRequest = zod.WaveSpeedBlackForestLabsFlux3TextToVideoRequest;
+export type ApiV3BlackForestLabsFlux3TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p0.textToVideo`. */
-export type ApiV3BytedanceSeedance2p0TextToVideoRequest = zod.WaveSpeedBytedanceSeedance2p0TextToVideoRequest;
+export type ApiV3BytedanceSeedance2p0TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.geminiOmni1p1Flash.textToVideo`. */
-export type ApiV3GoogleGeminiOmni1p1FlashTextToVideoRequest = zod.WaveSpeedGoogleGeminiOmni1p1FlashTextToVideoRequest;
+export type ApiV3GoogleGeminiOmni1p1FlashTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3.imageToVideo`. */
-export type ApiV3MinimaxH3ImageToVideoRequest = zod.WaveSpeedMinimaxH3ImageToVideoRequest;
+export type ApiV3MinimaxH3ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3Highspeed.imageToVideo`. */
-export type ApiV3MinimaxH3HighspeedImageToVideoRequest = zod.WaveSpeedMinimaxH3HighspeedImageToVideoRequest;
+export type ApiV3MinimaxH3HighspeedImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3Lite.imageToVideo`. */
-export type ApiV3MinimaxH3LiteImageToVideoRequest = zod.WaveSpeedMinimaxH3LiteImageToVideoRequest;
+export type ApiV3MinimaxH3LiteImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3LiteImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5.imageToVideo`. */
-export type ApiV3BytedanceSeedance2p5ImageToVideoRequest = zod.WaveSpeedBytedanceSeedance2p5ImageToVideoRequest;
+export type ApiV3BytedanceSeedance2p5ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.geminiOmni1p1Flash.imageToVideo`. */
-export type ApiV3GoogleGeminiOmni1p1FlashImageToVideoRequest = zod.WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest;
+export type ApiV3GoogleGeminiOmni1p1FlashImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0.imageToVideo`. */
-export type ApiV3AlibabaWan3p0ImageToVideoRequest = zod.WaveSpeedAlibabaWan3p0ImageToVideoRequest;
+export type ApiV3AlibabaWan3p0ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0.imageToVideoSpicy`. */
-export type ApiV3AlibabaWan3p0ImageToVideoSpicyRequest = zod.WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequest;
+export type ApiV3AlibabaWan3p0ImageToVideoSpicyRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0Prime.imageToVideo`. */
-export type ApiV3AlibabaWan3p0PrimeImageToVideoRequest = zod.WaveSpeedAlibabaWan3p0PrimeImageToVideoRequest;
+export type ApiV3AlibabaWan3p0PrimeImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0Prime.imageToVideoSpicy`. */
-export type ApiV3AlibabaWan3p0PrimeImageToVideoSpicyRequest = zod.WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequest;
+export type ApiV3AlibabaWan3p0PrimeImageToVideoSpicyRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p0.imageToVideo`. */
-export type ApiV3BytedanceSeedance2p0ImageToVideoRequest = zod.WaveSpeedBytedanceSeedance2p0ImageToVideoRequest;
+export type ApiV3BytedanceSeedance2p0ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3.imageToVideo`. */
-export type ApiV3BlackForestLabsFlux3ImageToVideoRequest = zod.WaveSpeedBlackForestLabsFlux3ImageToVideoRequest;
+export type ApiV3BlackForestLabsFlux3ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3p1Image.textToImage`. */
-export type ApiV3BlackForestLabsFlux3p1ImageTextToImageRequest = zod.WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequest;
+export type ApiV3BlackForestLabsFlux3p1ImageTextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3p1Image.edit`. */
-export type ApiV3BlackForestLabsFlux3p1ImageEditRequest = zod.WaveSpeedBlackForestLabsFlux3p1ImageEditRequest;
+export type ApiV3BlackForestLabsFlux3p1ImageEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3p1Video.imageToVideo`. */
-export type ApiV3BlackForestLabsFlux3p1VideoImageToVideoRequest = zod.WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequest;
+export type ApiV3BlackForestLabsFlux3p1VideoImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3p1Video.referenceToVideo`. */
-export type ApiV3BlackForestLabsFlux3p1VideoReferenceToVideoRequest = zod.WaveSpeedBlackForestLabsFlux3p1VideoReferenceToVideoRequest;
+export type ApiV3BlackForestLabsFlux3p1VideoReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3p1Video.textToVideo`. */
-export type ApiV3BlackForestLabsFlux3p1VideoTextToVideoRequest = zod.WaveSpeedBlackForestLabsFlux3p1VideoTextToVideoRequest;
+export type ApiV3BlackForestLabsFlux3p1VideoTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.blackForestLabs.flux3p1Video.videoEdit`. */
-export type ApiV3BlackForestLabsFlux3p1VideoVideoEditRequest = zod.WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequest;
+export type ApiV3BlackForestLabsFlux3p1VideoVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.xAi.grokImagineVideoV1p5.imageToVideo`. */
-export type ApiV3XAiGrokImagineVideoV1p5ImageToVideoRequest = zod.WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequest;
+export type ApiV3XAiGrokImagineVideoV1p5ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happyhorse1p1.imageToVideo`. */
-export type ApiV3AlibabaHappyhorse1p1ImageToVideoRequest = zod.WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequest;
+export type ApiV3AlibabaHappyhorse1p1ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.imageToVideo`. */
-export type ApiV3AlibabaHappywanImageToVideoRequest = zod.WaveSpeedAlibabaHappywanImageToVideoRequest;
+export type ApiV3AlibabaHappywanImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.imageToVideoSpicy`. */
-export type ApiV3AlibabaHappywanImageToVideoSpicyRequest = zod.WaveSpeedAlibabaHappywanImageToVideoSpicyRequest;
+export type ApiV3AlibabaHappywanImageToVideoSpicyRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.imageToVideo`. */
-export type ApiV3AlibabaHappywanPrimeImageToVideoRequest = zod.WaveSpeedAlibabaHappywanPrimeImageToVideoRequest;
+export type ApiV3AlibabaHappywanPrimeImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.imageToVideoSpicy`. */
-export type ApiV3AlibabaHappywanPrimeImageToVideoSpicyRequest = zod.WaveSpeedAlibabaHappywanPrimeImageToVideoSpicyRequest;
+export type ApiV3AlibabaHappywanPrimeImageToVideoSpicyRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeImageToVideoSpicyRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.videoEdit`. */
-export type ApiV3AlibabaHappywanVideoEditRequest = zod.WaveSpeedAlibabaHappywanVideoEditRequest;
+export type ApiV3AlibabaHappywanVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.videoEdit`. */
-export type ApiV3AlibabaHappywanPrimeVideoEditRequest = zod.WaveSpeedAlibabaHappywanPrimeVideoEditRequest;
+export type ApiV3AlibabaHappywanPrimeVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.textToVideo`. */
-export type ApiV3AlibabaHappywanTextToVideoRequest = zod.WaveSpeedAlibabaHappywanTextToVideoRequest;
+export type ApiV3AlibabaHappywanTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.textToVideo`. */
-export type ApiV3AlibabaHappywanPrimeTextToVideoRequest = zod.WaveSpeedAlibabaHappywanPrimeTextToVideoRequest;
+export type ApiV3AlibabaHappywanPrimeTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.referenceToVideo`. */
-export type ApiV3AlibabaHappywanReferenceToVideoRequest = zod.WaveSpeedAlibabaHappywanReferenceToVideoRequest;
+export type ApiV3AlibabaHappywanReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.referenceToVideo`. */
-export type ApiV3AlibabaHappywanPrimeReferenceToVideoRequest = zod.WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequest;
+export type ApiV3AlibabaHappywanPrimeReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.videoExtend`. */
-export type ApiV3AlibabaHappywanVideoExtendRequest = zod.WaveSpeedAlibabaHappywanVideoExtendRequest;
+export type ApiV3AlibabaHappywanVideoExtendRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanVideoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.videoExtend`. */
-export type ApiV3AlibabaHappywanPrimeVideoExtendRequest = zod.WaveSpeedAlibabaHappywanPrimeVideoExtendRequest;
+export type ApiV3AlibabaHappywanPrimeVideoExtendRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.motionControl`. */
-export type ApiV3AlibabaHappywanMotionControlRequest = zod.WaveSpeedAlibabaHappywanMotionControlRequest;
+export type ApiV3AlibabaHappywanMotionControlRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanMotionControlRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.motionControl`. */
-export type ApiV3AlibabaHappywanPrimeMotionControlRequest = zod.WaveSpeedAlibabaHappywanPrimeMotionControlRequest;
+export type ApiV3AlibabaHappywanPrimeMotionControlRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeMotionControlRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywan.talkingAvatar`. */
-export type ApiV3AlibabaHappywanTalkingAvatarRequest = zod.WaveSpeedAlibabaHappywanTalkingAvatarRequest;
+export type ApiV3AlibabaHappywanTalkingAvatarRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happywanPrime.talkingAvatar`. */
-export type ApiV3AlibabaHappywanPrimeTalkingAvatarRequest = zod.WaveSpeedAlibabaHappywanPrimeTalkingAvatarRequest;
+export type ApiV3AlibabaHappywanPrimeTalkingAvatarRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappywanPrimeTalkingAvatarRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0.videoEdit`. */
-export type ApiV3AlibabaWan3p0VideoEditRequest = zod.WaveSpeedAlibabaWan3p0VideoEditRequest;
+export type ApiV3AlibabaWan3p0VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0Prime.videoEdit`. */
-export type ApiV3AlibabaWan3p0PrimeVideoEditRequest = zod.WaveSpeedAlibabaWan3p0PrimeVideoEditRequest;
+export type ApiV3AlibabaWan3p0PrimeVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0.videoExtend`. */
-export type ApiV3AlibabaWan3p0VideoExtendRequest = zod.WaveSpeedAlibabaWan3p0VideoExtendRequest;
+export type ApiV3AlibabaWan3p0VideoExtendRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0VideoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0Prime.videoExtend`. */
-export type ApiV3AlibabaWan3p0PrimeVideoExtendRequest = zod.WaveSpeedAlibabaWan3p0PrimeVideoExtendRequest;
+export type ApiV3AlibabaWan3p0PrimeVideoExtendRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0.referenceToVideo`. */
-export type ApiV3AlibabaWan3p0ReferenceToVideoRequest = zod.WaveSpeedAlibabaWan3p0ReferenceToVideoRequest;
+export type ApiV3AlibabaWan3p0ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan3p0Prime.referenceToVideo`. */
-export type ApiV3AlibabaWan3p0PrimeReferenceToVideoRequest = zod.WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequest;
+export type ApiV3AlibabaWan3p0PrimeReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5.videoEdit`. */
-export type ApiV3BytedanceSeedance2p5VideoEditRequest = zod.WaveSpeedBytedanceSeedance2p5VideoEditRequest;
+export type ApiV3BytedanceSeedance2p5VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.heygen.video1p0.referenceToVideo`. */
-export type ApiV3HeygenVideo1p0ReferenceToVideoRequest = zod.WaveSpeedHeygenVideo1p0ReferenceToVideoRequest;
+export type ApiV3HeygenVideo1p0ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.geminiOmni1p1Flash.videoEdit`. */
-export type ApiV3GoogleGeminiOmni1p1FlashVideoEditRequest = zod.WaveSpeedGoogleGeminiOmni1p1FlashVideoEditRequest;
+export type ApiV3GoogleGeminiOmni1p1FlashVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3.referenceToVideo`. */
-export type ApiV3MinimaxH3ReferenceToVideoRequest = zod.WaveSpeedMinimaxH3ReferenceToVideoRequest;
+export type ApiV3MinimaxH3ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3Highspeed.referenceToVideo`. */
-export type ApiV3MinimaxH3HighspeedReferenceToVideoRequest = zod.WaveSpeedMinimaxH3HighspeedReferenceToVideoRequest;
+export type ApiV3MinimaxH3HighspeedReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3HighspeedReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.minimax.h3Lite.referenceToVideo`. */
-export type ApiV3MinimaxH3LiteReferenceToVideoRequest = zod.WaveSpeedMinimaxH3LiteReferenceToVideoRequest;
+export type ApiV3MinimaxH3LiteReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMinimaxH3LiteReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.wavespeedAi.minimaxH3.videoEdit`. */
-export type ApiV3WavespeedAiMinimaxH3VideoEditRequest = zod.WaveSpeedWavespeedAiMinimaxH3VideoEditRequest;
+export type ApiV3WavespeedAiMinimaxH3VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.wavespeedAi.minimaxH3.imageToVideo`. */
-export type ApiV3WavespeedAiMinimaxH3ImageToVideoRequest = zod.WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequest;
+export type ApiV3WavespeedAiMinimaxH3ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.wavespeedAi.minimaxH3.textToVideo`. */
-export type ApiV3WavespeedAiMinimaxH3TextToVideoRequest = zod.WaveSpeedWavespeedAiMinimaxH3TextToVideoRequest;
+export type ApiV3WavespeedAiMinimaxH3TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.wavespeedAi.minimaxH3.referenceToVideo`. */
-export type ApiV3WavespeedAiMinimaxH3ReferenceToVideoRequest = zod.WaveSpeedWavespeedAiMinimaxH3ReferenceToVideoRequest;
+export type ApiV3WavespeedAiMinimaxH3ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedWavespeedAiMinimaxH3ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.wavespeedAi.minimaxH3Singularity.imageToVideo`. */
-export type ApiV3WavespeedAiMinimaxH3SingularityImageToVideoRequest = zod.WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequest;
+export type ApiV3WavespeedAiMinimaxH3SingularityImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.wavespeedAi.minimaxH3Singularity.referenceToVideo`. */
-export type ApiV3WavespeedAiMinimaxH3SingularityReferenceToVideoRequest = zod.WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequest;
+export type ApiV3WavespeedAiMinimaxH3SingularityReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5.referenceToVideo`. */
-export type ApiV3BytedanceSeedance2p5ReferenceToVideoRequest = zod.WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequest;
+export type ApiV3BytedanceSeedance2p5ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happyhorse1p0.videoEdit`. */
-export type ApiV3AlibabaHappyhorse1p0VideoEditRequest = zod.WaveSpeedAlibabaHappyhorse1p0VideoEditRequest;
+export type ApiV3AlibabaHappyhorse1p0VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p0.videoEdit`. */
-export type ApiV3BytedanceSeedance2p0VideoEditRequest = zod.WaveSpeedBytedanceSeedance2p0VideoEditRequest;
+export type ApiV3BytedanceSeedance2p0VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p0VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p0.referenceToVideo`. */
-export type ApiV3BytedanceSeedance2p0ReferenceToVideoRequest = zod.WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequest;
+export type ApiV3BytedanceSeedance2p0ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.wan2p7.videoEdit`. */
-export type ApiV3AlibabaWan2p7VideoEditRequest = zod.WaveSpeedAlibabaWan2p7VideoEditRequest;
+export type ApiV3AlibabaWan2p7VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaWan2p7VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.qwenAudio4.tts`. */
-export type ApiV3AlibabaQwenAudio4TtsRequest = zod.WaveSpeedAlibabaQwenAudio4TtsRequest;
+export type ApiV3AlibabaQwenAudio4TtsRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaQwenAudio4TtsRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.qwenImage3p5.edit`. */
-export type ApiV3AlibabaQwenImage3p5EditRequest = zod.WaveSpeedAlibabaQwenImage3p5EditRequest;
+export type ApiV3AlibabaQwenImage3p5EditRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaQwenImage3p5EditRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.qwenImage3p5.textToImage`. */
-export type ApiV3AlibabaQwenImage3p5TextToImageRequest = zod.WaveSpeedAlibabaQwenImage3p5TextToImageRequest;
+export type ApiV3AlibabaQwenImage3p5TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.geminiOmni1p1Flash.referenceToVideo`. */
-export type ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest = zod.WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest;
+export type ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.runwayml.aleph2`. */
-export type ApiV3RunwaymlAleph2Request = zod.WaveSpeedRunwaymlAleph2Request;
+export type ApiV3RunwaymlAleph2Request = zod.SchemaTypes<typeof zod.WaveSpeedRunwaymlAleph2RequestSchema>["input"];
 
 /** The request of `POST api.v3.xAi.grokImagineVideoV1p5.referenceToVideo`. */
-export type ApiV3XAiGrokImagineVideoV1p5ReferenceToVideoRequest = zod.WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequest;
+export type ApiV3XAiGrokImagineVideoV1p5ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0.imageToVideo`. */
-export type ApiV3KwaivgiKlingV4p0ImageToVideoRequest = zod.WaveSpeedKwaivgiKlingV4p0ImageToVideoRequest;
+export type ApiV3KwaivgiKlingV4p0ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0.referenceToVideo`. */
-export type ApiV3KwaivgiKlingV4p0ReferenceToVideoRequest = zod.WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequest;
+export type ApiV3KwaivgiKlingV4p0ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0.textToVideo`. */
-export type ApiV3KwaivgiKlingV4p0TextToVideoRequest = zod.WaveSpeedKwaivgiKlingV4p0TextToVideoRequest;
+export type ApiV3KwaivgiKlingV4p0TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0.videoEdit`. */
-export type ApiV3KwaivgiKlingV4p0VideoEditRequest = zod.WaveSpeedKwaivgiKlingV4p0VideoEditRequest;
+export type ApiV3KwaivgiKlingV4p0VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0.videoExtend`. */
-export type ApiV3KwaivgiKlingV4p0VideoExtendRequest = zod.WaveSpeedKwaivgiKlingV4p0VideoExtendRequest;
+export type ApiV3KwaivgiKlingV4p0VideoExtendRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0VideoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0Flash.imageToVideo`. */
-export type ApiV3KwaivgiKlingV4p0FlashImageToVideoRequest = zod.WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequest;
+export type ApiV3KwaivgiKlingV4p0FlashImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0Flash.videoEdit`. */
-export type ApiV3KwaivgiKlingV4p0FlashVideoEditRequest = zod.WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequest;
+export type ApiV3KwaivgiKlingV4p0FlashVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0Flash.referenceToVideo`. */
-export type ApiV3KwaivgiKlingV4p0FlashReferenceToVideoRequest = zod.WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequest;
+export type ApiV3KwaivgiKlingV4p0FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingV4p0Flash.textToVideo`. */
-export type ApiV3KwaivgiKlingV4p0FlashTextToVideoRequest = zod.WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequest;
+export type ApiV3KwaivgiKlingV4p0FlashTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingVideoO3Pro.videoEdit`. */
-export type ApiV3KwaivgiKlingVideoO3ProVideoEditRequest = zod.WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequest;
+export type ApiV3KwaivgiKlingVideoO3ProVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingImageV4p0.edit`. */
-export type ApiV3KwaivgiKlingImageV4p0EditRequest = zod.WaveSpeedKwaivgiKlingImageV4p0EditRequest;
+export type ApiV3KwaivgiKlingImageV4p0EditRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingImageV4p0.imageSet`. */
-export type ApiV3KwaivgiKlingImageV4p0ImageSetRequest = zod.WaveSpeedKwaivgiKlingImageV4p0ImageSetRequest;
+export type ApiV3KwaivgiKlingImageV4p0ImageSetRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingImageV4p0.longImage`. */
-export type ApiV3KwaivgiKlingImageV4p0LongImageRequest = zod.WaveSpeedKwaivgiKlingImageV4p0LongImageRequest;
+export type ApiV3KwaivgiKlingImageV4p0LongImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.kwaivgi.klingImageV4p0.textToImage`. */
-export type ApiV3KwaivgiKlingImageV4p0TextToImageRequest = zod.WaveSpeedKwaivgiKlingImageV4p0TextToImageRequest;
+export type ApiV3KwaivgiKlingImageV4p0TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.alibaba.happyhorse1p1.referenceToVideo`. */
-export type ApiV3AlibabaHappyhorse1p1ReferenceToVideoRequest = zod.WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequest;
+export type ApiV3AlibabaHappyhorse1p1ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p6Sunburst.textToImage`. */
-export type ApiV3OpenaiGptImage2p6SunburstTextToImageRequest = zod.WaveSpeedOpenaiGptImage2p6FlareTextToImageRequest;
+export type ApiV3OpenaiGptImage2p6SunburstTextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p6FlareTextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p6Sunburst.edit`. */
-export type ApiV3OpenaiGptImage2p6SunburstEditRequest = zod.WaveSpeedOpenaiGptImage2p6FlareEditRequest;
+export type ApiV3OpenaiGptImage2p6SunburstEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p6FlareEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p6Flare.textToImage`. */
-export type ApiV3OpenaiGptImage2p6FlareTextToImageRequest = zod.WaveSpeedOpenaiGptImage2p6FlareTextToImageRequest;
+export type ApiV3OpenaiGptImage2p6FlareTextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p6FlareTextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p6Flare.edit`. */
-export type ApiV3OpenaiGptImage2p6FlareEditRequest = zod.WaveSpeedOpenaiGptImage2p6FlareEditRequest;
+export type ApiV3OpenaiGptImage2p6FlareEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p6FlareEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.nanoBanana2p1.textToImage`. */
-export type ApiV3GoogleNanoBanana2p1TextToImageRequest = zod.WaveSpeedGoogleNanoBanana2p1TextToImageRequest;
+export type ApiV3GoogleNanoBanana2p1TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.nanoBanana2p1.edit`. */
-export type ApiV3GoogleNanoBanana2p1EditRequest = zod.WaveSpeedGoogleNanoBanana2p1EditRequest;
+export type ApiV3GoogleNanoBanana2p1EditRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleNanoBanana2p1EditRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.nanoBanana3.textToImage`. */
-export type ApiV3GoogleNanoBanana3TextToImageRequest = zod.WaveSpeedGoogleNanoBanana3TextToImageRequest;
+export type ApiV3GoogleNanoBanana3TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleNanoBanana3TextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.nanoBanana3.edit`. */
-export type ApiV3GoogleNanoBanana3EditRequest = zod.WaveSpeedGoogleNanoBanana3EditRequest;
+export type ApiV3GoogleNanoBanana3EditRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleNanoBanana3EditRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.nanoBanana3.textToVector`. */
-export type ApiV3GoogleNanoBanana3TextToVectorRequest = zod.WaveSpeedGoogleNanoBanana3TextToVectorRequest;
+export type ApiV3GoogleNanoBanana3TextToVectorRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.nanoBanana3.layerDecomposition`. */
-export type ApiV3GoogleNanoBanana3LayerDecompositionRequest = zod.WaveSpeedGoogleNanoBanana3LayerDecompositionRequest;
+export type ApiV3GoogleNanoBanana3LayerDecompositionRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.nanoBanana3.upscale`. */
-export type ApiV3GoogleNanoBanana3UpscaleRequest = zod.WaveSpeedGoogleNanoBanana3UpscaleRequest;
+export type ApiV3GoogleNanoBanana3UpscaleRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleNanoBanana3UpscaleRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p5Sunburst.textToImage`. */
-export type ApiV3OpenaiGptImage2p5SunburstTextToImageRequest = zod.WaveSpeedOpenaiGptImage2p5FlareTextToImageRequest;
+export type ApiV3OpenaiGptImage2p5SunburstTextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p5Sunburst.edit`. */
-export type ApiV3OpenaiGptImage2p5SunburstEditRequest = zod.WaveSpeedOpenaiGptImage2p5FlareEditRequest;
+export type ApiV3OpenaiGptImage2p5SunburstEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p5Flare.textToImage`. */
-export type ApiV3OpenaiGptImage2p5FlareTextToImageRequest = zod.WaveSpeedOpenaiGptImage2p5FlareTextToImageRequest;
+export type ApiV3OpenaiGptImage2p5FlareTextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2p5Flare.edit`. */
-export type ApiV3OpenaiGptImage2p5FlareEditRequest = zod.WaveSpeedOpenaiGptImage2p5FlareEditRequest;
+export type ApiV3OpenaiGptImage2p5FlareEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.prunaAi.pVideo2Pro.imageToVideo`. */
-export type ApiV3PrunaAiPVideo2ProImageToVideoRequest = zod.WaveSpeedPrunaAiPVideo2ProImageToVideoRequest;
+export type ApiV3PrunaAiPVideo2ProImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedPrunaAiPVideo2ProImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2.textToImage`. */
-export type ApiV3OpenaiGptImage2TextToImageRequest = zod.WaveSpeedOpenaiGptImage2TextToImageRequest;
+export type ApiV3OpenaiGptImage2TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2TextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.openai.gptImage2.edit`. */
-export type ApiV3OpenaiGptImage2EditRequest = zod.WaveSpeedOpenaiGptImage2EditRequest;
+export type ApiV3OpenaiGptImage2EditRequest = zod.SchemaTypes<typeof zod.WaveSpeedOpenaiGptImage2EditRequestSchema>["input"];
 
 /** The request of `POST api.v3.xAi.grokImagineImageV2p0.textToImage`. */
-export type ApiV3XAiGrokImagineImageV2p0TextToImageRequest = zod.WaveSpeedXAiGrokImagineImageV2p0TextToImageRequest;
+export type ApiV3XAiGrokImagineImageV2p0TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedreamV5p5`. */
-export type ApiV3BytedanceSeedreamV5p5Request = zod.WaveSpeedBytedanceSeedreamV5p5Request;
+export type ApiV3BytedanceSeedreamV5p5Request = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedreamV5p5RequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedreamV5p5.edit`. */
-export type ApiV3BytedanceSeedreamV5p5EditRequest = zod.WaveSpeedBytedanceSeedreamV5p5EditRequest;
+export type ApiV3BytedanceSeedreamV5p5EditRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedreamV5p5EditRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedreamV5p5.layerDecomposition`. */
-export type ApiV3BytedanceSeedreamV5p5LayerDecompositionRequest = zod.WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest;
+export type ApiV3BytedanceSeedreamV5p5LayerDecompositionRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema>["input"];
 
 /** The request of `POST api.v3.sandAi.magi2.imageToVideo`. */
-export type ApiV3SandAiMagi2ImageToVideoRequest = zod.WaveSpeedSandAiMagi2ImageToVideoRequest;
+export type ApiV3SandAiMagi2ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedSandAiMagi2ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.sandAi.magi2.referenceToVideo`. */
-export type ApiV3SandAiMagi2ReferenceToVideoRequest = zod.WaveSpeedSandAiMagi2ReferenceToVideoRequest;
+export type ApiV3SandAiMagi2ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedSandAiMagi2ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.sandAi.magi2.textToVideo`. */
-export type ApiV3SandAiMagi2TextToVideoRequest = zod.WaveSpeedSandAiMagi2TextToVideoRequest;
+export type ApiV3SandAiMagi2TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedSandAiMagi2TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.skyworkAi.skyreelsV4.textToVideo`. */
-export type ApiV3SkyworkAiSkyreelsV4TextToVideoRequest = zod.WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequest;
+export type ApiV3SkyworkAiSkyreelsV4TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.skyworkAi.skyreelsV4.imageToVideo`. */
-export type ApiV3SkyworkAiSkyreelsV4ImageToVideoRequest = zod.WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequest;
+export type ApiV3SkyworkAiSkyreelsV4ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.skyworkAi.skyreelsV4.referenceToVideo`. */
-export type ApiV3SkyworkAiSkyreelsV4ReferenceToVideoRequest = zod.WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequest;
+export type ApiV3SkyworkAiSkyreelsV4ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.microsoft.maiImage2p7.edit`. */
-export type ApiV3MicrosoftMaiImage2p7EditRequest = zod.WaveSpeedMicrosoftMaiImage2p7EditRequest;
+export type ApiV3MicrosoftMaiImage2p7EditRequest = zod.SchemaTypes<typeof zod.WaveSpeedMicrosoftMaiImage2p7EditRequestSchema>["input"];
 
 /** The request of `POST api.v3.microsoft.maiImage2p7.textToImage`. */
-export type ApiV3MicrosoftMaiImage2p7TextToImageRequest = zod.WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequest;
+export type ApiV3MicrosoftMaiImage2p7TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.microsoft.maiImage2p7Flash.edit`. */
-export type ApiV3MicrosoftMaiImage2p7FlashEditRequest = zod.WaveSpeedMicrosoftMaiImage2p7FlashEditRequest;
+export type ApiV3MicrosoftMaiImage2p7FlashEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.microsoft.maiImage2p7Flash.textToImage`. */
-export type ApiV3MicrosoftMaiImage2p7FlashTextToImageRequest = zod.WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequest;
+export type ApiV3MicrosoftMaiImage2p7FlashTextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5Flash.imageToVideo`. */
-export type ApiV3BytedanceSeedance2p5FlashImageToVideoRequest = zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequest;
+export type ApiV3BytedanceSeedance2p5FlashImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5Flash.imageToVideoSpicy`. */
-export type ApiV3BytedanceSeedance2p5FlashImageToVideoSpicyRequest = zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequest;
+export type ApiV3BytedanceSeedance2p5FlashImageToVideoSpicyRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5Flash.imageToVideoTurbo`. */
-export type ApiV3BytedanceSeedance2p5FlashImageToVideoTurboRequest = zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequest;
+export type ApiV3BytedanceSeedance2p5FlashImageToVideoTurboRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5Flash.motionControl`. */
-export type ApiV3BytedanceSeedance2p5FlashMotionControlRequest = zod.WaveSpeedBytedanceSeedance2p5FlashMotionControlRequest;
+export type ApiV3BytedanceSeedance2p5FlashMotionControlRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5FlashMotionControlRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p5Flash.referenceToVideo`. */
-export type ApiV3BytedanceSeedance2p5FlashReferenceToVideoRequest = zod.WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequest;
+export type ApiV3BytedanceSeedance2p5FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6.imageToVideo`. */
-export type ApiV3BytedanceSeedance2p6ImageToVideoRequest = zod.WaveSpeedBytedanceSeedance2p6ImageToVideoRequest;
+export type ApiV3BytedanceSeedance2p6ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6.referenceToVideo`. */
-export type ApiV3BytedanceSeedance2p6ReferenceToVideoRequest = zod.WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequest;
+export type ApiV3BytedanceSeedance2p6ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6.videoEdit`. */
-export type ApiV3BytedanceSeedance2p6VideoEditRequest = zod.WaveSpeedBytedanceSeedance2p6VideoEditRequest;
+export type ApiV3BytedanceSeedance2p6VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6Flash.imageToVideo`. */
-export type ApiV3BytedanceSeedance2p6FlashImageToVideoRequest = zod.WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequest;
+export type ApiV3BytedanceSeedance2p6FlashImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6Flash.referenceToVideo`. */
-export type ApiV3BytedanceSeedance2p6FlashReferenceToVideoRequest = zod.WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequest;
+export type ApiV3BytedanceSeedance2p6FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6Flash.videoEdit`. */
-export type ApiV3BytedanceSeedance2p6FlashVideoEditRequest = zod.WaveSpeedBytedanceSeedance2p6FlashVideoEditRequest;
+export type ApiV3BytedanceSeedance2p6FlashVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6FlashVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6.videoExtend`. */
-export type ApiV3BytedanceSeedance2p6VideoExtendRequest = zod.WaveSpeedBytedanceSeedance2p6VideoExtendRequest;
+export type ApiV3BytedanceSeedance2p6VideoExtendRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6VideoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6Flash.videoExtend`. */
-export type ApiV3BytedanceSeedance2p6FlashVideoExtendRequest = zod.WaveSpeedBytedanceSeedance2p6FlashVideoExtendRequest;
+export type ApiV3BytedanceSeedance2p6FlashVideoExtendRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6FlashVideoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6.textToVideo`. */
-export type ApiV3BytedanceSeedance2p6TextToVideoRequest = zod.WaveSpeedBytedanceSeedance2p6TextToVideoRequest;
+export type ApiV3BytedanceSeedance2p6TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.bytedance.seedance2p6Flash.textToVideo`. */
-export type ApiV3BytedanceSeedance2p6FlashTextToVideoRequest = zod.WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequest;
+export type ApiV3BytedanceSeedance2p6FlashTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.elevenlabs.elevenV4`. */
-export type ApiV3ElevenlabsElevenV4Request = zod.WaveSpeedElevenlabsElevenV4Request;
+export type ApiV3ElevenlabsElevenV4Request = zod.SchemaTypes<typeof zod.WaveSpeedElevenlabsElevenV4RequestSchema>["input"];
 
 /** The request of `POST api.v3.elevenlabs.elevenV4Turbo`. */
-export type ApiV3ElevenlabsElevenV4TurboRequest = zod.WaveSpeedElevenlabsElevenV4TurboRequest;
+export type ApiV3ElevenlabsElevenV4TurboRequest = zod.SchemaTypes<typeof zod.WaveSpeedElevenlabsElevenV4TurboRequestSchema>["input"];
 
 /** The request of `POST api.v3.elevenlabs.music`. */
-export type ApiV3ElevenlabsMusicRequest = zod.WaveSpeedElevenlabsMusicRequest;
+export type ApiV3ElevenlabsMusicRequest = zod.SchemaTypes<typeof zod.WaveSpeedElevenlabsMusicRequestSchema>["input"];
 
 /** The request of `POST api.v3.elevenlabs.musicV2`. */
-export type ApiV3ElevenlabsMusicV2Request = zod.WaveSpeedElevenlabsMusicV2Request;
+export type ApiV3ElevenlabsMusicV2Request = zod.SchemaTypes<typeof zod.WaveSpeedElevenlabsMusicV2RequestSchema>["input"];
 
 /** The request of `POST api.v3.elevenlabs.scribeV3`. */
-export type ApiV3ElevenlabsScribeV3Request = zod.WaveSpeedElevenlabsScribeV3Request;
+export type ApiV3ElevenlabsScribeV3Request = zod.SchemaTypes<typeof zod.WaveSpeedElevenlabsScribeV3RequestSchema>["input"];
 
 /** The request of `POST api.v3.heygen.voice`. */
-export type ApiV3HeygenVoiceRequest = zod.WaveSpeedHeygenVoiceRequest;
+export type ApiV3HeygenVoiceRequest = zod.SchemaTypes<typeof zod.WaveSpeedHeygenVoiceRequestSchema>["input"];
 
 /** The request of `POST api.v3.heygen.voice.turbo`. */
-export type ApiV3HeygenVoiceTurboRequest = zod.WaveSpeedHeygenVoiceTurboRequest;
+export type ApiV3HeygenVoiceTurboRequest = zod.SchemaTypes<typeof zod.WaveSpeedHeygenVoiceTurboRequestSchema>["input"];
 
 /** The request of `POST api.v3.murekaAi.murekaV9.generateBgm`. */
-export type ApiV3MurekaAiMurekaV9GenerateBgmRequest = zod.WaveSpeedMurekaAiMurekaV9GenerateBgmRequest;
+export type ApiV3MurekaAiMurekaV9GenerateBgmRequest = zod.SchemaTypes<typeof zod.WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema>["input"];
 
 /** The request of `POST api.v3.murekaAi.murekaV9.generateSong`. */
-export type ApiV3MurekaAiMurekaV9GenerateSongRequest = zod.WaveSpeedMurekaAiMurekaV9GenerateSongRequest;
+export type ApiV3MurekaAiMurekaV9GenerateSongRequest = zod.SchemaTypes<typeof zod.WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema>["input"];
 
 /** The request of `POST api.v3.murekaAi.murekaV9p5.generateBgm`. */
-export type ApiV3MurekaAiMurekaV9p5GenerateBgmRequest = zod.WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest;
+export type ApiV3MurekaAiMurekaV9p5GenerateBgmRequest = zod.SchemaTypes<typeof zod.WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema>["input"];
 
 /** The request of `POST api.v3.murekaAi.murekaV9p5.generateSong`. */
-export type ApiV3MurekaAiMurekaV9p5GenerateSongRequest = zod.WaveSpeedMurekaAiMurekaV9p5GenerateSongRequest;
+export type ApiV3MurekaAiMurekaV9p5GenerateSongRequest = zod.SchemaTypes<typeof zod.WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema>["input"];
 
 /** The request of `POST api.v3.murekaAi.murekaV9p5.promptToSong`. */
-export type ApiV3MurekaAiMurekaV9p5PromptToSongRequest = zod.WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest;
+export type ApiV3MurekaAiMurekaV9p5PromptToSongRequest = zod.SchemaTypes<typeof zod.WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema>["input"];
 
 /** The request of `POST api.v3.murekaAi.murekaV9p6.generateBgm`. */
-export type ApiV3MurekaAiMurekaV9p6GenerateBgmRequest = zod.WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequest;
+export type ApiV3MurekaAiMurekaV9p6GenerateBgmRequest = zod.SchemaTypes<typeof zod.WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema>["input"];
 
 /** The request of `POST api.v3.murekaAi.murekaV9p6.generateSong`. */
-export type ApiV3MurekaAiMurekaV9p6GenerateSongRequest = zod.WaveSpeedMurekaAiMurekaV9p6GenerateSongRequest;
+export type ApiV3MurekaAiMurekaV9p6GenerateSongRequest = zod.SchemaTypes<typeof zod.WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema>["input"];
 
 /** The request of `POST api.v3.pixverse.pixverseV7.imageToVideo`. */
-export type ApiV3PixversePixverseV7ImageToVideoRequest = zod.WaveSpeedPixversePixverseV7ImageToVideoRequest;
+export type ApiV3PixversePixverseV7ImageToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedPixversePixverseV7ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.pixverse.pixverseV7.referenceToVideo`. */
-export type ApiV3PixversePixverseV7ReferenceToVideoRequest = zod.WaveSpeedPixversePixverseV7ReferenceToVideoRequest;
+export type ApiV3PixversePixverseV7ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.meta.museImage2.textToImage`. */
-export type ApiV3MetaMuseImage2TextToImageRequest = zod.WaveSpeedMetaMuseImage2TextToImageRequest;
+export type ApiV3MetaMuseImage2TextToImageRequest = zod.SchemaTypes<typeof zod.WaveSpeedMetaMuseImage2TextToImageRequestSchema>["input"];
 
 /** The request of `POST api.v3.meta.museVideo2.textToVideo`. */
-export type ApiV3MetaMuseVideo2TextToVideoRequest = zod.WaveSpeedMetaMuseVideo2TextToVideoRequest;
+export type ApiV3MetaMuseVideo2TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMetaMuseVideo2TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.meta.museVideo2.referenceToVideo`. */
-export type ApiV3MetaMuseVideo2ReferenceToVideoRequest = zod.WaveSpeedMetaMuseVideo2ReferenceToVideoRequest;
+export type ApiV3MetaMuseVideo2ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.meta.museVideo2.videoEdit`. */
-export type ApiV3MetaMuseVideo2VideoEditRequest = zod.WaveSpeedMetaMuseVideo2VideoEditRequest;
+export type ApiV3MetaMuseVideo2VideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedMetaMuseVideo2VideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.pixverse.pixverseV7.textToVideo`. */
-export type ApiV3PixversePixverseV7TextToVideoRequest = zod.WaveSpeedPixversePixverseV7TextToVideoRequest;
+export type ApiV3PixversePixverseV7TextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedPixversePixverseV7TextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.geminiOmni1p2Flash.textToVideo`. */
-export type ApiV3GoogleGeminiOmni1p2FlashTextToVideoRequest = zod.WaveSpeedGoogleGeminiOmni1p2FlashTextToVideoRequest;
+export type ApiV3GoogleGeminiOmni1p2FlashTextToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGeminiOmni1p2FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.geminiOmni1p2Flash.videoEdit`. */
-export type ApiV3GoogleGeminiOmni1p2FlashVideoEditRequest = zod.WaveSpeedGoogleGeminiOmni1p2FlashVideoEditRequest;
+export type ApiV3GoogleGeminiOmni1p2FlashVideoEditRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGeminiOmni1p2FlashVideoEditRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.geminiOmni1p2Flash.referenceToVideo`. */
-export type ApiV3GoogleGeminiOmni1p2FlashReferenceToVideoRequest = zod.WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequest;
+export type ApiV3GoogleGeminiOmni1p2FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.lyria3Pro.music`. */
-export type ApiV3GoogleLyria3ProMusicRequest = zod.WaveSpeedGoogleLyria3ProMusicRequest;
+export type ApiV3GoogleLyria3ProMusicRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleLyria3ProMusicRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.lyria3p5.music`. */
-export type ApiV3GoogleLyria3p5MusicRequest = zod.WaveSpeedGoogleLyria3p5MusicRequest;
+export type ApiV3GoogleLyria3p5MusicRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleLyria3p5MusicRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.lyria4.music`. */
-export type ApiV3GoogleLyria4MusicRequest = zod.WaveSpeedGoogleLyria4MusicRequest;
+export type ApiV3GoogleLyria4MusicRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleLyria4MusicRequestSchema>["input"];
 
 /** The request of `POST api.v3.google.gemini3p8Flash.textToSpeech`. */
-export type ApiV3GoogleGemini3p8FlashTextToSpeechRequest = zod.WaveSpeedGoogleGemini3p8FlashTextToSpeechRequest;
+export type ApiV3GoogleGemini3p8FlashTextToSpeechRequest = zod.SchemaTypes<typeof zod.WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema>["input"];
 
 /** The object `createWaveSpeed` returns: every endpoint at its path. */
 export type WaveSpeedProvider = {
@@ -737,7 +737,7 @@ export type WaveSpeedProvider = {
         aceMusicV1: {
           (request: ApiV3AceMusicAceMusicV1Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3AceMusicAceMusicV1Request>;
+          readonly schema: typeof zod.WaveSpeedAceMusicAceMusicV1RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -751,7 +751,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3AlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -762,7 +762,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3AlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -773,7 +773,7 @@ export type WaveSpeedProvider = {
           imageToVideoSpicy: {
             (request: ApiV3AlibabaWan3p0ImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0ImageToVideoSpicyRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -784,7 +784,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3AlibabaWan3p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -795,7 +795,7 @@ export type WaveSpeedProvider = {
           videoExtend: {
             (request: ApiV3AlibabaWan3p0VideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0VideoExtendRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0VideoExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -806,7 +806,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3AlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -819,7 +819,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3AlibabaWan3p0PrimeVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -830,7 +830,7 @@ export type WaveSpeedProvider = {
           videoExtend: {
             (request: ApiV3AlibabaWan3p0PrimeVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeVideoExtendRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -841,7 +841,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3AlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -852,7 +852,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3AlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0PrimeTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -863,7 +863,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3AlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -874,7 +874,7 @@ export type WaveSpeedProvider = {
           imageToVideoSpicy: {
             (request: ApiV3AlibabaWan3p0PrimeImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan3p0PrimeImageToVideoSpicyRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -887,7 +887,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3AlibabaHappyhorse1p1ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappyhorse1p1ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -898,7 +898,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3AlibabaHappyhorse1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappyhorse1p1ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -911,7 +911,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3AlibabaHappyhorse1p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappyhorse1p0VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -924,7 +924,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3AlibabaHappywanImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -935,7 +935,7 @@ export type WaveSpeedProvider = {
           imageToVideoSpicy: {
             (request: ApiV3AlibabaHappywanImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanImageToVideoSpicyRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -946,7 +946,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3AlibabaHappywanVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -957,7 +957,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3AlibabaHappywanTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -968,7 +968,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3AlibabaHappywanReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -979,7 +979,7 @@ export type WaveSpeedProvider = {
           videoExtend: {
             (request: ApiV3AlibabaHappywanVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanVideoExtendRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanVideoExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -990,7 +990,7 @@ export type WaveSpeedProvider = {
           motionControl: {
             (request: ApiV3AlibabaHappywanMotionControlRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanMotionControlRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanMotionControlRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1001,7 +1001,7 @@ export type WaveSpeedProvider = {
           talkingAvatar: {
             (request: ApiV3AlibabaHappywanTalkingAvatarRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanTalkingAvatarRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1014,7 +1014,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3AlibabaHappywanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1025,7 +1025,7 @@ export type WaveSpeedProvider = {
           imageToVideoSpicy: {
             (request: ApiV3AlibabaHappywanPrimeImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeImageToVideoSpicyRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeImageToVideoSpicyRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1036,7 +1036,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3AlibabaHappywanPrimeVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1047,7 +1047,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3AlibabaHappywanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1058,7 +1058,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3AlibabaHappywanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1069,7 +1069,7 @@ export type WaveSpeedProvider = {
           videoExtend: {
             (request: ApiV3AlibabaHappywanPrimeVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeVideoExtendRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1080,7 +1080,7 @@ export type WaveSpeedProvider = {
           motionControl: {
             (request: ApiV3AlibabaHappywanPrimeMotionControlRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeMotionControlRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeMotionControlRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1091,7 +1091,7 @@ export type WaveSpeedProvider = {
           talkingAvatar: {
             (request: ApiV3AlibabaHappywanPrimeTalkingAvatarRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaHappywanPrimeTalkingAvatarRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaHappywanPrimeTalkingAvatarRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1104,7 +1104,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3AlibabaWan2p7VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaWan2p7VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaWan2p7VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1117,7 +1117,7 @@ export type WaveSpeedProvider = {
           tts: {
             (request: ApiV3AlibabaQwenAudio4TtsRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaQwenAudio4TtsRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaQwenAudio4TtsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1130,7 +1130,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3AlibabaQwenImage3p5EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaQwenImage3p5EditRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaQwenImage3p5EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1141,7 +1141,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3AlibabaQwenImage3p5TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3AlibabaQwenImage3p5TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedAlibabaQwenImage3p5TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1156,7 +1156,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3HeygenVideo1p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3HeygenVideo1p0TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedHeygenVideo1p0TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1167,7 +1167,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3HeygenVideo1p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3HeygenVideo1p0ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1178,7 +1178,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3HeygenVideo1p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3HeygenVideo1p0ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1190,7 +1190,7 @@ export type WaveSpeedProvider = {
         voice: {
           (request: ApiV3HeygenVoiceRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3HeygenVoiceRequest>;
+          readonly schema: typeof zod.WaveSpeedHeygenVoiceRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -1201,7 +1201,7 @@ export type WaveSpeedProvider = {
           turbo: {
             (request: ApiV3HeygenVoiceTurboRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3HeygenVoiceTurboRequest>;
+            readonly schema: typeof zod.WaveSpeedHeygenVoiceTurboRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1216,7 +1216,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3MinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1227,7 +1227,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3MinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1238,7 +1238,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3MinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1251,7 +1251,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3MinimaxH3HighspeedTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3HighspeedTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3HighspeedTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1262,7 +1262,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3MinimaxH3HighspeedImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3HighspeedImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1273,7 +1273,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3MinimaxH3HighspeedReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3HighspeedReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3HighspeedReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1286,7 +1286,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3MinimaxH3LiteTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3LiteTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3LiteTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1297,7 +1297,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3MinimaxH3LiteImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3LiteImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3LiteImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1308,7 +1308,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3MinimaxH3LiteReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MinimaxH3LiteReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMinimaxH3LiteReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1323,7 +1323,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3BytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1334,7 +1334,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3BytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1345,7 +1345,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3BytedanceSeedance2p6VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1356,7 +1356,7 @@ export type WaveSpeedProvider = {
           videoExtend: {
             (request: ApiV3BytedanceSeedance2p6VideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6VideoExtendRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6VideoExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1367,7 +1367,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3BytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1380,7 +1380,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3BytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1391,7 +1391,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3BytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1402,7 +1402,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3BytedanceSeedance2p6FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6FlashVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1413,7 +1413,7 @@ export type WaveSpeedProvider = {
           videoExtend: {
             (request: ApiV3BytedanceSeedance2p6FlashVideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashVideoExtendRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6FlashVideoExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1424,7 +1424,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3BytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p6FlashTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1437,7 +1437,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3BytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1448,7 +1448,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3BytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1459,7 +1459,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3BytedanceSeedance2p5VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1470,7 +1470,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3BytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1483,7 +1483,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3BytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1494,7 +1494,7 @@ export type WaveSpeedProvider = {
           imageToVideoSpicy: {
             (request: ApiV3BytedanceSeedance2p5FlashImageToVideoSpicyRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashImageToVideoSpicyRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1505,7 +1505,7 @@ export type WaveSpeedProvider = {
           imageToVideoTurbo: {
             (request: ApiV3BytedanceSeedance2p5FlashImageToVideoTurboRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashImageToVideoTurboRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1516,7 +1516,7 @@ export type WaveSpeedProvider = {
           motionControl: {
             (request: ApiV3BytedanceSeedance2p5FlashMotionControlRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashMotionControlRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5FlashMotionControlRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1527,7 +1527,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3BytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p5FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1540,7 +1540,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3BytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1551,7 +1551,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3BytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1562,7 +1562,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3BytedanceSeedance2p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p0VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1573,7 +1573,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3BytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedance2p0ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1585,7 +1585,7 @@ export type WaveSpeedProvider = {
         seedreamV5p5: {
           (request: ApiV3BytedanceSeedreamV5p5Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3BytedanceSeedreamV5p5Request>;
+          readonly schema: typeof zod.WaveSpeedBytedanceSeedreamV5p5RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -1596,7 +1596,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3BytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedreamV5p5EditRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedreamV5p5EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1607,7 +1607,7 @@ export type WaveSpeedProvider = {
           layerDecomposition: {
             (request: ApiV3BytedanceSeedreamV5p5LayerDecompositionRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BytedanceSeedreamV5p5LayerDecompositionRequest>;
+            readonly schema: typeof zod.WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1622,7 +1622,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3BlackForestLabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1633,7 +1633,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3BlackForestLabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1646,7 +1646,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3BlackForestLabsFlux3p1ImageTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1ImageTextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1657,7 +1657,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3BlackForestLabsFlux3p1ImageEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1ImageEditRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1670,7 +1670,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3BlackForestLabsFlux3p1VideoImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1681,7 +1681,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3BlackForestLabsFlux3p1VideoReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1692,7 +1692,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3BlackForestLabsFlux3p1VideoTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1703,7 +1703,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3BlackForestLabsFlux3p1VideoVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3BlackForestLabsFlux3p1VideoVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1718,7 +1718,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3GoogleGeminiOmni1p1FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1729,7 +1729,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3GoogleGeminiOmni1p1FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1740,7 +1740,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3GoogleGeminiOmni1p1FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1751,7 +1751,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p1FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1764,7 +1764,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3GoogleGeminiOmni1p2FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p2FlashTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGeminiOmni1p2FlashTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1775,7 +1775,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3GoogleGeminiOmni1p2FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p2FlashVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGeminiOmni1p2FlashVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1786,7 +1786,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3GoogleGeminiOmni1p2FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGeminiOmni1p2FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1799,7 +1799,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3GoogleNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleNanoBanana2p1TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1810,7 +1810,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3GoogleNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleNanoBanana2p1EditRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleNanoBanana2p1EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1823,7 +1823,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3GoogleNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleNanoBanana3TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleNanoBanana3TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1834,7 +1834,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3GoogleNanoBanana3EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleNanoBanana3EditRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleNanoBanana3EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1845,7 +1845,7 @@ export type WaveSpeedProvider = {
           textToVector: {
             (request: ApiV3GoogleNanoBanana3TextToVectorRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleNanoBanana3TextToVectorRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1856,7 +1856,7 @@ export type WaveSpeedProvider = {
           layerDecomposition: {
             (request: ApiV3GoogleNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleNanoBanana3LayerDecompositionRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1867,7 +1867,7 @@ export type WaveSpeedProvider = {
           upscale: {
             (request: ApiV3GoogleNanoBanana3UpscaleRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleNanoBanana3UpscaleRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleNanoBanana3UpscaleRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1880,7 +1880,7 @@ export type WaveSpeedProvider = {
           music: {
             (request: ApiV3GoogleLyria3ProMusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleLyria3ProMusicRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleLyria3ProMusicRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1893,7 +1893,7 @@ export type WaveSpeedProvider = {
           music: {
             (request: ApiV3GoogleLyria3p5MusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleLyria3p5MusicRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleLyria3p5MusicRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1906,7 +1906,7 @@ export type WaveSpeedProvider = {
           music: {
             (request: ApiV3GoogleLyria4MusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleLyria4MusicRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleLyria4MusicRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1919,7 +1919,7 @@ export type WaveSpeedProvider = {
           textToSpeech: {
             (request?: ApiV3GoogleGemini3p8FlashTextToSpeechRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3GoogleGemini3p8FlashTextToSpeechRequest>;
+            readonly schema: typeof zod.WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1934,7 +1934,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3XAiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3XAiGrokImagineVideoV1p5ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1945,7 +1945,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3XAiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3XAiGrokImagineVideoV1p5ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1958,7 +1958,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3XAiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3XAiGrokImagineImageV2p0TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1973,7 +1973,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3WavespeedAiMinimaxH3VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1984,7 +1984,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3WavespeedAiMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1995,7 +1995,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3WavespeedAiMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2006,7 +2006,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3WavespeedAiMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedWavespeedAiMinimaxH3ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2019,7 +2019,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3WavespeedAiMinimaxH3SingularityImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3SingularityImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2030,7 +2030,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3WavespeedAiMinimaxH3SingularityReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3WavespeedAiMinimaxH3SingularityReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2044,7 +2044,7 @@ export type WaveSpeedProvider = {
         aleph2: {
           (request: ApiV3RunwaymlAleph2Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3RunwaymlAleph2Request>;
+          readonly schema: typeof zod.WaveSpeedRunwaymlAleph2RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2058,7 +2058,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3KwaivgiKlingV4p0ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2069,7 +2069,7 @@ export type WaveSpeedProvider = {
           videoExtend: {
             (request: ApiV3KwaivgiKlingV4p0VideoExtendRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0VideoExtendRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0VideoExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2080,7 +2080,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3KwaivgiKlingV4p0VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2091,7 +2091,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3KwaivgiKlingV4p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2102,7 +2102,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3KwaivgiKlingV4p0TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2115,7 +2115,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3KwaivgiKlingV4p0FlashImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2126,7 +2126,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3KwaivgiKlingV4p0FlashVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2137,7 +2137,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3KwaivgiKlingV4p0FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2148,7 +2148,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3KwaivgiKlingV4p0FlashTextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingV4p0FlashTextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2161,7 +2161,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3KwaivgiKlingVideoO3ProVideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingVideoO3ProVideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2174,7 +2174,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3KwaivgiKlingImageV4p0EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0EditRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2185,7 +2185,7 @@ export type WaveSpeedProvider = {
           imageSet: {
             (request: ApiV3KwaivgiKlingImageV4p0ImageSetRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0ImageSetRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2196,7 +2196,7 @@ export type WaveSpeedProvider = {
           longImage: {
             (request: ApiV3KwaivgiKlingImageV4p0LongImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0LongImageRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2207,7 +2207,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3KwaivgiKlingImageV4p0TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3KwaivgiKlingImageV4p0TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2222,7 +2222,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3OpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6FlareTextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p6FlareTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2233,7 +2233,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3OpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6FlareEditRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p6FlareEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2246,7 +2246,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3OpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6SunburstTextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p6FlareTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2257,7 +2257,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3OpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p6SunburstEditRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p6FlareEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2270,7 +2270,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3OpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5SunburstTextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2281,7 +2281,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3OpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5SunburstEditRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2294,7 +2294,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3OpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5FlareTextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2305,7 +2305,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3OpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2p5FlareEditRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2318,7 +2318,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3OpenaiGptImage2TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2329,7 +2329,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3OpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3OpenaiGptImage2EditRequest>;
+            readonly schema: typeof zod.WaveSpeedOpenaiGptImage2EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2344,7 +2344,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3PrunaAiPVideo2ProImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3PrunaAiPVideo2ProImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedPrunaAiPVideo2ProImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2359,7 +2359,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3SandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3SandAiMagi2ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedSandAiMagi2ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2370,7 +2370,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3SandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3SandAiMagi2TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedSandAiMagi2TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2381,7 +2381,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3SandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3SandAiMagi2ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedSandAiMagi2ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2396,7 +2396,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3SkyworkAiSkyreelsV4TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3SkyworkAiSkyreelsV4TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2407,7 +2407,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3SkyworkAiSkyreelsV4ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3SkyworkAiSkyreelsV4ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2418,7 +2418,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3SkyworkAiSkyreelsV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3SkyworkAiSkyreelsV4ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2433,7 +2433,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3MicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7EditRequest>;
+            readonly schema: typeof zod.WaveSpeedMicrosoftMaiImage2p7EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2444,7 +2444,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3MicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2457,7 +2457,7 @@ export type WaveSpeedProvider = {
           edit: {
             (request: ApiV3MicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7FlashEditRequest>;
+            readonly schema: typeof zod.WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2468,7 +2468,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3MicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MicrosoftMaiImage2p7FlashTextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2482,7 +2482,7 @@ export type WaveSpeedProvider = {
         elevenV4: {
           (request: ApiV3ElevenlabsElevenV4Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ElevenlabsElevenV4Request>;
+          readonly schema: typeof zod.WaveSpeedElevenlabsElevenV4RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2493,7 +2493,7 @@ export type WaveSpeedProvider = {
         elevenV4Turbo: {
           (request: ApiV3ElevenlabsElevenV4TurboRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ElevenlabsElevenV4TurboRequest>;
+          readonly schema: typeof zod.WaveSpeedElevenlabsElevenV4TurboRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2504,7 +2504,7 @@ export type WaveSpeedProvider = {
         music: {
           (request: ApiV3ElevenlabsMusicRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ElevenlabsMusicRequest>;
+          readonly schema: typeof zod.WaveSpeedElevenlabsMusicRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2515,7 +2515,7 @@ export type WaveSpeedProvider = {
         musicV2: {
           (request: ApiV3ElevenlabsMusicV2Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ElevenlabsMusicV2Request>;
+          readonly schema: typeof zod.WaveSpeedElevenlabsMusicV2RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2526,7 +2526,7 @@ export type WaveSpeedProvider = {
         scribeV3: {
           (request: ApiV3ElevenlabsScribeV3Request, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV3ElevenlabsScribeV3Request>;
+          readonly schema: typeof zod.WaveSpeedElevenlabsScribeV3RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2540,7 +2540,7 @@ export type WaveSpeedProvider = {
           generateBgm: {
             (request: ApiV3MurekaAiMurekaV9GenerateBgmRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9GenerateBgmRequest>;
+            readonly schema: typeof zod.WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2551,7 +2551,7 @@ export type WaveSpeedProvider = {
           generateSong: {
             (request: ApiV3MurekaAiMurekaV9GenerateSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9GenerateSongRequest>;
+            readonly schema: typeof zod.WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2564,7 +2564,7 @@ export type WaveSpeedProvider = {
           generateBgm: {
             (request: ApiV3MurekaAiMurekaV9p5GenerateBgmRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p5GenerateBgmRequest>;
+            readonly schema: typeof zod.WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2575,7 +2575,7 @@ export type WaveSpeedProvider = {
           generateSong: {
             (request: ApiV3MurekaAiMurekaV9p5GenerateSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p5GenerateSongRequest>;
+            readonly schema: typeof zod.WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2586,7 +2586,7 @@ export type WaveSpeedProvider = {
           promptToSong: {
             (request?: ApiV3MurekaAiMurekaV9p5PromptToSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p5PromptToSongRequest>;
+            readonly schema: typeof zod.WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2599,7 +2599,7 @@ export type WaveSpeedProvider = {
           generateBgm: {
             (request: ApiV3MurekaAiMurekaV9p6GenerateBgmRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p6GenerateBgmRequest>;
+            readonly schema: typeof zod.WaveSpeedMurekaAiMurekaV9p6GenerateBgmRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2610,7 +2610,7 @@ export type WaveSpeedProvider = {
           generateSong: {
             (request: ApiV3MurekaAiMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MurekaAiMurekaV9p6GenerateSongRequest>;
+            readonly schema: typeof zod.WaveSpeedMurekaAiMurekaV9p6GenerateSongRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2625,7 +2625,7 @@ export type WaveSpeedProvider = {
           imageToVideo: {
             (request: ApiV3PixversePixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3PixversePixverseV7ImageToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedPixversePixverseV7ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2636,7 +2636,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3PixversePixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3PixversePixverseV7ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2647,7 +2647,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3PixversePixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3PixversePixverseV7TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedPixversePixverseV7TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2662,7 +2662,7 @@ export type WaveSpeedProvider = {
           textToImage: {
             (request: ApiV3MetaMuseImage2TextToImageRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MetaMuseImage2TextToImageRequest>;
+            readonly schema: typeof zod.WaveSpeedMetaMuseImage2TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2675,7 +2675,7 @@ export type WaveSpeedProvider = {
           textToVideo: {
             (request: ApiV3MetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MetaMuseVideo2TextToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMetaMuseVideo2TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2686,7 +2686,7 @@ export type WaveSpeedProvider = {
           referenceToVideo: {
             (request: ApiV3MetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MetaMuseVideo2ReferenceToVideoRequest>;
+            readonly schema: typeof zod.WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2697,7 +2697,7 @@ export type WaveSpeedProvider = {
           videoEdit: {
             (request: ApiV3MetaMuseVideo2VideoEditRequest, signal?: AbortSignal): Promise<WaveSpeedPredictionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV3MetaMuseVideo2VideoEditRequest>;
+            readonly schema: typeof zod.WaveSpeedMetaMuseVideo2VideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };

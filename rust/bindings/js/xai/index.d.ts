@@ -168,6 +168,62 @@ export type {
 export { PayGateError } from "../runtime/core.js";
 export {
   XAI_RATE_LIMITS,
+  XaiBatchAddRequestsBodySchema,
+  XaiBatchCreateRequestSchema,
+  XaiBillingUsageAggregationSchema,
+  XaiBillingUsageRequestSchema,
+  XaiBillingUsageTimeUnitSchema,
+  XaiChatRequestSchema,
+  XaiChunkConfigurationSchema,
+  XaiCollectionCreateRequestSchema,
+  XaiCollectionUpdateRequestSchema,
+  XaiCustomVoiceCreateRequestSchema,
+  XaiCustomVoiceListParamsSchema,
+  XaiCustomVoiceUpdateRequestSchema,
+  XaiDocumentAddRequestSchema,
+  XaiDocumentSearchRequestSchema,
+  XaiFieldDefinitionSchema,
+  XaiFilePublicUrlRequestSchema,
+  XaiFileUploadRequestSchema,
+  XaiGrokImagineVideo15ImageToVideoRequestSchema,
+  XaiImageEditRequestSchema,
+  XaiImageGenerateRequestSchema,
+  XaiImageReferenceSchema,
+  XaiImagineStorageOptionsSchema,
+  XaiMessageSchema,
+  XaiOptionsSchema,
+  XaiRealtimeClientSecretRequestSchema,
+  XaiResponseCompactRequestSchema,
+  XaiResponseFileSearchToolSchema,
+  XaiResponseFunctionCallOutputSchema,
+  XaiResponseFunctionToolSchema,
+  XaiResponseInputContentSchema,
+  XaiResponseInputImageContentSchema,
+  XaiResponseInputMessageSchema,
+  XaiResponseInputTextContentSchema,
+  XaiResponseItemReferenceSchema,
+  XaiResponseReasoningSchema,
+  XaiResponseRequestSchema,
+  XaiResponseTextFormatSchema,
+  XaiResponseToolSchema,
+  XaiResponseWebSearchToolSchema,
+  XaiSttAudioFormatSchema,
+  XaiSttModelSchema,
+  XaiSttRequestSchema,
+  XaiSttSampleRateSchema,
+  XaiSttStreamingEncodingSchema,
+  XaiSttStreamingParamsSchema,
+  XaiTokenizeTextRequestSchema,
+  XaiToolFunctionSchema,
+  XaiToolSchema,
+  XaiTtsRequestSchema,
+  XaiVideoEditRequestSchema,
+  XaiVideoExtendRequestSchema,
+  XaiVideoGenerateRequestSchema,
+  XaiVideoKeyframeSchema,
+  XaiVideoReferenceAudioSchema,
+  XaiVideoReferenceInputSchema,
+  XaiVideoReferenceSchema,
 } from "./zod.js";
 export type * from "./zod.js";
 export {
@@ -190,79 +246,79 @@ export interface XaiOptions extends ClientOptions {
 }
 
 /** The request of `POST v1.batches`. */
-export type PostV1BatchesRequest = zod.XaiBatchCreateRequest;
+export type PostV1BatchesRequest = zod.SchemaTypes<typeof zod.XaiBatchCreateRequestSchema>["input"];
 
 /** The request of `POST v1.batches.requests`. */
-export type PostV1BatchesRequestsRequest = zod.XaiBatchAddRequestsBody;
+export type PostV1BatchesRequestsRequest = zod.SchemaTypes<typeof zod.XaiBatchAddRequestsBodySchema>["input"];
 
 /** The request of `POST managementApi.v1.billing.teams.usage`. */
-export type PostManagementApiV1BillingTeamsUsageRequest = zod.XaiBillingUsageRequest;
+export type PostManagementApiV1BillingTeamsUsageRequest = zod.SchemaTypes<typeof zod.XaiBillingUsageRequestSchema>["input"];
 
 /** The request of `POST v1.chat.completions`. */
-export type PostV1ChatCompletionsRequest = zod.XaiChatRequest;
+export type PostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.XaiChatRequestSchema>["input"];
 
 /** The request of `POST managementApi.v1.collections`. */
-export type PostManagementApiV1CollectionsRequest = zod.XaiCollectionCreateRequest;
+export type PostManagementApiV1CollectionsRequest = zod.SchemaTypes<typeof zod.XaiCollectionCreateRequestSchema>["input"];
 
 /** The request of `PUT managementApi.v1.collections`. */
-export type PutManagementApiV1CollectionsRequest = zod.XaiCollectionUpdateRequest;
+export type PutManagementApiV1CollectionsRequest = zod.SchemaTypes<typeof zod.XaiCollectionUpdateRequestSchema>["input"];
 
 /** The request of `POST managementApi.v1.collections.documents`. */
-export type PostManagementApiV1CollectionsDocumentsRequest = zod.XaiDocumentAddRequest;
+export type PostManagementApiV1CollectionsDocumentsRequest = zod.SchemaTypes<typeof zod.XaiDocumentAddRequestSchema>["input"];
 
 /** The request of `PATCH v1.customVoices`. */
-export type PatchV1CustomVoicesRequest = zod.XaiCustomVoiceUpdateRequest;
+export type PatchV1CustomVoicesRequest = zod.SchemaTypes<typeof zod.XaiCustomVoiceUpdateRequestSchema>["input"];
 
 /** The request of `POST v1.customVoices`. */
-export type PostV1CustomVoicesRequest = zod.XaiCustomVoiceCreateRequest;
+export type PostV1CustomVoicesRequest = zod.SchemaTypes<typeof zod.XaiCustomVoiceCreateRequestSchema>["input"];
 
 /** The request of `POST v1.documents.search`. */
-export type PostV1DocumentsSearchRequest = zod.XaiDocumentSearchRequest;
+export type PostV1DocumentsSearchRequest = zod.SchemaTypes<typeof zod.XaiDocumentSearchRequestSchema>["input"];
 
 /** The request of `POST v1.files`. */
-export type PostV1FilesRequest = zod.XaiFileUploadRequest;
+export type PostV1FilesRequest = zod.SchemaTypes<typeof zod.XaiFileUploadRequestSchema>["input"];
 
 /** The request of `POST v1.files.publicUrl`. */
-export type PostV1FilesPublicUrlRequest = zod.XaiFilePublicUrlRequest;
+export type PostV1FilesPublicUrlRequest = zod.SchemaTypes<typeof zod.XaiFilePublicUrlRequestSchema>["input"];
 
 /** The request of `POST v1.images.edits`. */
-export type PostV1ImagesEditsRequest = zod.XaiImageEditRequest;
+export type PostV1ImagesEditsRequest = zod.SchemaTypes<typeof zod.XaiImageEditRequestSchema>["input"];
 
 /** The request of `POST v1.images.generations`. */
-export type PostV1ImagesGenerationsRequest = zod.XaiImageGenerateRequest;
+export type PostV1ImagesGenerationsRequest = zod.SchemaTypes<typeof zod.XaiImageGenerateRequestSchema>["input"];
 
 /** The request of `POST v1.realtime.clientSecrets`. */
-export type PostV1RealtimeClientSecretsRequest = zod.XaiRealtimeClientSecretRequest;
+export type PostV1RealtimeClientSecretsRequest = zod.SchemaTypes<typeof zod.XaiRealtimeClientSecretRequestSchema>["input"];
 
 /** The request of `POST v1.responses`. */
-export type PostV1ResponsesRequest = zod.XaiResponseRequest;
+export type PostV1ResponsesRequest = zod.SchemaTypes<typeof zod.XaiResponseRequestSchema>["input"];
 
 /** The request of `POST v1.responses.compact`. */
-export type PostV1ResponsesCompactRequest = zod.XaiResponseCompactRequest;
+export type PostV1ResponsesCompactRequest = zod.SchemaTypes<typeof zod.XaiResponseCompactRequestSchema>["input"];
 
 /** The request of `POST v1.stt`. */
-export type PostV1SttRequest = zod.XaiSttRequest;
+export type PostV1SttRequest = zod.SchemaTypes<typeof zod.XaiSttRequestSchema>["input"];
 
 /** The request of `WS v1.stt`. */
-export type WsV1SttRequest = zod.XaiSttStreamingParams;
+export type WsV1SttRequest = zod.SchemaTypes<typeof zod.XaiSttStreamingParamsSchema>["input"];
 
 /** The request of `POST v1.tokenizeText`. */
-export type PostV1TokenizeTextRequest = zod.XaiTokenizeTextRequest;
+export type PostV1TokenizeTextRequest = zod.SchemaTypes<typeof zod.XaiTokenizeTextRequestSchema>["input"];
 
 /** The request of `POST v1.tts`. */
-export type PostV1TtsRequest = zod.XaiTtsRequest;
+export type PostV1TtsRequest = zod.SchemaTypes<typeof zod.XaiTtsRequestSchema>["input"];
 
 /** The request of `POST v1.videos.edits`. */
-export type PostV1VideosEditsRequest = zod.XaiVideoEditRequest;
+export type PostV1VideosEditsRequest = zod.SchemaTypes<typeof zod.XaiVideoEditRequestSchema>["input"];
 
 /** The request of `POST v1.videos.extensions`. */
-export type PostV1VideosExtensionsRequest = zod.XaiVideoExtendRequest;
+export type PostV1VideosExtensionsRequest = zod.SchemaTypes<typeof zod.XaiVideoExtendRequestSchema>["input"];
 
 /** The request of `POST v1.videos.generations`. */
-export type PostV1VideosGenerationsRequest = zod.XaiVideoGenerateRequest;
+export type PostV1VideosGenerationsRequest = zod.SchemaTypes<typeof zod.XaiVideoGenerateRequestSchema>["input"];
 
 /** The request of `POST v1.videos.generations.imageToVideo`. */
-export type PostV1VideosGenerationsImageToVideoRequest = zod.XaiGrokImagineVideo15ImageToVideoRequest;
+export type PostV1VideosGenerationsImageToVideoRequest = zod.SchemaTypes<typeof zod.XaiGrokImagineVideo15ImageToVideoRequestSchema>["input"];
 
 /** The object `createXai` returns: every endpoint at its path. */
 export type XaiProvider = {
@@ -275,7 +331,7 @@ export type XaiProvider = {
       responses: {
         (request: PostV1ResponsesRequest, signal?: AbortSignal): Promise<XaiResponseResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1ResponsesRequest>;
+        readonly schema: typeof zod.XaiResponseRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -286,7 +342,7 @@ export type XaiProvider = {
         compact: {
           (request: PostV1ResponsesCompactRequest, signal?: AbortSignal): Promise<XaiResponseCompactResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ResponsesCompactRequest>;
+          readonly schema: typeof zod.XaiResponseCompactRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -299,7 +355,7 @@ export type XaiProvider = {
         completions: {
           (request: PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<XaiChatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ChatCompletionsRequest>;
+          readonly schema: typeof zod.XaiChatRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -312,7 +368,7 @@ export type XaiProvider = {
         generations: {
           (request: PostV1ImagesGenerationsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ImagesGenerationsRequest>;
+          readonly schema: typeof zod.XaiImageGenerateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -323,7 +379,7 @@ export type XaiProvider = {
         edits: {
           (request: PostV1ImagesEditsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ImagesEditsRequest>;
+          readonly schema: typeof zod.XaiImageEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -336,7 +392,7 @@ export type XaiProvider = {
         generations: {
           (request?: PostV1VideosGenerationsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiVideoAsyncResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1VideosGenerationsRequest>;
+          readonly schema: typeof zod.XaiVideoGenerateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -347,7 +403,7 @@ export type XaiProvider = {
           imageToVideo: {
             (request?: PostV1VideosGenerationsImageToVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiGrokImagineVideo15ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV1VideosGenerationsImageToVideoRequest>;
+            readonly schema: typeof zod.XaiGrokImagineVideo15ImageToVideoRequestSchema;
           };
         };
         /**
@@ -357,7 +413,7 @@ export type XaiProvider = {
         edits: {
           (request: PostV1VideosEditsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiVideoAsyncResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1VideosEditsRequest>;
+          readonly schema: typeof zod.XaiVideoEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -368,7 +424,7 @@ export type XaiProvider = {
         extensions: {
           (request: PostV1VideosExtensionsRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<XaiVideoAsyncResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1VideosExtensionsRequest>;
+          readonly schema: typeof zod.XaiVideoExtendRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -380,7 +436,7 @@ export type XaiProvider = {
       files: {
         (file: FileInput, filename: string, purpose?: string, signal?: AbortSignal): Promise<XaiFileObject>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1FilesRequest>;
+        readonly schema: typeof zod.XaiFileUploadRequestSchema;
       } & {
         /**
          * `POST https://api.x.ai/v1/files/{fileId}/public-url`
@@ -389,7 +445,7 @@ export type XaiProvider = {
         publicUrl: {
           (fileId: string, request?: PostV1FilesPublicUrlRequest, signal?: AbortSignal): Promise<XaiFilePublicUrlResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1FilesPublicUrlRequest>;
+          readonly schema: typeof zod.XaiFilePublicUrlRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -411,7 +467,7 @@ export type XaiProvider = {
       batches: {
         (request: PostV1BatchesRequest, signal?: AbortSignal): Promise<XaiBatch>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1BatchesRequest>;
+        readonly schema: typeof zod.XaiBatchCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -431,7 +487,7 @@ export type XaiProvider = {
         requests: {
           (batchId: string, request: PostV1BatchesRequestsRequest, signal?: AbortSignal): Promise<void>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1BatchesRequestsRequest>;
+          readonly schema: typeof zod.XaiBatchAddRequestsBodySchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -444,7 +500,7 @@ export type XaiProvider = {
         search: {
           (request: PostV1DocumentsSearchRequest, signal?: AbortSignal): Promise<XaiDocumentSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1DocumentsSearchRequest>;
+          readonly schema: typeof zod.XaiDocumentSearchRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -456,7 +512,7 @@ export type XaiProvider = {
       tokenizeText: {
         (request: PostV1TokenizeTextRequest, signal?: AbortSignal): Promise<XaiTokenizeTextResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1TokenizeTextRequest>;
+        readonly schema: typeof zod.XaiTokenizeTextRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -468,7 +524,7 @@ export type XaiProvider = {
         clientSecrets: {
           (request?: PostV1RealtimeClientSecretsRequest, signal?: AbortSignal): Promise<XaiRealtimeClientSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1RealtimeClientSecretsRequest>;
+          readonly schema: typeof zod.XaiRealtimeClientSecretRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -480,7 +536,7 @@ export type XaiProvider = {
       tts: {
         (request: PostV1TtsRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1TtsRequest>;
+        readonly schema: typeof zod.XaiTtsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -491,7 +547,7 @@ export type XaiProvider = {
       stt: {
         (request?: PostV1SttRequest, signal?: AbortSignal): Promise<XaiSttResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1SttRequest>;
+        readonly schema: typeof zod.XaiSttRequestSchema;
       };
       /**
        * `POST https://api.x.ai/v1/custom-voices`
@@ -500,7 +556,7 @@ export type XaiProvider = {
       customVoices: {
         (request: PostV1CustomVoicesRequest, signal?: AbortSignal): Promise<XaiCustomVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1CustomVoicesRequest>;
+        readonly schema: typeof zod.XaiCustomVoiceCreateRequestSchema;
       };
     };
     managementApi: {
@@ -512,7 +568,7 @@ export type XaiProvider = {
         collections: {
           (request: PostManagementApiV1CollectionsRequest, signal?: AbortSignal): Promise<XaiCollection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostManagementApiV1CollectionsRequest>;
+          readonly schema: typeof zod.XaiCollectionCreateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -523,7 +579,7 @@ export type XaiProvider = {
           documents: {
             (collectionId: string, fileId: string, request?: PostManagementApiV1CollectionsDocumentsRequest, signal?: AbortSignal): Promise<void>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostManagementApiV1CollectionsDocumentsRequest>;
+            readonly schema: typeof zod.XaiDocumentAddRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -537,7 +593,7 @@ export type XaiProvider = {
             usage: {
               (teamId: string, request: PostManagementApiV1BillingTeamsUsageRequest, signal?: AbortSignal): Promise<XaiBillingUsageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostManagementApiV1BillingTeamsUsageRequest>;
+              readonly schema: typeof zod.XaiBillingUsageRequestSchema;
             };
           };
         };
@@ -804,7 +860,7 @@ export type XaiProvider = {
         collections: {
           (collectionId: string, request?: PutManagementApiV1CollectionsRequest, signal?: AbortSignal): Promise<XaiCollection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PutManagementApiV1CollectionsRequest>;
+          readonly schema: typeof zod.XaiCollectionUpdateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -820,7 +876,7 @@ export type XaiProvider = {
       customVoices: {
         (voiceId: string, request?: PatchV1CustomVoicesRequest, signal?: AbortSignal): Promise<XaiCustomVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PatchV1CustomVoicesRequest>;
+        readonly schema: typeof zod.XaiCustomVoiceUpdateRequestSchema;
       };
     };
     managementApi: {
@@ -853,7 +909,7 @@ export type XaiProvider = {
       stt: {
         (options: XaiSttSessionOptions): Promise<XaiSttConnection>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<WsV1SttRequest>;
+        readonly schema: typeof zod.XaiSttStreamingParamsSchema;
       };
     };
   };

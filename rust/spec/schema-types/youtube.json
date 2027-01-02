@@ -1,0 +1,26 @@
+{"schemas":{
+"YouTubeChannelsListRequestSchema":{"input":"{\n  part: string;\n  id?: string | undefined;\n  mine?: boolean | undefined;\n  forUsername?: string | undefined;\n  maxResults?: number | undefined;\n  pageToken?: string | undefined;\n}"},
+"YouTubeGetTranscriptRequestSchema":{"input":"{\n  videoId: string;\n  lang?: string | undefined;\n}"},
+"YouTubeGetVideoMetadataRequestSchema":{"input":"{\n  videoId: string;\n}"},
+"YouTubeLocalizationsInputSchema":{"input":"{\n  [x: string]: {\n    title: string;\n    description?: string | undefined;\n  };\n}"},
+"YouTubeOptionsSchema":{"input":"{\n  accessToken?: string | undefined;\n  baseURL?: string | undefined;\n  timeout?: number | undefined;\n  fetch?: ((input: RequestInfo | URL, init?: RequestInit | undefined) => Promise<Response>) | undefined;\n}"},
+"YouTubeRecordingDetailsInputSchema":{"input":"{\n  recordingDate?: string | undefined;\n}"},
+"YouTubeVideoSnippetInputSchema":{"input":"{\n  title: string;\n  description?: string | undefined;\n  tags?: string[] | undefined;\n  categoryId?: string | undefined;\n  defaultLanguage?: string | undefined;\n}"},
+"YouTubeVideoStatusInputSchema":{"input":"{\n  embeddable?: boolean | undefined;\n  license?: \"youtube\" | \"creativeCommon\" | undefined;\n  privacyStatus?: \"public\" | \"private\" | \"unlisted\" | undefined;\n  publicStatsViewable?: boolean | undefined;\n  publishAt?: string | undefined;\n  selfDeclaredMadeForKids?: boolean | undefined;\n  containsSyntheticMedia?: boolean | undefined;\n}"},
+"YouTubeVideosInsertRequestSchema":{"input":"{\n  video: Blob;\n  snippet?: {\n    title: string;\n    description?: string | undefined;\n    tags?: string[] | undefined;\n    categoryId?: string | undefined;\n    defaultLanguage?: string | undefined;\n  } | undefined;\n  status?: {\n    embeddable?: boolean | undefined;\n    license?: \"youtube\" | \"creativeCommon\" | undefined;\n    privacyStatus?: \"public\" | \"private\" | \"unlisted\" | undefined;\n    publicStatsViewable?: boolean | undefined;\n    publishAt?: string | undefined;\n    selfDeclaredMadeForKids?: boolean | undefined;\n    containsSyntheticMedia?: boolean | undefined;\n  } | undefined;\n  recordingDetails?: {\n    recordingDate?: string | undefined;\n  } | undefined;\n  localizations?: Record<string, {\n    title: string;\n    description?: string | undefined;\n  }> | undefined;\n  notifySubscribers?: boolean | undefined;\n  onBehalfOfContentOwner?: string | undefined;\n  onBehalfOfContentOwnerChannel?: string | undefined;\n}"}
+},
+"types":{
+"YouTubeChannelsListParsedRequest":"export type YouTubeChannelsListParsedRequest = SchemaTypes<typeof YouTubeChannelsListRequestSchema>[\"output\"];",
+"YouTubeChannelsListRequest":"export type YouTubeChannelsListRequest = SchemaTypes<typeof YouTubeChannelsListRequestSchema>[\"input\"];",
+"YouTubeChannelsListRequestInput":"export type YouTubeChannelsListRequestInput = YouTubeChannelsListRequest;",
+"YouTubeGetTranscriptParsedRequest":"export type YouTubeGetTranscriptParsedRequest = SchemaTypes<typeof YouTubeGetTranscriptRequestSchema>[\"output\"];",
+"YouTubeGetTranscriptRequest":"export type YouTubeGetTranscriptRequest = SchemaTypes<typeof YouTubeGetTranscriptRequestSchema>[\"input\"];",
+"YouTubeGetTranscriptRequestInput":"export type YouTubeGetTranscriptRequestInput = YouTubeGetTranscriptRequest;",
+"YouTubeGetVideoMetadataParsedRequest":"export type YouTubeGetVideoMetadataParsedRequest = SchemaTypes<typeof YouTubeGetVideoMetadataRequestSchema>[\"output\"];",
+"YouTubeGetVideoMetadataRequest":"export type YouTubeGetVideoMetadataRequest = SchemaTypes<typeof YouTubeGetVideoMetadataRequestSchema>[\"input\"];",
+"YouTubeGetVideoMetadataRequestInput":"export type YouTubeGetVideoMetadataRequestInput = YouTubeGetVideoMetadataRequest;",
+"YouTubeOptions":"export type YouTubeOptions = SchemaTypes<typeof YouTubeOptionsSchema>[\"output\"];",
+"YouTubeVideosInsertParsedRequest":"export type YouTubeVideosInsertParsedRequest = SchemaTypes<typeof YouTubeVideosInsertRequestSchema>[\"output\"];",
+"YouTubeVideosInsertRequest":"export type YouTubeVideosInsertRequest = SchemaTypes<typeof YouTubeVideosInsertRequestSchema>[\"input\"];",
+"YouTubeVideosInsertRequestInput":"export type YouTubeVideosInsertRequestInput = YouTubeVideosInsertRequest;"
+}}

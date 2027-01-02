@@ -15,8 +15,29 @@ import {
   createKie,
 } from "../kie/index.js";
 import { createOpenAi } from "../openai/index.js";
+import { PROVIDERS } from "../../../migrate/lib/providers.mjs";
+import { BinanceAvgPriceRequestSchema } from "../binance/zod.js";
 
 const chatOf = (client) => client.post.v1.chat.completions;
+
+// Use the runtime table, including aliases and names without a Schema suffix.
+// Every name is a real export in both modules, sharing one validator object.
+for (const name of Object.keys(PROVIDERS)) {
+  const { PROVIDER } = await import(`../${name}/provider.js`);
+  const index = await import(`../${name}/index.js`);
+  const schemas = await import(`../${name}/zod.js`);
+  const checked = new Map();
+  for (const [key, place] of Object.entries(JSON.parse(PROVIDER.checks).named)) {
+    const schema = schemas[key];
+    const at = `${name}.${key}`;
+    assert.equal(schema?.constructor.name, "Schema", at);
+    assert.equal(index[key], schema, at);
+    assert.equal(typeof schema.safeParse, "function", at);
+    assert.equal(schema.optional, undefined, at);
+    if (checked.has(place)) assert.equal(schema, checked.get(place), at);
+    checked.set(place, schema);
+  }
+}
 
 function membersAreListed() {
   const chat = chatOf(createOpenAi({ apiKey: "key-1" }));
@@ -24,6 +45,22 @@ function membersAreListed() {
   assert.equal(Object.entries(chat)[0][1], chat.schema);
   assert.equal(chat.schema.safeParse({}).success, false);
   assert.equal(Object.assign({}, chat).example, chat.example);
+}
+
+function standardSchema() {
+  const schema = BinanceAvgPriceRequestSchema;
+  const standard = schema["~standard"];
+  assert.equal(standard.version, 1);
+  assert.equal(standard.vendor, "apicity");
+  assert.equal(standard, schema["~standard"]);
+  const { validate } = standard;
+  const input = { symbol: "ETH" };
+  assert.deepEqual(validate(input), { value: schema.parse(input) });
+  const invalid = { symbol: "" };
+  const failure = validate(invalid);
+  assert.deepEqual(failure.issues, schema.safeParse(invalid).error.issues);
+  assert.deepEqual(failure.issues[0].path, ["symbol"]);
+  assert.equal(typeof failure.issues[0].message, "string");
 }
 
 function membersCanBeReplaced() {
@@ -68,6 +105,7 @@ function aSchemaSeesWhatJsonLeavesOut() {
 
 const checks = [
   membersAreListed,
+  standardSchema,
   membersCanBeReplaced,
   aPayGateKeepsThem,
   aSchemaSeesWhatJsonLeavesOut,

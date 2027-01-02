@@ -76,13 +76,13 @@ export interface Flow2ApiOptions extends ClientOptions {
 }
 
 /** The request of `POST v1.chat.completions`. */
-export type V1ChatCompletionsRequest = zod.Flow2ApiChatCompletionRequest;
+export type V1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.Flow2ApiChatCompletionRequestSchema>["input"];
 
 /** The request of `POST v1beta.models.generateContent`. */
-export type V1betaModelsGenerateContentRequest = zod.Flow2ApiGenerateContentRequest;
+export type V1betaModelsGenerateContentRequest = zod.SchemaTypes<typeof zod.Flow2ApiGenerateContentRequestSchema>["input"];
 
 /** The request of `POST v1beta.models.streamGenerateContent`. */
-export type V1betaModelsStreamGenerateContentRequest = zod.Flow2ApiGenerateContentRequest;
+export type V1betaModelsStreamGenerateContentRequest = zod.SchemaTypes<typeof zod.Flow2ApiGenerateContentRequestSchema>["input"];
 
 /** The object `createFlow2Api` returns: every endpoint at its path. */
 export type Flow2ApiProvider = {
@@ -112,7 +112,7 @@ export type Flow2ApiProvider = {
         (request: V1ChatCompletionsRequest & { stream?: false }, signal?: AbortSignal): Promise<Flow2ApiChatCompletion>;
         (request: V1ChatCompletionsRequest, signal?: AbortSignal): Promise<Flow2ApiChatCompletion | AsyncIterable<Flow2ApiChatCompletionChunk>>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1ChatCompletionsRequest>;
+        readonly schema: typeof zod.Flow2ApiChatCompletionRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -140,7 +140,7 @@ export type Flow2ApiProvider = {
       generateContent: {
         (model: string, request: V1betaModelsGenerateContentRequest, signal?: AbortSignal): Promise<Flow2ApiGenerateContentResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1betaModelsGenerateContentRequest>;
+        readonly schema: typeof zod.Flow2ApiGenerateContentRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -151,7 +151,7 @@ export type Flow2ApiProvider = {
       streamGenerateContent: {
         (model: string, request: V1betaModelsStreamGenerateContentRequest, signal?: AbortSignal): Promise<AsyncIterable<Flow2ApiStreamGenerateContentChunk>>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1betaModelsStreamGenerateContentRequest>;
+        readonly schema: typeof zod.Flow2ApiGenerateContentRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };

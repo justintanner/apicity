@@ -57,7 +57,7 @@ export interface TiktokCreativeCenterOptions extends ClientOptions {
 }
 
 /** The request of `GET ads.creativeOne.report.creativeCenterGetTopContentsList`. */
-export type AdsCreativeOneReportCreativeCenterGetTopContentsListRequest = zod.TiktokCreativeCenterGetTopContentsListRequest;
+export type AdsCreativeOneReportCreativeCenterGetTopContentsListRequest = zod.SchemaTypes<typeof zod.TiktokCreativeCenterGetTopContentsListRequestSchema>["input"];
 
 /** The object `createTiktokCreativeCenter` returns: every endpoint at its path. */
 export type TiktokCreativeCenterProvider = {
@@ -71,7 +71,7 @@ export type TiktokCreativeCenterProvider = {
         creativeCenterGetTopContentsList: {
           (request: AdsCreativeOneReportCreativeCenterGetTopContentsListRequest, signal?: AbortSignal): Promise<TiktokCreativeCenterGetTopContentsListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<AdsCreativeOneReportCreativeCenterGetTopContentsListRequest>;
+          readonly schema: typeof zod.TiktokCreativeCenterGetTopContentsListRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };

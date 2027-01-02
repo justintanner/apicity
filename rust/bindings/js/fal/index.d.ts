@@ -712,6 +712,359 @@ export type {
   RequestSchema,
 };
 
+export {
+  FalAlibabaHappyHorseImageToVideoRequestSchema,
+  FalAlibabaHappyHorseReferenceToVideoRequestSchema,
+  FalAlibabaHappyHorseTextToVideoRequestSchema,
+  FalAlibabaHappyHorseV1p1ImageToVideoRequestSchema,
+  FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema,
+  FalAlibabaHappyHorseV1p1TextToVideoRequestSchema,
+  FalAlibabaHappyHorseVideoEditRequestSchema,
+  FalAlibabaHappyWanEditVideoRequestSchema,
+  FalAlibabaHappyWanExtendVideoRequestSchema,
+  FalAlibabaHappyWanImageToVideoRequestSchema,
+  FalAlibabaHappyWanPrimeEditVideoRequestSchema,
+  FalAlibabaHappyWanPrimeExtendVideoRequestSchema,
+  FalAlibabaHappyWanPrimeImageToVideoRequestSchema,
+  FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema,
+  FalAlibabaHappyWanPrimeTextToVideoRequestSchema,
+  FalAlibabaHappyWanReferenceToVideoRequestSchema,
+  FalAlibabaHappyWanTextToVideoRequestSchema,
+  FalAlibabaQwenAudio3TtsRequestSchema,
+  FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
+  FalAlibabaQwenImage3EditRequestSchema,
+  FalAlibabaQwenImage3TextToImageRequestSchema,
+  FalAlibabaQwenImage3p5EditRequestSchema,
+  FalAlibabaQwenImage3p5ImageSizeSchema,
+  FalAlibabaQwenImage3p5TextToImageRequestSchema,
+  FalBlackforestlabsFlux3EditVideoRequestSchema,
+  FalBriaFibo2EditRequestSchema,
+  FalBriaFibo2GenerateRequestSchema,
+  FalBriaFiboEdit1p5EditRequestSchema,
+  FalBriaFiboEdit1p5ExpandRequestSchema,
+  FalBriaFiboEdit1p5ProductHoldingRequestSchema,
+  FalBriaFiboEdit1p5VirtualTryOnRequestSchema,
+  FalBriaFiboGen1p5TextToImageRequestSchema,
+  FalBriaGuidedRemoveBackgroundRequestSchema,
+  FalBytedanceSeedance2p0UsImageToVideoRequestSchema,
+  FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema,
+  FalBytedanceSeedance2p0UsTextToVideoRequestSchema,
+  FalBytedanceSeedance2p5DraftCompleteRequestSchema,
+  FalBytedanceSeedance2p5FlashImageToVideoRequestSchema,
+  FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema,
+  FalBytedanceSeedance2p5FlashTextToVideoRequestSchema,
+  FalBytedanceSeedance2p5UsDraftCompleteRequestSchema,
+  FalBytedanceSeedance2p5UsImageToVideoRequestSchema,
+  FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema,
+  FalBytedanceSeedance2p5UsTextToVideoRequestSchema,
+  FalBytedanceSeedance2p6FlashImageToVideoRequestSchema,
+  FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema,
+  FalBytedanceSeedance2p6FlashTextToVideoRequestSchema,
+  FalBytedanceSeedance2p6ImageToVideoRequestSchema,
+  FalBytedanceSeedance2p6ReferenceToVideoRequestSchema,
+  FalBytedanceSeedance2p6TextToVideoRequestSchema,
+  FalBytedanceSeedreamV5FlashEditRequestSchema,
+  FalBytedanceSeedreamV5FlashLayerizeRequestSchema,
+  FalBytedanceSeedreamV5FlashTextToImageRequestSchema,
+  FalDeletePayloadsRequestSchema,
+  FalElevenlabsMusicRequestSchema,
+  FalElevenlabsMusicV2RequestSchema,
+  FalElevenlabsMusicV2p5RequestSchema,
+  FalElevenlabsSpeechToTextScribeV2RequestSchema,
+  FalElevenlabsTtsElevenV4RequestSchema,
+  FalElevenlabsTtsElevenV4TurboRequestSchema,
+  FalFilesUploadLocalRequestSchema,
+  FalFilesUploadUrlRequestSchema,
+  FalFlux2FlexRequestSchema,
+  FalFlux3DraftEnhanceRequestSchema,
+  FalFlux3EditImageRequestSchema,
+  FalFlux3ExtendVideoDraftRequestSchema,
+  FalFlux3ExtendVideoRequestSchema,
+  FalFlux3FirstLastFrameToVideoDraftRequestSchema,
+  FalFlux3FirstLastFrameToVideoRequestSchema,
+  FalFlux3ImageToVideoDraftRequestSchema,
+  FalFlux3ImageToVideoRequestSchema,
+  FalFlux3KeyframeSchema,
+  FalFlux3KeyframesToVideoDraftRequestSchema,
+  FalFlux3KeyframesToVideoRequestSchema,
+  FalFlux3KleinBoundingBoxSchema,
+  FalFlux3KleinBoxSchema,
+  FalFlux3KleinEditBoundingBoxSchema,
+  FalFlux3KleinEditImageLoraRequestSchema,
+  FalFlux3KleinEditImageRequestSchema,
+  FalFlux3KleinImageSizeSchema,
+  FalFlux3KleinLoraSchema,
+  FalFlux3KleinTextToImageLoraRequestSchema,
+  FalFlux3KleinTextToImageRequestSchema,
+  FalFlux3KleinTrainerRequestSchema,
+  FalFlux3MaxImageToVideoRequestSchema,
+  FalFlux3MaxKeyframeSchema,
+  FalFlux3MaxKeyframesToVideoRequestSchema,
+  FalFlux3MaxTextToVideoRequestSchema,
+  FalFlux3TextToImageRequestSchema,
+  FalFlux3TextToVideoDraftRequestSchema,
+  FalFlux3TextToVideoRequestSchema,
+  FalFlux3p1BoundingBoxSchema,
+  FalFlux3p1BoxSchema,
+  FalFlux3p1EditBoundingBoxSchema,
+  FalFlux3p1EditImageRequestSchema,
+  FalFlux3p1FastEditImageRequestSchema,
+  FalFlux3p1FastImageToVideoRequestSchema,
+  FalFlux3p1FastReferenceToVideoRequestSchema,
+  FalFlux3p1FastTextToImageRequestSchema,
+  FalFlux3p1FastTextToVideoRequestSchema,
+  FalFlux3p1ImageToVideoRequestSchema,
+  FalFlux3p1ReferenceToVideoRequestSchema,
+  FalFlux3p1TextToImageRequestSchema,
+  FalFlux3p1TextToVideoRequestSchema,
+  FalFluxVideoUpscaleRequestSchema,
+  FalGeminiOmniFlashEditRequestSchema,
+  FalGeminiOmniFlashImageToVideoRequestSchema,
+  FalGeminiOmniFlashReferenceToVideoRequestSchema,
+  FalGeminiOmniFlashRequestSchema,
+  FalGeminiOmniFlashV1p1EditRequestSchema,
+  FalGeminiOmniFlashV1p1ImageToVideoRequestSchema,
+  FalGeminiOmniFlashV1p1ReferenceToVideoRequestSchema,
+  FalGeminiOmniFlashV1p1TextToVideoRequestSchema,
+  FalGeminiOmniFlashV1p2EditRequestSchema,
+  FalGeminiOmniFlashV1p2ExtendRequestSchema,
+  FalGeminiOmniFlashV1p2ImageToVideoRequestSchema,
+  FalGeminiOmniFlashV1p2ReferenceToVideoRequestSchema,
+  FalGeminiOmniFlashV1p2TextToVideoRequestSchema,
+  FalGeminiOmniFlashV1p2UpscaleRequestSchema,
+  FalGoogleGemini3p8FlashLiteTtsRequestSchema,
+  FalGoogleGemini3p8FlashTtsRequestSchema,
+  FalGoogleLyria3p5RequestSchema,
+  FalGoogleLyria4RequestSchema,
+  FalHeygenAvatar3DigitalTwinRequestSchema,
+  FalHeygenAvatar4DigitalTwinRequestSchema,
+  FalHeygenAvatar4ImageToVideoRequestSchema,
+  FalHeygenAvatar5DigitalTwinRequestSchema,
+  FalHeygenHeygenVideoImageToVideoRequestSchema,
+  FalHeygenHeygenVideoReferenceToVideoRequestSchema,
+  FalHeygenHeygenVideoTextToVideoRequestSchema,
+  FalHeygenHeygenVoiceRequestSchema,
+  FalHeygenHeygenVoiceTurboRequestSchema,
+  FalHeygenV2TranslatePrecisionRequestSchema,
+  FalHeygenV2TranslateSpeedRequestSchema,
+  FalHeygenV2VideoAgentRequestSchema,
+  FalHeygenV3FillerWordRemovalRequestSchema,
+  FalHeygenV3LipsyncPrecisionRequestSchema,
+  FalHeygenV3LipsyncSpeedRequestSchema,
+  FalHeygenV3VideoAgentRequestSchema,
+  FalHunyuanImageV3InstructEditRequestSchema,
+  FalIdeogramV4p5EditRequestSchema,
+  FalIdeogramV4p5RequestSchema,
+  FalIdeogramVectorImageToVectorRequestSchema,
+  FalIdeogramVectorTextToVectorRequestSchema,
+  FalKandinsky6ProImageToVideoRequestSchema,
+  FalKandinsky6ProTextToVideoRequestSchema,
+  FalKlingV4FlashImageToVideoRequestSchema,
+  FalKlingV4FlashReferenceToVideoRequestSchema,
+  FalKlingV4FlashTextToVideoRequestSchema,
+  FalKlingV4FlashVideoToVideoRequestSchema,
+  FalKlingV4ImageToImageRequestSchema,
+  FalKlingV4ImageToVideoRequestSchema,
+  FalKlingV4LongImageRequestSchema,
+  FalKlingV4ReferenceToVideoRequestSchema,
+  FalKlingV4TextToImageRequestSchema,
+  FalKlingV4TextToVideoRequestSchema,
+  FalKlingV4VideoToVideoEditRequestSchema,
+  FalKlingV4p5PreviewImageToVideoRequestSchema,
+  FalKlingV4p5PreviewReferenceToVideoRequestSchema,
+  FalKlingV4p5PreviewTextToVideoRequestSchema,
+  FalKlingVideoO3ProImageToVideoRequestSchema,
+  FalKlingVideoO3ProReferenceToVideoRequestSchema,
+  FalKlingVideoO3ProTextToVideoRequestSchema,
+  FalKlingVideoO3ProVideoToVideoEditRequestSchema,
+  FalKlingVideoO3ProVideoToVideoReferenceRequestSchema,
+  FalKlingVideoO3StandardImageToVideoRequestSchema,
+  FalKlingVideoO3p4kImageToVideoRequestSchema,
+  FalKlingVideoO3p4kReferenceToVideoRequestSchema,
+  FalKlingVideoO3p4kTextToVideoRequestSchema,
+  FalKlingVideoV3ProImageToVideoRequestSchema,
+  FalKlingVideoV3ProTextToVideoRequestSchema,
+  FalKlingVideoV3StandardImageToVideoRequestSchema,
+  FalKlingVideoV3StandardTextToVideoRequestSchema,
+  FalKlingVideoV3TurboProImageToVideoRequestSchema,
+  FalKlingVideoV3TurboProTextToVideoRequestSchema,
+  FalKlingVideoV3TurboStandardImageToVideoRequestSchema,
+  FalKlingVideoV3TurboStandardTextToVideoRequestSchema,
+  FalKreaV3EditRequestSchema,
+  FalKreaV3TextToImageRequestSchema,
+  FalLightricksLtx2p5AudioToVideoFastRequestSchema,
+  FalLightricksLtx2p5AudioToVideoProRequestSchema,
+  FalLightricksLtx2p5TextToVideoFastRequestSchema,
+  FalLightricksLtx2p5TextToVideoProRequestSchema,
+  FalLogsStreamRequestSchema,
+  FalLtx2p5ImageToVideoFastRequestSchema,
+  FalLtx2p5ImageToVideoProRequestSchema,
+  FalLumaAgentRayV3p2ImageToVideoRequestSchema,
+  FalLumaAgentRayV3p2ReframeRequestSchema,
+  FalLumaAgentRayV3p2TextToVideoRequestSchema,
+  FalLumaAgentRayV3p2VideoToVideoRequestSchema,
+  FalLyria3ProRequestSchema,
+  FalMarigoldV2RequestSchema,
+  FalMeshyV6LiteRetextureRequestSchema,
+  FalMeshyV7ImageTo3dRequestSchema,
+  FalMeshyV7p1ImageTo3dRequestSchema,
+  FalMeshyV7p1MultiImageTo3dRequestSchema,
+  FalMeshyV7p1TextTo3dRequestSchema,
+  FalMetaMuseImageEditRequestSchema,
+  FalMetaMuseImageTextToImageRequestSchema,
+  FalMetaMuseVideo2ContinueVideoRequestSchema,
+  FalMetaMuseVideo2ImageToVideoRequestSchema,
+  FalMetaMuseVideo2ReferenceToVideoRequestSchema,
+  FalMetaMuseVideo2TextToVideoRequestSchema,
+  FalMetaMuseVideo2VideoToVideoRequestSchema,
+  FalMicrosoftMaiImage2p7EditRequestSchema,
+  FalMicrosoftMaiImage2p7FlashEditRequestSchema,
+  FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
+  FalMicrosoftMaiImage2p7TextToImageRequestSchema,
+  FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema,
+  FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema,
+  FalMinimaxH3Flf2vTrainerRequestSchema,
+  FalMinimaxH3I2vTrainerRequestSchema,
+  FalMinimaxH3ImageToVideoLoraRequestSchema,
+  FalMinimaxH3ImageToVideoRequestSchema,
+  FalMinimaxH3MaxCameraControlsRequestSchema,
+  FalMinimaxH3MaxExtendVideoRequestSchema,
+  FalMinimaxH3MaxImageToVideoRequestSchema,
+  FalMinimaxH3MaxInsertVideoRequestSchema,
+  FalMinimaxH3MaxLipSyncImageToVideoRequestSchema,
+  FalMinimaxH3MaxRecastRequestSchema,
+  FalMinimaxH3MaxReferenceToVideoRequestSchema,
+  FalMinimaxH3MaxReframeVideoRequestSchema,
+  FalMinimaxH3MaxRelightRequestSchema,
+  FalMinimaxH3MaxTextToVideoRequestSchema,
+  FalMinimaxH3MaxThreeDToVideoRequestSchema,
+  FalMinimaxH3MaxTurboExtendVideoRequestSchema,
+  FalMinimaxH3MaxTurboImageToVideoRequestSchema,
+  FalMinimaxH3MaxTurboReferenceToVideoRequestSchema,
+  FalMinimaxH3MaxTurboTextToVideoRequestSchema,
+  FalMinimaxH3Ref2vaTrainerRequestSchema,
+  FalMinimaxH3ReferenceToVideoLoraRequestSchema,
+  FalMinimaxH3ReferenceToVideoRequestSchema,
+  FalMinimaxH3T2vTrainerRequestSchema,
+  FalMinimaxH3TextToVideoLoraRequestSchema,
+  FalMinimaxH3TextToVideoRequestSchema,
+  FalMinimaxMusic3RequestSchema,
+  FalMinimaxMusicV2p5AudioFormatSchema,
+  FalMinimaxMusicV2p5AudioSettingSchema,
+  FalMinimaxMusicV2p5BitrateSchema,
+  FalMinimaxMusicV2p5RequestSchema,
+  FalMinimaxMusicV2p5SampleRateSchema,
+  FalMireloAiSfx2p0TextToAudioRequestSchema,
+  FalMireloAiSfx2p0VideoToAudioRequestSchema,
+  FalMireloAiSfx2p0VideoToVideoRequestSchema,
+  FalMurekaApiGenerateInstrumentalRequestSchema,
+  FalMurekaApiGenerateLyricsRequestSchema,
+  FalMurekaApiGeneratePodcastRequestSchema,
+  FalMurekaApiGenerateSongRequestSchema,
+  FalMurekaV9p6GenerateInstrumentalRequestSchema,
+  FalMurekaV9p6GenerateSongRequestSchema,
+  FalNanoBanana2EditRequestSchema,
+  FalNanoBanana2LiteEditRequestSchema,
+  FalNanoBanana2LiteTextToImageRequestSchema,
+  FalNanoBanana2TextToImageRequestSchema,
+  FalNanoBanana2p1EditRequestSchema,
+  FalNanoBanana2p1TextToImageRequestSchema,
+  FalNanoBanana3DensePerceptionRequestSchema,
+  FalNanoBanana3EditRequestSchema,
+  FalNanoBanana3LayerDecompositionRequestSchema,
+  FalNanoBanana3SegmentRequestSchema,
+  FalNanoBanana3SvgLayeringRequestSchema,
+  FalNanoBanana3TextToImageRequestSchema,
+  FalNanoBanana3UpsampleRequestSchema,
+  FalNanoBanana3VideoToImageRequestSchema,
+  FalNanoBananaEditRequestSchema,
+  FalNanoBananaProEditRequestSchema,
+  FalNanoBananaProTextToImageRequestSchema,
+  FalNanoBananaTextToImageRequestSchema,
+  FalNvidiaCosmos3SuperImageToVideoRequestSchema,
+  FalOpenaiGptImage2EditRequestSchema,
+  FalOpenaiGptImage2RequestSchema,
+  FalOpenaiGptImage2p5FlareEditRequestSchema,
+  FalOpenaiGptImage2p5FlareTextToImageRequestSchema,
+  FalOpenaiGptImage2p5SunburstEditRequestSchema,
+  FalOpenaiGptImage2p5SunburstTextToImageRequestSchema,
+  FalOpenaiGptImage2p6FlareEditRequestSchema,
+  FalOpenaiGptImage2p6FlareTextToImageRequestSchema,
+  FalOpenaiGptImage2p6SunburstEditRequestSchema,
+  FalOpenaiGptImage2p6SunburstTextToImageRequestSchema,
+  FalOpenrouterRouterDecisionsRequestSchema,
+  FalOptionsSchema,
+  FalPixelcutLoopingVideoRequestSchema,
+  FalPixverseMusicVideoVibemvRequestSchema,
+  FalPixverseV7ImageToVideoRequestSchema,
+  FalPixverseV7ReferenceToVideoRequestSchema,
+  FalPixverseV7TextToVideoRequestSchema,
+  FalPricingEstimateRequestSchema,
+  FalQueueSubmitRequestSchema,
+  FalQwenImageEditRequestSchema,
+  FalQwenImageRequestSchema,
+  FalRecraftV4p1FlashTextToImageRequestSchema,
+  FalSandAiMagi2ImageToVideoRequestSchema,
+  FalSandAiMagi2ReferenceToVideoRequestSchema,
+  FalSandAiMagi2TextToVideoRequestSchema,
+  FalSeedSpeechTtsV2RequestSchema,
+  FalSeedance2p0FastImageToVideoRequestSchema,
+  FalSeedance2p0FastReferenceToVideoRequestSchema,
+  FalSeedance2p0FastTextToVideoRequestSchema,
+  FalSeedance2p0ImageToVideoRequestSchema,
+  FalSeedance2p0MiniImageToVideoRequestSchema,
+  FalSeedance2p0MiniReferenceToVideoRequestSchema,
+  FalSeedance2p0MiniTextToVideoRequestSchema,
+  FalSeedance2p0ReferenceToVideoRequestSchema,
+  FalSeedance2p0TextToVideoRequestSchema,
+  FalSeedance2p5ImageToVideoRequestSchema,
+  FalSeedance2p5ReferenceToVideoRequestSchema,
+  FalSeedance2p5TextToVideoRequestSchema,
+  FalSeedreamV55EditRequestSchema,
+  FalSeedreamV55LayerizeRequestSchema,
+  FalSeedreamV55TextToImageRequestSchema,
+  FalSeedreamV5LiteEditRequestSchema,
+  FalSeedreamV5LiteTextToImageRequestSchema,
+  FalSeedreamV5ProEditRequestSchema,
+  FalSeedreamV5ProLayerizeRequestSchema,
+  FalSeedreamV5ProTextToImageRequestSchema,
+  FalStorageUploadCompleteMultipartRequestSchema,
+  FalStorageUploadInitiateMultipartRequestSchema,
+  FalStorageUploadInitiateRequestSchema,
+  FalTopazUpscaleImagePrecisionRequestSchema,
+  FalTopazUpscaleVideoPrecisionRequestSchema,
+  FalTripo3dP2ImageTo3dRequestSchema,
+  FalTripo3dP2TextTo3dRequestSchema,
+  FalVeedCleanAudioRequestSchema,
+  FalVeo3p1ImageToVideoRequestSchema,
+  FalVeo3p1TextToVideoRequestSchema,
+  FalViduQ4ImageToVideoRequestSchema,
+  FalViduQ4ReferenceToVideoRequestSchema,
+  FalVirtualTryOnRequestSchema,
+  FalWan3p0ImageToVideoRequestSchema,
+  FalWan3p0ReferenceToVideoRequestSchema,
+  FalWan3p0TextToVideoRequestSchema,
+  FalWanV2p7EditRequestSchema,
+  FalWanV2p7EditVideoRequestSchema,
+  FalWanV2p7ImageToVideoRequestSchema,
+  FalWanV2p7ReferenceToVideoRequestSchema,
+  FalWanV2p7TextToImageRequestSchema,
+  FalWanV2p7TextToVideoRequestSchema,
+  FalXaiGrokImagineImageEditRequestSchema,
+  FalXaiGrokImagineImageRequestSchema,
+  FalXaiGrokImagineImageV2p0EditRequestSchema,
+  FalXaiGrokImagineImageV2p0TextToImageRequestSchema,
+  FalXaiGrokImagineVideoEditVideoRequestSchema,
+  FalXaiGrokImagineVideoExtendVideoRequestSchema,
+  FalXaiGrokImagineVideoImageToVideoRequestSchema,
+  FalXaiGrokImagineVideoReferenceToVideoRequestSchema,
+  FalXaiGrokImagineVideoV1p5ImageToVideoRequestSchema,
+  FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema,
+  FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema,
+  FalXaiGrokImagineVideoV1p5ReferenceToVideoRequestSchema,
+  FalXaiGrokImagineVideoV1p5TextToVideoRequestSchema,
+  FalXaiGrokVoiceRequestSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export {
   createRateLimiter,
@@ -736,1054 +1089,1054 @@ export interface FalOptions extends ClientOptions {
 }
 
 /** The request of `POST klingVideo.o3.standard.imageToVideo`. */
-export type RunKlingVideoO3StandardImageToVideoRequest = zod.FalKlingVideoO3StandardImageToVideoRequest;
+export type RunKlingVideoO3StandardImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3StandardImageToVideoRequestSchema>["input"];
 
 /** The request of `POST flux2Flex`. */
-export type RunFlux2FlexRequest = zod.FalFlux2FlexRequest;
+export type RunFlux2FlexRequest = zod.SchemaTypes<typeof zod.FalFlux2FlexRequestSchema>["input"];
 
 /** The request of `POST kandinsky6Pro.imageToVideo`. */
-export type RunKandinsky6ProImageToVideoRequest = zod.FalKandinsky6ProImageToVideoRequest;
+export type RunKandinsky6ProImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKandinsky6ProImageToVideoRequestSchema>["input"];
 
 /** The request of `POST kandinsky6Pro.textToVideo`. */
-export type RunKandinsky6ProTextToVideoRequest = zod.FalKandinsky6ProTextToVideoRequest;
+export type RunKandinsky6ProTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKandinsky6ProTextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.qwenImage3.edit`. */
-export type RunAlibabaQwenImage3EditRequest = zod.FalAlibabaQwenImage3EditRequest;
+export type RunAlibabaQwenImage3EditRequest = zod.SchemaTypes<typeof zod.FalAlibabaQwenImage3EditRequestSchema>["input"];
 
 /** The request of `POST alibaba.qwenImage3.textToImage`. */
-export type RunAlibabaQwenImage3TextToImageRequest = zod.FalAlibabaQwenImage3TextToImageRequest;
+export type RunAlibabaQwenImage3TextToImageRequest = zod.SchemaTypes<typeof zod.FalAlibabaQwenImage3TextToImageRequestSchema>["input"];
 
 /** The request of `POST alibaba.qwenImage3p5.edit`. */
-export type RunAlibabaQwenImage3p5EditRequest = zod.FalAlibabaQwenImage3p5EditRequest;
+export type RunAlibabaQwenImage3p5EditRequest = zod.SchemaTypes<typeof zod.FalAlibabaQwenImage3p5EditRequestSchema>["input"];
 
 /** The request of `POST alibaba.qwenImage3p5.textToImage`. */
-export type RunAlibabaQwenImage3p5TextToImageRequest = zod.FalAlibabaQwenImage3p5TextToImageRequest;
+export type RunAlibabaQwenImage3p5TextToImageRequest = zod.SchemaTypes<typeof zod.FalAlibabaQwenImage3p5TextToImageRequestSchema>["input"];
 
 /** The request of `POST alibaba.wan3p0.textToVideo`. */
-export type RunAlibabaWan3p0TextToVideoRequest = zod.FalWan3p0TextToVideoRequest;
+export type RunAlibabaWan3p0TextToVideoRequest = zod.SchemaTypes<typeof zod.FalWan3p0TextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.wan3p0.imageToVideo`. */
-export type RunAlibabaWan3p0ImageToVideoRequest = zod.FalWan3p0ImageToVideoRequest;
+export type RunAlibabaWan3p0ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalWan3p0ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.wan3p0.referenceToVideo`. */
-export type RunAlibabaWan3p0ReferenceToVideoRequest = zod.FalWan3p0ReferenceToVideoRequest;
+export type RunAlibabaWan3p0ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalWan3p0ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.wan3p0Prime.textToVideo`. */
-export type RunAlibabaWan3p0PrimeTextToVideoRequest = zod.FalWan3p0TextToVideoRequest;
+export type RunAlibabaWan3p0PrimeTextToVideoRequest = zod.SchemaTypes<typeof zod.FalWan3p0TextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.wan3p0Prime.imageToVideo`. */
-export type RunAlibabaWan3p0PrimeImageToVideoRequest = zod.FalWan3p0ImageToVideoRequest;
+export type RunAlibabaWan3p0PrimeImageToVideoRequest = zod.SchemaTypes<typeof zod.FalWan3p0ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.wan3p0Prime.referenceToVideo`. */
-export type RunAlibabaWan3p0PrimeReferenceToVideoRequest = zod.FalWan3p0ReferenceToVideoRequest;
+export type RunAlibabaWan3p0PrimeReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalWan3p0ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.extendVideo`. */
-export type RunBlackforestlabsFlux3ExtendVideoRequest = zod.FalFlux3ExtendVideoRequest;
+export type RunBlackforestlabsFlux3ExtendVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3ExtendVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.firstLastFrameToVideo`. */
-export type RunBlackforestlabsFlux3FirstLastFrameToVideoRequest = zod.FalFlux3FirstLastFrameToVideoRequest;
+export type RunBlackforestlabsFlux3FirstLastFrameToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3FirstLastFrameToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.imageToVideo`. */
-export type RunBlackforestlabsFlux3ImageToVideoRequest = zod.FalFlux3ImageToVideoRequest;
+export type RunBlackforestlabsFlux3ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.imageToVideo.draft`. */
-export type RunBlackforestlabsFlux3ImageToVideoDraftRequest = zod.FalFlux3ImageToVideoDraftRequest;
+export type RunBlackforestlabsFlux3ImageToVideoDraftRequest = zod.SchemaTypes<typeof zod.FalFlux3ImageToVideoDraftRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.extendVideo.draft`. */
-export type RunBlackforestlabsFlux3ExtendVideoDraftRequest = zod.FalFlux3ExtendVideoDraftRequest;
+export type RunBlackforestlabsFlux3ExtendVideoDraftRequest = zod.SchemaTypes<typeof zod.FalFlux3ExtendVideoDraftRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.firstLastFrameToVideo.draft`. */
-export type RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest = zod.FalFlux3FirstLastFrameToVideoDraftRequest;
+export type RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest = zod.SchemaTypes<typeof zod.FalFlux3FirstLastFrameToVideoDraftRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.keyframesToVideo.draft`. */
-export type RunBlackforestlabsFlux3KeyframesToVideoDraftRequest = zod.FalFlux3KeyframesToVideoDraftRequest;
+export type RunBlackforestlabsFlux3KeyframesToVideoDraftRequest = zod.SchemaTypes<typeof zod.FalFlux3KeyframesToVideoDraftRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.keyframesToVideo`. */
-export type RunBlackforestlabsFlux3KeyframesToVideoRequest = zod.FalFlux3KeyframesToVideoRequest;
+export type RunBlackforestlabsFlux3KeyframesToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3KeyframesToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.textToVideo`. */
-export type RunBlackforestlabsFlux3TextToVideoRequest = zod.FalFlux3TextToVideoRequest;
+export type RunBlackforestlabsFlux3TextToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3TextToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.textToVideo.draft`. */
-export type RunBlackforestlabsFlux3TextToVideoDraftRequest = zod.FalFlux3TextToVideoDraftRequest;
+export type RunBlackforestlabsFlux3TextToVideoDraftRequest = zod.SchemaTypes<typeof zod.FalFlux3TextToVideoDraftRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.draftEnhance`. */
-export type RunBlackforestlabsFlux3DraftEnhanceRequest = zod.FalFlux3DraftEnhanceRequest;
+export type RunBlackforestlabsFlux3DraftEnhanceRequest = zod.SchemaTypes<typeof zod.FalFlux3DraftEnhanceRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3Max.imageToVideo`. */
-export type RunBlackforestlabsFlux3MaxImageToVideoRequest = zod.FalFlux3MaxImageToVideoRequest;
+export type RunBlackforestlabsFlux3MaxImageToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3MaxImageToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3Max.keyframesToVideo`. */
-export type RunBlackforestlabsFlux3MaxKeyframesToVideoRequest = zod.FalFlux3MaxKeyframesToVideoRequest;
+export type RunBlackforestlabsFlux3MaxKeyframesToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3MaxKeyframesToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3Max.textToVideo`. */
-export type RunBlackforestlabsFlux3MaxTextToVideoRequest = zod.FalFlux3MaxTextToVideoRequest;
+export type RunBlackforestlabsFlux3MaxTextToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3MaxTextToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.fluxVideoUpscale`. */
-export type RunBlackforestlabsFluxVideoUpscaleRequest = zod.FalFluxVideoUpscaleRequest;
+export type RunBlackforestlabsFluxVideoUpscaleRequest = zod.SchemaTypes<typeof zod.FalFluxVideoUpscaleRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.fast.imageToVideo`. */
-export type RunBytedanceSeedance2p0FastImageToVideoRequest = zod.FalSeedance2p0FastImageToVideoRequest;
+export type RunBytedanceSeedance2p0FastImageToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0FastImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.mini.imageToVideo`. */
-export type RunBytedanceSeedance2p0MiniImageToVideoRequest = zod.FalSeedance2p0MiniImageToVideoRequest;
+export type RunBytedanceSeedance2p0MiniImageToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0MiniImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.mini.referenceToVideo`. */
-export type RunBytedanceSeedance2p0MiniReferenceToVideoRequest = zod.FalSeedance2p0MiniReferenceToVideoRequest;
+export type RunBytedanceSeedance2p0MiniReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0MiniReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.mini.textToVideo`. */
-export type RunBytedanceSeedance2p0MiniTextToVideoRequest = zod.FalSeedance2p0MiniTextToVideoRequest;
+export type RunBytedanceSeedance2p0MiniTextToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0MiniTextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.fast.referenceToVideo`. */
-export type RunBytedanceSeedance2p0FastReferenceToVideoRequest = zod.FalSeedance2p0FastReferenceToVideoRequest;
+export type RunBytedanceSeedance2p0FastReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0FastReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.fast.textToVideo`. */
-export type RunBytedanceSeedance2p0FastTextToVideoRequest = zod.FalSeedance2p0FastTextToVideoRequest;
+export type RunBytedanceSeedance2p0FastTextToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0FastTextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.imageToVideo`. */
-export type RunBytedanceSeedance2p0ImageToVideoRequest = zod.FalSeedance2p0ImageToVideoRequest;
+export type RunBytedanceSeedance2p0ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.referenceToVideo`. */
-export type RunBytedanceSeedance2p0ReferenceToVideoRequest = zod.FalSeedance2p0ReferenceToVideoRequest;
+export type RunBytedanceSeedance2p0ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.textToVideo`. */
-export type RunBytedanceSeedance2p0TextToVideoRequest = zod.FalSeedance2p0TextToVideoRequest;
+export type RunBytedanceSeedance2p0TextToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p0TextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.imageToVideo`. */
-export type RunBytedanceSeedance2p5ImageToVideoRequest = zod.FalSeedance2p5ImageToVideoRequest;
+export type RunBytedanceSeedance2p5ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p5ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.flash.imageToVideo`. */
-export type RunBytedanceSeedance2p5FlashImageToVideoRequest = zod.FalBytedanceSeedance2p5FlashImageToVideoRequest;
+export type RunBytedanceSeedance2p5FlashImageToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.flash.referenceToVideo`. */
-export type RunBytedanceSeedance2p5FlashReferenceToVideoRequest = zod.FalBytedanceSeedance2p5FlashReferenceToVideoRequest;
+export type RunBytedanceSeedance2p5FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.flash.textToVideo`. */
-export type RunBytedanceSeedance2p5FlashTextToVideoRequest = zod.FalBytedanceSeedance2p5FlashTextToVideoRequest;
+export type RunBytedanceSeedance2p5FlashTextToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.referenceToVideo`. */
-export type RunBytedanceSeedance2p5ReferenceToVideoRequest = zod.FalSeedance2p5ReferenceToVideoRequest;
+export type RunBytedanceSeedance2p5ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p5ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.textToVideo`. */
-export type RunBytedanceSeedance2p5TextToVideoRequest = zod.FalSeedance2p5TextToVideoRequest;
+export type RunBytedanceSeedance2p5TextToVideoRequest = zod.SchemaTypes<typeof zod.FalSeedance2p5TextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p6.flash.imageToVideo`. */
-export type RunBytedanceSeedance2p6FlashImageToVideoRequest = zod.FalBytedanceSeedance2p6FlashImageToVideoRequest;
+export type RunBytedanceSeedance2p6FlashImageToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p6FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p6.flash.referenceToVideo`. */
-export type RunBytedanceSeedance2p6FlashReferenceToVideoRequest = zod.FalBytedanceSeedance2p6FlashReferenceToVideoRequest;
+export type RunBytedanceSeedance2p6FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p6.flash.textToVideo`. */
-export type RunBytedanceSeedance2p6FlashTextToVideoRequest = zod.FalBytedanceSeedance2p6FlashTextToVideoRequest;
+export type RunBytedanceSeedance2p6FlashTextToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p6FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p6.imageToVideo`. */
-export type RunBytedanceSeedance2p6ImageToVideoRequest = zod.FalBytedanceSeedance2p6ImageToVideoRequest;
+export type RunBytedanceSeedance2p6ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p6ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p6.referenceToVideo`. */
-export type RunBytedanceSeedance2p6ReferenceToVideoRequest = zod.FalBytedanceSeedance2p6ReferenceToVideoRequest;
+export type RunBytedanceSeedance2p6ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p6ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p6.textToVideo`. */
-export type RunBytedanceSeedance2p6TextToVideoRequest = zod.FalBytedanceSeedance2p6TextToVideoRequest;
+export type RunBytedanceSeedance2p6TextToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p6TextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.lite.edit`. */
-export type RunBytedanceSeedreamV5LiteEditRequest = zod.FalSeedreamV5LiteEditRequest;
+export type RunBytedanceSeedreamV5LiteEditRequest = zod.SchemaTypes<typeof zod.FalSeedreamV5LiteEditRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.lite.textToImage`. */
-export type RunBytedanceSeedreamV5LiteTextToImageRequest = zod.FalSeedreamV5LiteTextToImageRequest;
+export type RunBytedanceSeedreamV5LiteTextToImageRequest = zod.SchemaTypes<typeof zod.FalSeedreamV5LiteTextToImageRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.pro.layerize`. */
-export type RunBytedanceSeedreamV5ProLayerizeRequest = zod.FalSeedreamV5ProLayerizeRequest;
+export type RunBytedanceSeedreamV5ProLayerizeRequest = zod.SchemaTypes<typeof zod.FalSeedreamV5ProLayerizeRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.pro.textToImage`. */
-export type RunBytedanceSeedreamV5ProTextToImageRequest = zod.FalSeedreamV5ProTextToImageRequest;
+export type RunBytedanceSeedreamV5ProTextToImageRequest = zod.SchemaTypes<typeof zod.FalSeedreamV5ProTextToImageRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.pro.edit`. */
-export type RunBytedanceSeedreamV5ProEditRequest = zod.FalSeedreamV5ProEditRequest;
+export type RunBytedanceSeedreamV5ProEditRequest = zod.SchemaTypes<typeof zod.FalSeedreamV5ProEditRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5p5.edit`. */
-export type RunBytedanceSeedreamV5p5EditRequest = zod.FalSeedreamV55EditRequest;
+export type RunBytedanceSeedreamV5p5EditRequest = zod.SchemaTypes<typeof zod.FalSeedreamV55EditRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5p5.layerize`. */
-export type RunBytedanceSeedreamV5p5LayerizeRequest = zod.FalSeedreamV55LayerizeRequest;
+export type RunBytedanceSeedreamV5p5LayerizeRequest = zod.SchemaTypes<typeof zod.FalSeedreamV55LayerizeRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5p5.textToImage`. */
-export type RunBytedanceSeedreamV5p5TextToImageRequest = zod.FalSeedreamV55TextToImageRequest;
+export type RunBytedanceSeedreamV5p5TextToImageRequest = zod.SchemaTypes<typeof zod.FalSeedreamV55TextToImageRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedSpeech.tts.v2`. */
-export type RunBytedanceSeedSpeechTtsV2Request = zod.FalSeedSpeechTtsV2Request;
+export type RunBytedanceSeedSpeechTtsV2Request = zod.SchemaTypes<typeof zod.FalSeedSpeechTtsV2RequestSchema>["input"];
 
 /** The request of `POST falAi.elevenlabs.speechToText.scribeV2`. */
-export type RunFalAiElevenlabsSpeechToTextScribeV2Request = zod.FalElevenlabsSpeechToTextScribeV2Request;
+export type RunFalAiElevenlabsSpeechToTextScribeV2Request = zod.SchemaTypes<typeof zod.FalElevenlabsSpeechToTextScribeV2RequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash`. */
-export type RunGeminiOmniFlashRequest = zod.FalGeminiOmniFlashRequest;
+export type RunGeminiOmniFlashRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.edit`. */
-export type RunGeminiOmniFlashEditRequest = zod.FalGeminiOmniFlashEditRequest;
+export type RunGeminiOmniFlashEditRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashEditRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.imageToVideo`. */
-export type RunGeminiOmniFlashImageToVideoRequest = zod.FalGeminiOmniFlashImageToVideoRequest;
+export type RunGeminiOmniFlashImageToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.referenceToVideo`. */
-export type RunGeminiOmniFlashReferenceToVideoRequest = zod.FalGeminiOmniFlashReferenceToVideoRequest;
+export type RunGeminiOmniFlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST hunyuan.v3.instructEdit`. */
-export type RunHunyuanV3InstructEditRequest = zod.FalHunyuanImageV3InstructEditRequest;
+export type RunHunyuanV3InstructEditRequest = zod.SchemaTypes<typeof zod.FalHunyuanImageV3InstructEditRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3p4k.imageToVideo`. */
-export type RunKlingVideoO3p4kImageToVideoRequest = zod.FalKlingVideoO3p4kImageToVideoRequest;
+export type RunKlingVideoO3p4kImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3p4kImageToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3p4k.referenceToVideo`. */
-export type RunKlingVideoO3p4kReferenceToVideoRequest = zod.FalKlingVideoO3p4kReferenceToVideoRequest;
+export type RunKlingVideoO3p4kReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3p4kReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3p4k.textToVideo`. */
-export type RunKlingVideoO3p4kTextToVideoRequest = zod.FalKlingVideoO3p4kTextToVideoRequest;
+export type RunKlingVideoO3p4kTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3p4kTextToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.pro.imageToVideo`. */
-export type RunKlingVideoV3ProImageToVideoRequest = zod.FalKlingVideoV3ProImageToVideoRequest;
+export type RunKlingVideoV3ProImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3ProImageToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.pro.textToVideo`. */
-export type RunKlingVideoV3ProTextToVideoRequest = zod.FalKlingVideoV3ProTextToVideoRequest;
+export type RunKlingVideoV3ProTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3ProTextToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.standard.imageToVideo`. */
-export type RunKlingVideoV3StandardImageToVideoRequest = zod.FalKlingVideoV3StandardImageToVideoRequest;
+export type RunKlingVideoV3StandardImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3StandardImageToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.standard.textToVideo`. */
-export type RunKlingVideoV3StandardTextToVideoRequest = zod.FalKlingVideoV3StandardTextToVideoRequest;
+export type RunKlingVideoV3StandardTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3StandardTextToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.music3`. */
-export type RunMinimaxMusic3Request = zod.FalMinimaxMusic3Request;
+export type RunMinimaxMusic3Request = zod.SchemaTypes<typeof zod.FalMinimaxMusic3RequestSchema>["input"];
 
 /** The request of `POST meshy.v7.imageTo3d`. */
-export type RunMeshyV7ImageTo3dRequest = zod.FalMeshyV7ImageTo3dRequest;
+export type RunMeshyV7ImageTo3dRequest = zod.SchemaTypes<typeof zod.FalMeshyV7ImageTo3dRequestSchema>["input"];
 
 /** The request of `POST lightricks.ltx2p5.imageToVideo.pro`. */
-export type RunLightricksLtx2p5ImageToVideoProRequest = zod.FalLtx2p5ImageToVideoProRequest;
+export type RunLightricksLtx2p5ImageToVideoProRequest = zod.SchemaTypes<typeof zod.FalLtx2p5ImageToVideoProRequestSchema>["input"];
 
 /** The request of `POST lightricks.ltx2p5.imageToVideo.fast`. */
-export type RunLightricksLtx2p5ImageToVideoFastRequest = zod.FalLtx2p5ImageToVideoFastRequest;
+export type RunLightricksLtx2p5ImageToVideoFastRequest = zod.SchemaTypes<typeof zod.FalLtx2p5ImageToVideoFastRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.textToVideo`. */
-export type RunMinimaxH3TextToVideoRequest = zod.FalMinimaxH3TextToVideoRequest;
+export type RunMinimaxH3TextToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3TextToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.textToVideo.lora`. */
-export type RunMinimaxH3TextToVideoLoraRequest = zod.FalMinimaxH3TextToVideoLoraRequest;
+export type RunMinimaxH3TextToVideoLoraRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3TextToVideoLoraRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.imageToVideo`. */
-export type RunMinimaxH3ImageToVideoRequest = zod.FalMinimaxH3ImageToVideoRequest;
+export type RunMinimaxH3ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.imageToVideo.lora`. */
-export type RunMinimaxH3ImageToVideoLoraRequest = zod.FalMinimaxH3ImageToVideoLoraRequest;
+export type RunMinimaxH3ImageToVideoLoraRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3ImageToVideoLoraRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.referenceToVideo.lora`. */
-export type RunMinimaxH3ReferenceToVideoLoraRequest = zod.FalMinimaxH3ReferenceToVideoLoraRequest;
+export type RunMinimaxH3ReferenceToVideoLoraRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3ReferenceToVideoLoraRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.referenceToVideo`. */
-export type RunMinimaxH3ReferenceToVideoRequest = zod.FalMinimaxH3ReferenceToVideoRequest;
+export type RunMinimaxH3ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.flf2v.trainer`. */
-export type RunMinimaxH3Flf2vTrainerRequest = zod.FalMinimaxH3Flf2vTrainerRequest;
+export type RunMinimaxH3Flf2vTrainerRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3Flf2vTrainerRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.i2v.trainer`. */
-export type RunMinimaxH3I2vTrainerRequest = zod.FalMinimaxH3I2vTrainerRequest;
+export type RunMinimaxH3I2vTrainerRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3I2vTrainerRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.ref2va.trainer`. */
-export type RunMinimaxH3Ref2vaTrainerRequest = zod.FalMinimaxH3Ref2vaTrainerRequest;
+export type RunMinimaxH3Ref2vaTrainerRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3Ref2vaTrainerRequestSchema>["input"];
 
 /** The request of `POST minimax.h3.t2v.trainer`. */
-export type RunMinimaxH3T2vTrainerRequest = zod.FalMinimaxH3T2vTrainerRequest;
+export type RunMinimaxH3T2vTrainerRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3T2vTrainerRequestSchema>["input"];
 
 /** The request of `POST nanoBanana.edit`. */
-export type RunNanoBananaEditRequest = zod.FalNanoBananaEditRequest;
+export type RunNanoBananaEditRequest = zod.SchemaTypes<typeof zod.FalNanoBananaEditRequestSchema>["input"];
 
 /** The request of `POST nanoBanana.textToImage`. */
-export type RunNanoBananaTextToImageRequest = zod.FalNanoBananaTextToImageRequest;
+export type RunNanoBananaTextToImageRequest = zod.SchemaTypes<typeof zod.FalNanoBananaTextToImageRequestSchema>["input"];
 
 /** The request of `POST nanoBanana2.edit`. */
-export type RunNanoBanana2EditRequest = zod.FalNanoBanana2EditRequest;
+export type RunNanoBanana2EditRequest = zod.SchemaTypes<typeof zod.FalNanoBanana2EditRequestSchema>["input"];
 
 /** The request of `POST nanoBanana2.textToImage`. */
-export type RunNanoBanana2TextToImageRequest = zod.FalNanoBanana2TextToImageRequest;
+export type RunNanoBanana2TextToImageRequest = zod.SchemaTypes<typeof zod.FalNanoBanana2TextToImageRequestSchema>["input"];
 
 /** The request of `POST nanoBanana2Lite.edit`. */
-export type RunNanoBanana2LiteEditRequest = zod.FalNanoBanana2LiteEditRequest;
+export type RunNanoBanana2LiteEditRequest = zod.SchemaTypes<typeof zod.FalNanoBanana2LiteEditRequestSchema>["input"];
 
 /** The request of `POST nanoBanana2Lite.textToImage`. */
-export type RunNanoBanana2LiteTextToImageRequest = zod.FalNanoBanana2LiteTextToImageRequest;
+export type RunNanoBanana2LiteTextToImageRequest = zod.SchemaTypes<typeof zod.FalNanoBanana2LiteTextToImageRequestSchema>["input"];
 
 /** The request of `POST nanoBananaPro.edit`. */
-export type RunNanoBananaProEditRequest = zod.FalNanoBananaProEditRequest;
+export type RunNanoBananaProEditRequest = zod.SchemaTypes<typeof zod.FalNanoBananaProEditRequestSchema>["input"];
 
 /** The request of `POST nanoBananaPro.textToImage`. */
-export type RunNanoBananaProTextToImageRequest = zod.FalNanoBananaProTextToImageRequest;
+export type RunNanoBananaProTextToImageRequest = zod.SchemaTypes<typeof zod.FalNanoBananaProTextToImageRequestSchema>["input"];
 
 /** The request of `POST qwenImage`. */
-export type RunQwenImageRequest = zod.FalQwenImageRequest;
+export type RunQwenImageRequest = zod.SchemaTypes<typeof zod.FalQwenImageRequestSchema>["input"];
 
 /** The request of `POST qwenImage.edit`. */
-export type RunQwenImageEditRequest = zod.FalQwenImageEditRequest;
+export type RunQwenImageEditRequest = zod.SchemaTypes<typeof zod.FalQwenImageEditRequestSchema>["input"];
 
 /** The request of `POST storage.upload.completeMultipart`. */
-export type StorageUploadCompleteMultipartRequest = zod.FalStorageUploadCompleteMultipartRequest;
+export type StorageUploadCompleteMultipartRequest = zod.SchemaTypes<typeof zod.FalStorageUploadCompleteMultipartRequestSchema>["input"];
 
 /** The request of `POST storage.upload.initiate`. */
-export type StorageUploadInitiateRequest = zod.FalStorageUploadInitiateRequest;
+export type StorageUploadInitiateRequest = zod.SchemaTypes<typeof zod.FalStorageUploadInitiateRequestSchema>["input"];
 
 /** The request of `POST storage.upload.initiateMultipart`. */
-export type StorageUploadInitiateMultipartRequest = zod.FalStorageUploadInitiateMultipartRequest;
+export type StorageUploadInitiateMultipartRequest = zod.SchemaTypes<typeof zod.FalStorageUploadInitiateMultipartRequestSchema>["input"];
 
 /** The request of `POST topaz.upscale.image.precision`. */
-export type RunTopazUpscaleImagePrecisionRequest = zod.FalTopazUpscaleImagePrecisionRequest;
+export type RunTopazUpscaleImagePrecisionRequest = zod.SchemaTypes<typeof zod.FalTopazUpscaleImagePrecisionRequestSchema>["input"];
 
 /** The request of `POST topaz.upscale.video.precision`. */
-export type RunTopazUpscaleVideoPrecisionRequest = zod.FalTopazUpscaleVideoPrecisionRequest;
+export type RunTopazUpscaleVideoPrecisionRequest = zod.SchemaTypes<typeof zod.FalTopazUpscaleVideoPrecisionRequestSchema>["input"];
 
 /** The request of `POST v1.models.pricing.estimate`. */
-export type PostV1ModelsPricingEstimateRequest = zod.FalPricingEstimateRequest;
+export type PostV1ModelsPricingEstimateRequest = zod.SchemaTypes<typeof zod.FalPricingEstimateRequestSchema>["input"];
 
 /** The request of `DELETE v1.models.requests.payloads`. */
-export type DeleteV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
+export type DeleteV1ModelsRequestsPayloadsRequest = zod.SchemaTypes<typeof zod.FalDeletePayloadsRequestSchema>["input"];
 
 /** The request of `POST v1.queue.submit`. */
-export type PostV1QueueSubmitRequest = zod.FalQueueSubmitRequest;
+export type PostV1QueueSubmitRequest = zod.SchemaTypes<typeof zod.FalQueueSubmitRequestSchema>["input"];
 
 /** The request of `POST v1.serverless.files.uploadLocal`. */
-export type PostV1ServerlessFilesUploadLocalRequest = zod.FalFilesUploadLocalRequest;
+export type PostV1ServerlessFilesUploadLocalRequest = zod.SchemaTypes<typeof zod.FalFilesUploadLocalRequestSchema>["input"];
 
 /** The request of `POST v1.serverless.files.uploadUrl`. */
-export type PostV1ServerlessFilesUploadUrlRequest = zod.FalFilesUploadUrlRequest;
+export type PostV1ServerlessFilesUploadUrlRequest = zod.SchemaTypes<typeof zod.FalFilesUploadUrlRequestSchema>["input"];
 
 /** The request of `POST v1.serverless.logs.stream`. */
-export type V1ServerlessLogsStreamRequest = zod.FalLogsStreamRequest;
+export type V1ServerlessLogsStreamRequest = zod.SchemaTypes<typeof zod.FalLogsStreamRequestSchema>["input"];
 
 /** The request of `POST veo3p1.imageToVideo`. */
-export type RunVeo3p1ImageToVideoRequest = zod.FalVeo3p1ImageToVideoRequest;
+export type RunVeo3p1ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalVeo3p1ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST veo3p1.textToVideo`. */
-export type RunVeo3p1TextToVideoRequest = zod.FalVeo3p1TextToVideoRequest;
+export type RunVeo3p1TextToVideoRequest = zod.SchemaTypes<typeof zod.FalVeo3p1TextToVideoRequestSchema>["input"];
 
 /** The request of `POST virtualTryOn`. */
-export type RunVirtualTryOnRequest = zod.FalVirtualTryOnRequest;
+export type RunVirtualTryOnRequest = zod.SchemaTypes<typeof zod.FalVirtualTryOnRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.edit`. */
-export type RunWanV2p7EditRequest = zod.FalWanV2p7EditRequest;
+export type RunWanV2p7EditRequest = zod.SchemaTypes<typeof zod.FalWanV2p7EditRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.editVideo`. */
-export type RunWanV2p7EditVideoRequest = zod.FalWanV2p7EditVideoRequest;
+export type RunWanV2p7EditVideoRequest = zod.SchemaTypes<typeof zod.FalWanV2p7EditVideoRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.imageToVideo`. */
-export type RunWanV2p7ImageToVideoRequest = zod.FalWanV2p7ImageToVideoRequest;
+export type RunWanV2p7ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalWanV2p7ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.pro.edit`. */
-export type RunWanV2p7ProEditRequest = zod.FalWanV2p7EditRequest;
+export type RunWanV2p7ProEditRequest = zod.SchemaTypes<typeof zod.FalWanV2p7EditRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.pro.textToImage`. */
-export type RunWanV2p7ProTextToImageRequest = zod.FalWanV2p7TextToImageRequest;
+export type RunWanV2p7ProTextToImageRequest = zod.SchemaTypes<typeof zod.FalWanV2p7TextToImageRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.referenceToVideo`. */
-export type RunWanV2p7ReferenceToVideoRequest = zod.FalWanV2p7ReferenceToVideoRequest;
+export type RunWanV2p7ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalWanV2p7ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.textToImage`. */
-export type RunWanV2p7TextToImageRequest = zod.FalWanV2p7TextToImageRequest;
+export type RunWanV2p7TextToImageRequest = zod.SchemaTypes<typeof zod.FalWanV2p7TextToImageRequestSchema>["input"];
 
 /** The request of `POST wan.v2p7.textToVideo`. */
-export type RunWanV2p7TextToVideoRequest = zod.FalWanV2p7TextToVideoRequest;
+export type RunWanV2p7TextToVideoRequest = zod.SchemaTypes<typeof zod.FalWanV2p7TextToVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineImage`. */
-export type RunXaiGrokImagineImageRequest = zod.FalXaiGrokImagineImageRequest;
+export type RunXaiGrokImagineImageRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineImageRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineImage.edit`. */
-export type RunXaiGrokImagineImageEditRequest = zod.FalXaiGrokImagineImageEditRequest;
+export type RunXaiGrokImagineImageEditRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineImageEditRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineImage.v2p0.edit`. */
-export type RunXaiGrokImagineImageV2p0EditRequest = zod.FalXaiGrokImagineImageV2p0EditRequest;
+export type RunXaiGrokImagineImageV2p0EditRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineImageV2p0EditRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineImage.v2p0.textToImage`. */
-export type RunXaiGrokImagineImageV2p0TextToImageRequest = zod.FalXaiGrokImagineImageV2p0TextToImageRequest;
+export type RunXaiGrokImagineImageV2p0TextToImageRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineImageV2p0TextToImageRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.editVideo`. */
-export type RunXaiGrokImagineVideoEditVideoRequest = zod.FalXaiGrokImagineVideoEditVideoRequest;
+export type RunXaiGrokImagineVideoEditVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoEditVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.extendVideo`. */
-export type RunXaiGrokImagineVideoExtendVideoRequest = zod.FalXaiGrokImagineVideoExtendVideoRequest;
+export type RunXaiGrokImagineVideoExtendVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoExtendVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.imageToVideo`. */
-export type RunXaiGrokImagineVideoImageToVideoRequest = zod.FalXaiGrokImagineVideoImageToVideoRequest;
+export type RunXaiGrokImagineVideoImageToVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoImageToVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.referenceToVideo`. */
-export type RunXaiGrokImagineVideoReferenceToVideoRequest = zod.FalXaiGrokImagineVideoReferenceToVideoRequest;
+export type RunXaiGrokImagineVideoReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.v1p5.referenceToVideo`. */
-export type RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest = zod.FalXaiGrokImagineVideoV1p5ReferenceToVideoRequest;
+export type RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoV1p5ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3MaxTurbo.extendVideo`. */
-export type RunMinimaxH3MaxTurboExtendVideoRequest = zod.FalMinimaxH3MaxTurboExtendVideoRequest;
+export type RunMinimaxH3MaxTurboExtendVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxTurboExtendVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.v1p5.lite.textToVideo`. */
-export type RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest = zod.FalXaiGrokImagineVideoV1p5LiteTextToVideoRequest;
+export type RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.recast`. */
-export type RunMinimaxH3MaxRecastRequest = zod.FalMinimaxH3MaxRecastRequest;
+export type RunMinimaxH3MaxRecastRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxRecastRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.editImage`. */
-export type RunBlackforestlabsFlux3EditImageRequest = zod.FalFlux3EditImageRequest;
+export type RunBlackforestlabsFlux3EditImageRequest = zod.SchemaTypes<typeof zod.FalFlux3EditImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.textToImage`. */
-export type RunBlackforestlabsFlux3TextToImageRequest = zod.FalFlux3TextToImageRequest;
+export type RunBlackforestlabsFlux3TextToImageRequest = zod.SchemaTypes<typeof zod.FalFlux3TextToImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.editImage`. */
-export type RunBlackforestlabsFlux3p1EditImageRequest = zod.FalFlux3p1EditImageRequest;
+export type RunBlackforestlabsFlux3p1EditImageRequest = zod.SchemaTypes<typeof zod.FalFlux3p1EditImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.fast.editImage`. */
-export type RunBlackforestlabsFlux3p1FastEditImageRequest = zod.FalFlux3p1EditImageRequest;
+export type RunBlackforestlabsFlux3p1FastEditImageRequest = zod.SchemaTypes<typeof zod.FalFlux3p1EditImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.fast.imageToVideo`. */
-export type RunBlackforestlabsFlux3p1FastImageToVideoRequest = zod.FalFlux3p1FastImageToVideoRequest;
+export type RunBlackforestlabsFlux3p1FastImageToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastImageToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.fast.referenceToVideo`. */
-export type RunBlackforestlabsFlux3p1FastReferenceToVideoRequest = zod.FalFlux3p1FastReferenceToVideoRequest;
+export type RunBlackforestlabsFlux3p1FastReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.fast.textToImage`. */
-export type RunBlackforestlabsFlux3p1FastTextToImageRequest = zod.FalFlux3p1FastTextToImageRequest;
+export type RunBlackforestlabsFlux3p1FastTextToImageRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastTextToImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.fast.textToVideo`. */
-export type RunBlackforestlabsFlux3p1FastTextToVideoRequest = zod.FalFlux3p1FastTextToVideoRequest;
+export type RunBlackforestlabsFlux3p1FastTextToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastTextToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.imageToVideo`. */
-export type RunBlackforestlabsFlux3p1ImageToVideoRequest = zod.FalFlux3p1FastImageToVideoRequest;
+export type RunBlackforestlabsFlux3p1ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastImageToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.referenceToVideo`. */
-export type RunBlackforestlabsFlux3p1ReferenceToVideoRequest = zod.FalFlux3p1FastReferenceToVideoRequest;
+export type RunBlackforestlabsFlux3p1ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.textToImage`. */
-export type RunBlackforestlabsFlux3p1TextToImageRequest = zod.FalFlux3p1FastTextToImageRequest;
+export type RunBlackforestlabsFlux3p1TextToImageRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastTextToImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3p1.textToVideo`. */
-export type RunBlackforestlabsFlux3p1TextToVideoRequest = zod.FalFlux3p1FastTextToVideoRequest;
+export type RunBlackforestlabsFlux3p1TextToVideoRequest = zod.SchemaTypes<typeof zod.FalFlux3p1FastTextToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.base.trainer`. */
-export type RunBlackforestlabsFlux3KleinBaseTrainerRequest = zod.FalFlux3KleinTrainerRequest;
+export type RunBlackforestlabsFlux3KleinBaseTrainerRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinTrainerRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.base.trainer.edit`. */
-export type RunBlackforestlabsFlux3KleinBaseTrainerEditRequest = zod.FalFlux3KleinTrainerRequest;
+export type RunBlackforestlabsFlux3KleinBaseTrainerEditRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinTrainerRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.base.textToImage.lora`. */
-export type RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest = zod.FalFlux3KleinTextToImageLoraRequest;
+export type RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinTextToImageLoraRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.base.editImage.lora`. */
-export type RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest = zod.FalFlux3KleinEditImageLoraRequest;
+export type RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinEditImageLoraRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.editImage`. */
-export type RunBlackforestlabsFlux3KleinEditImageRequest = zod.FalFlux3KleinEditImageRequest;
+export type RunBlackforestlabsFlux3KleinEditImageRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinEditImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.editImage.lora`. */
-export type RunBlackforestlabsFlux3KleinEditImageLoraRequest = zod.FalFlux3KleinEditImageLoraRequest;
+export type RunBlackforestlabsFlux3KleinEditImageLoraRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinEditImageLoraRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.textToImage`. */
-export type RunBlackforestlabsFlux3KleinTextToImageRequest = zod.FalFlux3KleinTextToImageRequest;
+export type RunBlackforestlabsFlux3KleinTextToImageRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinTextToImageRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.klein.textToImage.lora`. */
-export type RunBlackforestlabsFlux3KleinTextToImageLoraRequest = zod.FalFlux3KleinTextToImageLoraRequest;
+export type RunBlackforestlabsFlux3KleinTextToImageLoraRequest = zod.SchemaTypes<typeof zod.FalFlux3KleinTextToImageLoraRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.v1p5.lite.imageToVideo`. */
-export type RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest = zod.FalXaiGrokImagineVideoV1p5LiteImageToVideoRequest;
+export type RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema>["input"];
 
 /** The request of `POST ideogram.v4p5.edit`. */
-export type RunIdeogramV4p5EditRequest = zod.FalIdeogramV4p5EditRequest;
+export type RunIdeogramV4p5EditRequest = zod.SchemaTypes<typeof zod.FalIdeogramV4p5EditRequestSchema>["input"];
 
 /** The request of `POST ideogram.v4p5`. */
-export type RunIdeogramV4p5Request = zod.FalIdeogramV4p5Request;
+export type RunIdeogramV4p5Request = zod.SchemaTypes<typeof zod.FalIdeogramV4p5RequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.insertVideo`. */
-export type RunMinimaxH3MaxInsertVideoRequest = zod.FalMinimaxH3MaxInsertVideoRequest;
+export type RunMinimaxH3MaxInsertVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxInsertVideoRequestSchema>["input"];
 
 /** The request of `POST elevenlabs.tts.elevenV4Turbo`. */
-export type RunElevenlabsTtsElevenV4TurboRequest = zod.FalElevenlabsTtsElevenV4TurboRequest;
+export type RunElevenlabsTtsElevenV4TurboRequest = zod.SchemaTypes<typeof zod.FalElevenlabsTtsElevenV4TurboRequestSchema>["input"];
 
 /** The request of `POST elevenlabs.tts.elevenV4`. */
-export type RunElevenlabsTtsElevenV4Request = zod.FalElevenlabsTtsElevenV4Request;
+export type RunElevenlabsTtsElevenV4Request = zod.SchemaTypes<typeof zod.FalElevenlabsTtsElevenV4RequestSchema>["input"];
 
 /** The request of `POST google.gemini3p8FlashTts`. */
-export type RunGoogleGemini3p8FlashTtsRequest = zod.FalGoogleGemini3p8FlashTtsRequest;
+export type RunGoogleGemini3p8FlashTtsRequest = zod.SchemaTypes<typeof zod.FalGoogleGemini3p8FlashTtsRequestSchema>["input"];
 
 /** The request of `POST google.gemini3p8FlashLiteTts`. */
-export type RunGoogleGemini3p8FlashLiteTtsRequest = zod.FalGoogleGemini3p8FlashLiteTtsRequest;
+export type RunGoogleGemini3p8FlashLiteTtsRequest = zod.SchemaTypes<typeof zod.FalGoogleGemini3p8FlashLiteTtsRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.flash.layerize`. */
-export type RunBytedanceSeedreamV5FlashLayerizeRequest = zod.FalBytedanceSeedreamV5FlashLayerizeRequest;
+export type RunBytedanceSeedreamV5FlashLayerizeRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedreamV5FlashLayerizeRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.flash.edit`. */
-export type RunBytedanceSeedreamV5FlashEditRequest = zod.FalBytedanceSeedreamV5FlashEditRequest;
+export type RunBytedanceSeedreamV5FlashEditRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedreamV5FlashEditRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedream.v5.flash.textToImage`. */
-export type RunBytedanceSeedreamV5FlashTextToImageRequest = zod.FalBytedanceSeedreamV5FlashTextToImageRequest;
+export type RunBytedanceSeedreamV5FlashTextToImageRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedreamV5FlashTextToImageRequestSchema>["input"];
 
 /** The request of `POST tripo3d.p2.textTo3d`. */
-export type RunTripo3dP2TextTo3dRequest = zod.FalTripo3dP2TextTo3dRequest;
+export type RunTripo3dP2TextTo3dRequest = zod.SchemaTypes<typeof zod.FalTripo3dP2TextTo3dRequestSchema>["input"];
 
 /** The request of `POST tripo3d.p2.imageTo3d`. */
-export type RunTripo3dP2ImageTo3dRequest = zod.FalTripo3dP2ImageTo3dRequest;
+export type RunTripo3dP2ImageTo3dRequest = zod.SchemaTypes<typeof zod.FalTripo3dP2ImageTo3dRequestSchema>["input"];
 
 /** The request of `POST recraft.v4p1.flash.textToImage`. */
-export type RunRecraftV4p1FlashTextToImageRequest = zod.FalRecraftV4p1FlashTextToImageRequest;
+export type RunRecraftV4p1FlashTextToImageRequest = zod.SchemaTypes<typeof zod.FalRecraftV4p1FlashTextToImageRequestSchema>["input"];
 
 /** The request of `POST meshy.v7p1.textTo3d`. */
-export type RunMeshyV7p1TextTo3dRequest = zod.FalMeshyV7p1TextTo3dRequest;
+export type RunMeshyV7p1TextTo3dRequest = zod.SchemaTypes<typeof zod.FalMeshyV7p1TextTo3dRequestSchema>["input"];
 
 /** The request of `POST meshy.v7p1.imageTo3d`. */
-export type RunMeshyV7p1ImageTo3dRequest = zod.FalMeshyV7p1ImageTo3dRequest;
+export type RunMeshyV7p1ImageTo3dRequest = zod.SchemaTypes<typeof zod.FalMeshyV7p1ImageTo3dRequestSchema>["input"];
 
 /** The request of `POST meshy.v7p1.multiImageTo3d`. */
-export type RunMeshyV7p1MultiImageTo3dRequest = zod.FalMeshyV7p1MultiImageTo3dRequest;
+export type RunMeshyV7p1MultiImageTo3dRequest = zod.SchemaTypes<typeof zod.FalMeshyV7p1MultiImageTo3dRequestSchema>["input"];
 
 /** The request of `POST google.lyria3p5`. */
-export type RunGoogleLyria3p5Request = zod.FalGoogleLyria3p5Request;
+export type RunGoogleLyria3p5Request = zod.SchemaTypes<typeof zod.FalGoogleLyria3p5RequestSchema>["input"];
 
 /** The request of `POST google.lyria4`. */
-export type RunGoogleLyria4Request = zod.FalGoogleLyria4Request;
+export type RunGoogleLyria4Request = zod.SchemaTypes<typeof zod.FalGoogleLyria4RequestSchema>["input"];
 
 /** The request of `POST bria.fiboEdit1p5.virtualTryOn`. */
-export type RunBriaFiboEdit1p5VirtualTryOnRequest = zod.FalBriaFiboEdit1p5VirtualTryOnRequest;
+export type RunBriaFiboEdit1p5VirtualTryOnRequest = zod.SchemaTypes<typeof zod.FalBriaFiboEdit1p5VirtualTryOnRequestSchema>["input"];
 
 /** The request of `POST bria.fiboEdit1p5.productHolding`. */
-export type RunBriaFiboEdit1p5ProductHoldingRequest = zod.FalBriaFiboEdit1p5ProductHoldingRequest;
+export type RunBriaFiboEdit1p5ProductHoldingRequest = zod.SchemaTypes<typeof zod.FalBriaFiboEdit1p5ProductHoldingRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.extendVideo`. */
-export type RunMinimaxH3MaxExtendVideoRequest = zod.FalMinimaxH3MaxExtendVideoRequest;
+export type RunMinimaxH3MaxExtendVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxExtendVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.imageToVideo`. */
-export type RunMinimaxH3MaxImageToVideoRequest = zod.FalMinimaxH3MaxImageToVideoRequest;
+export type RunMinimaxH3MaxImageToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxImageToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.textToVideo`. */
-export type RunMinimaxH3MaxTextToVideoRequest = zod.FalMinimaxH3MaxTextToVideoRequest;
+export type RunMinimaxH3MaxTextToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxTextToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.cameraControls`. */
-export type RunMinimaxH3MaxCameraControlsRequest = zod.FalMinimaxH3MaxCameraControlsRequest;
+export type RunMinimaxH3MaxCameraControlsRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxCameraControlsRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.referenceToVideo`. */
-export type RunMinimaxH3MaxReferenceToVideoRequest = zod.FalMinimaxH3MaxReferenceToVideoRequest;
+export type RunMinimaxH3MaxReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.threeDToVideo`. */
-export type RunMinimaxH3MaxThreeDToVideoRequest = zod.FalMinimaxH3MaxThreeDToVideoRequest;
+export type RunMinimaxH3MaxThreeDToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxThreeDToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.lipSync.imageToVideo`. */
-export type RunMinimaxH3MaxLipSyncImageToVideoRequest = zod.FalMinimaxH3MaxLipSyncImageToVideoRequest;
+export type RunMinimaxH3MaxLipSyncImageToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxLipSyncImageToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3MaxTurbo.imageToVideo`. */
-export type RunMinimaxH3MaxTurboImageToVideoRequest = zod.FalMinimaxH3MaxTurboImageToVideoRequest;
+export type RunMinimaxH3MaxTurboImageToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxTurboImageToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3MaxTurbo.textToVideo`. */
-export type RunMinimaxH3MaxTurboTextToVideoRequest = zod.FalMinimaxH3MaxTurboTextToVideoRequest;
+export type RunMinimaxH3MaxTurboTextToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxTurboTextToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3MaxTurbo.referenceToVideo`. */
-export type RunMinimaxH3MaxTurboReferenceToVideoRequest = zod.FalMinimaxH3MaxTurboReferenceToVideoRequest;
+export type RunMinimaxH3MaxTurboReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxTurboReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.v1p5.textToVideo`. */
-export type RunXaiGrokImagineVideoV1p5TextToVideoRequest = zod.FalXaiGrokImagineVideoV1p5TextToVideoRequest;
+export type RunXaiGrokImagineVideoV1p5TextToVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoV1p5TextToVideoRequestSchema>["input"];
 
 /** The request of `POST xai.grokImagineVideo.v1p5.imageToVideo`. */
-export type RunXaiGrokImagineVideoV1p5ImageToVideoRequest = zod.FalXaiGrokImagineVideoV1p5ImageToVideoRequest;
+export type RunXaiGrokImagineVideoV1p5ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalXaiGrokImagineVideoV1p5ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p1.edit`. */
-export type RunGeminiOmniFlashV1p1EditRequest = zod.FalGeminiOmniFlashV1p1EditRequest;
+export type RunGeminiOmniFlashV1p1EditRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p1EditRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p1.referenceToVideo`. */
-export type RunGeminiOmniFlashV1p1ReferenceToVideoRequest = zod.FalGeminiOmniFlashV1p1ReferenceToVideoRequest;
+export type RunGeminiOmniFlashV1p1ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p1ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p1.imageToVideo`. */
-export type RunGeminiOmniFlashV1p1ImageToVideoRequest = zod.FalGeminiOmniFlashV1p1ImageToVideoRequest;
+export type RunGeminiOmniFlashV1p1ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p1ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p1.textToVideo`. */
-export type RunGeminiOmniFlashV1p1TextToVideoRequest = zod.FalGeminiOmniFlashV1p1TextToVideoRequest;
+export type RunGeminiOmniFlashV1p1TextToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p1TextToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p2.edit`. */
-export type RunGeminiOmniFlashV1p2EditRequest = zod.FalGeminiOmniFlashV1p2EditRequest;
+export type RunGeminiOmniFlashV1p2EditRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p2EditRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p2.referenceToVideo`. */
-export type RunGeminiOmniFlashV1p2ReferenceToVideoRequest = zod.FalGeminiOmniFlashV1p2ReferenceToVideoRequest;
+export type RunGeminiOmniFlashV1p2ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p2ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p2.textToVideo`. */
-export type RunGeminiOmniFlashV1p2TextToVideoRequest = zod.FalGeminiOmniFlashV1p2TextToVideoRequest;
+export type RunGeminiOmniFlashV1p2TextToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p2TextToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p2.imageToVideo`. */
-export type RunGeminiOmniFlashV1p2ImageToVideoRequest = zod.FalGeminiOmniFlashV1p2ImageToVideoRequest;
+export type RunGeminiOmniFlashV1p2ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p2ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p2.extend`. */
-export type RunGeminiOmniFlashV1p2ExtendRequest = zod.FalGeminiOmniFlashV1p2ExtendRequest;
+export type RunGeminiOmniFlashV1p2ExtendRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p2ExtendRequestSchema>["input"];
 
 /** The request of `POST geminiOmniFlash.v1p2.upscale`. */
-export type RunGeminiOmniFlashV1p2UpscaleRequest = zod.FalGeminiOmniFlashV1p2UpscaleRequest;
+export type RunGeminiOmniFlashV1p2UpscaleRequest = zod.SchemaTypes<typeof zod.FalGeminiOmniFlashV1p2UpscaleRequestSchema>["input"];
 
 /** The request of `POST lightricks.ltx2p5.textToVideo.fast`. */
-export type RunLightricksLtx2p5TextToVideoFastRequest = zod.FalLightricksLtx2p5TextToVideoFastRequest;
+export type RunLightricksLtx2p5TextToVideoFastRequest = zod.SchemaTypes<typeof zod.FalLightricksLtx2p5TextToVideoFastRequestSchema>["input"];
 
 /** The request of `POST lightricks.ltx2p5.textToVideo.pro`. */
-export type RunLightricksLtx2p5TextToVideoProRequest = zod.FalLightricksLtx2p5TextToVideoProRequest;
+export type RunLightricksLtx2p5TextToVideoProRequest = zod.SchemaTypes<typeof zod.FalLightricksLtx2p5TextToVideoProRequestSchema>["input"];
 
 /** The request of `POST lightricks.ltx2p5.audioToVideo.pro`. */
-export type RunLightricksLtx2p5AudioToVideoProRequest = zod.FalLightricksLtx2p5AudioToVideoProRequest;
+export type RunLightricksLtx2p5AudioToVideoProRequest = zod.SchemaTypes<typeof zod.FalLightricksLtx2p5AudioToVideoProRequestSchema>["input"];
 
 /** The request of `POST lightricks.ltx2p5.audioToVideo.fast`. */
-export type RunLightricksLtx2p5AudioToVideoFastRequest = zod.FalLightricksLtx2p5AudioToVideoFastRequest;
+export type RunLightricksLtx2p5AudioToVideoFastRequest = zod.SchemaTypes<typeof zod.FalLightricksLtx2p5AudioToVideoFastRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.turbo.standard.textToVideo`. */
-export type RunKlingVideoV3TurboStandardTextToVideoRequest = zod.FalKlingVideoV3TurboStandardTextToVideoRequest;
+export type RunKlingVideoV3TurboStandardTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3TurboStandardTextToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.turbo.standard.imageToVideo`. */
-export type RunKlingVideoV3TurboStandardImageToVideoRequest = zod.FalKlingVideoV3TurboStandardImageToVideoRequest;
+export type RunKlingVideoV3TurboStandardImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3TurboStandardImageToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.turbo.pro.textToVideo`. */
-export type RunKlingVideoV3TurboProTextToVideoRequest = zod.FalKlingVideoV3TurboProTextToVideoRequest;
+export type RunKlingVideoV3TurboProTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3TurboProTextToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.v3.turbo.pro.imageToVideo`. */
-export type RunKlingVideoV3TurboProImageToVideoRequest = zod.FalKlingVideoV3TurboProImageToVideoRequest;
+export type RunKlingVideoV3TurboProImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoV3TurboProImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.qwenAudio3Tts`. */
-export type RunAlibabaQwenAudio3TtsRequest = zod.FalAlibabaQwenAudio3TtsRequest;
+export type RunAlibabaQwenAudio3TtsRequest = zod.SchemaTypes<typeof zod.FalAlibabaQwenAudio3TtsRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyHorse.v1p1.referenceToVideo`. */
-export type RunAlibabaHappyHorseV1p1ReferenceToVideoRequest = zod.FalAlibabaHappyHorseV1p1ReferenceToVideoRequest;
+export type RunAlibabaHappyHorseV1p1ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyHorse.v1p1.imageToVideo`. */
-export type RunAlibabaHappyHorseV1p1ImageToVideoRequest = zod.FalAlibabaHappyHorseV1p1ImageToVideoRequest;
+export type RunAlibabaHappyHorseV1p1ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyHorseV1p1ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyHorse.v1p1.textToVideo`. */
-export type RunAlibabaHappyHorseV1p1TextToVideoRequest = zod.FalAlibabaHappyHorseV1p1TextToVideoRequest;
+export type RunAlibabaHappyHorseV1p1TextToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyHorseV1p1TextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyHorse.videoEdit`. */
-export type RunAlibabaHappyHorseVideoEditRequest = zod.FalAlibabaHappyHorseVideoEditRequest;
+export type RunAlibabaHappyHorseVideoEditRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyHorseVideoEditRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyHorse.textToVideo`. */
-export type RunAlibabaHappyHorseTextToVideoRequest = zod.FalAlibabaHappyHorseTextToVideoRequest;
+export type RunAlibabaHappyHorseTextToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyHorseTextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.imageToVideo`. */
-export type RunAlibabaHappyWanImageToVideoRequest = zod.FalAlibabaHappyWanImageToVideoRequest;
+export type RunAlibabaHappyWanImageToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.editVideo`. */
-export type RunAlibabaHappyWanEditVideoRequest = zod.FalAlibabaHappyWanEditVideoRequest;
+export type RunAlibabaHappyWanEditVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanEditVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.textToVideo`. */
-export type RunAlibabaHappyWanTextToVideoRequest = zod.FalAlibabaHappyWanTextToVideoRequest;
+export type RunAlibabaHappyWanTextToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanTextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.referenceToVideo`. */
-export type RunAlibabaHappyWanReferenceToVideoRequest = zod.FalAlibabaHappyWanReferenceToVideoRequest;
+export type RunAlibabaHappyWanReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.extendVideo`. */
-export type RunAlibabaHappyWanExtendVideoRequest = zod.FalAlibabaHappyWanExtendVideoRequest;
+export type RunAlibabaHappyWanExtendVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanExtendVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.prime.imageToVideo`. */
-export type RunAlibabaHappyWanPrimeImageToVideoRequest = zod.FalAlibabaHappyWanPrimeImageToVideoRequest;
+export type RunAlibabaHappyWanPrimeImageToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanPrimeImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.prime.editVideo`. */
-export type RunAlibabaHappyWanPrimeEditVideoRequest = zod.FalAlibabaHappyWanPrimeEditVideoRequest;
+export type RunAlibabaHappyWanPrimeEditVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanPrimeEditVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.prime.textToVideo`. */
-export type RunAlibabaHappyWanPrimeTextToVideoRequest = zod.FalAlibabaHappyWanPrimeTextToVideoRequest;
+export type RunAlibabaHappyWanPrimeTextToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanPrimeTextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.prime.referenceToVideo`. */
-export type RunAlibabaHappyWanPrimeReferenceToVideoRequest = zod.FalAlibabaHappyWanPrimeReferenceToVideoRequest;
+export type RunAlibabaHappyWanPrimeReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.prime.extendVideo`. */
-export type RunAlibabaHappyWanPrimeExtendVideoRequest = zod.FalAlibabaHappyWanPrimeExtendVideoRequest;
+export type RunAlibabaHappyWanPrimeExtendVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanPrimeExtendVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.us.prime.imageToVideo`. */
-export type RunAlibabaHappyWanUsPrimeImageToVideoRequest = zod.FalAlibabaHappyWanImageToVideoRequest;
+export type RunAlibabaHappyWanUsPrimeImageToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.us.prime.editVideo`. */
-export type RunAlibabaHappyWanUsPrimeEditVideoRequest = zod.FalAlibabaHappyWanEditVideoRequest;
+export type RunAlibabaHappyWanUsPrimeEditVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanEditVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.us.prime.textToVideo`. */
-export type RunAlibabaHappyWanUsPrimeTextToVideoRequest = zod.FalAlibabaHappyWanTextToVideoRequest;
+export type RunAlibabaHappyWanUsPrimeTextToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanTextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.us.prime.referenceToVideo`. */
-export type RunAlibabaHappyWanUsPrimeReferenceToVideoRequest = zod.FalAlibabaHappyWanReferenceToVideoRequest;
+export type RunAlibabaHappyWanUsPrimeReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyWan.us.prime.extendVideo`. */
-export type RunAlibabaHappyWanUsPrimeExtendVideoRequest = zod.FalAlibabaHappyWanExtendVideoRequest;
+export type RunAlibabaHappyWanUsPrimeExtendVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyWanExtendVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyHorse.imageToVideo`. */
-export type RunAlibabaHappyHorseImageToVideoRequest = zod.FalAlibabaHappyHorseImageToVideoRequest;
+export type RunAlibabaHappyHorseImageToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyHorseImageToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.happyHorse.referenceToVideo`. */
-export type RunAlibabaHappyHorseReferenceToVideoRequest = zod.FalAlibabaHappyHorseReferenceToVideoRequest;
+export type RunAlibabaHappyHorseReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalAlibabaHappyHorseReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST blackforestlabs.flux3.editVideo`. */
-export type RunBlackforestlabsFlux3EditVideoRequest = zod.FalBlackforestlabsFlux3EditVideoRequest;
+export type RunBlackforestlabsFlux3EditVideoRequest = zod.SchemaTypes<typeof zod.FalBlackforestlabsFlux3EditVideoRequestSchema>["input"];
 
 /** The request of `POST bria.fiboEdit1p5.edit`. */
-export type RunBriaFiboEdit1p5EditRequest = zod.FalBriaFiboEdit1p5EditRequest;
+export type RunBriaFiboEdit1p5EditRequest = zod.SchemaTypes<typeof zod.FalBriaFiboEdit1p5EditRequestSchema>["input"];
 
 /** The request of `POST bria.fiboGen1p5.textToImage`. */
-export type RunBriaFiboGen1p5TextToImageRequest = zod.FalBriaFiboGen1p5TextToImageRequest;
+export type RunBriaFiboGen1p5TextToImageRequest = zod.SchemaTypes<typeof zod.FalBriaFiboGen1p5TextToImageRequestSchema>["input"];
 
 /** The request of `POST elevenlabs.music.v2p5`. */
-export type RunElevenlabsMusicV2p5Request = zod.FalElevenlabsMusicV2p5Request;
+export type RunElevenlabsMusicV2p5Request = zod.SchemaTypes<typeof zod.FalElevenlabsMusicV2p5RequestSchema>["input"];
 
 /** The request of `POST meta.museImage.textToImage`. */
-export type RunMetaMuseImageTextToImageRequest = zod.FalMetaMuseImageTextToImageRequest;
+export type RunMetaMuseImageTextToImageRequest = zod.SchemaTypes<typeof zod.FalMetaMuseImageTextToImageRequestSchema>["input"];
 
 /** The request of `POST meta.museImage.edit`. */
-export type RunMetaMuseImageEditRequest = zod.FalMetaMuseImageEditRequest;
+export type RunMetaMuseImageEditRequest = zod.SchemaTypes<typeof zod.FalMetaMuseImageEditRequestSchema>["input"];
 
 /** The request of `POST meta.museVideo2.textToVideo`. */
-export type RunMetaMuseVideo2TextToVideoRequest = zod.FalMetaMuseVideo2TextToVideoRequest;
+export type RunMetaMuseVideo2TextToVideoRequest = zod.SchemaTypes<typeof zod.FalMetaMuseVideo2TextToVideoRequestSchema>["input"];
 
 /** The request of `POST meta.museVideo2.imageToVideo`. */
-export type RunMetaMuseVideo2ImageToVideoRequest = zod.FalMetaMuseVideo2ImageToVideoRequest;
+export type RunMetaMuseVideo2ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalMetaMuseVideo2ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST meta.museVideo2.referenceToVideo`. */
-export type RunMetaMuseVideo2ReferenceToVideoRequest = zod.FalMetaMuseVideo2ReferenceToVideoRequest;
+export type RunMetaMuseVideo2ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalMetaMuseVideo2ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST meta.museVideo2.videoToVideo`. */
-export type RunMetaMuseVideo2VideoToVideoRequest = zod.FalMetaMuseVideo2VideoToVideoRequest;
+export type RunMetaMuseVideo2VideoToVideoRequest = zod.SchemaTypes<typeof zod.FalMetaMuseVideo2VideoToVideoRequestSchema>["input"];
 
 /** The request of `POST meta.museVideo2.continueVideo`. */
-export type RunMetaMuseVideo2ContinueVideoRequest = zod.FalMetaMuseVideo2ContinueVideoRequest;
+export type RunMetaMuseVideo2ContinueVideoRequest = zod.SchemaTypes<typeof zod.FalMetaMuseVideo2ContinueVideoRequestSchema>["input"];
 
 /** The request of `POST krea.v3.edit`. */
-export type RunKreaV3EditRequest = zod.FalKreaV3EditRequest;
+export type RunKreaV3EditRequest = zod.SchemaTypes<typeof zod.FalKreaV3EditRequestSchema>["input"];
 
 /** The request of `POST krea.v3.textToImage`. */
-export type RunKreaV3TextToImageRequest = zod.FalKreaV3TextToImageRequest;
+export type RunKreaV3TextToImageRequest = zod.SchemaTypes<typeof zod.FalKreaV3TextToImageRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p5.sunburst.edit`. */
-export type RunOpenaiGptImage2p5SunburstEditRequest = zod.FalOpenaiGptImage2p5SunburstEditRequest;
+export type RunOpenaiGptImage2p5SunburstEditRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p5SunburstEditRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p5.sunburst.textToImage`. */
-export type RunOpenaiGptImage2p5SunburstTextToImageRequest = zod.FalOpenaiGptImage2p5SunburstTextToImageRequest;
+export type RunOpenaiGptImage2p5SunburstTextToImageRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p5SunburstTextToImageRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p6.sunburst.textToImage`. */
-export type RunOpenaiGptImage2p6SunburstTextToImageRequest = zod.FalOpenaiGptImage2p6SunburstTextToImageRequest;
+export type RunOpenaiGptImage2p6SunburstTextToImageRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p6SunburstTextToImageRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p6.sunburst.edit`. */
-export type RunOpenaiGptImage2p6SunburstEditRequest = zod.FalOpenaiGptImage2p6SunburstEditRequest;
+export type RunOpenaiGptImage2p6SunburstEditRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p6SunburstEditRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p6.flare.edit`. */
-export type RunOpenaiGptImage2p6FlareEditRequest = zod.FalOpenaiGptImage2p6FlareEditRequest;
+export type RunOpenaiGptImage2p6FlareEditRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p6FlareEditRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p6.flare.textToImage`. */
-export type RunOpenaiGptImage2p6FlareTextToImageRequest = zod.FalOpenaiGptImage2p6FlareTextToImageRequest;
+export type RunOpenaiGptImage2p6FlareTextToImageRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p6FlareTextToImageRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2`. */
-export type RunOpenaiGptImage2Request = zod.FalOpenaiGptImage2Request;
+export type RunOpenaiGptImage2Request = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2RequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2.edit`. */
-export type RunOpenaiGptImage2EditRequest = zod.FalOpenaiGptImage2EditRequest;
+export type RunOpenaiGptImage2EditRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2EditRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p5.flare.edit`. */
-export type RunOpenaiGptImage2p5FlareEditRequest = zod.FalOpenaiGptImage2p5FlareEditRequest;
+export type RunOpenaiGptImage2p5FlareEditRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p5FlareEditRequestSchema>["input"];
 
 /** The request of `POST openai.gptImage2p5.flare.textToImage`. */
-export type RunOpenaiGptImage2p5FlareTextToImageRequest = zod.FalOpenaiGptImage2p5FlareTextToImageRequest;
+export type RunOpenaiGptImage2p5FlareTextToImageRequest = zod.SchemaTypes<typeof zod.FalOpenaiGptImage2p5FlareTextToImageRequestSchema>["input"];
 
 /** The request of `POST microsoft.maiImage2p7.edit`. */
-export type RunMicrosoftMaiImage2p7EditRequest = zod.FalMicrosoftMaiImage2p7EditRequest;
+export type RunMicrosoftMaiImage2p7EditRequest = zod.SchemaTypes<typeof zod.FalMicrosoftMaiImage2p7EditRequestSchema>["input"];
 
 /** The request of `POST microsoft.maiImage2p7.textToImage`. */
-export type RunMicrosoftMaiImage2p7TextToImageRequest = zod.FalMicrosoftMaiImage2p7TextToImageRequest;
+export type RunMicrosoftMaiImage2p7TextToImageRequest = zod.SchemaTypes<typeof zod.FalMicrosoftMaiImage2p7TextToImageRequestSchema>["input"];
 
 /** The request of `POST microsoft.maiImage2p7.flash.edit`. */
-export type RunMicrosoftMaiImage2p7FlashEditRequest = zod.FalMicrosoftMaiImage2p7FlashEditRequest;
+export type RunMicrosoftMaiImage2p7FlashEditRequest = zod.SchemaTypes<typeof zod.FalMicrosoftMaiImage2p7FlashEditRequestSchema>["input"];
 
 /** The request of `POST microsoft.maiImage2p7.flash.textToImage`. */
-export type RunMicrosoftMaiImage2p7FlashTextToImageRequest = zod.FalMicrosoftMaiImage2p7FlashTextToImageRequest;
+export type RunMicrosoftMaiImage2p7FlashTextToImageRequest = zod.SchemaTypes<typeof zod.FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema>["input"];
 
 /** The request of `POST microsoft.maiTranscribe2.speechToText`. */
-export type RunMicrosoftMaiTranscribe2SpeechToTextRequest = zod.FalMicrosoftMaiTranscribe2SpeechToTextRequest;
+export type RunMicrosoftMaiTranscribe2SpeechToTextRequest = zod.SchemaTypes<typeof zod.FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema>["input"];
 
 /** The request of `WS microsoft.maiTranscribe2Streaming.realtime`. */
-export type WsMicrosoftMaiTranscribe2StreamingRealtimeRequest = zod.FalMicrosoftMaiTranscribe2StreamingRealtimeEvent;
+export type WsMicrosoftMaiTranscribe2StreamingRealtimeRequest = zod.SchemaTypes<typeof zod.FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema>["input"];
 
 /** The request of `POST nvidia.cosmos3Super.imageToVideo`. */
-export type RunNvidiaCosmos3SuperImageToVideoRequest = zod.FalNvidiaCosmos3SuperImageToVideoRequest;
+export type RunNvidiaCosmos3SuperImageToVideoRequest = zod.SchemaTypes<typeof zod.FalNvidiaCosmos3SuperImageToVideoRequestSchema>["input"];
 
 /** The request of `POST luma.agent.ray.v3p2.reframe`. */
-export type RunLumaAgentRayV3p2ReframeRequest = zod.FalLumaAgentRayV3p2ReframeRequest;
+export type RunLumaAgentRayV3p2ReframeRequest = zod.SchemaTypes<typeof zod.FalLumaAgentRayV3p2ReframeRequestSchema>["input"];
 
 /** The request of `POST luma.agent.ray.v3p2.videoToVideo`. */
-export type RunLumaAgentRayV3p2VideoToVideoRequest = zod.FalLumaAgentRayV3p2VideoToVideoRequest;
+export type RunLumaAgentRayV3p2VideoToVideoRequest = zod.SchemaTypes<typeof zod.FalLumaAgentRayV3p2VideoToVideoRequestSchema>["input"];
 
 /** The request of `POST luma.agent.ray.v3p2.imageToVideo`. */
-export type RunLumaAgentRayV3p2ImageToVideoRequest = zod.FalLumaAgentRayV3p2ImageToVideoRequest;
+export type RunLumaAgentRayV3p2ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalLumaAgentRayV3p2ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST luma.agent.ray.v3p2.textToVideo`. */
-export type RunLumaAgentRayV3p2TextToVideoRequest = zod.FalLumaAgentRayV3p2TextToVideoRequest;
+export type RunLumaAgentRayV3p2TextToVideoRequest = zod.SchemaTypes<typeof zod.FalLumaAgentRayV3p2TextToVideoRequestSchema>["input"];
 
 /** The request of `POST bria.fiboEdit1p5.expand`. */
-export type RunBriaFiboEdit1p5ExpandRequest = zod.FalBriaFiboEdit1p5ExpandRequest;
+export type RunBriaFiboEdit1p5ExpandRequest = zod.SchemaTypes<typeof zod.FalBriaFiboEdit1p5ExpandRequestSchema>["input"];
 
 /** The request of `POST bria.guidedRemoveBackground`. */
-export type RunBriaGuidedRemoveBackgroundRequest = zod.FalBriaGuidedRemoveBackgroundRequest;
+export type RunBriaGuidedRemoveBackgroundRequest = zod.SchemaTypes<typeof zod.FalBriaGuidedRemoveBackgroundRequestSchema>["input"];
 
 /** The request of `POST marigoldV2`. */
-export type RunMarigoldV2Request = zod.FalMarigoldV2Request;
+export type RunMarigoldV2Request = zod.SchemaTypes<typeof zod.FalMarigoldV2RequestSchema>["input"];
 
 /** The request of `POST mireloAi.sfx2p0.textToAudio`. */
-export type RunMireloAiSfx2p0TextToAudioRequest = zod.FalMireloAiSfx2p0TextToAudioRequest;
+export type RunMireloAiSfx2p0TextToAudioRequest = zod.SchemaTypes<typeof zod.FalMireloAiSfx2p0TextToAudioRequestSchema>["input"];
 
 /** The request of `POST mireloAi.sfx2p0.videoToAudio`. */
-export type RunMireloAiSfx2p0VideoToAudioRequest = zod.FalMireloAiSfx2p0VideoToAudioRequest;
+export type RunMireloAiSfx2p0VideoToAudioRequest = zod.SchemaTypes<typeof zod.FalMireloAiSfx2p0VideoToAudioRequestSchema>["input"];
 
 /** The request of `POST mireloAi.sfx2p0.videoToVideo`. */
-export type RunMireloAiSfx2p0VideoToVideoRequest = zod.FalMireloAiSfx2p0VideoToVideoRequest;
+export type RunMireloAiSfx2p0VideoToVideoRequest = zod.SchemaTypes<typeof zod.FalMireloAiSfx2p0VideoToVideoRequestSchema>["input"];
 
 /** The request of `POST mureka.api.generate.lyrics`. */
-export type RunMurekaApiGenerateLyricsRequest = zod.FalMurekaApiGenerateLyricsRequest;
+export type RunMurekaApiGenerateLyricsRequest = zod.SchemaTypes<typeof zod.FalMurekaApiGenerateLyricsRequestSchema>["input"];
 
 /** The request of `POST mureka.api.generate.instrumental`. */
-export type RunMurekaApiGenerateInstrumentalRequest = zod.FalMurekaApiGenerateInstrumentalRequest;
+export type RunMurekaApiGenerateInstrumentalRequest = zod.SchemaTypes<typeof zod.FalMurekaApiGenerateInstrumentalRequestSchema>["input"];
 
 /** The request of `POST mureka.api.generate.song`. */
-export type RunMurekaApiGenerateSongRequest = zod.FalMurekaApiGenerateSongRequest;
+export type RunMurekaApiGenerateSongRequest = zod.SchemaTypes<typeof zod.FalMurekaApiGenerateSongRequestSchema>["input"];
 
 /** The request of `POST mureka.api.generate.podcast`. */
-export type RunMurekaApiGeneratePodcastRequest = zod.FalMurekaApiGeneratePodcastRequest;
+export type RunMurekaApiGeneratePodcastRequest = zod.SchemaTypes<typeof zod.FalMurekaApiGeneratePodcastRequestSchema>["input"];
 
 /** The request of `POST mureka.v9p6.generate.song`. */
-export type RunMurekaV9p6GenerateSongRequest = zod.FalMurekaV9p6GenerateSongRequest;
+export type RunMurekaV9p6GenerateSongRequest = zod.SchemaTypes<typeof zod.FalMurekaV9p6GenerateSongRequestSchema>["input"];
 
 /** The request of `POST mureka.v9p6.generate.instrumental`. */
-export type RunMurekaV9p6GenerateInstrumentalRequest = zod.FalMurekaV9p6GenerateInstrumentalRequest;
+export type RunMurekaV9p6GenerateInstrumentalRequest = zod.SchemaTypes<typeof zod.FalMurekaV9p6GenerateInstrumentalRequestSchema>["input"];
 
 /** The request of `POST nanoBanana2p1.textToImage`. */
-export type RunNanoBanana2p1TextToImageRequest = zod.FalNanoBanana2p1TextToImageRequest;
+export type RunNanoBanana2p1TextToImageRequest = zod.SchemaTypes<typeof zod.FalNanoBanana2p1TextToImageRequestSchema>["input"];
 
 /** The request of `POST nanoBanana2p1.edit`. */
-export type RunNanoBanana2p1EditRequest = zod.FalNanoBanana2p1EditRequest;
+export type RunNanoBanana2p1EditRequest = zod.SchemaTypes<typeof zod.FalNanoBanana2p1EditRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.textToImage`. */
-export type RunNanoBanana3TextToImageRequest = zod.FalNanoBanana3TextToImageRequest;
+export type RunNanoBanana3TextToImageRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3TextToImageRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.edit`. */
-export type RunNanoBanana3EditRequest = zod.FalNanoBanana3EditRequest;
+export type RunNanoBanana3EditRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3EditRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.upsample`. */
-export type RunNanoBanana3UpsampleRequest = zod.FalNanoBanana3UpsampleRequest;
+export type RunNanoBanana3UpsampleRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3UpsampleRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.segment`. */
-export type RunNanoBanana3SegmentRequest = zod.FalNanoBanana3SegmentRequest;
+export type RunNanoBanana3SegmentRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3SegmentRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.layerDecomposition`. */
-export type RunNanoBanana3LayerDecompositionRequest = zod.FalNanoBanana3LayerDecompositionRequest;
+export type RunNanoBanana3LayerDecompositionRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3LayerDecompositionRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.svgLayering`. */
-export type RunNanoBanana3SvgLayeringRequest = zod.FalNanoBanana3SvgLayeringRequest;
+export type RunNanoBanana3SvgLayeringRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3SvgLayeringRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.densePerception`. */
-export type RunNanoBanana3DensePerceptionRequest = zod.FalNanoBanana3DensePerceptionRequest;
+export type RunNanoBanana3DensePerceptionRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3DensePerceptionRequestSchema>["input"];
 
 /** The request of `POST nanoBanana3.videoToImage`. */
-export type RunNanoBanana3VideoToImageRequest = zod.FalNanoBanana3VideoToImageRequest;
+export type RunNanoBanana3VideoToImageRequest = zod.SchemaTypes<typeof zod.FalNanoBanana3VideoToImageRequestSchema>["input"];
 
 /** The request of `POST vidu.q4.imageToVideo`. */
-export type RunViduQ4ImageToVideoRequest = zod.FalViduQ4ImageToVideoRequest;
+export type RunViduQ4ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalViduQ4ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST vidu.q4.referenceToVideo`. */
-export type RunViduQ4ReferenceToVideoRequest = zod.FalViduQ4ReferenceToVideoRequest;
+export type RunViduQ4ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalViduQ4ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.relight`. */
-export type RunMinimaxH3MaxRelightRequest = zod.FalMinimaxH3MaxRelightRequest;
+export type RunMinimaxH3MaxRelightRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxRelightRequestSchema>["input"];
 
 /** The request of `POST veed.cleanAudio`. */
-export type RunVeedCleanAudioRequest = zod.FalVeedCleanAudioRequest;
+export type RunVeedCleanAudioRequest = zod.SchemaTypes<typeof zod.FalVeedCleanAudioRequestSchema>["input"];
 
 /** The request of `POST openrouter.router.decisions`. */
-export type RunOpenrouterRouterDecisionsRequest = zod.FalOpenrouterRouterDecisionsRequest;
+export type RunOpenrouterRouterDecisionsRequest = zod.SchemaTypes<typeof zod.FalOpenrouterRouterDecisionsRequestSchema>["input"];
 
 /** The request of `POST xai.grokVoice`. */
-export type RunXaiGrokVoiceRequest = zod.FalXaiGrokVoiceRequest;
+export type RunXaiGrokVoiceRequest = zod.SchemaTypes<typeof zod.FalXaiGrokVoiceRequestSchema>["input"];
 
 /** The request of `POST pixelcut.loopingVideo`. */
-export type RunPixelcutLoopingVideoRequest = zod.FalPixelcutLoopingVideoRequest;
+export type RunPixelcutLoopingVideoRequest = zod.SchemaTypes<typeof zod.FalPixelcutLoopingVideoRequestSchema>["input"];
 
 /** The request of `POST pixverse.musicVideo.vibemv`. */
-export type RunPixverseMusicVideoVibemvRequest = zod.FalPixverseMusicVideoVibemvRequest;
+export type RunPixverseMusicVideoVibemvRequest = zod.SchemaTypes<typeof zod.FalPixverseMusicVideoVibemvRequestSchema>["input"];
 
 /** The request of `POST pixverse.v7.textToVideo`. */
-export type RunPixverseV7TextToVideoRequest = zod.FalPixverseV7TextToVideoRequest;
+export type RunPixverseV7TextToVideoRequest = zod.SchemaTypes<typeof zod.FalPixverseV7TextToVideoRequestSchema>["input"];
 
 /** The request of `POST pixverse.v7.imageToVideo`. */
-export type RunPixverseV7ImageToVideoRequest = zod.FalPixverseV7ImageToVideoRequest;
+export type RunPixverseV7ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalPixverseV7ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST pixverse.v7.referenceToVideo`. */
-export type RunPixverseV7ReferenceToVideoRequest = zod.FalPixverseV7ReferenceToVideoRequest;
+export type RunPixverseV7ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalPixverseV7ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.us.textToVideo`. */
-export type RunBytedanceSeedance2p0UsTextToVideoRequest = zod.FalBytedanceSeedance2p0UsTextToVideoRequest;
+export type RunBytedanceSeedance2p0UsTextToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p0UsTextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.us.imageToVideo`. */
-export type RunBytedanceSeedance2p0UsImageToVideoRequest = zod.FalBytedanceSeedance2p0UsImageToVideoRequest;
+export type RunBytedanceSeedance2p0UsImageToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p0UsImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p0.us.referenceToVideo`. */
-export type RunBytedanceSeedance2p0UsReferenceToVideoRequest = zod.FalBytedanceSeedance2p0UsReferenceToVideoRequest;
+export type RunBytedanceSeedance2p0UsReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.us.textToVideo`. */
-export type RunBytedanceSeedance2p5UsTextToVideoRequest = zod.FalBytedanceSeedance2p5UsTextToVideoRequest;
+export type RunBytedanceSeedance2p5UsTextToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5UsTextToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.us.imageToVideo`. */
-export type RunBytedanceSeedance2p5UsImageToVideoRequest = zod.FalBytedanceSeedance2p5UsImageToVideoRequest;
+export type RunBytedanceSeedance2p5UsImageToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5UsImageToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.us.referenceToVideo`. */
-export type RunBytedanceSeedance2p5UsReferenceToVideoRequest = zod.FalBytedanceSeedance2p5UsReferenceToVideoRequest;
+export type RunBytedanceSeedance2p5UsReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.draft.complete`. */
-export type RunBytedanceSeedance2p5DraftCompleteRequest = zod.FalBytedanceSeedance2p5DraftCompleteRequest;
+export type RunBytedanceSeedance2p5DraftCompleteRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5DraftCompleteRequestSchema>["input"];
 
 /** The request of `POST bytedance.seedance2p5.us.draft.complete`. */
-export type RunBytedanceSeedance2p5UsDraftCompleteRequest = zod.FalBytedanceSeedance2p5UsDraftCompleteRequest;
+export type RunBytedanceSeedance2p5UsDraftCompleteRequest = zod.SchemaTypes<typeof zod.FalBytedanceSeedance2p5UsDraftCompleteRequestSchema>["input"];
 
 /** The request of `POST meshy.v6Lite.retexture`. */
-export type RunMeshyV6LiteRetextureRequest = zod.FalMeshyV6LiteRetextureRequest;
+export type RunMeshyV6LiteRetextureRequest = zod.SchemaTypes<typeof zod.FalMeshyV6LiteRetextureRequestSchema>["input"];
 
 /** The request of `POST bria.fibo2.generate`. */
-export type RunBriaFibo2GenerateRequest = zod.FalBriaFibo2GenerateRequest;
+export type RunBriaFibo2GenerateRequest = zod.SchemaTypes<typeof zod.FalBriaFibo2GenerateRequestSchema>["input"];
 
 /** The request of `POST bria.fibo2.edit`. */
-export type RunBriaFibo2EditRequest = zod.FalBriaFibo2EditRequest;
+export type RunBriaFibo2EditRequest = zod.SchemaTypes<typeof zod.FalBriaFibo2EditRequestSchema>["input"];
 
 /** The request of `POST minimax.h3Max.reframeVideo`. */
-export type RunMinimaxH3MaxReframeVideoRequest = zod.FalMinimaxH3MaxReframeVideoRequest;
+export type RunMinimaxH3MaxReframeVideoRequest = zod.SchemaTypes<typeof zod.FalMinimaxH3MaxReframeVideoRequestSchema>["input"];
 
 /** The request of `POST heygen.heygenVoice`. */
-export type RunHeygenHeygenVoiceRequest = zod.FalHeygenHeygenVoiceRequest;
+export type RunHeygenHeygenVoiceRequest = zod.SchemaTypes<typeof zod.FalHeygenHeygenVoiceRequestSchema>["input"];
 
 /** The request of `POST heygen.heygenVoice.turbo`. */
-export type RunHeygenHeygenVoiceTurboRequest = zod.FalHeygenHeygenVoiceRequest;
+export type RunHeygenHeygenVoiceTurboRequest = zod.SchemaTypes<typeof zod.FalHeygenHeygenVoiceRequestSchema>["input"];
 
 /** The request of `POST ideogram.vector.imageToVector`. */
-export type RunIdeogramVectorImageToVectorRequest = zod.FalIdeogramVectorImageToVectorRequest;
+export type RunIdeogramVectorImageToVectorRequest = zod.SchemaTypes<typeof zod.FalIdeogramVectorImageToVectorRequestSchema>["input"];
 
 /** The request of `POST ideogram.vector.textToVector`. */
-export type RunIdeogramVectorTextToVectorRequest = zod.FalIdeogramVectorTextToVectorRequest;
+export type RunIdeogramVectorTextToVectorRequest = zod.SchemaTypes<typeof zod.FalIdeogramVectorTextToVectorRequestSchema>["input"];
 
 /** The request of `POST heygen.heygenVideo.textToVideo`. */
-export type RunHeygenHeygenVideoTextToVideoRequest = zod.FalHeygenHeygenVideoTextToVideoRequest;
+export type RunHeygenHeygenVideoTextToVideoRequest = zod.SchemaTypes<typeof zod.FalHeygenHeygenVideoTextToVideoRequestSchema>["input"];
 
 /** The request of `POST heygen.heygenVideo.imageToVideo`. */
-export type RunHeygenHeygenVideoImageToVideoRequest = zod.FalHeygenHeygenVideoImageToVideoRequest;
+export type RunHeygenHeygenVideoImageToVideoRequest = zod.SchemaTypes<typeof zod.FalHeygenHeygenVideoImageToVideoRequestSchema>["input"];
 
 /** The request of `POST heygen.heygenVideo.referenceToVideo`. */
-export type RunHeygenHeygenVideoReferenceToVideoRequest = zod.FalHeygenHeygenVideoReferenceToVideoRequest;
+export type RunHeygenHeygenVideoReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalHeygenHeygenVideoReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST heygen.avatar3.digitalTwin`. */
-export type RunHeygenAvatar3DigitalTwinRequest = zod.FalHeygenAvatar3DigitalTwinRequest;
+export type RunHeygenAvatar3DigitalTwinRequest = zod.SchemaTypes<typeof zod.FalHeygenAvatar3DigitalTwinRequestSchema>["input"];
 
 /** The request of `POST heygen.avatar4.digitalTwin`. */
-export type RunHeygenAvatar4DigitalTwinRequest = zod.FalHeygenAvatar4DigitalTwinRequest;
+export type RunHeygenAvatar4DigitalTwinRequest = zod.SchemaTypes<typeof zod.FalHeygenAvatar4DigitalTwinRequestSchema>["input"];
 
 /** The request of `POST heygen.avatar4.imageToVideo`. */
-export type RunHeygenAvatar4ImageToVideoRequest = zod.FalHeygenAvatar4ImageToVideoRequest;
+export type RunHeygenAvatar4ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalHeygenAvatar4ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST heygen.avatar5.digitalTwin`. */
-export type RunHeygenAvatar5DigitalTwinRequest = zod.FalHeygenAvatar5DigitalTwinRequest;
+export type RunHeygenAvatar5DigitalTwinRequest = zod.SchemaTypes<typeof zod.FalHeygenAvatar5DigitalTwinRequestSchema>["input"];
 
 /** The request of `POST heygen.v3.lipsync.speed`. */
-export type RunHeygenV3LipsyncSpeedRequest = zod.FalHeygenV3LipsyncPrecisionRequest;
+export type RunHeygenV3LipsyncSpeedRequest = zod.SchemaTypes<typeof zod.FalHeygenV3LipsyncPrecisionRequestSchema>["input"];
 
 /** The request of `POST heygen.v3.lipsync.precision`. */
-export type RunHeygenV3LipsyncPrecisionRequest = zod.FalHeygenV3LipsyncPrecisionRequest;
+export type RunHeygenV3LipsyncPrecisionRequest = zod.SchemaTypes<typeof zod.FalHeygenV3LipsyncPrecisionRequestSchema>["input"];
 
 /** The request of `POST heygen.v2.translate.speed`. */
-export type RunHeygenV2TranslateSpeedRequest = zod.FalHeygenV2TranslatePrecisionRequest;
+export type RunHeygenV2TranslateSpeedRequest = zod.SchemaTypes<typeof zod.FalHeygenV2TranslatePrecisionRequestSchema>["input"];
 
 /** The request of `POST heygen.v2.translate.precision`. */
-export type RunHeygenV2TranslatePrecisionRequest = zod.FalHeygenV2TranslatePrecisionRequest;
+export type RunHeygenV2TranslatePrecisionRequest = zod.SchemaTypes<typeof zod.FalHeygenV2TranslatePrecisionRequestSchema>["input"];
 
 /** The request of `POST heygen.v3.fillerWordRemoval`. */
-export type RunHeygenV3FillerWordRemovalRequest = zod.FalHeygenV3FillerWordRemovalRequest;
+export type RunHeygenV3FillerWordRemovalRequest = zod.SchemaTypes<typeof zod.FalHeygenV3FillerWordRemovalRequestSchema>["input"];
 
 /** The request of `POST kling.v4.textToVideo`. */
-export type RunKlingV4TextToVideoRequest = zod.FalKlingV4TextToVideoRequest;
+export type RunKlingV4TextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4TextToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4.imageToImage`. */
-export type RunKlingV4ImageToImageRequest = zod.FalKlingV4ImageToImageRequest;
+export type RunKlingV4ImageToImageRequest = zod.SchemaTypes<typeof zod.FalKlingV4ImageToImageRequestSchema>["input"];
 
 /** The request of `POST kling.v4.longImage`. */
-export type RunKlingV4LongImageRequest = zod.FalKlingV4LongImageRequest;
+export type RunKlingV4LongImageRequest = zod.SchemaTypes<typeof zod.FalKlingV4LongImageRequestSchema>["input"];
 
 /** The request of `POST kling.v4.textToImage`. */
-export type RunKlingV4TextToImageRequest = zod.FalKlingV4TextToImageRequest;
+export type RunKlingV4TextToImageRequest = zod.SchemaTypes<typeof zod.FalKlingV4TextToImageRequestSchema>["input"];
 
 /** The request of `POST kling.v4.imageToVideo`. */
-export type RunKlingV4ImageToVideoRequest = zod.FalKlingV4ImageToVideoRequest;
+export type RunKlingV4ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4.referenceToVideo`. */
-export type RunKlingV4ReferenceToVideoRequest = zod.FalKlingV4ReferenceToVideoRequest;
+export type RunKlingV4ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4.videoToVideo.edit`. */
-export type RunKlingV4VideoToVideoEditRequest = zod.FalKlingV4VideoToVideoEditRequest;
+export type RunKlingV4VideoToVideoEditRequest = zod.SchemaTypes<typeof zod.FalKlingV4VideoToVideoEditRequestSchema>["input"];
 
 /** The request of `POST kling.v4p5Preview.imageToVideo`. */
-export type RunKlingV4p5PreviewImageToVideoRequest = zod.FalKlingV4p5PreviewImageToVideoRequest;
+export type RunKlingV4p5PreviewImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4p5PreviewImageToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4p5Preview.referenceToVideo`. */
-export type RunKlingV4p5PreviewReferenceToVideoRequest = zod.FalKlingV4p5PreviewReferenceToVideoRequest;
+export type RunKlingV4p5PreviewReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4p5PreviewReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4p5Preview.textToVideo`. */
-export type RunKlingV4p5PreviewTextToVideoRequest = zod.FalKlingV4p5PreviewTextToVideoRequest;
+export type RunKlingV4p5PreviewTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4p5PreviewTextToVideoRequestSchema>["input"];
 
 /** The request of `POST heygen.v2.videoAgent`. */
-export type RunHeygenV2VideoAgentRequest = zod.FalHeygenV2VideoAgentRequest;
+export type RunHeygenV2VideoAgentRequest = zod.SchemaTypes<typeof zod.FalHeygenV2VideoAgentRequestSchema>["input"];
 
 /** The request of `POST heygen.v3.videoAgent`. */
-export type RunHeygenV3VideoAgentRequest = zod.FalHeygenV3VideoAgentRequest;
+export type RunHeygenV3VideoAgentRequest = zod.SchemaTypes<typeof zod.FalHeygenV3VideoAgentRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3.pro.textToVideo`. */
-export type RunKlingVideoO3ProTextToVideoRequest = zod.FalKlingVideoO3ProTextToVideoRequest;
+export type RunKlingVideoO3ProTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3ProTextToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3.pro.imageToVideo`. */
-export type RunKlingVideoO3ProImageToVideoRequest = zod.FalKlingVideoO3ProImageToVideoRequest;
+export type RunKlingVideoO3ProImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3ProImageToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3.pro.referenceToVideo`. */
-export type RunKlingVideoO3ProReferenceToVideoRequest = zod.FalKlingVideoO3ProReferenceToVideoRequest;
+export type RunKlingVideoO3ProReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3ProReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3.pro.videoToVideo.edit`. */
-export type RunKlingVideoO3ProVideoToVideoEditRequest = zod.FalKlingVideoO3ProVideoToVideoEditRequest;
+export type RunKlingVideoO3ProVideoToVideoEditRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3ProVideoToVideoEditRequestSchema>["input"];
 
 /** The request of `POST klingVideo.o3.pro.videoToVideo.reference`. */
-export type RunKlingVideoO3ProVideoToVideoReferenceRequest = zod.FalKlingVideoO3ProVideoToVideoReferenceRequest;
+export type RunKlingVideoO3ProVideoToVideoReferenceRequest = zod.SchemaTypes<typeof zod.FalKlingVideoO3ProVideoToVideoReferenceRequestSchema>["input"];
 
 /** The request of `POST kling.v4.flash.imageToVideo`. */
-export type RunKlingV4FlashImageToVideoRequest = zod.FalKlingV4FlashImageToVideoRequest;
+export type RunKlingV4FlashImageToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4FlashImageToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4.flash.textToVideo`. */
-export type RunKlingV4FlashTextToVideoRequest = zod.FalKlingV4FlashTextToVideoRequest;
+export type RunKlingV4FlashTextToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4FlashTextToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4.flash.referenceToVideo`. */
-export type RunKlingV4FlashReferenceToVideoRequest = zod.FalKlingV4FlashReferenceToVideoRequest;
+export type RunKlingV4FlashReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4FlashReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST kling.v4.flash.videoToVideo`. */
-export type RunKlingV4FlashVideoToVideoRequest = zod.FalKlingV4FlashVideoToVideoRequest;
+export type RunKlingV4FlashVideoToVideoRequest = zod.SchemaTypes<typeof zod.FalKlingV4FlashVideoToVideoRequestSchema>["input"];
 
 /** The request of `POST sandAi.magi2.imageToVideo`. */
-export type RunSandAiMagi2ImageToVideoRequest = zod.FalSandAiMagi2ImageToVideoRequest;
+export type RunSandAiMagi2ImageToVideoRequest = zod.SchemaTypes<typeof zod.FalSandAiMagi2ImageToVideoRequestSchema>["input"];
 
 /** The request of `POST sandAi.magi2.referenceToVideo`. */
-export type RunSandAiMagi2ReferenceToVideoRequest = zod.FalSandAiMagi2ReferenceToVideoRequest;
+export type RunSandAiMagi2ReferenceToVideoRequest = zod.SchemaTypes<typeof zod.FalSandAiMagi2ReferenceToVideoRequestSchema>["input"];
 
 /** The request of `POST sandAi.magi2.textToVideo`. */
-export type RunSandAiMagi2TextToVideoRequest = zod.FalSandAiMagi2TextToVideoRequest;
+export type RunSandAiMagi2TextToVideoRequest = zod.SchemaTypes<typeof zod.FalSandAiMagi2TextToVideoRequestSchema>["input"];
 
 /** The request of `POST alibaba.qwenAudio3p1Tts.plus`. */
-export type RunAlibabaQwenAudio3p1TtsPlusRequest = zod.FalAlibabaQwenAudio3p1TtsPlusRequest;
+export type RunAlibabaQwenAudio3p1TtsPlusRequest = zod.SchemaTypes<typeof zod.FalAlibabaQwenAudio3p1TtsPlusRequestSchema>["input"];
 
 /** The request of `POST falAi.lyria3.pro`. */
-export type RunFalAiLyria3ProRequest = zod.FalLyria3ProRequest;
+export type RunFalAiLyria3ProRequest = zod.SchemaTypes<typeof zod.FalLyria3ProRequestSchema>["input"];
 
 /** The request of `POST falAi.elevenlabs.music`. */
-export type RunFalAiElevenlabsMusicRequest = zod.FalElevenlabsMusicRequest;
+export type RunFalAiElevenlabsMusicRequest = zod.SchemaTypes<typeof zod.FalElevenlabsMusicRequestSchema>["input"];
 
 /** The request of `POST elevenlabs.music.v2`. */
-export type RunElevenlabsMusicV2Request = zod.FalElevenlabsMusicV2Request;
+export type RunElevenlabsMusicV2Request = zod.SchemaTypes<typeof zod.FalElevenlabsMusicV2RequestSchema>["input"];
 
 /** The request of `POST falAi.minimaxMusic.v2p5`. */
-export type RunFalAiMinimaxMusicV2p5Request = zod.FalMinimaxMusicV2p5Request;
+export type RunFalAiMinimaxMusicV2p5Request = zod.SchemaTypes<typeof zod.FalMinimaxMusicV2p5RequestSchema>["input"];
 
 /** The request of `POST stream.v1.serverless.logs.stream`. */
-export type PostStreamV1ServerlessLogsStreamRequest = zod.FalLogsStreamRequest;
+export type PostStreamV1ServerlessLogsStreamRequest = zod.SchemaTypes<typeof zod.FalLogsStreamRequestSchema>["input"];
 
 /** The request of `GET v1.models.requests.payloads`. */
-export type GetV1ModelsRequestsPayloadsRequest = zod.FalDeletePayloadsRequest;
+export type GetV1ModelsRequestsPayloadsRequest = zod.SchemaTypes<typeof zod.FalDeletePayloadsRequestSchema>["input"];
 
 /** The object `createFal` returns: every endpoint at its path. */
 export type FalProvider = {
@@ -1813,7 +2166,7 @@ export type FalProvider = {
         estimate: {
           (request: PostV1ModelsPricingEstimateRequest, signal?: AbortSignal): Promise<FalEstimateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ModelsPricingEstimateRequest>;
+          readonly schema: typeof zod.FalPricingEstimateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1853,7 +2206,7 @@ export type FalProvider = {
         payloads: {
           (request: DeleteV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<FalDeletePayloadsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DeleteV1ModelsRequestsPayloadsRequest>;
+          readonly schema: typeof zod.FalDeletePayloadsRequestSchema;
         };
       };
     };
@@ -1865,7 +2218,7 @@ export type FalProvider = {
       submit: {
         <Id extends string>(request: PostV1QueueSubmitRequest, signal?: AbortSignal): Promise<FalQueueSubmitResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV1QueueSubmitRequest>;
+        readonly schema: typeof zod.FalQueueSubmitRequestSchema;
       };
       /**
        * `GET https://queue.fal.run/{endpoint_id}/requests/{request_id}/status`
@@ -1891,7 +2244,7 @@ export type FalProvider = {
         stream: {
           (request?: V1ServerlessLogsStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<FalLogEntry>>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ServerlessLogsStreamRequest>;
+          readonly schema: typeof zod.FalLogsStreamRequestSchema;
         };
       };
       files: {
@@ -1909,7 +2262,7 @@ export type FalProvider = {
         uploadUrl: {
           (request: PostV1ServerlessFilesUploadUrlRequest, signal?: AbortSignal): Promise<boolean>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ServerlessFilesUploadUrlRequest>;
+          readonly schema: typeof zod.FalFilesUploadUrlRequestSchema;
         };
         /**
          * `POST https://api.fal.ai/v1/serverless/files/file/local/{param}`
@@ -1918,7 +2271,7 @@ export type FalProvider = {
         uploadLocal: {
           (request: PostV1ServerlessFilesUploadLocalRequest, signal?: AbortSignal): Promise<boolean>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1ServerlessFilesUploadLocalRequest>;
+          readonly schema: typeof zod.FalFilesUploadLocalRequestSchema;
         };
       };
       apps: {
@@ -1966,7 +2319,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunSandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunSandAiMagi2ImageToVideoRequest>;
+          readonly schema: typeof zod.FalSandAiMagi2ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1977,7 +2330,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request?: RunSandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunSandAiMagi2ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalSandAiMagi2ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1988,7 +2341,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunSandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunSandAiMagi2TextToVideoRequest>;
+          readonly schema: typeof zod.FalSandAiMagi2TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2003,7 +2356,7 @@ export type FalProvider = {
         textToVideo: {
           (request?: RunKlingV4TextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4TextToVideoRequest>;
+          readonly schema: typeof zod.FalKlingV4TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2015,7 +2368,7 @@ export type FalProvider = {
           edit: {
             (request: RunKlingV4VideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingV4VideoToVideoEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4VideoToVideoEditRequest>;
+            readonly schema: typeof zod.FalKlingV4VideoToVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2027,7 +2380,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request?: RunKlingV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalKlingV4ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2038,7 +2391,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunKlingV4ImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4ImageToVideoRequest>;
+          readonly schema: typeof zod.FalKlingV4ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2050,7 +2403,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunKlingV4FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4FlashImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4FlashImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2061,7 +2414,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunKlingV4FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4FlashTextToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4FlashTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2072,7 +2425,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunKlingV4FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2083,7 +2436,7 @@ export type FalProvider = {
           videoToVideo: {
             (request: RunKlingV4FlashVideoToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashVideoToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4FlashVideoToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4FlashVideoToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2095,7 +2448,7 @@ export type FalProvider = {
         imageToImage: {
           (request: RunKlingV4ImageToImageRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4ImageToImageRequest>;
+          readonly schema: typeof zod.FalKlingV4ImageToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2106,7 +2459,7 @@ export type FalProvider = {
         longImage: {
           (request: RunKlingV4LongImageRequest, signal?: AbortSignal): Promise<FalKlingV4LongImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4LongImageRequest>;
+          readonly schema: typeof zod.FalKlingV4LongImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2117,7 +2470,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunKlingV4TextToImageRequest, signal?: AbortSignal): Promise<FalKlingV4TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4TextToImageRequest>;
+          readonly schema: typeof zod.FalKlingV4TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2130,7 +2483,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunKlingV4p5PreviewReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4p5PreviewReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalKlingV4p5PreviewReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2141,7 +2494,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunKlingV4p5PreviewTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4p5PreviewTextToVideoRequest>;
+          readonly schema: typeof zod.FalKlingV4p5PreviewTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2152,7 +2505,7 @@ export type FalProvider = {
         imageToVideo: {
           (request?: RunKlingV4p5PreviewImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingV4p5PreviewImageToVideoRequest>;
+          readonly schema: typeof zod.FalKlingV4p5PreviewImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2167,7 +2520,7 @@ export type FalProvider = {
         videoAgent: {
           (request: RunHeygenV2VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV2VideoAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenV2VideoAgentRequest>;
+          readonly schema: typeof zod.FalHeygenV2VideoAgentRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2179,7 +2532,7 @@ export type FalProvider = {
           speed: {
             (request: RunHeygenV2TranslateSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslateSpeedResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenV2TranslateSpeedRequest>;
+            readonly schema: typeof zod.FalHeygenV2TranslatePrecisionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2190,7 +2543,7 @@ export type FalProvider = {
           precision: {
             (request: RunHeygenV2TranslatePrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslatePrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenV2TranslatePrecisionRequest>;
+            readonly schema: typeof zod.FalHeygenV2TranslatePrecisionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2204,7 +2557,7 @@ export type FalProvider = {
         fillerWordRemoval: {
           (request: RunHeygenV3FillerWordRemovalRequest, signal?: AbortSignal): Promise<FalHeygenV3FillerWordRemovalResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenV3FillerWordRemovalRequest>;
+          readonly schema: typeof zod.FalHeygenV3FillerWordRemovalRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2215,7 +2568,7 @@ export type FalProvider = {
         videoAgent: {
           (request: RunHeygenV3VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV3VideoAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenV3VideoAgentRequest>;
+          readonly schema: typeof zod.FalHeygenV3VideoAgentRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2227,7 +2580,7 @@ export type FalProvider = {
           speed: {
             (request: RunHeygenV3LipsyncSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncSpeedResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenV3LipsyncSpeedRequest>;
+            readonly schema: typeof zod.FalHeygenV3LipsyncPrecisionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2238,7 +2591,7 @@ export type FalProvider = {
           precision: {
             (request: RunHeygenV3LipsyncPrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncPrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenV3LipsyncPrecisionRequest>;
+            readonly schema: typeof zod.FalHeygenV3LipsyncPrecisionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2252,7 +2605,7 @@ export type FalProvider = {
         digitalTwin: {
           (request?: RunHeygenAvatar5DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar5DigitalTwinResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenAvatar5DigitalTwinRequest>;
+          readonly schema: typeof zod.FalHeygenAvatar5DigitalTwinRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2265,7 +2618,7 @@ export type FalProvider = {
         digitalTwin: {
           (request: RunHeygenAvatar4DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4DigitalTwinResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenAvatar4DigitalTwinRequest>;
+          readonly schema: typeof zod.FalHeygenAvatar4DigitalTwinRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2276,7 +2629,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunHeygenAvatar4ImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenAvatar4ImageToVideoRequest>;
+          readonly schema: typeof zod.FalHeygenAvatar4ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2289,7 +2642,7 @@ export type FalProvider = {
         digitalTwin: {
           (request: RunHeygenAvatar3DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar3DigitalTwinResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenAvatar3DigitalTwinRequest>;
+          readonly schema: typeof zod.FalHeygenAvatar3DigitalTwinRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2302,7 +2655,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunHeygenHeygenVideoTextToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenHeygenVideoTextToVideoRequest>;
+          readonly schema: typeof zod.FalHeygenHeygenVideoTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2313,7 +2666,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunHeygenHeygenVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenHeygenVideoReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalHeygenHeygenVideoReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2324,7 +2677,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunHeygenHeygenVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenHeygenVideoImageToVideoRequest>;
+          readonly schema: typeof zod.FalHeygenHeygenVideoImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2336,7 +2689,7 @@ export type FalProvider = {
       heygenVoice: {
         (request: RunHeygenHeygenVoiceRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunHeygenHeygenVoiceRequest>;
+        readonly schema: typeof zod.FalHeygenHeygenVoiceRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -2347,7 +2700,7 @@ export type FalProvider = {
         turbo: {
           (request: RunHeygenHeygenVoiceTurboRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceTurboResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenHeygenVoiceTurboRequest>;
+          readonly schema: typeof zod.FalHeygenHeygenVoiceRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2362,7 +2715,7 @@ export type FalProvider = {
         vibemv: {
           (request: RunPixverseMusicVideoVibemvRequest, signal?: AbortSignal): Promise<FalPixverseMusicVideoVibemvResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunPixverseMusicVideoVibemvRequest>;
+          readonly schema: typeof zod.FalPixverseMusicVideoVibemvRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2375,7 +2728,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunPixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunPixverseV7TextToVideoRequest>;
+          readonly schema: typeof zod.FalPixverseV7TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2386,7 +2739,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunPixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunPixverseV7ImageToVideoRequest>;
+          readonly schema: typeof zod.FalPixverseV7ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2397,7 +2750,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunPixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunPixverseV7ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalPixverseV7ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2411,7 +2764,7 @@ export type FalProvider = {
       loopingVideo: {
         (request: RunPixelcutLoopingVideoRequest, signal?: AbortSignal): Promise<FalPixelcutLoopingVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunPixelcutLoopingVideoRequest>;
+        readonly schema: typeof zod.FalPixelcutLoopingVideoRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2425,7 +2778,7 @@ export type FalProvider = {
         decisions: {
           (request: RunOpenrouterRouterDecisionsRequest, signal?: AbortSignal): Promise<FalOpenrouterRouterDecisionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunOpenrouterRouterDecisionsRequest>;
+          readonly schema: typeof zod.FalOpenrouterRouterDecisionsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2439,7 +2792,7 @@ export type FalProvider = {
       cleanAudio: {
         (request: RunVeedCleanAudioRequest, signal?: AbortSignal): Promise<FalVeedCleanAudioResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunVeedCleanAudioRequest>;
+        readonly schema: typeof zod.FalVeedCleanAudioRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2451,7 +2804,7 @@ export type FalProvider = {
     flux2Flex: {
       (request: RunFlux2FlexRequest, signal?: AbortSignal): Promise<FalFlux2FlexResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RunFlux2FlexRequest>;
+      readonly schema: typeof zod.FalFlux2FlexRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -2464,7 +2817,7 @@ export type FalProvider = {
         edit: {
           (request: RunKreaV3EditRequest, signal?: AbortSignal): Promise<FalKreaV3EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKreaV3EditRequest>;
+          readonly schema: typeof zod.FalKreaV3EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2475,7 +2828,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunKreaV3TextToImageRequest, signal?: AbortSignal): Promise<FalKreaV3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKreaV3TextToImageRequest>;
+          readonly schema: typeof zod.FalKreaV3TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2489,7 +2842,7 @@ export type FalProvider = {
       imageToVideo: {
         (request: RunKandinsky6ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProImageToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunKandinsky6ProImageToVideoRequest>;
+        readonly schema: typeof zod.FalKandinsky6ProImageToVideoRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2500,7 +2853,7 @@ export type FalProvider = {
       textToVideo: {
         (request: RunKandinsky6ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProTextToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunKandinsky6ProTextToVideoRequest>;
+        readonly schema: typeof zod.FalKandinsky6ProTextToVideoRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2514,7 +2867,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunViduQ4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunViduQ4ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalViduQ4ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2525,7 +2878,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunViduQ4ImageToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunViduQ4ImageToVideoRequest>;
+          readonly schema: typeof zod.FalViduQ4ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2539,7 +2892,7 @@ export type FalProvider = {
       textToImage: {
         (request: RunNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3TextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3TextToImageRequest>;
+        readonly schema: typeof zod.FalNanoBanana3TextToImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2550,7 +2903,7 @@ export type FalProvider = {
       edit: {
         (request: RunNanoBanana3EditRequest, signal?: AbortSignal): Promise<FalNanoBanana3EditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3EditRequest>;
+        readonly schema: typeof zod.FalNanoBanana3EditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2561,7 +2914,7 @@ export type FalProvider = {
       upsample: {
         (request: RunNanoBanana3UpsampleRequest, signal?: AbortSignal): Promise<FalNanoBanana3UpsampleResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3UpsampleRequest>;
+        readonly schema: typeof zod.FalNanoBanana3UpsampleRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2572,7 +2925,7 @@ export type FalProvider = {
       segment: {
         (request: RunNanoBanana3SegmentRequest, signal?: AbortSignal): Promise<FalNanoBanana3SegmentResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3SegmentRequest>;
+        readonly schema: typeof zod.FalNanoBanana3SegmentRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2583,7 +2936,7 @@ export type FalProvider = {
       layerDecomposition: {
         (request: RunNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<FalNanoBanana3LayerDecompositionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3LayerDecompositionRequest>;
+        readonly schema: typeof zod.FalNanoBanana3LayerDecompositionRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2594,7 +2947,7 @@ export type FalProvider = {
       svgLayering: {
         (request: RunNanoBanana3SvgLayeringRequest, signal?: AbortSignal): Promise<FalNanoBanana3SvgLayeringResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3SvgLayeringRequest>;
+        readonly schema: typeof zod.FalNanoBanana3SvgLayeringRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2605,7 +2958,7 @@ export type FalProvider = {
       densePerception: {
         (request: RunNanoBanana3DensePerceptionRequest, signal?: AbortSignal): Promise<FalNanoBanana3DensePerceptionResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3DensePerceptionRequest>;
+        readonly schema: typeof zod.FalNanoBanana3DensePerceptionRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2616,7 +2969,7 @@ export type FalProvider = {
       videoToImage: {
         (request: RunNanoBanana3VideoToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3VideoToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana3VideoToImageRequest>;
+        readonly schema: typeof zod.FalNanoBanana3VideoToImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2629,7 +2982,7 @@ export type FalProvider = {
       edit: {
         (request: RunNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1EditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana2p1EditRequest>;
+        readonly schema: typeof zod.FalNanoBanana2p1EditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2640,7 +2993,7 @@ export type FalProvider = {
       textToImage: {
         (request: RunNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1TextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana2p1TextToImageRequest>;
+        readonly schema: typeof zod.FalNanoBanana2p1TextToImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2655,7 +3008,7 @@ export type FalProvider = {
           lyrics: {
             (request: RunMurekaApiGenerateLyricsRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateLyricsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMurekaApiGenerateLyricsRequest>;
+            readonly schema: typeof zod.FalMurekaApiGenerateLyricsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2666,7 +3019,7 @@ export type FalProvider = {
           instrumental: {
             (request?: RunMurekaApiGenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateInstrumentalResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMurekaApiGenerateInstrumentalRequest>;
+            readonly schema: typeof zod.FalMurekaApiGenerateInstrumentalRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2677,7 +3030,7 @@ export type FalProvider = {
           song: {
             (request?: RunMurekaApiGenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateSongResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMurekaApiGenerateSongRequest>;
+            readonly schema: typeof zod.FalMurekaApiGenerateSongRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2688,7 +3041,7 @@ export type FalProvider = {
           podcast: {
             (request: RunMurekaApiGeneratePodcastRequest, signal?: AbortSignal): Promise<FalMurekaApiGeneratePodcastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMurekaApiGeneratePodcastRequest>;
+            readonly schema: typeof zod.FalMurekaApiGeneratePodcastRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2703,7 +3056,7 @@ export type FalProvider = {
           song: {
             (request?: RunMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateSongResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMurekaV9p6GenerateSongRequest>;
+            readonly schema: typeof zod.FalMurekaV9p6GenerateSongRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2714,7 +3067,7 @@ export type FalProvider = {
           instrumental: {
             (request?: RunMurekaV9p6GenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateInstrumentalResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMurekaV9p6GenerateInstrumentalRequest>;
+            readonly schema: typeof zod.FalMurekaV9p6GenerateInstrumentalRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2730,7 +3083,7 @@ export type FalProvider = {
         textToAudio: {
           (request: RunMireloAiSfx2p0TextToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0TextToAudioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMireloAiSfx2p0TextToAudioRequest>;
+          readonly schema: typeof zod.FalMireloAiSfx2p0TextToAudioRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2741,7 +3094,7 @@ export type FalProvider = {
         videoToAudio: {
           (request: RunMireloAiSfx2p0VideoToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToAudioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToAudioRequest>;
+          readonly schema: typeof zod.FalMireloAiSfx2p0VideoToAudioRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2752,7 +3105,7 @@ export type FalProvider = {
         videoToVideo: {
           (request: RunMireloAiSfx2p0VideoToVideoRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToVideoRequest>;
+          readonly schema: typeof zod.FalMireloAiSfx2p0VideoToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2765,7 +3118,7 @@ export type FalProvider = {
     marigoldV2: {
       (request: RunMarigoldV2Request, signal?: AbortSignal): Promise<FalMarigoldV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RunMarigoldV2Request>;
+      readonly schema: typeof zod.FalMarigoldV2RequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -2780,7 +3133,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunLumaAgentRayV3p2TextToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLumaAgentRayV3p2TextToVideoRequest>;
+              readonly schema: typeof zod.FalLumaAgentRayV3p2TextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -2791,7 +3144,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunLumaAgentRayV3p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLumaAgentRayV3p2ImageToVideoRequest>;
+              readonly schema: typeof zod.FalLumaAgentRayV3p2ImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -2802,7 +3155,7 @@ export type FalProvider = {
             videoToVideo: {
               (request: RunLumaAgentRayV3p2VideoToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2VideoToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLumaAgentRayV3p2VideoToVideoRequest>;
+              readonly schema: typeof zod.FalLumaAgentRayV3p2VideoToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -2813,7 +3166,7 @@ export type FalProvider = {
             reframe: {
               (request: RunLumaAgentRayV3p2ReframeRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ReframeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLumaAgentRayV3p2ReframeRequest>;
+              readonly schema: typeof zod.FalLumaAgentRayV3p2ReframeRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -2830,7 +3183,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunNvidiaCosmos3SuperImageToVideoRequest, signal?: AbortSignal): Promise<FalNvidiaCosmos3SuperImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNvidiaCosmos3SuperImageToVideoRequest>;
+          readonly schema: typeof zod.FalNvidiaCosmos3SuperImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2845,7 +3198,7 @@ export type FalProvider = {
         edit: {
           (request: RunMicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMicrosoftMaiImage2p7EditRequest>;
+          readonly schema: typeof zod.FalMicrosoftMaiImage2p7EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2856,7 +3209,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunMicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMicrosoftMaiImage2p7TextToImageRequest>;
+          readonly schema: typeof zod.FalMicrosoftMaiImage2p7TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2868,7 +3221,7 @@ export type FalProvider = {
           edit: {
             (request: RunMicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashEditRequest>;
+            readonly schema: typeof zod.FalMicrosoftMaiImage2p7FlashEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2879,7 +3232,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunMicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashTextToImageRequest>;
+            readonly schema: typeof zod.FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2893,7 +3246,7 @@ export type FalProvider = {
         speechToText: {
           (request: RunMicrosoftMaiTranscribe2SpeechToTextRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiTranscribe2SpeechToTextResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMicrosoftMaiTranscribe2SpeechToTextRequest>;
+          readonly schema: typeof zod.FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2907,7 +3260,7 @@ export type FalProvider = {
       gptImage2: {
         (request: RunOpenaiGptImage2Request, signal?: AbortSignal): Promise<FalOpenaiGptImage2Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunOpenaiGptImage2Request>;
+        readonly schema: typeof zod.FalOpenaiGptImage2RequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -2918,7 +3271,7 @@ export type FalProvider = {
         edit: {
           (request: RunOpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunOpenaiGptImage2EditRequest>;
+          readonly schema: typeof zod.FalOpenaiGptImage2EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2932,7 +3285,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunOpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareTextToImageRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p5FlareTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2943,7 +3296,7 @@ export type FalProvider = {
           edit: {
             (request: RunOpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareEditRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p5FlareEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2956,7 +3309,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunOpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstTextToImageRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p5SunburstTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2967,7 +3320,7 @@ export type FalProvider = {
           edit: {
             (request: RunOpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstEditRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p5SunburstEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2982,7 +3335,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunOpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstTextToImageRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p6SunburstTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2993,7 +3346,7 @@ export type FalProvider = {
           edit: {
             (request: RunOpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstEditRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p6SunburstEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3006,7 +3359,7 @@ export type FalProvider = {
           edit: {
             (request: RunOpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareEditRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p6FlareEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3017,7 +3370,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunOpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareTextToImageRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2p6FlareTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3033,7 +3386,7 @@ export type FalProvider = {
         edit: {
           (request: RunMetaMuseImageEditRequest, signal?: AbortSignal): Promise<FalMetaMuseImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMetaMuseImageEditRequest>;
+          readonly schema: typeof zod.FalMetaMuseImageEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3044,7 +3397,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunMetaMuseImageTextToImageRequest, signal?: AbortSignal): Promise<FalMetaMuseImageTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMetaMuseImageTextToImageRequest>;
+          readonly schema: typeof zod.FalMetaMuseImageTextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3057,7 +3410,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunMetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMetaMuseVideo2TextToVideoRequest>;
+          readonly schema: typeof zod.FalMetaMuseVideo2TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3068,7 +3421,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunMetaMuseVideo2ImageToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMetaMuseVideo2ImageToVideoRequest>;
+          readonly schema: typeof zod.FalMetaMuseVideo2ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3079,7 +3432,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunMetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMetaMuseVideo2ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalMetaMuseVideo2ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3090,7 +3443,7 @@ export type FalProvider = {
         videoToVideo: {
           (request: RunMetaMuseVideo2VideoToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2VideoToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMetaMuseVideo2VideoToVideoRequest>;
+          readonly schema: typeof zod.FalMetaMuseVideo2VideoToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3101,7 +3454,7 @@ export type FalProvider = {
         continueVideo: {
           (request: RunMetaMuseVideo2ContinueVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ContinueVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMetaMuseVideo2ContinueVideoRequest>;
+          readonly schema: typeof zod.FalMetaMuseVideo2ContinueVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3116,7 +3469,7 @@ export type FalProvider = {
         edit: {
           (request: RunBriaFibo2EditRequest, signal?: AbortSignal): Promise<FalBriaFibo2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaFibo2EditRequest>;
+          readonly schema: typeof zod.FalBriaFibo2EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3127,7 +3480,7 @@ export type FalProvider = {
         generate: {
           (request?: RunBriaFibo2GenerateRequest, signal?: AbortSignal): Promise<FalBriaFibo2GenerateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaFibo2GenerateRequest>;
+          readonly schema: typeof zod.FalBriaFibo2GenerateRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3139,7 +3492,7 @@ export type FalProvider = {
       guidedRemoveBackground: {
         (request: RunBriaGuidedRemoveBackgroundRequest, signal?: AbortSignal): Promise<FalBriaGuidedRemoveBackgroundResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunBriaGuidedRemoveBackgroundRequest>;
+        readonly schema: typeof zod.FalBriaGuidedRemoveBackgroundRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -3151,7 +3504,7 @@ export type FalProvider = {
         textToImage: {
           (request?: RunBriaFiboGen1p5TextToImageRequest, signal?: AbortSignal): Promise<FalBriaFiboGen1p5TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaFiboGen1p5TextToImageRequest>;
+          readonly schema: typeof zod.FalBriaFiboGen1p5TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3164,7 +3517,7 @@ export type FalProvider = {
         expand: {
           (request: RunBriaFiboEdit1p5ExpandRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ExpandResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaFiboEdit1p5ExpandRequest>;
+          readonly schema: typeof zod.FalBriaFiboEdit1p5ExpandRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3175,7 +3528,7 @@ export type FalProvider = {
         edit: {
           (request?: RunBriaFiboEdit1p5EditRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaFiboEdit1p5EditRequest>;
+          readonly schema: typeof zod.FalBriaFiboEdit1p5EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3186,7 +3539,7 @@ export type FalProvider = {
         productHolding: {
           (request: RunBriaFiboEdit1p5ProductHoldingRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ProductHoldingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaFiboEdit1p5ProductHoldingRequest>;
+          readonly schema: typeof zod.FalBriaFiboEdit1p5ProductHoldingRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3197,7 +3550,7 @@ export type FalProvider = {
         virtualTryOn: {
           (request: RunBriaFiboEdit1p5VirtualTryOnRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5VirtualTryOnResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaFiboEdit1p5VirtualTryOnRequest>;
+          readonly schema: typeof zod.FalBriaFiboEdit1p5VirtualTryOnRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3213,7 +3566,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunRecraftV4p1FlashTextToImageRequest, signal?: AbortSignal): Promise<FalRecraftV4p1FlashTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunRecraftV4p1FlashTextToImageRequest>;
+            readonly schema: typeof zod.FalRecraftV4p1FlashTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3229,7 +3582,7 @@ export type FalProvider = {
         imageTo3d: {
           (request: RunTripo3dP2ImageTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2ImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunTripo3dP2ImageTo3dRequest>;
+          readonly schema: typeof zod.FalTripo3dP2ImageTo3dRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3240,7 +3593,7 @@ export type FalProvider = {
         textTo3d: {
           (request: RunTripo3dP2TextTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2TextTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunTripo3dP2TextTo3dRequest>;
+          readonly schema: typeof zod.FalTripo3dP2TextTo3dRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3254,7 +3607,7 @@ export type FalProvider = {
       lyria3p5: {
         (request: RunGoogleLyria3p5Request, signal?: AbortSignal): Promise<FalGoogleLyria3p5Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGoogleLyria3p5Request>;
+        readonly schema: typeof zod.FalGoogleLyria3p5RequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -3265,7 +3618,7 @@ export type FalProvider = {
       lyria4: {
         (request: RunGoogleLyria4Request, signal?: AbortSignal): Promise<FalGoogleLyria4Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGoogleLyria4Request>;
+        readonly schema: typeof zod.FalGoogleLyria4RequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -3276,7 +3629,7 @@ export type FalProvider = {
       gemini3p8FlashLiteTts: {
         (request?: RunGoogleGemini3p8FlashLiteTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashLiteTtsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGoogleGemini3p8FlashLiteTtsRequest>;
+        readonly schema: typeof zod.FalGoogleGemini3p8FlashLiteTtsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -3287,7 +3640,7 @@ export type FalProvider = {
       gemini3p8FlashTts: {
         (request?: RunGoogleGemini3p8FlashTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashTtsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGoogleGemini3p8FlashTtsRequest>;
+        readonly schema: typeof zod.FalGoogleGemini3p8FlashTtsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -3301,7 +3654,7 @@ export type FalProvider = {
         v2: {
           (request?: RunElevenlabsMusicV2Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunElevenlabsMusicV2Request>;
+          readonly schema: typeof zod.FalElevenlabsMusicV2RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3312,7 +3665,7 @@ export type FalProvider = {
         v2p5: {
           (request?: RunElevenlabsMusicV2p5Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunElevenlabsMusicV2p5Request>;
+          readonly schema: typeof zod.FalElevenlabsMusicV2p5RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3325,7 +3678,7 @@ export type FalProvider = {
         elevenV4: {
           (request: RunElevenlabsTtsElevenV4Request, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunElevenlabsTtsElevenV4Request>;
+          readonly schema: typeof zod.FalElevenlabsTtsElevenV4RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3336,7 +3689,7 @@ export type FalProvider = {
         elevenV4Turbo: {
           (request: RunElevenlabsTtsElevenV4TurboRequest, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4TurboResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunElevenlabsTtsElevenV4TurboRequest>;
+          readonly schema: typeof zod.FalElevenlabsTtsElevenV4TurboRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3351,7 +3704,7 @@ export type FalProvider = {
         imageToVector: {
           (request: RunIdeogramVectorImageToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorImageToVectorResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunIdeogramVectorImageToVectorRequest>;
+          readonly schema: typeof zod.FalIdeogramVectorImageToVectorRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3362,7 +3715,7 @@ export type FalProvider = {
         textToVector: {
           (request: RunIdeogramVectorTextToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorTextToVectorResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunIdeogramVectorTextToVectorRequest>;
+          readonly schema: typeof zod.FalIdeogramVectorTextToVectorRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3374,7 +3727,7 @@ export type FalProvider = {
       v4p5: {
         (request: RunIdeogramV4p5Request, signal?: AbortSignal): Promise<FalIdeogramV4p5Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunIdeogramV4p5Request>;
+        readonly schema: typeof zod.FalIdeogramV4p5RequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -3385,7 +3738,7 @@ export type FalProvider = {
         edit: {
           (request: RunIdeogramV4p5EditRequest, signal?: AbortSignal): Promise<FalIdeogramV4p5EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunIdeogramV4p5EditRequest>;
+          readonly schema: typeof zod.FalIdeogramV4p5EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3400,7 +3753,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunAlibabaHappyWanImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyWanImageToVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyWanImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3411,7 +3764,7 @@ export type FalProvider = {
         editVideo: {
           (request: RunAlibabaHappyWanEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyWanEditVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyWanEditVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3422,7 +3775,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunAlibabaHappyWanTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyWanTextToVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyWanTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3433,7 +3786,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunAlibabaHappyWanReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyWanReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyWanReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3444,7 +3797,7 @@ export type FalProvider = {
         extendVideo: {
           (request: RunAlibabaHappyWanExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyWanExtendVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyWanExtendVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3456,7 +3809,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunAlibabaHappyWanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanPrimeImageToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanPrimeImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3467,7 +3820,7 @@ export type FalProvider = {
           editVideo: {
             (request: RunAlibabaHappyWanPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanPrimeEditVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanPrimeEditVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3478,7 +3831,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunAlibabaHappyWanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanPrimeTextToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanPrimeTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3489,7 +3842,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunAlibabaHappyWanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanPrimeReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3500,7 +3853,7 @@ export type FalProvider = {
           extendVideo: {
             (request: RunAlibabaHappyWanPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanPrimeExtendVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanPrimeExtendVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3514,7 +3867,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunAlibabaHappyWanUsPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeImageToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -3525,7 +3878,7 @@ export type FalProvider = {
             editVideo: {
               (request: RunAlibabaHappyWanUsPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeEditVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanEditVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -3536,7 +3889,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunAlibabaHappyWanUsPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeTextToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -3547,7 +3900,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunAlibabaHappyWanUsPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -3558,7 +3911,7 @@ export type FalProvider = {
             extendVideo: {
               (request: RunAlibabaHappyWanUsPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeExtendVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanExtendVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -3574,7 +3927,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunAlibabaHappyHorseV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1TextToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyHorseV1p1TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3585,7 +3938,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunAlibabaHappyHorseV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ImageToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyHorseV1p1ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3596,7 +3949,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunAlibabaHappyHorseV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3608,7 +3961,7 @@ export type FalProvider = {
         videoEdit: {
           (request: RunAlibabaHappyHorseVideoEditRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseVideoEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyHorseVideoEditRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyHorseVideoEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3619,7 +3972,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunAlibabaHappyHorseTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyHorseTextToVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyHorseTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3630,7 +3983,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunAlibabaHappyHorseImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyHorseImageToVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyHorseImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3641,7 +3994,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunAlibabaHappyHorseReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaHappyHorseReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalAlibabaHappyHorseReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3653,7 +4006,7 @@ export type FalProvider = {
       qwenAudio3Tts: {
         (request: RunAlibabaQwenAudio3TtsRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3TtsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunAlibabaQwenAudio3TtsRequest>;
+        readonly schema: typeof zod.FalAlibabaQwenAudio3TtsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -3665,7 +4018,7 @@ export type FalProvider = {
         plus: {
           (request: RunAlibabaQwenAudio3p1TtsPlusRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3p1TtsPlusResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaQwenAudio3p1TtsPlusRequest>;
+          readonly schema: typeof zod.FalAlibabaQwenAudio3p1TtsPlusRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3678,7 +4031,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunAlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaWan3p0TextToVideoRequest>;
+          readonly schema: typeof zod.FalWan3p0TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3689,7 +4042,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunAlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaWan3p0ImageToVideoRequest>;
+          readonly schema: typeof zod.FalWan3p0ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3700,7 +4053,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request?: RunAlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaWan3p0ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalWan3p0ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3713,7 +4066,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunAlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaWan3p0PrimeTextToVideoRequest>;
+          readonly schema: typeof zod.FalWan3p0TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3724,7 +4077,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunAlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaWan3p0PrimeImageToVideoRequest>;
+          readonly schema: typeof zod.FalWan3p0ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3735,7 +4088,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request?: RunAlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaWan3p0PrimeReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalWan3p0ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3748,7 +4101,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunAlibabaQwenImage3TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaQwenImage3TextToImageRequest>;
+          readonly schema: typeof zod.FalAlibabaQwenImage3TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3759,7 +4112,7 @@ export type FalProvider = {
         edit: {
           (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaQwenImage3EditRequest>;
+          readonly schema: typeof zod.FalAlibabaQwenImage3EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3772,7 +4125,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunAlibabaQwenImage3p5TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaQwenImage3p5TextToImageRequest>;
+          readonly schema: typeof zod.FalAlibabaQwenImage3p5TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3783,7 +4136,7 @@ export type FalProvider = {
         edit: {
           (request: RunAlibabaQwenImage3p5EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaQwenImage3p5EditRequest>;
+          readonly schema: typeof zod.FalAlibabaQwenImage3p5EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3799,7 +4152,7 @@ export type FalProvider = {
           editImage: {
             (request: RunBlackforestlabsFlux3KleinEditImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageRequest>;
+            readonly schema: typeof zod.FalFlux3KleinEditImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -3810,7 +4163,7 @@ export type FalProvider = {
             lora: {
               (request: RunBlackforestlabsFlux3KleinEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageLoraRequest>;
+              readonly schema: typeof zod.FalFlux3KleinEditImageLoraRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -3822,7 +4175,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunBlackforestlabsFlux3KleinTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageRequest>;
+            readonly schema: typeof zod.FalFlux3KleinTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -3833,7 +4186,7 @@ export type FalProvider = {
             lora: {
               (request: RunBlackforestlabsFlux3KleinTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageLoraRequest>;
+              readonly schema: typeof zod.FalFlux3KleinTextToImageLoraRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -3847,7 +4200,7 @@ export type FalProvider = {
               lora: {
                 (request: RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest>;
+                readonly schema: typeof zod.FalFlux3KleinEditImageLoraRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -3859,7 +4212,7 @@ export type FalProvider = {
             trainer: {
               (request: RunBlackforestlabsFlux3KleinBaseTrainerRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerRequest>;
+              readonly schema: typeof zod.FalFlux3KleinTrainerRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             } & {
@@ -3870,7 +4223,7 @@ export type FalProvider = {
               edit: {
                 (request: RunBlackforestlabsFlux3KleinBaseTrainerEditRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerEditRequest>;
+                readonly schema: typeof zod.FalFlux3KleinTrainerRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -3883,7 +4236,7 @@ export type FalProvider = {
               lora: {
                 (request: RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest>;
+                readonly schema: typeof zod.FalFlux3KleinTextToImageLoraRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -3897,7 +4250,7 @@ export type FalProvider = {
         editVideo: {
           (request: RunBlackforestlabsFlux3EditVideoRequest, signal?: AbortSignal): Promise<FalBlackforestlabsFlux3EditVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3EditVideoRequest>;
+          readonly schema: typeof zod.FalBlackforestlabsFlux3EditVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3908,7 +4261,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunBlackforestlabsFlux3TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToImageRequest>;
+          readonly schema: typeof zod.FalFlux3TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3919,7 +4272,7 @@ export type FalProvider = {
         editImage: {
           (request: RunBlackforestlabsFlux3EditImageRequest, signal?: AbortSignal): Promise<FalFlux3EditImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3EditImageRequest>;
+          readonly schema: typeof zod.FalFlux3EditImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3930,7 +4283,7 @@ export type FalProvider = {
         draftEnhance: {
           (request: RunBlackforestlabsFlux3DraftEnhanceRequest, signal?: AbortSignal): Promise<FalFlux3DraftEnhanceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3DraftEnhanceRequest>;
+          readonly schema: typeof zod.FalFlux3DraftEnhanceRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3941,7 +4294,7 @@ export type FalProvider = {
         extendVideo: {
           (request: RunBlackforestlabsFlux3ExtendVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoRequest>;
+          readonly schema: typeof zod.FalFlux3ExtendVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -3952,7 +4305,7 @@ export type FalProvider = {
           draft: {
             (request: RunBlackforestlabsFlux3ExtendVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ExtendVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoDraftRequest>;
+            readonly schema: typeof zod.FalFlux3ExtendVideoDraftRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3964,7 +4317,7 @@ export type FalProvider = {
         firstLastFrameToVideo: {
           (request: RunBlackforestlabsFlux3FirstLastFrameToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3FirstLastFrameToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -3975,7 +4328,7 @@ export type FalProvider = {
           draft: {
             (request: RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3FirstLastFrameToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest>;
+            readonly schema: typeof zod.FalFlux3FirstLastFrameToVideoDraftRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3987,7 +4340,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunBlackforestlabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -3998,7 +4351,7 @@ export type FalProvider = {
           draft: {
             (request: RunBlackforestlabsFlux3ImageToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ImageToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoDraftRequest>;
+            readonly schema: typeof zod.FalFlux3ImageToVideoDraftRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4010,7 +4363,7 @@ export type FalProvider = {
         keyframesToVideo: {
           (request: RunBlackforestlabsFlux3KeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3KeyframesToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -4021,7 +4374,7 @@ export type FalProvider = {
           draft: {
             (request: RunBlackforestlabsFlux3KeyframesToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3KeyframesToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoDraftRequest>;
+            readonly schema: typeof zod.FalFlux3KeyframesToVideoDraftRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4033,7 +4386,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunBlackforestlabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -4044,7 +4397,7 @@ export type FalProvider = {
           draft: {
             (request: RunBlackforestlabsFlux3TextToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3TextToVideoDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoDraftRequest>;
+            readonly schema: typeof zod.FalFlux3TextToVideoDraftRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4058,7 +4411,7 @@ export type FalProvider = {
         editImage: {
           (request: RunBlackforestlabsFlux3p1EditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1EditImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3p1EditImageRequest>;
+          readonly schema: typeof zod.FalFlux3p1EditImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4070,7 +4423,7 @@ export type FalProvider = {
           editImage: {
             (request: RunBlackforestlabsFlux3p1FastEditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastEditImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastEditImageRequest>;
+            readonly schema: typeof zod.FalFlux3p1EditImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4081,7 +4434,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBlackforestlabsFlux3p1FastImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastImageToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4092,7 +4445,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunBlackforestlabsFlux3p1FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4103,7 +4456,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunBlackforestlabsFlux3p1FastTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToImageRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4114,7 +4467,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBlackforestlabsFlux3p1FastTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4126,7 +4479,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunBlackforestlabsFlux3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ImageToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3p1FastImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4137,7 +4490,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunBlackforestlabsFlux3p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3p1FastReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4148,7 +4501,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunBlackforestlabsFlux3p1TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToImageRequest>;
+          readonly schema: typeof zod.FalFlux3p1FastTextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4159,7 +4512,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunBlackforestlabsFlux3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3p1FastTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4172,7 +4525,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunBlackforestlabsFlux3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxImageToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3MaxImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4183,7 +4536,7 @@ export type FalProvider = {
         keyframesToVideo: {
           (request: RunBlackforestlabsFlux3MaxKeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxKeyframesToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3MaxKeyframesToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4194,7 +4547,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunBlackforestlabsFlux3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxTextToVideoRequest>;
+          readonly schema: typeof zod.FalFlux3MaxTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4206,7 +4559,7 @@ export type FalProvider = {
       fluxVideoUpscale: {
         (request: RunBlackforestlabsFluxVideoUpscaleRequest, signal?: AbortSignal): Promise<FalFluxVideoUpscaleResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunBlackforestlabsFluxVideoUpscaleRequest>;
+        readonly schema: typeof zod.FalFluxVideoUpscaleRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -4221,7 +4574,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p0UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0UsTextToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p0UsTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4232,7 +4585,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p0UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0UsImageToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p0UsImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4243,7 +4596,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunBytedanceSeedance2p0UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0UsReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4255,7 +4608,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunBytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p0ImageToVideoRequest>;
+          readonly schema: typeof zod.FalSeedance2p0ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4266,7 +4619,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunBytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p0TextToVideoRequest>;
+          readonly schema: typeof zod.FalSeedance2p0TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4276,7 +4629,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunBytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p0ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalSeedance2p0ReferenceToVideoRequestSchema;
         };
         fast: {
           /**
@@ -4286,7 +4639,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p0FastImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0FastImageToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0FastImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4297,7 +4650,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p0FastTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0FastTextToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0FastTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4307,7 +4660,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunBytedanceSeedance2p0FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0FastReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0FastReferenceToVideoRequestSchema;
           };
         };
         mini: {
@@ -4318,7 +4671,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p0MiniImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniImageToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0MiniImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4329,7 +4682,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunBytedanceSeedance2p0MiniReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0MiniReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4340,7 +4693,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p0MiniTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniTextToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0MiniTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4355,7 +4708,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p5UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5UsTextToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p5UsTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4366,7 +4719,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p5UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5UsImageToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p5UsImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4377,7 +4730,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunBytedanceSeedance2p5UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5UsReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4389,7 +4742,7 @@ export type FalProvider = {
             complete: {
               (request: RunBytedanceSeedance2p5UsDraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsDraftCompleteResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5UsDraftCompleteRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5UsDraftCompleteRequestSchema;
             };
           };
         };
@@ -4401,7 +4754,7 @@ export type FalProvider = {
           complete: {
             (request: RunBytedanceSeedance2p5DraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5DraftCompleteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5DraftCompleteRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p5DraftCompleteRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4414,7 +4767,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashImageToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p5FlashImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4425,7 +4778,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunBytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4436,7 +4789,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p5FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashTextToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p5FlashTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4448,7 +4801,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunBytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p5ImageToVideoRequest>;
+          readonly schema: typeof zod.FalSeedance2p5ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4459,7 +4812,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request?: RunBytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p5ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalSeedance2p5ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4470,7 +4823,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunBytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p5TextToVideoRequest>;
+          readonly schema: typeof zod.FalSeedance2p5TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4483,7 +4836,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunBytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p6ImageToVideoRequest>;
+          readonly schema: typeof zod.FalBytedanceSeedance2p6ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4494,7 +4847,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request?: RunBytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p6ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalBytedanceSeedance2p6ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4505,7 +4858,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunBytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBytedanceSeedance2p6TextToVideoRequest>;
+          readonly schema: typeof zod.FalBytedanceSeedance2p6TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4517,7 +4870,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashImageToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p6FlashImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4528,7 +4881,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunBytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4539,7 +4892,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashTextToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p6FlashTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4554,7 +4907,7 @@ export type FalProvider = {
           v2: {
             (request: RunBytedanceSeedSpeechTtsV2Request, signal?: AbortSignal): Promise<FalSeedSpeechTtsV2Response>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedSpeechTtsV2Request>;
+            readonly schema: typeof zod.FalSeedSpeechTtsV2RequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4570,7 +4923,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunBytedanceSeedreamV5FlashTextToImageRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashTextToImageRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedreamV5FlashTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4581,7 +4934,7 @@ export type FalProvider = {
             edit: {
               (request: RunBytedanceSeedreamV5FlashEditRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashEditRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedreamV5FlashEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4592,7 +4945,7 @@ export type FalProvider = {
             layerize: {
               (request: RunBytedanceSeedreamV5FlashLayerizeRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashLayerizeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashLayerizeRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedreamV5FlashLayerizeRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4605,7 +4958,7 @@ export type FalProvider = {
             edit: {
               (request: RunBytedanceSeedreamV5LiteEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteEditRequest>;
+              readonly schema: typeof zod.FalSeedreamV5LiteEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4616,7 +4969,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunBytedanceSeedreamV5LiteTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteTextToImageRequest>;
+              readonly schema: typeof zod.FalSeedreamV5LiteTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4629,7 +4982,7 @@ export type FalProvider = {
             layerize: {
               (request: RunBytedanceSeedreamV5ProLayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProLayerizeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5ProLayerizeRequest>;
+              readonly schema: typeof zod.FalSeedreamV5ProLayerizeRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4640,7 +4993,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunBytedanceSeedreamV5ProTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5ProTextToImageRequest>;
+              readonly schema: typeof zod.FalSeedreamV5ProTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4651,7 +5004,7 @@ export type FalProvider = {
             edit: {
               (request: RunBytedanceSeedreamV5ProEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5ProEditRequest>;
+              readonly schema: typeof zod.FalSeedreamV5ProEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -4665,7 +5018,7 @@ export type FalProvider = {
           edit: {
             (request: RunBytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<FalSeedreamV55EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedreamV5p5EditRequest>;
+            readonly schema: typeof zod.FalSeedreamV55EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4676,7 +5029,7 @@ export type FalProvider = {
           layerize: {
             (request: RunBytedanceSeedreamV5p5LayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV55LayerizeResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedreamV5p5LayerizeRequest>;
+            readonly schema: typeof zod.FalSeedreamV55LayerizeRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4687,7 +5040,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunBytedanceSeedreamV5p5TextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV55TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedreamV5p5TextToImageRequest>;
+            readonly schema: typeof zod.FalSeedreamV55TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4704,7 +5057,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunMinimaxH3MaxLipSyncImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxLipSyncImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxLipSyncImageToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxLipSyncImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4716,7 +5069,7 @@ export type FalProvider = {
         reframeVideo: {
           (request: RunMinimaxH3MaxReframeVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReframeVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxReframeVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxReframeVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4727,7 +5080,7 @@ export type FalProvider = {
         relight: {
           (request: RunMinimaxH3MaxRelightRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRelightResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxRelightRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxRelightRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4738,7 +5091,7 @@ export type FalProvider = {
         threeDToVideo: {
           (request: RunMinimaxH3MaxThreeDToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxThreeDToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxThreeDToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxThreeDToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4749,7 +5102,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunMinimaxH3MaxReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4760,7 +5113,7 @@ export type FalProvider = {
         cameraControls: {
           (request: RunMinimaxH3MaxCameraControlsRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxCameraControlsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxCameraControlsRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxCameraControlsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4771,7 +5124,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunMinimaxH3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxTextToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4782,7 +5135,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunMinimaxH3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxImageToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4793,7 +5146,7 @@ export type FalProvider = {
         extendVideo: {
           (request: RunMinimaxH3MaxExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxExtendVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxExtendVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxExtendVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4804,7 +5157,7 @@ export type FalProvider = {
         insertVideo: {
           (request: RunMinimaxH3MaxInsertVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxInsertVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxInsertVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxInsertVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4815,7 +5168,7 @@ export type FalProvider = {
         recast: {
           (request: RunMinimaxH3MaxRecastRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRecastResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxRecastRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxRecastRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4828,7 +5181,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunMinimaxH3MaxTurboTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxTurboTextToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxTurboTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4839,7 +5192,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunMinimaxH3MaxTurboImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxTurboImageToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxTurboImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4850,7 +5203,7 @@ export type FalProvider = {
         extendVideo: {
           (request: RunMinimaxH3MaxTurboExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboExtendVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxTurboExtendVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxTurboExtendVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4861,7 +5214,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunMinimaxH3MaxTurboReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3MaxTurboReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3MaxTurboReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4874,7 +5227,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3TextToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -4885,7 +5238,7 @@ export type FalProvider = {
           lora: {
             (request: RunMinimaxH3TextToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3TextToVideoLoraRequest>;
+            readonly schema: typeof zod.FalMinimaxH3TextToVideoLoraRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4897,7 +5250,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3ImageToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -4908,7 +5261,7 @@ export type FalProvider = {
           lora: {
             (request: RunMinimaxH3ImageToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3ImageToVideoLoraRequest>;
+            readonly schema: typeof zod.FalMinimaxH3ImageToVideoLoraRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4920,7 +5273,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalMinimaxH3ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -4931,7 +5284,7 @@ export type FalProvider = {
           lora: {
             (request: RunMinimaxH3ReferenceToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoLoraRequest>;
+            readonly schema: typeof zod.FalMinimaxH3ReferenceToVideoLoraRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4944,7 +5297,7 @@ export type FalProvider = {
           trainer: {
             (request: RunMinimaxH3T2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3T2vTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3T2vTrainerRequest>;
+            readonly schema: typeof zod.FalMinimaxH3T2vTrainerRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4957,7 +5310,7 @@ export type FalProvider = {
           trainer: {
             (request: RunMinimaxH3I2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3I2vTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3I2vTrainerRequest>;
+            readonly schema: typeof zod.FalMinimaxH3I2vTrainerRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4970,7 +5323,7 @@ export type FalProvider = {
           trainer: {
             (request: RunMinimaxH3Flf2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Flf2vTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3Flf2vTrainerRequest>;
+            readonly schema: typeof zod.FalMinimaxH3Flf2vTrainerRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4983,7 +5336,7 @@ export type FalProvider = {
           trainer: {
             (request: RunMinimaxH3Ref2vaTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Ref2vaTrainerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3Ref2vaTrainerRequest>;
+            readonly schema: typeof zod.FalMinimaxH3Ref2vaTrainerRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4996,7 +5349,7 @@ export type FalProvider = {
       music3: {
         (request: RunMinimaxMusic3Request, signal?: AbortSignal): Promise<FalMinimaxMusic3Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunMinimaxMusic3Request>;
+        readonly schema: typeof zod.FalMinimaxMusic3RequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5009,7 +5362,7 @@ export type FalProvider = {
       textToImage: {
         (request: RunNanoBananaProTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaProTextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBananaProTextToImageRequest>;
+        readonly schema: typeof zod.FalNanoBananaProTextToImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5020,7 +5373,7 @@ export type FalProvider = {
       edit: {
         (request: RunNanoBananaProEditRequest, signal?: AbortSignal): Promise<FalNanoBananaProEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBananaProEditRequest>;
+        readonly schema: typeof zod.FalNanoBananaProEditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5033,7 +5386,7 @@ export type FalProvider = {
       textToImage: {
         (request: RunNanoBananaTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaTextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBananaTextToImageRequest>;
+        readonly schema: typeof zod.FalNanoBananaTextToImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5044,7 +5397,7 @@ export type FalProvider = {
       edit: {
         (request: RunNanoBananaEditRequest, signal?: AbortSignal): Promise<FalNanoBananaEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBananaEditRequest>;
+        readonly schema: typeof zod.FalNanoBananaEditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5057,7 +5410,7 @@ export type FalProvider = {
       textToImage: {
         (request: RunNanoBanana2TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2TextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana2TextToImageRequest>;
+        readonly schema: typeof zod.FalNanoBanana2TextToImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5068,7 +5421,7 @@ export type FalProvider = {
       edit: {
         (request: RunNanoBanana2EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2EditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana2EditRequest>;
+        readonly schema: typeof zod.FalNanoBanana2EditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5081,7 +5434,7 @@ export type FalProvider = {
       textToImage: {
         (request: RunNanoBanana2LiteTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteTextToImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana2LiteTextToImageRequest>;
+        readonly schema: typeof zod.FalNanoBanana2LiteTextToImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5092,7 +5445,7 @@ export type FalProvider = {
       edit: {
         (request: RunNanoBanana2LiteEditRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunNanoBanana2LiteEditRequest>;
+        readonly schema: typeof zod.FalNanoBanana2LiteEditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5104,7 +5457,7 @@ export type FalProvider = {
     virtualTryOn: {
       (request: RunVirtualTryOnRequest, signal?: AbortSignal): Promise<FalVirtualTryOnResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RunVirtualTryOnRequest>;
+      readonly schema: typeof zod.FalVirtualTryOnRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -5118,7 +5471,7 @@ export type FalProvider = {
           precision: {
             (request: RunTopazUpscaleImagePrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleImagePrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunTopazUpscaleImagePrecisionRequest>;
+            readonly schema: typeof zod.FalTopazUpscaleImagePrecisionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5131,7 +5484,7 @@ export type FalProvider = {
           precision: {
             (request: RunTopazUpscaleVideoPrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleVideoPrecisionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunTopazUpscaleVideoPrecisionRequest>;
+            readonly schema: typeof zod.FalTopazUpscaleVideoPrecisionRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5145,7 +5498,7 @@ export type FalProvider = {
     geminiOmniFlash: {
       (request: RunGeminiOmniFlashRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RunGeminiOmniFlashRequest>;
+      readonly schema: typeof zod.FalGeminiOmniFlashRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -5157,7 +5510,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunGeminiOmniFlashV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p1TextToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p1TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5168,7 +5521,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunGeminiOmniFlashV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ImageToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p1ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5179,7 +5532,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunGeminiOmniFlashV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p1ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5190,7 +5543,7 @@ export type FalProvider = {
         edit: {
           (request: RunGeminiOmniFlashV1p1EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p1EditRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p1EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5203,7 +5556,7 @@ export type FalProvider = {
         edit: {
           (request: RunGeminiOmniFlashV1p2EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p2EditRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p2EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5214,7 +5567,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunGeminiOmniFlashV1p2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p2ReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5225,7 +5578,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunGeminiOmniFlashV1p2TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p2TextToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p2TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5236,7 +5589,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunGeminiOmniFlashV1p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ImageToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p2ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5247,7 +5600,7 @@ export type FalProvider = {
         extend: {
           (request: RunGeminiOmniFlashV1p2ExtendRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ExtendResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ExtendRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p2ExtendRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5258,7 +5611,7 @@ export type FalProvider = {
         upscale: {
           (request: RunGeminiOmniFlashV1p2UpscaleRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2UpscaleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashV1p2UpscaleRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashV1p2UpscaleRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5270,7 +5623,7 @@ export type FalProvider = {
       edit: {
         (request: RunGeminiOmniFlashEditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGeminiOmniFlashEditRequest>;
+        readonly schema: typeof zod.FalGeminiOmniFlashEditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5281,7 +5634,7 @@ export type FalProvider = {
       imageToVideo: {
         (request: RunGeminiOmniFlashImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashImageToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGeminiOmniFlashImageToVideoRequest>;
+        readonly schema: typeof zod.FalGeminiOmniFlashImageToVideoRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5292,7 +5645,7 @@ export type FalProvider = {
       referenceToVideo: {
         (request: RunGeminiOmniFlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashReferenceToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGeminiOmniFlashReferenceToVideoRequest>;
+        readonly schema: typeof zod.FalGeminiOmniFlashReferenceToVideoRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5304,7 +5657,7 @@ export type FalProvider = {
     qwenImage: {
       (request: RunQwenImageRequest, signal?: AbortSignal): Promise<FalQwenImageResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RunQwenImageRequest>;
+      readonly schema: typeof zod.FalQwenImageRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -5315,7 +5668,7 @@ export type FalProvider = {
       edit: {
         (request: RunQwenImageEditRequest, signal?: AbortSignal): Promise<FalQwenImageEditResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunQwenImageEditRequest>;
+        readonly schema: typeof zod.FalQwenImageEditRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5331,7 +5684,7 @@ export type FalProvider = {
             reference: {
               (request: RunKlingVideoO3ProVideoToVideoReferenceRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoReferenceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoReferenceRequest>;
+              readonly schema: typeof zod.FalKlingVideoO3ProVideoToVideoReferenceRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -5342,7 +5695,7 @@ export type FalProvider = {
             edit: {
               (request: RunKlingVideoO3ProVideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoEditRequest>;
+              readonly schema: typeof zod.FalKlingVideoO3ProVideoToVideoEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -5354,7 +5707,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunKlingVideoO3ProReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoO3ProReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoO3ProReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5365,7 +5718,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunKlingVideoO3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoO3ProImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoO3ProImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5376,7 +5729,7 @@ export type FalProvider = {
           textToVideo: {
             (request?: RunKlingVideoO3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoO3ProTextToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoO3ProTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5389,7 +5742,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunKlingVideoO3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3StandardImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoO3StandardImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoO3StandardImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5405,7 +5758,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunKlingVideoV3TurboProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3TurboProImageToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3TurboProImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -5416,7 +5769,7 @@ export type FalProvider = {
             textToVideo: {
               (request?: RunKlingVideoV3TurboProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3TurboProTextToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3TurboProTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -5429,7 +5782,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunKlingVideoV3TurboStandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3TurboStandardImageToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3TurboStandardImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -5440,7 +5793,7 @@ export type FalProvider = {
             textToVideo: {
               (request?: RunKlingVideoV3TurboStandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3TurboStandardTextToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3TurboStandardTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -5454,7 +5807,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunKlingVideoV3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoV3ProImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoV3ProImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5465,7 +5818,7 @@ export type FalProvider = {
           textToVideo: {
             (request?: RunKlingVideoV3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoV3ProTextToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoV3ProTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5478,7 +5831,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunKlingVideoV3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoV3StandardImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoV3StandardImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5489,7 +5842,7 @@ export type FalProvider = {
           textToVideo: {
             (request?: RunKlingVideoV3StandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoV3StandardTextToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoV3StandardTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5503,7 +5856,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunKlingVideoO3p4kImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingVideoO3p4kImageToVideoRequest>;
+          readonly schema: typeof zod.FalKlingVideoO3p4kImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5514,7 +5867,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request?: RunKlingVideoO3p4kReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingVideoO3p4kReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalKlingVideoO3p4kReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5525,7 +5878,7 @@ export type FalProvider = {
         textToVideo: {
           (request?: RunKlingVideoO3p4kTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKlingVideoO3p4kTextToVideoRequest>;
+          readonly schema: typeof zod.FalKlingVideoO3p4kTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5540,7 +5893,7 @@ export type FalProvider = {
         retexture: {
           (request: RunMeshyV6LiteRetextureRequest, signal?: AbortSignal): Promise<FalMeshyV6LiteRetextureResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMeshyV6LiteRetextureRequest>;
+          readonly schema: typeof zod.FalMeshyV6LiteRetextureRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5553,7 +5906,7 @@ export type FalProvider = {
         multiImageTo3d: {
           (request: RunMeshyV7p1MultiImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1MultiImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMeshyV7p1MultiImageTo3dRequest>;
+          readonly schema: typeof zod.FalMeshyV7p1MultiImageTo3dRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5564,7 +5917,7 @@ export type FalProvider = {
         imageTo3d: {
           (request: RunMeshyV7p1ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1ImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMeshyV7p1ImageTo3dRequest>;
+          readonly schema: typeof zod.FalMeshyV7p1ImageTo3dRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5575,7 +5928,7 @@ export type FalProvider = {
         textTo3d: {
           (request: RunMeshyV7p1TextTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1TextTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMeshyV7p1TextTo3dRequest>;
+          readonly schema: typeof zod.FalMeshyV7p1TextTo3dRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5588,7 +5941,7 @@ export type FalProvider = {
         imageTo3d: {
           (request: RunMeshyV7ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7ImageTo3dResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMeshyV7ImageTo3dRequest>;
+          readonly schema: typeof zod.FalMeshyV7ImageTo3dRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5604,7 +5957,7 @@ export type FalProvider = {
           fast: {
             (request: RunLightricksLtx2p5AudioToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoFastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoFastRequest>;
+            readonly schema: typeof zod.FalLightricksLtx2p5AudioToVideoFastRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5615,7 +5968,7 @@ export type FalProvider = {
           pro: {
             (request: RunLightricksLtx2p5AudioToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoProRequest>;
+            readonly schema: typeof zod.FalLightricksLtx2p5AudioToVideoProRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5628,7 +5981,7 @@ export type FalProvider = {
           pro: {
             (request: RunLightricksLtx2p5TextToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoProRequest>;
+            readonly schema: typeof zod.FalLightricksLtx2p5TextToVideoProRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5639,7 +5992,7 @@ export type FalProvider = {
           fast: {
             (request: RunLightricksLtx2p5TextToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoFastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoFastRequest>;
+            readonly schema: typeof zod.FalLightricksLtx2p5TextToVideoFastRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5652,7 +6005,7 @@ export type FalProvider = {
           pro: {
             (request: RunLightricksLtx2p5ImageToVideoProRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoProRequest>;
+            readonly schema: typeof zod.FalLtx2p5ImageToVideoProRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5663,7 +6016,7 @@ export type FalProvider = {
           fast: {
             (request: RunLightricksLtx2p5ImageToVideoFastRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoFastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoFastRequest>;
+            readonly schema: typeof zod.FalLtx2p5ImageToVideoFastRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5679,7 +6032,7 @@ export type FalProvider = {
         instructEdit: {
           (request: RunHunyuanV3InstructEditRequest, signal?: AbortSignal): Promise<FalHunyuanImageV3InstructEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHunyuanV3InstructEditRequest>;
+          readonly schema: typeof zod.FalHunyuanImageV3InstructEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5693,7 +6046,7 @@ export type FalProvider = {
       textToVideo: {
         (request: RunVeo3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1TextToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunVeo3p1TextToVideoRequest>;
+        readonly schema: typeof zod.FalVeo3p1TextToVideoRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5704,7 +6057,7 @@ export type FalProvider = {
       imageToVideo: {
         (request: RunVeo3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1ImageToVideoResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunVeo3p1ImageToVideoRequest>;
+        readonly schema: typeof zod.FalVeo3p1ImageToVideoRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5719,7 +6072,7 @@ export type FalProvider = {
           scribeV2: {
             (request: RunFalAiElevenlabsSpeechToTextScribeV2Request, signal?: AbortSignal): Promise<FalElevenlabsSpeechToTextScribeV2Response>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunFalAiElevenlabsSpeechToTextScribeV2Request>;
+            readonly schema: typeof zod.FalElevenlabsSpeechToTextScribeV2RequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5731,7 +6084,7 @@ export type FalProvider = {
         music: {
           (request?: RunFalAiElevenlabsMusicRequest, signal?: AbortSignal): Promise<FalElevenlabsMusicResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunFalAiElevenlabsMusicRequest>;
+          readonly schema: typeof zod.FalElevenlabsMusicRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5744,7 +6097,7 @@ export type FalProvider = {
         pro: {
           (request: RunFalAiLyria3ProRequest, signal?: AbortSignal): Promise<FalLyria3ProResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunFalAiLyria3ProRequest>;
+          readonly schema: typeof zod.FalLyria3ProRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5757,7 +6110,7 @@ export type FalProvider = {
         v2p5: {
           (request: RunFalAiMinimaxMusicV2p5Request, signal?: AbortSignal): Promise<FalMinimaxMusicV2p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunFalAiMinimaxMusicV2p5Request>;
+          readonly schema: typeof zod.FalMinimaxMusicV2p5RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5772,7 +6125,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunWanV2p7TextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunWanV2p7TextToImageRequest>;
+          readonly schema: typeof zod.FalWanV2p7TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5783,7 +6136,7 @@ export type FalProvider = {
         edit: {
           (request: RunWanV2p7EditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunWanV2p7EditRequest>;
+          readonly schema: typeof zod.FalWanV2p7EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5794,7 +6147,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunWanV2p7TextToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunWanV2p7TextToVideoRequest>;
+          readonly schema: typeof zod.FalWanV2p7TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5805,7 +6158,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunWanV2p7ImageToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunWanV2p7ImageToVideoRequest>;
+          readonly schema: typeof zod.FalWanV2p7ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5815,7 +6168,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunWanV2p7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunWanV2p7ReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalWanV2p7ReferenceToVideoRequestSchema;
         };
         /**
          * `POST https://fal.run/fal-ai/wan/v2.7/edit-video`
@@ -5823,7 +6176,7 @@ export type FalProvider = {
         editVideo: {
           (request: RunWanV2p7EditVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7EditVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunWanV2p7EditVideoRequest>;
+          readonly schema: typeof zod.FalWanV2p7EditVideoRequestSchema;
         };
         pro: {
           /**
@@ -5833,7 +6186,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunWanV2p7ProTextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7ProTextToImageRequest>;
+            readonly schema: typeof zod.FalWanV2p7TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5844,7 +6197,7 @@ export type FalProvider = {
           edit: {
             (request: RunWanV2p7ProEditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7ProEditRequest>;
+            readonly schema: typeof zod.FalWanV2p7EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5859,7 +6212,7 @@ export type FalProvider = {
       grokVoice: {
         (request: RunXaiGrokVoiceRequest, signal?: AbortSignal): Promise<FalXaiGrokVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunXaiGrokVoiceRequest>;
+        readonly schema: typeof zod.FalXaiGrokVoiceRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5870,7 +6223,7 @@ export type FalProvider = {
       grokImagineImage: {
         (request: RunXaiGrokImagineImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunXaiGrokImagineImageRequest>;
+        readonly schema: typeof zod.FalXaiGrokImagineImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -5881,7 +6234,7 @@ export type FalProvider = {
         edit: {
           (request: RunXaiGrokImagineImageEditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunXaiGrokImagineImageEditRequest>;
+          readonly schema: typeof zod.FalXaiGrokImagineImageEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5893,7 +6246,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunXaiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0TextToImageRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineImageV2p0TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5904,7 +6257,7 @@ export type FalProvider = {
           edit: {
             (request: RunXaiGrokImagineImageV2p0EditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0EditRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineImageV2p0EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5918,7 +6271,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunXaiGrokImagineVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunXaiGrokImagineVideoImageToVideoRequest>;
+          readonly schema: typeof zod.FalXaiGrokImagineVideoImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5929,7 +6282,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunXaiGrokImagineVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunXaiGrokImagineVideoReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalXaiGrokImagineVideoReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5940,7 +6293,7 @@ export type FalProvider = {
         extendVideo: {
           (request: RunXaiGrokImagineVideoExtendVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoExtendVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunXaiGrokImagineVideoExtendVideoRequest>;
+          readonly schema: typeof zod.FalXaiGrokImagineVideoExtendVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5951,7 +6304,7 @@ export type FalProvider = {
         editVideo: {
           (request: RunXaiGrokImagineVideoEditVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoEditVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunXaiGrokImagineVideoEditVideoRequest>;
+          readonly schema: typeof zod.FalXaiGrokImagineVideoEditVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5963,7 +6316,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunXaiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ImageToVideoRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5974,7 +6327,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunXaiGrokImagineVideoV1p5TextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5TextToVideoRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5986,7 +6339,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest>;
+              readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -5997,7 +6350,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest>;
+              readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6009,7 +6362,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6027,7 +6380,7 @@ export type FalProvider = {
         realtime: {
           (options: FalMaiTranscribe2StreamingRealtimeSessionOptions): Promise<FalMaiTranscribe2StreamingRealtimeConnection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<WsMicrosoftMaiTranscribe2StreamingRealtimeRequest>;
+          readonly schema: typeof zod.FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema;
         };
       };
     };
@@ -6041,7 +6394,7 @@ export type FalProvider = {
       initiate: {
         (request: StorageUploadInitiateRequest, signal?: AbortSignal): Promise<FalStorageUploadInitiateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<StorageUploadInitiateRequest>;
+        readonly schema: typeof zod.FalStorageUploadInitiateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -6052,7 +6405,7 @@ export type FalProvider = {
       initiateMultipart: {
         (request: StorageUploadInitiateMultipartRequest, signal?: AbortSignal): Promise<FalStorageUploadInitiateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<StorageUploadInitiateMultipartRequest>;
+        readonly schema: typeof zod.FalStorageUploadInitiateMultipartRequestSchema;
       };
       /**
        * `POST https://rest.fal.ai/storage/upload/complete-multipart`
@@ -6061,7 +6414,7 @@ export type FalProvider = {
       completeMultipart: {
         (request: StorageUploadCompleteMultipartRequest, signal?: AbortSignal): Promise<Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<StorageUploadCompleteMultipartRequest>;
+        readonly schema: typeof zod.FalStorageUploadCompleteMultipartRequestSchema;
       };
     };
   };
@@ -6117,7 +6470,7 @@ export type FalProvider = {
           payloads: {
             (request: GetV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<FalDeletePayloadsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetV1ModelsRequestsPayloadsRequest>;
+            readonly schema: typeof zod.FalDeletePayloadsRequestSchema;
           };
         };
       };
@@ -6194,7 +6547,7 @@ export type FalProvider = {
           estimate: {
             (request: PostV1ModelsPricingEstimateRequest, signal?: AbortSignal): Promise<FalEstimateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV1ModelsPricingEstimateRequest>;
+            readonly schema: typeof zod.FalPricingEstimateRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6208,7 +6561,7 @@ export type FalProvider = {
         submit: {
           <Id extends string>(request: PostV1QueueSubmitRequest, signal?: AbortSignal): Promise<FalQueueSubmitResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostV1QueueSubmitRequest>;
+          readonly schema: typeof zod.FalQueueSubmitRequestSchema;
         };
       };
       serverless: {
@@ -6220,7 +6573,7 @@ export type FalProvider = {
           uploadUrl: {
             (request: PostV1ServerlessFilesUploadUrlRequest, signal?: AbortSignal): Promise<boolean>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV1ServerlessFilesUploadUrlRequest>;
+            readonly schema: typeof zod.FalFilesUploadUrlRequestSchema;
           };
           /**
            * `POST https://api.fal.ai/v1/serverless/files/file/local/{param}`
@@ -6229,7 +6582,7 @@ export type FalProvider = {
           uploadLocal: {
             (request: PostV1ServerlessFilesUploadLocalRequest, signal?: AbortSignal): Promise<boolean>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostV1ServerlessFilesUploadLocalRequest>;
+            readonly schema: typeof zod.FalFilesUploadLocalRequestSchema;
           };
         };
       };
@@ -6244,7 +6597,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunSandAiMagi2ImageToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunSandAiMagi2ImageToVideoRequest>;
+            readonly schema: typeof zod.FalSandAiMagi2ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6255,7 +6608,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunSandAiMagi2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunSandAiMagi2ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalSandAiMagi2ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6266,7 +6619,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunSandAiMagi2TextToVideoRequest, signal?: AbortSignal): Promise<FalSandAiMagi2TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunSandAiMagi2TextToVideoRequest>;
+            readonly schema: typeof zod.FalSandAiMagi2TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6281,7 +6634,7 @@ export type FalProvider = {
           textToVideo: {
             (request?: RunKlingV4TextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4TextToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6293,7 +6646,7 @@ export type FalProvider = {
             edit: {
               (request: RunKlingV4VideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingV4VideoToVideoEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingV4VideoToVideoEditRequest>;
+              readonly schema: typeof zod.FalKlingV4VideoToVideoEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6305,7 +6658,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunKlingV4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6316,7 +6669,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunKlingV4ImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4ImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6328,7 +6681,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunKlingV4FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingV4FlashImageToVideoRequest>;
+              readonly schema: typeof zod.FalKlingV4FlashImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6339,7 +6692,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunKlingV4FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingV4FlashTextToVideoRequest>;
+              readonly schema: typeof zod.FalKlingV4FlashTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6350,7 +6703,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunKlingV4FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingV4FlashReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalKlingV4FlashReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6361,7 +6714,7 @@ export type FalProvider = {
             videoToVideo: {
               (request: RunKlingV4FlashVideoToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4FlashVideoToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingV4FlashVideoToVideoRequest>;
+              readonly schema: typeof zod.FalKlingV4FlashVideoToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6373,7 +6726,7 @@ export type FalProvider = {
           imageToImage: {
             (request: RunKlingV4ImageToImageRequest, signal?: AbortSignal): Promise<FalKlingV4ImageToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4ImageToImageRequest>;
+            readonly schema: typeof zod.FalKlingV4ImageToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6384,7 +6737,7 @@ export type FalProvider = {
           longImage: {
             (request: RunKlingV4LongImageRequest, signal?: AbortSignal): Promise<FalKlingV4LongImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4LongImageRequest>;
+            readonly schema: typeof zod.FalKlingV4LongImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6395,7 +6748,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunKlingV4TextToImageRequest, signal?: AbortSignal): Promise<FalKlingV4TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4TextToImageRequest>;
+            readonly schema: typeof zod.FalKlingV4TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6408,7 +6761,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunKlingV4p5PreviewReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4p5PreviewReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4p5PreviewReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6419,7 +6772,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunKlingV4p5PreviewTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4p5PreviewTextToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4p5PreviewTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6430,7 +6783,7 @@ export type FalProvider = {
           imageToVideo: {
             (request?: RunKlingV4p5PreviewImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingV4p5PreviewImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingV4p5PreviewImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingV4p5PreviewImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6445,7 +6798,7 @@ export type FalProvider = {
           videoAgent: {
             (request: RunHeygenV2VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV2VideoAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenV2VideoAgentRequest>;
+            readonly schema: typeof zod.FalHeygenV2VideoAgentRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6457,7 +6810,7 @@ export type FalProvider = {
             speed: {
               (request: RunHeygenV2TranslateSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslateSpeedResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunHeygenV2TranslateSpeedRequest>;
+              readonly schema: typeof zod.FalHeygenV2TranslatePrecisionRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6468,7 +6821,7 @@ export type FalProvider = {
             precision: {
               (request: RunHeygenV2TranslatePrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV2TranslatePrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunHeygenV2TranslatePrecisionRequest>;
+              readonly schema: typeof zod.FalHeygenV2TranslatePrecisionRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6482,7 +6835,7 @@ export type FalProvider = {
           fillerWordRemoval: {
             (request: RunHeygenV3FillerWordRemovalRequest, signal?: AbortSignal): Promise<FalHeygenV3FillerWordRemovalResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenV3FillerWordRemovalRequest>;
+            readonly schema: typeof zod.FalHeygenV3FillerWordRemovalRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6493,7 +6846,7 @@ export type FalProvider = {
           videoAgent: {
             (request: RunHeygenV3VideoAgentRequest, signal?: AbortSignal): Promise<FalHeygenV3VideoAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenV3VideoAgentRequest>;
+            readonly schema: typeof zod.FalHeygenV3VideoAgentRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6505,7 +6858,7 @@ export type FalProvider = {
             speed: {
               (request: RunHeygenV3LipsyncSpeedRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncSpeedResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunHeygenV3LipsyncSpeedRequest>;
+              readonly schema: typeof zod.FalHeygenV3LipsyncPrecisionRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6516,7 +6869,7 @@ export type FalProvider = {
             precision: {
               (request: RunHeygenV3LipsyncPrecisionRequest, signal?: AbortSignal): Promise<FalHeygenV3LipsyncPrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunHeygenV3LipsyncPrecisionRequest>;
+              readonly schema: typeof zod.FalHeygenV3LipsyncPrecisionRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6530,7 +6883,7 @@ export type FalProvider = {
           digitalTwin: {
             (request?: RunHeygenAvatar5DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar5DigitalTwinResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenAvatar5DigitalTwinRequest>;
+            readonly schema: typeof zod.FalHeygenAvatar5DigitalTwinRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6543,7 +6896,7 @@ export type FalProvider = {
           digitalTwin: {
             (request: RunHeygenAvatar4DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4DigitalTwinResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenAvatar4DigitalTwinRequest>;
+            readonly schema: typeof zod.FalHeygenAvatar4DigitalTwinRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6554,7 +6907,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunHeygenAvatar4ImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenAvatar4ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenAvatar4ImageToVideoRequest>;
+            readonly schema: typeof zod.FalHeygenAvatar4ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6567,7 +6920,7 @@ export type FalProvider = {
           digitalTwin: {
             (request: RunHeygenAvatar3DigitalTwinRequest, signal?: AbortSignal): Promise<FalHeygenAvatar3DigitalTwinResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenAvatar3DigitalTwinRequest>;
+            readonly schema: typeof zod.FalHeygenAvatar3DigitalTwinRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6580,7 +6933,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunHeygenHeygenVideoTextToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenHeygenVideoTextToVideoRequest>;
+            readonly schema: typeof zod.FalHeygenHeygenVideoTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6591,7 +6944,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunHeygenHeygenVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenHeygenVideoReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalHeygenHeygenVideoReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6602,7 +6955,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunHeygenHeygenVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVideoImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenHeygenVideoImageToVideoRequest>;
+            readonly schema: typeof zod.FalHeygenHeygenVideoImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6614,7 +6967,7 @@ export type FalProvider = {
         heygenVoice: {
           (request: RunHeygenHeygenVoiceRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunHeygenHeygenVoiceRequest>;
+          readonly schema: typeof zod.FalHeygenHeygenVoiceRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -6625,7 +6978,7 @@ export type FalProvider = {
           turbo: {
             (request: RunHeygenHeygenVoiceTurboRequest, signal?: AbortSignal): Promise<FalHeygenHeygenVoiceTurboResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHeygenHeygenVoiceTurboRequest>;
+            readonly schema: typeof zod.FalHeygenHeygenVoiceRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6640,7 +6993,7 @@ export type FalProvider = {
           vibemv: {
             (request: RunPixverseMusicVideoVibemvRequest, signal?: AbortSignal): Promise<FalPixverseMusicVideoVibemvResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunPixverseMusicVideoVibemvRequest>;
+            readonly schema: typeof zod.FalPixverseMusicVideoVibemvRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6653,7 +7006,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunPixverseV7TextToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunPixverseV7TextToVideoRequest>;
+            readonly schema: typeof zod.FalPixverseV7TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6664,7 +7017,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunPixverseV7ImageToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunPixverseV7ImageToVideoRequest>;
+            readonly schema: typeof zod.FalPixverseV7ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6675,7 +7028,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunPixverseV7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalPixverseV7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunPixverseV7ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalPixverseV7ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6689,7 +7042,7 @@ export type FalProvider = {
         loopingVideo: {
           (request: RunPixelcutLoopingVideoRequest, signal?: AbortSignal): Promise<FalPixelcutLoopingVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunPixelcutLoopingVideoRequest>;
+          readonly schema: typeof zod.FalPixelcutLoopingVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6703,7 +7056,7 @@ export type FalProvider = {
           decisions: {
             (request: RunOpenrouterRouterDecisionsRequest, signal?: AbortSignal): Promise<FalOpenrouterRouterDecisionsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenrouterRouterDecisionsRequest>;
+            readonly schema: typeof zod.FalOpenrouterRouterDecisionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6717,7 +7070,7 @@ export type FalProvider = {
         cleanAudio: {
           (request: RunVeedCleanAudioRequest, signal?: AbortSignal): Promise<FalVeedCleanAudioResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunVeedCleanAudioRequest>;
+          readonly schema: typeof zod.FalVeedCleanAudioRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6729,7 +7082,7 @@ export type FalProvider = {
       flux2Flex: {
         (request: RunFlux2FlexRequest, signal?: AbortSignal): Promise<FalFlux2FlexResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunFlux2FlexRequest>;
+        readonly schema: typeof zod.FalFlux2FlexRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -6742,7 +7095,7 @@ export type FalProvider = {
           edit: {
             (request: RunKreaV3EditRequest, signal?: AbortSignal): Promise<FalKreaV3EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKreaV3EditRequest>;
+            readonly schema: typeof zod.FalKreaV3EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6753,7 +7106,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunKreaV3TextToImageRequest, signal?: AbortSignal): Promise<FalKreaV3TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKreaV3TextToImageRequest>;
+            readonly schema: typeof zod.FalKreaV3TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6767,7 +7120,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunKandinsky6ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKandinsky6ProImageToVideoRequest>;
+          readonly schema: typeof zod.FalKandinsky6ProImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6778,7 +7131,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunKandinsky6ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKandinsky6ProTextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunKandinsky6ProTextToVideoRequest>;
+          readonly schema: typeof zod.FalKandinsky6ProTextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6792,7 +7145,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunViduQ4ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunViduQ4ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalViduQ4ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6803,7 +7156,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunViduQ4ImageToVideoRequest, signal?: AbortSignal): Promise<FalViduQ4ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunViduQ4ImageToVideoRequest>;
+            readonly schema: typeof zod.FalViduQ4ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6817,7 +7170,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunNanoBanana3TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3TextToImageRequest>;
+          readonly schema: typeof zod.FalNanoBanana3TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6828,7 +7181,7 @@ export type FalProvider = {
         edit: {
           (request: RunNanoBanana3EditRequest, signal?: AbortSignal): Promise<FalNanoBanana3EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3EditRequest>;
+          readonly schema: typeof zod.FalNanoBanana3EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6839,7 +7192,7 @@ export type FalProvider = {
         upsample: {
           (request: RunNanoBanana3UpsampleRequest, signal?: AbortSignal): Promise<FalNanoBanana3UpsampleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3UpsampleRequest>;
+          readonly schema: typeof zod.FalNanoBanana3UpsampleRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6850,7 +7203,7 @@ export type FalProvider = {
         segment: {
           (request: RunNanoBanana3SegmentRequest, signal?: AbortSignal): Promise<FalNanoBanana3SegmentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3SegmentRequest>;
+          readonly schema: typeof zod.FalNanoBanana3SegmentRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6861,7 +7214,7 @@ export type FalProvider = {
         layerDecomposition: {
           (request: RunNanoBanana3LayerDecompositionRequest, signal?: AbortSignal): Promise<FalNanoBanana3LayerDecompositionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3LayerDecompositionRequest>;
+          readonly schema: typeof zod.FalNanoBanana3LayerDecompositionRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6872,7 +7225,7 @@ export type FalProvider = {
         svgLayering: {
           (request: RunNanoBanana3SvgLayeringRequest, signal?: AbortSignal): Promise<FalNanoBanana3SvgLayeringResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3SvgLayeringRequest>;
+          readonly schema: typeof zod.FalNanoBanana3SvgLayeringRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6883,7 +7236,7 @@ export type FalProvider = {
         densePerception: {
           (request: RunNanoBanana3DensePerceptionRequest, signal?: AbortSignal): Promise<FalNanoBanana3DensePerceptionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3DensePerceptionRequest>;
+          readonly schema: typeof zod.FalNanoBanana3DensePerceptionRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6894,7 +7247,7 @@ export type FalProvider = {
         videoToImage: {
           (request: RunNanoBanana3VideoToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana3VideoToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana3VideoToImageRequest>;
+          readonly schema: typeof zod.FalNanoBanana3VideoToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6907,7 +7260,7 @@ export type FalProvider = {
         edit: {
           (request: RunNanoBanana2p1EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana2p1EditRequest>;
+          readonly schema: typeof zod.FalNanoBanana2p1EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6918,7 +7271,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunNanoBanana2p1TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2p1TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana2p1TextToImageRequest>;
+          readonly schema: typeof zod.FalNanoBanana2p1TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -6933,7 +7286,7 @@ export type FalProvider = {
             lyrics: {
               (request: RunMurekaApiGenerateLyricsRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateLyricsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMurekaApiGenerateLyricsRequest>;
+              readonly schema: typeof zod.FalMurekaApiGenerateLyricsRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6944,7 +7297,7 @@ export type FalProvider = {
             instrumental: {
               (request?: RunMurekaApiGenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateInstrumentalResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMurekaApiGenerateInstrumentalRequest>;
+              readonly schema: typeof zod.FalMurekaApiGenerateInstrumentalRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6955,7 +7308,7 @@ export type FalProvider = {
             song: {
               (request?: RunMurekaApiGenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaApiGenerateSongResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMurekaApiGenerateSongRequest>;
+              readonly schema: typeof zod.FalMurekaApiGenerateSongRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6966,7 +7319,7 @@ export type FalProvider = {
             podcast: {
               (request: RunMurekaApiGeneratePodcastRequest, signal?: AbortSignal): Promise<FalMurekaApiGeneratePodcastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMurekaApiGeneratePodcastRequest>;
+              readonly schema: typeof zod.FalMurekaApiGeneratePodcastRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6981,7 +7334,7 @@ export type FalProvider = {
             song: {
               (request?: RunMurekaV9p6GenerateSongRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateSongResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMurekaV9p6GenerateSongRequest>;
+              readonly schema: typeof zod.FalMurekaV9p6GenerateSongRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6992,7 +7345,7 @@ export type FalProvider = {
             instrumental: {
               (request?: RunMurekaV9p6GenerateInstrumentalRequest, signal?: AbortSignal): Promise<FalMurekaV9p6GenerateInstrumentalResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMurekaV9p6GenerateInstrumentalRequest>;
+              readonly schema: typeof zod.FalMurekaV9p6GenerateInstrumentalRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7008,7 +7361,7 @@ export type FalProvider = {
           textToAudio: {
             (request: RunMireloAiSfx2p0TextToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0TextToAudioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMireloAiSfx2p0TextToAudioRequest>;
+            readonly schema: typeof zod.FalMireloAiSfx2p0TextToAudioRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7019,7 +7372,7 @@ export type FalProvider = {
           videoToAudio: {
             (request: RunMireloAiSfx2p0VideoToAudioRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToAudioResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToAudioRequest>;
+            readonly schema: typeof zod.FalMireloAiSfx2p0VideoToAudioRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7030,7 +7383,7 @@ export type FalProvider = {
           videoToVideo: {
             (request: RunMireloAiSfx2p0VideoToVideoRequest, signal?: AbortSignal): Promise<FalMireloAiSfx2p0VideoToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMireloAiSfx2p0VideoToVideoRequest>;
+            readonly schema: typeof zod.FalMireloAiSfx2p0VideoToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7043,7 +7396,7 @@ export type FalProvider = {
       marigoldV2: {
         (request: RunMarigoldV2Request, signal?: AbortSignal): Promise<FalMarigoldV2Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunMarigoldV2Request>;
+        readonly schema: typeof zod.FalMarigoldV2RequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -7058,7 +7411,7 @@ export type FalProvider = {
               textToVideo: {
                 (request: RunLumaAgentRayV3p2TextToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2TextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunLumaAgentRayV3p2TextToVideoRequest>;
+                readonly schema: typeof zod.FalLumaAgentRayV3p2TextToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7069,7 +7422,7 @@ export type FalProvider = {
               imageToVideo: {
                 (request: RunLumaAgentRayV3p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunLumaAgentRayV3p2ImageToVideoRequest>;
+                readonly schema: typeof zod.FalLumaAgentRayV3p2ImageToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7080,7 +7433,7 @@ export type FalProvider = {
               videoToVideo: {
                 (request: RunLumaAgentRayV3p2VideoToVideoRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2VideoToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunLumaAgentRayV3p2VideoToVideoRequest>;
+                readonly schema: typeof zod.FalLumaAgentRayV3p2VideoToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7091,7 +7444,7 @@ export type FalProvider = {
               reframe: {
                 (request: RunLumaAgentRayV3p2ReframeRequest, signal?: AbortSignal): Promise<FalLumaAgentRayV3p2ReframeResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunLumaAgentRayV3p2ReframeRequest>;
+                readonly schema: typeof zod.FalLumaAgentRayV3p2ReframeRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7108,7 +7461,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunNvidiaCosmos3SuperImageToVideoRequest, signal?: AbortSignal): Promise<FalNvidiaCosmos3SuperImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunNvidiaCosmos3SuperImageToVideoRequest>;
+            readonly schema: typeof zod.FalNvidiaCosmos3SuperImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7123,7 +7476,7 @@ export type FalProvider = {
           edit: {
             (request: RunMicrosoftMaiImage2p7EditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMicrosoftMaiImage2p7EditRequest>;
+            readonly schema: typeof zod.FalMicrosoftMaiImage2p7EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7134,7 +7487,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunMicrosoftMaiImage2p7TextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMicrosoftMaiImage2p7TextToImageRequest>;
+            readonly schema: typeof zod.FalMicrosoftMaiImage2p7TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7146,7 +7499,7 @@ export type FalProvider = {
             edit: {
               (request: RunMicrosoftMaiImage2p7FlashEditRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashEditRequest>;
+              readonly schema: typeof zod.FalMicrosoftMaiImage2p7FlashEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7157,7 +7510,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunMicrosoftMaiImage2p7FlashTextToImageRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiImage2p7FlashTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMicrosoftMaiImage2p7FlashTextToImageRequest>;
+              readonly schema: typeof zod.FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7171,7 +7524,7 @@ export type FalProvider = {
           speechToText: {
             (request: RunMicrosoftMaiTranscribe2SpeechToTextRequest, signal?: AbortSignal): Promise<FalMicrosoftMaiTranscribe2SpeechToTextResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMicrosoftMaiTranscribe2SpeechToTextRequest>;
+            readonly schema: typeof zod.FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7185,7 +7538,7 @@ export type FalProvider = {
         gptImage2: {
           (request: RunOpenaiGptImage2Request, signal?: AbortSignal): Promise<FalOpenaiGptImage2Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunOpenaiGptImage2Request>;
+          readonly schema: typeof zod.FalOpenaiGptImage2RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -7196,7 +7549,7 @@ export type FalProvider = {
           edit: {
             (request: RunOpenaiGptImage2EditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunOpenaiGptImage2EditRequest>;
+            readonly schema: typeof zod.FalOpenaiGptImage2EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7210,7 +7563,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunOpenaiGptImage2p5FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareTextToImageRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p5FlareTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7221,7 +7574,7 @@ export type FalProvider = {
             edit: {
               (request: RunOpenaiGptImage2p5FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5FlareEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p5FlareEditRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p5FlareEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7234,7 +7587,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunOpenaiGptImage2p5SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstTextToImageRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p5SunburstTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7245,7 +7598,7 @@ export type FalProvider = {
             edit: {
               (request: RunOpenaiGptImage2p5SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p5SunburstEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p5SunburstEditRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p5SunburstEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7260,7 +7613,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunOpenaiGptImage2p6SunburstTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstTextToImageRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p6SunburstTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7271,7 +7624,7 @@ export type FalProvider = {
             edit: {
               (request: RunOpenaiGptImage2p6SunburstEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6SunburstEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p6SunburstEditRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p6SunburstEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7284,7 +7637,7 @@ export type FalProvider = {
             edit: {
               (request: RunOpenaiGptImage2p6FlareEditRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareEditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareEditRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p6FlareEditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7295,7 +7648,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunOpenaiGptImage2p6FlareTextToImageRequest, signal?: AbortSignal): Promise<FalOpenaiGptImage2p6FlareTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunOpenaiGptImage2p6FlareTextToImageRequest>;
+              readonly schema: typeof zod.FalOpenaiGptImage2p6FlareTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7311,7 +7664,7 @@ export type FalProvider = {
           edit: {
             (request: RunMetaMuseImageEditRequest, signal?: AbortSignal): Promise<FalMetaMuseImageEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMetaMuseImageEditRequest>;
+            readonly schema: typeof zod.FalMetaMuseImageEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7322,7 +7675,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunMetaMuseImageTextToImageRequest, signal?: AbortSignal): Promise<FalMetaMuseImageTextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMetaMuseImageTextToImageRequest>;
+            readonly schema: typeof zod.FalMetaMuseImageTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7335,7 +7688,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunMetaMuseVideo2TextToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMetaMuseVideo2TextToVideoRequest>;
+            readonly schema: typeof zod.FalMetaMuseVideo2TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7346,7 +7699,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunMetaMuseVideo2ImageToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMetaMuseVideo2ImageToVideoRequest>;
+            readonly schema: typeof zod.FalMetaMuseVideo2ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7357,7 +7710,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunMetaMuseVideo2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMetaMuseVideo2ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalMetaMuseVideo2ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7368,7 +7721,7 @@ export type FalProvider = {
           videoToVideo: {
             (request: RunMetaMuseVideo2VideoToVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2VideoToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMetaMuseVideo2VideoToVideoRequest>;
+            readonly schema: typeof zod.FalMetaMuseVideo2VideoToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7379,7 +7732,7 @@ export type FalProvider = {
           continueVideo: {
             (request: RunMetaMuseVideo2ContinueVideoRequest, signal?: AbortSignal): Promise<FalMetaMuseVideo2ContinueVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMetaMuseVideo2ContinueVideoRequest>;
+            readonly schema: typeof zod.FalMetaMuseVideo2ContinueVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7394,7 +7747,7 @@ export type FalProvider = {
           edit: {
             (request: RunBriaFibo2EditRequest, signal?: AbortSignal): Promise<FalBriaFibo2EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBriaFibo2EditRequest>;
+            readonly schema: typeof zod.FalBriaFibo2EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7405,7 +7758,7 @@ export type FalProvider = {
           generate: {
             (request?: RunBriaFibo2GenerateRequest, signal?: AbortSignal): Promise<FalBriaFibo2GenerateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBriaFibo2GenerateRequest>;
+            readonly schema: typeof zod.FalBriaFibo2GenerateRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7417,7 +7770,7 @@ export type FalProvider = {
         guidedRemoveBackground: {
           (request: RunBriaGuidedRemoveBackgroundRequest, signal?: AbortSignal): Promise<FalBriaGuidedRemoveBackgroundResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBriaGuidedRemoveBackgroundRequest>;
+          readonly schema: typeof zod.FalBriaGuidedRemoveBackgroundRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -7429,7 +7782,7 @@ export type FalProvider = {
           textToImage: {
             (request?: RunBriaFiboGen1p5TextToImageRequest, signal?: AbortSignal): Promise<FalBriaFiboGen1p5TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBriaFiboGen1p5TextToImageRequest>;
+            readonly schema: typeof zod.FalBriaFiboGen1p5TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7442,7 +7795,7 @@ export type FalProvider = {
           expand: {
             (request: RunBriaFiboEdit1p5ExpandRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ExpandResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBriaFiboEdit1p5ExpandRequest>;
+            readonly schema: typeof zod.FalBriaFiboEdit1p5ExpandRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7453,7 +7806,7 @@ export type FalProvider = {
           edit: {
             (request?: RunBriaFiboEdit1p5EditRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBriaFiboEdit1p5EditRequest>;
+            readonly schema: typeof zod.FalBriaFiboEdit1p5EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7464,7 +7817,7 @@ export type FalProvider = {
           productHolding: {
             (request: RunBriaFiboEdit1p5ProductHoldingRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5ProductHoldingResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBriaFiboEdit1p5ProductHoldingRequest>;
+            readonly schema: typeof zod.FalBriaFiboEdit1p5ProductHoldingRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7475,7 +7828,7 @@ export type FalProvider = {
           virtualTryOn: {
             (request: RunBriaFiboEdit1p5VirtualTryOnRequest, signal?: AbortSignal): Promise<FalBriaFiboEdit1p5VirtualTryOnResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBriaFiboEdit1p5VirtualTryOnRequest>;
+            readonly schema: typeof zod.FalBriaFiboEdit1p5VirtualTryOnRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7491,7 +7844,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunRecraftV4p1FlashTextToImageRequest, signal?: AbortSignal): Promise<FalRecraftV4p1FlashTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunRecraftV4p1FlashTextToImageRequest>;
+              readonly schema: typeof zod.FalRecraftV4p1FlashTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7507,7 +7860,7 @@ export type FalProvider = {
           imageTo3d: {
             (request: RunTripo3dP2ImageTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2ImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunTripo3dP2ImageTo3dRequest>;
+            readonly schema: typeof zod.FalTripo3dP2ImageTo3dRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7518,7 +7871,7 @@ export type FalProvider = {
           textTo3d: {
             (request: RunTripo3dP2TextTo3dRequest, signal?: AbortSignal): Promise<FalTripo3dP2TextTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunTripo3dP2TextTo3dRequest>;
+            readonly schema: typeof zod.FalTripo3dP2TextTo3dRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7532,7 +7885,7 @@ export type FalProvider = {
         lyria3p5: {
           (request: RunGoogleLyria3p5Request, signal?: AbortSignal): Promise<FalGoogleLyria3p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGoogleLyria3p5Request>;
+          readonly schema: typeof zod.FalGoogleLyria3p5RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -7543,7 +7896,7 @@ export type FalProvider = {
         lyria4: {
           (request: RunGoogleLyria4Request, signal?: AbortSignal): Promise<FalGoogleLyria4Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGoogleLyria4Request>;
+          readonly schema: typeof zod.FalGoogleLyria4RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -7554,7 +7907,7 @@ export type FalProvider = {
         gemini3p8FlashLiteTts: {
           (request?: RunGoogleGemini3p8FlashLiteTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashLiteTtsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGoogleGemini3p8FlashLiteTtsRequest>;
+          readonly schema: typeof zod.FalGoogleGemini3p8FlashLiteTtsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -7565,7 +7918,7 @@ export type FalProvider = {
         gemini3p8FlashTts: {
           (request?: RunGoogleGemini3p8FlashTtsRequest, signal?: AbortSignal): Promise<FalGoogleGemini3p8FlashTtsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGoogleGemini3p8FlashTtsRequest>;
+          readonly schema: typeof zod.FalGoogleGemini3p8FlashTtsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -7579,7 +7932,7 @@ export type FalProvider = {
           v2: {
             (request?: RunElevenlabsMusicV2Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2Response>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunElevenlabsMusicV2Request>;
+            readonly schema: typeof zod.FalElevenlabsMusicV2RequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7590,7 +7943,7 @@ export type FalProvider = {
           v2p5: {
             (request?: RunElevenlabsMusicV2p5Request, signal?: AbortSignal): Promise<FalElevenlabsMusicV2p5Response>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunElevenlabsMusicV2p5Request>;
+            readonly schema: typeof zod.FalElevenlabsMusicV2p5RequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7603,7 +7956,7 @@ export type FalProvider = {
           elevenV4: {
             (request: RunElevenlabsTtsElevenV4Request, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4Response>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunElevenlabsTtsElevenV4Request>;
+            readonly schema: typeof zod.FalElevenlabsTtsElevenV4RequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7614,7 +7967,7 @@ export type FalProvider = {
           elevenV4Turbo: {
             (request: RunElevenlabsTtsElevenV4TurboRequest, signal?: AbortSignal): Promise<FalElevenlabsTtsElevenV4TurboResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunElevenlabsTtsElevenV4TurboRequest>;
+            readonly schema: typeof zod.FalElevenlabsTtsElevenV4TurboRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7629,7 +7982,7 @@ export type FalProvider = {
           imageToVector: {
             (request: RunIdeogramVectorImageToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorImageToVectorResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunIdeogramVectorImageToVectorRequest>;
+            readonly schema: typeof zod.FalIdeogramVectorImageToVectorRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7640,7 +7993,7 @@ export type FalProvider = {
           textToVector: {
             (request: RunIdeogramVectorTextToVectorRequest, signal?: AbortSignal): Promise<FalIdeogramVectorTextToVectorResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunIdeogramVectorTextToVectorRequest>;
+            readonly schema: typeof zod.FalIdeogramVectorTextToVectorRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7652,7 +8005,7 @@ export type FalProvider = {
         v4p5: {
           (request: RunIdeogramV4p5Request, signal?: AbortSignal): Promise<FalIdeogramV4p5Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunIdeogramV4p5Request>;
+          readonly schema: typeof zod.FalIdeogramV4p5RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -7663,7 +8016,7 @@ export type FalProvider = {
           edit: {
             (request: RunIdeogramV4p5EditRequest, signal?: AbortSignal): Promise<FalIdeogramV4p5EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunIdeogramV4p5EditRequest>;
+            readonly schema: typeof zod.FalIdeogramV4p5EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7678,7 +8031,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunAlibabaHappyWanImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanImageToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7689,7 +8042,7 @@ export type FalProvider = {
           editVideo: {
             (request: RunAlibabaHappyWanEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanEditVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanEditVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7700,7 +8053,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunAlibabaHappyWanTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanTextToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7711,7 +8064,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunAlibabaHappyWanReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7722,7 +8075,7 @@ export type FalProvider = {
           extendVideo: {
             (request: RunAlibabaHappyWanExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyWanExtendVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyWanExtendVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7734,7 +8087,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunAlibabaHappyWanPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanPrimeImageToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanPrimeImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7745,7 +8098,7 @@ export type FalProvider = {
             editVideo: {
               (request: RunAlibabaHappyWanPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanPrimeEditVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanPrimeEditVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7756,7 +8109,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunAlibabaHappyWanPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanPrimeTextToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanPrimeTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7767,7 +8120,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunAlibabaHappyWanPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanPrimeReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7778,7 +8131,7 @@ export type FalProvider = {
             extendVideo: {
               (request: RunAlibabaHappyWanPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyWanPrimeExtendVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyWanPrimeExtendVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7792,7 +8145,7 @@ export type FalProvider = {
               imageToVideo: {
                 (request: RunAlibabaHappyWanUsPrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeImageToVideoRequest>;
+                readonly schema: typeof zod.FalAlibabaHappyWanImageToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7803,7 +8156,7 @@ export type FalProvider = {
               editVideo: {
                 (request: RunAlibabaHappyWanUsPrimeEditVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeEditVideoRequest>;
+                readonly schema: typeof zod.FalAlibabaHappyWanEditVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7814,7 +8167,7 @@ export type FalProvider = {
               textToVideo: {
                 (request: RunAlibabaHappyWanUsPrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeTextToVideoRequest>;
+                readonly schema: typeof zod.FalAlibabaHappyWanTextToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7825,7 +8178,7 @@ export type FalProvider = {
               referenceToVideo: {
                 (request: RunAlibabaHappyWanUsPrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeReferenceToVideoRequest>;
+                readonly schema: typeof zod.FalAlibabaHappyWanReferenceToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7836,7 +8189,7 @@ export type FalProvider = {
               extendVideo: {
                 (request: RunAlibabaHappyWanUsPrimeExtendVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyWanImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunAlibabaHappyWanUsPrimeExtendVideoRequest>;
+                readonly schema: typeof zod.FalAlibabaHappyWanExtendVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -7852,7 +8205,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunAlibabaHappyHorseV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1TextToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyHorseV1p1TextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7863,7 +8216,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunAlibabaHappyHorseV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ImageToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyHorseV1p1ImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7874,7 +8227,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunAlibabaHappyHorseV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseV1p1ReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunAlibabaHappyHorseV1p1ReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -7886,7 +8239,7 @@ export type FalProvider = {
           videoEdit: {
             (request: RunAlibabaHappyHorseVideoEditRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseVideoEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyHorseVideoEditRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyHorseVideoEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7897,7 +8250,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunAlibabaHappyHorseTextToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyHorseTextToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyHorseTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7908,7 +8261,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunAlibabaHappyHorseImageToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyHorseImageToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyHorseImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7919,7 +8272,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunAlibabaHappyHorseReferenceToVideoRequest, signal?: AbortSignal): Promise<FalAlibabaHappyHorseReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaHappyHorseReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalAlibabaHappyHorseReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7931,7 +8284,7 @@ export type FalProvider = {
         qwenAudio3Tts: {
           (request: RunAlibabaQwenAudio3TtsRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3TtsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunAlibabaQwenAudio3TtsRequest>;
+          readonly schema: typeof zod.FalAlibabaQwenAudio3TtsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -7943,7 +8296,7 @@ export type FalProvider = {
           plus: {
             (request: RunAlibabaQwenAudio3p1TtsPlusRequest, signal?: AbortSignal): Promise<FalAlibabaQwenAudio3p1TtsPlusResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaQwenAudio3p1TtsPlusRequest>;
+            readonly schema: typeof zod.FalAlibabaQwenAudio3p1TtsPlusRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7956,7 +8309,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunAlibabaWan3p0TextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaWan3p0TextToVideoRequest>;
+            readonly schema: typeof zod.FalWan3p0TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7967,7 +8320,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunAlibabaWan3p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaWan3p0ImageToVideoRequest>;
+            readonly schema: typeof zod.FalWan3p0ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7978,7 +8331,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunAlibabaWan3p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaWan3p0ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalWan3p0ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -7991,7 +8344,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunAlibabaWan3p0PrimeTextToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaWan3p0PrimeTextToVideoRequest>;
+            readonly schema: typeof zod.FalWan3p0TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8002,7 +8355,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunAlibabaWan3p0PrimeImageToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaWan3p0PrimeImageToVideoRequest>;
+            readonly schema: typeof zod.FalWan3p0ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8013,7 +8366,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunAlibabaWan3p0PrimeReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWan3p0ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaWan3p0PrimeReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalWan3p0ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8026,7 +8379,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunAlibabaQwenImage3TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaQwenImage3TextToImageRequest>;
+            readonly schema: typeof zod.FalAlibabaQwenImage3TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8037,7 +8390,7 @@ export type FalProvider = {
           edit: {
             (request: RunAlibabaQwenImage3EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaQwenImage3EditRequest>;
+            readonly schema: typeof zod.FalAlibabaQwenImage3EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8050,7 +8403,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunAlibabaQwenImage3p5TextToImageRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaQwenImage3p5TextToImageRequest>;
+            readonly schema: typeof zod.FalAlibabaQwenImage3p5TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8061,7 +8414,7 @@ export type FalProvider = {
           edit: {
             (request: RunAlibabaQwenImage3p5EditRequest, signal?: AbortSignal): Promise<FalAlibabaQwenImage3p5EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunAlibabaQwenImage3p5EditRequest>;
+            readonly schema: typeof zod.FalAlibabaQwenImage3p5EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8077,7 +8430,7 @@ export type FalProvider = {
             editImage: {
               (request: RunBlackforestlabsFlux3KleinEditImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageRequest>;
+              readonly schema: typeof zod.FalFlux3KleinEditImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             } & {
@@ -8088,7 +8441,7 @@ export type FalProvider = {
               lora: {
                 (request: RunBlackforestlabsFlux3KleinEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinEditImageLoraRequest>;
+                readonly schema: typeof zod.FalFlux3KleinEditImageLoraRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8100,7 +8453,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunBlackforestlabsFlux3KleinTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageRequest>;
+              readonly schema: typeof zod.FalFlux3KleinTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             } & {
@@ -8111,7 +8464,7 @@ export type FalProvider = {
               lora: {
                 (request: RunBlackforestlabsFlux3KleinTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinTextToImageLoraRequest>;
+                readonly schema: typeof zod.FalFlux3KleinTextToImageLoraRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8125,7 +8478,7 @@ export type FalProvider = {
                 lora: {
                   (request: RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
-                  readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseEditImageLoraRequest>;
+                  readonly schema: typeof zod.FalFlux3KleinEditImageLoraRequestSchema;
                   /** A recorded example. */
                   readonly example: Json;
                 };
@@ -8137,7 +8490,7 @@ export type FalProvider = {
               trainer: {
                 (request: RunBlackforestlabsFlux3KleinBaseTrainerRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerRequest>;
+                readonly schema: typeof zod.FalFlux3KleinTrainerRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               } & {
@@ -8148,7 +8501,7 @@ export type FalProvider = {
                 edit: {
                   (request: RunBlackforestlabsFlux3KleinBaseTrainerEditRequest, signal?: AbortSignal): Promise<FalFlux3KleinTrainerResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
-                  readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTrainerEditRequest>;
+                  readonly schema: typeof zod.FalFlux3KleinTrainerRequestSchema;
                   /** A recorded example. */
                   readonly example: Json;
                 };
@@ -8161,7 +8514,7 @@ export type FalProvider = {
                 lora: {
                   (request: RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest, signal?: AbortSignal): Promise<FalFlux3KleinImageResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
-                  readonly schema: RequestSchema<RunBlackforestlabsFlux3KleinBaseTextToImageLoraRequest>;
+                  readonly schema: typeof zod.FalFlux3KleinTextToImageLoraRequestSchema;
                   /** A recorded example. */
                   readonly example: Json;
                 };
@@ -8175,7 +8528,7 @@ export type FalProvider = {
           editVideo: {
             (request: RunBlackforestlabsFlux3EditVideoRequest, signal?: AbortSignal): Promise<FalBlackforestlabsFlux3EditVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3EditVideoRequest>;
+            readonly schema: typeof zod.FalBlackforestlabsFlux3EditVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8186,7 +8539,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunBlackforestlabsFlux3TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToImageRequest>;
+            readonly schema: typeof zod.FalFlux3TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8197,7 +8550,7 @@ export type FalProvider = {
           editImage: {
             (request: RunBlackforestlabsFlux3EditImageRequest, signal?: AbortSignal): Promise<FalFlux3EditImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3EditImageRequest>;
+            readonly schema: typeof zod.FalFlux3EditImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8208,7 +8561,7 @@ export type FalProvider = {
           draftEnhance: {
             (request: RunBlackforestlabsFlux3DraftEnhanceRequest, signal?: AbortSignal): Promise<FalFlux3DraftEnhanceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3DraftEnhanceRequest>;
+            readonly schema: typeof zod.FalFlux3DraftEnhanceRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8219,7 +8572,7 @@ export type FalProvider = {
           extendVideo: {
             (request: RunBlackforestlabsFlux3ExtendVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoRequest>;
+            readonly schema: typeof zod.FalFlux3ExtendVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -8230,7 +8583,7 @@ export type FalProvider = {
             draft: {
               (request: RunBlackforestlabsFlux3ExtendVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ExtendVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3ExtendVideoDraftRequest>;
+              readonly schema: typeof zod.FalFlux3ExtendVideoDraftRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8242,7 +8595,7 @@ export type FalProvider = {
           firstLastFrameToVideo: {
             (request: RunBlackforestlabsFlux3FirstLastFrameToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3FirstLastFrameToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -8253,7 +8606,7 @@ export type FalProvider = {
             draft: {
               (request: RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3FirstLastFrameToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3FirstLastFrameToVideoDraftRequest>;
+              readonly schema: typeof zod.FalFlux3FirstLastFrameToVideoDraftRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8265,7 +8618,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBlackforestlabsFlux3ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -8276,7 +8629,7 @@ export type FalProvider = {
             draft: {
               (request: RunBlackforestlabsFlux3ImageToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3ImageToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3ImageToVideoDraftRequest>;
+              readonly schema: typeof zod.FalFlux3ImageToVideoDraftRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8288,7 +8641,7 @@ export type FalProvider = {
           keyframesToVideo: {
             (request: RunBlackforestlabsFlux3KeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3KeyframesToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -8299,7 +8652,7 @@ export type FalProvider = {
             draft: {
               (request: RunBlackforestlabsFlux3KeyframesToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3KeyframesToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3KeyframesToVideoDraftRequest>;
+              readonly schema: typeof zod.FalFlux3KeyframesToVideoDraftRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8311,7 +8664,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBlackforestlabsFlux3TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3VideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -8322,7 +8675,7 @@ export type FalProvider = {
             draft: {
               (request: RunBlackforestlabsFlux3TextToVideoDraftRequest, signal?: AbortSignal): Promise<FalFlux3TextToVideoDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3TextToVideoDraftRequest>;
+              readonly schema: typeof zod.FalFlux3TextToVideoDraftRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8336,7 +8689,7 @@ export type FalProvider = {
           editImage: {
             (request: RunBlackforestlabsFlux3p1EditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1EditImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1EditImageRequest>;
+            readonly schema: typeof zod.FalFlux3p1EditImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8348,7 +8701,7 @@ export type FalProvider = {
             editImage: {
               (request: RunBlackforestlabsFlux3p1FastEditImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastEditImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastEditImageRequest>;
+              readonly schema: typeof zod.FalFlux3p1EditImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8359,7 +8712,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunBlackforestlabsFlux3p1FastImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastImageToVideoRequest>;
+              readonly schema: typeof zod.FalFlux3p1FastImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8370,7 +8723,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunBlackforestlabsFlux3p1FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalFlux3p1FastReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8381,7 +8734,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunBlackforestlabsFlux3p1FastTextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToImageRequest>;
+              readonly schema: typeof zod.FalFlux3p1FastTextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8392,7 +8745,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunBlackforestlabsFlux3p1FastTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1FastTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBlackforestlabsFlux3p1FastTextToVideoRequest>;
+              readonly schema: typeof zod.FalFlux3p1FastTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8404,7 +8757,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBlackforestlabsFlux3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ImageToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8415,7 +8768,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunBlackforestlabsFlux3p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8426,7 +8779,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunBlackforestlabsFlux3p1TextToImageRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToImageRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastTextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8437,7 +8790,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBlackforestlabsFlux3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3p1TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3p1TextToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3p1FastTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8450,7 +8803,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBlackforestlabsFlux3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxImageToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3MaxImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8461,7 +8814,7 @@ export type FalProvider = {
           keyframesToVideo: {
             (request: RunBlackforestlabsFlux3MaxKeyframesToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxKeyframesToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3MaxKeyframesToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8472,7 +8825,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBlackforestlabsFlux3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalFlux3MaxVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBlackforestlabsFlux3MaxTextToVideoRequest>;
+            readonly schema: typeof zod.FalFlux3MaxTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8484,7 +8837,7 @@ export type FalProvider = {
         fluxVideoUpscale: {
           (request: RunBlackforestlabsFluxVideoUpscaleRequest, signal?: AbortSignal): Promise<FalFluxVideoUpscaleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunBlackforestlabsFluxVideoUpscaleRequest>;
+          readonly schema: typeof zod.FalFluxVideoUpscaleRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -8499,7 +8852,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunBytedanceSeedance2p0UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0UsTextToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p0UsTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8510,7 +8863,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunBytedanceSeedance2p0UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0UsImageToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p0UsImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8521,7 +8874,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunBytedanceSeedance2p0UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p0UsReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0UsReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8533,7 +8886,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p0ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0ImageToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8544,7 +8897,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p0TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0TextToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8554,7 +8907,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunBytedanceSeedance2p0ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p0ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p0ReferenceToVideoRequestSchema;
           };
           fast: {
             /**
@@ -8564,7 +8917,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunBytedanceSeedance2p0FastImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0FastImageToVideoRequest>;
+              readonly schema: typeof zod.FalSeedance2p0FastImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8575,7 +8928,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunBytedanceSeedance2p0FastTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0FastTextToVideoRequest>;
+              readonly schema: typeof zod.FalSeedance2p0FastTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8585,7 +8938,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunBytedanceSeedance2p0FastReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0FastReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0FastReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalSeedance2p0FastReferenceToVideoRequestSchema;
             };
           };
           mini: {
@@ -8596,7 +8949,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunBytedanceSeedance2p0MiniImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniImageToVideoRequest>;
+              readonly schema: typeof zod.FalSeedance2p0MiniImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8607,7 +8960,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunBytedanceSeedance2p0MiniReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalSeedance2p0MiniReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8618,7 +8971,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunBytedanceSeedance2p0MiniTextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p0MiniTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p0MiniTextToVideoRequest>;
+              readonly schema: typeof zod.FalSeedance2p0MiniTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8633,7 +8986,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunBytedanceSeedance2p5UsTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5UsTextToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5UsTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8644,7 +8997,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunBytedanceSeedance2p5UsImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5UsImageToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5UsImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8655,7 +9008,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request?: RunBytedanceSeedance2p5UsReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5UsReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8667,7 +9020,7 @@ export type FalProvider = {
               complete: {
                 (request: RunBytedanceSeedance2p5UsDraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5UsDraftCompleteResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedance2p5UsDraftCompleteRequest>;
+                readonly schema: typeof zod.FalBytedanceSeedance2p5UsDraftCompleteRequestSchema;
               };
             };
           };
@@ -8679,7 +9032,7 @@ export type FalProvider = {
             complete: {
               (request: RunBytedanceSeedance2p5DraftCompleteRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5DraftCompleteResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5DraftCompleteRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5DraftCompleteRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8692,7 +9045,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunBytedanceSeedance2p5FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashImageToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5FlashImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8703,7 +9056,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request?: RunBytedanceSeedance2p5FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8714,7 +9067,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunBytedanceSeedance2p5FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p5FlashTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p5FlashTextToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p5FlashTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8726,7 +9079,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5ImageToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p5ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8737,7 +9090,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunBytedanceSeedance2p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p5ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8748,7 +9101,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p5TextToVideoRequest, signal?: AbortSignal): Promise<FalSeedance2p5TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p5TextToVideoRequest>;
+            readonly schema: typeof zod.FalSeedance2p5TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8761,7 +9114,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunBytedanceSeedance2p6ImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p6ImageToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p6ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8772,7 +9125,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunBytedanceSeedance2p6ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p6ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p6ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8783,7 +9136,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunBytedanceSeedance2p6TextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunBytedanceSeedance2p6TextToVideoRequest>;
+            readonly schema: typeof zod.FalBytedanceSeedance2p6TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -8795,7 +9148,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunBytedanceSeedance2p6FlashImageToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashImageToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p6FlashImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8806,7 +9159,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request?: RunBytedanceSeedance2p6FlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8817,7 +9170,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunBytedanceSeedance2p6FlashTextToVideoRequest, signal?: AbortSignal): Promise<FalBytedanceSeedance2p6FlashTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedance2p6FlashTextToVideoRequest>;
+              readonly schema: typeof zod.FalBytedanceSeedance2p6FlashTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8832,7 +9185,7 @@ export type FalProvider = {
             v2: {
               (request: RunBytedanceSeedSpeechTtsV2Request, signal?: AbortSignal): Promise<FalSeedSpeechTtsV2Response>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedSpeechTtsV2Request>;
+              readonly schema: typeof zod.FalSeedSpeechTtsV2RequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8848,7 +9201,7 @@ export type FalProvider = {
               textToImage: {
                 (request: RunBytedanceSeedreamV5FlashTextToImageRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashTextToImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashTextToImageRequest>;
+                readonly schema: typeof zod.FalBytedanceSeedreamV5FlashTextToImageRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8859,7 +9212,7 @@ export type FalProvider = {
               edit: {
                 (request: RunBytedanceSeedreamV5FlashEditRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashEditRequest>;
+                readonly schema: typeof zod.FalBytedanceSeedreamV5FlashEditRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8870,7 +9223,7 @@ export type FalProvider = {
               layerize: {
                 (request: RunBytedanceSeedreamV5FlashLayerizeRequest, signal?: AbortSignal): Promise<FalBytedanceSeedreamV5FlashLayerizeResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5FlashLayerizeRequest>;
+                readonly schema: typeof zod.FalBytedanceSeedreamV5FlashLayerizeRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8883,7 +9236,7 @@ export type FalProvider = {
               edit: {
                 (request: RunBytedanceSeedreamV5LiteEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteEditRequest>;
+                readonly schema: typeof zod.FalSeedreamV5LiteEditRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8894,7 +9247,7 @@ export type FalProvider = {
               textToImage: {
                 (request: RunBytedanceSeedreamV5LiteTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5LiteTextToImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5LiteTextToImageRequest>;
+                readonly schema: typeof zod.FalSeedreamV5LiteTextToImageRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8907,7 +9260,7 @@ export type FalProvider = {
               layerize: {
                 (request: RunBytedanceSeedreamV5ProLayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProLayerizeResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5ProLayerizeRequest>;
+                readonly schema: typeof zod.FalSeedreamV5ProLayerizeRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8918,7 +9271,7 @@ export type FalProvider = {
               textToImage: {
                 (request: RunBytedanceSeedreamV5ProTextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProTextToImageResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5ProTextToImageRequest>;
+                readonly schema: typeof zod.FalSeedreamV5ProTextToImageRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8929,7 +9282,7 @@ export type FalProvider = {
               edit: {
                 (request: RunBytedanceSeedreamV5ProEditRequest, signal?: AbortSignal): Promise<FalSeedreamV5ProEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunBytedanceSeedreamV5ProEditRequest>;
+                readonly schema: typeof zod.FalSeedreamV5ProEditRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -8943,7 +9296,7 @@ export type FalProvider = {
             edit: {
               (request: RunBytedanceSeedreamV5p5EditRequest, signal?: AbortSignal): Promise<FalSeedreamV55EditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5p5EditRequest>;
+              readonly schema: typeof zod.FalSeedreamV55EditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8954,7 +9307,7 @@ export type FalProvider = {
             layerize: {
               (request: RunBytedanceSeedreamV5p5LayerizeRequest, signal?: AbortSignal): Promise<FalSeedreamV55LayerizeResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5p5LayerizeRequest>;
+              readonly schema: typeof zod.FalSeedreamV55LayerizeRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8965,7 +9318,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunBytedanceSeedreamV5p5TextToImageRequest, signal?: AbortSignal): Promise<FalSeedreamV55TextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunBytedanceSeedreamV5p5TextToImageRequest>;
+              readonly schema: typeof zod.FalSeedreamV55TextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8982,7 +9335,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunMinimaxH3MaxLipSyncImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxLipSyncImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3MaxLipSyncImageToVideoRequest>;
+              readonly schema: typeof zod.FalMinimaxH3MaxLipSyncImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -8994,7 +9347,7 @@ export type FalProvider = {
           reframeVideo: {
             (request: RunMinimaxH3MaxReframeVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReframeVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxReframeVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxReframeVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9005,7 +9358,7 @@ export type FalProvider = {
           relight: {
             (request: RunMinimaxH3MaxRelightRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRelightResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxRelightRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxRelightRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9016,7 +9369,7 @@ export type FalProvider = {
           threeDToVideo: {
             (request: RunMinimaxH3MaxThreeDToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxThreeDToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxThreeDToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxThreeDToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9027,7 +9380,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunMinimaxH3MaxReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9038,7 +9391,7 @@ export type FalProvider = {
           cameraControls: {
             (request: RunMinimaxH3MaxCameraControlsRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxCameraControlsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxCameraControlsRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxCameraControlsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9049,7 +9402,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunMinimaxH3MaxTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxTextToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9060,7 +9413,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunMinimaxH3MaxImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxImageToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9071,7 +9424,7 @@ export type FalProvider = {
           extendVideo: {
             (request: RunMinimaxH3MaxExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxExtendVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxExtendVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxExtendVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9082,7 +9435,7 @@ export type FalProvider = {
           insertVideo: {
             (request: RunMinimaxH3MaxInsertVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxInsertVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxInsertVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxInsertVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9093,7 +9446,7 @@ export type FalProvider = {
           recast: {
             (request: RunMinimaxH3MaxRecastRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxRecastResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxRecastRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxRecastRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9106,7 +9459,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunMinimaxH3MaxTurboTextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxTurboTextToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxTurboTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9117,7 +9470,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunMinimaxH3MaxTurboImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxTurboImageToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxTurboImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9128,7 +9481,7 @@ export type FalProvider = {
           extendVideo: {
             (request: RunMinimaxH3MaxTurboExtendVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboExtendVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxTurboExtendVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxTurboExtendVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9139,7 +9492,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunMinimaxH3MaxTurboReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3MaxTurboReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3MaxTurboReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3MaxTurboReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9152,7 +9505,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunMinimaxH3TextToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3TextToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -9163,7 +9516,7 @@ export type FalProvider = {
             lora: {
               (request: RunMinimaxH3TextToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3TextToVideoLoraRequest>;
+              readonly schema: typeof zod.FalMinimaxH3TextToVideoLoraRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9175,7 +9528,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunMinimaxH3ImageToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3ImageToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -9186,7 +9539,7 @@ export type FalProvider = {
             lora: {
               (request: RunMinimaxH3ImageToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3ImageToVideoLoraRequest>;
+              readonly schema: typeof zod.FalMinimaxH3ImageToVideoLoraRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9198,7 +9551,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunMinimaxH3ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalMinimaxH3ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           } & {
@@ -9209,7 +9562,7 @@ export type FalProvider = {
             lora: {
               (request: RunMinimaxH3ReferenceToVideoLoraRequest, signal?: AbortSignal): Promise<FalMinimaxH3ReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3ReferenceToVideoLoraRequest>;
+              readonly schema: typeof zod.FalMinimaxH3ReferenceToVideoLoraRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9222,7 +9575,7 @@ export type FalProvider = {
             trainer: {
               (request: RunMinimaxH3T2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3T2vTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3T2vTrainerRequest>;
+              readonly schema: typeof zod.FalMinimaxH3T2vTrainerRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9235,7 +9588,7 @@ export type FalProvider = {
             trainer: {
               (request: RunMinimaxH3I2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3I2vTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3I2vTrainerRequest>;
+              readonly schema: typeof zod.FalMinimaxH3I2vTrainerRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9248,7 +9601,7 @@ export type FalProvider = {
             trainer: {
               (request: RunMinimaxH3Flf2vTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Flf2vTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3Flf2vTrainerRequest>;
+              readonly schema: typeof zod.FalMinimaxH3Flf2vTrainerRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9261,7 +9614,7 @@ export type FalProvider = {
             trainer: {
               (request: RunMinimaxH3Ref2vaTrainerRequest, signal?: AbortSignal): Promise<FalMinimaxH3Ref2vaTrainerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunMinimaxH3Ref2vaTrainerRequest>;
+              readonly schema: typeof zod.FalMinimaxH3Ref2vaTrainerRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9274,7 +9627,7 @@ export type FalProvider = {
         music3: {
           (request: RunMinimaxMusic3Request, signal?: AbortSignal): Promise<FalMinimaxMusic3Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunMinimaxMusic3Request>;
+          readonly schema: typeof zod.FalMinimaxMusic3RequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9287,7 +9640,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunNanoBananaProTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaProTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBananaProTextToImageRequest>;
+          readonly schema: typeof zod.FalNanoBananaProTextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9298,7 +9651,7 @@ export type FalProvider = {
         edit: {
           (request: RunNanoBananaProEditRequest, signal?: AbortSignal): Promise<FalNanoBananaProEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBananaProEditRequest>;
+          readonly schema: typeof zod.FalNanoBananaProEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9311,7 +9664,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunNanoBananaTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBananaTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBananaTextToImageRequest>;
+          readonly schema: typeof zod.FalNanoBananaTextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9322,7 +9675,7 @@ export type FalProvider = {
         edit: {
           (request: RunNanoBananaEditRequest, signal?: AbortSignal): Promise<FalNanoBananaEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBananaEditRequest>;
+          readonly schema: typeof zod.FalNanoBananaEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9335,7 +9688,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunNanoBanana2TextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2TextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana2TextToImageRequest>;
+          readonly schema: typeof zod.FalNanoBanana2TextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9346,7 +9699,7 @@ export type FalProvider = {
         edit: {
           (request: RunNanoBanana2EditRequest, signal?: AbortSignal): Promise<FalNanoBanana2EditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana2EditRequest>;
+          readonly schema: typeof zod.FalNanoBanana2EditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9359,7 +9712,7 @@ export type FalProvider = {
         textToImage: {
           (request: RunNanoBanana2LiteTextToImageRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteTextToImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana2LiteTextToImageRequest>;
+          readonly schema: typeof zod.FalNanoBanana2LiteTextToImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9370,7 +9723,7 @@ export type FalProvider = {
         edit: {
           (request: RunNanoBanana2LiteEditRequest, signal?: AbortSignal): Promise<FalNanoBanana2LiteEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunNanoBanana2LiteEditRequest>;
+          readonly schema: typeof zod.FalNanoBanana2LiteEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9382,7 +9735,7 @@ export type FalProvider = {
       virtualTryOn: {
         (request: RunVirtualTryOnRequest, signal?: AbortSignal): Promise<FalVirtualTryOnResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunVirtualTryOnRequest>;
+        readonly schema: typeof zod.FalVirtualTryOnRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -9396,7 +9749,7 @@ export type FalProvider = {
             precision: {
               (request: RunTopazUpscaleImagePrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleImagePrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunTopazUpscaleImagePrecisionRequest>;
+              readonly schema: typeof zod.FalTopazUpscaleImagePrecisionRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9409,7 +9762,7 @@ export type FalProvider = {
             precision: {
               (request: RunTopazUpscaleVideoPrecisionRequest, signal?: AbortSignal): Promise<FalTopazUpscaleVideoPrecisionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunTopazUpscaleVideoPrecisionRequest>;
+              readonly schema: typeof zod.FalTopazUpscaleVideoPrecisionRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9423,7 +9776,7 @@ export type FalProvider = {
       geminiOmniFlash: {
         (request: RunGeminiOmniFlashRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunGeminiOmniFlashRequest>;
+        readonly schema: typeof zod.FalGeminiOmniFlashRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -9435,7 +9788,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunGeminiOmniFlashV1p1TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p1TextToVideoRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p1TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9446,7 +9799,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunGeminiOmniFlashV1p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ImageToVideoRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p1ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9457,7 +9810,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunGeminiOmniFlashV1p1ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p1ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p1ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9468,7 +9821,7 @@ export type FalProvider = {
           edit: {
             (request: RunGeminiOmniFlashV1p1EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p1EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p1EditRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p1EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9481,7 +9834,7 @@ export type FalProvider = {
           edit: {
             (request: RunGeminiOmniFlashV1p2EditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p2EditRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p2EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9492,7 +9845,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunGeminiOmniFlashV1p2ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p2ReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9503,7 +9856,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunGeminiOmniFlashV1p2TextToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p2TextToVideoRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p2TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9514,7 +9867,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunGeminiOmniFlashV1p2ImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ImageToVideoRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p2ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9525,7 +9878,7 @@ export type FalProvider = {
           extend: {
             (request: RunGeminiOmniFlashV1p2ExtendRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2ExtendResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p2ExtendRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p2ExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9536,7 +9889,7 @@ export type FalProvider = {
           upscale: {
             (request: RunGeminiOmniFlashV1p2UpscaleRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashV1p2UpscaleResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunGeminiOmniFlashV1p2UpscaleRequest>;
+            readonly schema: typeof zod.FalGeminiOmniFlashV1p2UpscaleRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9548,7 +9901,7 @@ export type FalProvider = {
         edit: {
           (request: RunGeminiOmniFlashEditRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashEditRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9559,7 +9912,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunGeminiOmniFlashImageToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashImageToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9570,7 +9923,7 @@ export type FalProvider = {
         referenceToVideo: {
           (request: RunGeminiOmniFlashReferenceToVideoRequest, signal?: AbortSignal): Promise<FalGeminiOmniFlashReferenceToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunGeminiOmniFlashReferenceToVideoRequest>;
+          readonly schema: typeof zod.FalGeminiOmniFlashReferenceToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9582,7 +9935,7 @@ export type FalProvider = {
       qwenImage: {
         (request: RunQwenImageRequest, signal?: AbortSignal): Promise<FalQwenImageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<RunQwenImageRequest>;
+        readonly schema: typeof zod.FalQwenImageRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -9593,7 +9946,7 @@ export type FalProvider = {
         edit: {
           (request: RunQwenImageEditRequest, signal?: AbortSignal): Promise<FalQwenImageEditResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunQwenImageEditRequest>;
+          readonly schema: typeof zod.FalQwenImageEditRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9609,7 +9962,7 @@ export type FalProvider = {
               reference: {
                 (request: RunKlingVideoO3ProVideoToVideoReferenceRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoReferenceResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoReferenceRequest>;
+                readonly schema: typeof zod.FalKlingVideoO3ProVideoToVideoReferenceRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -9620,7 +9973,7 @@ export type FalProvider = {
               edit: {
                 (request: RunKlingVideoO3ProVideoToVideoEditRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProVideoToVideoEditResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunKlingVideoO3ProVideoToVideoEditRequest>;
+                readonly schema: typeof zod.FalKlingVideoO3ProVideoToVideoEditRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -9632,7 +9985,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request?: RunKlingVideoO3ProReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoO3ProReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoO3ProReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9643,7 +9996,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunKlingVideoO3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoO3ProImageToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoO3ProImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9654,7 +10007,7 @@ export type FalProvider = {
             textToVideo: {
               (request?: RunKlingVideoO3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3ProTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoO3ProTextToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoO3ProTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9667,7 +10020,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunKlingVideoO3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3StandardImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoO3StandardImageToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoO3StandardImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9683,7 +10036,7 @@ export type FalProvider = {
               imageToVideo: {
                 (request: RunKlingVideoV3TurboProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunKlingVideoV3TurboProImageToVideoRequest>;
+                readonly schema: typeof zod.FalKlingVideoV3TurboProImageToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -9694,7 +10047,7 @@ export type FalProvider = {
               textToVideo: {
                 (request?: RunKlingVideoV3TurboProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboProTextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunKlingVideoV3TurboProTextToVideoRequest>;
+                readonly schema: typeof zod.FalKlingVideoV3TurboProTextToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -9707,7 +10060,7 @@ export type FalProvider = {
               imageToVideo: {
                 (request: RunKlingVideoV3TurboStandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunKlingVideoV3TurboStandardImageToVideoRequest>;
+                readonly schema: typeof zod.FalKlingVideoV3TurboStandardImageToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -9718,7 +10071,7 @@ export type FalProvider = {
               textToVideo: {
                 (request?: RunKlingVideoV3TurboStandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3TurboStandardTextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunKlingVideoV3TurboStandardTextToVideoRequest>;
+                readonly schema: typeof zod.FalKlingVideoV3TurboStandardTextToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -9732,7 +10085,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunKlingVideoV3ProImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3ProImageToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3ProImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9743,7 +10096,7 @@ export type FalProvider = {
             textToVideo: {
               (request?: RunKlingVideoV3ProTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3ProTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3ProTextToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3ProTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9756,7 +10109,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunKlingVideoV3StandardImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3StandardImageToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3StandardImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9767,7 +10120,7 @@ export type FalProvider = {
             textToVideo: {
               (request?: RunKlingVideoV3StandardTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoV3StandardTextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunKlingVideoV3StandardTextToVideoRequest>;
+              readonly schema: typeof zod.FalKlingVideoV3StandardTextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9781,7 +10134,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunKlingVideoO3p4kImageToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoO3p4kImageToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoO3p4kImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9792,7 +10145,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request?: RunKlingVideoO3p4kReferenceToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoO3p4kReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoO3p4kReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9803,7 +10156,7 @@ export type FalProvider = {
           textToVideo: {
             (request?: RunKlingVideoO3p4kTextToVideoRequest, signal?: AbortSignal): Promise<FalKlingVideoO3p4kTextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunKlingVideoO3p4kTextToVideoRequest>;
+            readonly schema: typeof zod.FalKlingVideoO3p4kTextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9818,7 +10171,7 @@ export type FalProvider = {
           retexture: {
             (request: RunMeshyV6LiteRetextureRequest, signal?: AbortSignal): Promise<FalMeshyV6LiteRetextureResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMeshyV6LiteRetextureRequest>;
+            readonly schema: typeof zod.FalMeshyV6LiteRetextureRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9831,7 +10184,7 @@ export type FalProvider = {
           multiImageTo3d: {
             (request: RunMeshyV7p1MultiImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1MultiImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMeshyV7p1MultiImageTo3dRequest>;
+            readonly schema: typeof zod.FalMeshyV7p1MultiImageTo3dRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9842,7 +10195,7 @@ export type FalProvider = {
           imageTo3d: {
             (request: RunMeshyV7p1ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1ImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMeshyV7p1ImageTo3dRequest>;
+            readonly schema: typeof zod.FalMeshyV7p1ImageTo3dRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9853,7 +10206,7 @@ export type FalProvider = {
           textTo3d: {
             (request: RunMeshyV7p1TextTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7p1TextTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMeshyV7p1TextTo3dRequest>;
+            readonly schema: typeof zod.FalMeshyV7p1TextTo3dRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9866,7 +10219,7 @@ export type FalProvider = {
           imageTo3d: {
             (request: RunMeshyV7ImageTo3dRequest, signal?: AbortSignal): Promise<FalMeshyV7ImageTo3dResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunMeshyV7ImageTo3dRequest>;
+            readonly schema: typeof zod.FalMeshyV7ImageTo3dRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9882,7 +10235,7 @@ export type FalProvider = {
             fast: {
               (request: RunLightricksLtx2p5AudioToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoFastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoFastRequest>;
+              readonly schema: typeof zod.FalLightricksLtx2p5AudioToVideoFastRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9893,7 +10246,7 @@ export type FalProvider = {
             pro: {
               (request: RunLightricksLtx2p5AudioToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5AudioToVideoProResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLightricksLtx2p5AudioToVideoProRequest>;
+              readonly schema: typeof zod.FalLightricksLtx2p5AudioToVideoProRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9906,7 +10259,7 @@ export type FalProvider = {
             pro: {
               (request: RunLightricksLtx2p5TextToVideoProRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoProResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoProRequest>;
+              readonly schema: typeof zod.FalLightricksLtx2p5TextToVideoProRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9917,7 +10270,7 @@ export type FalProvider = {
             fast: {
               (request: RunLightricksLtx2p5TextToVideoFastRequest, signal?: AbortSignal): Promise<FalLightricksLtx2p5TextToVideoFastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLightricksLtx2p5TextToVideoFastRequest>;
+              readonly schema: typeof zod.FalLightricksLtx2p5TextToVideoFastRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9930,7 +10283,7 @@ export type FalProvider = {
             pro: {
               (request: RunLightricksLtx2p5ImageToVideoProRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoProResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoProRequest>;
+              readonly schema: typeof zod.FalLtx2p5ImageToVideoProRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9941,7 +10294,7 @@ export type FalProvider = {
             fast: {
               (request: RunLightricksLtx2p5ImageToVideoFastRequest, signal?: AbortSignal): Promise<FalLtx2p5ImageToVideoFastResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunLightricksLtx2p5ImageToVideoFastRequest>;
+              readonly schema: typeof zod.FalLtx2p5ImageToVideoFastRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -9957,7 +10310,7 @@ export type FalProvider = {
           instructEdit: {
             (request: RunHunyuanV3InstructEditRequest, signal?: AbortSignal): Promise<FalHunyuanImageV3InstructEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunHunyuanV3InstructEditRequest>;
+            readonly schema: typeof zod.FalHunyuanImageV3InstructEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -9971,7 +10324,7 @@ export type FalProvider = {
         textToVideo: {
           (request: RunVeo3p1TextToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1TextToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunVeo3p1TextToVideoRequest>;
+          readonly schema: typeof zod.FalVeo3p1TextToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9982,7 +10335,7 @@ export type FalProvider = {
         imageToVideo: {
           (request: RunVeo3p1ImageToVideoRequest, signal?: AbortSignal): Promise<FalVeo3p1ImageToVideoResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunVeo3p1ImageToVideoRequest>;
+          readonly schema: typeof zod.FalVeo3p1ImageToVideoRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -9997,7 +10350,7 @@ export type FalProvider = {
             scribeV2: {
               (request: RunFalAiElevenlabsSpeechToTextScribeV2Request, signal?: AbortSignal): Promise<FalElevenlabsSpeechToTextScribeV2Response>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunFalAiElevenlabsSpeechToTextScribeV2Request>;
+              readonly schema: typeof zod.FalElevenlabsSpeechToTextScribeV2RequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10009,7 +10362,7 @@ export type FalProvider = {
           music: {
             (request?: RunFalAiElevenlabsMusicRequest, signal?: AbortSignal): Promise<FalElevenlabsMusicResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunFalAiElevenlabsMusicRequest>;
+            readonly schema: typeof zod.FalElevenlabsMusicRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10022,7 +10375,7 @@ export type FalProvider = {
           pro: {
             (request: RunFalAiLyria3ProRequest, signal?: AbortSignal): Promise<FalLyria3ProResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunFalAiLyria3ProRequest>;
+            readonly schema: typeof zod.FalLyria3ProRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10035,7 +10388,7 @@ export type FalProvider = {
           v2p5: {
             (request: RunFalAiMinimaxMusicV2p5Request, signal?: AbortSignal): Promise<FalMinimaxMusicV2p5Response>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunFalAiMinimaxMusicV2p5Request>;
+            readonly schema: typeof zod.FalMinimaxMusicV2p5RequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10050,7 +10403,7 @@ export type FalProvider = {
           textToImage: {
             (request: RunWanV2p7TextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7TextToImageRequest>;
+            readonly schema: typeof zod.FalWanV2p7TextToImageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10061,7 +10414,7 @@ export type FalProvider = {
           edit: {
             (request: RunWanV2p7EditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7EditRequest>;
+            readonly schema: typeof zod.FalWanV2p7EditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10072,7 +10425,7 @@ export type FalProvider = {
           textToVideo: {
             (request: RunWanV2p7TextToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7TextToVideoRequest>;
+            readonly schema: typeof zod.FalWanV2p7TextToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10083,7 +10436,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunWanV2p7ImageToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7ImageToVideoRequest>;
+            readonly schema: typeof zod.FalWanV2p7ImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10093,7 +10446,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunWanV2p7ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7ReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7ReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalWanV2p7ReferenceToVideoRequestSchema;
           };
           /**
            * `POST https://fal.run/fal-ai/wan/v2.7/edit-video`
@@ -10101,7 +10454,7 @@ export type FalProvider = {
           editVideo: {
             (request: RunWanV2p7EditVideoRequest, signal?: AbortSignal): Promise<FalWanV2p7EditVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunWanV2p7EditVideoRequest>;
+            readonly schema: typeof zod.FalWanV2p7EditVideoRequestSchema;
           };
           pro: {
             /**
@@ -10111,7 +10464,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunWanV2p7ProTextToImageRequest, signal?: AbortSignal): Promise<FalWanV2p7TextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunWanV2p7ProTextToImageRequest>;
+              readonly schema: typeof zod.FalWanV2p7TextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10122,7 +10475,7 @@ export type FalProvider = {
             edit: {
               (request: RunWanV2p7ProEditRequest, signal?: AbortSignal): Promise<FalWanV2p7EditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunWanV2p7ProEditRequest>;
+              readonly schema: typeof zod.FalWanV2p7EditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10137,7 +10490,7 @@ export type FalProvider = {
         grokVoice: {
           (request: RunXaiGrokVoiceRequest, signal?: AbortSignal): Promise<FalXaiGrokVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunXaiGrokVoiceRequest>;
+          readonly schema: typeof zod.FalXaiGrokVoiceRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -10148,7 +10501,7 @@ export type FalProvider = {
         grokImagineImage: {
           (request: RunXaiGrokImagineImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<RunXaiGrokImagineImageRequest>;
+          readonly schema: typeof zod.FalXaiGrokImagineImageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -10159,7 +10512,7 @@ export type FalProvider = {
           edit: {
             (request: RunXaiGrokImagineImageEditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageEditResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineImageEditRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineImageEditRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10171,7 +10524,7 @@ export type FalProvider = {
             textToImage: {
               (request: RunXaiGrokImagineImageV2p0TextToImageRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0TextToImageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0TextToImageRequest>;
+              readonly schema: typeof zod.FalXaiGrokImagineImageV2p0TextToImageRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10182,7 +10535,7 @@ export type FalProvider = {
             edit: {
               (request: RunXaiGrokImagineImageV2p0EditRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineImageV2p0EditResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunXaiGrokImagineImageV2p0EditRequest>;
+              readonly schema: typeof zod.FalXaiGrokImagineImageV2p0EditRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10196,7 +10549,7 @@ export type FalProvider = {
           imageToVideo: {
             (request: RunXaiGrokImagineVideoImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoImageToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineVideoImageToVideoRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineVideoImageToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10207,7 +10560,7 @@ export type FalProvider = {
           referenceToVideo: {
             (request: RunXaiGrokImagineVideoReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoReferenceToVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineVideoReferenceToVideoRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineVideoReferenceToVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10218,7 +10571,7 @@ export type FalProvider = {
           extendVideo: {
             (request: RunXaiGrokImagineVideoExtendVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoExtendVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineVideoExtendVideoRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineVideoExtendVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10229,7 +10582,7 @@ export type FalProvider = {
           editVideo: {
             (request: RunXaiGrokImagineVideoEditVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoEditVideoResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<RunXaiGrokImagineVideoEditVideoRequest>;
+            readonly schema: typeof zod.FalXaiGrokImagineVideoEditVideoRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -10241,7 +10594,7 @@ export type FalProvider = {
             imageToVideo: {
               (request: RunXaiGrokImagineVideoV1p5ImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ImageToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ImageToVideoRequest>;
+              readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5ImageToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10252,7 +10605,7 @@ export type FalProvider = {
             textToVideo: {
               (request: RunXaiGrokImagineVideoV1p5TextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5TextToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5TextToVideoRequest>;
+              readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5TextToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10264,7 +10617,7 @@ export type FalProvider = {
               imageToVideo: {
                 (request: RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteImageToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteImageToVideoRequest>;
+                readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -10275,7 +10628,7 @@ export type FalProvider = {
               textToVideo: {
                 (request: RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5LiteTextToVideoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5LiteTextToVideoRequest>;
+                readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -10287,7 +10640,7 @@ export type FalProvider = {
             referenceToVideo: {
               (request: RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest, signal?: AbortSignal): Promise<FalXaiGrokImagineVideoV1p5ReferenceToVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<RunXaiGrokImagineVideoV1p5ReferenceToVideoRequest>;
+              readonly schema: typeof zod.FalXaiGrokImagineVideoV1p5ReferenceToVideoRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -10306,7 +10659,7 @@ export type FalProvider = {
             stream: {
               (request?: PostStreamV1ServerlessLogsStreamRequest, signal?: AbortSignal): Promise<AsyncIterable<FalLogEntry>>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostStreamV1ServerlessLogsStreamRequest>;
+              readonly schema: typeof zod.FalLogsStreamRequestSchema;
             };
           };
         };
@@ -10324,7 +10677,7 @@ export type FalProvider = {
           payloads: {
             (request: DeleteV1ModelsRequestsPayloadsRequest, signal?: AbortSignal): Promise<FalDeletePayloadsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DeleteV1ModelsRequestsPayloadsRequest>;
+            readonly schema: typeof zod.FalDeletePayloadsRequestSchema;
           };
         };
       };

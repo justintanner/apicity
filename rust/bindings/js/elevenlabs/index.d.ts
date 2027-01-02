@@ -783,6 +783,230 @@ export type {
   RequestSchema,
 };
 
+export {
+  ElevenLabsAddPronunciationDictionaryFromFileRequestSchema,
+  ElevenLabsAddPronunciationDictionaryFromRulesRequestSchema,
+  ElevenLabsAddPronunciationDictionaryRulesRequestSchema,
+  ElevenLabsAddPvcSamplesRequestSchema,
+  ElevenLabsAddSharedVoiceRequestSchema,
+  ElevenLabsAddVoiceRequestSchema,
+  ElevenLabsAddWorkspaceGroupMemberRequestSchema,
+  ElevenLabsAddWorkspaceInviteRequestSchema,
+  ElevenLabsAddWorkspaceInvitesBulkRequestSchema,
+  ElevenLabsAssignConversationTagsRequestSchema,
+  ElevenLabsAudioIsolationHistoryListRequestSchema,
+  ElevenLabsAudioIsolationRequestSchema,
+  ElevenLabsAudioIsolationStreamRequestSchema,
+  ElevenLabsAudioNativeCreateProjectRequestSchema,
+  ElevenLabsAudioNativeUpdateContentFromUrlRequestSchema,
+  ElevenLabsAudioNativeUpdateProjectContentRequestSchema,
+  ElevenLabsBulkMoveAgentTestsRequestSchema,
+  ElevenLabsBulkMoveKnowledgeBaseDocumentsRequestSchema,
+  ElevenLabsCalculateAgentLlmUsageRequestSchema,
+  ElevenLabsCalculateLlmUsageRequestSchema,
+  ElevenLabsComposeMusicDetailedRequestSchema,
+  ElevenLabsComposeMusicRequestSchema,
+  ElevenLabsComposeMusicStreamRequestSchema,
+  ElevenLabsComputeKnowledgeBaseDocumentRagIndexRequestSchema,
+  ElevenLabsComputeKnowledgeBaseRagIndexesRequestSchema,
+  ElevenLabsConversationFeedbackRequestSchema,
+  ElevenLabsCreateAgentBranchRequestSchema,
+  ElevenLabsCreateAgentDeploymentRequestSchema,
+  ElevenLabsCreateAgentDraftRequestSchema,
+  ElevenLabsCreateAgentRequestSchema,
+  ElevenLabsCreateAgentTestFolderRequestSchema,
+  ElevenLabsCreateAgentTestRequestSchema,
+  ElevenLabsCreateConversationTagRequestSchema,
+  ElevenLabsCreateDubbingRequestSchema,
+  ElevenLabsCreateEnvironmentVariableRequestSchema,
+  ElevenLabsCreateKnowledgeBaseDocumentFromFileRequestSchema,
+  ElevenLabsCreateKnowledgeBaseDocumentFromTextRequestSchema,
+  ElevenLabsCreateKnowledgeBaseDocumentFromUrlRequestSchema,
+  ElevenLabsCreateKnowledgeBaseFolderRequestSchema,
+  ElevenLabsCreateMcpServerRequestSchema,
+  ElevenLabsCreateMcpServerToolApprovalRequestSchema,
+  ElevenLabsCreateMcpToolConfigOverrideRequestSchema,
+  ElevenLabsCreateOrderRequestSchema,
+  ElevenLabsCreatePhoneNumberRequestSchema,
+  ElevenLabsCreatePvcVoiceRequestSchema,
+  ElevenLabsCreateRealtimeClientSecretRequestSchema,
+  ElevenLabsCreateServiceAccountApiKeyRequestSchema,
+  ElevenLabsCreateSpeechEngineRequestSchema,
+  ElevenLabsCreateToolRequestSchema,
+  ElevenLabsCreateVoiceFromPreviewRequestSchema,
+  ElevenLabsCreateWorkspaceAuthConnectionRequestSchema,
+  ElevenLabsCreateWorkspaceSecretRequestSchema,
+  ElevenLabsCreateWorkspaceWebhookRequestSchema,
+  ElevenLabsDeleteAgentDraftRequestSchema,
+  ElevenLabsDeleteAgentTestFolderRequestSchema,
+  ElevenLabsDeleteKnowledgeBaseDocumentRequestSchema,
+  ElevenLabsDeleteWorkspaceInviteRequestSchema,
+  ElevenLabsDisableWorkspaceApiKeyRequestSchema,
+  ElevenLabsDownloadPronunciationDictionaryRequestSchema,
+  ElevenLabsDuplicateAgentRequestSchema,
+  ElevenLabsEditPvcVoiceRequestSchema,
+  ElevenLabsEditVoiceRequestSchema,
+  ElevenLabsEditVoiceSettingsRequestSchema,
+  ElevenLabsExotelOutboundCallRequestSchema,
+  ElevenLabsForcedAlignmentRequestSchema,
+  ElevenLabsGetAgentRequestSchema,
+  ElevenLabsGetAgentSummariesRequestSchema,
+  ElevenLabsGetAgentTestSummariesRequestSchema,
+  ElevenLabsGetAgentTopicsRequestSchema,
+  ElevenLabsGetAgentWidgetRequestSchema,
+  ElevenLabsGetConversationRequestSchema,
+  ElevenLabsGetConversationSipMessagesRequestSchema,
+  ElevenLabsGetConversationTokenRequestSchema,
+  ElevenLabsGetKnowledgeBaseDependentAgentsRequestSchema,
+  ElevenLabsGetKnowledgeBaseDocumentChunkRequestSchema,
+  ElevenLabsGetKnowledgeBaseDocumentRequestSchema,
+  ElevenLabsGetKnowledgeBaseSummariesRequestSchema,
+  ElevenLabsGetLiveConversationCountRequestSchema,
+  ElevenLabsGetPhoneNumberSipMessagesRequestSchema,
+  ElevenLabsGetPronunciationDictionaryRequestSchema,
+  ElevenLabsGetPvcSampleAudioRequestSchema,
+  ElevenLabsGetSecretDependenciesRequestSchema,
+  ElevenLabsGetSignedUrlRequestSchema,
+  ElevenLabsGetToolDependentAgentsRequestSchema,
+  ElevenLabsGetToolExecutionsRequestSchema,
+  ElevenLabsGetVoiceRequestSchema,
+  ElevenLabsGetWorkspaceResourceRequestSchema,
+  ElevenLabsHistoryDownloadRequestSchema,
+  ElevenLabsHistoryListRequestSchema,
+  ElevenLabsListAgentBranchesRequestSchema,
+  ElevenLabsListAgentTestsRequestSchema,
+  ElevenLabsListAgentsRequestSchema,
+  ElevenLabsListConversationTagsRequestSchema,
+  ElevenLabsListConversationUsersRequestSchema,
+  ElevenLabsListConversationsRequestSchema,
+  ElevenLabsListDubbingRequestSchema,
+  ElevenLabsListEnvironmentVariablesRequestSchema,
+  ElevenLabsListKnowledgeBaseDocumentChunksRequestSchema,
+  ElevenLabsListKnowledgeBaseDocumentsRequestSchema,
+  ElevenLabsListOrdersRequestSchema,
+  ElevenLabsListPhoneNumbersRequestSchema,
+  ElevenLabsListPronunciationDictionariesRequestSchema,
+  ElevenLabsListSpeechEnginesRequestSchema,
+  ElevenLabsListTestInvocationsRequestSchema,
+  ElevenLabsListToolsRequestSchema,
+  ElevenLabsListV1VoicesRequestSchema,
+  ElevenLabsListVoicesRequestSchema,
+  ElevenLabsListWhatsAppAccountsRequestSchema,
+  ElevenLabsListWorkspaceAuditLogsRequestSchema,
+  ElevenLabsListWorkspaceBatchCallsRequestSchema,
+  ElevenLabsListWorkspaceSecretsRequestSchema,
+  ElevenLabsListWorkspaceWebhooksRequestSchema,
+  ElevenLabsMergeAgentBranchRequestSchema,
+  ElevenLabsMoveKnowledgeBaseEntityRequestSchema,
+  ElevenLabsMusicPlanRequestSchema,
+  ElevenLabsMusicStemSeparationRequestSchema,
+  ElevenLabsMusicUploadRequestSchema,
+  ElevenLabsOptionsSchema,
+  ElevenLabsPhoneNumberProvider,
+  ElevenLabsPostAgentAvatarRequestSchema,
+  ElevenLabsPreviewAgentBranchMergeRequestSchema,
+  ElevenLabsPronunciationDictionaryAliasRuleRequestSchema,
+  ElevenLabsPronunciationDictionaryLocatorSchema,
+  ElevenLabsPronunciationDictionaryPhonemeRuleRequestSchema,
+  ElevenLabsPronunciationDictionaryRuleRequestSchema,
+  ElevenLabsPvcManualVerificationRequestSchema,
+  ElevenLabsPvcTrainRequestSchema,
+  ElevenLabsPvcVoiceCaptchaRequestSchema,
+  ElevenLabsRealtimeAudioConfigSchema,
+  ElevenLabsRealtimeAudioFormatTypeSchema,
+  ElevenLabsRealtimeAudioInputConfigSchema,
+  ElevenLabsRealtimeAudioInputFormatSchema,
+  ElevenLabsRealtimeAudioInputTranscriptionSchema,
+  ElevenLabsRealtimeAudioOutputConfigSchema,
+  ElevenLabsRealtimeAudioOutputFormatSchema,
+  ElevenLabsRealtimeExpiresAfterSchema,
+  ElevenLabsRealtimeFunctionToolSchema,
+  ElevenLabsRealtimeMaxResponseOutputTokensSchema,
+  ElevenLabsRealtimeMcpToolSchema,
+  ElevenLabsRealtimeModelSchema,
+  ElevenLabsRealtimeSessionConfigSchema,
+  ElevenLabsRealtimeToolChoiceFunctionSchema,
+  ElevenLabsRealtimeToolChoiceSchema,
+  ElevenLabsRealtimeToolSchema,
+  ElevenLabsRealtimeTracingConfigurationSchema,
+  ElevenLabsRealtimeTracingSchema,
+  ElevenLabsRealtimeTurnDetectionSchema,
+  ElevenLabsRegisterOrderMediaRequestSchema,
+  ElevenLabsRegisterTwilioCallRequestSchema,
+  ElevenLabsRemovePronunciationDictionaryRulesRequestSchema,
+  ElevenLabsRemoveWorkspaceGroupMemberRequestSchema,
+  ElevenLabsResubmitTestsRequestSchema,
+  ElevenLabsRunAgentTestsRequestSchema,
+  ElevenLabsRunConversationEvaluationsRequestSchema,
+  ElevenLabsSearchKnowledgeBaseContentRequestSchema,
+  ElevenLabsSearchWorkspaceGroupsRequestSchema,
+  ElevenLabsSetPronunciationDictionaryRulesRequestSchema,
+  ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingRequestSchema,
+  ElevenLabsShareWorkspaceResourceRequestSchema,
+  ElevenLabsSharedVoicesRequestSchema,
+  ElevenLabsSimilarVoicesRequestSchema,
+  ElevenLabsSimulateConversationRequestSchema,
+  ElevenLabsSipTrunkOutboundCallRequestSchema,
+  ElevenLabsSmartSearchConversationMessagesRequestSchema,
+  ElevenLabsSoundGenerationRequestSchema,
+  ElevenLabsSpeechToSpeechRequestSchema,
+  ElevenLabsSpeechToTextRealtimeAudioFormatSchema,
+  ElevenLabsSpeechToTextRealtimeModelSchema,
+  ElevenLabsSpeechToTextRealtimeParamsSchema,
+  ElevenLabsSpeechToTextRequestSchema,
+  ElevenLabsStudioCreateChapterRequestSchema,
+  ElevenLabsStudioCreatePodcastRequestSchema,
+  ElevenLabsStudioCreateProjectRequestSchema,
+  ElevenLabsStudioCreatePronunciationDictionariesRequestSchema,
+  ElevenLabsStudioGetProjectRequestSchema,
+  ElevenLabsStudioStreamAudioRequestSchema,
+  ElevenLabsStudioUpdateChapterRequestSchema,
+  ElevenLabsStudioUpdateProjectContentRequestSchema,
+  ElevenLabsStudioUpdateProjectRequestSchema,
+  ElevenLabsSubmitBatchCallRequestSchema,
+  ElevenLabsTextSearchConversationMessagesRequestSchema,
+  ElevenLabsTextToDialogueRequestSchema,
+  ElevenLabsTextToSpeechModelIdSchema,
+  ElevenLabsTextToSpeechRequestSchema,
+  ElevenLabsTwilioOutboundCallRequestSchema,
+  ElevenLabsUnshareWorkspaceResourceRequestSchema,
+  ElevenLabsUpdateAgentBranchRequestSchema,
+  ElevenLabsUpdateAgentRequestSchema,
+  ElevenLabsUpdateAgentTestFolderRequestSchema,
+  ElevenLabsUpdateAgentTestRequestSchema,
+  ElevenLabsUpdateConvaiDashboardSettingsRequestSchema,
+  ElevenLabsUpdateConvaiSettingsRequestSchema,
+  ElevenLabsUpdateConversationTagRequestSchema,
+  ElevenLabsUpdateEnvironmentVariableRequestSchema,
+  ElevenLabsUpdateKnowledgeBaseDocumentRequestSchema,
+  ElevenLabsUpdateKnowledgeBaseFileDocumentRequestSchema,
+  ElevenLabsUpdateMcpServerRequestSchema,
+  ElevenLabsUpdateMcpToolConfigOverrideRequestSchema,
+  ElevenLabsUpdateOrderRequestSchema,
+  ElevenLabsUpdatePhoneNumberRequestSchema,
+  ElevenLabsUpdatePronunciationDictionaryRequestSchema,
+  ElevenLabsUpdatePvcVoiceSampleRequestSchema,
+  ElevenLabsUpdateServiceAccountApiKeyRequestSchema,
+  ElevenLabsUpdateSpeechEngineRequestSchema,
+  ElevenLabsUpdateToolRequestSchema,
+  ElevenLabsUpdateWhatsAppAccountRequestSchema,
+  ElevenLabsUpdateWorkspaceAuthConnectionRequestSchema,
+  ElevenLabsUpdateWorkspaceMemberRequestSchema,
+  ElevenLabsUpdateWorkspaceSecretRequestSchema,
+  ElevenLabsUpdateWorkspaceWebhookRequestSchema,
+  ElevenLabsUploadConversationFileRequestSchema,
+  ElevenLabsUpsertOrderItemRequestSchema,
+  ElevenLabsUsageCharacterStatsRequestSchema,
+  ElevenLabsVideoToMusicRequestSchema,
+  ElevenLabsVoiceDesignRequestSchema,
+  ElevenLabsVoiceRemixRequestSchema,
+  ElevenLabsVoiceSettingsSchema,
+  ElevenLabsWhatsAppOutboundCallRequestSchema,
+  ElevenLabsWhatsAppOutboundMessageRequestSchema,
+  ElevenLabsWorkspaceAnalyticsColumnFilterSchema,
+  ElevenLabsWorkspaceAnalyticsRequestsRequestSchema,
+  ElevenLabsWorkspaceAnalyticsUsageByProductOverTimeRequestSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export declare class ElevenLabsError extends ApicityError {
   constructor(message: string, status: number, body?: unknown, code?: unknown);
@@ -795,607 +1019,607 @@ export interface ElevenLabsOptions extends ClientOptions {
 }
 
 /** The request of `GET v1.usage.characterStats`. */
-export type V1UsageCharacterStatsRequest = zod.ElevenLabsUsageCharacterStatsRequest;
+export type V1UsageCharacterStatsRequest = zod.SchemaTypes<typeof zod.ElevenLabsUsageCharacterStatsRequestSchema>["input"];
 
 /** The request of `GET v1.pronunciationDictionaries.list`. */
-export type V1PronunciationDictionariesListRequest = zod.ElevenLabsListPronunciationDictionariesRequest;
+export type V1PronunciationDictionariesListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListPronunciationDictionariesRequestSchema>["input"];
 
 /** The request of `POST v1.pronunciationDictionaries.addFromFile`. */
-export type V1PronunciationDictionariesAddFromFileRequest = zod.ElevenLabsAddPronunciationDictionaryFromFileRequest;
+export type V1PronunciationDictionariesAddFromFileRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddPronunciationDictionaryFromFileRequestSchema>["input"];
 
 /** The request of `POST v1.pronunciationDictionaries.addFromRules`. */
-export type V1PronunciationDictionariesAddFromRulesRequest = zod.ElevenLabsAddPronunciationDictionaryFromRulesRequest;
+export type V1PronunciationDictionariesAddFromRulesRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddPronunciationDictionaryFromRulesRequestSchema>["input"];
 
 /** The request of `GET v1.pronunciationDictionaries`. */
-export type V1PronunciationDictionariesGetRequest = zod.ElevenLabsGetPronunciationDictionaryRequest;
+export type V1PronunciationDictionariesGetRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetPronunciationDictionaryRequestSchema>["input"];
 
 /** The request of `PATCH v1.pronunciationDictionaries.update`. */
-export type V1PronunciationDictionariesUpdateRequest = zod.ElevenLabsUpdatePronunciationDictionaryRequest;
+export type V1PronunciationDictionariesUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdatePronunciationDictionaryRequestSchema>["input"];
 
 /** The request of `POST v1.pronunciationDictionaries.addRules`. */
-export type V1PronunciationDictionariesAddRulesRequest = zod.ElevenLabsAddPronunciationDictionaryRulesRequest;
+export type V1PronunciationDictionariesAddRulesRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddPronunciationDictionaryRulesRequestSchema>["input"];
 
 /** The request of `POST v1.pronunciationDictionaries.removeRules`. */
-export type V1PronunciationDictionariesRemoveRulesRequest = zod.ElevenLabsRemovePronunciationDictionaryRulesRequest;
+export type V1PronunciationDictionariesRemoveRulesRequest = zod.SchemaTypes<typeof zod.ElevenLabsRemovePronunciationDictionaryRulesRequestSchema>["input"];
 
 /** The request of `POST v1.pronunciationDictionaries.setRules`. */
-export type V1PronunciationDictionariesSetRulesRequest = zod.ElevenLabsSetPronunciationDictionaryRulesRequest;
+export type V1PronunciationDictionariesSetRulesRequest = zod.SchemaTypes<typeof zod.ElevenLabsSetPronunciationDictionaryRulesRequestSchema>["input"];
 
 /** The request of `GET v1.pronunciationDictionaries.download`. */
-export type V1PronunciationDictionariesDownloadRequest = zod.ElevenLabsDownloadPronunciationDictionaryRequest;
+export type V1PronunciationDictionariesDownloadRequest = zod.SchemaTypes<typeof zod.ElevenLabsDownloadPronunciationDictionaryRequestSchema>["input"];
 
 /** The request of `GET v1.voices`. */
-export type V1VoicesRequest = zod.ElevenLabsGetVoiceRequest;
+export type V1VoicesRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetVoiceRequestSchema>["input"];
 
 /** The request of `POST v1.voices.pvc`. */
-export type V1VoicesPvcRequest = zod.ElevenLabsCreatePvcVoiceRequest;
+export type V1VoicesPvcRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreatePvcVoiceRequestSchema>["input"];
 
 /** The request of `POST v1.voices.pvc.captcha`. */
-export type V1VoicesPvcCaptchaRequest = zod.ElevenLabsPvcVoiceCaptchaRequest;
+export type V1VoicesPvcCaptchaRequest = zod.SchemaTypes<typeof zod.ElevenLabsPvcVoiceCaptchaRequestSchema>["input"];
 
 /** The request of `POST v1.voices.pvc.samples`. */
-export type V1VoicesPvcSamplesRequest = zod.ElevenLabsUpdatePvcVoiceSampleRequest;
+export type V1VoicesPvcSamplesRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdatePvcVoiceSampleRequestSchema>["input"];
 
 /** The request of `POST v1.voices.pvc.train`. */
-export type V1VoicesPvcTrainRequest = zod.ElevenLabsPvcTrainRequest;
+export type V1VoicesPvcTrainRequest = zod.SchemaTypes<typeof zod.ElevenLabsPvcTrainRequestSchema>["input"];
 
 /** The request of `POST v1.voices.pvc.verification`. */
-export type V1VoicesPvcVerificationRequest = zod.ElevenLabsPvcManualVerificationRequest;
+export type V1VoicesPvcVerificationRequest = zod.SchemaTypes<typeof zod.ElevenLabsPvcManualVerificationRequestSchema>["input"];
 
 /** The request of `POST v1.soundGeneration`. */
-export type V1SoundGenerationRequest = zod.ElevenLabsSoundGenerationRequest;
+export type V1SoundGenerationRequest = zod.SchemaTypes<typeof zod.ElevenLabsSoundGenerationRequestSchema>["input"];
 
 /** The request of `POST v1.audioIsolation`. */
-export type V1AudioIsolationRequest = zod.ElevenLabsAudioIsolationRequest;
+export type V1AudioIsolationRequest = zod.SchemaTypes<typeof zod.ElevenLabsAudioIsolationRequestSchema>["input"];
 
 /** The request of `POST v1.audioIsolation.stream`. */
-export type V1AudioIsolationStreamRequest = zod.ElevenLabsAudioIsolationStreamRequest;
+export type V1AudioIsolationStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsAudioIsolationStreamRequestSchema>["input"];
 
 /** The request of `GET v1.audioIsolation.history.list`. */
-export type V1AudioIsolationHistoryListRequest = zod.ElevenLabsAudioIsolationHistoryListRequest;
+export type V1AudioIsolationHistoryListRequest = zod.SchemaTypes<typeof zod.ElevenLabsAudioIsolationHistoryListRequestSchema>["input"];
 
 /** The request of `POST v1.audioNative`. */
-export type V1AudioNativeRequest = zod.ElevenLabsAudioNativeCreateProjectRequest;
+export type V1AudioNativeRequest = zod.SchemaTypes<typeof zod.ElevenLabsAudioNativeCreateProjectRequestSchema>["input"];
 
 /** The request of `POST v1.audioNative.content.fromUrl`. */
-export type V1AudioNativeContentFromUrlRequest = zod.ElevenLabsAudioNativeUpdateContentFromUrlRequest;
+export type V1AudioNativeContentFromUrlRequest = zod.SchemaTypes<typeof zod.ElevenLabsAudioNativeUpdateContentFromUrlRequestSchema>["input"];
 
 /** The request of `POST v1.audioNative.content.update`. */
-export type V1AudioNativeContentUpdateRequest = zod.ElevenLabsAudioNativeUpdateProjectContentRequest;
+export type V1AudioNativeContentUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsAudioNativeUpdateProjectContentRequestSchema>["input"];
 
 /** The request of `POST v1.forcedAlignment`. */
-export type V1ForcedAlignmentRequest = zod.ElevenLabsForcedAlignmentRequest;
+export type V1ForcedAlignmentRequest = zod.SchemaTypes<typeof zod.ElevenLabsForcedAlignmentRequestSchema>["input"];
 
 /** The request of `POST v1.music`. */
-export type V1MusicRequest = zod.ElevenLabsComposeMusicRequest;
+export type V1MusicRequest = zod.SchemaTypes<typeof zod.ElevenLabsComposeMusicRequestSchema>["input"];
 
 /** The request of `POST v1.music.detailed`. */
-export type V1MusicDetailedRequest = zod.ElevenLabsComposeMusicDetailedRequest;
+export type V1MusicDetailedRequest = zod.SchemaTypes<typeof zod.ElevenLabsComposeMusicDetailedRequestSchema>["input"];
 
 /** The request of `POST v1.music.plan`. */
-export type V1MusicPlanRequest = zod.ElevenLabsMusicPlanRequest;
+export type V1MusicPlanRequest = zod.SchemaTypes<typeof zod.ElevenLabsMusicPlanRequestSchema>["input"];
 
 /** The request of `POST v1.music.stream`. */
-export type V1MusicStreamRequest = zod.ElevenLabsComposeMusicStreamRequest;
+export type V1MusicStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsComposeMusicStreamRequestSchema>["input"];
 
 /** The request of `POST v1.music.stemSeparation`. */
-export type V1MusicStemSeparationRequest = zod.ElevenLabsMusicStemSeparationRequest;
+export type V1MusicStemSeparationRequest = zod.SchemaTypes<typeof zod.ElevenLabsMusicStemSeparationRequestSchema>["input"];
 
 /** The request of `POST v1.music.upload`. */
-export type V1MusicUploadRequest = zod.ElevenLabsMusicUploadRequest;
+export type V1MusicUploadRequest = zod.SchemaTypes<typeof zod.ElevenLabsMusicUploadRequestSchema>["input"];
 
 /** The request of `POST v1.music.videoToMusic`. */
-export type V1MusicVideoToMusicRequest = zod.ElevenLabsVideoToMusicRequest;
+export type V1MusicVideoToMusicRequest = zod.SchemaTypes<typeof zod.ElevenLabsVideoToMusicRequestSchema>["input"];
 
 /** The request of `GET v1.speechEngine.list`. */
-export type V1SpeechEngineListRequest = zod.ElevenLabsListSpeechEnginesRequest;
+export type V1SpeechEngineListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListSpeechEnginesRequestSchema>["input"];
 
 /** The request of `POST v1.speechEngine.create`. */
-export type V1SpeechEngineCreateRequest = zod.ElevenLabsCreateSpeechEngineRequest;
+export type V1SpeechEngineCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateSpeechEngineRequestSchema>["input"];
 
 /** The request of `PATCH v1.speechEngine.update`. */
-export type V1SpeechEngineUpdateRequest = zod.ElevenLabsUpdateSpeechEngineRequest;
+export type V1SpeechEngineUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateSpeechEngineRequestSchema>["input"];
 
 /** The request of `GET v1.productions.orders.list`. */
-export type V1ProductionsOrdersListRequest = zod.ElevenLabsListOrdersRequest;
+export type V1ProductionsOrdersListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListOrdersRequestSchema>["input"];
 
 /** The request of `POST v1.productions.orders.create`. */
-export type V1ProductionsOrdersCreateRequest = zod.ElevenLabsCreateOrderRequest;
+export type V1ProductionsOrdersCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateOrderRequestSchema>["input"];
 
 /** The request of `PATCH v1.productions.orders.update`. */
-export type V1ProductionsOrdersUpdateRequest = zod.ElevenLabsUpdateOrderRequest;
+export type V1ProductionsOrdersUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateOrderRequestSchema>["input"];
 
 /** The request of `POST v1.productions.orders.items.upsert`. */
-export type V1ProductionsOrdersItemsUpsertRequest = zod.ElevenLabsUpsertOrderItemRequest;
+export type V1ProductionsOrdersItemsUpsertRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpsertOrderItemRequestSchema>["input"];
 
 /** The request of `POST v1.productions.orders.media.register`. */
-export type V1ProductionsOrdersMediaRegisterRequest = zod.ElevenLabsRegisterOrderMediaRequest;
+export type V1ProductionsOrdersMediaRegisterRequest = zod.SchemaTypes<typeof zod.ElevenLabsRegisterOrderMediaRequestSchema>["input"];
 
 /** The request of `POST v1.speechToText`. */
-export type V1SpeechToTextRequest = zod.ElevenLabsSpeechToTextRequest;
+export type V1SpeechToTextRequest = zod.SchemaTypes<typeof zod.ElevenLabsSpeechToTextRequestSchema>["input"];
 
 /** The request of `WS v1.speechToText.realtime`. */
-export type WsV1SpeechToTextRealtimeRequest = zod.ElevenLabsSpeechToTextRealtimeParams;
+export type WsV1SpeechToTextRealtimeRequest = zod.SchemaTypes<typeof zod.ElevenLabsSpeechToTextRealtimeParamsSchema>["input"];
 
 /** The request of `POST v1.speechToSpeech`. */
-export type V1SpeechToSpeechRequest = zod.ElevenLabsSpeechToSpeechRequest;
+export type V1SpeechToSpeechRequest = zod.SchemaTypes<typeof zod.ElevenLabsSpeechToSpeechRequestSchema>["input"];
 
 /** The request of `POST v1.speechToSpeech.stream`. */
-export type V1SpeechToSpeechStreamRequest = zod.ElevenLabsSpeechToSpeechRequest;
+export type V1SpeechToSpeechStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsSpeechToSpeechRequestSchema>["input"];
 
 /** The request of `POST v1.textToDialogue`. */
-export type V1TextToDialogueRequest = zod.ElevenLabsTextToDialogueRequest;
+export type V1TextToDialogueRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToDialogueRequestSchema>["input"];
 
 /** The request of `POST v1.textToSpeech`. */
-export type V1TextToSpeechRequest = zod.ElevenLabsTextToSpeechRequest;
+export type V1TextToSpeechRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToSpeechRequestSchema>["input"];
 
 /** The request of `POST v1.textToSpeech.stream`. */
-export type V1TextToSpeechStreamRequest = zod.ElevenLabsTextToSpeechRequest;
+export type V1TextToSpeechStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToSpeechRequestSchema>["input"];
 
 /** The request of `POST v1.textToSpeech.withTimestamps`. */
-export type V1TextToSpeechWithTimestampsRequest = zod.ElevenLabsTextToSpeechRequest;
+export type V1TextToSpeechWithTimestampsRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToSpeechRequestSchema>["input"];
 
 /** The request of `POST v1.textToSpeech.stream.withTimestamps`. */
-export type V1TextToSpeechStreamWithTimestampsRequest = zod.ElevenLabsTextToSpeechRequest;
+export type V1TextToSpeechStreamWithTimestampsRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToSpeechRequestSchema>["input"];
 
 /** The request of `POST v1.textToVoice`. */
-export type V1TextToVoiceRequest = zod.ElevenLabsCreateVoiceFromPreviewRequest;
+export type V1TextToVoiceRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateVoiceFromPreviewRequestSchema>["input"];
 
 /** The request of `POST v1.textToVoice.design`. */
-export type V1TextToVoiceDesignRequest = zod.ElevenLabsVoiceDesignRequest;
+export type V1TextToVoiceDesignRequest = zod.SchemaTypes<typeof zod.ElevenLabsVoiceDesignRequestSchema>["input"];
 
 /** The request of `POST v1.textToVoice.remix`. */
-export type V1TextToVoiceRemixRequest = zod.ElevenLabsVoiceRemixRequest;
+export type V1TextToVoiceRemixRequest = zod.SchemaTypes<typeof zod.ElevenLabsVoiceRemixRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.analytics.query.usageByProductOverTime`. */
-export type V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest = zod.ElevenLabsWorkspaceAnalyticsUsageByProductOverTimeRequest;
+export type V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest = zod.SchemaTypes<typeof zod.ElevenLabsWorkspaceAnalyticsUsageByProductOverTimeRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.analytics.requests`. */
-export type V1WorkspaceAnalyticsRequestsRequest = zod.ElevenLabsWorkspaceAnalyticsRequestsRequest;
+export type V1WorkspaceAnalyticsRequestsRequest = zod.SchemaTypes<typeof zod.ElevenLabsWorkspaceAnalyticsRequestsRequestSchema>["input"];
 
 /** The request of `GET v1.workspace.auditLogs`. */
-export type V1WorkspaceAuditLogsRequest = zod.ElevenLabsListWorkspaceAuditLogsRequest;
+export type V1WorkspaceAuditLogsRequest = zod.SchemaTypes<typeof zod.ElevenLabsListWorkspaceAuditLogsRequestSchema>["input"];
 
 /** The request of `GET v1.workspace.groups.search`. */
-export type V1WorkspaceGroupsSearchRequest = zod.ElevenLabsSearchWorkspaceGroupsRequest;
+export type V1WorkspaceGroupsSearchRequest = zod.SchemaTypes<typeof zod.ElevenLabsSearchWorkspaceGroupsRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.groups.members.add`. */
-export type V1WorkspaceGroupsMembersAddRequest = zod.ElevenLabsAddWorkspaceGroupMemberRequest;
+export type V1WorkspaceGroupsMembersAddRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddWorkspaceGroupMemberRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.groups.members.remove`. */
-export type V1WorkspaceGroupsMembersRemoveRequest = zod.ElevenLabsRemoveWorkspaceGroupMemberRequest;
+export type V1WorkspaceGroupsMembersRemoveRequest = zod.SchemaTypes<typeof zod.ElevenLabsRemoveWorkspaceGroupMemberRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.members.update`. */
-export type V1WorkspaceMembersUpdateRequest = zod.ElevenLabsUpdateWorkspaceMemberRequest;
+export type V1WorkspaceMembersUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateWorkspaceMemberRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.invites.add`. */
-export type V1WorkspaceInvitesAddRequest = zod.ElevenLabsAddWorkspaceInviteRequest;
+export type V1WorkspaceInvitesAddRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddWorkspaceInviteRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.invites.addBulk`. */
-export type V1WorkspaceInvitesAddBulkRequest = zod.ElevenLabsAddWorkspaceInvitesBulkRequest;
+export type V1WorkspaceInvitesAddBulkRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddWorkspaceInvitesBulkRequestSchema>["input"];
 
 /** The request of `DELETE v1.workspace.invites.delete`. */
-export type V1WorkspaceInvitesDeleteRequest = zod.ElevenLabsDeleteWorkspaceInviteRequest;
+export type V1WorkspaceInvitesDeleteRequest = zod.SchemaTypes<typeof zod.ElevenLabsDeleteWorkspaceInviteRequestSchema>["input"];
 
 /** The request of `GET v1.workspace.resources.get`. */
-export type V1WorkspaceResourcesGetRequest = zod.ElevenLabsGetWorkspaceResourceRequest;
+export type V1WorkspaceResourcesGetRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetWorkspaceResourceRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.resources.share`. */
-export type V1WorkspaceResourcesShareRequest = zod.ElevenLabsShareWorkspaceResourceRequest;
+export type V1WorkspaceResourcesShareRequest = zod.SchemaTypes<typeof zod.ElevenLabsShareWorkspaceResourceRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.resources.unshare`. */
-export type V1WorkspaceResourcesUnshareRequest = zod.ElevenLabsUnshareWorkspaceResourceRequest;
+export type V1WorkspaceResourcesUnshareRequest = zod.SchemaTypes<typeof zod.ElevenLabsUnshareWorkspaceResourceRequestSchema>["input"];
 
 /** The request of `GET v1.workspace.webhooks.list`. */
-export type V1WorkspaceWebhooksListRequest = zod.ElevenLabsListWorkspaceWebhooksRequest;
+export type V1WorkspaceWebhooksListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListWorkspaceWebhooksRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.webhooks.create`. */
-export type V1WorkspaceWebhooksCreateRequest = zod.ElevenLabsCreateWorkspaceWebhookRequest;
+export type V1WorkspaceWebhooksCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateWorkspaceWebhookRequestSchema>["input"];
 
 /** The request of `PATCH v1.workspace.webhooks.update`. */
-export type V1WorkspaceWebhooksUpdateRequest = zod.ElevenLabsUpdateWorkspaceWebhookRequest;
+export type V1WorkspaceWebhooksUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateWorkspaceWebhookRequestSchema>["input"];
 
 /** The request of `POST v1.workspace.authConnections.create`. */
-export type V1WorkspaceAuthConnectionsCreateRequest = zod.ElevenLabsCreateWorkspaceAuthConnectionRequest;
+export type V1WorkspaceAuthConnectionsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateWorkspaceAuthConnectionRequestSchema>["input"];
 
 /** The request of `PATCH v1.workspace.authConnections.update`. */
-export type V1WorkspaceAuthConnectionsUpdateRequest = zod.ElevenLabsUpdateWorkspaceAuthConnectionRequest;
+export type V1WorkspaceAuthConnectionsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateWorkspaceAuthConnectionRequestSchema>["input"];
 
 /** The request of `POST v1.workspaces.apiKeys.disable`. */
-export type V1WorkspacesApiKeysDisableRequest = zod.ElevenLabsDisableWorkspaceApiKeyRequest;
+export type V1WorkspacesApiKeysDisableRequest = zod.SchemaTypes<typeof zod.ElevenLabsDisableWorkspaceApiKeyRequestSchema>["input"];
 
 /** The request of `POST v1.workspaces.apiKeys.thirdPartyDisabling`. */
-export type V1WorkspacesApiKeysThirdPartyDisablingRequest = zod.ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingRequest;
+export type V1WorkspacesApiKeysThirdPartyDisablingRequest = zod.SchemaTypes<typeof zod.ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingRequestSchema>["input"];
 
 /** The request of `POST v1.serviceAccounts.apiKeys.create`. */
-export type V1ServiceAccountsApiKeysCreateRequest = zod.ElevenLabsCreateServiceAccountApiKeyRequest;
+export type V1ServiceAccountsApiKeysCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateServiceAccountApiKeyRequestSchema>["input"];
 
 /** The request of `PATCH v1.serviceAccounts.apiKeys.update`. */
-export type V1ServiceAccountsApiKeysUpdateRequest = zod.ElevenLabsUpdateServiceAccountApiKeyRequest;
+export type V1ServiceAccountsApiKeysUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateServiceAccountApiKeyRequestSchema>["input"];
 
 /** The request of `GET v2.voices`. */
-export type V2VoicesRequest = zod.ElevenLabsListVoicesRequest;
+export type V2VoicesRequest = zod.SchemaTypes<typeof zod.ElevenLabsListVoicesRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.create`. */
-export type V1ConvaiAgentsCreateRequest = zod.ElevenLabsCreateAgentRequest;
+export type V1ConvaiAgentsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateAgentRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agents.list`. */
-export type V1ConvaiAgentsListRequest = zod.ElevenLabsListAgentsRequest;
+export type V1ConvaiAgentsListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListAgentsRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agents.get`. */
-export type V1ConvaiAgentsGetRequest = zod.ElevenLabsGetAgentRequest;
+export type V1ConvaiAgentsGetRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetAgentRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.agents.update`. */
-export type V1ConvaiAgentsUpdateRequest = zod.ElevenLabsUpdateAgentRequest;
+export type V1ConvaiAgentsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateAgentRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agents.widget`. */
-export type V1ConvaiAgentsWidgetRequest = zod.ElevenLabsGetAgentWidgetRequest;
+export type V1ConvaiAgentsWidgetRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetAgentWidgetRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agents.branches`. */
-export type V1ConvaiAgentsBranchesRequest = zod.ElevenLabsListAgentBranchesRequest;
+export type V1ConvaiAgentsBranchesRequest = zod.SchemaTypes<typeof zod.ElevenLabsListAgentBranchesRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agents.summaries`. */
-export type V1ConvaiAgentsSummariesRequest = zod.ElevenLabsGetAgentSummariesRequest;
+export type V1ConvaiAgentsSummariesRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetAgentSummariesRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.duplicate`. */
-export type V1ConvaiAgentsDuplicateRequest = zod.ElevenLabsDuplicateAgentRequest;
+export type V1ConvaiAgentsDuplicateRequest = zod.SchemaTypes<typeof zod.ElevenLabsDuplicateAgentRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.avatar`. */
-export type V1ConvaiAgentsAvatarRequest = zod.ElevenLabsPostAgentAvatarRequest;
+export type V1ConvaiAgentsAvatarRequest = zod.SchemaTypes<typeof zod.ElevenLabsPostAgentAvatarRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.simulateConversation`. */
-export type V1ConvaiAgentsSimulateConversationRequest = zod.ElevenLabsSimulateConversationRequest;
+export type V1ConvaiAgentsSimulateConversationRequest = zod.SchemaTypes<typeof zod.ElevenLabsSimulateConversationRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.simulateConversation.stream`. */
-export type V1ConvaiAgentsSimulateConversationStreamRequest = zod.ElevenLabsSimulateConversationRequest;
+export type V1ConvaiAgentsSimulateConversationStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsSimulateConversationRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.runTests`. */
-export type V1ConvaiAgentsRunTestsRequest = zod.ElevenLabsRunAgentTestsRequest;
+export type V1ConvaiAgentsRunTestsRequest = zod.SchemaTypes<typeof zod.ElevenLabsRunAgentTestsRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agents.topics`. */
-export type V1ConvaiAgentsTopicsRequest = zod.ElevenLabsGetAgentTopicsRequest;
+export type V1ConvaiAgentsTopicsRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetAgentTopicsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agent.llmUsage.calculate`. */
-export type V1ConvaiAgentLlmUsageCalculateRequest = zod.ElevenLabsCalculateAgentLlmUsageRequest;
+export type V1ConvaiAgentLlmUsageCalculateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCalculateAgentLlmUsageRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.drafts.create`. */
-export type V1ConvaiAgentsDraftsCreateRequest = zod.ElevenLabsCreateAgentDraftRequest;
+export type V1ConvaiAgentsDraftsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateAgentDraftRequestSchema>["input"];
 
 /** The request of `DELETE v1.convai.agents.drafts.delete`. */
-export type V1ConvaiAgentsDraftsDeleteRequest = zod.ElevenLabsDeleteAgentDraftRequest;
+export type V1ConvaiAgentsDraftsDeleteRequest = zod.SchemaTypes<typeof zod.ElevenLabsDeleteAgentDraftRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.deployments`. */
-export type V1ConvaiAgentsDeploymentsRequest = zod.ElevenLabsCreateAgentDeploymentRequest;
+export type V1ConvaiAgentsDeploymentsRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateAgentDeploymentRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.branches.create`. */
-export type V1ConvaiAgentsBranchesCreateRequest = zod.ElevenLabsCreateAgentBranchRequest;
+export type V1ConvaiAgentsBranchesCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateAgentBranchRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.agents.branches.update`. */
-export type V1ConvaiAgentsBranchesUpdateRequest = zod.ElevenLabsUpdateAgentBranchRequest;
+export type V1ConvaiAgentsBranchesUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateAgentBranchRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agents.branches.merge`. */
-export type V1ConvaiAgentsBranchesMergeRequest = zod.ElevenLabsMergeAgentBranchRequest;
+export type V1ConvaiAgentsBranchesMergeRequest = zod.SchemaTypes<typeof zod.ElevenLabsMergeAgentBranchRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agents.branches.mergePreview`. */
-export type V1ConvaiAgentsBranchesMergePreviewRequest = zod.ElevenLabsPreviewAgentBranchMergeRequest;
+export type V1ConvaiAgentsBranchesMergePreviewRequest = zod.SchemaTypes<typeof zod.ElevenLabsPreviewAgentBranchMergeRequestSchema>["input"];
 
 /** The request of `GET v1.convai.analytics.liveCount`. */
-export type V1ConvaiAnalyticsLiveCountRequest = zod.ElevenLabsGetLiveConversationCountRequest;
+export type V1ConvaiAnalyticsLiveCountRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetLiveConversationCountRequestSchema>["input"];
 
 /** The request of `GET v1.convai.users.list`. */
-export type V1ConvaiUsersListRequest = zod.ElevenLabsListConversationUsersRequest;
+export type V1ConvaiUsersListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListConversationUsersRequestSchema>["input"];
 
 /** The request of `POST v1.convai.llmUsage.calculate`. */
-export type V1ConvaiLlmUsageCalculateRequest = zod.ElevenLabsCalculateLlmUsageRequest;
+export type V1ConvaiLlmUsageCalculateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCalculateLlmUsageRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agentTesting.create`. */
-export type V1ConvaiAgentTestingCreateRequest = zod.ElevenLabsCreateAgentTestRequest;
+export type V1ConvaiAgentTestingCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateAgentTestRequestSchema>["input"];
 
 /** The request of `GET v1.convai.agentTesting.list`. */
-export type V1ConvaiAgentTestingListRequest = zod.ElevenLabsListAgentTestsRequest;
+export type V1ConvaiAgentTestingListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListAgentTestsRequestSchema>["input"];
 
 /** The request of `PUT v1.convai.agentTesting.update`. */
-export type V1ConvaiAgentTestingUpdateRequest = zod.ElevenLabsCreateAgentTestRequest;
+export type V1ConvaiAgentTestingUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateAgentTestRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agentTesting.summaries`. */
-export type V1ConvaiAgentTestingSummariesRequest = zod.ElevenLabsGetAgentTestSummariesRequest;
+export type V1ConvaiAgentTestingSummariesRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetAgentTestSummariesRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agentTesting.bulkMove`. */
-export type V1ConvaiAgentTestingBulkMoveRequest = zod.ElevenLabsBulkMoveAgentTestsRequest;
+export type V1ConvaiAgentTestingBulkMoveRequest = zod.SchemaTypes<typeof zod.ElevenLabsBulkMoveAgentTestsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.agentTesting.folders.create`. */
-export type V1ConvaiAgentTestingFoldersCreateRequest = zod.ElevenLabsCreateAgentTestFolderRequest;
+export type V1ConvaiAgentTestingFoldersCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateAgentTestFolderRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.agentTesting.folders.update`. */
-export type V1ConvaiAgentTestingFoldersUpdateRequest = zod.ElevenLabsUpdateAgentTestFolderRequest;
+export type V1ConvaiAgentTestingFoldersUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateAgentTestFolderRequestSchema>["input"];
 
 /** The request of `DELETE v1.convai.agentTesting.folders.delete`. */
-export type V1ConvaiAgentTestingFoldersDeleteRequest = zod.ElevenLabsDeleteAgentTestFolderRequest;
+export type V1ConvaiAgentTestingFoldersDeleteRequest = zod.SchemaTypes<typeof zod.ElevenLabsDeleteAgentTestFolderRequestSchema>["input"];
 
 /** The request of `GET v1.convai.testInvocations.list`. */
-export type V1ConvaiTestInvocationsListRequest = zod.ElevenLabsListTestInvocationsRequest;
+export type V1ConvaiTestInvocationsListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListTestInvocationsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.testInvocations.resubmit`. */
-export type V1ConvaiTestInvocationsResubmitRequest = zod.ElevenLabsResubmitTestsRequest;
+export type V1ConvaiTestInvocationsResubmitRequest = zod.SchemaTypes<typeof zod.ElevenLabsResubmitTestsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.tools.create`. */
-export type V1ConvaiToolsCreateRequest = zod.ElevenLabsCreateToolRequest;
+export type V1ConvaiToolsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateToolRequestSchema>["input"];
 
 /** The request of `GET v1.convai.tools.list`. */
-export type V1ConvaiToolsListRequest = zod.ElevenLabsListToolsRequest;
+export type V1ConvaiToolsListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListToolsRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.tools.update`. */
-export type V1ConvaiToolsUpdateRequest = zod.ElevenLabsUpdateToolRequest;
+export type V1ConvaiToolsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateToolRequestSchema>["input"];
 
 /** The request of `GET v1.convai.tools.dependentAgents`. */
-export type V1ConvaiToolsDependentAgentsRequest = zod.ElevenLabsGetToolDependentAgentsRequest;
+export type V1ConvaiToolsDependentAgentsRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetToolDependentAgentsRequestSchema>["input"];
 
 /** The request of `GET v1.convai.tools.executions`. */
-export type V1ConvaiToolsExecutionsRequest = zod.ElevenLabsGetToolExecutionsRequest;
+export type V1ConvaiToolsExecutionsRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetToolExecutionsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.mcpServers.create`. */
-export type V1ConvaiMcpServersCreateRequest = zod.ElevenLabsCreateMcpServerRequest;
+export type V1ConvaiMcpServersCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateMcpServerRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.mcpServers.update`. */
-export type V1ConvaiMcpServersUpdateRequest = zod.ElevenLabsUpdateMcpServerRequest;
+export type V1ConvaiMcpServersUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateMcpServerRequestSchema>["input"];
 
 /** The request of `POST v1.convai.mcpServers.toolApprovals.create`. */
-export type V1ConvaiMcpServersToolApprovalsCreateRequest = zod.ElevenLabsCreateMcpServerToolApprovalRequest;
+export type V1ConvaiMcpServersToolApprovalsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateMcpServerToolApprovalRequestSchema>["input"];
 
 /** The request of `POST v1.convai.mcpServers.toolConfigs.create`. */
-export type V1ConvaiMcpServersToolConfigsCreateRequest = zod.ElevenLabsCreateMcpToolConfigOverrideRequest;
+export type V1ConvaiMcpServersToolConfigsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateMcpToolConfigOverrideRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.mcpServers.toolConfigs.update`. */
-export type V1ConvaiMcpServersToolConfigsUpdateRequest = zod.ElevenLabsUpdateMcpToolConfigOverrideRequest;
+export type V1ConvaiMcpServersToolConfigsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateMcpToolConfigOverrideRequestSchema>["input"];
 
 /** The request of `POST v1.convai.batchCalling.submit`. */
-export type V1ConvaiBatchCallingSubmitRequest = zod.ElevenLabsSubmitBatchCallRequest;
+export type V1ConvaiBatchCallingSubmitRequest = zod.SchemaTypes<typeof zod.ElevenLabsSubmitBatchCallRequestSchema>["input"];
 
 /** The request of `GET v1.convai.batchCalling.workspace`. */
-export type V1ConvaiBatchCallingWorkspaceRequest = zod.ElevenLabsListWorkspaceBatchCallsRequest;
+export type V1ConvaiBatchCallingWorkspaceRequest = zod.SchemaTypes<typeof zod.ElevenLabsListWorkspaceBatchCallsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.url`. */
-export type V1ConvaiKnowledgeBaseUrlRequest = zod.ElevenLabsCreateKnowledgeBaseDocumentFromUrlRequest;
+export type V1ConvaiKnowledgeBaseUrlRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromUrlRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.text`. */
-export type V1ConvaiKnowledgeBaseTextRequest = zod.ElevenLabsCreateKnowledgeBaseDocumentFromTextRequest;
+export type V1ConvaiKnowledgeBaseTextRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromTextRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.file`. */
-export type V1ConvaiKnowledgeBaseFileRequest = zod.ElevenLabsCreateKnowledgeBaseDocumentFromFileRequest;
+export type V1ConvaiKnowledgeBaseFileRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromFileRequestSchema>["input"];
 
 /** The request of `GET v1.convai.knowledgeBase.list`. */
-export type V1ConvaiKnowledgeBaseListRequest = zod.ElevenLabsListKnowledgeBaseDocumentsRequest;
+export type V1ConvaiKnowledgeBaseListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListKnowledgeBaseDocumentsRequestSchema>["input"];
 
 /** The request of `GET v1.convai.knowledgeBase.get`. */
-export type V1ConvaiKnowledgeBaseGetRequest = zod.ElevenLabsGetKnowledgeBaseDocumentRequest;
+export type V1ConvaiKnowledgeBaseGetRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetKnowledgeBaseDocumentRequestSchema>["input"];
 
 /** The request of `DELETE v1.convai.knowledgeBase.delete`. */
-export type V1ConvaiKnowledgeBaseDeleteRequest = zod.ElevenLabsDeleteKnowledgeBaseDocumentRequest;
+export type V1ConvaiKnowledgeBaseDeleteRequest = zod.SchemaTypes<typeof zod.ElevenLabsDeleteKnowledgeBaseDocumentRequestSchema>["input"];
 
 /** The request of `GET v1.convai.knowledgeBase.summaries`. */
-export type V1ConvaiKnowledgeBaseSummariesRequest = zod.ElevenLabsGetKnowledgeBaseSummariesRequest;
+export type V1ConvaiKnowledgeBaseSummariesRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetKnowledgeBaseSummariesRequestSchema>["input"];
 
 /** The request of `GET v1.convai.knowledgeBase.search`. */
-export type V1ConvaiKnowledgeBaseSearchRequest = zod.ElevenLabsSearchKnowledgeBaseContentRequest;
+export type V1ConvaiKnowledgeBaseSearchRequest = zod.SchemaTypes<typeof zod.ElevenLabsSearchKnowledgeBaseContentRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.knowledgeBase.update`. */
-export type V1ConvaiKnowledgeBaseUpdateRequest = zod.ElevenLabsUpdateKnowledgeBaseDocumentRequest;
+export type V1ConvaiKnowledgeBaseUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateKnowledgeBaseDocumentRequestSchema>["input"];
 
 /** The request of `GET v1.convai.knowledgeBase.chunks`. */
-export type V1ConvaiKnowledgeBaseChunksRequest = zod.ElevenLabsListKnowledgeBaseDocumentChunksRequest;
+export type V1ConvaiKnowledgeBaseChunksRequest = zod.SchemaTypes<typeof zod.ElevenLabsListKnowledgeBaseDocumentChunksRequestSchema>["input"];
 
 /** The request of `GET v1.convai.knowledgeBase.chunks.get`. */
-export type V1ConvaiKnowledgeBaseChunksGetRequest = zod.ElevenLabsGetKnowledgeBaseDocumentChunkRequest;
+export type V1ConvaiKnowledgeBaseChunksGetRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetKnowledgeBaseDocumentChunkRequestSchema>["input"];
 
 /** The request of `GET v1.convai.knowledgeBase.dependentAgents`. */
-export type V1ConvaiKnowledgeBaseDependentAgentsRequest = zod.ElevenLabsGetKnowledgeBaseDependentAgentsRequest;
+export type V1ConvaiKnowledgeBaseDependentAgentsRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetKnowledgeBaseDependentAgentsRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.knowledgeBase.updateFile`. */
-export type V1ConvaiKnowledgeBaseUpdateFileRequest = zod.ElevenLabsUpdateKnowledgeBaseFileDocumentRequest;
+export type V1ConvaiKnowledgeBaseUpdateFileRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateKnowledgeBaseFileDocumentRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.ragIndex.batch`. */
-export type V1ConvaiKnowledgeBaseRagIndexBatchRequest = zod.ElevenLabsComputeKnowledgeBaseRagIndexesRequest;
+export type V1ConvaiKnowledgeBaseRagIndexBatchRequest = zod.SchemaTypes<typeof zod.ElevenLabsComputeKnowledgeBaseRagIndexesRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.ragIndex.compute`. */
-export type V1ConvaiKnowledgeBaseRagIndexComputeRequest = zod.ElevenLabsComputeKnowledgeBaseDocumentRagIndexRequest;
+export type V1ConvaiKnowledgeBaseRagIndexComputeRequest = zod.SchemaTypes<typeof zod.ElevenLabsComputeKnowledgeBaseDocumentRagIndexRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.folder`. */
-export type V1ConvaiKnowledgeBaseFolderRequest = zod.ElevenLabsCreateKnowledgeBaseFolderRequest;
+export type V1ConvaiKnowledgeBaseFolderRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateKnowledgeBaseFolderRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.bulkMove`. */
-export type V1ConvaiKnowledgeBaseBulkMoveRequest = zod.ElevenLabsBulkMoveKnowledgeBaseDocumentsRequest;
+export type V1ConvaiKnowledgeBaseBulkMoveRequest = zod.SchemaTypes<typeof zod.ElevenLabsBulkMoveKnowledgeBaseDocumentsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.knowledgeBase.move`. */
-export type V1ConvaiKnowledgeBaseMoveRequest = zod.ElevenLabsMoveKnowledgeBaseEntityRequest;
+export type V1ConvaiKnowledgeBaseMoveRequest = zod.SchemaTypes<typeof zod.ElevenLabsMoveKnowledgeBaseEntityRequestSchema>["input"];
 
 /** The request of `GET v1.convai.conversations.list`. */
-export type V1ConvaiConversationsListRequest = zod.ElevenLabsListConversationsRequest;
+export type V1ConvaiConversationsListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListConversationsRequestSchema>["input"];
 
 /** The request of `GET v1.convai.conversations.get`. */
-export type V1ConvaiConversationsGetRequest = zod.ElevenLabsGetConversationRequest;
+export type V1ConvaiConversationsGetRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetConversationRequestSchema>["input"];
 
 /** The request of `GET v1.convai.conversation.getSignedUrl`. */
-export type V1ConvaiConversationGetSignedUrlRequest = zod.ElevenLabsGetSignedUrlRequest;
+export type V1ConvaiConversationGetSignedUrlRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetSignedUrlRequestSchema>["input"];
 
 /** The request of `GET v1.convai.conversation.token`. */
-export type V1ConvaiConversationTokenRequest = zod.ElevenLabsGetConversationTokenRequest;
+export type V1ConvaiConversationTokenRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetConversationTokenRequestSchema>["input"];
 
 /** The request of `POST v1.convai.realtime.clientSecrets`. */
-export type V1ConvaiRealtimeClientSecretsRequest = zod.ElevenLabsCreateRealtimeClientSecretRequest;
+export type V1ConvaiRealtimeClientSecretsRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateRealtimeClientSecretRequestSchema>["input"];
 
 /** The request of `GET v1.convai.conversations.messages.smartSearch`. */
-export type V1ConvaiConversationsMessagesSmartSearchRequest = zod.ElevenLabsSmartSearchConversationMessagesRequest;
+export type V1ConvaiConversationsMessagesSmartSearchRequest = zod.SchemaTypes<typeof zod.ElevenLabsSmartSearchConversationMessagesRequestSchema>["input"];
 
 /** The request of `GET v1.convai.conversations.messages.textSearch`. */
-export type V1ConvaiConversationsMessagesTextSearchRequest = zod.ElevenLabsTextSearchConversationMessagesRequest;
+export type V1ConvaiConversationsMessagesTextSearchRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextSearchConversationMessagesRequestSchema>["input"];
 
 /** The request of `POST v1.convai.conversations.feedback`. */
-export type V1ConvaiConversationsFeedbackRequest = zod.ElevenLabsConversationFeedbackRequest;
+export type V1ConvaiConversationsFeedbackRequest = zod.SchemaTypes<typeof zod.ElevenLabsConversationFeedbackRequestSchema>["input"];
 
 /** The request of `POST v1.convai.conversations.files`. */
-export type V1ConvaiConversationsFilesRequest = zod.ElevenLabsUploadConversationFileRequest;
+export type V1ConvaiConversationsFilesRequest = zod.SchemaTypes<typeof zod.ElevenLabsUploadConversationFileRequestSchema>["input"];
 
 /** The request of `GET v1.convai.conversations.sipMessages`. */
-export type V1ConvaiConversationsSipMessagesRequest = zod.ElevenLabsGetConversationSipMessagesRequest;
+export type V1ConvaiConversationsSipMessagesRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetConversationSipMessagesRequestSchema>["input"];
 
 /** The request of `GET v1.convai.tags.list`. */
-export type V1ConvaiTagsListRequest = zod.ElevenLabsListConversationTagsRequest;
+export type V1ConvaiTagsListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListConversationTagsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.tags.create`. */
-export type V1ConvaiTagsCreateRequest = zod.ElevenLabsCreateConversationTagRequest;
+export type V1ConvaiTagsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateConversationTagRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.tags.update`. */
-export type V1ConvaiTagsUpdateRequest = zod.ElevenLabsUpdateConversationTagRequest;
+export type V1ConvaiTagsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateConversationTagRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.settings.update`. */
-export type V1ConvaiSettingsUpdateRequest = zod.ElevenLabsUpdateConvaiSettingsRequest;
+export type V1ConvaiSettingsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateConvaiSettingsRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.settings.dashboard.update`. */
-export type V1ConvaiSettingsDashboardUpdateRequest = zod.ElevenLabsUpdateConvaiDashboardSettingsRequest;
+export type V1ConvaiSettingsDashboardUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateConvaiDashboardSettingsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.secrets.create`. */
-export type V1ConvaiSecretsCreateRequest = zod.ElevenLabsCreateWorkspaceSecretRequest;
+export type V1ConvaiSecretsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateWorkspaceSecretRequestSchema>["input"];
 
 /** The request of `GET v1.convai.secrets.list`. */
-export type V1ConvaiSecretsListRequest = zod.ElevenLabsListWorkspaceSecretsRequest;
+export type V1ConvaiSecretsListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListWorkspaceSecretsRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.secrets.update`. */
-export type V1ConvaiSecretsUpdateRequest = zod.ElevenLabsUpdateWorkspaceSecretRequest;
+export type V1ConvaiSecretsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateWorkspaceSecretRequestSchema>["input"];
 
 /** The request of `GET v1.convai.secrets.dependencies`. */
-export type V1ConvaiSecretsDependenciesRequest = zod.ElevenLabsGetSecretDependenciesRequest;
+export type V1ConvaiSecretsDependenciesRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetSecretDependenciesRequestSchema>["input"];
 
 /** The request of `GET v1.convai.environmentVariables.list`. */
-export type V1ConvaiEnvironmentVariablesListRequest = zod.ElevenLabsListEnvironmentVariablesRequest;
+export type V1ConvaiEnvironmentVariablesListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListEnvironmentVariablesRequestSchema>["input"];
 
 /** The request of `POST v1.convai.environmentVariables.create`. */
-export type V1ConvaiEnvironmentVariablesCreateRequest = zod.ElevenLabsCreateEnvironmentVariableRequest;
+export type V1ConvaiEnvironmentVariablesCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateEnvironmentVariableRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.environmentVariables.update`. */
-export type V1ConvaiEnvironmentVariablesUpdateRequest = zod.ElevenLabsUpdateEnvironmentVariableRequest;
+export type V1ConvaiEnvironmentVariablesUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateEnvironmentVariableRequestSchema>["input"];
 
 /** The request of `POST v1.convai.conversations.tags`. */
-export type V1ConvaiConversationsTagsRequest = zod.ElevenLabsAssignConversationTagsRequest;
+export type V1ConvaiConversationsTagsRequest = zod.SchemaTypes<typeof zod.ElevenLabsAssignConversationTagsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.conversations.analysis.evaluations`. */
-export type V1ConvaiConversationsAnalysisEvaluationsRequest = zod.ElevenLabsRunConversationEvaluationsRequest;
+export type V1ConvaiConversationsAnalysisEvaluationsRequest = zod.SchemaTypes<typeof zod.ElevenLabsRunConversationEvaluationsRequestSchema>["input"];
 
 /** The request of `POST v1.convai.phoneNumbers.create`. */
-export type V1ConvaiPhoneNumbersCreateRequest = zod.ElevenLabsCreatePhoneNumberRequest;
+export type V1ConvaiPhoneNumbersCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreatePhoneNumberRequestSchema>["input"];
 
 /** The request of `GET v1.convai.phoneNumbers.list`. */
-export type V1ConvaiPhoneNumbersListRequest = zod.ElevenLabsListPhoneNumbersRequest;
+export type V1ConvaiPhoneNumbersListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListPhoneNumbersRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.phoneNumbers.update`. */
-export type V1ConvaiPhoneNumbersUpdateRequest = zod.ElevenLabsUpdatePhoneNumberRequest;
+export type V1ConvaiPhoneNumbersUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdatePhoneNumberRequestSchema>["input"];
 
 /** The request of `GET v1.convai.phoneNumbers.sipMessages`. */
-export type V1ConvaiPhoneNumbersSipMessagesRequest = zod.ElevenLabsGetConversationSipMessagesRequest;
+export type V1ConvaiPhoneNumbersSipMessagesRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetConversationSipMessagesRequestSchema>["input"];
 
 /** The request of `POST v1.convai.twilio.registerCall`. */
-export type V1ConvaiTwilioRegisterCallRequest = zod.ElevenLabsRegisterTwilioCallRequest;
+export type V1ConvaiTwilioRegisterCallRequest = zod.SchemaTypes<typeof zod.ElevenLabsRegisterTwilioCallRequestSchema>["input"];
 
 /** The request of `POST v1.convai.twilio.outboundCall`. */
-export type V1ConvaiTwilioOutboundCallRequest = zod.ElevenLabsTwilioOutboundCallRequest;
+export type V1ConvaiTwilioOutboundCallRequest = zod.SchemaTypes<typeof zod.ElevenLabsTwilioOutboundCallRequestSchema>["input"];
 
 /** The request of `POST v1.convai.sipTrunk.outboundCall`. */
-export type V1ConvaiSipTrunkOutboundCallRequest = zod.ElevenLabsSipTrunkOutboundCallRequest;
+export type V1ConvaiSipTrunkOutboundCallRequest = zod.SchemaTypes<typeof zod.ElevenLabsSipTrunkOutboundCallRequestSchema>["input"];
 
 /** The request of `POST v1.convai.exotel.outboundCall`. */
-export type V1ConvaiExotelOutboundCallRequest = zod.ElevenLabsExotelOutboundCallRequest;
+export type V1ConvaiExotelOutboundCallRequest = zod.SchemaTypes<typeof zod.ElevenLabsExotelOutboundCallRequestSchema>["input"];
 
 /** The request of `POST v1.convai.whatsapp.outboundCall`. */
-export type V1ConvaiWhatsappOutboundCallRequest = zod.ElevenLabsWhatsAppOutboundCallRequest;
+export type V1ConvaiWhatsappOutboundCallRequest = zod.SchemaTypes<typeof zod.ElevenLabsWhatsAppOutboundCallRequestSchema>["input"];
 
 /** The request of `POST v1.convai.whatsapp.outboundMessage`. */
-export type V1ConvaiWhatsappOutboundMessageRequest = zod.ElevenLabsWhatsAppOutboundMessageRequest;
+export type V1ConvaiWhatsappOutboundMessageRequest = zod.SchemaTypes<typeof zod.ElevenLabsWhatsAppOutboundMessageRequestSchema>["input"];
 
 /** The request of `GET v1.convai.whatsappAccounts.list`. */
-export type V1ConvaiWhatsappAccountsListRequest = zod.ElevenLabsListWhatsAppAccountsRequest;
+export type V1ConvaiWhatsappAccountsListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListWhatsAppAccountsRequestSchema>["input"];
 
 /** The request of `PATCH v1.convai.whatsappAccounts.update`. */
-export type V1ConvaiWhatsappAccountsUpdateRequest = zod.ElevenLabsUpdateWhatsAppAccountRequest;
+export type V1ConvaiWhatsappAccountsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsUpdateWhatsAppAccountRequestSchema>["input"];
 
 /** The request of `GET v1.voices.list`. */
-export type V1VoicesListRequest = zod.ElevenLabsListV1VoicesRequest;
+export type V1VoicesListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListV1VoicesRequestSchema>["input"];
 
 /** The request of `POST v1.voices.add`. */
-export type V1VoicesAddRequest = zod.ElevenLabsAddVoiceRequest;
+export type V1VoicesAddRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddVoiceRequestSchema>["input"];
 
 /** The request of `POST v1.voices.add.share`. */
-export type V1VoicesAddShareRequest = zod.ElevenLabsAddSharedVoiceRequest;
+export type V1VoicesAddShareRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddSharedVoiceRequestSchema>["input"];
 
 /** The request of `POST v1.voices.edit`. */
-export type V1VoicesEditRequest = zod.ElevenLabsEditVoiceRequest;
+export type V1VoicesEditRequest = zod.SchemaTypes<typeof zod.ElevenLabsEditVoiceRequestSchema>["input"];
 
 /** The request of `POST v1.voices.settings.edit`. */
-export type V1VoicesSettingsEditRequest = zod.ElevenLabsEditVoiceSettingsRequest;
+export type V1VoicesSettingsEditRequest = zod.SchemaTypes<typeof zod.ElevenLabsEditVoiceSettingsRequestSchema>["input"];
 
 /** The request of `GET v1.sharedVoices`. */
-export type V1SharedVoicesRequest = zod.ElevenLabsSharedVoicesRequest;
+export type V1SharedVoicesRequest = zod.SchemaTypes<typeof zod.ElevenLabsSharedVoicesRequestSchema>["input"];
 
 /** The request of `POST v1.similarVoices`. */
-export type V1SimilarVoicesRequest = zod.ElevenLabsSimilarVoicesRequest;
+export type V1SimilarVoicesRequest = zod.SchemaTypes<typeof zod.ElevenLabsSimilarVoicesRequestSchema>["input"];
 
 /** The request of `GET v1.dubbing.list`. */
-export type V1DubbingListRequest = zod.ElevenLabsListDubbingRequest;
+export type V1DubbingListRequest = zod.SchemaTypes<typeof zod.ElevenLabsListDubbingRequestSchema>["input"];
 
 /** The request of `POST v1.dubbing.create`. */
-export type V1DubbingCreateRequest = zod.ElevenLabsCreateDubbingRequest;
+export type V1DubbingCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsCreateDubbingRequestSchema>["input"];
 
 /** The request of `POST v1.studio.podcasts.create`. */
-export type V1StudioPodcastsCreateRequest = zod.ElevenLabsStudioCreatePodcastRequest;
+export type V1StudioPodcastsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioCreatePodcastRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.create`. */
-export type V1StudioProjectsCreateRequest = zod.ElevenLabsStudioCreateProjectRequest;
+export type V1StudioProjectsCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioCreateProjectRequestSchema>["input"];
 
 /** The request of `GET v1.studio.projects.get`. */
-export type V1StudioProjectsGetRequest = zod.ElevenLabsStudioGetProjectRequest;
+export type V1StudioProjectsGetRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioGetProjectRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.update`. */
-export type V1StudioProjectsUpdateRequest = zod.ElevenLabsStudioUpdateProjectRequest;
+export type V1StudioProjectsUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioUpdateProjectRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.content.update`. */
-export type V1StudioProjectsContentUpdateRequest = zod.ElevenLabsStudioUpdateProjectContentRequest;
+export type V1StudioProjectsContentUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioUpdateProjectContentRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.pronunciationDictionaries.create`. */
-export type V1StudioProjectsPronunciationDictionariesCreateRequest = zod.ElevenLabsStudioCreatePronunciationDictionariesRequest;
+export type V1StudioProjectsPronunciationDictionariesCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioCreatePronunciationDictionariesRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.snapshots.stream`. */
-export type V1StudioProjectsSnapshotsStreamRequest = zod.ElevenLabsStudioStreamAudioRequest;
+export type V1StudioProjectsSnapshotsStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioStreamAudioRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.chapters.create`. */
-export type V1StudioProjectsChaptersCreateRequest = zod.ElevenLabsStudioCreateChapterRequest;
+export type V1StudioProjectsChaptersCreateRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioCreateChapterRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.chapters.update`. */
-export type V1StudioProjectsChaptersUpdateRequest = zod.ElevenLabsStudioUpdateChapterRequest;
+export type V1StudioProjectsChaptersUpdateRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioUpdateChapterRequestSchema>["input"];
 
 /** The request of `POST v1.studio.projects.chapters.snapshots.stream`. */
-export type V1StudioProjectsChaptersSnapshotsStreamRequest = zod.ElevenLabsStudioStreamAudioRequest;
+export type V1StudioProjectsChaptersSnapshotsStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsStudioStreamAudioRequestSchema>["input"];
 
 /** The request of `POST v1.textToDialogue.stream`. */
-export type V1TextToDialogueStreamRequest = zod.ElevenLabsTextToDialogueRequest;
+export type V1TextToDialogueStreamRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToDialogueRequestSchema>["input"];
 
 /** The request of `GET v1.history.list`. */
-export type V1HistoryListRequest = zod.ElevenLabsHistoryListRequest;
+export type V1HistoryListRequest = zod.SchemaTypes<typeof zod.ElevenLabsHistoryListRequestSchema>["input"];
 
 /** The request of `POST v1.history.download`. */
-export type V1HistoryDownloadRequest = zod.ElevenLabsHistoryDownloadRequest;
+export type V1HistoryDownloadRequest = zod.SchemaTypes<typeof zod.ElevenLabsHistoryDownloadRequestSchema>["input"];
 
 /** The request of `POST v1.textToDialogue.withTimestamps`. */
-export type V1TextToDialogueWithTimestampsRequest = zod.ElevenLabsTextToDialogueRequest;
+export type V1TextToDialogueWithTimestampsRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToDialogueRequestSchema>["input"];
 
 /** The request of `POST v1.textToDialogue.stream.withTimestamps`. */
-export type V1TextToDialogueStreamWithTimestampsRequest = zod.ElevenLabsTextToDialogueRequest;
+export type V1TextToDialogueStreamWithTimestampsRequest = zod.SchemaTypes<typeof zod.ElevenLabsTextToDialogueRequestSchema>["input"];
 
 /** The request of `POST v1.voices.pvc.edit`. */
-export type V1VoicesPvcEditRequest = zod.ElevenLabsEditPvcVoiceRequest;
+export type V1VoicesPvcEditRequest = zod.SchemaTypes<typeof zod.ElevenLabsEditPvcVoiceRequestSchema>["input"];
 
 /** The request of `POST v1.voices.pvc.samples.add`. */
-export type V1VoicesPvcSamplesAddRequest = zod.ElevenLabsAddPvcSamplesRequest;
+export type V1VoicesPvcSamplesAddRequest = zod.SchemaTypes<typeof zod.ElevenLabsAddPvcSamplesRequestSchema>["input"];
 
 /** The request of `GET v1.voices.pvc.samples.audio`. */
-export type V1VoicesPvcSamplesAudioRequest = zod.ElevenLabsGetPvcSampleAudioRequest;
+export type V1VoicesPvcSamplesAudioRequest = zod.SchemaTypes<typeof zod.ElevenLabsGetPvcSampleAudioRequestSchema>["input"];
 
 /** The object `createElevenLabs` returns: every endpoint at its path. */
 export type ElevenLabsProvider = {
@@ -1408,7 +1632,7 @@ export type ElevenLabsProvider = {
       list: {
         (request?: V1PronunciationDictionariesListRequest, signal?: AbortSignal): Promise<ElevenLabsListPronunciationDictionariesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesListRequest>;
+        readonly schema: typeof zod.ElevenLabsListPronunciationDictionariesRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/add-from-file`
@@ -1417,7 +1641,7 @@ export type ElevenLabsProvider = {
       addFromFile: {
         (request: V1PronunciationDictionariesAddFromFileRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesAddFromFileRequest>;
+        readonly schema: typeof zod.ElevenLabsAddPronunciationDictionaryFromFileRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/add-from-rules`
@@ -1426,7 +1650,7 @@ export type ElevenLabsProvider = {
       addFromRules: {
         (request: V1PronunciationDictionariesAddFromRulesRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesAddFromRulesRequest>;
+        readonly schema: typeof zod.ElevenLabsAddPronunciationDictionaryFromRulesRequestSchema;
       };
       /**
        * `GET https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}`
@@ -1435,7 +1659,7 @@ export type ElevenLabsProvider = {
       get: {
         (id: string, request?: V1PronunciationDictionariesGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetPronunciationDictionaryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesGetRequest>;
+        readonly schema: typeof zod.ElevenLabsGetPronunciationDictionaryRequestSchema;
       };
       /**
        * `PATCH https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}`
@@ -1444,7 +1668,7 @@ export type ElevenLabsProvider = {
       update: {
         (id: string, request?: V1PronunciationDictionariesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryMetadata>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesUpdateRequest>;
+        readonly schema: typeof zod.ElevenLabsUpdatePronunciationDictionaryRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/add-rules`
@@ -1453,7 +1677,7 @@ export type ElevenLabsProvider = {
       addRules: {
         (id: string, request: V1PronunciationDictionariesAddRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesAddRulesRequest>;
+        readonly schema: typeof zod.ElevenLabsAddPronunciationDictionaryRulesRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/remove-rules`
@@ -1462,7 +1686,7 @@ export type ElevenLabsProvider = {
       removeRules: {
         (id: string, request: V1PronunciationDictionariesRemoveRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesRemoveRulesRequest>;
+        readonly schema: typeof zod.ElevenLabsRemovePronunciationDictionaryRulesRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/set-rules`
@@ -1471,7 +1695,7 @@ export type ElevenLabsProvider = {
       setRules: {
         (id: string, request: V1PronunciationDictionariesSetRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesSetRulesRequest>;
+        readonly schema: typeof zod.ElevenLabsSetPronunciationDictionaryRulesRequestSchema;
       };
       /**
        * `GET https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/{versionId}/download`
@@ -1480,7 +1704,7 @@ export type ElevenLabsProvider = {
       download: {
         (id: string, versionId: string, request?: V1PronunciationDictionariesDownloadRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1PronunciationDictionariesDownloadRequest>;
+        readonly schema: typeof zod.ElevenLabsDownloadPronunciationDictionaryRequestSchema;
       };
     };
     /**
@@ -1498,7 +1722,7 @@ export type ElevenLabsProvider = {
       characterStats: {
         (request: V1UsageCharacterStatsRequest, signal?: AbortSignal): Promise<ElevenLabsUsageCharacterStatsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1UsageCharacterStatsRequest>;
+        readonly schema: typeof zod.ElevenLabsUsageCharacterStatsRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1510,7 +1734,7 @@ export type ElevenLabsProvider = {
     voices: {
       (voiceId: string, request?: V1VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1VoicesRequest>;
+      readonly schema: typeof zod.ElevenLabsGetVoiceRequestSchema;
     } & {
       /**
        * `GET https://api.elevenlabs.io/v1/voices`
@@ -1519,7 +1743,7 @@ export type ElevenLabsProvider = {
       list: {
         (request?: V1VoicesListRequest, signal?: AbortSignal): Promise<ElevenLabsListV1VoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VoicesListRequest>;
+        readonly schema: typeof zod.ElevenLabsListV1VoicesRequestSchema;
       };
       /**
        * `DELETE https://api.elevenlabs.io/v1/voices/{voiceId}`
@@ -1535,7 +1759,7 @@ export type ElevenLabsProvider = {
       add: {
         (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VoicesAddRequest>;
+        readonly schema: typeof zod.ElevenLabsAddVoiceRequestSchema;
       } & {
         /**
          * `POST https://api.elevenlabs.io/v1/voices/add/{publicUserId}/{voiceId}`
@@ -1544,7 +1768,7 @@ export type ElevenLabsProvider = {
         share: {
           (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<ElevenLabsAddSharedVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesAddShareRequest>;
+          readonly schema: typeof zod.ElevenLabsAddSharedVoiceRequestSchema;
         };
       };
       /**
@@ -1554,7 +1778,7 @@ export type ElevenLabsProvider = {
       edit: {
         (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VoicesEditRequest>;
+        readonly schema: typeof zod.ElevenLabsEditVoiceRequestSchema;
       };
       /**
        * `GET https://api.elevenlabs.io/v1/voices/{voiceId}/settings`
@@ -1577,7 +1801,7 @@ export type ElevenLabsProvider = {
         edit: {
           (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceSettingsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesSettingsEditRequest>;
+          readonly schema: typeof zod.ElevenLabsEditVoiceSettingsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1605,7 +1829,7 @@ export type ElevenLabsProvider = {
       pvc: {
         (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePvcVoiceResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VoicesPvcRequest>;
+        readonly schema: typeof zod.ElevenLabsCreatePvcVoiceRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -1616,7 +1840,7 @@ export type ElevenLabsProvider = {
         edit: {
           (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditPvcVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesPvcEditRequest>;
+          readonly schema: typeof zod.ElevenLabsEditPvcVoiceRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/captcha`
@@ -1625,7 +1849,7 @@ export type ElevenLabsProvider = {
         captcha: {
           (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceCaptchaResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesPvcCaptchaRequest>;
+          readonly schema: typeof zod.ElevenLabsPvcVoiceCaptchaRequestSchema;
         } & {
           /**
            * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/captcha`
@@ -1642,7 +1866,7 @@ export type ElevenLabsProvider = {
         samples: {
           (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePvcVoiceSampleResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesPvcSamplesRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdatePvcVoiceSampleRequestSchema;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples`
@@ -1651,7 +1875,7 @@ export type ElevenLabsProvider = {
           add: {
             (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddPvcSamplesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcSamplesAddRequest>;
+            readonly schema: typeof zod.ElevenLabsAddPvcSamplesRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/audio`
@@ -1660,7 +1884,7 @@ export type ElevenLabsProvider = {
           audio: {
             (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<ElevenLabsVoiceSamplePreviewResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcSamplesAudioRequest>;
+            readonly schema: typeof zod.ElevenLabsGetPvcSampleAudioRequestSchema;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}`
@@ -1706,7 +1930,7 @@ export type ElevenLabsProvider = {
         train: {
           (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<ElevenLabsPvcTrainResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesPvcTrainRequest>;
+          readonly schema: typeof zod.ElevenLabsPvcTrainRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/verification`
@@ -1715,7 +1939,7 @@ export type ElevenLabsProvider = {
         verification: {
           (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<ElevenLabsPvcManualVerificationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesPvcVerificationRequest>;
+          readonly schema: typeof zod.ElevenLabsPvcManualVerificationRequestSchema;
         };
       };
     };
@@ -1726,7 +1950,7 @@ export type ElevenLabsProvider = {
     sharedVoices: {
       (request?: V1SharedVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SharedVoicesRequest>;
+      readonly schema: typeof zod.ElevenLabsSharedVoicesRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -1737,7 +1961,7 @@ export type ElevenLabsProvider = {
     similarVoices: {
       (request?: V1SimilarVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SimilarVoicesRequest>;
+      readonly schema: typeof zod.ElevenLabsSimilarVoicesRequestSchema;
     };
     /**
      * `POST https://api.elevenlabs.io/v1/sound-generation`
@@ -1746,7 +1970,7 @@ export type ElevenLabsProvider = {
     soundGeneration: {
       (request: V1SoundGenerationRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SoundGenerationRequest>;
+      readonly schema: typeof zod.ElevenLabsSoundGenerationRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -1757,7 +1981,7 @@ export type ElevenLabsProvider = {
     audioIsolation: {
       (request: V1AudioIsolationRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1AudioIsolationRequest>;
+      readonly schema: typeof zod.ElevenLabsAudioIsolationRequestSchema;
     } & {
       /**
        * `POST https://api.elevenlabs.io/v1/audio-isolation/stream`
@@ -1766,7 +1990,7 @@ export type ElevenLabsProvider = {
       stream: {
         (request: V1AudioIsolationStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1AudioIsolationStreamRequest>;
+        readonly schema: typeof zod.ElevenLabsAudioIsolationStreamRequestSchema;
       };
       history: {
         /**
@@ -1776,7 +2000,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationHistoryListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1AudioIsolationHistoryListRequest>;
+          readonly schema: typeof zod.ElevenLabsAudioIsolationHistoryListRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1796,7 +2020,7 @@ export type ElevenLabsProvider = {
     audioNative: {
       (request: V1AudioNativeRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeCreateProjectResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1AudioNativeRequest>;
+      readonly schema: typeof zod.ElevenLabsAudioNativeCreateProjectRequestSchema;
     } & {
       content: {
         /**
@@ -1806,7 +2030,7 @@ export type ElevenLabsProvider = {
         fromUrl: {
           (request: V1AudioNativeContentFromUrlRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1AudioNativeContentFromUrlRequest>;
+          readonly schema: typeof zod.ElevenLabsAudioNativeUpdateContentFromUrlRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/audio-native/{projectId}/content`
@@ -1815,7 +2039,7 @@ export type ElevenLabsProvider = {
         update: {
           (projectId: string, request?: V1AudioNativeContentUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1AudioNativeContentUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsAudioNativeUpdateProjectContentRequestSchema;
         };
       };
       /**
@@ -1833,7 +2057,7 @@ export type ElevenLabsProvider = {
     forcedAlignment: {
       (request: V1ForcedAlignmentRequest, signal?: AbortSignal): Promise<ElevenLabsForcedAlignmentResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1ForcedAlignmentRequest>;
+      readonly schema: typeof zod.ElevenLabsForcedAlignmentRequestSchema;
     };
     /**
      * `POST https://api.elevenlabs.io/v1/speech-to-text`
@@ -1842,7 +2066,7 @@ export type ElevenLabsProvider = {
     speechToText: {
       (request: V1SpeechToTextRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechToTextResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SpeechToTextRequest>;
+      readonly schema: typeof zod.ElevenLabsSpeechToTextRequestSchema;
     } & {
       transcripts: {
         /**
@@ -1868,7 +2092,7 @@ export type ElevenLabsProvider = {
     music: {
       (request?: V1MusicRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1MusicRequest>;
+      readonly schema: typeof zod.ElevenLabsComposeMusicRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -1879,7 +2103,7 @@ export type ElevenLabsProvider = {
       detailed: {
         (request?: V1MusicDetailedRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MusicDetailedRequest>;
+        readonly schema: typeof zod.ElevenLabsComposeMusicDetailedRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1890,7 +2114,7 @@ export type ElevenLabsProvider = {
       plan: {
         (request: V1MusicPlanRequest, signal?: AbortSignal): Promise<ElevenLabsMusicPlanResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MusicPlanRequest>;
+        readonly schema: typeof zod.ElevenLabsMusicPlanRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1901,7 +2125,7 @@ export type ElevenLabsProvider = {
       stream: {
         (request?: V1MusicStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MusicStreamRequest>;
+        readonly schema: typeof zod.ElevenLabsComposeMusicStreamRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1912,7 +2136,7 @@ export type ElevenLabsProvider = {
       stemSeparation: {
         (request: V1MusicStemSeparationRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MusicStemSeparationRequest>;
+        readonly schema: typeof zod.ElevenLabsMusicStemSeparationRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/music/upload`
@@ -1921,7 +2145,7 @@ export type ElevenLabsProvider = {
       upload: {
         (request: V1MusicUploadRequest, signal?: AbortSignal): Promise<ElevenLabsMusicUploadResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MusicUploadRequest>;
+        readonly schema: typeof zod.ElevenLabsMusicUploadRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/music/video-to-music`
@@ -1930,7 +2154,7 @@ export type ElevenLabsProvider = {
       videoToMusic: {
         (request: V1MusicVideoToMusicRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MusicVideoToMusicRequest>;
+        readonly schema: typeof zod.ElevenLabsVideoToMusicRequestSchema;
       };
     };
     speechEngine: {
@@ -1941,7 +2165,7 @@ export type ElevenLabsProvider = {
       list: {
         (request?: V1SpeechEngineListRequest, signal?: AbortSignal): Promise<ElevenLabsListSpeechEnginesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SpeechEngineListRequest>;
+        readonly schema: typeof zod.ElevenLabsListSpeechEnginesRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/speech-engine`
@@ -1950,7 +2174,7 @@ export type ElevenLabsProvider = {
       create: {
         (request: V1SpeechEngineCreateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SpeechEngineCreateRequest>;
+        readonly schema: typeof zod.ElevenLabsCreateSpeechEngineRequestSchema;
       };
       /**
        * `GET https://api.elevenlabs.io/v1/speech-engine/{speechEngineId}`
@@ -1966,7 +2190,7 @@ export type ElevenLabsProvider = {
       update: {
         (speechEngineId: string, request?: V1SpeechEngineUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SpeechEngineUpdateRequest>;
+        readonly schema: typeof zod.ElevenLabsUpdateSpeechEngineRequestSchema;
       };
       /**
        * `DELETE https://api.elevenlabs.io/v1/speech-engine/{speechEngineId}`
@@ -1985,7 +2209,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ProductionsOrdersListRequest, signal?: AbortSignal): Promise<ElevenLabsListOrdersResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ProductionsOrdersListRequest>;
+          readonly schema: typeof zod.ElevenLabsListOrdersRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/productions/orders`
@@ -1994,7 +2218,7 @@ export type ElevenLabsProvider = {
         create: {
           (request?: V1ProductionsOrdersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateOrderResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ProductionsOrdersCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateOrderRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/productions/orders/{orderId}`
@@ -2010,7 +2234,7 @@ export type ElevenLabsProvider = {
         update: {
           (orderId: string, request: V1ProductionsOrdersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateOrderResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ProductionsOrdersUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateOrderRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/productions/orders/{orderId}/submit`
@@ -2034,7 +2258,7 @@ export type ElevenLabsProvider = {
           upsert: {
             (orderId: string, request: V1ProductionsOrdersItemsUpsertRequest, signal?: AbortSignal): Promise<ElevenLabsUpsertOrderItemResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ProductionsOrdersItemsUpsertRequest>;
+            readonly schema: typeof zod.ElevenLabsUpsertOrderItemRequestSchema;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/productions/orders/{orderId}/items/{itemId}`
@@ -2052,7 +2276,7 @@ export type ElevenLabsProvider = {
           register: {
             (orderId: string, request: V1ProductionsOrdersMediaRegisterRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterOrderMediaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ProductionsOrdersMediaRegisterRequest>;
+            readonly schema: typeof zod.ElevenLabsRegisterOrderMediaRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/productions/orders/{orderId}/media/{mediaId}`
@@ -2078,7 +2302,7 @@ export type ElevenLabsProvider = {
     textToSpeech: {
       (voiceId: string, request: V1TextToSpeechRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1TextToSpeechRequest>;
+      readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -2089,7 +2313,7 @@ export type ElevenLabsProvider = {
       stream: {
         (voiceId: string, request: V1TextToSpeechStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToSpeechStreamRequest>;
+        readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -2100,7 +2324,7 @@ export type ElevenLabsProvider = {
         withTimestamps: {
           (voiceId: string, request: V1TextToSpeechStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToSpeechStreamWithTimestampsRequest>;
+          readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2112,7 +2336,7 @@ export type ElevenLabsProvider = {
       withTimestamps: {
         (voiceId: string, request: V1TextToSpeechWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToSpeechWithTimestampsRequest>;
+        readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2124,7 +2348,7 @@ export type ElevenLabsProvider = {
     textToDialogue: {
       (request: V1TextToDialogueRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1TextToDialogueRequest>;
+      readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
     } & {
       /**
        * `POST https://api.elevenlabs.io/v1/text-to-dialogue/stream`
@@ -2133,7 +2357,7 @@ export type ElevenLabsProvider = {
       stream: {
         (request: V1TextToDialogueStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToDialogueStreamRequest>;
+        readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
       } & {
         /**
          * `POST https://api.elevenlabs.io/v1/text-to-dialogue/stream/with-timestamps`
@@ -2142,7 +2366,7 @@ export type ElevenLabsProvider = {
         withTimestamps: {
           (request: V1TextToDialogueStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToDialogueStreamWithTimestampsRequest>;
+          readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
         };
       };
       /**
@@ -2152,7 +2376,7 @@ export type ElevenLabsProvider = {
       withTimestamps: {
         (request: V1TextToDialogueWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToDialogueWithTimestampsRequest>;
+        readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
       };
     };
     /**
@@ -2162,7 +2386,7 @@ export type ElevenLabsProvider = {
     textToVoice: {
       (request: V1TextToVoiceRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1TextToVoiceRequest>;
+      readonly schema: typeof zod.ElevenLabsCreateVoiceFromPreviewRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {
@@ -2173,7 +2397,7 @@ export type ElevenLabsProvider = {
       design: {
         (request: V1TextToVoiceDesignRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToVoiceDesignRequest>;
+        readonly schema: typeof zod.ElevenLabsVoiceDesignRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2184,7 +2408,7 @@ export type ElevenLabsProvider = {
       remix: {
         (voiceId: string, request: V1TextToVoiceRemixRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToVoiceRemixRequest>;
+        readonly schema: typeof zod.ElevenLabsVoiceRemixRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2204,7 +2428,7 @@ export type ElevenLabsProvider = {
       list: {
         (request?: V1DubbingListRequest, signal?: AbortSignal): Promise<ElevenLabsListDubbingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1DubbingListRequest>;
+        readonly schema: typeof zod.ElevenLabsListDubbingRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2215,7 +2439,7 @@ export type ElevenLabsProvider = {
       create: {
         (request?: V1DubbingCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateDubbingResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1DubbingCreateRequest>;
+        readonly schema: typeof zod.ElevenLabsCreateDubbingRequestSchema;
       };
       /**
        * `GET https://api.elevenlabs.io/v1/dubbing/{dubbingId}`
@@ -2268,7 +2492,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1StudioPodcastsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioCreatePodcastResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1StudioPodcastsCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsStudioCreatePodcastRequestSchema;
         };
       };
       projects: {
@@ -2286,7 +2510,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1StudioProjectsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioAddProjectResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1StudioProjectsCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsStudioCreateProjectRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/studio/projects/{projectId}`
@@ -2295,7 +2519,7 @@ export type ElevenLabsProvider = {
         get: {
           (projectId: string, request?: V1StudioProjectsGetRequest, signal?: AbortSignal): Promise<ElevenLabsStudioProjectExtended>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1StudioProjectsGetRequest>;
+          readonly schema: typeof zod.ElevenLabsStudioGetProjectRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}`
@@ -2304,7 +2528,7 @@ export type ElevenLabsProvider = {
         update: {
           (projectId: string, request: V1StudioProjectsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioEditProjectResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1StudioProjectsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsStudioUpdateProjectRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/studio/projects/{projectId}`
@@ -2328,7 +2552,7 @@ export type ElevenLabsProvider = {
           update: {
             (projectId: string, request?: V1StudioProjectsContentUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioEditProjectResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1StudioProjectsContentUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsStudioUpdateProjectContentRequestSchema;
           };
         };
         mutedTracks: {
@@ -2348,7 +2572,7 @@ export type ElevenLabsProvider = {
           create: {
             (projectId: string, request: V1StudioProjectsPronunciationDictionariesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioCreatePronunciationDictionariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1StudioProjectsPronunciationDictionariesCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsStudioCreatePronunciationDictionariesRequestSchema;
           };
         };
         snapshots: {
@@ -2373,7 +2597,7 @@ export type ElevenLabsProvider = {
           stream: {
             (projectId: string, snapshotId: string, request?: V1StudioProjectsSnapshotsStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1StudioProjectsSnapshotsStreamRequest>;
+            readonly schema: typeof zod.ElevenLabsStudioStreamAudioRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/snapshots/{snapshotId}/archive`
@@ -2398,7 +2622,7 @@ export type ElevenLabsProvider = {
           create: {
             (projectId: string, request: V1StudioProjectsChaptersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioAddChapterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1StudioProjectsChaptersCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsStudioCreateChapterRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}`
@@ -2414,7 +2638,7 @@ export type ElevenLabsProvider = {
           update: {
             (projectId: string, chapterId: string, request?: V1StudioProjectsChaptersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsStudioEditChapterResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1StudioProjectsChaptersUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsStudioUpdateChapterRequestSchema;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}`
@@ -2452,7 +2676,7 @@ export type ElevenLabsProvider = {
             stream: {
               (projectId: string, chapterId: string, chapterSnapshotId: string, request?: V1StudioProjectsChaptersSnapshotsStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1StudioProjectsChaptersSnapshotsStreamRequest>;
+              readonly schema: typeof zod.ElevenLabsStudioStreamAudioRequestSchema;
             };
           };
         };
@@ -2465,7 +2689,7 @@ export type ElevenLabsProvider = {
     speechToSpeech: {
       (voiceId: string, request?: V1SpeechToSpeechRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1SpeechToSpeechRequest>;
+      readonly schema: typeof zod.ElevenLabsSpeechToSpeechRequestSchema;
     } & {
       /**
        * `POST https://api.elevenlabs.io/v1/speech-to-speech/{voiceId}/stream`
@@ -2474,7 +2698,7 @@ export type ElevenLabsProvider = {
       stream: {
         (voiceId: string, request?: V1SpeechToSpeechStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SpeechToSpeechStreamRequest>;
+        readonly schema: typeof zod.ElevenLabsSpeechToSpeechRequestSchema;
       };
     };
     /**
@@ -2507,7 +2731,7 @@ export type ElevenLabsProvider = {
       auditLogs: {
         (request?: V1WorkspaceAuditLogsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAuditLogsPageResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1WorkspaceAuditLogsRequest>;
+        readonly schema: typeof zod.ElevenLabsListWorkspaceAuditLogsRequestSchema;
       };
       groups: {
         /**
@@ -2524,7 +2748,7 @@ export type ElevenLabsProvider = {
         search: {
           (request: V1WorkspaceGroupsSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchWorkspaceGroupsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceGroupsSearchRequest>;
+          readonly schema: typeof zod.ElevenLabsSearchWorkspaceGroupsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2536,7 +2760,7 @@ export type ElevenLabsProvider = {
           add: {
             (groupId: string, request: V1WorkspaceGroupsMembersAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceGroupMemberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceGroupsMembersAddRequest>;
+            readonly schema: typeof zod.ElevenLabsAddWorkspaceGroupMemberRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/workspace/groups/{groupId}/members/remove`
@@ -2545,7 +2769,7 @@ export type ElevenLabsProvider = {
           remove: {
             (groupId: string, request: V1WorkspaceGroupsMembersRemoveRequest, signal?: AbortSignal): Promise<ElevenLabsRemoveWorkspaceGroupMemberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceGroupsMembersRemoveRequest>;
+            readonly schema: typeof zod.ElevenLabsRemoveWorkspaceGroupMemberRequestSchema;
           };
         };
       };
@@ -2557,7 +2781,7 @@ export type ElevenLabsProvider = {
         update: {
           (request: V1WorkspaceMembersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceMemberResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceMembersUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateWorkspaceMemberRequestSchema;
         };
       };
       invites: {
@@ -2568,7 +2792,7 @@ export type ElevenLabsProvider = {
         add: {
           (request: V1WorkspaceInvitesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceInvitesAddRequest>;
+          readonly schema: typeof zod.ElevenLabsAddWorkspaceInviteRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/workspace/invites/add-bulk`
@@ -2577,7 +2801,7 @@ export type ElevenLabsProvider = {
         addBulk: {
           (request: V1WorkspaceInvitesAddBulkRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceInvitesAddBulkRequest>;
+          readonly schema: typeof zod.ElevenLabsAddWorkspaceInvitesBulkRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/workspace/invites`
@@ -2586,7 +2810,7 @@ export type ElevenLabsProvider = {
         delete: {
           (request: V1WorkspaceInvitesDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceInviteResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceInvitesDeleteRequest>;
+          readonly schema: typeof zod.ElevenLabsDeleteWorkspaceInviteRequestSchema;
         };
       };
       resources: {
@@ -2597,7 +2821,7 @@ export type ElevenLabsProvider = {
         get: {
           (resourceId: string, request: V1WorkspaceResourcesGetRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceResourceMetadataResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceResourcesGetRequest>;
+          readonly schema: typeof zod.ElevenLabsGetWorkspaceResourceRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/workspace/resources/{resourceId}/share`
@@ -2606,7 +2830,7 @@ export type ElevenLabsProvider = {
         share: {
           (resourceId: string, request: V1WorkspaceResourcesShareRequest, signal?: AbortSignal): Promise<ElevenLabsShareWorkspaceResourceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceResourcesShareRequest>;
+          readonly schema: typeof zod.ElevenLabsShareWorkspaceResourceRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/workspace/resources/{resourceId}/unshare`
@@ -2615,7 +2839,7 @@ export type ElevenLabsProvider = {
         unshare: {
           (resourceId: string, request: V1WorkspaceResourcesUnshareRequest, signal?: AbortSignal): Promise<ElevenLabsUnshareWorkspaceResourceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceResourcesUnshareRequest>;
+          readonly schema: typeof zod.ElevenLabsUnshareWorkspaceResourceRequestSchema;
         };
       };
       webhooks: {
@@ -2626,7 +2850,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1WorkspaceWebhooksListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceWebhooksResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceWebhooksListRequest>;
+          readonly schema: typeof zod.ElevenLabsListWorkspaceWebhooksRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2637,7 +2861,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1WorkspaceWebhooksCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceWebhookResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceWebhooksCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateWorkspaceWebhookRequestSchema;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/workspace/webhooks/{webhookId}`
@@ -2646,7 +2870,7 @@ export type ElevenLabsProvider = {
         update: {
           (webhookId: string, request: V1WorkspaceWebhooksUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceWebhookResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceWebhooksUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateWorkspaceWebhookRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/workspace/webhooks/{webhookId}`
@@ -2671,7 +2895,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1WorkspaceAuthConnectionsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceAuthConnectionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceAuthConnectionsCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateWorkspaceAuthConnectionRequestSchema;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/workspace/auth-connections/{authConnectionId}`
@@ -2680,7 +2904,7 @@ export type ElevenLabsProvider = {
         update: {
           (authConnectionId: string, request: V1WorkspaceAuthConnectionsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceAuthConnectionResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceAuthConnectionsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateWorkspaceAuthConnectionRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/workspace/auth-connections/{authConnectionId}`
@@ -2698,7 +2922,7 @@ export type ElevenLabsProvider = {
         requests: {
           (request?: V1WorkspaceAnalyticsRequestsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsRequestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceAnalyticsRequestsRequest>;
+          readonly schema: typeof zod.ElevenLabsWorkspaceAnalyticsRequestsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2710,7 +2934,7 @@ export type ElevenLabsProvider = {
           usageByProductOverTime: {
             (request: V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsQueryResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest>;
+            readonly schema: typeof zod.ElevenLabsWorkspaceAnalyticsUsageByProductOverTimeRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2726,7 +2950,7 @@ export type ElevenLabsProvider = {
         disable: {
           (request: V1WorkspacesApiKeysDisableRequest, signal?: AbortSignal): Promise<ElevenLabsDisableWorkspaceApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspacesApiKeysDisableRequest>;
+          readonly schema: typeof zod.ElevenLabsDisableWorkspaceApiKeyRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/workspaces/api-keys/third-party-disabling`
@@ -2735,7 +2959,7 @@ export type ElevenLabsProvider = {
         thirdPartyDisabling: {
           (request?: V1WorkspacesApiKeysThirdPartyDisablingRequest, signal?: AbortSignal): Promise<ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspacesApiKeysThirdPartyDisablingRequest>;
+          readonly schema: typeof zod.ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingRequestSchema;
         };
       };
     };
@@ -2762,7 +2986,7 @@ export type ElevenLabsProvider = {
         create: {
           (serviceAccountUserId: string, request: V1ServiceAccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateServiceAccountApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ServiceAccountsApiKeysCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateServiceAccountApiKeyRequestSchema;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/service-accounts/{serviceAccountUserId}/api-keys/{apiKeyId}`
@@ -2771,7 +2995,7 @@ export type ElevenLabsProvider = {
         update: {
           (serviceAccountUserId: string, apiKeyId: string, request?: V1ServiceAccountsApiKeysUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateServiceAccountApiKeyResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ServiceAccountsApiKeysUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateServiceAccountApiKeyRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/service-accounts/{serviceAccountUserId}/api-keys/{apiKeyId}`
@@ -2791,7 +3015,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiAgentsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateAgentRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2802,7 +3026,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiAgentsListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsListRequest>;
+          readonly schema: typeof zod.ElevenLabsListAgentsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2813,7 +3037,7 @@ export type ElevenLabsProvider = {
         get: {
           (agentId: string, request?: V1ConvaiAgentsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsGetRequest>;
+          readonly schema: typeof zod.ElevenLabsGetAgentRequestSchema;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/agents/{agentId}`
@@ -2822,7 +3046,7 @@ export type ElevenLabsProvider = {
         update: {
           (agentId: string, request?: V1ConvaiAgentsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateAgentRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -2840,7 +3064,7 @@ export type ElevenLabsProvider = {
         widget: {
           (agentId: string, request?: V1ConvaiAgentsWidgetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentWidgetResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsWidgetRequest>;
+          readonly schema: typeof zod.ElevenLabsGetAgentWidgetRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/link`
@@ -2856,7 +3080,7 @@ export type ElevenLabsProvider = {
         branches: {
           (agentId: string, request?: V1ConvaiAgentsBranchesRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentBranchesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsBranchesRequest>;
+          readonly schema: typeof zod.ElevenLabsListAgentBranchesRequestSchema;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches`
@@ -2865,7 +3089,7 @@ export type ElevenLabsProvider = {
           create: {
             (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentBranchResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsBranchesCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateAgentBranchRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}`
@@ -2881,7 +3105,7 @@ export type ElevenLabsProvider = {
           update: {
             (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsBranchesUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateAgentBranchRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}/rebase`
@@ -2904,7 +3128,7 @@ export type ElevenLabsProvider = {
           merge: {
             (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergeRequest>;
+            readonly schema: typeof zod.ElevenLabsMergeAgentBranchRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{sourceBranchId}/merge-preview`
@@ -2913,7 +3137,7 @@ export type ElevenLabsProvider = {
           mergePreview: {
             (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergePreviewRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchPreviewResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergePreviewRequest>;
+            readonly schema: typeof zod.ElevenLabsPreviewAgentBranchMergeRequestSchema;
           };
         };
         /**
@@ -2923,7 +3147,7 @@ export type ElevenLabsProvider = {
         summaries: {
           (request: V1ConvaiAgentsSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentSummariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsSummariesRequest>;
+          readonly schema: typeof zod.ElevenLabsGetAgentSummariesRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/duplicate`
@@ -2932,7 +3156,7 @@ export type ElevenLabsProvider = {
         duplicate: {
           (agentId: string, request?: V1ConvaiAgentsDuplicateRequest, signal?: AbortSignal): Promise<ElevenLabsDuplicateAgentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsDuplicateRequest>;
+          readonly schema: typeof zod.ElevenLabsDuplicateAgentRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/avatar`
@@ -2941,7 +3165,7 @@ export type ElevenLabsProvider = {
         avatar: {
           (agentId: string, request: V1ConvaiAgentsAvatarRequest, signal?: AbortSignal): Promise<ElevenLabsPostAgentAvatarResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsAvatarRequest>;
+          readonly schema: typeof zod.ElevenLabsPostAgentAvatarRequestSchema;
         };
         versions: {
           /**
@@ -2959,7 +3183,7 @@ export type ElevenLabsProvider = {
         simulateConversation: {
           (agentId: string, request: V1ConvaiAgentsSimulateConversationRequest, signal?: AbortSignal): Promise<ElevenLabsSimulatedConversationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsSimulateConversationRequest>;
+          readonly schema: typeof zod.ElevenLabsSimulateConversationRequestSchema;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/simulate-conversation/stream`
@@ -2968,7 +3192,7 @@ export type ElevenLabsProvider = {
           stream: {
             (agentId: string, request: V1ConvaiAgentsSimulateConversationStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsSimulateConversationStreamRequest>;
+            readonly schema: typeof zod.ElevenLabsSimulateConversationRequestSchema;
           };
         };
         /**
@@ -2978,7 +3202,7 @@ export type ElevenLabsProvider = {
         topics: {
           (agentId: string, request?: V1ConvaiAgentsTopicsRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTopicsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsTopicsRequest>;
+          readonly schema: typeof zod.ElevenLabsGetAgentTopicsRequestSchema;
         };
         drafts: {
           /**
@@ -2988,7 +3212,7 @@ export type ElevenLabsProvider = {
           create: {
             (agentId: string, request: V1ConvaiAgentsDraftsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsDraftsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateAgentDraftRequestSchema;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/convai/agents/{agentId}/drafts`
@@ -2997,7 +3221,7 @@ export type ElevenLabsProvider = {
           delete: {
             (agentId: string, request: V1ConvaiAgentsDraftsDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsDraftsDeleteRequest>;
+            readonly schema: typeof zod.ElevenLabsDeleteAgentDraftRequestSchema;
           };
         };
         /**
@@ -3007,7 +3231,7 @@ export type ElevenLabsProvider = {
         deployments: {
           (agentId: string, request: V1ConvaiAgentsDeploymentsRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDeploymentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsDeploymentsRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateAgentDeploymentRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/run-tests`
@@ -3016,7 +3240,7 @@ export type ElevenLabsProvider = {
         runTests: {
           (agentId: string, request: V1ConvaiAgentsRunTestsRequest, signal?: AbortSignal): Promise<ElevenLabsRunAgentTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentsRunTestsRequest>;
+          readonly schema: typeof zod.ElevenLabsRunAgentTestsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3039,7 +3263,7 @@ export type ElevenLabsProvider = {
           calculate: {
             (agentId: string, request?: V1ConvaiAgentLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateAgentLlmUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentLlmUsageCalculateRequest>;
+            readonly schema: typeof zod.ElevenLabsCalculateAgentLlmUsageRequestSchema;
           };
         };
       };
@@ -3051,7 +3275,7 @@ export type ElevenLabsProvider = {
         liveCount: {
           (request?: V1ConvaiAnalyticsLiveCountRequest, signal?: AbortSignal): Promise<ElevenLabsLiveConversationCountResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAnalyticsLiveCountRequest>;
+          readonly schema: typeof zod.ElevenLabsGetLiveConversationCountRequestSchema;
         };
       };
       users: {
@@ -3062,7 +3286,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiUsersListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationUsersResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiUsersListRequest>;
+          readonly schema: typeof zod.ElevenLabsListConversationUsersRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3075,7 +3299,7 @@ export type ElevenLabsProvider = {
         calculate: {
           (request: V1ConvaiLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateLlmUsageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiLlmUsageCalculateRequest>;
+          readonly schema: typeof zod.ElevenLabsCalculateLlmUsageRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3097,7 +3321,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiAgentTestingCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentTestingCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateAgentTestRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3108,7 +3332,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiAgentTestingListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentTestingListRequest>;
+          readonly schema: typeof zod.ElevenLabsListAgentTestsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3126,7 +3350,7 @@ export type ElevenLabsProvider = {
         update: {
           (testId: string, request: V1ConvaiAgentTestingUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentTestingUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateAgentTestRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3144,7 +3368,7 @@ export type ElevenLabsProvider = {
         summaries: {
           (request: V1ConvaiAgentTestingSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTestSummariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentTestingSummariesRequest>;
+          readonly schema: typeof zod.ElevenLabsGetAgentTestSummariesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3155,7 +3379,7 @@ export type ElevenLabsProvider = {
         bulkMove: {
           (request: V1ConvaiAgentTestingBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveAgentTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiAgentTestingBulkMoveRequest>;
+          readonly schema: typeof zod.ElevenLabsBulkMoveAgentTestsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3167,7 +3391,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiAgentTestingFoldersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateAgentTestFolderRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3185,7 +3409,7 @@ export type ElevenLabsProvider = {
           update: {
             (folderId: string, request: V1ConvaiAgentTestingFoldersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateAgentTestFolderRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -3196,7 +3420,7 @@ export type ElevenLabsProvider = {
           delete: {
             (folderId: string, request?: V1ConvaiAgentTestingFoldersDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentTestFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersDeleteRequest>;
+            readonly schema: typeof zod.ElevenLabsDeleteAgentTestFolderRequestSchema;
           };
         };
       };
@@ -3208,7 +3432,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiTestInvocationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListTestInvocationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiTestInvocationsListRequest>;
+          readonly schema: typeof zod.ElevenLabsListTestInvocationsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3226,7 +3450,7 @@ export type ElevenLabsProvider = {
         resubmit: {
           (testInvocationId: string, request: V1ConvaiTestInvocationsResubmitRequest, signal?: AbortSignal): Promise<ElevenLabsResubmitTestsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiTestInvocationsResubmitRequest>;
+          readonly schema: typeof zod.ElevenLabsResubmitTestsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3239,7 +3463,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiTagsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateConversationTagResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiTagsCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateConversationTagRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3250,7 +3474,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiTagsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationTagsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiTagsListRequest>;
+          readonly schema: typeof zod.ElevenLabsListConversationTagsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3268,7 +3492,7 @@ export type ElevenLabsProvider = {
         update: {
           (tagId: string, request?: V1ConvaiTagsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateConversationTagResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiTagsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateConversationTagRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3294,7 +3518,7 @@ export type ElevenLabsProvider = {
         update: {
           (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiSettingsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateConvaiSettingsRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/settings/dashboard`
@@ -3310,7 +3534,7 @@ export type ElevenLabsProvider = {
           update: {
             (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSettingsDashboardUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateConvaiDashboardSettingsRequestSchema;
           };
         };
       };
@@ -3322,7 +3546,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiSecretsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiSecretsCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateWorkspaceSecretRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3333,7 +3557,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiSecretsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceSecretsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiSecretsListRequest>;
+          readonly schema: typeof zod.ElevenLabsListWorkspaceSecretsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3351,7 +3575,7 @@ export type ElevenLabsProvider = {
         update: {
           (secretId: string, request: V1ConvaiSecretsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiSecretsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateWorkspaceSecretRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3369,7 +3593,7 @@ export type ElevenLabsProvider = {
         dependencies: {
           (secretId: string, resourceType: string, request?: V1ConvaiSecretsDependenciesRequest, signal?: AbortSignal): Promise<ElevenLabsGetSecretDependenciesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiSecretsDependenciesRequest>;
+          readonly schema: typeof zod.ElevenLabsGetSecretDependenciesRequestSchema;
         };
       };
       environmentVariables: {
@@ -3380,7 +3604,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiEnvironmentVariablesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateEnvironmentVariableResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateEnvironmentVariableRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3391,7 +3615,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiEnvironmentVariablesListRequest, signal?: AbortSignal): Promise<ElevenLabsListEnvironmentVariablesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesListRequest>;
+          readonly schema: typeof zod.ElevenLabsListEnvironmentVariablesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3409,7 +3633,7 @@ export type ElevenLabsProvider = {
         update: {
           (envVarId: string, request: V1ConvaiEnvironmentVariablesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateEnvironmentVariableResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateEnvironmentVariableRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3422,7 +3646,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiToolsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateToolResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiToolsCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateToolRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3433,7 +3657,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiToolsListRequest, signal?: AbortSignal): Promise<ElevenLabsListToolsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiToolsListRequest>;
+          readonly schema: typeof zod.ElevenLabsListToolsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3451,7 +3675,7 @@ export type ElevenLabsProvider = {
         update: {
           (toolId: string, request: V1ConvaiToolsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsToolResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiToolsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateToolRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3469,7 +3693,7 @@ export type ElevenLabsProvider = {
         dependentAgents: {
           (toolId: string, request?: V1ConvaiToolsDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolDependentAgentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiToolsDependentAgentsRequest>;
+          readonly schema: typeof zod.ElevenLabsGetToolDependentAgentsRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/tools/{toolId}/executions`
@@ -3478,7 +3702,7 @@ export type ElevenLabsProvider = {
         executions: {
           (toolId: string, request?: V1ConvaiToolsExecutionsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolExecutionsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiToolsExecutionsRequest>;
+          readonly schema: typeof zod.ElevenLabsGetToolExecutionsRequestSchema;
         };
       };
       mcpServers: {
@@ -3489,7 +3713,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiMcpServersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiMcpServersCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateMcpServerRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/mcp-servers`
@@ -3512,7 +3736,7 @@ export type ElevenLabsProvider = {
         update: {
           (mcpServerId: string, request?: V1ConvaiMcpServersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiMcpServersUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateMcpServerRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}`
@@ -3536,7 +3760,7 @@ export type ElevenLabsProvider = {
           create: {
             (mcpServerId: string, request: V1ConvaiMcpServersToolApprovalsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiMcpServersToolApprovalsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateMcpServerToolApprovalRequestSchema;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}/tool-approvals/{toolName}`
@@ -3554,7 +3778,7 @@ export type ElevenLabsProvider = {
           create: {
             (mcpServerId: string, request: V1ConvaiMcpServersToolConfigsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateMcpToolConfigOverrideRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}/tool-configs/{toolName}`
@@ -3570,7 +3794,7 @@ export type ElevenLabsProvider = {
           update: {
             (mcpServerId: string, toolName: string, request?: V1ConvaiMcpServersToolConfigsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateMcpToolConfigOverrideRequestSchema;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/convai/mcp-servers/{mcpServerId}/tool-configs/{toolName}`
@@ -3589,7 +3813,7 @@ export type ElevenLabsProvider = {
         url: {
           (request: V1ConvaiKnowledgeBaseUrlRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromUrlResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUrlRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromUrlRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3600,7 +3824,7 @@ export type ElevenLabsProvider = {
         text: {
           (request: V1ConvaiKnowledgeBaseTextRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromTextResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseTextRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromTextRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3611,7 +3835,7 @@ export type ElevenLabsProvider = {
         file: {
           (request?: V1ConvaiKnowledgeBaseFileRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromFileResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFileRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromFileRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/folder`
@@ -3620,7 +3844,7 @@ export type ElevenLabsProvider = {
         folder: {
           (request: V1ConvaiKnowledgeBaseFolderRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseFolderResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFolderRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseFolderRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/knowledge-base`
@@ -3629,7 +3853,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiKnowledgeBaseListRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseListRequest>;
+          readonly schema: typeof zod.ElevenLabsListKnowledgeBaseDocumentsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3640,7 +3864,7 @@ export type ElevenLabsProvider = {
         get: {
           (documentationId: string, request?: V1ConvaiKnowledgeBaseGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseGetRequest>;
+          readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseDocumentRequestSchema;
         };
         /**
          * `PATCH https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}`
@@ -3649,7 +3873,7 @@ export type ElevenLabsProvider = {
         update: {
           (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateKnowledgeBaseDocumentRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}`
@@ -3658,7 +3882,7 @@ export type ElevenLabsProvider = {
         delete: {
           (documentationId: string, request?: V1ConvaiKnowledgeBaseDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteKnowledgeBaseDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDeleteRequest>;
+          readonly schema: typeof zod.ElevenLabsDeleteKnowledgeBaseDocumentRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/summaries`
@@ -3667,7 +3891,7 @@ export type ElevenLabsProvider = {
         summaries: {
           (request: V1ConvaiKnowledgeBaseSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseSummariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSummariesRequest>;
+          readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseSummariesRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/search`
@@ -3676,7 +3900,7 @@ export type ElevenLabsProvider = {
         search: {
           (request: V1ConvaiKnowledgeBaseSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchKnowledgeBaseContentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSearchRequest>;
+          readonly schema: typeof zod.ElevenLabsSearchKnowledgeBaseContentRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/content`
@@ -3692,7 +3916,7 @@ export type ElevenLabsProvider = {
         chunks: {
           (documentationId: string, request: V1ConvaiKnowledgeBaseChunksRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentChunksResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksRequest>;
+          readonly schema: typeof zod.ElevenLabsListKnowledgeBaseDocumentChunksRequestSchema;
         } & {
           /**
            * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/chunk/{chunkId}`
@@ -3701,7 +3925,7 @@ export type ElevenLabsProvider = {
           get: {
             (documentationId: string, chunkId: string, request?: V1ConvaiKnowledgeBaseChunksGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentChunkResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksGetRequest>;
+            readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseDocumentChunkRequestSchema;
           };
         };
         /**
@@ -3711,7 +3935,7 @@ export type ElevenLabsProvider = {
         dependentAgents: {
           (documentationId: string, request?: V1ConvaiKnowledgeBaseDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDependentAgentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDependentAgentsRequest>;
+          readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseDependentAgentsRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/source-file-url`
@@ -3734,7 +3958,7 @@ export type ElevenLabsProvider = {
         updateFile: {
           (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateFileRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseFileDocumentResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateFileRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateKnowledgeBaseFileDocumentRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/rag-index`
@@ -3750,7 +3974,7 @@ export type ElevenLabsProvider = {
           batch: {
             (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseRagIndexesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexBatchRequest>;
+            readonly schema: typeof zod.ElevenLabsComputeKnowledgeBaseRagIndexesRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/rag-index`
@@ -3766,7 +3990,7 @@ export type ElevenLabsProvider = {
           compute: {
             (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexComputeRequest>;
+            readonly schema: typeof zod.ElevenLabsComputeKnowledgeBaseDocumentRagIndexRequestSchema;
           };
           /**
            * `DELETE https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/rag-index/{ragIndexId}`
@@ -3783,7 +4007,7 @@ export type ElevenLabsProvider = {
         bulkMove: {
           (request: V1ConvaiKnowledgeBaseBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveKnowledgeBaseDocumentsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseBulkMoveRequest>;
+          readonly schema: typeof zod.ElevenLabsBulkMoveKnowledgeBaseDocumentsRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentId}/move`
@@ -3792,7 +4016,7 @@ export type ElevenLabsProvider = {
         move: {
           (documentId: string, request?: V1ConvaiKnowledgeBaseMoveRequest, signal?: AbortSignal): Promise<ElevenLabsMoveKnowledgeBaseEntityResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiKnowledgeBaseMoveRequest>;
+          readonly schema: typeof zod.ElevenLabsMoveKnowledgeBaseEntityRequestSchema;
         };
       };
       conversations: {
@@ -3803,7 +4027,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiConversationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationsListRequest>;
+          readonly schema: typeof zod.ElevenLabsListConversationsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3814,7 +4038,7 @@ export type ElevenLabsProvider = {
         get: {
           (conversationId: string, request?: V1ConvaiConversationsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationsGetRequest>;
+          readonly schema: typeof zod.ElevenLabsGetConversationRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/convai/conversations/{conversationId}`
@@ -3838,7 +4062,7 @@ export type ElevenLabsProvider = {
           smartSearch: {
             (request: V1ConvaiConversationsMessagesSmartSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSmartSearchConversationMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsMessagesSmartSearchRequest>;
+            readonly schema: typeof zod.ElevenLabsSmartSearchConversationMessagesRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/conversations/messages/text-search`
@@ -3847,7 +4071,7 @@ export type ElevenLabsProvider = {
           textSearch: {
             (request: V1ConvaiConversationsMessagesTextSearchRequest, signal?: AbortSignal): Promise<ElevenLabsTextSearchConversationMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsMessagesTextSearchRequest>;
+            readonly schema: typeof zod.ElevenLabsTextSearchConversationMessagesRequestSchema;
           };
         };
         /**
@@ -3857,7 +4081,7 @@ export type ElevenLabsProvider = {
         feedback: {
           (conversationId: string, request?: V1ConvaiConversationsFeedbackRequest, signal?: AbortSignal): Promise<ElevenLabsConversationFeedbackResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationsFeedbackRequest>;
+          readonly schema: typeof zod.ElevenLabsConversationFeedbackRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/files`
@@ -3866,7 +4090,7 @@ export type ElevenLabsProvider = {
         files: {
           (conversationId: string, request: V1ConvaiConversationsFilesRequest, signal?: AbortSignal): Promise<ElevenLabsUploadConversationFileResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationsFilesRequest>;
+          readonly schema: typeof zod.ElevenLabsUploadConversationFileRequestSchema;
         } & {
           /**
            * `DELETE https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/files/{fileId}`
@@ -3883,7 +4107,7 @@ export type ElevenLabsProvider = {
         sipMessages: {
           (conversationId: string, request?: V1ConvaiConversationsSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationSipMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationsSipMessagesRequest>;
+          readonly schema: typeof zod.ElevenLabsGetConversationSipMessagesRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/tags`
@@ -3892,7 +4116,7 @@ export type ElevenLabsProvider = {
         tags: {
           (conversationId: string, request: V1ConvaiConversationsTagsRequest, signal?: AbortSignal): Promise<ElevenLabsAssignConversationTagsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationsTagsRequest>;
+          readonly schema: typeof zod.ElevenLabsAssignConversationTagsRequestSchema;
         } & {
           /**
            * `DELETE https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/tags/{tagId}`
@@ -3916,7 +4140,7 @@ export type ElevenLabsProvider = {
           evaluations: {
             (conversationId: string, request: V1ConvaiConversationsAnalysisEvaluationsRequest, signal?: AbortSignal): Promise<ElevenLabsRunConversationEvaluationsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsAnalysisEvaluationsRequest>;
+            readonly schema: typeof zod.ElevenLabsRunConversationEvaluationsRequestSchema;
           };
         };
       };
@@ -3928,7 +4152,7 @@ export type ElevenLabsProvider = {
         getSignedUrl: {
           (request: V1ConvaiConversationGetSignedUrlRequest, signal?: AbortSignal): Promise<ElevenLabsGetSignedUrlResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationGetSignedUrlRequest>;
+          readonly schema: typeof zod.ElevenLabsGetSignedUrlRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3939,7 +4163,7 @@ export type ElevenLabsProvider = {
         token: {
           (request: V1ConvaiConversationTokenRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationTokenResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiConversationTokenRequest>;
+          readonly schema: typeof zod.ElevenLabsGetConversationTokenRequestSchema;
         };
       };
       realtime: {
@@ -3950,7 +4174,7 @@ export type ElevenLabsProvider = {
         clientSecrets: {
           (request?: V1ConvaiRealtimeClientSecretsRequest, signal?: AbortSignal): Promise<ElevenLabsCreateRealtimeClientSecretResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiRealtimeClientSecretsRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateRealtimeClientSecretRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3963,7 +4187,7 @@ export type ElevenLabsProvider = {
         submit: {
           (request: V1ConvaiBatchCallingSubmitRequest, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiBatchCallingSubmitRequest>;
+          readonly schema: typeof zod.ElevenLabsSubmitBatchCallRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/batch-calling/workspace`
@@ -3972,7 +4196,7 @@ export type ElevenLabsProvider = {
         workspace: {
           (request?: V1ConvaiBatchCallingWorkspaceRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceBatchCallsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiBatchCallingWorkspaceRequest>;
+          readonly schema: typeof zod.ElevenLabsListWorkspaceBatchCallsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4013,7 +4237,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1ConvaiPhoneNumbersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePhoneNumberResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiPhoneNumbersCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreatePhoneNumberRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4024,7 +4248,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiPhoneNumbersListRequest, signal?: AbortSignal): Promise<ElevenLabsListPhoneNumbersResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiPhoneNumbersListRequest>;
+          readonly schema: typeof zod.ElevenLabsListPhoneNumbersRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/phone-numbers/{phoneNumberId}`
@@ -4040,7 +4264,7 @@ export type ElevenLabsProvider = {
         update: {
           (phoneNumberId: string, request?: V1ConvaiPhoneNumbersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePhoneNumberResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiPhoneNumbersUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdatePhoneNumberRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4058,7 +4282,7 @@ export type ElevenLabsProvider = {
         sipMessages: {
           (phoneNumberId: string, request?: V1ConvaiPhoneNumbersSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetPhoneNumberSipMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiPhoneNumbersSipMessagesRequest>;
+          readonly schema: typeof zod.ElevenLabsGetConversationSipMessagesRequestSchema;
         };
       };
       twilio: {
@@ -4069,7 +4293,7 @@ export type ElevenLabsProvider = {
         outboundCall: {
           (request: V1ConvaiTwilioOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsTwilioOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiTwilioOutboundCallRequest>;
+          readonly schema: typeof zod.ElevenLabsTwilioOutboundCallRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/twilio/register-call`
@@ -4078,7 +4302,7 @@ export type ElevenLabsProvider = {
         registerCall: {
           (request: V1ConvaiTwilioRegisterCallRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterTwilioCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiTwilioRegisterCallRequest>;
+          readonly schema: typeof zod.ElevenLabsRegisterTwilioCallRequestSchema;
         };
       };
       sipTrunk: {
@@ -4089,7 +4313,7 @@ export type ElevenLabsProvider = {
         outboundCall: {
           (request: V1ConvaiSipTrunkOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsSipTrunkOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiSipTrunkOutboundCallRequest>;
+          readonly schema: typeof zod.ElevenLabsSipTrunkOutboundCallRequestSchema;
         };
       };
       exotel: {
@@ -4100,7 +4324,7 @@ export type ElevenLabsProvider = {
         outboundCall: {
           (request: V1ConvaiExotelOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsExotelOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiExotelOutboundCallRequest>;
+          readonly schema: typeof zod.ElevenLabsExotelOutboundCallRequestSchema;
         };
       };
       whatsapp: {
@@ -4111,7 +4335,7 @@ export type ElevenLabsProvider = {
         outboundCall: {
           (request: V1ConvaiWhatsappOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundCallResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiWhatsappOutboundCallRequest>;
+          readonly schema: typeof zod.ElevenLabsWhatsAppOutboundCallRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/convai/whatsapp/outbound-message`
@@ -4120,7 +4344,7 @@ export type ElevenLabsProvider = {
         outboundMessage: {
           (request: V1ConvaiWhatsappOutboundMessageRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundMessageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiWhatsappOutboundMessageRequest>;
+          readonly schema: typeof zod.ElevenLabsWhatsAppOutboundMessageRequestSchema;
         };
       };
       whatsappAccounts: {
@@ -4131,7 +4355,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1ConvaiWhatsappAccountsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWhatsAppAccountsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiWhatsappAccountsListRequest>;
+          readonly schema: typeof zod.ElevenLabsListWhatsAppAccountsRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/convai/whatsapp-accounts/{phoneNumberId}`
@@ -4147,7 +4371,7 @@ export type ElevenLabsProvider = {
         update: {
           (phoneNumberId: string, request?: V1ConvaiWhatsappAccountsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWhatsAppAccountResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1ConvaiWhatsappAccountsUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateWhatsAppAccountRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/convai/whatsapp-accounts/{phoneNumberId}`
@@ -4166,7 +4390,7 @@ export type ElevenLabsProvider = {
       list: {
         (request?: V1HistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsHistoryListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1HistoryListRequest>;
+        readonly schema: typeof zod.ElevenLabsHistoryListRequestSchema;
       };
       /**
        * `GET https://api.elevenlabs.io/v1/history/{historyItemId}`
@@ -4196,7 +4420,7 @@ export type ElevenLabsProvider = {
       download: {
         (request: V1HistoryDownloadRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1HistoryDownloadRequest>;
+        readonly schema: typeof zod.ElevenLabsHistoryDownloadRequestSchema;
       };
     };
   };
@@ -4210,7 +4434,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1PronunciationDictionariesListRequest, signal?: AbortSignal): Promise<ElevenLabsListPronunciationDictionariesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesListRequest>;
+          readonly schema: typeof zod.ElevenLabsListPronunciationDictionariesRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}`
@@ -4219,7 +4443,7 @@ export type ElevenLabsProvider = {
         get: {
           (id: string, request?: V1PronunciationDictionariesGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetPronunciationDictionaryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesGetRequest>;
+          readonly schema: typeof zod.ElevenLabsGetPronunciationDictionaryRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/{versionId}/download`
@@ -4228,7 +4452,7 @@ export type ElevenLabsProvider = {
         download: {
           (id: string, versionId: string, request?: V1PronunciationDictionariesDownloadRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesDownloadRequest>;
+          readonly schema: typeof zod.ElevenLabsDownloadPronunciationDictionaryRequestSchema;
         };
       };
       /**
@@ -4246,7 +4470,7 @@ export type ElevenLabsProvider = {
         characterStats: {
           (request: V1UsageCharacterStatsRequest, signal?: AbortSignal): Promise<ElevenLabsUsageCharacterStatsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1UsageCharacterStatsRequest>;
+          readonly schema: typeof zod.ElevenLabsUsageCharacterStatsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4258,7 +4482,7 @@ export type ElevenLabsProvider = {
       voices: {
         (voiceId: string, request?: V1VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1VoicesRequest>;
+        readonly schema: typeof zod.ElevenLabsGetVoiceRequestSchema;
       } & {
         /**
          * `GET https://api.elevenlabs.io/v1/voices`
@@ -4267,7 +4491,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1VoicesListRequest, signal?: AbortSignal): Promise<ElevenLabsListV1VoicesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesListRequest>;
+          readonly schema: typeof zod.ElevenLabsListV1VoicesRequestSchema;
         };
         /**
          * `DELETE https://api.elevenlabs.io/v1/voices/{voiceId}`
@@ -4283,7 +4507,7 @@ export type ElevenLabsProvider = {
         add: {
           (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesAddRequest>;
+          readonly schema: typeof zod.ElevenLabsAddVoiceRequestSchema;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/voices/add/{publicUserId}/{voiceId}`
@@ -4292,7 +4516,7 @@ export type ElevenLabsProvider = {
           share: {
             (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<ElevenLabsAddSharedVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesAddShareRequest>;
+            readonly schema: typeof zod.ElevenLabsAddSharedVoiceRequestSchema;
           };
         };
         /**
@@ -4302,7 +4526,7 @@ export type ElevenLabsProvider = {
         edit: {
           (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesEditRequest>;
+          readonly schema: typeof zod.ElevenLabsEditVoiceRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/voices/{voiceId}/settings`
@@ -4325,7 +4549,7 @@ export type ElevenLabsProvider = {
           edit: {
             (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesSettingsEditRequest>;
+            readonly schema: typeof zod.ElevenLabsEditVoiceSettingsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4353,7 +4577,7 @@ export type ElevenLabsProvider = {
         pvc: {
           (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePvcVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesPvcRequest>;
+          readonly schema: typeof zod.ElevenLabsCreatePvcVoiceRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -4364,7 +4588,7 @@ export type ElevenLabsProvider = {
           edit: {
             (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditPvcVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcEditRequest>;
+            readonly schema: typeof zod.ElevenLabsEditPvcVoiceRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/captcha`
@@ -4373,7 +4597,7 @@ export type ElevenLabsProvider = {
           captcha: {
             (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceCaptchaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcCaptchaRequest>;
+            readonly schema: typeof zod.ElevenLabsPvcVoiceCaptchaRequestSchema;
           } & {
             /**
              * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/captcha`
@@ -4390,7 +4614,7 @@ export type ElevenLabsProvider = {
           samples: {
             (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePvcVoiceSampleResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcSamplesRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdatePvcVoiceSampleRequestSchema;
           } & {
             /**
              * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples`
@@ -4399,7 +4623,7 @@ export type ElevenLabsProvider = {
             add: {
               (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddPvcSamplesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1VoicesPvcSamplesAddRequest>;
+              readonly schema: typeof zod.ElevenLabsAddPvcSamplesRequestSchema;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/audio`
@@ -4408,7 +4632,7 @@ export type ElevenLabsProvider = {
             audio: {
               (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<ElevenLabsVoiceSamplePreviewResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1VoicesPvcSamplesAudioRequest>;
+              readonly schema: typeof zod.ElevenLabsGetPvcSampleAudioRequestSchema;
             };
             /**
              * `DELETE https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}`
@@ -4454,7 +4678,7 @@ export type ElevenLabsProvider = {
           train: {
             (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<ElevenLabsPvcTrainResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcTrainRequest>;
+            readonly schema: typeof zod.ElevenLabsPvcTrainRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/verification`
@@ -4463,7 +4687,7 @@ export type ElevenLabsProvider = {
           verification: {
             (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<ElevenLabsPvcManualVerificationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcVerificationRequest>;
+            readonly schema: typeof zod.ElevenLabsPvcManualVerificationRequestSchema;
           };
         };
       };
@@ -4474,7 +4698,7 @@ export type ElevenLabsProvider = {
       sharedVoices: {
         (request?: V1SharedVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SharedVoicesRequest>;
+        readonly schema: typeof zod.ElevenLabsSharedVoicesRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -4487,7 +4711,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationHistoryListResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1AudioIsolationHistoryListRequest>;
+            readonly schema: typeof zod.ElevenLabsAudioIsolationHistoryListRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4510,7 +4734,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1SpeechEngineListRequest, signal?: AbortSignal): Promise<ElevenLabsListSpeechEnginesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1SpeechEngineListRequest>;
+          readonly schema: typeof zod.ElevenLabsListSpeechEnginesRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/speech-engine/{speechEngineId}`
@@ -4529,7 +4753,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ProductionsOrdersListRequest, signal?: AbortSignal): Promise<ElevenLabsListOrdersResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ProductionsOrdersListRequest>;
+            readonly schema: typeof zod.ElevenLabsListOrdersRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/productions/orders/{orderId}`
@@ -4595,7 +4819,7 @@ export type ElevenLabsProvider = {
         auditLogs: {
           (request?: V1WorkspaceAuditLogsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAuditLogsPageResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1WorkspaceAuditLogsRequest>;
+          readonly schema: typeof zod.ElevenLabsListWorkspaceAuditLogsRequestSchema;
         };
         groups: {
           /**
@@ -4612,7 +4836,7 @@ export type ElevenLabsProvider = {
           search: {
             (request: V1WorkspaceGroupsSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchWorkspaceGroupsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceGroupsSearchRequest>;
+            readonly schema: typeof zod.ElevenLabsSearchWorkspaceGroupsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4625,7 +4849,7 @@ export type ElevenLabsProvider = {
           get: {
             (resourceId: string, request: V1WorkspaceResourcesGetRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceResourceMetadataResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceResourcesGetRequest>;
+            readonly schema: typeof zod.ElevenLabsGetWorkspaceResourceRequestSchema;
           };
         };
         webhooks: {
@@ -4636,7 +4860,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1WorkspaceWebhooksListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceWebhooksResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceWebhooksListRequest>;
+            readonly schema: typeof zod.ElevenLabsListWorkspaceWebhooksRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4678,7 +4902,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiAgentsListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsListRequest>;
+            readonly schema: typeof zod.ElevenLabsListAgentsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4689,7 +4913,7 @@ export type ElevenLabsProvider = {
           get: {
             (agentId: string, request?: V1ConvaiAgentsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsGetRequest>;
+            readonly schema: typeof zod.ElevenLabsGetAgentRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/widget`
@@ -4698,7 +4922,7 @@ export type ElevenLabsProvider = {
           widget: {
             (agentId: string, request?: V1ConvaiAgentsWidgetRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentWidgetResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsWidgetRequest>;
+            readonly schema: typeof zod.ElevenLabsGetAgentWidgetRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/link`
@@ -4714,7 +4938,7 @@ export type ElevenLabsProvider = {
           summaries: {
             (request: V1ConvaiAgentsSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentSummariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsSummariesRequest>;
+            readonly schema: typeof zod.ElevenLabsGetAgentSummariesRequestSchema;
           };
           versions: {
             /**
@@ -4732,7 +4956,7 @@ export type ElevenLabsProvider = {
           topics: {
             (agentId: string, request?: V1ConvaiAgentsTopicsRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTopicsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsTopicsRequest>;
+            readonly schema: typeof zod.ElevenLabsGetAgentTopicsRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches`
@@ -4741,7 +4965,7 @@ export type ElevenLabsProvider = {
           branches: {
             (agentId: string, request?: V1ConvaiAgentsBranchesRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentBranchesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsBranchesRequest>;
+            readonly schema: typeof zod.ElevenLabsListAgentBranchesRequestSchema;
           } & {
             /**
              * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches`
@@ -4750,7 +4974,7 @@ export type ElevenLabsProvider = {
             create: {
               (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsBranchesCreateRequest>;
+              readonly schema: typeof zod.ElevenLabsCreateAgentBranchRequestSchema;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}`
@@ -4766,7 +4990,7 @@ export type ElevenLabsProvider = {
             update: {
               (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsBranchesUpdateRequest>;
+              readonly schema: typeof zod.ElevenLabsUpdateAgentBranchRequestSchema;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}/rebase`
@@ -4789,7 +5013,7 @@ export type ElevenLabsProvider = {
             merge: {
               (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergeRequest>;
+              readonly schema: typeof zod.ElevenLabsMergeAgentBranchRequestSchema;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{sourceBranchId}/merge-preview`
@@ -4798,7 +5022,7 @@ export type ElevenLabsProvider = {
             mergePreview: {
               (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergePreviewRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchPreviewResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergePreviewRequest>;
+              readonly schema: typeof zod.ElevenLabsPreviewAgentBranchMergeRequestSchema;
             };
           };
         };
@@ -4821,7 +5045,7 @@ export type ElevenLabsProvider = {
           liveCount: {
             (request?: V1ConvaiAnalyticsLiveCountRequest, signal?: AbortSignal): Promise<ElevenLabsLiveConversationCountResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAnalyticsLiveCountRequest>;
+            readonly schema: typeof zod.ElevenLabsGetLiveConversationCountRequestSchema;
           };
         };
         users: {
@@ -4832,7 +5056,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiUsersListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationUsersResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiUsersListRequest>;
+            readonly schema: typeof zod.ElevenLabsListConversationUsersRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4854,7 +5078,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiAgentTestingListRequest, signal?: AbortSignal): Promise<ElevenLabsListAgentTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingListRequest>;
+            readonly schema: typeof zod.ElevenLabsListAgentTestsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4883,7 +5107,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiTestInvocationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListTestInvocationsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiTestInvocationsListRequest>;
+            readonly schema: typeof zod.ElevenLabsListTestInvocationsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4903,7 +5127,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiTagsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationTagsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiTagsListRequest>;
+            readonly schema: typeof zod.ElevenLabsListConversationTagsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4929,7 +5153,7 @@ export type ElevenLabsProvider = {
           update: {
             (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSettingsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateConvaiSettingsRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/settings/dashboard`
@@ -4945,7 +5169,7 @@ export type ElevenLabsProvider = {
             update: {
               (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiSettingsDashboardUpdateRequest>;
+              readonly schema: typeof zod.ElevenLabsUpdateConvaiDashboardSettingsRequestSchema;
             };
           };
         };
@@ -4957,7 +5181,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiSecretsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWorkspaceSecretsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSecretsListRequest>;
+            readonly schema: typeof zod.ElevenLabsListWorkspaceSecretsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -4975,7 +5199,7 @@ export type ElevenLabsProvider = {
           dependencies: {
             (secretId: string, resourceType: string, request?: V1ConvaiSecretsDependenciesRequest, signal?: AbortSignal): Promise<ElevenLabsGetSecretDependenciesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSecretsDependenciesRequest>;
+            readonly schema: typeof zod.ElevenLabsGetSecretDependenciesRequestSchema;
           };
         };
         environmentVariables: {
@@ -4986,7 +5210,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiEnvironmentVariablesListRequest, signal?: AbortSignal): Promise<ElevenLabsListEnvironmentVariablesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesListRequest>;
+            readonly schema: typeof zod.ElevenLabsListEnvironmentVariablesRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5006,7 +5230,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiToolsListRequest, signal?: AbortSignal): Promise<ElevenLabsListToolsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiToolsListRequest>;
+            readonly schema: typeof zod.ElevenLabsListToolsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5024,7 +5248,7 @@ export type ElevenLabsProvider = {
           dependentAgents: {
             (toolId: string, request?: V1ConvaiToolsDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolDependentAgentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiToolsDependentAgentsRequest>;
+            readonly schema: typeof zod.ElevenLabsGetToolDependentAgentsRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/tools/{toolId}/executions`
@@ -5033,7 +5257,7 @@ export type ElevenLabsProvider = {
           executions: {
             (toolId: string, request?: V1ConvaiToolsExecutionsRequest, signal?: AbortSignal): Promise<ElevenLabsGetToolExecutionsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiToolsExecutionsRequest>;
+            readonly schema: typeof zod.ElevenLabsGetToolExecutionsRequestSchema;
           };
         };
         mcpServers: {
@@ -5076,7 +5300,7 @@ export type ElevenLabsProvider = {
           workspace: {
             (request?: V1ConvaiBatchCallingWorkspaceRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceBatchCallsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiBatchCallingWorkspaceRequest>;
+            readonly schema: typeof zod.ElevenLabsListWorkspaceBatchCallsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5096,7 +5320,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiKnowledgeBaseListRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseListRequest>;
+            readonly schema: typeof zod.ElevenLabsListKnowledgeBaseDocumentsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5107,7 +5331,7 @@ export type ElevenLabsProvider = {
           get: {
             (documentationId: string, request?: V1ConvaiKnowledgeBaseGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseGetRequest>;
+            readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseDocumentRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/summaries`
@@ -5116,7 +5340,7 @@ export type ElevenLabsProvider = {
           summaries: {
             (request: V1ConvaiKnowledgeBaseSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseSummariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSummariesRequest>;
+            readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseSummariesRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/search`
@@ -5125,7 +5349,7 @@ export type ElevenLabsProvider = {
           search: {
             (request: V1ConvaiKnowledgeBaseSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSearchKnowledgeBaseContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseSearchRequest>;
+            readonly schema: typeof zod.ElevenLabsSearchKnowledgeBaseContentRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/content`
@@ -5141,7 +5365,7 @@ export type ElevenLabsProvider = {
           chunks: {
             (documentationId: string, request: V1ConvaiKnowledgeBaseChunksRequest, signal?: AbortSignal): Promise<ElevenLabsListKnowledgeBaseDocumentChunksResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksRequest>;
+            readonly schema: typeof zod.ElevenLabsListKnowledgeBaseDocumentChunksRequestSchema;
           } & {
             /**
              * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/chunk/{chunkId}`
@@ -5150,7 +5374,7 @@ export type ElevenLabsProvider = {
             get: {
               (documentationId: string, chunkId: string, request?: V1ConvaiKnowledgeBaseChunksGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDocumentChunkResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiKnowledgeBaseChunksGetRequest>;
+              readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseDocumentChunkRequestSchema;
             };
           };
           /**
@@ -5160,7 +5384,7 @@ export type ElevenLabsProvider = {
           dependentAgents: {
             (documentationId: string, request?: V1ConvaiKnowledgeBaseDependentAgentsRequest, signal?: AbortSignal): Promise<ElevenLabsGetKnowledgeBaseDependentAgentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDependentAgentsRequest>;
+            readonly schema: typeof zod.ElevenLabsGetKnowledgeBaseDependentAgentsRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/source-file-url`
@@ -5184,7 +5408,7 @@ export type ElevenLabsProvider = {
               batch: {
                 (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseRagIndexesResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexBatchRequest>;
+                readonly schema: typeof zod.ElevenLabsComputeKnowledgeBaseRagIndexesRequestSchema;
               };
               /**
                * `GET https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/rag-index`
@@ -5200,7 +5424,7 @@ export type ElevenLabsProvider = {
               compute: {
                 (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexComputeRequest>;
+                readonly schema: typeof zod.ElevenLabsComputeKnowledgeBaseDocumentRagIndexRequestSchema;
               };
               /**
                * `DELETE https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/rag-index/{ragIndexId}`
@@ -5227,7 +5451,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiConversationsListRequest, signal?: AbortSignal): Promise<ElevenLabsListConversationsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsListRequest>;
+            readonly schema: typeof zod.ElevenLabsListConversationsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5238,7 +5462,7 @@ export type ElevenLabsProvider = {
           get: {
             (conversationId: string, request?: V1ConvaiConversationsGetRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsGetRequest>;
+            readonly schema: typeof zod.ElevenLabsGetConversationRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/audio`
@@ -5255,7 +5479,7 @@ export type ElevenLabsProvider = {
             smartSearch: {
               (request: V1ConvaiConversationsMessagesSmartSearchRequest, signal?: AbortSignal): Promise<ElevenLabsSmartSearchConversationMessagesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiConversationsMessagesSmartSearchRequest>;
+              readonly schema: typeof zod.ElevenLabsSmartSearchConversationMessagesRequestSchema;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/convai/conversations/messages/text-search`
@@ -5264,7 +5488,7 @@ export type ElevenLabsProvider = {
             textSearch: {
               (request: V1ConvaiConversationsMessagesTextSearchRequest, signal?: AbortSignal): Promise<ElevenLabsTextSearchConversationMessagesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiConversationsMessagesTextSearchRequest>;
+              readonly schema: typeof zod.ElevenLabsTextSearchConversationMessagesRequestSchema;
             };
           };
           /**
@@ -5274,7 +5498,7 @@ export type ElevenLabsProvider = {
           sipMessages: {
             (conversationId: string, request?: V1ConvaiConversationsSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationSipMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsSipMessagesRequest>;
+            readonly schema: typeof zod.ElevenLabsGetConversationSipMessagesRequestSchema;
           };
         };
         conversation: {
@@ -5285,7 +5509,7 @@ export type ElevenLabsProvider = {
           getSignedUrl: {
             (request: V1ConvaiConversationGetSignedUrlRequest, signal?: AbortSignal): Promise<ElevenLabsGetSignedUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationGetSignedUrlRequest>;
+            readonly schema: typeof zod.ElevenLabsGetSignedUrlRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5296,7 +5520,7 @@ export type ElevenLabsProvider = {
           token: {
             (request: V1ConvaiConversationTokenRequest, signal?: AbortSignal): Promise<ElevenLabsGetConversationTokenResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationTokenRequest>;
+            readonly schema: typeof zod.ElevenLabsGetConversationTokenRequestSchema;
           };
         };
         phoneNumbers: {
@@ -5307,7 +5531,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiPhoneNumbersListRequest, signal?: AbortSignal): Promise<ElevenLabsListPhoneNumbersResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiPhoneNumbersListRequest>;
+            readonly schema: typeof zod.ElevenLabsListPhoneNumbersRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/phone-numbers/{phoneNumberId}`
@@ -5323,7 +5547,7 @@ export type ElevenLabsProvider = {
           sipMessages: {
             (phoneNumberId: string, request?: V1ConvaiPhoneNumbersSipMessagesRequest, signal?: AbortSignal): Promise<ElevenLabsGetPhoneNumberSipMessagesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiPhoneNumbersSipMessagesRequest>;
+            readonly schema: typeof zod.ElevenLabsGetConversationSipMessagesRequestSchema;
           };
         };
         whatsappAccounts: {
@@ -5334,7 +5558,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1ConvaiWhatsappAccountsListRequest, signal?: AbortSignal): Promise<ElevenLabsListWhatsAppAccountsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiWhatsappAccountsListRequest>;
+            readonly schema: typeof zod.ElevenLabsListWhatsAppAccountsRequestSchema;
           };
           /**
            * `GET https://api.elevenlabs.io/v1/convai/whatsapp-accounts/{phoneNumberId}`
@@ -5353,7 +5577,7 @@ export type ElevenLabsProvider = {
         list: {
           (request?: V1HistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsHistoryListResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1HistoryListRequest>;
+          readonly schema: typeof zod.ElevenLabsHistoryListRequestSchema;
         };
         /**
          * `GET https://api.elevenlabs.io/v1/history/{historyItemId}`
@@ -5386,7 +5610,7 @@ export type ElevenLabsProvider = {
       voices: {
         (request?: V2VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsListVoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V2VoicesRequest>;
+        readonly schema: typeof zod.ElevenLabsListVoicesRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5402,7 +5626,7 @@ export type ElevenLabsProvider = {
         addFromFile: {
           (request: V1PronunciationDictionariesAddFromFileRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesAddFromFileRequest>;
+          readonly schema: typeof zod.ElevenLabsAddPronunciationDictionaryFromFileRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/add-from-rules`
@@ -5411,7 +5635,7 @@ export type ElevenLabsProvider = {
         addFromRules: {
           (request: V1PronunciationDictionariesAddFromRulesRequest, signal?: AbortSignal): Promise<ElevenLabsAddPronunciationDictionaryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesAddFromRulesRequest>;
+          readonly schema: typeof zod.ElevenLabsAddPronunciationDictionaryFromRulesRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/add-rules`
@@ -5420,7 +5644,7 @@ export type ElevenLabsProvider = {
         addRules: {
           (id: string, request: V1PronunciationDictionariesAddRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesAddRulesRequest>;
+          readonly schema: typeof zod.ElevenLabsAddPronunciationDictionaryRulesRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/remove-rules`
@@ -5429,7 +5653,7 @@ export type ElevenLabsProvider = {
         removeRules: {
           (id: string, request: V1PronunciationDictionariesRemoveRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesRemoveRulesRequest>;
+          readonly schema: typeof zod.ElevenLabsRemovePronunciationDictionaryRulesRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/pronunciation-dictionaries/{id}/set-rules`
@@ -5438,7 +5662,7 @@ export type ElevenLabsProvider = {
         setRules: {
           (id: string, request: V1PronunciationDictionariesSetRulesRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryRulesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesSetRulesRequest>;
+          readonly schema: typeof zod.ElevenLabsSetPronunciationDictionaryRulesRequestSchema;
         };
       };
       /**
@@ -5448,7 +5672,7 @@ export type ElevenLabsProvider = {
       similarVoices: {
         (request?: V1SimilarVoicesRequest, signal?: AbortSignal): Promise<ElevenLabsLibraryVoicesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SimilarVoicesRequest>;
+        readonly schema: typeof zod.ElevenLabsSimilarVoicesRequestSchema;
       };
       voices: {
         /**
@@ -5458,7 +5682,7 @@ export type ElevenLabsProvider = {
         add: {
           (request: V1VoicesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesAddRequest>;
+          readonly schema: typeof zod.ElevenLabsAddVoiceRequestSchema;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/voices/add/{publicUserId}/{voiceId}`
@@ -5467,7 +5691,7 @@ export type ElevenLabsProvider = {
           share: {
             (publicUserId: string, voiceId: string, request: V1VoicesAddShareRequest, signal?: AbortSignal): Promise<ElevenLabsAddSharedVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesAddShareRequest>;
+            readonly schema: typeof zod.ElevenLabsAddSharedVoiceRequestSchema;
           };
         };
         /**
@@ -5477,7 +5701,7 @@ export type ElevenLabsProvider = {
         edit: {
           (voiceId: string, request: V1VoicesEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesEditRequest>;
+          readonly schema: typeof zod.ElevenLabsEditVoiceRequestSchema;
         };
         settings: {
           /**
@@ -5487,7 +5711,7 @@ export type ElevenLabsProvider = {
           edit: {
             (voiceId: string, request?: V1VoicesSettingsEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditVoiceSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesSettingsEditRequest>;
+            readonly schema: typeof zod.ElevenLabsEditVoiceSettingsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5499,7 +5723,7 @@ export type ElevenLabsProvider = {
         pvc: {
           (request: V1VoicesPvcRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePvcVoiceResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1VoicesPvcRequest>;
+          readonly schema: typeof zod.ElevenLabsCreatePvcVoiceRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -5510,7 +5734,7 @@ export type ElevenLabsProvider = {
           edit: {
             (voiceId: string, request: V1VoicesPvcEditRequest, signal?: AbortSignal): Promise<ElevenLabsEditPvcVoiceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcEditRequest>;
+            readonly schema: typeof zod.ElevenLabsEditPvcVoiceRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/captcha`
@@ -5519,7 +5743,7 @@ export type ElevenLabsProvider = {
           captcha: {
             (voiceId: string, request: V1VoicesPvcCaptchaRequest, signal?: AbortSignal): Promise<ElevenLabsPvcVoiceCaptchaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcCaptchaRequest>;
+            readonly schema: typeof zod.ElevenLabsPvcVoiceCaptchaRequestSchema;
           } & {
             /**
              * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/captcha`
@@ -5536,7 +5760,7 @@ export type ElevenLabsProvider = {
           samples: {
             (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePvcVoiceSampleResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcSamplesRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdatePvcVoiceSampleRequestSchema;
           } & {
             /**
              * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples`
@@ -5545,7 +5769,7 @@ export type ElevenLabsProvider = {
             add: {
               (voiceId: string, request: V1VoicesPvcSamplesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddPvcSamplesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1VoicesPvcSamplesAddRequest>;
+              readonly schema: typeof zod.ElevenLabsAddPvcSamplesRequestSchema;
             };
             /**
              * `GET https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/audio`
@@ -5554,7 +5778,7 @@ export type ElevenLabsProvider = {
             audio: {
               (voiceId: string, sampleId: string, request?: V1VoicesPvcSamplesAudioRequest, signal?: AbortSignal): Promise<ElevenLabsVoiceSamplePreviewResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1VoicesPvcSamplesAudioRequest>;
+              readonly schema: typeof zod.ElevenLabsGetPvcSampleAudioRequestSchema;
             };
             /**
              * `DELETE https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}`
@@ -5600,7 +5824,7 @@ export type ElevenLabsProvider = {
           train: {
             (voiceId: string, request?: V1VoicesPvcTrainRequest, signal?: AbortSignal): Promise<ElevenLabsPvcTrainResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcTrainRequest>;
+            readonly schema: typeof zod.ElevenLabsPvcTrainRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/verification`
@@ -5609,7 +5833,7 @@ export type ElevenLabsProvider = {
           verification: {
             (voiceId: string, request: V1VoicesPvcVerificationRequest, signal?: AbortSignal): Promise<ElevenLabsPvcManualVerificationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1VoicesPvcVerificationRequest>;
+            readonly schema: typeof zod.ElevenLabsPvcManualVerificationRequestSchema;
           };
         };
       };
@@ -5620,7 +5844,7 @@ export type ElevenLabsProvider = {
       soundGeneration: {
         (request: V1SoundGenerationRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SoundGenerationRequest>;
+        readonly schema: typeof zod.ElevenLabsSoundGenerationRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -5631,7 +5855,7 @@ export type ElevenLabsProvider = {
       audioIsolation: {
         (request: V1AudioIsolationRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1AudioIsolationRequest>;
+        readonly schema: typeof zod.ElevenLabsAudioIsolationRequestSchema;
       } & {
         /**
          * `POST https://api.elevenlabs.io/v1/audio-isolation/stream`
@@ -5640,7 +5864,7 @@ export type ElevenLabsProvider = {
         stream: {
           (request: V1AudioIsolationStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1AudioIsolationStreamRequest>;
+          readonly schema: typeof zod.ElevenLabsAudioIsolationStreamRequestSchema;
         };
         history: {
           /**
@@ -5650,7 +5874,7 @@ export type ElevenLabsProvider = {
           list: {
             (request?: V1AudioIsolationHistoryListRequest, signal?: AbortSignal): Promise<ElevenLabsAudioIsolationHistoryListResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1AudioIsolationHistoryListRequest>;
+            readonly schema: typeof zod.ElevenLabsAudioIsolationHistoryListRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5670,7 +5894,7 @@ export type ElevenLabsProvider = {
       audioNative: {
         (request: V1AudioNativeRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeCreateProjectResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1AudioNativeRequest>;
+        readonly schema: typeof zod.ElevenLabsAudioNativeCreateProjectRequestSchema;
       } & {
         content: {
           /**
@@ -5680,7 +5904,7 @@ export type ElevenLabsProvider = {
           fromUrl: {
             (request: V1AudioNativeContentFromUrlRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1AudioNativeContentFromUrlRequest>;
+            readonly schema: typeof zod.ElevenLabsAudioNativeUpdateContentFromUrlRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/audio-native/{projectId}/content`
@@ -5689,7 +5913,7 @@ export type ElevenLabsProvider = {
           update: {
             (projectId: string, request?: V1AudioNativeContentUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAudioNativeEditContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1AudioNativeContentUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsAudioNativeUpdateProjectContentRequestSchema;
           };
         };
         /**
@@ -5707,7 +5931,7 @@ export type ElevenLabsProvider = {
       forcedAlignment: {
         (request: V1ForcedAlignmentRequest, signal?: AbortSignal): Promise<ElevenLabsForcedAlignmentResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1ForcedAlignmentRequest>;
+        readonly schema: typeof zod.ElevenLabsForcedAlignmentRequestSchema;
       };
       /**
        * `POST https://api.elevenlabs.io/v1/speech-to-text`
@@ -5716,7 +5940,7 @@ export type ElevenLabsProvider = {
       speechToText: {
         (request: V1SpeechToTextRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechToTextResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SpeechToTextRequest>;
+        readonly schema: typeof zod.ElevenLabsSpeechToTextRequestSchema;
       } & {
         transcripts: {
           /**
@@ -5742,7 +5966,7 @@ export type ElevenLabsProvider = {
       music: {
         (request?: V1MusicRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1MusicRequest>;
+        readonly schema: typeof zod.ElevenLabsComposeMusicRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -5753,7 +5977,7 @@ export type ElevenLabsProvider = {
         detailed: {
           (request?: V1MusicDetailedRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MusicDetailedRequest>;
+          readonly schema: typeof zod.ElevenLabsComposeMusicDetailedRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5764,7 +5988,7 @@ export type ElevenLabsProvider = {
         plan: {
           (request: V1MusicPlanRequest, signal?: AbortSignal): Promise<ElevenLabsMusicPlanResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MusicPlanRequest>;
+          readonly schema: typeof zod.ElevenLabsMusicPlanRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5775,7 +5999,7 @@ export type ElevenLabsProvider = {
         stream: {
           (request?: V1MusicStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MusicStreamRequest>;
+          readonly schema: typeof zod.ElevenLabsComposeMusicStreamRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5786,7 +6010,7 @@ export type ElevenLabsProvider = {
         stemSeparation: {
           (request: V1MusicStemSeparationRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MusicStemSeparationRequest>;
+          readonly schema: typeof zod.ElevenLabsMusicStemSeparationRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/music/upload`
@@ -5795,7 +6019,7 @@ export type ElevenLabsProvider = {
         upload: {
           (request: V1MusicUploadRequest, signal?: AbortSignal): Promise<ElevenLabsMusicUploadResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MusicUploadRequest>;
+          readonly schema: typeof zod.ElevenLabsMusicUploadRequestSchema;
         };
         /**
          * `POST https://api.elevenlabs.io/v1/music/video-to-music`
@@ -5804,7 +6028,7 @@ export type ElevenLabsProvider = {
         videoToMusic: {
           (request: V1MusicVideoToMusicRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1MusicVideoToMusicRequest>;
+          readonly schema: typeof zod.ElevenLabsVideoToMusicRequestSchema;
         };
       };
       speechEngine: {
@@ -5815,7 +6039,7 @@ export type ElevenLabsProvider = {
         create: {
           (request: V1SpeechEngineCreateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1SpeechEngineCreateRequest>;
+          readonly schema: typeof zod.ElevenLabsCreateSpeechEngineRequestSchema;
         };
       };
       productions: {
@@ -5827,7 +6051,7 @@ export type ElevenLabsProvider = {
           create: {
             (request?: V1ProductionsOrdersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateOrderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ProductionsOrdersCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateOrderRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/productions/orders/{orderId}/submit`
@@ -5844,7 +6068,7 @@ export type ElevenLabsProvider = {
             upsert: {
               (orderId: string, request: V1ProductionsOrdersItemsUpsertRequest, signal?: AbortSignal): Promise<ElevenLabsUpsertOrderItemResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ProductionsOrdersItemsUpsertRequest>;
+              readonly schema: typeof zod.ElevenLabsUpsertOrderItemRequestSchema;
             };
           };
           media: {
@@ -5855,7 +6079,7 @@ export type ElevenLabsProvider = {
             register: {
               (orderId: string, request: V1ProductionsOrdersMediaRegisterRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterOrderMediaResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ProductionsOrdersMediaRegisterRequest>;
+              readonly schema: typeof zod.ElevenLabsRegisterOrderMediaRequestSchema;
             };
           };
         };
@@ -5867,7 +6091,7 @@ export type ElevenLabsProvider = {
       textToSpeech: {
         (voiceId: string, request: V1TextToSpeechRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToSpeechRequest>;
+        readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -5878,7 +6102,7 @@ export type ElevenLabsProvider = {
         stream: {
           (voiceId: string, request: V1TextToSpeechStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToSpeechStreamRequest>;
+          readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -5889,7 +6113,7 @@ export type ElevenLabsProvider = {
           withTimestamps: {
             (voiceId: string, request: V1TextToSpeechStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1TextToSpeechStreamWithTimestampsRequest>;
+            readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -5901,7 +6125,7 @@ export type ElevenLabsProvider = {
         withTimestamps: {
           (voiceId: string, request: V1TextToSpeechWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToSpeechWithTimestampsRequest>;
+          readonly schema: typeof zod.ElevenLabsTextToSpeechRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5913,7 +6137,7 @@ export type ElevenLabsProvider = {
       textToDialogue: {
         (request: V1TextToDialogueRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToDialogueRequest>;
+        readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
       } & {
         /**
          * `POST https://api.elevenlabs.io/v1/text-to-dialogue/stream`
@@ -5922,7 +6146,7 @@ export type ElevenLabsProvider = {
         stream: {
           (request: V1TextToDialogueStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToDialogueStreamRequest>;
+          readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
         } & {
           /**
            * `POST https://api.elevenlabs.io/v1/text-to-dialogue/stream/with-timestamps`
@@ -5931,7 +6155,7 @@ export type ElevenLabsProvider = {
           withTimestamps: {
             (request: V1TextToDialogueStreamWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsStreamingAudioChunkWithTimestampsResponse[]>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1TextToDialogueStreamWithTimestampsRequest>;
+            readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
           };
         };
         /**
@@ -5941,7 +6165,7 @@ export type ElevenLabsProvider = {
         withTimestamps: {
           (request: V1TextToDialogueWithTimestampsRequest, signal?: AbortSignal): Promise<ElevenLabsAudioWithTimestampsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToDialogueWithTimestampsRequest>;
+          readonly schema: typeof zod.ElevenLabsTextToDialogueRequestSchema;
         };
       };
       /**
@@ -5951,7 +6175,7 @@ export type ElevenLabsProvider = {
       textToVoice: {
         (request: V1TextToVoiceRequest, signal?: AbortSignal): Promise<ElevenLabsVoice>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1TextToVoiceRequest>;
+        readonly schema: typeof zod.ElevenLabsCreateVoiceFromPreviewRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -5962,7 +6186,7 @@ export type ElevenLabsProvider = {
         design: {
           (request: V1TextToVoiceDesignRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToVoiceDesignRequest>;
+          readonly schema: typeof zod.ElevenLabsVoiceDesignRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5973,7 +6197,7 @@ export type ElevenLabsProvider = {
         remix: {
           (voiceId: string, request: V1TextToVoiceRemixRequest, signal?: AbortSignal): Promise<ElevenLabsVoicePreviewsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1TextToVoiceRemixRequest>;
+          readonly schema: typeof zod.ElevenLabsVoiceRemixRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -5992,7 +6216,7 @@ export type ElevenLabsProvider = {
       speechToSpeech: {
         (voiceId: string, request?: V1SpeechToSpeechRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1SpeechToSpeechRequest>;
+        readonly schema: typeof zod.ElevenLabsSpeechToSpeechRequestSchema;
       } & {
         /**
          * `POST https://api.elevenlabs.io/v1/speech-to-speech/{voiceId}/stream`
@@ -6001,7 +6225,7 @@ export type ElevenLabsProvider = {
         stream: {
           (voiceId: string, request?: V1SpeechToSpeechStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1SpeechToSpeechStreamRequest>;
+          readonly schema: typeof zod.ElevenLabsSpeechToSpeechRequestSchema;
         };
       };
       /**
@@ -6021,7 +6245,7 @@ export type ElevenLabsProvider = {
             add: {
               (groupId: string, request: V1WorkspaceGroupsMembersAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceGroupMemberResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1WorkspaceGroupsMembersAddRequest>;
+              readonly schema: typeof zod.ElevenLabsAddWorkspaceGroupMemberRequestSchema;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/workspace/groups/{groupId}/members/remove`
@@ -6030,7 +6254,7 @@ export type ElevenLabsProvider = {
             remove: {
               (groupId: string, request: V1WorkspaceGroupsMembersRemoveRequest, signal?: AbortSignal): Promise<ElevenLabsRemoveWorkspaceGroupMemberResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1WorkspaceGroupsMembersRemoveRequest>;
+              readonly schema: typeof zod.ElevenLabsRemoveWorkspaceGroupMemberRequestSchema;
             };
           };
         };
@@ -6042,7 +6266,7 @@ export type ElevenLabsProvider = {
           update: {
             (request: V1WorkspaceMembersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceMemberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceMembersUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateWorkspaceMemberRequestSchema;
           };
         };
         invites: {
@@ -6053,7 +6277,7 @@ export type ElevenLabsProvider = {
           add: {
             (request: V1WorkspaceInvitesAddRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceInvitesAddRequest>;
+            readonly schema: typeof zod.ElevenLabsAddWorkspaceInviteRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/workspace/invites/add-bulk`
@@ -6062,7 +6286,7 @@ export type ElevenLabsProvider = {
           addBulk: {
             (request: V1WorkspaceInvitesAddBulkRequest, signal?: AbortSignal): Promise<ElevenLabsAddWorkspaceInviteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceInvitesAddBulkRequest>;
+            readonly schema: typeof zod.ElevenLabsAddWorkspaceInvitesBulkRequestSchema;
           };
         };
         resources: {
@@ -6073,7 +6297,7 @@ export type ElevenLabsProvider = {
           share: {
             (resourceId: string, request: V1WorkspaceResourcesShareRequest, signal?: AbortSignal): Promise<ElevenLabsShareWorkspaceResourceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceResourcesShareRequest>;
+            readonly schema: typeof zod.ElevenLabsShareWorkspaceResourceRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/workspace/resources/{resourceId}/unshare`
@@ -6082,7 +6306,7 @@ export type ElevenLabsProvider = {
           unshare: {
             (resourceId: string, request: V1WorkspaceResourcesUnshareRequest, signal?: AbortSignal): Promise<ElevenLabsUnshareWorkspaceResourceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceResourcesUnshareRequest>;
+            readonly schema: typeof zod.ElevenLabsUnshareWorkspaceResourceRequestSchema;
           };
         };
         webhooks: {
@@ -6093,7 +6317,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1WorkspaceWebhooksCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceWebhookResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceWebhooksCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateWorkspaceWebhookRequestSchema;
           };
         };
         authConnections: {
@@ -6104,7 +6328,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1WorkspaceAuthConnectionsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceAuthConnectionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceAuthConnectionsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateWorkspaceAuthConnectionRequestSchema;
           };
         };
         analytics: {
@@ -6115,7 +6339,7 @@ export type ElevenLabsProvider = {
           requests: {
             (request?: V1WorkspaceAnalyticsRequestsRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsRequestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceAnalyticsRequestsRequest>;
+            readonly schema: typeof zod.ElevenLabsWorkspaceAnalyticsRequestsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6127,7 +6351,7 @@ export type ElevenLabsProvider = {
             usageByProductOverTime: {
               (request: V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest, signal?: AbortSignal): Promise<ElevenLabsWorkspaceAnalyticsQueryResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1WorkspaceAnalyticsQueryUsageByProductOverTimeRequest>;
+              readonly schema: typeof zod.ElevenLabsWorkspaceAnalyticsUsageByProductOverTimeRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6143,7 +6367,7 @@ export type ElevenLabsProvider = {
           disable: {
             (request: V1WorkspacesApiKeysDisableRequest, signal?: AbortSignal): Promise<ElevenLabsDisableWorkspaceApiKeyResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspacesApiKeysDisableRequest>;
+            readonly schema: typeof zod.ElevenLabsDisableWorkspaceApiKeyRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/workspaces/api-keys/third-party-disabling`
@@ -6152,7 +6376,7 @@ export type ElevenLabsProvider = {
           thirdPartyDisabling: {
             (request?: V1WorkspacesApiKeysThirdPartyDisablingRequest, signal?: AbortSignal): Promise<ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspacesApiKeysThirdPartyDisablingRequest>;
+            readonly schema: typeof zod.ElevenLabsSetWorkspaceApiKeyThirdPartyDisablingRequestSchema;
           };
         };
       };
@@ -6165,7 +6389,7 @@ export type ElevenLabsProvider = {
           create: {
             (serviceAccountUserId: string, request: V1ServiceAccountsApiKeysCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateServiceAccountApiKeyResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ServiceAccountsApiKeysCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateServiceAccountApiKeyRequestSchema;
           };
         };
       };
@@ -6178,7 +6402,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiAgentsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateAgentRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6189,7 +6413,7 @@ export type ElevenLabsProvider = {
           duplicate: {
             (agentId: string, request?: V1ConvaiAgentsDuplicateRequest, signal?: AbortSignal): Promise<ElevenLabsDuplicateAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsDuplicateRequest>;
+            readonly schema: typeof zod.ElevenLabsDuplicateAgentRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/avatar`
@@ -6198,7 +6422,7 @@ export type ElevenLabsProvider = {
           avatar: {
             (agentId: string, request: V1ConvaiAgentsAvatarRequest, signal?: AbortSignal): Promise<ElevenLabsPostAgentAvatarResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsAvatarRequest>;
+            readonly schema: typeof zod.ElevenLabsPostAgentAvatarRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/simulate-conversation`
@@ -6207,7 +6431,7 @@ export type ElevenLabsProvider = {
           simulateConversation: {
             (agentId: string, request: V1ConvaiAgentsSimulateConversationRequest, signal?: AbortSignal): Promise<ElevenLabsSimulatedConversationResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsSimulateConversationRequest>;
+            readonly schema: typeof zod.ElevenLabsSimulateConversationRequestSchema;
           } & {
             /**
              * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/simulate-conversation/stream`
@@ -6216,7 +6440,7 @@ export type ElevenLabsProvider = {
             stream: {
               (agentId: string, request: V1ConvaiAgentsSimulateConversationStreamRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsSimulateConversationStreamRequest>;
+              readonly schema: typeof zod.ElevenLabsSimulateConversationRequestSchema;
             };
           };
           drafts: {
@@ -6227,7 +6451,7 @@ export type ElevenLabsProvider = {
             create: {
               (agentId: string, request: V1ConvaiAgentsDraftsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsDraftsCreateRequest>;
+              readonly schema: typeof zod.ElevenLabsCreateAgentDraftRequestSchema;
             };
           };
           /**
@@ -6237,7 +6461,7 @@ export type ElevenLabsProvider = {
           deployments: {
             (agentId: string, request: V1ConvaiAgentsDeploymentsRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDeploymentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsDeploymentsRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateAgentDeploymentRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/run-tests`
@@ -6246,7 +6470,7 @@ export type ElevenLabsProvider = {
           runTests: {
             (agentId: string, request: V1ConvaiAgentsRunTestsRequest, signal?: AbortSignal): Promise<ElevenLabsRunAgentTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsRunTestsRequest>;
+            readonly schema: typeof zod.ElevenLabsRunAgentTestsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6258,7 +6482,7 @@ export type ElevenLabsProvider = {
             create: {
               (agentId: string, request: V1ConvaiAgentsBranchesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsBranchesCreateRequest>;
+              readonly schema: typeof zod.ElevenLabsCreateAgentBranchRequestSchema;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}/rebase`
@@ -6274,7 +6498,7 @@ export type ElevenLabsProvider = {
             merge: {
               (agentId: string, sourceBranchId: string, request: V1ConvaiAgentsBranchesMergeRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchMutationResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsBranchesMergeRequest>;
+              readonly schema: typeof zod.ElevenLabsMergeAgentBranchRequestSchema;
             };
           };
         };
@@ -6287,7 +6511,7 @@ export type ElevenLabsProvider = {
             calculate: {
               (agentId: string, request?: V1ConvaiAgentLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateAgentLlmUsageResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentLlmUsageCalculateRequest>;
+              readonly schema: typeof zod.ElevenLabsCalculateAgentLlmUsageRequestSchema;
             };
           };
         };
@@ -6299,7 +6523,7 @@ export type ElevenLabsProvider = {
           calculate: {
             (request: V1ConvaiLlmUsageCalculateRequest, signal?: AbortSignal): Promise<ElevenLabsCalculateLlmUsageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiLlmUsageCalculateRequest>;
+            readonly schema: typeof zod.ElevenLabsCalculateLlmUsageRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6312,7 +6536,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiAgentTestingCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateAgentTestRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6323,7 +6547,7 @@ export type ElevenLabsProvider = {
           summaries: {
             (request: V1ConvaiAgentTestingSummariesRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentTestSummariesResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingSummariesRequest>;
+            readonly schema: typeof zod.ElevenLabsGetAgentTestSummariesRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6334,7 +6558,7 @@ export type ElevenLabsProvider = {
           bulkMove: {
             (request: V1ConvaiAgentTestingBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveAgentTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingBulkMoveRequest>;
+            readonly schema: typeof zod.ElevenLabsBulkMoveAgentTestsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6346,7 +6570,7 @@ export type ElevenLabsProvider = {
             create: {
               (request: V1ConvaiAgentTestingFoldersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateAgentTestFolderResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersCreateRequest>;
+              readonly schema: typeof zod.ElevenLabsCreateAgentTestFolderRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6360,7 +6584,7 @@ export type ElevenLabsProvider = {
           resubmit: {
             (testInvocationId: string, request: V1ConvaiTestInvocationsResubmitRequest, signal?: AbortSignal): Promise<ElevenLabsResubmitTestsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiTestInvocationsResubmitRequest>;
+            readonly schema: typeof zod.ElevenLabsResubmitTestsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6373,7 +6597,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiTagsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateConversationTagResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiTagsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateConversationTagRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6386,7 +6610,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiSecretsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateWorkspaceSecretResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSecretsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateWorkspaceSecretRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6399,7 +6623,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiEnvironmentVariablesCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateEnvironmentVariableResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateEnvironmentVariableRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6412,7 +6636,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiToolsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreateToolResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiToolsCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateToolRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6425,7 +6649,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiMcpServersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiMcpServersCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateMcpServerRequestSchema;
           };
           toolApprovals: {
             /**
@@ -6435,7 +6659,7 @@ export type ElevenLabsProvider = {
             create: {
               (mcpServerId: string, request: V1ConvaiMcpServersToolApprovalsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiMcpServersToolApprovalsCreateRequest>;
+              readonly schema: typeof zod.ElevenLabsCreateMcpServerToolApprovalRequestSchema;
             };
           };
           toolConfigs: {
@@ -6446,7 +6670,7 @@ export type ElevenLabsProvider = {
             create: {
               (mcpServerId: string, request: V1ConvaiMcpServersToolConfigsCreateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsCreateRequest>;
+              readonly schema: typeof zod.ElevenLabsCreateMcpToolConfigOverrideRequestSchema;
             };
           };
         };
@@ -6458,7 +6682,7 @@ export type ElevenLabsProvider = {
           submit: {
             (request: V1ConvaiBatchCallingSubmitRequest, signal?: AbortSignal): Promise<ElevenLabsBatchCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiBatchCallingSubmitRequest>;
+            readonly schema: typeof zod.ElevenLabsSubmitBatchCallRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/batch-calling/{batchId}/cancel`
@@ -6483,7 +6707,7 @@ export type ElevenLabsProvider = {
           url: {
             (request: V1ConvaiKnowledgeBaseUrlRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUrlRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromUrlRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6494,7 +6718,7 @@ export type ElevenLabsProvider = {
           text: {
             (request: V1ConvaiKnowledgeBaseTextRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromTextResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseTextRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromTextRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6505,7 +6729,7 @@ export type ElevenLabsProvider = {
           file: {
             (request?: V1ConvaiKnowledgeBaseFileRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseDocumentFromFileResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFileRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseDocumentFromFileRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/folder`
@@ -6514,7 +6738,7 @@ export type ElevenLabsProvider = {
           folder: {
             (request: V1ConvaiKnowledgeBaseFolderRequest, signal?: AbortSignal): Promise<ElevenLabsCreateKnowledgeBaseFolderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseFolderRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateKnowledgeBaseFolderRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/refresh`
@@ -6531,7 +6755,7 @@ export type ElevenLabsProvider = {
             batch: {
               (request: V1ConvaiKnowledgeBaseRagIndexBatchRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseRagIndexesResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexBatchRequest>;
+              readonly schema: typeof zod.ElevenLabsComputeKnowledgeBaseRagIndexesRequestSchema;
             };
             /**
              * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/rag-index`
@@ -6540,7 +6764,7 @@ export type ElevenLabsProvider = {
             compute: {
               (documentationId: string, request: V1ConvaiKnowledgeBaseRagIndexComputeRequest, signal?: AbortSignal): Promise<ElevenLabsComputeKnowledgeBaseDocumentRagIndexResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiKnowledgeBaseRagIndexComputeRequest>;
+              readonly schema: typeof zod.ElevenLabsComputeKnowledgeBaseDocumentRagIndexRequestSchema;
             };
           };
           /**
@@ -6550,7 +6774,7 @@ export type ElevenLabsProvider = {
           bulkMove: {
             (request: V1ConvaiKnowledgeBaseBulkMoveRequest, signal?: AbortSignal): Promise<ElevenLabsBulkMoveKnowledgeBaseDocumentsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseBulkMoveRequest>;
+            readonly schema: typeof zod.ElevenLabsBulkMoveKnowledgeBaseDocumentsRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentId}/move`
@@ -6559,7 +6783,7 @@ export type ElevenLabsProvider = {
           move: {
             (documentId: string, request?: V1ConvaiKnowledgeBaseMoveRequest, signal?: AbortSignal): Promise<ElevenLabsMoveKnowledgeBaseEntityResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseMoveRequest>;
+            readonly schema: typeof zod.ElevenLabsMoveKnowledgeBaseEntityRequestSchema;
           };
         };
         conversations: {
@@ -6570,7 +6794,7 @@ export type ElevenLabsProvider = {
           feedback: {
             (conversationId: string, request?: V1ConvaiConversationsFeedbackRequest, signal?: AbortSignal): Promise<ElevenLabsConversationFeedbackResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsFeedbackRequest>;
+            readonly schema: typeof zod.ElevenLabsConversationFeedbackRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/files`
@@ -6579,7 +6803,7 @@ export type ElevenLabsProvider = {
           files: {
             (conversationId: string, request: V1ConvaiConversationsFilesRequest, signal?: AbortSignal): Promise<ElevenLabsUploadConversationFileResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsFilesRequest>;
+            readonly schema: typeof zod.ElevenLabsUploadConversationFileRequestSchema;
           } & {
             /**
              * `DELETE https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/files/{fileId}`
@@ -6596,7 +6820,7 @@ export type ElevenLabsProvider = {
           tags: {
             (conversationId: string, request: V1ConvaiConversationsTagsRequest, signal?: AbortSignal): Promise<ElevenLabsAssignConversationTagsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiConversationsTagsRequest>;
+            readonly schema: typeof zod.ElevenLabsAssignConversationTagsRequestSchema;
           } & {
             /**
              * `DELETE https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/tags/{tagId}`
@@ -6620,7 +6844,7 @@ export type ElevenLabsProvider = {
             evaluations: {
               (conversationId: string, request: V1ConvaiConversationsAnalysisEvaluationsRequest, signal?: AbortSignal): Promise<ElevenLabsRunConversationEvaluationsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiConversationsAnalysisEvaluationsRequest>;
+              readonly schema: typeof zod.ElevenLabsRunConversationEvaluationsRequestSchema;
             };
           };
         };
@@ -6632,7 +6856,7 @@ export type ElevenLabsProvider = {
           clientSecrets: {
             (request?: V1ConvaiRealtimeClientSecretsRequest, signal?: AbortSignal): Promise<ElevenLabsCreateRealtimeClientSecretResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiRealtimeClientSecretsRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateRealtimeClientSecretRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6645,7 +6869,7 @@ export type ElevenLabsProvider = {
           create: {
             (request: V1ConvaiPhoneNumbersCreateRequest, signal?: AbortSignal): Promise<ElevenLabsCreatePhoneNumberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiPhoneNumbersCreateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreatePhoneNumberRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6658,7 +6882,7 @@ export type ElevenLabsProvider = {
           outboundCall: {
             (request: V1ConvaiTwilioOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsTwilioOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiTwilioOutboundCallRequest>;
+            readonly schema: typeof zod.ElevenLabsTwilioOutboundCallRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/twilio/register-call`
@@ -6667,7 +6891,7 @@ export type ElevenLabsProvider = {
           registerCall: {
             (request: V1ConvaiTwilioRegisterCallRequest, signal?: AbortSignal): Promise<ElevenLabsRegisterTwilioCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiTwilioRegisterCallRequest>;
+            readonly schema: typeof zod.ElevenLabsRegisterTwilioCallRequestSchema;
           };
         };
         sipTrunk: {
@@ -6678,7 +6902,7 @@ export type ElevenLabsProvider = {
           outboundCall: {
             (request: V1ConvaiSipTrunkOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsSipTrunkOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSipTrunkOutboundCallRequest>;
+            readonly schema: typeof zod.ElevenLabsSipTrunkOutboundCallRequestSchema;
           };
         };
         exotel: {
@@ -6689,7 +6913,7 @@ export type ElevenLabsProvider = {
           outboundCall: {
             (request: V1ConvaiExotelOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsExotelOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiExotelOutboundCallRequest>;
+            readonly schema: typeof zod.ElevenLabsExotelOutboundCallRequestSchema;
           };
         };
         whatsapp: {
@@ -6700,7 +6924,7 @@ export type ElevenLabsProvider = {
           outboundCall: {
             (request: V1ConvaiWhatsappOutboundCallRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundCallResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiWhatsappOutboundCallRequest>;
+            readonly schema: typeof zod.ElevenLabsWhatsAppOutboundCallRequestSchema;
           };
           /**
            * `POST https://api.elevenlabs.io/v1/convai/whatsapp/outbound-message`
@@ -6709,7 +6933,7 @@ export type ElevenLabsProvider = {
           outboundMessage: {
             (request: V1ConvaiWhatsappOutboundMessageRequest, signal?: AbortSignal): Promise<ElevenLabsWhatsAppOutboundMessageResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiWhatsappOutboundMessageRequest>;
+            readonly schema: typeof zod.ElevenLabsWhatsAppOutboundMessageRequestSchema;
           };
         };
       };
@@ -6721,7 +6945,7 @@ export type ElevenLabsProvider = {
         download: {
           (request: V1HistoryDownloadRequest, signal?: AbortSignal): Promise<ArrayBuffer>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1HistoryDownloadRequest>;
+          readonly schema: typeof zod.ElevenLabsHistoryDownloadRequestSchema;
         };
       };
     };
@@ -6736,7 +6960,7 @@ export type ElevenLabsProvider = {
         update: {
           (id: string, request?: V1PronunciationDictionariesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsPronunciationDictionaryMetadata>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1PronunciationDictionariesUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdatePronunciationDictionaryRequestSchema;
         };
       };
       speechEngine: {
@@ -6747,7 +6971,7 @@ export type ElevenLabsProvider = {
         update: {
           (speechEngineId: string, request?: V1SpeechEngineUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsSpeechEngineResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<V1SpeechEngineUpdateRequest>;
+          readonly schema: typeof zod.ElevenLabsUpdateSpeechEngineRequestSchema;
         };
       };
       productions: {
@@ -6759,7 +6983,7 @@ export type ElevenLabsProvider = {
           update: {
             (orderId: string, request: V1ProductionsOrdersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateOrderResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ProductionsOrdersUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateOrderRequestSchema;
           };
         };
       };
@@ -6772,7 +6996,7 @@ export type ElevenLabsProvider = {
           update: {
             (webhookId: string, request: V1WorkspaceWebhooksUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceWebhookResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceWebhooksUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateWorkspaceWebhookRequestSchema;
           };
         };
         authConnections: {
@@ -6783,7 +7007,7 @@ export type ElevenLabsProvider = {
           update: {
             (authConnectionId: string, request: V1WorkspaceAuthConnectionsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceAuthConnectionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceAuthConnectionsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateWorkspaceAuthConnectionRequestSchema;
           };
         };
       };
@@ -6796,7 +7020,7 @@ export type ElevenLabsProvider = {
           update: {
             (serviceAccountUserId: string, apiKeyId: string, request?: V1ServiceAccountsApiKeysUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateServiceAccountApiKeyResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ServiceAccountsApiKeysUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateServiceAccountApiKeyRequestSchema;
           };
         };
       };
@@ -6809,7 +7033,7 @@ export type ElevenLabsProvider = {
           update: {
             (agentId: string, request?: V1ConvaiAgentsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsGetAgentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateAgentRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6821,7 +7045,7 @@ export type ElevenLabsProvider = {
             update: {
               (agentId: string, branchId: string, request?: V1ConvaiAgentsBranchesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsAgentBranchResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsBranchesUpdateRequest>;
+              readonly schema: typeof zod.ElevenLabsUpdateAgentBranchRequestSchema;
             };
           };
         };
@@ -6834,7 +7058,7 @@ export type ElevenLabsProvider = {
             update: {
               (folderId: string, request: V1ConvaiAgentTestingFoldersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestFolderResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersUpdateRequest>;
+              readonly schema: typeof zod.ElevenLabsUpdateAgentTestFolderRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -6848,7 +7072,7 @@ export type ElevenLabsProvider = {
           update: {
             (tagId: string, request?: V1ConvaiTagsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateConversationTagResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiTagsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateConversationTagRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6861,7 +7085,7 @@ export type ElevenLabsProvider = {
           update: {
             (request?: V1ConvaiSettingsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiSettingsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSettingsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateConvaiSettingsRequestSchema;
           };
           dashboard: {
             /**
@@ -6871,7 +7095,7 @@ export type ElevenLabsProvider = {
             update: {
               (request?: V1ConvaiSettingsDashboardUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsConvaiDashboardSettingsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiSettingsDashboardUpdateRequest>;
+              readonly schema: typeof zod.ElevenLabsUpdateConvaiDashboardSettingsRequestSchema;
             };
           };
         };
@@ -6883,7 +7107,7 @@ export type ElevenLabsProvider = {
           update: {
             (secretId: string, request: V1ConvaiSecretsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWorkspaceSecretResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiSecretsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateWorkspaceSecretRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6896,7 +7120,7 @@ export type ElevenLabsProvider = {
           update: {
             (envVarId: string, request: V1ConvaiEnvironmentVariablesUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateEnvironmentVariableResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiEnvironmentVariablesUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateEnvironmentVariableRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6909,7 +7133,7 @@ export type ElevenLabsProvider = {
           update: {
             (toolId: string, request: V1ConvaiToolsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsToolResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiToolsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateToolRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6922,7 +7146,7 @@ export type ElevenLabsProvider = {
           update: {
             (mcpServerId: string, request?: V1ConvaiMcpServersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiMcpServersUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateMcpServerRequestSchema;
           };
           toolConfigs: {
             /**
@@ -6932,7 +7156,7 @@ export type ElevenLabsProvider = {
             update: {
               (mcpServerId: string, toolName: string, request?: V1ConvaiMcpServersToolConfigsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsMcpServerResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiMcpServersToolConfigsUpdateRequest>;
+              readonly schema: typeof zod.ElevenLabsUpdateMcpToolConfigOverrideRequestSchema;
             };
           };
         };
@@ -6944,7 +7168,7 @@ export type ElevenLabsProvider = {
           update: {
             (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateKnowledgeBaseDocumentRequestSchema;
           };
           /**
            * `PATCH https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/update-file`
@@ -6953,7 +7177,7 @@ export type ElevenLabsProvider = {
           updateFile: {
             (documentationId: string, request?: V1ConvaiKnowledgeBaseUpdateFileRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateKnowledgeBaseFileDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseUpdateFileRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateKnowledgeBaseFileDocumentRequestSchema;
           };
         };
         phoneNumbers: {
@@ -6964,7 +7188,7 @@ export type ElevenLabsProvider = {
           update: {
             (phoneNumberId: string, request?: V1ConvaiPhoneNumbersUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdatePhoneNumberResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiPhoneNumbersUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdatePhoneNumberRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -6977,7 +7201,7 @@ export type ElevenLabsProvider = {
           update: {
             (phoneNumberId: string, request?: V1ConvaiWhatsappAccountsUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateWhatsAppAccountResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiWhatsappAccountsUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsUpdateWhatsAppAccountRequestSchema;
           };
         };
       };
@@ -6998,7 +7222,7 @@ export type ElevenLabsProvider = {
     voices: {
       (request?: V2VoicesRequest, signal?: AbortSignal): Promise<ElevenLabsListVoicesResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V2VoicesRequest>;
+      readonly schema: typeof zod.ElevenLabsListVoicesRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -7076,7 +7300,7 @@ export type ElevenLabsProvider = {
           delete: {
             (request: V1WorkspaceInvitesDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteWorkspaceInviteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1WorkspaceInvitesDeleteRequest>;
+            readonly schema: typeof zod.ElevenLabsDeleteWorkspaceInviteRequestSchema;
           };
         };
         webhooks: {
@@ -7126,7 +7350,7 @@ export type ElevenLabsProvider = {
             delete: {
               (agentId: string, request: V1ConvaiAgentsDraftsDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsAgentDraftResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentsDraftsDeleteRequest>;
+              readonly schema: typeof zod.ElevenLabsDeleteAgentDraftRequestSchema;
             };
           };
         };
@@ -7146,7 +7370,7 @@ export type ElevenLabsProvider = {
             delete: {
               (folderId: string, request?: V1ConvaiAgentTestingFoldersDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteAgentTestFolderResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ConvaiAgentTestingFoldersDeleteRequest>;
+              readonly schema: typeof zod.ElevenLabsDeleteAgentTestFolderRequestSchema;
             };
           };
         };
@@ -7221,7 +7445,7 @@ export type ElevenLabsProvider = {
           delete: {
             (documentationId: string, request?: V1ConvaiKnowledgeBaseDeleteRequest, signal?: AbortSignal): Promise<ElevenLabsDeleteKnowledgeBaseDocumentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiKnowledgeBaseDeleteRequest>;
+            readonly schema: typeof zod.ElevenLabsDeleteKnowledgeBaseDocumentRequestSchema;
           };
           ragIndex: {
             /**
@@ -7300,7 +7524,7 @@ export type ElevenLabsProvider = {
         realtime: {
           (options: ElevenLabsSpeechToTextRealtimeSessionOptions): Promise<ElevenLabsSpeechToTextRealtimeConnection>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<WsV1SpeechToTextRealtimeRequest>;
+          readonly schema: typeof zod.ElevenLabsSpeechToTextRealtimeParamsSchema;
         };
       };
     };
@@ -7316,7 +7540,7 @@ export type ElevenLabsProvider = {
           update: {
             (testId: string, request: V1ConvaiAgentTestingUpdateRequest, signal?: AbortSignal): Promise<ElevenLabsUpdateAgentTestResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ConvaiAgentTestingUpdateRequest>;
+            readonly schema: typeof zod.ElevenLabsCreateAgentTestRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };

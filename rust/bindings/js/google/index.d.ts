@@ -168,34 +168,34 @@ export interface GoogleOptions extends ClientOptions {
 }
 
 /** The request of `WS google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent`. */
-export type WsGoogleCloudAiplatformV1LlmBidiServiceBidiGenerateContentRequest = zod.GoogleBidiGenerateContentSetupMessage;
+export type WsGoogleCloudAiplatformV1LlmBidiServiceBidiGenerateContentRequest = zod.SchemaTypes<typeof zod.GoogleBidiGenerateContentSetupMessageSchema>["input"];
 
 /** The request of `POST v1.projects.locations.global.interactions`. */
-export type V1ProjectsLocationsGlobalInteractionsRequest = zod.GoogleInteractionCreateRequest;
+export type V1ProjectsLocationsGlobalInteractionsRequest = zod.SchemaTypes<typeof zod.GoogleInteractionCreateRequestSchema>["input"];
 
 /** The request of `POST v1.projects.locations.global.publishers.google.models.generateContent`. */
-export type V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest = zod.GoogleGenerateContentRequest;
+export type V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest = zod.SchemaTypes<typeof zod.GoogleGenerateContentRequestSchema>["input"];
 
 /** The request of `POST v1.projects.locations.publishers.google.models.fetchPredictOperation`. */
-export type V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest = zod.GoogleFetchPredictOperationRequest;
+export type V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest = zod.SchemaTypes<typeof zod.GoogleFetchPredictOperationRequestSchema>["input"];
 
 /** The request of `POST v1.projects.locations.publishers.google.models.generateContent`. */
-export type V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest = zod.GoogleGenerateContentRequest;
+export type V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest = zod.SchemaTypes<typeof zod.GoogleGenerateContentRequestSchema>["input"];
 
 /** The request of `POST v1.projects.locations.publishers.google.models.predictLongRunning`. */
-export type V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest = zod.GooglePredictLongRunningRequest;
+export type V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest = zod.SchemaTypes<typeof zod.GooglePredictLongRunningRequestSchema>["input"];
 
 /** The request of `POST v1.publishers.google.models.countTokens`. */
-export type V1PublishersGoogleModelsCountTokensRequest = zod.GoogleCountTokensRequest;
+export type V1PublishersGoogleModelsCountTokensRequest = zod.SchemaTypes<typeof zod.GoogleCountTokensRequestSchema>["input"];
 
 /** The request of `POST v1.publishers.google.models.generateContent`. */
-export type V1PublishersGoogleModelsGenerateContentRequest = zod.GoogleGenerateContentRequest;
+export type V1PublishersGoogleModelsGenerateContentRequest = zod.SchemaTypes<typeof zod.GoogleGenerateContentRequestSchema>["input"];
 
 /** The request of `POST v1internal.retrieveUserQuota`. */
-export type V1internalRetrieveUserQuotaRequest = zod.GoogleRetrieveUserQuotaRequest;
+export type V1internalRetrieveUserQuotaRequest = zod.SchemaTypes<typeof zod.GoogleRetrieveUserQuotaRequestSchema>["input"];
 
 /** The request of `POST v1internal.retrieveUserQuotaSummary`. */
-export type V1internalRetrieveUserQuotaSummaryRequest = zod.GoogleRetrieveUserQuotaSummaryRequest;
+export type V1internalRetrieveUserQuotaSummaryRequest = zod.SchemaTypes<typeof zod.GoogleRetrieveUserQuotaSummaryRequestSchema>["input"];
 
 /** The object `createGoogle` returns: every endpoint at its path. */
 export type GoogleProvider = {
@@ -210,7 +210,7 @@ export type GoogleProvider = {
           countTokens: {
             (model: string, request?: V1PublishersGoogleModelsCountTokensRequest, signal?: AbortSignal): Promise<GoogleCountTokensResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1PublishersGoogleModelsCountTokensRequest>;
+            readonly schema: typeof zod.GoogleCountTokensRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -221,7 +221,7 @@ export type GoogleProvider = {
           generateContent: {
             (model: string, request: V1PublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1PublishersGoogleModelsGenerateContentRequest>;
+            readonly schema: typeof zod.GoogleGenerateContentRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -241,7 +241,7 @@ export type GoogleProvider = {
                 generateContent: {
                   (project: string, model: string, request: V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
-                  readonly schema: RequestSchema<V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest>;
+                  readonly schema: typeof zod.GoogleGenerateContentRequestSchema;
                   /** A recorded example. */
                   readonly example: Json;
                 };
@@ -255,7 +255,7 @@ export type GoogleProvider = {
           interactions: {
             (project: string, request: V1ProjectsLocationsGlobalInteractionsRequest, signal?: AbortSignal): Promise<GoogleInteractionResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<V1ProjectsLocationsGlobalInteractionsRequest>;
+            readonly schema: typeof zod.GoogleInteractionCreateRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -270,7 +270,7 @@ export type GoogleProvider = {
               generateContent: {
                 (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest>;
+                readonly schema: typeof zod.GoogleGenerateContentRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -281,7 +281,7 @@ export type GoogleProvider = {
               predictLongRunning: {
                 (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest>;
+                readonly schema: typeof zod.GooglePredictLongRunningRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -292,7 +292,7 @@ export type GoogleProvider = {
               fetchPredictOperation: {
                 (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest>;
+                readonly schema: typeof zod.GoogleFetchPredictOperationRequestSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -310,7 +310,7 @@ export type GoogleProvider = {
     retrieveUserQuota: {
       (request?: V1internalRetrieveUserQuotaRequest, signal?: AbortSignal): Promise<GoogleRetrieveUserQuotaResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1internalRetrieveUserQuotaRequest>;
+      readonly schema: typeof zod.GoogleRetrieveUserQuotaRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -321,7 +321,7 @@ export type GoogleProvider = {
     retrieveUserQuotaSummary: {
       (request?: V1internalRetrieveUserQuotaSummaryRequest, signal?: AbortSignal): Promise<GoogleRetrieveUserQuotaSummaryResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<V1internalRetrieveUserQuotaSummaryRequest>;
+      readonly schema: typeof zod.GoogleRetrieveUserQuotaSummaryRequestSchema;
     };
   };
   post: {
@@ -336,7 +336,7 @@ export type GoogleProvider = {
             countTokens: {
               (model: string, request?: V1PublishersGoogleModelsCountTokensRequest, signal?: AbortSignal): Promise<GoogleCountTokensResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1PublishersGoogleModelsCountTokensRequest>;
+              readonly schema: typeof zod.GoogleCountTokensRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -347,7 +347,7 @@ export type GoogleProvider = {
             generateContent: {
               (model: string, request: V1PublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1PublishersGoogleModelsGenerateContentRequest>;
+              readonly schema: typeof zod.GoogleGenerateContentRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -367,7 +367,7 @@ export type GoogleProvider = {
                   generateContent: {
                     (project: string, model: string, request: V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                     /** The request schema: what a call takes, and `safeParse`. */
-                    readonly schema: RequestSchema<V1ProjectsLocationsGlobalPublishersGoogleModelsGenerateContentRequest>;
+                    readonly schema: typeof zod.GoogleGenerateContentRequestSchema;
                     /** A recorded example. */
                     readonly example: Json;
                   };
@@ -381,7 +381,7 @@ export type GoogleProvider = {
             interactions: {
               (project: string, request: V1ProjectsLocationsGlobalInteractionsRequest, signal?: AbortSignal): Promise<GoogleInteractionResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<V1ProjectsLocationsGlobalInteractionsRequest>;
+              readonly schema: typeof zod.GoogleInteractionCreateRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -396,7 +396,7 @@ export type GoogleProvider = {
                 generateContent: {
                   (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest, signal?: AbortSignal): Promise<GoogleGenerateContentResponse>;
                   /** The request schema: what a call takes, and `safeParse`. */
-                  readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsGenerateContentRequest>;
+                  readonly schema: typeof zod.GoogleGenerateContentRequestSchema;
                   /** A recorded example. */
                   readonly example: Json;
                 };
@@ -407,7 +407,7 @@ export type GoogleProvider = {
                 predictLongRunning: {
                   (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                   /** The request schema: what a call takes, and `safeParse`. */
-                  readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsPredictLongRunningRequest>;
+                  readonly schema: typeof zod.GooglePredictLongRunningRequestSchema;
                   /** A recorded example. */
                   readonly example: Json;
                 };
@@ -418,7 +418,7 @@ export type GoogleProvider = {
                 fetchPredictOperation: {
                   (project: string, location: string, model: string, request: V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest, signal?: AbortSignal): Promise<GoogleLongRunningOperation>;
                   /** The request schema: what a call takes, and `safeParse`. */
-                  readonly schema: RequestSchema<V1ProjectsLocationsPublishersGoogleModelsFetchPredictOperationRequest>;
+                  readonly schema: typeof zod.GoogleFetchPredictOperationRequestSchema;
                   /** A recorded example. */
                   readonly example: Json;
                 };
@@ -459,7 +459,7 @@ export type GoogleProvider = {
               bidiGenerateContent: {
                 (location: string, options: GoogleBidiGenerateContentSessionOptions): Promise<GoogleBidiGenerateContentConnection>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<WsGoogleCloudAiplatformV1LlmBidiServiceBidiGenerateContentRequest>;
+                readonly schema: typeof zod.GoogleBidiGenerateContentSetupMessageSchema;
               };
             };
           };

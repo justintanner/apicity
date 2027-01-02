@@ -12,7 +12,7 @@ use serde::de::DeserializeOwned;
 use serde_json::Value;
 
 use crate::answers::Answers;
-use crate::surface::Surface;
+use crate::surface::{SchemaTypes, Surface};
 
 /// One provider, loaded from `rust/spec/providers/<name>.json`.
 #[derive(Debug)]
@@ -22,6 +22,8 @@ pub struct Provider {
     pub schemas: &'static str,
     /// The same, read.
     pub tables: &'static Schemas,
+    /// What each named validator accepts and returns in TypeScript.
+    pub schema_types: SchemaTypes,
     /// What the package offers beside its calls.
     pub surface: Surface,
     /// What it declares its endpoints to answer with.
@@ -161,10 +163,17 @@ fn load_provider(path: &Path, dir: &Path) -> Result<Provider, String> {
     // The generator runs once and needs them to its end.
     let schemas: &'static str = Box::leak(schemas.to_string().into_boxed_str());
     let tables = Schemas::read(schemas).map_err(|error| format!("schemas of {source}: {error}"))?;
+    let schema_types: SchemaTypes = read(&dir.join("schema-types").join(&source))?;
+    if !schema_types.schemas.keys().eq(tables.named().keys()) {
+        return Err(format!(
+            "schema types of {source} are stale: run node rust/migrate/schema-types.mjs"
+        ));
+    }
     with_documents(Provider {
         spec,
         schemas,
         tables: Box::leak(Box::new(tables)),
+        schema_types,
         surface: read(&dir.join("surface").join(&source))?,
         answers,
         source,

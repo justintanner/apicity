@@ -1,0 +1,10 @@
+{"schemas":{
+"QuoE164PhoneNumberSchema":{"input":"string"},
+"QuoPhoneNumberIdSchema":{"input":"string"},
+"QuoSendMessageRequestSchema":{"input":"{\n  content: string;\n  from: string;\n  to: string[];\n  phoneNumberId?: string | undefined;\n  userId?: string | undefined;\n  setInboxStatus?: \"done\" | undefined;\n}"},
+"QuoUserIdSchema":{"input":"string"}
+},
+"types":{
+"QuoSendMessageInput":"export type QuoSendMessageInput = SchemaTypes<typeof QuoSendMessageRequestSchema>[\"input\"];",
+"QuoSendMessageParsed":"export type QuoSendMessageParsed = SchemaTypes<typeof QuoSendMessageRequestSchema>[\"output\"];"
+}}

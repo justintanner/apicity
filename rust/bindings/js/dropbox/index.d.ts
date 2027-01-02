@@ -110,52 +110,52 @@ export interface DropboxOptions extends ClientOptions {
 }
 
 /** The request of `POST check.user`. */
-export type CheckUserRequest = zod.DropboxCheckUserRequest;
+export type CheckUserRequest = zod.SchemaTypes<typeof zod.DropboxCheckUserRequestSchema>["input"];
 
 /** The request of `POST files.listFolder`. */
-export type FilesListFolderRequest = zod.DropboxFilesListFolderRequest;
+export type FilesListFolderRequest = zod.SchemaTypes<typeof zod.DropboxFilesListFolderRequestSchema>["input"];
 
 /** The request of `POST files.listFolderContinue`. */
-export type FilesListFolderContinueRequest = zod.DropboxFilesListFolderContinueRequest;
+export type FilesListFolderContinueRequest = zod.SchemaTypes<typeof zod.DropboxFilesListFolderContinueRequestSchema>["input"];
 
 /** The request of `POST files.getMetadata`. */
-export type FilesGetMetadataRequest = zod.DropboxFilesGetMetadataRequest;
+export type FilesGetMetadataRequest = zod.SchemaTypes<typeof zod.DropboxFilesGetMetadataRequestSchema>["input"];
 
 /** The request of `POST files.createFolderV2`. */
-export type FilesCreateFolderV2Request = zod.DropboxFilesCreateFolderV2Request;
+export type FilesCreateFolderV2Request = zod.SchemaTypes<typeof zod.DropboxFilesCreateFolderV2RequestSchema>["input"];
 
 /** The request of `POST files.deleteV2`. */
-export type FilesDeleteV2Request = zod.DropboxFilesDeleteV2Request;
+export type FilesDeleteV2Request = zod.SchemaTypes<typeof zod.DropboxFilesDeleteV2RequestSchema>["input"];
 
 /** The request of `POST files.copyV2`. */
-export type FilesCopyV2Request = zod.DropboxFilesRelocationRequest;
+export type FilesCopyV2Request = zod.SchemaTypes<typeof zod.DropboxFilesRelocationRequestSchema>["input"];
 
 /** The request of `POST files.moveV2`. */
-export type FilesMoveV2Request = zod.DropboxFilesRelocationRequest;
+export type FilesMoveV2Request = zod.SchemaTypes<typeof zod.DropboxFilesRelocationRequestSchema>["input"];
 
 /** The request of `POST files.upload`. */
-export type FilesUploadRequest = zod.DropboxFilesUploadRequest;
+export type FilesUploadRequest = zod.SchemaTypes<typeof zod.DropboxFilesUploadRequestSchema>["input"];
 
 /** The request of `POST files.download`. */
-export type FilesDownloadRequest = zod.DropboxFilesDownloadRequest;
+export type FilesDownloadRequest = zod.SchemaTypes<typeof zod.DropboxFilesDownloadRequestSchema>["input"];
 
 /** The request of `POST sharing.createSharedLinkWithSettings`. */
-export type SharingCreateSharedLinkWithSettingsRequest = zod.DropboxSharingCreateSharedLinkWithSettingsRequest;
+export type SharingCreateSharedLinkWithSettingsRequest = zod.SchemaTypes<typeof zod.DropboxSharingCreateSharedLinkWithSettingsRequestSchema>["input"];
 
 /** The request of `POST sharing.listSharedLinks`. */
-export type SharingListSharedLinksRequest = zod.DropboxSharingListSharedLinksRequest;
+export type SharingListSharedLinksRequest = zod.SchemaTypes<typeof zod.DropboxSharingListSharedLinksRequestSchema>["input"];
 
 /** The request of `POST files.uploadSession.start`. */
-export type FilesUploadSessionStartRequest = zod.DropboxUploadSessionStartRequest;
+export type FilesUploadSessionStartRequest = zod.SchemaTypes<typeof zod.DropboxUploadSessionStartRequestSchema>["input"];
 
 /** The request of `POST files.uploadSession.appendV2`. */
-export type FilesUploadSessionAppendV2Request = zod.DropboxUploadSessionAppendRequest;
+export type FilesUploadSessionAppendV2Request = zod.SchemaTypes<typeof zod.DropboxUploadSessionAppendRequestSchema>["input"];
 
 /** The request of `POST files.uploadSession.finish`. */
-export type FilesUploadSessionFinishRequest = zod.DropboxUploadSessionFinishRequest;
+export type FilesUploadSessionFinishRequest = zod.SchemaTypes<typeof zod.DropboxUploadSessionFinishRequestSchema>["input"];
 
 /** The request of `POST oauth2.token`. */
-export type Oauth2TokenRequest = zod.DropboxOAuthTokenRequest;
+export type Oauth2TokenRequest = zod.SchemaTypes<typeof zod.DropboxOAuthTokenRequestSchema>["input"];
 
 /** The object `createDropbox` returns: every endpoint at its path. */
 export type DropboxProvider = {
@@ -167,7 +167,7 @@ export type DropboxProvider = {
     token: {
       (request: Oauth2TokenRequest, signal?: AbortSignal): Promise<DropboxOAuthTokenResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<Oauth2TokenRequest>;
+      readonly schema: typeof zod.DropboxOAuthTokenRequestSchema;
     };
   };
   check: {
@@ -178,7 +178,7 @@ export type DropboxProvider = {
     user: {
       (request: CheckUserRequest, signal?: AbortSignal): Promise<DropboxCheckUserResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CheckUserRequest>;
+      readonly schema: typeof zod.DropboxCheckUserRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -203,7 +203,7 @@ export type DropboxProvider = {
       start: {
         (request: FilesUploadSessionStartRequest, signal?: AbortSignal): Promise<DropboxUploadSessionStartResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FilesUploadSessionStartRequest>;
+        readonly schema: typeof zod.DropboxUploadSessionStartRequestSchema;
       };
       /**
        * `POST https://content.dropboxapi.com/2/files/upload_session/append_v2`
@@ -212,7 +212,7 @@ export type DropboxProvider = {
       appendV2: {
         (request: FilesUploadSessionAppendV2Request, signal?: AbortSignal): Promise<null>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FilesUploadSessionAppendV2Request>;
+        readonly schema: typeof zod.DropboxUploadSessionAppendRequestSchema;
       };
       /**
        * `POST https://content.dropboxapi.com/2/files/upload_session/finish`
@@ -221,7 +221,7 @@ export type DropboxProvider = {
       finish: {
         (request: FilesUploadSessionFinishRequest, signal?: AbortSignal): Promise<DropboxFileMetadata>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<FilesUploadSessionFinishRequest>;
+        readonly schema: typeof zod.DropboxUploadSessionFinishRequestSchema;
       };
     };
     /**
@@ -231,7 +231,7 @@ export type DropboxProvider = {
     listFolder: {
       (request: FilesListFolderRequest, signal?: AbortSignal): Promise<DropboxFilesListFolderResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesListFolderRequest>;
+      readonly schema: typeof zod.DropboxFilesListFolderRequestSchema;
     };
     /**
      * `POST https://api.dropboxapi.com/2/files/list_folder/continue`
@@ -240,7 +240,7 @@ export type DropboxProvider = {
     listFolderContinue: {
       (request: FilesListFolderContinueRequest, signal?: AbortSignal): Promise<DropboxFilesListFolderResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesListFolderContinueRequest>;
+      readonly schema: typeof zod.DropboxFilesListFolderContinueRequestSchema;
     };
     /**
      * `POST https://api.dropboxapi.com/2/files/get_metadata`
@@ -249,7 +249,7 @@ export type DropboxProvider = {
     getMetadata: {
       (request: FilesGetMetadataRequest, signal?: AbortSignal): Promise<DropboxMetadata>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesGetMetadataRequest>;
+      readonly schema: typeof zod.DropboxFilesGetMetadataRequestSchema;
     };
     /**
      * `POST https://api.dropboxapi.com/2/files/create_folder_v2`
@@ -258,7 +258,7 @@ export type DropboxProvider = {
     createFolderV2: {
       (request: FilesCreateFolderV2Request, signal?: AbortSignal): Promise<DropboxFilesCreateFolderV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesCreateFolderV2Request>;
+      readonly schema: typeof zod.DropboxFilesCreateFolderV2RequestSchema;
     };
     /**
      * `POST https://api.dropboxapi.com/2/files/delete_v2`
@@ -267,7 +267,7 @@ export type DropboxProvider = {
     deleteV2: {
       (request: FilesDeleteV2Request, signal?: AbortSignal): Promise<DropboxFilesDeleteV2Response>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesDeleteV2Request>;
+      readonly schema: typeof zod.DropboxFilesDeleteV2RequestSchema;
     };
     /**
      * `POST https://api.dropboxapi.com/2/files/copy_v2`
@@ -276,7 +276,7 @@ export type DropboxProvider = {
     copyV2: {
       (request: FilesCopyV2Request, signal?: AbortSignal): Promise<DropboxFilesRelocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesCopyV2Request>;
+      readonly schema: typeof zod.DropboxFilesRelocationRequestSchema;
     };
     /**
      * `POST https://api.dropboxapi.com/2/files/move_v2`
@@ -285,7 +285,7 @@ export type DropboxProvider = {
     moveV2: {
       (request: FilesMoveV2Request, signal?: AbortSignal): Promise<DropboxFilesRelocationResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesMoveV2Request>;
+      readonly schema: typeof zod.DropboxFilesRelocationRequestSchema;
     };
     /**
      * `POST https://content.dropboxapi.com/2/files/upload`
@@ -294,7 +294,7 @@ export type DropboxProvider = {
     upload: {
       (request: FilesUploadRequest, signal?: AbortSignal): Promise<DropboxFileMetadata>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesUploadRequest>;
+      readonly schema: typeof zod.DropboxFilesUploadRequestSchema;
     };
     /**
      * `POST https://content.dropboxapi.com/2/files/download`
@@ -303,7 +303,7 @@ export type DropboxProvider = {
     download: {
       (request: FilesDownloadRequest, signal?: AbortSignal): Promise<DropboxFilesDownloadResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FilesDownloadRequest>;
+      readonly schema: typeof zod.DropboxFilesDownloadRequestSchema;
     };
   };
   sharing: {
@@ -314,7 +314,7 @@ export type DropboxProvider = {
     createSharedLinkWithSettings: {
       (request: SharingCreateSharedLinkWithSettingsRequest, signal?: AbortSignal): Promise<DropboxSharingSharedLinkMetadata>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SharingCreateSharedLinkWithSettingsRequest>;
+      readonly schema: typeof zod.DropboxSharingCreateSharedLinkWithSettingsRequestSchema;
     };
     /**
      * `POST https://api.dropboxapi.com/2/sharing/list_shared_links`
@@ -323,7 +323,7 @@ export type DropboxProvider = {
     listSharedLinks: {
       (request?: SharingListSharedLinksRequest, signal?: AbortSignal): Promise<DropboxSharingListSharedLinksResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SharingListSharedLinksRequest>;
+      readonly schema: typeof zod.DropboxSharingListSharedLinksRequestSchema;
     };
   };
 };

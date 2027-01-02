@@ -31,6 +31,210 @@ export type {
   RequestSchema,
 };
 
+export {
+  TelegramAddStickerToSetRequestSchema,
+  TelegramAnswerCallbackQueryRequestSchema,
+  TelegramAnswerChatJoinRequestQueryRequestSchema,
+  TelegramAnswerGuestQueryRequestSchema,
+  TelegramAnswerInlineQueryRequestSchema,
+  TelegramAnswerPreCheckoutQueryRequestSchema,
+  TelegramAnswerShippingQueryRequestSchema,
+  TelegramAnswerWebAppQueryRequestSchema,
+  TelegramApproveChatJoinRequestRequestSchema,
+  TelegramApproveSuggestedPostRequestSchema,
+  TelegramBanChatMemberRequestSchema,
+  TelegramBanChatSenderChatRequestSchema,
+  TelegramBotCommandSchema,
+  TelegramBotCommandScopeSchema,
+  TelegramChatAdministratorRightsSchema,
+  TelegramChatIdSchema,
+  TelegramChatPermissionsSchema,
+  TelegramCloseForumTopicRequestSchema,
+  TelegramCloseGeneralForumTopicRequestSchema,
+  TelegramCloseRequestSchema,
+  TelegramConvertGiftToStarsRequestSchema,
+  TelegramCopyMessageRequestSchema,
+  TelegramCopyMessagesRequestSchema,
+  TelegramCreateChatInviteLinkRequestSchema,
+  TelegramCreateChatSubscriptionInviteLinkRequestSchema,
+  TelegramCreateForumTopicRequestSchema,
+  TelegramCreateInvoiceLinkRequestSchema,
+  TelegramCreateNewStickerSetRequestSchema,
+  TelegramDeclineChatJoinRequestRequestSchema,
+  TelegramDeclineSuggestedPostRequestSchema,
+  TelegramDeleteAllMessageReactionsRequestSchema,
+  TelegramDeleteBusinessMessagesRequestSchema,
+  TelegramDeleteChatPhotoRequestSchema,
+  TelegramDeleteChatStickerSetRequestSchema,
+  TelegramDeleteForumTopicRequestSchema,
+  TelegramDeleteMessageReactionRequestSchema,
+  TelegramDeleteMessageRequestSchema,
+  TelegramDeleteMessagesRequestSchema,
+  TelegramDeleteMyCommandsRequestSchema,
+  TelegramDeleteStickerFromSetRequestSchema,
+  TelegramDeleteStickerSetRequestSchema,
+  TelegramDeleteStoryRequestSchema,
+  TelegramDeleteWebhookRequestSchema,
+  TelegramEditChatInviteLinkRequestSchema,
+  TelegramEditChatSubscriptionInviteLinkRequestSchema,
+  TelegramEditForumTopicRequestSchema,
+  TelegramEditGeneralForumTopicRequestSchema,
+  TelegramEditMessageCaptionRequestSchema,
+  TelegramEditMessageChecklistRequestSchema,
+  TelegramEditMessageLiveLocationRequestSchema,
+  TelegramEditMessageMediaRequestSchema,
+  TelegramEditMessageReplyMarkupRequestSchema,
+  TelegramEditMessageTextRequestSchema,
+  TelegramEditStoryRequestSchema,
+  TelegramEditUserStarSubscriptionRequestSchema,
+  TelegramEmptyRequestSchema,
+  TelegramEntitiesSchema,
+  TelegramExportChatInviteLinkRequestSchema,
+  TelegramForwardMessageRequestSchema,
+  TelegramForwardMessagesRequestSchema,
+  TelegramGenericRequestSchema,
+  TelegramGetAvailableGiftsRequestSchema,
+  TelegramGetBusinessAccountGiftsRequestSchema,
+  TelegramGetBusinessAccountStarBalanceRequestSchema,
+  TelegramGetBusinessConnectionRequestSchema,
+  TelegramGetChatAdministratorsRequestSchema,
+  TelegramGetChatGiftsRequestSchema,
+  TelegramGetChatMemberCountRequestSchema,
+  TelegramGetChatMemberRequestSchema,
+  TelegramGetChatMenuButtonRequestSchema,
+  TelegramGetChatRequestSchema,
+  TelegramGetCustomEmojiStickersRequestSchema,
+  TelegramGetFileRequestSchema,
+  TelegramGetForumTopicIconStickersRequestSchema,
+  TelegramGetGameHighScoresRequestSchema,
+  TelegramGetManagedBotAccessSettingsRequestSchema,
+  TelegramGetManagedBotTokenRequestSchema,
+  TelegramGetMeRequestSchema,
+  TelegramGetMyCommandsRequestSchema,
+  TelegramGetMyDefaultAdministratorRightsRequestSchema,
+  TelegramGetMyDescriptionRequestSchema,
+  TelegramGetMyNameRequestSchema,
+  TelegramGetMyShortDescriptionRequestSchema,
+  TelegramGetMyStarBalanceRequestSchema,
+  TelegramGetStarTransactionsRequestSchema,
+  TelegramGetStickerSetRequestSchema,
+  TelegramGetUpdatesRequestSchema,
+  TelegramGetUserChatBoostsRequestSchema,
+  TelegramGetUserGiftsRequestSchema,
+  TelegramGetUserPersonalChatMessagesRequestSchema,
+  TelegramGetUserProfileAudiosRequestSchema,
+  TelegramGetUserProfilePhotosRequestSchema,
+  TelegramGetWebhookInfoRequestSchema,
+  TelegramGiftPremiumSubscriptionRequestSchema,
+  TelegramHideGeneralForumTopicRequestSchema,
+  TelegramInputChecklistSchema,
+  TelegramInputFileSchema,
+  TelegramInputMediaSchema,
+  TelegramInputPaidMediaSchema,
+  TelegramLeaveChatRequestSchema,
+  TelegramLogOutRequestSchema,
+  TelegramMediaMessageBaseSchema,
+  TelegramMenuButtonSchema,
+  TelegramMessageIdListSchema,
+  TelegramMessageTargetSchema,
+  TelegramOptionsSchema,
+  TelegramParseModeSchema,
+  TelegramPinChatMessageRequestSchema,
+  TelegramPostStoryRequestSchema,
+  TelegramPromoteChatMemberRequestSchema,
+  TelegramReactionTypeSchema,
+  TelegramReadBusinessMessageRequestSchema,
+  TelegramRecordArraySchema,
+  TelegramRecordSchema,
+  TelegramRefundStarPaymentRequestSchema,
+  TelegramRemoveBusinessAccountProfilePhotoRequestSchema,
+  TelegramRemoveChatVerificationRequestSchema,
+  TelegramRemoveMyProfilePhotoRequestSchema,
+  TelegramRemoveUserVerificationRequestSchema,
+  TelegramReopenForumTopicRequestSchema,
+  TelegramReopenGeneralForumTopicRequestSchema,
+  TelegramReplaceManagedBotTokenRequestSchema,
+  TelegramReplaceStickerInSetRequestSchema,
+  TelegramRepostStoryRequestSchema,
+  TelegramRestrictChatMemberRequestSchema,
+  TelegramRevokeChatInviteLinkRequestSchema,
+  TelegramSavePreparedInlineMessageRequestSchema,
+  TelegramSavePreparedKeyboardButtonRequestSchema,
+  TelegramSendAnimationRequestSchema,
+  TelegramSendAudioRequestSchema,
+  TelegramSendChatActionRequestSchema,
+  TelegramSendChatJoinRequestWebAppRequestSchema,
+  TelegramSendChecklistRequestSchema,
+  TelegramSendContactRequestSchema,
+  TelegramSendDiceRequestSchema,
+  TelegramSendDocumentRequestSchema,
+  TelegramSendGameRequestSchema,
+  TelegramSendGiftRequestSchema,
+  TelegramSendInvoiceRequestSchema,
+  TelegramSendLivePhotoRequestSchema,
+  TelegramSendLocationRequestSchema,
+  TelegramSendMediaGroupRequestSchema,
+  TelegramSendMessageBaseSchema,
+  TelegramSendMessageDraftRequestSchema,
+  TelegramSendMessageRequestSchema,
+  TelegramSendPaidMediaRequestSchema,
+  TelegramSendPhotoRequestSchema,
+  TelegramSendPollRequestSchema,
+  TelegramSendRichMessageDraftRequestSchema,
+  TelegramSendRichMessageRequestSchema,
+  TelegramSendStickerRequestSchema,
+  TelegramSendVenueRequestSchema,
+  TelegramSendVideoNoteRequestSchema,
+  TelegramSendVideoRequestSchema,
+  TelegramSendVoiceRequestSchema,
+  TelegramSetBusinessAccountBioRequestSchema,
+  TelegramSetBusinessAccountGiftSettingsRequestSchema,
+  TelegramSetBusinessAccountNameRequestSchema,
+  TelegramSetBusinessAccountProfilePhotoRequestSchema,
+  TelegramSetBusinessAccountUsernameRequestSchema,
+  TelegramSetChatAdministratorCustomTitleRequestSchema,
+  TelegramSetChatDescriptionRequestSchema,
+  TelegramSetChatMemberTagRequestSchema,
+  TelegramSetChatMenuButtonRequestSchema,
+  TelegramSetChatPermissionsRequestSchema,
+  TelegramSetChatPhotoRequestSchema,
+  TelegramSetChatStickerSetRequestSchema,
+  TelegramSetChatTitleRequestSchema,
+  TelegramSetCustomEmojiStickerSetThumbnailRequestSchema,
+  TelegramSetGameScoreRequestSchema,
+  TelegramSetManagedBotAccessSettingsRequestSchema,
+  TelegramSetMessageReactionRequestSchema,
+  TelegramSetMyCommandsRequestSchema,
+  TelegramSetMyDefaultAdministratorRightsRequestSchema,
+  TelegramSetMyDescriptionRequestSchema,
+  TelegramSetMyNameRequestSchema,
+  TelegramSetMyProfilePhotoRequestSchema,
+  TelegramSetMyShortDescriptionRequestSchema,
+  TelegramSetPassportDataErrorsRequestSchema,
+  TelegramSetStickerEmojiListRequestSchema,
+  TelegramSetStickerKeywordsRequestSchema,
+  TelegramSetStickerMaskPositionRequestSchema,
+  TelegramSetStickerPositionInSetRequestSchema,
+  TelegramSetStickerSetThumbnailRequestSchema,
+  TelegramSetStickerSetTitleRequestSchema,
+  TelegramSetUserEmojiStatusRequestSchema,
+  TelegramSetWebhookRequestSchema,
+  TelegramStopMessageLiveLocationRequestSchema,
+  TelegramStopPollRequestSchema,
+  TelegramTransferBusinessAccountStarsRequestSchema,
+  TelegramTransferGiftRequestSchema,
+  TelegramUnbanChatMemberRequestSchema,
+  TelegramUnbanChatSenderChatRequestSchema,
+  TelegramUnhideGeneralForumTopicRequestSchema,
+  TelegramUnpinAllChatMessagesRequestSchema,
+  TelegramUnpinAllForumTopicMessagesRequestSchema,
+  TelegramUnpinAllGeneralForumTopicMessagesRequestSchema,
+  TelegramUnpinChatMessageRequestSchema,
+  TelegramUpgradeGiftRequestSchema,
+  TelegramUploadStickerFileRequestSchema,
+  TelegramVerifyChatRequestSchema,
+  TelegramVerifyUserRequestSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export declare class TelegramError extends ApicityError {
   constructor(message: string, status: number, body?: unknown, code?: unknown);
@@ -43,544 +247,544 @@ export interface TelegramOptions extends ClientOptions {
 }
 
 /** The request of `POST addStickerToSet`. */
-export type AddStickerToSetRequest = zod.TelegramAddStickerToSetRequest;
+export type AddStickerToSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST answerCallbackQuery`. */
-export type AnswerCallbackQueryRequest = zod.TelegramAddStickerToSetRequest;
+export type AnswerCallbackQueryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST answerChatJoinRequestQuery`. */
-export type AnswerChatJoinRequestQueryRequest = zod.TelegramAnswerChatJoinRequestQueryRequest;
+export type AnswerChatJoinRequestQueryRequest = zod.SchemaTypes<typeof zod.TelegramAnswerChatJoinRequestQueryRequestSchema>["input"];
 
 /** The request of `POST answerGuestQuery`. */
-export type AnswerGuestQueryRequest = zod.TelegramAddStickerToSetRequest;
+export type AnswerGuestQueryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST answerInlineQuery`. */
-export type AnswerInlineQueryRequest = zod.TelegramAnswerInlineQueryRequest;
+export type AnswerInlineQueryRequest = zod.SchemaTypes<typeof zod.TelegramAnswerInlineQueryRequestSchema>["input"];
 
 /** The request of `POST answerPreCheckoutQuery`. */
-export type AnswerPreCheckoutQueryRequest = zod.TelegramAddStickerToSetRequest;
+export type AnswerPreCheckoutQueryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST answerShippingQuery`. */
-export type AnswerShippingQueryRequest = zod.TelegramAddStickerToSetRequest;
+export type AnswerShippingQueryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST answerWebAppQuery`. */
-export type AnswerWebAppQueryRequest = zod.TelegramAddStickerToSetRequest;
+export type AnswerWebAppQueryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST approveChatJoinRequest`. */
-export type ApproveChatJoinRequestRequest = zod.TelegramAddStickerToSetRequest;
+export type ApproveChatJoinRequestRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST approveSuggestedPost`. */
-export type ApproveSuggestedPostRequest = zod.TelegramAddStickerToSetRequest;
+export type ApproveSuggestedPostRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST banChatMember`. */
-export type BanChatMemberRequest = zod.TelegramAddStickerToSetRequest;
+export type BanChatMemberRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST banChatSenderChat`. */
-export type BanChatSenderChatRequest = zod.TelegramAddStickerToSetRequest;
+export type BanChatSenderChatRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST close`. */
-export type CloseRequest = zod.TelegramCloseRequest;
+export type CloseRequest = zod.SchemaTypes<typeof zod.TelegramCloseRequestSchema>["input"];
 
 /** The request of `POST closeForumTopic`. */
-export type CloseForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type CloseForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST closeGeneralForumTopic`. */
-export type CloseGeneralForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type CloseGeneralForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST convertGiftToStars`. */
-export type ConvertGiftToStarsRequest = zod.TelegramAddStickerToSetRequest;
+export type ConvertGiftToStarsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST copyMessage`. */
-export type CopyMessageRequest = zod.TelegramCopyMessageRequest;
+export type CopyMessageRequest = zod.SchemaTypes<typeof zod.TelegramCopyMessageRequestSchema>["input"];
 
 /** The request of `POST copyMessages`. */
-export type CopyMessagesRequest = zod.TelegramAddStickerToSetRequest;
+export type CopyMessagesRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST createChatInviteLink`. */
-export type CreateChatInviteLinkRequest = zod.TelegramAddStickerToSetRequest;
+export type CreateChatInviteLinkRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST createChatSubscriptionInviteLink`. */
-export type CreateChatSubscriptionInviteLinkRequest = zod.TelegramAddStickerToSetRequest;
+export type CreateChatSubscriptionInviteLinkRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST createForumTopic`. */
-export type CreateForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type CreateForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST createInvoiceLink`. */
-export type CreateInvoiceLinkRequest = zod.TelegramAddStickerToSetRequest;
+export type CreateInvoiceLinkRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST createNewStickerSet`. */
-export type CreateNewStickerSetRequest = zod.TelegramCreateNewStickerSetRequest;
+export type CreateNewStickerSetRequest = zod.SchemaTypes<typeof zod.TelegramCreateNewStickerSetRequestSchema>["input"];
 
 /** The request of `POST declineChatJoinRequest`. */
-export type DeclineChatJoinRequestRequest = zod.TelegramAddStickerToSetRequest;
+export type DeclineChatJoinRequestRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST declineSuggestedPost`. */
-export type DeclineSuggestedPostRequest = zod.TelegramAddStickerToSetRequest;
+export type DeclineSuggestedPostRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteAllMessageReactions`. */
-export type DeleteAllMessageReactionsRequest = zod.TelegramDeleteAllMessageReactionsRequest;
+export type DeleteAllMessageReactionsRequest = zod.SchemaTypes<typeof zod.TelegramDeleteAllMessageReactionsRequestSchema>["input"];
 
 /** The request of `POST deleteBusinessMessages`. */
-export type DeleteBusinessMessagesRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteBusinessMessagesRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteChatPhoto`. */
-export type DeleteChatPhotoRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteChatPhotoRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteChatStickerSet`. */
-export type DeleteChatStickerSetRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteChatStickerSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteForumTopic`. */
-export type DeleteForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteMessage`. */
-export type DeleteMessageRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteMessageRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteMessageReaction`. */
-export type DeleteMessageReactionRequest = zod.TelegramDeleteMessageReactionRequest;
+export type DeleteMessageReactionRequest = zod.SchemaTypes<typeof zod.TelegramDeleteMessageReactionRequestSchema>["input"];
 
 /** The request of `POST deleteMessages`. */
-export type DeleteMessagesRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteMessagesRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteMyCommands`. */
-export type DeleteMyCommandsRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteMyCommandsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteStickerFromSet`. */
-export type DeleteStickerFromSetRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteStickerFromSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteStickerSet`. */
-export type DeleteStickerSetRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteStickerSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteStory`. */
-export type DeleteStoryRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteStoryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST deleteWebhook`. */
-export type DeleteWebhookRequest = zod.TelegramAddStickerToSetRequest;
+export type DeleteWebhookRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editChatInviteLink`. */
-export type EditChatInviteLinkRequest = zod.TelegramAddStickerToSetRequest;
+export type EditChatInviteLinkRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editChatSubscriptionInviteLink`. */
-export type EditChatSubscriptionInviteLinkRequest = zod.TelegramAddStickerToSetRequest;
+export type EditChatSubscriptionInviteLinkRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editForumTopic`. */
-export type EditForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type EditForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editGeneralForumTopic`. */
-export type EditGeneralForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type EditGeneralForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editMessageCaption`. */
-export type EditMessageCaptionRequest = zod.TelegramAddStickerToSetRequest;
+export type EditMessageCaptionRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editMessageChecklist`. */
-export type EditMessageChecklistRequest = zod.TelegramEditMessageChecklistRequest;
+export type EditMessageChecklistRequest = zod.SchemaTypes<typeof zod.TelegramEditMessageChecklistRequestSchema>["input"];
 
 /** The request of `POST editMessageLiveLocation`. */
-export type EditMessageLiveLocationRequest = zod.TelegramAddStickerToSetRequest;
+export type EditMessageLiveLocationRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editMessageMedia`. */
-export type EditMessageMediaRequest = zod.TelegramAddStickerToSetRequest;
+export type EditMessageMediaRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editMessageReplyMarkup`. */
-export type EditMessageReplyMarkupRequest = zod.TelegramAddStickerToSetRequest;
+export type EditMessageReplyMarkupRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editMessageText`. */
-export type EditMessageTextRequest = zod.TelegramEditMessageTextRequest;
+export type EditMessageTextRequest = zod.SchemaTypes<typeof zod.TelegramEditMessageTextRequestSchema>["input"];
 
 /** The request of `POST editStory`. */
-export type EditStoryRequest = zod.TelegramAddStickerToSetRequest;
+export type EditStoryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST editUserStarSubscription`. */
-export type EditUserStarSubscriptionRequest = zod.TelegramAddStickerToSetRequest;
+export type EditUserStarSubscriptionRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST exportChatInviteLink`. */
-export type ExportChatInviteLinkRequest = zod.TelegramAddStickerToSetRequest;
+export type ExportChatInviteLinkRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST forwardMessage`. */
-export type ForwardMessageRequest = zod.TelegramAddStickerToSetRequest;
+export type ForwardMessageRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST forwardMessages`. */
-export type ForwardMessagesRequest = zod.TelegramForwardMessagesRequest;
+export type ForwardMessagesRequest = zod.SchemaTypes<typeof zod.TelegramForwardMessagesRequestSchema>["input"];
 
 /** The request of `POST getAvailableGifts`. */
-export type GetAvailableGiftsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetAvailableGiftsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getBusinessAccountGifts`. */
-export type GetBusinessAccountGiftsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetBusinessAccountGiftsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getBusinessAccountStarBalance`. */
-export type GetBusinessAccountStarBalanceRequest = zod.TelegramAddStickerToSetRequest;
+export type GetBusinessAccountStarBalanceRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getBusinessConnection`. */
-export type GetBusinessConnectionRequest = zod.TelegramGetBusinessConnectionRequest;
+export type GetBusinessConnectionRequest = zod.SchemaTypes<typeof zod.TelegramGetBusinessConnectionRequestSchema>["input"];
 
 /** The request of `POST getChat`. */
-export type GetChatRequest = zod.TelegramAddStickerToSetRequest;
+export type GetChatRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getChatAdministrators`. */
-export type GetChatAdministratorsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetChatAdministratorsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getChatGifts`. */
-export type GetChatGiftsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetChatGiftsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getChatMember`. */
-export type GetChatMemberRequest = zod.TelegramAddStickerToSetRequest;
+export type GetChatMemberRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getChatMemberCount`. */
-export type GetChatMemberCountRequest = zod.TelegramAddStickerToSetRequest;
+export type GetChatMemberCountRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getChatMenuButton`. */
-export type GetChatMenuButtonRequest = zod.TelegramAddStickerToSetRequest;
+export type GetChatMenuButtonRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getCustomEmojiStickers`. */
-export type GetCustomEmojiStickersRequest = zod.TelegramAddStickerToSetRequest;
+export type GetCustomEmojiStickersRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getFile`. */
-export type GetFileRequest = zod.TelegramGetFileRequest;
+export type GetFileRequest = zod.SchemaTypes<typeof zod.TelegramGetFileRequestSchema>["input"];
 
 /** The request of `POST getForumTopicIconStickers`. */
-export type GetForumTopicIconStickersRequest = zod.TelegramAddStickerToSetRequest;
+export type GetForumTopicIconStickersRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getGameHighScores`. */
-export type GetGameHighScoresRequest = zod.TelegramAddStickerToSetRequest;
+export type GetGameHighScoresRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getManagedBotAccessSettings`. */
-export type GetManagedBotAccessSettingsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetManagedBotAccessSettingsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getManagedBotToken`. */
-export type GetManagedBotTokenRequest = zod.TelegramAddStickerToSetRequest;
+export type GetManagedBotTokenRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getMe`. */
-export type GetMeRequest = zod.TelegramCloseRequest;
+export type GetMeRequest = zod.SchemaTypes<typeof zod.TelegramCloseRequestSchema>["input"];
 
 /** The request of `POST getMyCommands`. */
-export type GetMyCommandsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetMyCommandsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getMyDefaultAdministratorRights`. */
-export type GetMyDefaultAdministratorRightsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetMyDefaultAdministratorRightsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getMyDescription`. */
-export type GetMyDescriptionRequest = zod.TelegramAddStickerToSetRequest;
+export type GetMyDescriptionRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getMyName`. */
-export type GetMyNameRequest = zod.TelegramAddStickerToSetRequest;
+export type GetMyNameRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getMyShortDescription`. */
-export type GetMyShortDescriptionRequest = zod.TelegramAddStickerToSetRequest;
+export type GetMyShortDescriptionRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getMyStarBalance`. */
-export type GetMyStarBalanceRequest = zod.TelegramCloseRequest;
+export type GetMyStarBalanceRequest = zod.SchemaTypes<typeof zod.TelegramCloseRequestSchema>["input"];
 
 /** The request of `POST getStarTransactions`. */
-export type GetStarTransactionsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetStarTransactionsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getStickerSet`. */
-export type GetStickerSetRequest = zod.TelegramAddStickerToSetRequest;
+export type GetStickerSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getUpdates`. */
-export type GetUpdatesRequest = zod.TelegramGetUpdatesRequest;
+export type GetUpdatesRequest = zod.SchemaTypes<typeof zod.TelegramGetUpdatesRequestSchema>["input"];
 
 /** The request of `POST getUserChatBoosts`. */
-export type GetUserChatBoostsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetUserChatBoostsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getUserGifts`. */
-export type GetUserGiftsRequest = zod.TelegramAddStickerToSetRequest;
+export type GetUserGiftsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getUserPersonalChatMessages`. */
-export type GetUserPersonalChatMessagesRequest = zod.TelegramAddStickerToSetRequest;
+export type GetUserPersonalChatMessagesRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getUserProfileAudios`. */
-export type GetUserProfileAudiosRequest = zod.TelegramAddStickerToSetRequest;
+export type GetUserProfileAudiosRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getUserProfilePhotos`. */
-export type GetUserProfilePhotosRequest = zod.TelegramAddStickerToSetRequest;
+export type GetUserProfilePhotosRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST getWebhookInfo`. */
-export type GetWebhookInfoRequest = zod.TelegramCloseRequest;
+export type GetWebhookInfoRequest = zod.SchemaTypes<typeof zod.TelegramCloseRequestSchema>["input"];
 
 /** The request of `POST giftPremiumSubscription`. */
-export type GiftPremiumSubscriptionRequest = zod.TelegramGiftPremiumSubscriptionRequest;
+export type GiftPremiumSubscriptionRequest = zod.SchemaTypes<typeof zod.TelegramGiftPremiumSubscriptionRequestSchema>["input"];
 
 /** The request of `POST hideGeneralForumTopic`. */
-export type HideGeneralForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type HideGeneralForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST leaveChat`. */
-export type LeaveChatRequest = zod.TelegramAddStickerToSetRequest;
+export type LeaveChatRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST logOut`. */
-export type LogOutRequest = zod.TelegramCloseRequest;
+export type LogOutRequest = zod.SchemaTypes<typeof zod.TelegramCloseRequestSchema>["input"];
 
 /** The request of `POST pinChatMessage`. */
-export type PinChatMessageRequest = zod.TelegramAddStickerToSetRequest;
+export type PinChatMessageRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST postStory`. */
-export type PostStoryRequest = zod.TelegramPostStoryRequest;
+export type PostStoryRequest = zod.SchemaTypes<typeof zod.TelegramPostStoryRequestSchema>["input"];
 
 /** The request of `POST promoteChatMember`. */
-export type PromoteChatMemberRequest = zod.TelegramAddStickerToSetRequest;
+export type PromoteChatMemberRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST readBusinessMessage`. */
-export type ReadBusinessMessageRequest = zod.TelegramAddStickerToSetRequest;
+export type ReadBusinessMessageRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST refundStarPayment`. */
-export type RefundStarPaymentRequest = zod.TelegramAddStickerToSetRequest;
+export type RefundStarPaymentRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST removeBusinessAccountProfilePhoto`. */
-export type RemoveBusinessAccountProfilePhotoRequest = zod.TelegramAddStickerToSetRequest;
+export type RemoveBusinessAccountProfilePhotoRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST removeChatVerification`. */
-export type RemoveChatVerificationRequest = zod.TelegramAddStickerToSetRequest;
+export type RemoveChatVerificationRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST removeMyProfilePhoto`. */
-export type RemoveMyProfilePhotoRequest = zod.TelegramCloseRequest;
+export type RemoveMyProfilePhotoRequest = zod.SchemaTypes<typeof zod.TelegramCloseRequestSchema>["input"];
 
 /** The request of `POST removeUserVerification`. */
-export type RemoveUserVerificationRequest = zod.TelegramAddStickerToSetRequest;
+export type RemoveUserVerificationRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST reopenForumTopic`. */
-export type ReopenForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type ReopenForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST reopenGeneralForumTopic`. */
-export type ReopenGeneralForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type ReopenGeneralForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST replaceManagedBotToken`. */
-export type ReplaceManagedBotTokenRequest = zod.TelegramAddStickerToSetRequest;
+export type ReplaceManagedBotTokenRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST replaceStickerInSet`. */
-export type ReplaceStickerInSetRequest = zod.TelegramAddStickerToSetRequest;
+export type ReplaceStickerInSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST repostStory`. */
-export type RepostStoryRequest = zod.TelegramAddStickerToSetRequest;
+export type RepostStoryRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST restrictChatMember`. */
-export type RestrictChatMemberRequest = zod.TelegramAddStickerToSetRequest;
+export type RestrictChatMemberRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST revokeChatInviteLink`. */
-export type RevokeChatInviteLinkRequest = zod.TelegramAddStickerToSetRequest;
+export type RevokeChatInviteLinkRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST savePreparedInlineMessage`. */
-export type SavePreparedInlineMessageRequest = zod.TelegramAddStickerToSetRequest;
+export type SavePreparedInlineMessageRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST savePreparedKeyboardButton`. */
-export type SavePreparedKeyboardButtonRequest = zod.TelegramAddStickerToSetRequest;
+export type SavePreparedKeyboardButtonRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendAnimation`. */
-export type SendAnimationRequest = zod.TelegramAddStickerToSetRequest;
+export type SendAnimationRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendAudio`. */
-export type SendAudioRequest = zod.TelegramSendAudioRequest;
+export type SendAudioRequest = zod.SchemaTypes<typeof zod.TelegramSendAudioRequestSchema>["input"];
 
 /** The request of `POST sendChatAction`. */
-export type SendChatActionRequest = zod.TelegramAddStickerToSetRequest;
+export type SendChatActionRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendChatJoinRequestWebApp`. */
-export type SendChatJoinRequestWebAppRequest = zod.TelegramSendChatJoinRequestWebAppRequest;
+export type SendChatJoinRequestWebAppRequest = zod.SchemaTypes<typeof zod.TelegramSendChatJoinRequestWebAppRequestSchema>["input"];
 
 /** The request of `POST sendChecklist`. */
-export type SendChecklistRequest = zod.TelegramAddStickerToSetRequest;
+export type SendChecklistRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendContact`. */
-export type SendContactRequest = zod.TelegramAddStickerToSetRequest;
+export type SendContactRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendDice`. */
-export type SendDiceRequest = zod.TelegramAddStickerToSetRequest;
+export type SendDiceRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendDocument`. */
-export type SendDocumentRequest = zod.TelegramSendDocumentRequest;
+export type SendDocumentRequest = zod.SchemaTypes<typeof zod.TelegramSendDocumentRequestSchema>["input"];
 
 /** The request of `POST sendGame`. */
-export type SendGameRequest = zod.TelegramSendGameRequest;
+export type SendGameRequest = zod.SchemaTypes<typeof zod.TelegramSendGameRequestSchema>["input"];
 
 /** The request of `POST sendGift`. */
-export type SendGiftRequest = zod.TelegramAddStickerToSetRequest;
+export type SendGiftRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendInvoice`. */
-export type SendInvoiceRequest = zod.TelegramSendInvoiceRequest;
+export type SendInvoiceRequest = zod.SchemaTypes<typeof zod.TelegramSendInvoiceRequestSchema>["input"];
 
 /** The request of `POST sendLivePhoto`. */
-export type SendLivePhotoRequest = zod.TelegramAddStickerToSetRequest;
+export type SendLivePhotoRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendLocation`. */
-export type SendLocationRequest = zod.TelegramAddStickerToSetRequest;
+export type SendLocationRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendMediaGroup`. */
-export type SendMediaGroupRequest = zod.TelegramSendMediaGroupRequest;
+export type SendMediaGroupRequest = zod.SchemaTypes<typeof zod.TelegramSendMediaGroupRequestSchema>["input"];
 
 /** The request of `POST sendMessage`. */
-export type SendMessageRequest = zod.TelegramSendMessageRequest;
+export type SendMessageRequest = zod.SchemaTypes<typeof zod.TelegramSendMessageRequestSchema>["input"];
 
 /** The request of `POST sendMessageDraft`. */
-export type SendMessageDraftRequest = zod.TelegramAddStickerToSetRequest;
+export type SendMessageDraftRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendPaidMedia`. */
-export type SendPaidMediaRequest = zod.TelegramSendPaidMediaRequest;
+export type SendPaidMediaRequest = zod.SchemaTypes<typeof zod.TelegramSendPaidMediaRequestSchema>["input"];
 
 /** The request of `POST sendPhoto`. */
-export type SendPhotoRequest = zod.TelegramSendPhotoRequest;
+export type SendPhotoRequest = zod.SchemaTypes<typeof zod.TelegramSendPhotoRequestSchema>["input"];
 
 /** The request of `POST sendPoll`. */
-export type SendPollRequest = zod.TelegramSendPollRequest;
+export type SendPollRequest = zod.SchemaTypes<typeof zod.TelegramSendPollRequestSchema>["input"];
 
 /** The request of `POST sendRichMessage`. */
-export type SendRichMessageRequest = zod.TelegramAddStickerToSetRequest;
+export type SendRichMessageRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendRichMessageDraft`. */
-export type SendRichMessageDraftRequest = zod.TelegramAddStickerToSetRequest;
+export type SendRichMessageDraftRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendSticker`. */
-export type SendStickerRequest = zod.TelegramAddStickerToSetRequest;
+export type SendStickerRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendVenue`. */
-export type SendVenueRequest = zod.TelegramAddStickerToSetRequest;
+export type SendVenueRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendVideo`. */
-export type SendVideoRequest = zod.TelegramSendVideoRequest;
+export type SendVideoRequest = zod.SchemaTypes<typeof zod.TelegramSendVideoRequestSchema>["input"];
 
 /** The request of `POST sendVideoNote`. */
-export type SendVideoNoteRequest = zod.TelegramAddStickerToSetRequest;
+export type SendVideoNoteRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST sendVoice`. */
-export type SendVoiceRequest = zod.TelegramSendVoiceRequest;
+export type SendVoiceRequest = zod.SchemaTypes<typeof zod.TelegramSendVoiceRequestSchema>["input"];
 
 /** The request of `POST setBusinessAccountBio`. */
-export type SetBusinessAccountBioRequest = zod.TelegramAddStickerToSetRequest;
+export type SetBusinessAccountBioRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setBusinessAccountGiftSettings`. */
-export type SetBusinessAccountGiftSettingsRequest = zod.TelegramAddStickerToSetRequest;
+export type SetBusinessAccountGiftSettingsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setBusinessAccountName`. */
-export type SetBusinessAccountNameRequest = zod.TelegramAddStickerToSetRequest;
+export type SetBusinessAccountNameRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setBusinessAccountProfilePhoto`. */
-export type SetBusinessAccountProfilePhotoRequest = zod.TelegramAddStickerToSetRequest;
+export type SetBusinessAccountProfilePhotoRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setBusinessAccountUsername`. */
-export type SetBusinessAccountUsernameRequest = zod.TelegramAddStickerToSetRequest;
+export type SetBusinessAccountUsernameRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatAdministratorCustomTitle`. */
-export type SetChatAdministratorCustomTitleRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatAdministratorCustomTitleRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatDescription`. */
-export type SetChatDescriptionRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatDescriptionRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatMemberTag`. */
-export type SetChatMemberTagRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatMemberTagRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatMenuButton`. */
-export type SetChatMenuButtonRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatMenuButtonRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatPermissions`. */
-export type SetChatPermissionsRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatPermissionsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatPhoto`. */
-export type SetChatPhotoRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatPhotoRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatStickerSet`. */
-export type SetChatStickerSetRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatStickerSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setChatTitle`. */
-export type SetChatTitleRequest = zod.TelegramAddStickerToSetRequest;
+export type SetChatTitleRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setCustomEmojiStickerSetThumbnail`. */
-export type SetCustomEmojiStickerSetThumbnailRequest = zod.TelegramAddStickerToSetRequest;
+export type SetCustomEmojiStickerSetThumbnailRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setGameScore`. */
-export type SetGameScoreRequest = zod.TelegramAddStickerToSetRequest;
+export type SetGameScoreRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setManagedBotAccessSettings`. */
-export type SetManagedBotAccessSettingsRequest = zod.TelegramSetManagedBotAccessSettingsRequest;
+export type SetManagedBotAccessSettingsRequest = zod.SchemaTypes<typeof zod.TelegramSetManagedBotAccessSettingsRequestSchema>["input"];
 
 /** The request of `POST setMessageReaction`. */
-export type SetMessageReactionRequest = zod.TelegramSetMessageReactionRequest;
+export type SetMessageReactionRequest = zod.SchemaTypes<typeof zod.TelegramSetMessageReactionRequestSchema>["input"];
 
 /** The request of `POST setMyCommands`. */
-export type SetMyCommandsRequest = zod.TelegramSetMyCommandsRequest;
+export type SetMyCommandsRequest = zod.SchemaTypes<typeof zod.TelegramSetMyCommandsRequestSchema>["input"];
 
 /** The request of `POST setMyDefaultAdministratorRights`. */
-export type SetMyDefaultAdministratorRightsRequest = zod.TelegramAddStickerToSetRequest;
+export type SetMyDefaultAdministratorRightsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setMyDescription`. */
-export type SetMyDescriptionRequest = zod.TelegramSetMyDescriptionRequest;
+export type SetMyDescriptionRequest = zod.SchemaTypes<typeof zod.TelegramSetMyDescriptionRequestSchema>["input"];
 
 /** The request of `POST setMyName`. */
-export type SetMyNameRequest = zod.TelegramSetMyNameRequest;
+export type SetMyNameRequest = zod.SchemaTypes<typeof zod.TelegramSetMyNameRequestSchema>["input"];
 
 /** The request of `POST setMyProfilePhoto`. */
-export type SetMyProfilePhotoRequest = zod.TelegramAddStickerToSetRequest;
+export type SetMyProfilePhotoRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setMyShortDescription`. */
-export type SetMyShortDescriptionRequest = zod.TelegramSetMyShortDescriptionRequest;
+export type SetMyShortDescriptionRequest = zod.SchemaTypes<typeof zod.TelegramSetMyShortDescriptionRequestSchema>["input"];
 
 /** The request of `POST setPassportDataErrors`. */
-export type SetPassportDataErrorsRequest = zod.TelegramSetPassportDataErrorsRequest;
+export type SetPassportDataErrorsRequest = zod.SchemaTypes<typeof zod.TelegramSetPassportDataErrorsRequestSchema>["input"];
 
 /** The request of `POST setStickerEmojiList`. */
-export type SetStickerEmojiListRequest = zod.TelegramAddStickerToSetRequest;
+export type SetStickerEmojiListRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setStickerKeywords`. */
-export type SetStickerKeywordsRequest = zod.TelegramAddStickerToSetRequest;
+export type SetStickerKeywordsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setStickerMaskPosition`. */
-export type SetStickerMaskPositionRequest = zod.TelegramAddStickerToSetRequest;
+export type SetStickerMaskPositionRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setStickerPositionInSet`. */
-export type SetStickerPositionInSetRequest = zod.TelegramAddStickerToSetRequest;
+export type SetStickerPositionInSetRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setStickerSetThumbnail`. */
-export type SetStickerSetThumbnailRequest = zod.TelegramAddStickerToSetRequest;
+export type SetStickerSetThumbnailRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setStickerSetTitle`. */
-export type SetStickerSetTitleRequest = zod.TelegramAddStickerToSetRequest;
+export type SetStickerSetTitleRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST setUserEmojiStatus`. */
-export type SetUserEmojiStatusRequest = zod.TelegramSetUserEmojiStatusRequest;
+export type SetUserEmojiStatusRequest = zod.SchemaTypes<typeof zod.TelegramSetUserEmojiStatusRequestSchema>["input"];
 
 /** The request of `POST setWebhook`. */
-export type SetWebhookRequest = zod.TelegramSetWebhookRequest;
+export type SetWebhookRequest = zod.SchemaTypes<typeof zod.TelegramSetWebhookRequestSchema>["input"];
 
 /** The request of `POST stopMessageLiveLocation`. */
-export type StopMessageLiveLocationRequest = zod.TelegramAddStickerToSetRequest;
+export type StopMessageLiveLocationRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST stopPoll`. */
-export type StopPollRequest = zod.TelegramAddStickerToSetRequest;
+export type StopPollRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST transferBusinessAccountStars`. */
-export type TransferBusinessAccountStarsRequest = zod.TelegramAddStickerToSetRequest;
+export type TransferBusinessAccountStarsRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST transferGift`. */
-export type TransferGiftRequest = zod.TelegramAddStickerToSetRequest;
+export type TransferGiftRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST unbanChatMember`. */
-export type UnbanChatMemberRequest = zod.TelegramAddStickerToSetRequest;
+export type UnbanChatMemberRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST unbanChatSenderChat`. */
-export type UnbanChatSenderChatRequest = zod.TelegramAddStickerToSetRequest;
+export type UnbanChatSenderChatRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST unhideGeneralForumTopic`. */
-export type UnhideGeneralForumTopicRequest = zod.TelegramAddStickerToSetRequest;
+export type UnhideGeneralForumTopicRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST unpinAllChatMessages`. */
-export type UnpinAllChatMessagesRequest = zod.TelegramAddStickerToSetRequest;
+export type UnpinAllChatMessagesRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST unpinAllForumTopicMessages`. */
-export type UnpinAllForumTopicMessagesRequest = zod.TelegramAddStickerToSetRequest;
+export type UnpinAllForumTopicMessagesRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST unpinAllGeneralForumTopicMessages`. */
-export type UnpinAllGeneralForumTopicMessagesRequest = zod.TelegramAddStickerToSetRequest;
+export type UnpinAllGeneralForumTopicMessagesRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST unpinChatMessage`. */
-export type UnpinChatMessageRequest = zod.TelegramAddStickerToSetRequest;
+export type UnpinChatMessageRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST upgradeGift`. */
-export type UpgradeGiftRequest = zod.TelegramAddStickerToSetRequest;
+export type UpgradeGiftRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST uploadStickerFile`. */
-export type UploadStickerFileRequest = zod.TelegramAddStickerToSetRequest;
+export type UploadStickerFileRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST verifyChat`. */
-export type VerifyChatRequest = zod.TelegramAddStickerToSetRequest;
+export type VerifyChatRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The request of `POST verifyUser`. */
-export type VerifyUserRequest = zod.TelegramAddStickerToSetRequest;
+export type VerifyUserRequest = zod.SchemaTypes<typeof zod.TelegramAddStickerToSetRequestSchema>["input"];
 
 /** The object `createTelegram` returns: every endpoint at its path. */
 export type TelegramProvider = {
@@ -591,7 +795,7 @@ export type TelegramProvider = {
   approveSuggestedPost: {
     (request?: ApproveSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ApproveSuggestedPostRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/declineSuggestedPost`
@@ -600,7 +804,7 @@ export type TelegramProvider = {
   declineSuggestedPost: {
     (request?: DeclineSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeclineSuggestedPostRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getUserProfileAudios`
@@ -609,7 +813,7 @@ export type TelegramProvider = {
   getUserProfileAudios: {
     (request?: GetUserProfileAudiosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetUserProfileAudiosRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getUserProfilePhotos`
@@ -618,7 +822,7 @@ export type TelegramProvider = {
   getUserProfilePhotos: {
     (request?: GetUserProfilePhotosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetUserProfilePhotosRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/removeMyProfilePhoto`
@@ -627,7 +831,7 @@ export type TelegramProvider = {
   removeMyProfilePhoto: {
     (request?: RemoveMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RemoveMyProfilePhotoRequest>;
+    readonly schema: typeof zod.TelegramCloseRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setMyProfilePhoto`
@@ -636,7 +840,7 @@ export type TelegramProvider = {
   setMyProfilePhoto: {
     (request?: SetMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetMyProfilePhotoRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/addStickerToSet`
@@ -645,7 +849,7 @@ export type TelegramProvider = {
   addStickerToSet: {
     (request?: AddStickerToSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AddStickerToSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/answerCallbackQuery`
@@ -654,7 +858,7 @@ export type TelegramProvider = {
   answerCallbackQuery: {
     (request?: AnswerCallbackQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AnswerCallbackQueryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/answerChatJoinRequestQuery`
@@ -663,7 +867,7 @@ export type TelegramProvider = {
   answerChatJoinRequestQuery: {
     (request: AnswerChatJoinRequestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AnswerChatJoinRequestQueryRequest>;
+    readonly schema: typeof zod.TelegramAnswerChatJoinRequestQueryRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/answerGuestQuery`
@@ -672,7 +876,7 @@ export type TelegramProvider = {
   answerGuestQuery: {
     (request?: AnswerGuestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AnswerGuestQueryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/answerInlineQuery`
@@ -681,7 +885,7 @@ export type TelegramProvider = {
   answerInlineQuery: {
     (request: AnswerInlineQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AnswerInlineQueryRequest>;
+    readonly schema: typeof zod.TelegramAnswerInlineQueryRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/answerPreCheckoutQuery`
@@ -690,7 +894,7 @@ export type TelegramProvider = {
   answerPreCheckoutQuery: {
     (request?: AnswerPreCheckoutQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AnswerPreCheckoutQueryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/answerShippingQuery`
@@ -699,7 +903,7 @@ export type TelegramProvider = {
   answerShippingQuery: {
     (request?: AnswerShippingQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AnswerShippingQueryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/answerWebAppQuery`
@@ -708,7 +912,7 @@ export type TelegramProvider = {
   answerWebAppQuery: {
     (request?: AnswerWebAppQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<AnswerWebAppQueryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/approveChatJoinRequest`
@@ -717,7 +921,7 @@ export type TelegramProvider = {
   approveChatJoinRequest: {
     (request?: ApproveChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ApproveChatJoinRequestRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/banChatMember`
@@ -726,7 +930,7 @@ export type TelegramProvider = {
   banChatMember: {
     (request?: BanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<BanChatMemberRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/banChatSenderChat`
@@ -735,7 +939,7 @@ export type TelegramProvider = {
   banChatSenderChat: {
     (request?: BanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<BanChatSenderChatRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/close`
@@ -744,7 +948,7 @@ export type TelegramProvider = {
   close: {
     (request?: CloseRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CloseRequest>;
+    readonly schema: typeof zod.TelegramCloseRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/closeForumTopic`
@@ -753,7 +957,7 @@ export type TelegramProvider = {
   closeForumTopic: {
     (request?: CloseForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CloseForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/closeGeneralForumTopic`
@@ -762,7 +966,7 @@ export type TelegramProvider = {
   closeGeneralForumTopic: {
     (request?: CloseGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CloseGeneralForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/convertGiftToStars`
@@ -771,7 +975,7 @@ export type TelegramProvider = {
   convertGiftToStars: {
     (request?: ConvertGiftToStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ConvertGiftToStarsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/copyMessage`
@@ -780,7 +984,7 @@ export type TelegramProvider = {
   copyMessage: {
     (request: CopyMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CopyMessageRequest>;
+    readonly schema: typeof zod.TelegramCopyMessageRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/copyMessages`
@@ -789,7 +993,7 @@ export type TelegramProvider = {
   copyMessages: {
     (request?: CopyMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CopyMessagesRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/createChatInviteLink`
@@ -798,7 +1002,7 @@ export type TelegramProvider = {
   createChatInviteLink: {
     (request?: CreateChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CreateChatInviteLinkRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/createChatSubscriptionInviteLink`
@@ -807,7 +1011,7 @@ export type TelegramProvider = {
   createChatSubscriptionInviteLink: {
     (request?: CreateChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CreateChatSubscriptionInviteLinkRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/createForumTopic`
@@ -816,7 +1020,7 @@ export type TelegramProvider = {
   createForumTopic: {
     (request?: CreateForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CreateForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/createInvoiceLink`
@@ -825,7 +1029,7 @@ export type TelegramProvider = {
   createInvoiceLink: {
     (request?: CreateInvoiceLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CreateInvoiceLinkRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/createNewStickerSet`
@@ -834,7 +1038,7 @@ export type TelegramProvider = {
   createNewStickerSet: {
     (request: CreateNewStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<CreateNewStickerSetRequest>;
+    readonly schema: typeof zod.TelegramCreateNewStickerSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/declineChatJoinRequest`
@@ -843,7 +1047,7 @@ export type TelegramProvider = {
   declineChatJoinRequest: {
     (request?: DeclineChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeclineChatJoinRequestRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteAllMessageReactions`
@@ -852,7 +1056,7 @@ export type TelegramProvider = {
   deleteAllMessageReactions: {
     (request: DeleteAllMessageReactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteAllMessageReactionsRequest>;
+    readonly schema: typeof zod.TelegramDeleteAllMessageReactionsRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteBusinessMessages`
@@ -861,7 +1065,7 @@ export type TelegramProvider = {
   deleteBusinessMessages: {
     (request?: DeleteBusinessMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteBusinessMessagesRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteChatPhoto`
@@ -870,7 +1074,7 @@ export type TelegramProvider = {
   deleteChatPhoto: {
     (request?: DeleteChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteChatPhotoRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteChatStickerSet`
@@ -879,7 +1083,7 @@ export type TelegramProvider = {
   deleteChatStickerSet: {
     (request?: DeleteChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteChatStickerSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteForumTopic`
@@ -888,7 +1092,7 @@ export type TelegramProvider = {
   deleteForumTopic: {
     (request?: DeleteForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteMessage`
@@ -897,7 +1101,7 @@ export type TelegramProvider = {
   deleteMessage: {
     (request?: DeleteMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteMessageRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteMessageReaction`
@@ -906,7 +1110,7 @@ export type TelegramProvider = {
   deleteMessageReaction: {
     (request: DeleteMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteMessageReactionRequest>;
+    readonly schema: typeof zod.TelegramDeleteMessageReactionRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteMessages`
@@ -915,7 +1119,7 @@ export type TelegramProvider = {
   deleteMessages: {
     (request?: DeleteMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteMessagesRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteMyCommands`
@@ -924,7 +1128,7 @@ export type TelegramProvider = {
   deleteMyCommands: {
     (request?: DeleteMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteMyCommandsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteStickerFromSet`
@@ -933,7 +1137,7 @@ export type TelegramProvider = {
   deleteStickerFromSet: {
     (request?: DeleteStickerFromSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteStickerFromSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteStickerSet`
@@ -942,7 +1146,7 @@ export type TelegramProvider = {
   deleteStickerSet: {
     (request?: DeleteStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteStickerSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteStory`
@@ -951,7 +1155,7 @@ export type TelegramProvider = {
   deleteStory: {
     (request?: DeleteStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteStoryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/deleteWebhook`
@@ -960,7 +1164,7 @@ export type TelegramProvider = {
   deleteWebhook: {
     (request?: DeleteWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<DeleteWebhookRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editChatInviteLink`
@@ -969,7 +1173,7 @@ export type TelegramProvider = {
   editChatInviteLink: {
     (request?: EditChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditChatInviteLinkRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editChatSubscriptionInviteLink`
@@ -978,7 +1182,7 @@ export type TelegramProvider = {
   editChatSubscriptionInviteLink: {
     (request?: EditChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditChatSubscriptionInviteLinkRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editForumTopic`
@@ -987,7 +1191,7 @@ export type TelegramProvider = {
   editForumTopic: {
     (request?: EditForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editGeneralForumTopic`
@@ -996,7 +1200,7 @@ export type TelegramProvider = {
   editGeneralForumTopic: {
     (request?: EditGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditGeneralForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editMessageCaption`
@@ -1005,7 +1209,7 @@ export type TelegramProvider = {
   editMessageCaption: {
     (request?: EditMessageCaptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditMessageCaptionRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editMessageChecklist`
@@ -1014,7 +1218,7 @@ export type TelegramProvider = {
   editMessageChecklist: {
     (request: EditMessageChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditMessageChecklistRequest>;
+    readonly schema: typeof zod.TelegramEditMessageChecklistRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editMessageLiveLocation`
@@ -1023,7 +1227,7 @@ export type TelegramProvider = {
   editMessageLiveLocation: {
     (request?: EditMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditMessageLiveLocationRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editMessageMedia`
@@ -1032,7 +1236,7 @@ export type TelegramProvider = {
   editMessageMedia: {
     (request?: EditMessageMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditMessageMediaRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editMessageReplyMarkup`
@@ -1041,7 +1245,7 @@ export type TelegramProvider = {
   editMessageReplyMarkup: {
     (request?: EditMessageReplyMarkupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditMessageReplyMarkupRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editMessageText`
@@ -1050,7 +1254,7 @@ export type TelegramProvider = {
   editMessageText: {
     (request: EditMessageTextRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditMessageTextRequest>;
+    readonly schema: typeof zod.TelegramEditMessageTextRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editStory`
@@ -1059,7 +1263,7 @@ export type TelegramProvider = {
   editStory: {
     (request?: EditStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditStoryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/editUserStarSubscription`
@@ -1068,7 +1272,7 @@ export type TelegramProvider = {
   editUserStarSubscription: {
     (request?: EditUserStarSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<EditUserStarSubscriptionRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/exportChatInviteLink`
@@ -1077,7 +1281,7 @@ export type TelegramProvider = {
   exportChatInviteLink: {
     (request?: ExportChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ExportChatInviteLinkRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/forwardMessage`
@@ -1086,7 +1290,7 @@ export type TelegramProvider = {
   forwardMessage: {
     (request?: ForwardMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ForwardMessageRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/forwardMessages`
@@ -1095,7 +1299,7 @@ export type TelegramProvider = {
   forwardMessages: {
     (request: ForwardMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ForwardMessagesRequest>;
+    readonly schema: typeof zod.TelegramForwardMessagesRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getAvailableGifts`
@@ -1104,7 +1308,7 @@ export type TelegramProvider = {
   getAvailableGifts: {
     (request?: GetAvailableGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetAvailableGiftsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getBusinessAccountGifts`
@@ -1113,7 +1317,7 @@ export type TelegramProvider = {
   getBusinessAccountGifts: {
     (request?: GetBusinessAccountGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetBusinessAccountGiftsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getBusinessAccountStarBalance`
@@ -1122,7 +1326,7 @@ export type TelegramProvider = {
   getBusinessAccountStarBalance: {
     (request?: GetBusinessAccountStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetBusinessAccountStarBalanceRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getBusinessConnection`
@@ -1131,7 +1335,7 @@ export type TelegramProvider = {
   getBusinessConnection: {
     (request: GetBusinessConnectionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetBusinessConnectionRequest>;
+    readonly schema: typeof zod.TelegramGetBusinessConnectionRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getChat`
@@ -1140,7 +1344,7 @@ export type TelegramProvider = {
   getChat: {
     (request?: GetChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetChatRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getChatAdministrators`
@@ -1149,7 +1353,7 @@ export type TelegramProvider = {
   getChatAdministrators: {
     (request?: GetChatAdministratorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetChatAdministratorsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getChatGifts`
@@ -1158,7 +1362,7 @@ export type TelegramProvider = {
   getChatGifts: {
     (request?: GetChatGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetChatGiftsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getChatMember`
@@ -1167,7 +1371,7 @@ export type TelegramProvider = {
   getChatMember: {
     (request?: GetChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetChatMemberRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getChatMemberCount`
@@ -1176,7 +1380,7 @@ export type TelegramProvider = {
   getChatMemberCount: {
     (request?: GetChatMemberCountRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetChatMemberCountRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getChatMenuButton`
@@ -1185,7 +1389,7 @@ export type TelegramProvider = {
   getChatMenuButton: {
     (request?: GetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetChatMenuButtonRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getCustomEmojiStickers`
@@ -1194,7 +1398,7 @@ export type TelegramProvider = {
   getCustomEmojiStickers: {
     (request?: GetCustomEmojiStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetCustomEmojiStickersRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getFile`
@@ -1203,7 +1407,7 @@ export type TelegramProvider = {
   getFile: {
     (request: GetFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetFileRequest>;
+    readonly schema: typeof zod.TelegramGetFileRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getForumTopicIconStickers`
@@ -1212,7 +1416,7 @@ export type TelegramProvider = {
   getForumTopicIconStickers: {
     (request?: GetForumTopicIconStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetForumTopicIconStickersRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getGameHighScores`
@@ -1221,7 +1425,7 @@ export type TelegramProvider = {
   getGameHighScores: {
     (request?: GetGameHighScoresRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetGameHighScoresRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getManagedBotAccessSettings`
@@ -1230,7 +1434,7 @@ export type TelegramProvider = {
   getManagedBotAccessSettings: {
     (request?: GetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetManagedBotAccessSettingsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getManagedBotToken`
@@ -1239,7 +1443,7 @@ export type TelegramProvider = {
   getManagedBotToken: {
     (request?: GetManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetManagedBotTokenRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getMe`
@@ -1248,7 +1452,7 @@ export type TelegramProvider = {
   getMe: {
     (request?: GetMeRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetMeRequest>;
+    readonly schema: typeof zod.TelegramCloseRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getMyCommands`
@@ -1257,7 +1461,7 @@ export type TelegramProvider = {
   getMyCommands: {
     (request?: GetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetMyCommandsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getMyDefaultAdministratorRights`
@@ -1266,7 +1470,7 @@ export type TelegramProvider = {
   getMyDefaultAdministratorRights: {
     (request?: GetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetMyDefaultAdministratorRightsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getMyDescription`
@@ -1275,7 +1479,7 @@ export type TelegramProvider = {
   getMyDescription: {
     (request?: GetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetMyDescriptionRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getMyName`
@@ -1284,7 +1488,7 @@ export type TelegramProvider = {
   getMyName: {
     (request?: GetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetMyNameRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getMyShortDescription`
@@ -1293,7 +1497,7 @@ export type TelegramProvider = {
   getMyShortDescription: {
     (request?: GetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetMyShortDescriptionRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getMyStarBalance`
@@ -1302,7 +1506,7 @@ export type TelegramProvider = {
   getMyStarBalance: {
     (request?: GetMyStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetMyStarBalanceRequest>;
+    readonly schema: typeof zod.TelegramCloseRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getStarTransactions`
@@ -1311,7 +1515,7 @@ export type TelegramProvider = {
   getStarTransactions: {
     (request?: GetStarTransactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetStarTransactionsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getStickerSet`
@@ -1320,7 +1524,7 @@ export type TelegramProvider = {
   getStickerSet: {
     (request?: GetStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetStickerSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getUpdates`
@@ -1329,7 +1533,7 @@ export type TelegramProvider = {
   getUpdates: {
     (request?: GetUpdatesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetUpdatesRequest>;
+    readonly schema: typeof zod.TelegramGetUpdatesRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getUserChatBoosts`
@@ -1338,7 +1542,7 @@ export type TelegramProvider = {
   getUserChatBoosts: {
     (request?: GetUserChatBoostsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetUserChatBoostsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getUserGifts`
@@ -1347,7 +1551,7 @@ export type TelegramProvider = {
   getUserGifts: {
     (request?: GetUserGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetUserGiftsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getUserPersonalChatMessages`
@@ -1356,7 +1560,7 @@ export type TelegramProvider = {
   getUserPersonalChatMessages: {
     (request?: GetUserPersonalChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetUserPersonalChatMessagesRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/getWebhookInfo`
@@ -1365,7 +1569,7 @@ export type TelegramProvider = {
   getWebhookInfo: {
     (request?: GetWebhookInfoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GetWebhookInfoRequest>;
+    readonly schema: typeof zod.TelegramCloseRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/giftPremiumSubscription`
@@ -1374,7 +1578,7 @@ export type TelegramProvider = {
   giftPremiumSubscription: {
     (request: GiftPremiumSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<GiftPremiumSubscriptionRequest>;
+    readonly schema: typeof zod.TelegramGiftPremiumSubscriptionRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/hideGeneralForumTopic`
@@ -1383,7 +1587,7 @@ export type TelegramProvider = {
   hideGeneralForumTopic: {
     (request?: HideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<HideGeneralForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/leaveChat`
@@ -1392,7 +1596,7 @@ export type TelegramProvider = {
   leaveChat: {
     (request?: LeaveChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<LeaveChatRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/logOut`
@@ -1401,7 +1605,7 @@ export type TelegramProvider = {
   logOut: {
     (request?: LogOutRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<LogOutRequest>;
+    readonly schema: typeof zod.TelegramCloseRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/pinChatMessage`
@@ -1410,7 +1614,7 @@ export type TelegramProvider = {
   pinChatMessage: {
     (request?: PinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<PinChatMessageRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/postStory`
@@ -1419,7 +1623,7 @@ export type TelegramProvider = {
   postStory: {
     (request: PostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<PostStoryRequest>;
+    readonly schema: typeof zod.TelegramPostStoryRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/promoteChatMember`
@@ -1428,7 +1632,7 @@ export type TelegramProvider = {
   promoteChatMember: {
     (request?: PromoteChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<PromoteChatMemberRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/readBusinessMessage`
@@ -1437,7 +1641,7 @@ export type TelegramProvider = {
   readBusinessMessage: {
     (request?: ReadBusinessMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ReadBusinessMessageRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/refundStarPayment`
@@ -1446,7 +1650,7 @@ export type TelegramProvider = {
   refundStarPayment: {
     (request?: RefundStarPaymentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RefundStarPaymentRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/removeBusinessAccountProfilePhoto`
@@ -1455,7 +1659,7 @@ export type TelegramProvider = {
   removeBusinessAccountProfilePhoto: {
     (request?: RemoveBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RemoveBusinessAccountProfilePhotoRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/removeChatVerification`
@@ -1464,7 +1668,7 @@ export type TelegramProvider = {
   removeChatVerification: {
     (request?: RemoveChatVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RemoveChatVerificationRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/removeUserVerification`
@@ -1473,7 +1677,7 @@ export type TelegramProvider = {
   removeUserVerification: {
     (request?: RemoveUserVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RemoveUserVerificationRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/reopenForumTopic`
@@ -1482,7 +1686,7 @@ export type TelegramProvider = {
   reopenForumTopic: {
     (request?: ReopenForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ReopenForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/reopenGeneralForumTopic`
@@ -1491,7 +1695,7 @@ export type TelegramProvider = {
   reopenGeneralForumTopic: {
     (request?: ReopenGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ReopenGeneralForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/replaceManagedBotToken`
@@ -1500,7 +1704,7 @@ export type TelegramProvider = {
   replaceManagedBotToken: {
     (request?: ReplaceManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ReplaceManagedBotTokenRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/replaceStickerInSet`
@@ -1509,7 +1713,7 @@ export type TelegramProvider = {
   replaceStickerInSet: {
     (request?: ReplaceStickerInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<ReplaceStickerInSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/repostStory`
@@ -1518,7 +1722,7 @@ export type TelegramProvider = {
   repostStory: {
     (request?: RepostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RepostStoryRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/restrictChatMember`
@@ -1527,7 +1731,7 @@ export type TelegramProvider = {
   restrictChatMember: {
     (request?: RestrictChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RestrictChatMemberRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/revokeChatInviteLink`
@@ -1536,7 +1740,7 @@ export type TelegramProvider = {
   revokeChatInviteLink: {
     (request?: RevokeChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<RevokeChatInviteLinkRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/savePreparedInlineMessage`
@@ -1545,7 +1749,7 @@ export type TelegramProvider = {
   savePreparedInlineMessage: {
     (request?: SavePreparedInlineMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SavePreparedInlineMessageRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/savePreparedKeyboardButton`
@@ -1554,7 +1758,7 @@ export type TelegramProvider = {
   savePreparedKeyboardButton: {
     (request?: SavePreparedKeyboardButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SavePreparedKeyboardButtonRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendAnimation`
@@ -1563,7 +1767,7 @@ export type TelegramProvider = {
   sendAnimation: {
     (request?: SendAnimationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendAnimationRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendAudio`
@@ -1572,7 +1776,7 @@ export type TelegramProvider = {
   sendAudio: {
     (request: SendAudioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendAudioRequest>;
+    readonly schema: typeof zod.TelegramSendAudioRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendChatAction`
@@ -1581,7 +1785,7 @@ export type TelegramProvider = {
   sendChatAction: {
     (request?: SendChatActionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendChatActionRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendChatJoinRequestWebApp`
@@ -1590,7 +1794,7 @@ export type TelegramProvider = {
   sendChatJoinRequestWebApp: {
     (request: SendChatJoinRequestWebAppRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendChatJoinRequestWebAppRequest>;
+    readonly schema: typeof zod.TelegramSendChatJoinRequestWebAppRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendChecklist`
@@ -1599,7 +1803,7 @@ export type TelegramProvider = {
   sendChecklist: {
     (request?: SendChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendChecklistRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendContact`
@@ -1608,7 +1812,7 @@ export type TelegramProvider = {
   sendContact: {
     (request?: SendContactRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendContactRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendDice`
@@ -1617,7 +1821,7 @@ export type TelegramProvider = {
   sendDice: {
     (request?: SendDiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendDiceRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendDocument`
@@ -1626,7 +1830,7 @@ export type TelegramProvider = {
   sendDocument: {
     (request: SendDocumentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendDocumentRequest>;
+    readonly schema: typeof zod.TelegramSendDocumentRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendGame`
@@ -1635,7 +1839,7 @@ export type TelegramProvider = {
   sendGame: {
     (request: SendGameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendGameRequest>;
+    readonly schema: typeof zod.TelegramSendGameRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendGift`
@@ -1644,7 +1848,7 @@ export type TelegramProvider = {
   sendGift: {
     (request?: SendGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendGiftRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendInvoice`
@@ -1653,7 +1857,7 @@ export type TelegramProvider = {
   sendInvoice: {
     (request: SendInvoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendInvoiceRequest>;
+    readonly schema: typeof zod.TelegramSendInvoiceRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendLivePhoto`
@@ -1662,7 +1866,7 @@ export type TelegramProvider = {
   sendLivePhoto: {
     (request?: SendLivePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendLivePhotoRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendLocation`
@@ -1671,7 +1875,7 @@ export type TelegramProvider = {
   sendLocation: {
     (request?: SendLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendLocationRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendMediaGroup`
@@ -1680,7 +1884,7 @@ export type TelegramProvider = {
   sendMediaGroup: {
     (request: SendMediaGroupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendMediaGroupRequest>;
+    readonly schema: typeof zod.TelegramSendMediaGroupRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendMessage`
@@ -1689,7 +1893,7 @@ export type TelegramProvider = {
   sendMessage: {
     (request: SendMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendMessageRequest>;
+    readonly schema: typeof zod.TelegramSendMessageRequestSchema;
     /** A recorded example. */
     readonly example: Json;
   };
@@ -1700,7 +1904,7 @@ export type TelegramProvider = {
   sendMessageDraft: {
     (request?: SendMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendMessageDraftRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendPaidMedia`
@@ -1709,7 +1913,7 @@ export type TelegramProvider = {
   sendPaidMedia: {
     (request: SendPaidMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendPaidMediaRequest>;
+    readonly schema: typeof zod.TelegramSendPaidMediaRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendPhoto`
@@ -1718,7 +1922,7 @@ export type TelegramProvider = {
   sendPhoto: {
     (request: SendPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendPhotoRequest>;
+    readonly schema: typeof zod.TelegramSendPhotoRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendPoll`
@@ -1727,7 +1931,7 @@ export type TelegramProvider = {
   sendPoll: {
     (request: SendPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendPollRequest>;
+    readonly schema: typeof zod.TelegramSendPollRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendRichMessage`
@@ -1736,7 +1940,7 @@ export type TelegramProvider = {
   sendRichMessage: {
     (request?: SendRichMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendRichMessageRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendRichMessageDraft`
@@ -1745,7 +1949,7 @@ export type TelegramProvider = {
   sendRichMessageDraft: {
     (request?: SendRichMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendRichMessageDraftRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendSticker`
@@ -1754,7 +1958,7 @@ export type TelegramProvider = {
   sendSticker: {
     (request?: SendStickerRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendStickerRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendVenue`
@@ -1763,7 +1967,7 @@ export type TelegramProvider = {
   sendVenue: {
     (request?: SendVenueRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendVenueRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendVideo`
@@ -1772,7 +1976,7 @@ export type TelegramProvider = {
   sendVideo: {
     (request: SendVideoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendVideoRequest>;
+    readonly schema: typeof zod.TelegramSendVideoRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendVideoNote`
@@ -1781,7 +1985,7 @@ export type TelegramProvider = {
   sendVideoNote: {
     (request?: SendVideoNoteRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendVideoNoteRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/sendVoice`
@@ -1790,7 +1994,7 @@ export type TelegramProvider = {
   sendVoice: {
     (request: SendVoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SendVoiceRequest>;
+    readonly schema: typeof zod.TelegramSendVoiceRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setBusinessAccountBio`
@@ -1799,7 +2003,7 @@ export type TelegramProvider = {
   setBusinessAccountBio: {
     (request?: SetBusinessAccountBioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetBusinessAccountBioRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setBusinessAccountGiftSettings`
@@ -1808,7 +2012,7 @@ export type TelegramProvider = {
   setBusinessAccountGiftSettings: {
     (request?: SetBusinessAccountGiftSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetBusinessAccountGiftSettingsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setBusinessAccountName`
@@ -1817,7 +2021,7 @@ export type TelegramProvider = {
   setBusinessAccountName: {
     (request?: SetBusinessAccountNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetBusinessAccountNameRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setBusinessAccountProfilePhoto`
@@ -1826,7 +2030,7 @@ export type TelegramProvider = {
   setBusinessAccountProfilePhoto: {
     (request?: SetBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetBusinessAccountProfilePhotoRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setBusinessAccountUsername`
@@ -1835,7 +2039,7 @@ export type TelegramProvider = {
   setBusinessAccountUsername: {
     (request?: SetBusinessAccountUsernameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetBusinessAccountUsernameRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatAdministratorCustomTitle`
@@ -1844,7 +2048,7 @@ export type TelegramProvider = {
   setChatAdministratorCustomTitle: {
     (request?: SetChatAdministratorCustomTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatAdministratorCustomTitleRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatDescription`
@@ -1853,7 +2057,7 @@ export type TelegramProvider = {
   setChatDescription: {
     (request?: SetChatDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatDescriptionRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatMemberTag`
@@ -1862,7 +2066,7 @@ export type TelegramProvider = {
   setChatMemberTag: {
     (request?: SetChatMemberTagRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatMemberTagRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatMenuButton`
@@ -1871,7 +2075,7 @@ export type TelegramProvider = {
   setChatMenuButton: {
     (request?: SetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatMenuButtonRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatPermissions`
@@ -1880,7 +2084,7 @@ export type TelegramProvider = {
   setChatPermissions: {
     (request?: SetChatPermissionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatPermissionsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatPhoto`
@@ -1889,7 +2093,7 @@ export type TelegramProvider = {
   setChatPhoto: {
     (request?: SetChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatPhotoRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatStickerSet`
@@ -1898,7 +2102,7 @@ export type TelegramProvider = {
   setChatStickerSet: {
     (request?: SetChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatStickerSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setChatTitle`
@@ -1907,7 +2111,7 @@ export type TelegramProvider = {
   setChatTitle: {
     (request?: SetChatTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetChatTitleRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setCustomEmojiStickerSetThumbnail`
@@ -1916,7 +2120,7 @@ export type TelegramProvider = {
   setCustomEmojiStickerSetThumbnail: {
     (request?: SetCustomEmojiStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetCustomEmojiStickerSetThumbnailRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setGameScore`
@@ -1925,7 +2129,7 @@ export type TelegramProvider = {
   setGameScore: {
     (request?: SetGameScoreRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetGameScoreRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setManagedBotAccessSettings`
@@ -1934,7 +2138,7 @@ export type TelegramProvider = {
   setManagedBotAccessSettings: {
     (request: SetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetManagedBotAccessSettingsRequest>;
+    readonly schema: typeof zod.TelegramSetManagedBotAccessSettingsRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setMessageReaction`
@@ -1943,7 +2147,7 @@ export type TelegramProvider = {
   setMessageReaction: {
     (request: SetMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetMessageReactionRequest>;
+    readonly schema: typeof zod.TelegramSetMessageReactionRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setMyCommands`
@@ -1952,7 +2156,7 @@ export type TelegramProvider = {
   setMyCommands: {
     (request: SetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetMyCommandsRequest>;
+    readonly schema: typeof zod.TelegramSetMyCommandsRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setMyDefaultAdministratorRights`
@@ -1961,7 +2165,7 @@ export type TelegramProvider = {
   setMyDefaultAdministratorRights: {
     (request?: SetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetMyDefaultAdministratorRightsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setMyDescription`
@@ -1970,7 +2174,7 @@ export type TelegramProvider = {
   setMyDescription: {
     (request?: SetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetMyDescriptionRequest>;
+    readonly schema: typeof zod.TelegramSetMyDescriptionRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setMyName`
@@ -1979,7 +2183,7 @@ export type TelegramProvider = {
   setMyName: {
     (request?: SetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetMyNameRequest>;
+    readonly schema: typeof zod.TelegramSetMyNameRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setMyShortDescription`
@@ -1988,7 +2192,7 @@ export type TelegramProvider = {
   setMyShortDescription: {
     (request?: SetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetMyShortDescriptionRequest>;
+    readonly schema: typeof zod.TelegramSetMyShortDescriptionRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setPassportDataErrors`
@@ -1997,7 +2201,7 @@ export type TelegramProvider = {
   setPassportDataErrors: {
     (request: SetPassportDataErrorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetPassportDataErrorsRequest>;
+    readonly schema: typeof zod.TelegramSetPassportDataErrorsRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setStickerEmojiList`
@@ -2006,7 +2210,7 @@ export type TelegramProvider = {
   setStickerEmojiList: {
     (request?: SetStickerEmojiListRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetStickerEmojiListRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setStickerKeywords`
@@ -2015,7 +2219,7 @@ export type TelegramProvider = {
   setStickerKeywords: {
     (request?: SetStickerKeywordsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetStickerKeywordsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setStickerMaskPosition`
@@ -2024,7 +2228,7 @@ export type TelegramProvider = {
   setStickerMaskPosition: {
     (request?: SetStickerMaskPositionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetStickerMaskPositionRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setStickerPositionInSet`
@@ -2033,7 +2237,7 @@ export type TelegramProvider = {
   setStickerPositionInSet: {
     (request?: SetStickerPositionInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetStickerPositionInSetRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setStickerSetThumbnail`
@@ -2042,7 +2246,7 @@ export type TelegramProvider = {
   setStickerSetThumbnail: {
     (request?: SetStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetStickerSetThumbnailRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setStickerSetTitle`
@@ -2051,7 +2255,7 @@ export type TelegramProvider = {
   setStickerSetTitle: {
     (request?: SetStickerSetTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetStickerSetTitleRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setUserEmojiStatus`
@@ -2060,7 +2264,7 @@ export type TelegramProvider = {
   setUserEmojiStatus: {
     (request: SetUserEmojiStatusRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetUserEmojiStatusRequest>;
+    readonly schema: typeof zod.TelegramSetUserEmojiStatusRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/setWebhook`
@@ -2069,7 +2273,7 @@ export type TelegramProvider = {
   setWebhook: {
     (request: SetWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<SetWebhookRequest>;
+    readonly schema: typeof zod.TelegramSetWebhookRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/stopMessageLiveLocation`
@@ -2078,7 +2282,7 @@ export type TelegramProvider = {
   stopMessageLiveLocation: {
     (request?: StopMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<StopMessageLiveLocationRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/stopPoll`
@@ -2087,7 +2291,7 @@ export type TelegramProvider = {
   stopPoll: {
     (request?: StopPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<StopPollRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/transferBusinessAccountStars`
@@ -2096,7 +2300,7 @@ export type TelegramProvider = {
   transferBusinessAccountStars: {
     (request?: TransferBusinessAccountStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<TransferBusinessAccountStarsRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/transferGift`
@@ -2105,7 +2309,7 @@ export type TelegramProvider = {
   transferGift: {
     (request?: TransferGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<TransferGiftRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/unbanChatMember`
@@ -2114,7 +2318,7 @@ export type TelegramProvider = {
   unbanChatMember: {
     (request?: UnbanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UnbanChatMemberRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/unbanChatSenderChat`
@@ -2123,7 +2327,7 @@ export type TelegramProvider = {
   unbanChatSenderChat: {
     (request?: UnbanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UnbanChatSenderChatRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/unhideGeneralForumTopic`
@@ -2132,7 +2336,7 @@ export type TelegramProvider = {
   unhideGeneralForumTopic: {
     (request?: UnhideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UnhideGeneralForumTopicRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/unpinAllChatMessages`
@@ -2141,7 +2345,7 @@ export type TelegramProvider = {
   unpinAllChatMessages: {
     (request?: UnpinAllChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UnpinAllChatMessagesRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/unpinAllForumTopicMessages`
@@ -2150,7 +2354,7 @@ export type TelegramProvider = {
   unpinAllForumTopicMessages: {
     (request?: UnpinAllForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UnpinAllForumTopicMessagesRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/unpinAllGeneralForumTopicMessages`
@@ -2159,7 +2363,7 @@ export type TelegramProvider = {
   unpinAllGeneralForumTopicMessages: {
     (request?: UnpinAllGeneralForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UnpinAllGeneralForumTopicMessagesRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/unpinChatMessage`
@@ -2168,7 +2372,7 @@ export type TelegramProvider = {
   unpinChatMessage: {
     (request?: UnpinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UnpinChatMessageRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/upgradeGift`
@@ -2177,7 +2381,7 @@ export type TelegramProvider = {
   upgradeGift: {
     (request?: UpgradeGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UpgradeGiftRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/uploadStickerFile`
@@ -2186,7 +2390,7 @@ export type TelegramProvider = {
   uploadStickerFile: {
     (request?: UploadStickerFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<UploadStickerFileRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/verifyChat`
@@ -2195,7 +2399,7 @@ export type TelegramProvider = {
   verifyChat: {
     (request?: VerifyChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<VerifyChatRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   /**
    * `POST https://api.telegram.org/bot{token}/verifyUser`
@@ -2204,7 +2408,7 @@ export type TelegramProvider = {
   verifyUser: {
     (request?: VerifyUserRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
     /** The request schema: what a call takes, and `safeParse`. */
-    readonly schema: RequestSchema<VerifyUserRequest>;
+    readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
   };
   post: {
     /**
@@ -2214,7 +2418,7 @@ export type TelegramProvider = {
     approveSuggestedPost: {
       (request?: ApproveSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApproveSuggestedPostRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/declineSuggestedPost`
@@ -2223,7 +2427,7 @@ export type TelegramProvider = {
     declineSuggestedPost: {
       (request?: DeclineSuggestedPostRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeclineSuggestedPostRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getUserProfileAudios`
@@ -2232,7 +2436,7 @@ export type TelegramProvider = {
     getUserProfileAudios: {
       (request?: GetUserProfileAudiosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetUserProfileAudiosRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getUserProfilePhotos`
@@ -2241,7 +2445,7 @@ export type TelegramProvider = {
     getUserProfilePhotos: {
       (request?: GetUserProfilePhotosRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetUserProfilePhotosRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/removeMyProfilePhoto`
@@ -2250,7 +2454,7 @@ export type TelegramProvider = {
     removeMyProfilePhoto: {
       (request?: RemoveMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RemoveMyProfilePhotoRequest>;
+      readonly schema: typeof zod.TelegramCloseRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setMyProfilePhoto`
@@ -2259,7 +2463,7 @@ export type TelegramProvider = {
     setMyProfilePhoto: {
       (request?: SetMyProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetMyProfilePhotoRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/addStickerToSet`
@@ -2268,7 +2472,7 @@ export type TelegramProvider = {
     addStickerToSet: {
       (request?: AddStickerToSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AddStickerToSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/answerCallbackQuery`
@@ -2277,7 +2481,7 @@ export type TelegramProvider = {
     answerCallbackQuery: {
       (request?: AnswerCallbackQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AnswerCallbackQueryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/answerChatJoinRequestQuery`
@@ -2286,7 +2490,7 @@ export type TelegramProvider = {
     answerChatJoinRequestQuery: {
       (request: AnswerChatJoinRequestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AnswerChatJoinRequestQueryRequest>;
+      readonly schema: typeof zod.TelegramAnswerChatJoinRequestQueryRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/answerGuestQuery`
@@ -2295,7 +2499,7 @@ export type TelegramProvider = {
     answerGuestQuery: {
       (request?: AnswerGuestQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AnswerGuestQueryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/answerInlineQuery`
@@ -2304,7 +2508,7 @@ export type TelegramProvider = {
     answerInlineQuery: {
       (request: AnswerInlineQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AnswerInlineQueryRequest>;
+      readonly schema: typeof zod.TelegramAnswerInlineQueryRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/answerPreCheckoutQuery`
@@ -2313,7 +2517,7 @@ export type TelegramProvider = {
     answerPreCheckoutQuery: {
       (request?: AnswerPreCheckoutQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AnswerPreCheckoutQueryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/answerShippingQuery`
@@ -2322,7 +2526,7 @@ export type TelegramProvider = {
     answerShippingQuery: {
       (request?: AnswerShippingQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AnswerShippingQueryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/answerWebAppQuery`
@@ -2331,7 +2535,7 @@ export type TelegramProvider = {
     answerWebAppQuery: {
       (request?: AnswerWebAppQueryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<AnswerWebAppQueryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/approveChatJoinRequest`
@@ -2340,7 +2544,7 @@ export type TelegramProvider = {
     approveChatJoinRequest: {
       (request?: ApproveChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApproveChatJoinRequestRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/banChatMember`
@@ -2349,7 +2553,7 @@ export type TelegramProvider = {
     banChatMember: {
       (request?: BanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BanChatMemberRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/banChatSenderChat`
@@ -2358,7 +2562,7 @@ export type TelegramProvider = {
     banChatSenderChat: {
       (request?: BanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<BanChatSenderChatRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/close`
@@ -2367,7 +2571,7 @@ export type TelegramProvider = {
     close: {
       (request?: CloseRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CloseRequest>;
+      readonly schema: typeof zod.TelegramCloseRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/closeForumTopic`
@@ -2376,7 +2580,7 @@ export type TelegramProvider = {
     closeForumTopic: {
       (request?: CloseForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CloseForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/closeGeneralForumTopic`
@@ -2385,7 +2589,7 @@ export type TelegramProvider = {
     closeGeneralForumTopic: {
       (request?: CloseGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CloseGeneralForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/convertGiftToStars`
@@ -2394,7 +2598,7 @@ export type TelegramProvider = {
     convertGiftToStars: {
       (request?: ConvertGiftToStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ConvertGiftToStarsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/copyMessage`
@@ -2403,7 +2607,7 @@ export type TelegramProvider = {
     copyMessage: {
       (request: CopyMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CopyMessageRequest>;
+      readonly schema: typeof zod.TelegramCopyMessageRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/copyMessages`
@@ -2412,7 +2616,7 @@ export type TelegramProvider = {
     copyMessages: {
       (request?: CopyMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CopyMessagesRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/createChatInviteLink`
@@ -2421,7 +2625,7 @@ export type TelegramProvider = {
     createChatInviteLink: {
       (request?: CreateChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CreateChatInviteLinkRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/createChatSubscriptionInviteLink`
@@ -2430,7 +2634,7 @@ export type TelegramProvider = {
     createChatSubscriptionInviteLink: {
       (request?: CreateChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CreateChatSubscriptionInviteLinkRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/createForumTopic`
@@ -2439,7 +2643,7 @@ export type TelegramProvider = {
     createForumTopic: {
       (request?: CreateForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CreateForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/createInvoiceLink`
@@ -2448,7 +2652,7 @@ export type TelegramProvider = {
     createInvoiceLink: {
       (request?: CreateInvoiceLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CreateInvoiceLinkRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/createNewStickerSet`
@@ -2457,7 +2661,7 @@ export type TelegramProvider = {
     createNewStickerSet: {
       (request: CreateNewStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<CreateNewStickerSetRequest>;
+      readonly schema: typeof zod.TelegramCreateNewStickerSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/declineChatJoinRequest`
@@ -2466,7 +2670,7 @@ export type TelegramProvider = {
     declineChatJoinRequest: {
       (request?: DeclineChatJoinRequestRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeclineChatJoinRequestRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteAllMessageReactions`
@@ -2475,7 +2679,7 @@ export type TelegramProvider = {
     deleteAllMessageReactions: {
       (request: DeleteAllMessageReactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteAllMessageReactionsRequest>;
+      readonly schema: typeof zod.TelegramDeleteAllMessageReactionsRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteBusinessMessages`
@@ -2484,7 +2688,7 @@ export type TelegramProvider = {
     deleteBusinessMessages: {
       (request?: DeleteBusinessMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteBusinessMessagesRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteChatPhoto`
@@ -2493,7 +2697,7 @@ export type TelegramProvider = {
     deleteChatPhoto: {
       (request?: DeleteChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteChatPhotoRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteChatStickerSet`
@@ -2502,7 +2706,7 @@ export type TelegramProvider = {
     deleteChatStickerSet: {
       (request?: DeleteChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteChatStickerSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteForumTopic`
@@ -2511,7 +2715,7 @@ export type TelegramProvider = {
     deleteForumTopic: {
       (request?: DeleteForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteMessage`
@@ -2520,7 +2724,7 @@ export type TelegramProvider = {
     deleteMessage: {
       (request?: DeleteMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteMessageRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteMessageReaction`
@@ -2529,7 +2733,7 @@ export type TelegramProvider = {
     deleteMessageReaction: {
       (request: DeleteMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteMessageReactionRequest>;
+      readonly schema: typeof zod.TelegramDeleteMessageReactionRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteMessages`
@@ -2538,7 +2742,7 @@ export type TelegramProvider = {
     deleteMessages: {
       (request?: DeleteMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteMessagesRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteMyCommands`
@@ -2547,7 +2751,7 @@ export type TelegramProvider = {
     deleteMyCommands: {
       (request?: DeleteMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteMyCommandsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteStickerFromSet`
@@ -2556,7 +2760,7 @@ export type TelegramProvider = {
     deleteStickerFromSet: {
       (request?: DeleteStickerFromSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteStickerFromSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteStickerSet`
@@ -2565,7 +2769,7 @@ export type TelegramProvider = {
     deleteStickerSet: {
       (request?: DeleteStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteStickerSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteStory`
@@ -2574,7 +2778,7 @@ export type TelegramProvider = {
     deleteStory: {
       (request?: DeleteStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteStoryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/deleteWebhook`
@@ -2583,7 +2787,7 @@ export type TelegramProvider = {
     deleteWebhook: {
       (request?: DeleteWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<DeleteWebhookRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editChatInviteLink`
@@ -2592,7 +2796,7 @@ export type TelegramProvider = {
     editChatInviteLink: {
       (request?: EditChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditChatInviteLinkRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editChatSubscriptionInviteLink`
@@ -2601,7 +2805,7 @@ export type TelegramProvider = {
     editChatSubscriptionInviteLink: {
       (request?: EditChatSubscriptionInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditChatSubscriptionInviteLinkRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editForumTopic`
@@ -2610,7 +2814,7 @@ export type TelegramProvider = {
     editForumTopic: {
       (request?: EditForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editGeneralForumTopic`
@@ -2619,7 +2823,7 @@ export type TelegramProvider = {
     editGeneralForumTopic: {
       (request?: EditGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditGeneralForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editMessageCaption`
@@ -2628,7 +2832,7 @@ export type TelegramProvider = {
     editMessageCaption: {
       (request?: EditMessageCaptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditMessageCaptionRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editMessageChecklist`
@@ -2637,7 +2841,7 @@ export type TelegramProvider = {
     editMessageChecklist: {
       (request: EditMessageChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditMessageChecklistRequest>;
+      readonly schema: typeof zod.TelegramEditMessageChecklistRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editMessageLiveLocation`
@@ -2646,7 +2850,7 @@ export type TelegramProvider = {
     editMessageLiveLocation: {
       (request?: EditMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditMessageLiveLocationRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editMessageMedia`
@@ -2655,7 +2859,7 @@ export type TelegramProvider = {
     editMessageMedia: {
       (request?: EditMessageMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditMessageMediaRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editMessageReplyMarkup`
@@ -2664,7 +2868,7 @@ export type TelegramProvider = {
     editMessageReplyMarkup: {
       (request?: EditMessageReplyMarkupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditMessageReplyMarkupRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editMessageText`
@@ -2673,7 +2877,7 @@ export type TelegramProvider = {
     editMessageText: {
       (request: EditMessageTextRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditMessageTextRequest>;
+      readonly schema: typeof zod.TelegramEditMessageTextRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editStory`
@@ -2682,7 +2886,7 @@ export type TelegramProvider = {
     editStory: {
       (request?: EditStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditStoryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/editUserStarSubscription`
@@ -2691,7 +2895,7 @@ export type TelegramProvider = {
     editUserStarSubscription: {
       (request?: EditUserStarSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<EditUserStarSubscriptionRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/exportChatInviteLink`
@@ -2700,7 +2904,7 @@ export type TelegramProvider = {
     exportChatInviteLink: {
       (request?: ExportChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ExportChatInviteLinkRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/forwardMessage`
@@ -2709,7 +2913,7 @@ export type TelegramProvider = {
     forwardMessage: {
       (request?: ForwardMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ForwardMessageRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/forwardMessages`
@@ -2718,7 +2922,7 @@ export type TelegramProvider = {
     forwardMessages: {
       (request: ForwardMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ForwardMessagesRequest>;
+      readonly schema: typeof zod.TelegramForwardMessagesRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getAvailableGifts`
@@ -2727,7 +2931,7 @@ export type TelegramProvider = {
     getAvailableGifts: {
       (request?: GetAvailableGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetAvailableGiftsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getBusinessAccountGifts`
@@ -2736,7 +2940,7 @@ export type TelegramProvider = {
     getBusinessAccountGifts: {
       (request?: GetBusinessAccountGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetBusinessAccountGiftsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getBusinessAccountStarBalance`
@@ -2745,7 +2949,7 @@ export type TelegramProvider = {
     getBusinessAccountStarBalance: {
       (request?: GetBusinessAccountStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetBusinessAccountStarBalanceRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getBusinessConnection`
@@ -2754,7 +2958,7 @@ export type TelegramProvider = {
     getBusinessConnection: {
       (request: GetBusinessConnectionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetBusinessConnectionRequest>;
+      readonly schema: typeof zod.TelegramGetBusinessConnectionRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getChat`
@@ -2763,7 +2967,7 @@ export type TelegramProvider = {
     getChat: {
       (request?: GetChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetChatRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getChatAdministrators`
@@ -2772,7 +2976,7 @@ export type TelegramProvider = {
     getChatAdministrators: {
       (request?: GetChatAdministratorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetChatAdministratorsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getChatGifts`
@@ -2781,7 +2985,7 @@ export type TelegramProvider = {
     getChatGifts: {
       (request?: GetChatGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetChatGiftsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getChatMember`
@@ -2790,7 +2994,7 @@ export type TelegramProvider = {
     getChatMember: {
       (request?: GetChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetChatMemberRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getChatMemberCount`
@@ -2799,7 +3003,7 @@ export type TelegramProvider = {
     getChatMemberCount: {
       (request?: GetChatMemberCountRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetChatMemberCountRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getChatMenuButton`
@@ -2808,7 +3012,7 @@ export type TelegramProvider = {
     getChatMenuButton: {
       (request?: GetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetChatMenuButtonRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getCustomEmojiStickers`
@@ -2817,7 +3021,7 @@ export type TelegramProvider = {
     getCustomEmojiStickers: {
       (request?: GetCustomEmojiStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetCustomEmojiStickersRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getFile`
@@ -2826,7 +3030,7 @@ export type TelegramProvider = {
     getFile: {
       (request: GetFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetFileRequest>;
+      readonly schema: typeof zod.TelegramGetFileRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getForumTopicIconStickers`
@@ -2835,7 +3039,7 @@ export type TelegramProvider = {
     getForumTopicIconStickers: {
       (request?: GetForumTopicIconStickersRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetForumTopicIconStickersRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getGameHighScores`
@@ -2844,7 +3048,7 @@ export type TelegramProvider = {
     getGameHighScores: {
       (request?: GetGameHighScoresRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetGameHighScoresRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getManagedBotAccessSettings`
@@ -2853,7 +3057,7 @@ export type TelegramProvider = {
     getManagedBotAccessSettings: {
       (request?: GetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetManagedBotAccessSettingsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getManagedBotToken`
@@ -2862,7 +3066,7 @@ export type TelegramProvider = {
     getManagedBotToken: {
       (request?: GetManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetManagedBotTokenRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getMe`
@@ -2871,7 +3075,7 @@ export type TelegramProvider = {
     getMe: {
       (request?: GetMeRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetMeRequest>;
+      readonly schema: typeof zod.TelegramCloseRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getMyCommands`
@@ -2880,7 +3084,7 @@ export type TelegramProvider = {
     getMyCommands: {
       (request?: GetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetMyCommandsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getMyDefaultAdministratorRights`
@@ -2889,7 +3093,7 @@ export type TelegramProvider = {
     getMyDefaultAdministratorRights: {
       (request?: GetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetMyDefaultAdministratorRightsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getMyDescription`
@@ -2898,7 +3102,7 @@ export type TelegramProvider = {
     getMyDescription: {
       (request?: GetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetMyDescriptionRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getMyName`
@@ -2907,7 +3111,7 @@ export type TelegramProvider = {
     getMyName: {
       (request?: GetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetMyNameRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getMyShortDescription`
@@ -2916,7 +3120,7 @@ export type TelegramProvider = {
     getMyShortDescription: {
       (request?: GetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetMyShortDescriptionRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getMyStarBalance`
@@ -2925,7 +3129,7 @@ export type TelegramProvider = {
     getMyStarBalance: {
       (request?: GetMyStarBalanceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetMyStarBalanceRequest>;
+      readonly schema: typeof zod.TelegramCloseRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getStarTransactions`
@@ -2934,7 +3138,7 @@ export type TelegramProvider = {
     getStarTransactions: {
       (request?: GetStarTransactionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetStarTransactionsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getStickerSet`
@@ -2943,7 +3147,7 @@ export type TelegramProvider = {
     getStickerSet: {
       (request?: GetStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetStickerSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getUpdates`
@@ -2952,7 +3156,7 @@ export type TelegramProvider = {
     getUpdates: {
       (request?: GetUpdatesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetUpdatesRequest>;
+      readonly schema: typeof zod.TelegramGetUpdatesRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getUserChatBoosts`
@@ -2961,7 +3165,7 @@ export type TelegramProvider = {
     getUserChatBoosts: {
       (request?: GetUserChatBoostsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetUserChatBoostsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getUserGifts`
@@ -2970,7 +3174,7 @@ export type TelegramProvider = {
     getUserGifts: {
       (request?: GetUserGiftsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetUserGiftsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getUserPersonalChatMessages`
@@ -2979,7 +3183,7 @@ export type TelegramProvider = {
     getUserPersonalChatMessages: {
       (request?: GetUserPersonalChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetUserPersonalChatMessagesRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/getWebhookInfo`
@@ -2988,7 +3192,7 @@ export type TelegramProvider = {
     getWebhookInfo: {
       (request?: GetWebhookInfoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GetWebhookInfoRequest>;
+      readonly schema: typeof zod.TelegramCloseRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/giftPremiumSubscription`
@@ -2997,7 +3201,7 @@ export type TelegramProvider = {
     giftPremiumSubscription: {
       (request: GiftPremiumSubscriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<GiftPremiumSubscriptionRequest>;
+      readonly schema: typeof zod.TelegramGiftPremiumSubscriptionRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/hideGeneralForumTopic`
@@ -3006,7 +3210,7 @@ export type TelegramProvider = {
     hideGeneralForumTopic: {
       (request?: HideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<HideGeneralForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/leaveChat`
@@ -3015,7 +3219,7 @@ export type TelegramProvider = {
     leaveChat: {
       (request?: LeaveChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<LeaveChatRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/logOut`
@@ -3024,7 +3228,7 @@ export type TelegramProvider = {
     logOut: {
       (request?: LogOutRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<LogOutRequest>;
+      readonly schema: typeof zod.TelegramCloseRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/pinChatMessage`
@@ -3033,7 +3237,7 @@ export type TelegramProvider = {
     pinChatMessage: {
       (request?: PinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PinChatMessageRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/postStory`
@@ -3042,7 +3246,7 @@ export type TelegramProvider = {
     postStory: {
       (request: PostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PostStoryRequest>;
+      readonly schema: typeof zod.TelegramPostStoryRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/promoteChatMember`
@@ -3051,7 +3255,7 @@ export type TelegramProvider = {
     promoteChatMember: {
       (request?: PromoteChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<PromoteChatMemberRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/readBusinessMessage`
@@ -3060,7 +3264,7 @@ export type TelegramProvider = {
     readBusinessMessage: {
       (request?: ReadBusinessMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ReadBusinessMessageRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/refundStarPayment`
@@ -3069,7 +3273,7 @@ export type TelegramProvider = {
     refundStarPayment: {
       (request?: RefundStarPaymentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RefundStarPaymentRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/removeBusinessAccountProfilePhoto`
@@ -3078,7 +3282,7 @@ export type TelegramProvider = {
     removeBusinessAccountProfilePhoto: {
       (request?: RemoveBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RemoveBusinessAccountProfilePhotoRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/removeChatVerification`
@@ -3087,7 +3291,7 @@ export type TelegramProvider = {
     removeChatVerification: {
       (request?: RemoveChatVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RemoveChatVerificationRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/removeUserVerification`
@@ -3096,7 +3300,7 @@ export type TelegramProvider = {
     removeUserVerification: {
       (request?: RemoveUserVerificationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RemoveUserVerificationRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/reopenForumTopic`
@@ -3105,7 +3309,7 @@ export type TelegramProvider = {
     reopenForumTopic: {
       (request?: ReopenForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ReopenForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/reopenGeneralForumTopic`
@@ -3114,7 +3318,7 @@ export type TelegramProvider = {
     reopenGeneralForumTopic: {
       (request?: ReopenGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ReopenGeneralForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/replaceManagedBotToken`
@@ -3123,7 +3327,7 @@ export type TelegramProvider = {
     replaceManagedBotToken: {
       (request?: ReplaceManagedBotTokenRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ReplaceManagedBotTokenRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/replaceStickerInSet`
@@ -3132,7 +3336,7 @@ export type TelegramProvider = {
     replaceStickerInSet: {
       (request?: ReplaceStickerInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ReplaceStickerInSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/repostStory`
@@ -3141,7 +3345,7 @@ export type TelegramProvider = {
     repostStory: {
       (request?: RepostStoryRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RepostStoryRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/restrictChatMember`
@@ -3150,7 +3354,7 @@ export type TelegramProvider = {
     restrictChatMember: {
       (request?: RestrictChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RestrictChatMemberRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/revokeChatInviteLink`
@@ -3159,7 +3363,7 @@ export type TelegramProvider = {
     revokeChatInviteLink: {
       (request?: RevokeChatInviteLinkRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<RevokeChatInviteLinkRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/savePreparedInlineMessage`
@@ -3168,7 +3372,7 @@ export type TelegramProvider = {
     savePreparedInlineMessage: {
       (request?: SavePreparedInlineMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SavePreparedInlineMessageRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/savePreparedKeyboardButton`
@@ -3177,7 +3381,7 @@ export type TelegramProvider = {
     savePreparedKeyboardButton: {
       (request?: SavePreparedKeyboardButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SavePreparedKeyboardButtonRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendAnimation`
@@ -3186,7 +3390,7 @@ export type TelegramProvider = {
     sendAnimation: {
       (request?: SendAnimationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendAnimationRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendAudio`
@@ -3195,7 +3399,7 @@ export type TelegramProvider = {
     sendAudio: {
       (request: SendAudioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendAudioRequest>;
+      readonly schema: typeof zod.TelegramSendAudioRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendChatAction`
@@ -3204,7 +3408,7 @@ export type TelegramProvider = {
     sendChatAction: {
       (request?: SendChatActionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendChatActionRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendChatJoinRequestWebApp`
@@ -3213,7 +3417,7 @@ export type TelegramProvider = {
     sendChatJoinRequestWebApp: {
       (request: SendChatJoinRequestWebAppRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendChatJoinRequestWebAppRequest>;
+      readonly schema: typeof zod.TelegramSendChatJoinRequestWebAppRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendChecklist`
@@ -3222,7 +3426,7 @@ export type TelegramProvider = {
     sendChecklist: {
       (request?: SendChecklistRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendChecklistRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendContact`
@@ -3231,7 +3435,7 @@ export type TelegramProvider = {
     sendContact: {
       (request?: SendContactRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendContactRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendDice`
@@ -3240,7 +3444,7 @@ export type TelegramProvider = {
     sendDice: {
       (request?: SendDiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendDiceRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendDocument`
@@ -3249,7 +3453,7 @@ export type TelegramProvider = {
     sendDocument: {
       (request: SendDocumentRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendDocumentRequest>;
+      readonly schema: typeof zod.TelegramSendDocumentRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendGame`
@@ -3258,7 +3462,7 @@ export type TelegramProvider = {
     sendGame: {
       (request: SendGameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendGameRequest>;
+      readonly schema: typeof zod.TelegramSendGameRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendGift`
@@ -3267,7 +3471,7 @@ export type TelegramProvider = {
     sendGift: {
       (request?: SendGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendGiftRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendInvoice`
@@ -3276,7 +3480,7 @@ export type TelegramProvider = {
     sendInvoice: {
       (request: SendInvoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendInvoiceRequest>;
+      readonly schema: typeof zod.TelegramSendInvoiceRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendLivePhoto`
@@ -3285,7 +3489,7 @@ export type TelegramProvider = {
     sendLivePhoto: {
       (request?: SendLivePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendLivePhotoRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendLocation`
@@ -3294,7 +3498,7 @@ export type TelegramProvider = {
     sendLocation: {
       (request?: SendLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendLocationRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendMediaGroup`
@@ -3303,7 +3507,7 @@ export type TelegramProvider = {
     sendMediaGroup: {
       (request: SendMediaGroupRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendMediaGroupRequest>;
+      readonly schema: typeof zod.TelegramSendMediaGroupRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendMessage`
@@ -3312,7 +3516,7 @@ export type TelegramProvider = {
     sendMessage: {
       (request: SendMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendMessageRequest>;
+      readonly schema: typeof zod.TelegramSendMessageRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -3323,7 +3527,7 @@ export type TelegramProvider = {
     sendMessageDraft: {
       (request?: SendMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendMessageDraftRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendPaidMedia`
@@ -3332,7 +3536,7 @@ export type TelegramProvider = {
     sendPaidMedia: {
       (request: SendPaidMediaRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendPaidMediaRequest>;
+      readonly schema: typeof zod.TelegramSendPaidMediaRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendPhoto`
@@ -3341,7 +3545,7 @@ export type TelegramProvider = {
     sendPhoto: {
       (request: SendPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendPhotoRequest>;
+      readonly schema: typeof zod.TelegramSendPhotoRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendPoll`
@@ -3350,7 +3554,7 @@ export type TelegramProvider = {
     sendPoll: {
       (request: SendPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendPollRequest>;
+      readonly schema: typeof zod.TelegramSendPollRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendRichMessage`
@@ -3359,7 +3563,7 @@ export type TelegramProvider = {
     sendRichMessage: {
       (request?: SendRichMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendRichMessageRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendRichMessageDraft`
@@ -3368,7 +3572,7 @@ export type TelegramProvider = {
     sendRichMessageDraft: {
       (request?: SendRichMessageDraftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendRichMessageDraftRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendSticker`
@@ -3377,7 +3581,7 @@ export type TelegramProvider = {
     sendSticker: {
       (request?: SendStickerRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendStickerRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendVenue`
@@ -3386,7 +3590,7 @@ export type TelegramProvider = {
     sendVenue: {
       (request?: SendVenueRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendVenueRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendVideo`
@@ -3395,7 +3599,7 @@ export type TelegramProvider = {
     sendVideo: {
       (request: SendVideoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendVideoRequest>;
+      readonly schema: typeof zod.TelegramSendVideoRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendVideoNote`
@@ -3404,7 +3608,7 @@ export type TelegramProvider = {
     sendVideoNote: {
       (request?: SendVideoNoteRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendVideoNoteRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/sendVoice`
@@ -3413,7 +3617,7 @@ export type TelegramProvider = {
     sendVoice: {
       (request: SendVoiceRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SendVoiceRequest>;
+      readonly schema: typeof zod.TelegramSendVoiceRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setBusinessAccountBio`
@@ -3422,7 +3626,7 @@ export type TelegramProvider = {
     setBusinessAccountBio: {
       (request?: SetBusinessAccountBioRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetBusinessAccountBioRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setBusinessAccountGiftSettings`
@@ -3431,7 +3635,7 @@ export type TelegramProvider = {
     setBusinessAccountGiftSettings: {
       (request?: SetBusinessAccountGiftSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetBusinessAccountGiftSettingsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setBusinessAccountName`
@@ -3440,7 +3644,7 @@ export type TelegramProvider = {
     setBusinessAccountName: {
       (request?: SetBusinessAccountNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetBusinessAccountNameRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setBusinessAccountProfilePhoto`
@@ -3449,7 +3653,7 @@ export type TelegramProvider = {
     setBusinessAccountProfilePhoto: {
       (request?: SetBusinessAccountProfilePhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetBusinessAccountProfilePhotoRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setBusinessAccountUsername`
@@ -3458,7 +3662,7 @@ export type TelegramProvider = {
     setBusinessAccountUsername: {
       (request?: SetBusinessAccountUsernameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetBusinessAccountUsernameRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatAdministratorCustomTitle`
@@ -3467,7 +3671,7 @@ export type TelegramProvider = {
     setChatAdministratorCustomTitle: {
       (request?: SetChatAdministratorCustomTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatAdministratorCustomTitleRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatDescription`
@@ -3476,7 +3680,7 @@ export type TelegramProvider = {
     setChatDescription: {
       (request?: SetChatDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatDescriptionRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatMemberTag`
@@ -3485,7 +3689,7 @@ export type TelegramProvider = {
     setChatMemberTag: {
       (request?: SetChatMemberTagRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatMemberTagRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatMenuButton`
@@ -3494,7 +3698,7 @@ export type TelegramProvider = {
     setChatMenuButton: {
       (request?: SetChatMenuButtonRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatMenuButtonRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatPermissions`
@@ -3503,7 +3707,7 @@ export type TelegramProvider = {
     setChatPermissions: {
       (request?: SetChatPermissionsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatPermissionsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatPhoto`
@@ -3512,7 +3716,7 @@ export type TelegramProvider = {
     setChatPhoto: {
       (request?: SetChatPhotoRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatPhotoRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatStickerSet`
@@ -3521,7 +3725,7 @@ export type TelegramProvider = {
     setChatStickerSet: {
       (request?: SetChatStickerSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatStickerSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setChatTitle`
@@ -3530,7 +3734,7 @@ export type TelegramProvider = {
     setChatTitle: {
       (request?: SetChatTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetChatTitleRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setCustomEmojiStickerSetThumbnail`
@@ -3539,7 +3743,7 @@ export type TelegramProvider = {
     setCustomEmojiStickerSetThumbnail: {
       (request?: SetCustomEmojiStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetCustomEmojiStickerSetThumbnailRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setGameScore`
@@ -3548,7 +3752,7 @@ export type TelegramProvider = {
     setGameScore: {
       (request?: SetGameScoreRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetGameScoreRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setManagedBotAccessSettings`
@@ -3557,7 +3761,7 @@ export type TelegramProvider = {
     setManagedBotAccessSettings: {
       (request: SetManagedBotAccessSettingsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetManagedBotAccessSettingsRequest>;
+      readonly schema: typeof zod.TelegramSetManagedBotAccessSettingsRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setMessageReaction`
@@ -3566,7 +3770,7 @@ export type TelegramProvider = {
     setMessageReaction: {
       (request: SetMessageReactionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetMessageReactionRequest>;
+      readonly schema: typeof zod.TelegramSetMessageReactionRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setMyCommands`
@@ -3575,7 +3779,7 @@ export type TelegramProvider = {
     setMyCommands: {
       (request: SetMyCommandsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetMyCommandsRequest>;
+      readonly schema: typeof zod.TelegramSetMyCommandsRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setMyDefaultAdministratorRights`
@@ -3584,7 +3788,7 @@ export type TelegramProvider = {
     setMyDefaultAdministratorRights: {
       (request?: SetMyDefaultAdministratorRightsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetMyDefaultAdministratorRightsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setMyDescription`
@@ -3593,7 +3797,7 @@ export type TelegramProvider = {
     setMyDescription: {
       (request?: SetMyDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetMyDescriptionRequest>;
+      readonly schema: typeof zod.TelegramSetMyDescriptionRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setMyName`
@@ -3602,7 +3806,7 @@ export type TelegramProvider = {
     setMyName: {
       (request?: SetMyNameRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetMyNameRequest>;
+      readonly schema: typeof zod.TelegramSetMyNameRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setMyShortDescription`
@@ -3611,7 +3815,7 @@ export type TelegramProvider = {
     setMyShortDescription: {
       (request?: SetMyShortDescriptionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetMyShortDescriptionRequest>;
+      readonly schema: typeof zod.TelegramSetMyShortDescriptionRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setPassportDataErrors`
@@ -3620,7 +3824,7 @@ export type TelegramProvider = {
     setPassportDataErrors: {
       (request: SetPassportDataErrorsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetPassportDataErrorsRequest>;
+      readonly schema: typeof zod.TelegramSetPassportDataErrorsRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setStickerEmojiList`
@@ -3629,7 +3833,7 @@ export type TelegramProvider = {
     setStickerEmojiList: {
       (request?: SetStickerEmojiListRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetStickerEmojiListRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setStickerKeywords`
@@ -3638,7 +3842,7 @@ export type TelegramProvider = {
     setStickerKeywords: {
       (request?: SetStickerKeywordsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetStickerKeywordsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setStickerMaskPosition`
@@ -3647,7 +3851,7 @@ export type TelegramProvider = {
     setStickerMaskPosition: {
       (request?: SetStickerMaskPositionRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetStickerMaskPositionRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setStickerPositionInSet`
@@ -3656,7 +3860,7 @@ export type TelegramProvider = {
     setStickerPositionInSet: {
       (request?: SetStickerPositionInSetRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetStickerPositionInSetRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setStickerSetThumbnail`
@@ -3665,7 +3869,7 @@ export type TelegramProvider = {
     setStickerSetThumbnail: {
       (request?: SetStickerSetThumbnailRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetStickerSetThumbnailRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setStickerSetTitle`
@@ -3674,7 +3878,7 @@ export type TelegramProvider = {
     setStickerSetTitle: {
       (request?: SetStickerSetTitleRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetStickerSetTitleRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setUserEmojiStatus`
@@ -3683,7 +3887,7 @@ export type TelegramProvider = {
     setUserEmojiStatus: {
       (request: SetUserEmojiStatusRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetUserEmojiStatusRequest>;
+      readonly schema: typeof zod.TelegramSetUserEmojiStatusRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/setWebhook`
@@ -3692,7 +3896,7 @@ export type TelegramProvider = {
     setWebhook: {
       (request: SetWebhookRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<SetWebhookRequest>;
+      readonly schema: typeof zod.TelegramSetWebhookRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/stopMessageLiveLocation`
@@ -3701,7 +3905,7 @@ export type TelegramProvider = {
     stopMessageLiveLocation: {
       (request?: StopMessageLiveLocationRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<StopMessageLiveLocationRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/stopPoll`
@@ -3710,7 +3914,7 @@ export type TelegramProvider = {
     stopPoll: {
       (request?: StopPollRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<StopPollRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/transferBusinessAccountStars`
@@ -3719,7 +3923,7 @@ export type TelegramProvider = {
     transferBusinessAccountStars: {
       (request?: TransferBusinessAccountStarsRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<TransferBusinessAccountStarsRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/transferGift`
@@ -3728,7 +3932,7 @@ export type TelegramProvider = {
     transferGift: {
       (request?: TransferGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<TransferGiftRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/unbanChatMember`
@@ -3737,7 +3941,7 @@ export type TelegramProvider = {
     unbanChatMember: {
       (request?: UnbanChatMemberRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UnbanChatMemberRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/unbanChatSenderChat`
@@ -3746,7 +3950,7 @@ export type TelegramProvider = {
     unbanChatSenderChat: {
       (request?: UnbanChatSenderChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UnbanChatSenderChatRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/unhideGeneralForumTopic`
@@ -3755,7 +3959,7 @@ export type TelegramProvider = {
     unhideGeneralForumTopic: {
       (request?: UnhideGeneralForumTopicRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UnhideGeneralForumTopicRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/unpinAllChatMessages`
@@ -3764,7 +3968,7 @@ export type TelegramProvider = {
     unpinAllChatMessages: {
       (request?: UnpinAllChatMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UnpinAllChatMessagesRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/unpinAllForumTopicMessages`
@@ -3773,7 +3977,7 @@ export type TelegramProvider = {
     unpinAllForumTopicMessages: {
       (request?: UnpinAllForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UnpinAllForumTopicMessagesRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/unpinAllGeneralForumTopicMessages`
@@ -3782,7 +3986,7 @@ export type TelegramProvider = {
     unpinAllGeneralForumTopicMessages: {
       (request?: UnpinAllGeneralForumTopicMessagesRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UnpinAllGeneralForumTopicMessagesRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/unpinChatMessage`
@@ -3791,7 +3995,7 @@ export type TelegramProvider = {
     unpinChatMessage: {
       (request?: UnpinChatMessageRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UnpinChatMessageRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/upgradeGift`
@@ -3800,7 +4004,7 @@ export type TelegramProvider = {
     upgradeGift: {
       (request?: UpgradeGiftRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UpgradeGiftRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/uploadStickerFile`
@@ -3809,7 +4013,7 @@ export type TelegramProvider = {
     uploadStickerFile: {
       (request?: UploadStickerFileRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<UploadStickerFileRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/verifyChat`
@@ -3818,7 +4022,7 @@ export type TelegramProvider = {
     verifyChat: {
       (request?: VerifyChatRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<VerifyChatRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
     /**
      * `POST https://api.telegram.org/bot{token}/verifyUser`
@@ -3827,7 +4031,7 @@ export type TelegramProvider = {
     verifyUser: {
       (request?: VerifyUserRequest, signal?: AbortSignal): Promise<TelegramRecordResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<VerifyUserRequest>;
+      readonly schema: typeof zod.TelegramAddStickerToSetRequestSchema;
     };
   };
 };

@@ -1,0 +1,9 @@
+{"schemas":{
+"AgnesAgnesapiRequestSchema":{"input":"{\n  video_id: string;\n  model_name: string;\n}"},
+"AgnesV1VideosRequestSchema":{"input":"{\n  model: string;\n  prompt: string;\n  mode: \"text\";\n  seconds?: string | undefined;\n  size?: \"1080P\" | undefined;\n  aspect_ratio?: string | undefined;\n  seed?: number | undefined;\n  n?: 1 | undefined;\n}"},
+"AgnesVideoModelAliasSchema":{"input":"string"},
+"AgnesVideoModelSchema":{"input":"string"}
+},
+"types":{
+
+}}

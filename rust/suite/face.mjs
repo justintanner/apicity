@@ -5,21 +5,36 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { counts, generated, names, packages, work } from "./consumer.mjs";
-import { comparisonProgram, declarations } from "./declarations.mjs";
-import { compare, surface } from "./compare.mjs";
+import {
+  comparisonProgram,
+  declarations,
+  schemaConsumer,
+  schemaGenerics,
+} from "./declarations.mjs";
+import { compare, schemaComparison, surface } from "./compare.mjs";
 
 const check = process.argv.includes("--check");
 const committed = path.join(import.meta.dirname, "face");
 const reference = await declarations(packages);
 const candidate = await declarations(generated);
+const consumers = [packages, generated].map(schemaConsumer);
 const program = comparisonProgram(
-  [...reference.values(), ...candidate.values()].map((entry) => entry.types),
+  [
+    ...consumers,
+    ...[...reference.values(), ...candidate.values()].map(
+      (entry) => entry.types
+    ),
+  ],
   generated
 );
+const generics = schemaGenerics(program, consumers);
 const checker = program.getTypeChecker();
 const summary = {
   "types.missing": 0,
   "schema.types.missing.zod": 0,
+  "schema.types.incompatible.zod": 0,
+  "schema.inputs.incompatible": 0,
+  "schema.outputs.incompatible": 0,
   "types.added": 0,
   "values.missing": 0,
   "values.added": 0,
@@ -38,6 +53,9 @@ const summary = {
 };
 const diff = [
   "entry\tname\tpackage\tgenerated\tgenerated as package\tpackage as generated",
+];
+const schemas = [
+  "entry\tname\tinput as package\tinput as generated\toutput as package\toutput as generated",
 ];
 let functions = 0;
 const declaredValue = (row) => row?.type && row.kind !== "type";
@@ -61,6 +79,23 @@ function tally(entry, name, a, b) {
   if (a?.kind === "type" && !b?.type) {
     summary["types.missing"]++;
     if (entry.endsWith("/zod")) summary["schema.types.missing.zod"]++;
+  }
+  if (
+    entry.endsWith("/zod") &&
+    a?.kind === "type" &&
+    b?.type &&
+    (forward !== "ok" || reverse !== "ok")
+  )
+    summary["schema.types.incompatible.zod"]++;
+  const data = schemaComparison(checker, a, b);
+  if (data) {
+    schemas.push(
+      [entry, name, ...data.map((ok) => (ok ? "ok" : "incompatible"))].join(
+        "\t"
+      )
+    );
+    if (!data[0] || !data[1]) summary["schema.inputs.incompatible"]++;
+    if (!data[2] || !data[3]) summary["schema.outputs.incompatible"]++;
   }
   if (b?.kind === "type" && !a?.type) summary["types.added"]++;
   if (declaredValue(a) && !declaredValue(b)) summary["values.missing"]++;
@@ -88,7 +123,7 @@ function describe(key, name, row) {
   return [key, name, row.kind, row.runtime ?? "-", text].join("\t");
 }
 async function load({ types, js }) {
-  return surface(program, types, await import(pathToFileURL(js)));
+  return surface(program, types, await import(pathToFileURL(js)), generics);
 }
 const drift = [];
 const scratch = path.join(work, "face");
@@ -126,6 +161,8 @@ for (const file of fs.readdirSync(committed)) {
 if (drift.length)
   throw new Error("Review changed package face: " + drift.join(", "));
 fs.writeFileSync(path.join(work, "diff.tsv"), diff.join("\n") + "\n");
+fs.writeFileSync(path.join(work, "schema-diff.tsv"), schemas.join("\n") + "\n");
+console.log(schemas.length - 1, "schema exports compared in both directions");
 console.log(
   reference.size,
   "entries,",

@@ -280,6 +280,37 @@ export {
   BytedanceSeedAudio15TextToAudioInputSchema,
   BytedanceSeedAudio15TextToAudioRequestSchema,
   BytedanceSeedAudio15TextToAudioTaskResultJsonSchema,
+  BytedanceSeedreamImageSizeSchema,
+  BytedanceSeedreamInputSchema,
+  BytedanceSeedreamRequestSchema,
+  BytedanceSeedreamV4EditInputSchema,
+  BytedanceSeedreamV4EditRequestSchema,
+  BytedanceSeedreamV4ImageResolutionSchema,
+  BytedanceSeedreamV4ImageSizeSchema,
+  BytedanceSeedreamV4TextToImageInputSchema,
+  BytedanceSeedreamV4TextToImageRequestSchema,
+  BytedanceV1LiteImageToVideoInputSchema,
+  BytedanceV1LiteImageToVideoRequestSchema,
+  BytedanceV1LiteTextAspectRatioSchema,
+  BytedanceV1LiteTextToVideoInputSchema,
+  BytedanceV1LiteTextToVideoRequestSchema,
+  BytedanceV1ProFastImageToVideoInputSchema,
+  BytedanceV1ProFastImageToVideoRequestSchema,
+  BytedanceV1ProFastVideoResolutionSchema,
+  BytedanceV1ProImageToVideoInputSchema,
+  BytedanceV1ProImageToVideoRequestSchema,
+  BytedanceV1ProTextAspectRatioSchema,
+  BytedanceV1ProTextToVideoInputSchema,
+  BytedanceV1ProTextToVideoRequestSchema,
+  BytedanceV1VideoDurationSchema,
+  BytedanceV1VideoResolutionSchema,
+  CreateTaskRequestSchema,
+  DownloadUrlRequestSchema,
+  ElevenLabsAudioIsolationRequestSchema,
+  ElevenLabsSoundEffectV2RequestSchema,
+  ElevenLabsTextToDialogueV3RequestSchema,
+  ElevenLabsTextToSpeechMultilingualV2RequestSchema,
+  ElevenLabsTextToSpeechTurbo25RequestSchema,
   ElevenLabsTextToSpeechV4AudioEffectsSchema,
   ElevenLabsTextToSpeechV4BackgroundNoiseSchema,
   ElevenLabsTextToSpeechV4DialogueSegmentSchema,
@@ -289,6 +320,19 @@ export {
   ElevenLabsTextToSpeechV4LanguageCodeSchema,
   ElevenLabsTextToSpeechV4RequestSchema,
   ElevenLabsTextToSpeechV4TurboRequestSchema,
+  FileBase64UploadRequestSchema,
+  FileUrlUploadRequestSchema,
+  Flux2FlexImageToImageRequestSchema,
+  Flux2FlexTextToImageRequestSchema,
+  Flux2ImageToImageAspectRatioSchema,
+  Flux2ProImageToImageRequestSchema,
+  Flux2ProTextToImageRequestSchema,
+  Flux2ResolutionSchema,
+  Flux2TextToImageAspectRatioSchema,
+  Flux3KleinAspectRatioSchema,
+  Flux3KleinEditImageRequestSchema,
+  Flux3KleinResolutionSchema,
+  Flux3KleinTextToImageRequestSchema,
   FluxKontextAspectRatioSchema,
   FluxKontextCallbackDataSchema,
   FluxKontextCallbackInfoSchema,
@@ -309,11 +353,35 @@ export {
   GeminiOmniVideoDurationSchema,
   GeminiOmniVideoRequestSchema,
   GeminiOmniVideoResolutionSchema,
+  GoogleGemini25ProTtsRequestSchema,
+  GoogleGemini31FlashTtsRequestSchema,
+  GoogleGemini38FlashLiteTtsRequestSchema,
+  GoogleGemini38FlashTtsRequestSchema,
+  GoogleGemini38TtsDialogueTurnSchema,
+  GoogleGemini38TtsInputSchema,
+  GoogleGemini38TtsSpeakerSchema,
+  GoogleGemini38TtsVoiceNameSchema,
   GoogleGeminiOmniFlash11RequestSchema,
   GoogleGeminiOmniFlash11ResolutionSchema,
   GoogleGeminiOmniFlash12AspectRatioSchema,
   GoogleGeminiOmniFlash12ExtendRequestSchema,
   GoogleGeminiOmniFlash12RequestSchema,
+  GoogleGeminiTtsAccentSchema,
+  GoogleGeminiTtsDialogueTurnSchema,
+  GoogleGeminiTtsInputSchema,
+  GoogleGeminiTtsPaceSchema,
+  GoogleGeminiTtsSpeakerIdSchema,
+  GoogleGeminiTtsSpeakerSchema,
+  GoogleGeminiTtsStyleSchema,
+  GoogleGeminiTtsVoiceNameSchema,
+  GoogleImagen4AspectRatioSchema,
+  GoogleImagen4FastRequestSchema,
+  GoogleImagen4RequestSchema,
+  GoogleImagen4UltraRequestSchema,
+  GoogleNanoBananaAspectRatioSchema,
+  GoogleNanoBananaEditRequestSchema,
+  GoogleNanoBananaOutputFormatSchema,
+  GoogleNanoBananaRequestSchema,
   Gpt4oImageCallbackDataSchema,
   Gpt4oImageCallbackInfoSchema,
   Gpt4oImageCallbackPayloadSchema,
@@ -323,6 +391,8 @@ export {
   Gpt4oImageRecordInfoDataSchema,
   Gpt4oImageRecordInfoResponseSchema,
   Gpt4oImageSizeSchema,
+  GptImage15TextToImageAspectRatioSchema,
+  GptImage15TextToImageRequestSchema,
   GptImage25AspectRatioSchema,
   GptImage25BackgroundSchema,
   GptImage25FlareImageToImageRequestSchema,
@@ -352,18 +422,65 @@ export {
   GptImage26SvgModelSchema,
   GptImage26SvgSchema,
   GptImage2BackgroundSchema,
+  GptImage2ImageToImageAspectRatioSchema,
+  GptImage2ImageToImageRequestSchema,
+  GptImage2ImageToImageResolutionSchema,
+  GptImage2TextToImageAspectRatioSchema,
+  GptImage2TextToImageRequestSchema,
+  GptImage2TextToImageResolutionSchema,
+  GptImageQualitySchema,
+  GptImageToImageRequestSchema,
+  GrokImageToImageRequestSchema,
+  GrokImageToVideoAspectRatioSchema,
+  GrokImageToVideoDurationSchema,
+  GrokImageToVideoModeSchema,
+  GrokImageToVideoRequestSchema,
+  GrokImagineDurationSchema,
   GrokImagineImage2ImageEditAspectRatioSchema,
   GrokImagineImage2ImageEditRequestSchema,
   GrokImagineImage2SegmentEditRequestSchema,
   GrokImagineImage2SegmentMapInputSchema,
   GrokImagineImage2SegmentMapRequestSchema,
   GrokImagineImage2TextToImageRequestSchema,
+  GrokImagineImageUrlSchema,
+  GrokImagineModeSchema,
+  GrokImagineResolutionSchema,
+  GrokTextToImageRequestSchema,
+  GrokTextToVideoAspectRatioSchema,
+  GrokTextToVideoDurationSchema,
+  GrokTextToVideoModeSchema,
+  GrokTextToVideoRequestSchema,
+  GrokVideo15AspectRatioSchema,
+  GrokVideo15KeyframeSchema,
+  GrokVideo15PreviewInputSchema,
+  GrokVideo15PreviewRequestSchema,
+  GrokVideoExtendRequestSchema,
+  GrokVideoUpscaleRequestSchema,
+  GrokVideoUpscaleResolutionSchema,
+  Hailuo02ImageToVideoProRequestSchema,
+  Hailuo02ImageToVideoStandardRequestSchema,
+  Hailuo02StandardResolutionSchema,
+  Hailuo02TextToVideoProRequestSchema,
+  Hailuo02TextToVideoStandardRequestSchema,
+  Hailuo23ImageToVideoProRequestSchema,
+  Hailuo23ImageToVideoStandardRequestSchema,
+  Hailuo23ResolutionSchema,
+  HailuoDurationSchema,
   HappyHorse11AspectRatioSchema,
   HappyHorse11CreateTaskResponseSchema,
+  HappyHorse11ErrorResponseCodeSchema,
   HappyHorse11ImageToVideoRequestSchema,
   HappyHorse11ReferenceToVideoRequestSchema,
+  HappyHorse11ResponseCodeSchema,
   HappyHorse11TextToVideoRequestSchema,
+  HappyHorseAspectRatioSchema,
+  HappyHorseAudioSettingSchema,
   HappyHorseDurationSchema,
+  HappyHorseImageToVideoRequestSchema,
+  HappyHorseReferenceToVideoRequestSchema,
+  HappyHorseResolutionSchema,
+  HappyHorseTextToVideoRequestSchema,
+  HappyHorseVideoEditRequestSchema,
   HappyWanAspectRatioSchema,
   HappyWanDurationSchema,
   HappyWanOutputFormatSchema,
@@ -376,15 +493,39 @@ export {
   HappyWanVideoPrimeRequestSchema,
   HappyWanVideoPrimeResolutionSchema,
   HappyWanVideoRequestSchema,
+  IdeogramCharacterEditRequestSchema,
+  IdeogramCharacterRemixRequestSchema,
+  IdeogramCharacterRequestSchema,
+  IdeogramCharacterStyleSchema,
+  IdeogramImageSizeSchema,
+  IdeogramNumImagesSchema,
+  IdeogramRenderingSpeedSchema,
+  IdeogramV3EditRequestSchema,
+  IdeogramV3RemixRequestSchema,
+  IdeogramV3StyleSchema,
+  IdeogramV3TextToImageRequestSchema,
+  InfinitalkFromAudioRequestSchema,
+  InfinitalkFromAudioResolutionSchema,
   KieAnthropicEffortSchema,
   KieAnthropicJsonOutputFormatSchema,
   KieAnthropicMessagesModelSchema,
   KieAnthropicMessagesRequestSchema,
   KieAnthropicModelsRequestSchema,
   KieAnthropicOutputConfigSchema,
+  KieAnthropicTextBlockSchema,
+  KieAnthropicToolSchema,
+  KieAnthropicTypedObjectSchema,
   KieApiResponsesModelSchema,
   KieApiResponsesRequestSchema,
   KieCatalogModelIdSchema,
+  KieChatContentPartSchema,
+  KieChatMessageSchema,
+  KieChatRequestSchema,
+  KieClaudeContentPartSchema,
+  KieClaudeMessageSchema,
+  KieClaudeRequestSchema,
+  KieClaudeToolInputSchemaSchema,
+  KieClaudeToolSchema,
   KieGemini31ProChatCompletionsRequestSchema,
   KieGemini31ProContentItemSchema,
   KieGemini31ProContentItemTypeSchema,
@@ -514,6 +655,7 @@ export {
   KieGrokResponsesRequestSchema,
   KieImageUpscaleFactorSchema,
   KieImageUpscaleRequestSchema,
+  KieMediaModelSchema,
   KieModelIdRequestSchema,
   KieModelTaskTypeAliasSchema,
   KieModelTaskTypeSchema,
@@ -522,6 +664,7 @@ export {
   KieOpenAiResponsesReasoningEffortSchema,
   KieOpenAiResponsesRequestSchema,
   KieOpenAiResponsesToolChoiceSchema,
+  KieOptionsSchema,
   KieResponsesFunctionToolSchema,
   KieResponsesInputContentSchema,
   KieResponsesInputFileSchema,
@@ -543,7 +686,15 @@ export {
   KieVideoUpscaleResolutionSchema,
   KieXaiResponsesModelSchema,
   KieXaiResponsesRequestSchema,
+  Kling26ImageToVideoRequestSchema,
+  Kling26MotionControlRequestSchema,
+  Kling26TextToVideoRequestSchema,
+  Kling40AspectRatioSchema,
+  Kling40DurationSchema,
   Kling40DynamicRangeSchema,
+  Kling40ElementSchema,
+  Kling40ElementTagSchema,
+  Kling40FixedAspectRatioSchema,
   Kling40FlashDurationSchema,
   Kling40FlashElementSchema,
   Kling40FlashKeyframeToVideoRequestSchema,
@@ -555,12 +706,19 @@ export {
   Kling40ImageModeSchema,
   Kling40ImageRequestSchema,
   Kling40ImageResolutionSchema,
+  Kling40KeyframeToVideoInputSchema,
+  Kling40KeyframeToVideoRequestSchema,
   Kling40LongImageInputSchema,
   Kling40LongImageLengthSchema,
   Kling40LongImageRequestSchema,
   Kling40LongImageResolutionSchema,
   Kling40LongImageSkillSchema,
+  Kling40MediaUrlSchema,
+  Kling40ReferenceToVideoInputSchema,
+  Kling40ReferenceToVideoRequestSchema,
+  Kling40ResolutionSchema,
   Kling40TaskResultJsonSchema,
+  Kling40VoiceSchema,
   Kling45PreviewAspectRatioSchema,
   Kling45PreviewDurationSchema,
   Kling45PreviewImageToVideoInputSchema,
@@ -571,6 +729,43 @@ export {
   Kling45PreviewTextToVideoAspectRatioSchema,
   Kling45PreviewTextToVideoInputSchema,
   Kling45PreviewTextToVideoRequestSchema,
+  KlingAiAvatarProRequestSchema,
+  KlingAiAvatarStandardRequestSchema,
+  KlingAspectRatioSchema,
+  KlingCfgScaleSchema,
+  KlingDurationSchema,
+  KlingElementSchema,
+  KlingMarketDurationSchema,
+  KlingModeSchema,
+  KlingMotionControlRequestSchema,
+  KlingOmniAspectRatioSchema,
+  KlingOmniDurationSchema,
+  KlingOmniElementSchema,
+  KlingOmniImageToVideoInputSchema,
+  KlingOmniImageToVideoRequestSchema,
+  KlingOmniMediaReferenceSchema,
+  KlingOmniMultiPromptSchema,
+  KlingOmniMultiShotPromptSchema,
+  KlingOmniReferenceToVideoInputSchema,
+  KlingOmniReferenceToVideoRequestSchema,
+  KlingOmniResolutionSchema,
+  KlingOmniTextToVideoInputSchema,
+  KlingOmniTextToVideoRequestSchema,
+  KlingOmniTransformationInputSchema,
+  KlingOmniTransformationRequestSchema,
+  KlingV21MasterImageToVideoRequestSchema,
+  KlingV21MasterTextToVideoRequestSchema,
+  KlingV21ProRequestSchema,
+  KlingV21StandardRequestSchema,
+  KlingV25TurboImageToVideoProRequestSchema,
+  KlingV25TurboTextToVideoProRequestSchema,
+  KlingV3TurboAspectRatioSchema,
+  KlingV3TurboDurationSchema,
+  KlingV3TurboImageToVideoRequestSchema,
+  KlingV3TurboResolutionSchema,
+  KlingV3TurboTextToVideoDurationSchema,
+  KlingV3TurboTextToVideoRequestSchema,
+  KlingVideoRequestSchema,
   LongcatAvatar16InputSchema,
   LongcatAvatar16RequestSchema,
   LongcatAvatar16ResolutionSchema,
@@ -599,6 +794,10 @@ export {
   Magi2ReferenceToVideoInputSchema,
   Magi2ReferenceToVideoRequestSchema,
   Magi2ResolutionSchema,
+  MediaGenerationRequestSchema,
+  MediaTypeSchema,
+  MiniMaxH3DurationSchema,
+  MiniMaxH3FixedAspectRatioSchema,
   MiniMaxH3ImageAspectRatioSchema,
   MiniMaxH3ImageDimensionSchema,
   MiniMaxH3ImageEditRequestSchema,
@@ -607,8 +806,19 @@ export {
   MiniMaxH3ImageResolutionSchema,
   MiniMaxH3ImageSeedSchema,
   MiniMaxH3ImageTaskResultJsonSchema,
+  MiniMaxH3ImageToVideoInputSchema,
+  MiniMaxH3ImageToVideoRequestSchema,
+  MiniMaxH3MediaAddressSchema,
+  MiniMaxH3PromptSchema,
+  MiniMaxH3ReferenceAspectRatioSchema,
   MiniMaxH3ReferenceClipDurationMs,
+  MiniMaxH3ReferenceToVideoInputSchema,
+  MiniMaxH3ReferenceToVideoRequestSchema,
+  MiniMaxH3ResolutionSchema,
   MiniMaxH3TextToImageRequestSchema,
+  MiniMaxH3TextToVideoInputSchema,
+  MiniMaxH3TextToVideoRequestSchema,
+  MultiShotPromptSchema,
   MuseImage20AspectRatioSchema,
   MuseImage20InputSchema,
   MuseImage20OutputFormatSchema,
@@ -617,6 +827,10 @@ export {
   MuseVideo20InputSchema,
   MuseVideo20RatioSchema,
   MuseVideo20RequestSchema,
+  NanoBanana21RequestSchema,
+  NanoBanana2LiteAspectRatioSchema,
+  NanoBanana2LiteRequestSchema,
+  NanoBanana2RequestSchema,
   NanoBanana3AspectRatioSchema,
   NanoBanana3BackgroundSchema,
   NanoBanana3LayerDecompositionNumLayersSchema,
@@ -629,17 +843,43 @@ export {
   NanoBanana3UpscaleOutputFormatSchema,
   NanoBanana3UpscaleRequestSchema,
   NanoBanana3UpscaleResolutionSchema,
+  NanoBananaOutputFormatSchema,
+  NanoBananaProRequestSchema,
+  NanoBananaResolutionSchema,
   NvidiaNemotron35TranscribeAudioUrlSchema,
   NvidiaNemotron35TranscribeInputSchema,
   NvidiaNemotron35TranscribeRequestSchema,
   NvidiaNemotron35TranscribeResultObjectSchema,
   NvidiaNemotron35TranscribeTargetLanguageSchema,
   NvidiaNemotron35TranscribeTaskResultJsonSchema,
+  Omnihuman15HumanIdentificationRequestSchema,
+  Omnihuman15OutputResolutionSchema,
+  Omnihuman15RequestSchema,
+  Omnihuman15SubjectDetectionRequestSchema,
+  Omnihuman20InputSchema,
+  Omnihuman20RequestSchema,
   Omnihuman20TaskResultJsonSchema,
+  PixverseV6ExtendInputSchema,
+  PixverseV6ExtendRequestSchema,
+  PixverseV6ImageToVideoInputSchema,
+  PixverseV6ImageToVideoRequestSchema,
+  PixverseV6MaxImageToVideoInputSchema,
+  PixverseV6MaxImageToVideoRequestSchema,
   PixverseV6MaxTaskResultJsonSchema,
+  PixverseV6MaxTextToVideoInputSchema,
+  PixverseV6MaxTextToVideoRequestSchema,
+  PixverseV6ReferenceToVideoInputSchema,
+  PixverseV6ReferenceToVideoRequestSchema,
+  PixverseV6TextToVideoInputSchema,
+  PixverseV6TextToVideoRequestSchema,
+  PixverseV6TransitionInputSchema,
+  PixverseV6TransitionRequestSchema,
+  PixverseV7ImageToVideoInputSchema,
   PixverseV7ImageToVideoRequestSchema,
   PixverseV7QualitySchema,
+  PixverseV7ReferenceToVideoInputSchema,
   PixverseV7ReferenceToVideoRequestSchema,
+  PixverseV7TextToVideoInputSchema,
   PixverseV7TextToVideoRequestSchema,
   Qwen21AspectRatioSchema,
   Qwen21BackgroundSchema,
@@ -647,6 +887,9 @@ export {
   Qwen21OutputFormatSchema,
   Qwen21ResolutionSchema,
   Qwen21TextToImageRequestSchema,
+  Qwen2ImageEditRequestSchema,
+  Qwen2ImageSizeSchema,
+  Qwen2TextToImageRequestSchema,
   Qwen3ImageSizeSchema,
   Qwen3ImageToImageRequestSchema,
   Qwen3OutputFormatSchema,
@@ -654,7 +897,15 @@ export {
   Qwen3ProTextToImageRequestSchema,
   Qwen3ResolutionSchema,
   Qwen3TextToImageRequestSchema,
+  QwenAccelerationSchema,
+  QwenImageEditNumImagesSchema,
+  QwenImageEditRequestSchema,
+  QwenImageSizeSchema,
+  QwenImageToImageRequestSchema,
+  QwenTextToImageRequestSchema,
   RecordInfoRequestSchema,
+  RecraftCrispUpscaleRequestSchema,
+  RecraftRemoveBackgroundRequestSchema,
   RunwayAspectRatioSchema,
   RunwayDurationSchema,
   RunwayExtendCallbackDataSchema,
@@ -662,9 +913,12 @@ export {
   RunwayExtendRequestSchema,
   RunwayGenerateCallbackDataSchema,
   RunwayGenerateCallbackPayloadSchema,
+  RunwayGenerateParamSchema,
   RunwayGenerateRequestSchema,
   RunwayQualitySchema,
+  RunwayRecordDetailDataSchema,
   RunwayRecordDetailResponseSchema,
+  RunwayVideoInfoSchema,
   Seedance25DraftInputSchema,
   Seedance25DraftRequestSchema,
   Seedance25FlashInputSchema,
@@ -676,6 +930,9 @@ export {
   Seedance26FlashRequestSchema,
   Seedance26InputSchema,
   Seedance26RequestSchema,
+  Seedance2FastInputSchema,
+  Seedance2FastRequestSchema,
+  Seedance2InputSchema,
   Seedance2MiniAspectRatioSchema,
   Seedance2MiniInputSchema,
   Seedance2MiniRecordInfoDataSchema,
@@ -684,35 +941,72 @@ export {
   Seedance2MiniResolutionSchema,
   Seedance2MiniTaskResultJsonSchema,
   Seedance2MiniTaskStateSchema,
+  Seedance2RequestSchema,
+  Seedream45EditRequestSchema,
+  Seedream45TextToImageRequestSchema,
   Seedream55BackgroundSchema,
   Seedream55ImageToImageRequestSchema,
   Seedream55LayerDecompositionRequestSchema,
   Seedream55OutputFormatSchema,
   Seedream55SizeSchema,
   Seedream55TextToImageRequestSchema,
+  SeedreamFlashImageToImageRequestSchema,
+  SeedreamFlashLayerDecompositionRequestSchema,
+  SeedreamFlashTextToImageRequestSchema,
+  SeedreamImageToImageRequestSchema,
+  SeedreamLiteOutputFormatSchema,
+  SeedreamLiteQualitySchema,
+  SeedreamProAspectRatioSchema,
+  SeedreamProImageToImageRequestSchema,
+  SeedreamProLayerDecompositionRequestSchema,
+  SeedreamProTextToImageRequestSchema,
+  SeedreamTextToImageRequestSchema,
   SunoAddInstrumentalCallbackDataSchema,
   SunoAddInstrumentalCallbackPayloadSchema,
   SunoAddInstrumentalCallbackTrackSchema,
+  SunoAddInstrumentalRequestSchema,
   SunoAddVocalsCallbackDataSchema,
   SunoAddVocalsCallbackPayloadSchema,
   SunoAddVocalsCallbackTrackSchema,
+  SunoAddVocalsRequestSchema,
+  SunoBoostStyleRequestSchema,
   SunoCoverCallbackDataSchema,
   SunoCoverCallbackPayloadSchema,
+  SunoCoverGenerateRequestSchema,
+  SunoCoverRecordInfoRequestSchema,
+  SunoCoverRecordInfoResponseSchema,
   SunoExtendCallbackDataSchema,
   SunoExtendCallbackPayloadSchema,
   SunoExtendCallbackTrackSchema,
+  SunoExtendRequestSchema,
   SunoGenerateCallbackDataSchema,
   SunoGenerateCallbackPayloadSchema,
   SunoGenerateCallbackTrackSchema,
+  SunoGeneratePersonaRequestSchema,
+  SunoGeneratePersonaResponseSchema,
+  SunoGenerateRequestSchema,
+  SunoGetTimestampedLyricsRequestSchema,
+  SunoGetTimestampedLyricsResponseSchema,
   SunoLyricsCallbackDataSchema,
   SunoLyricsCallbackPayloadSchema,
   SunoLyricsItemSchema,
+  SunoLyricsRecordInfoRequestSchema,
+  SunoLyricsRecordInfoResponseSchema,
+  SunoLyricsRequestSchema,
+  SunoMashupRequestSchema,
   SunoMidiCallbackDataSchema,
   SunoMidiCallbackInstrumentSchema,
   SunoMidiCallbackNoteSchema,
   SunoMidiCallbackPayloadSchema,
+  SunoMidiRecordInfoRequestSchema,
+  SunoMidiRecordInfoResponseSchema,
+  SunoMidiRequestSchema,
+  SunoModelAliasSchema,
   SunoMp4CallbackDataSchema,
   SunoMp4CallbackPayloadSchema,
+  SunoMp4RecordInfoRequestSchema,
+  SunoMp4RecordInfoResponseSchema,
+  SunoMp4RequestSchema,
   SunoMusicCallbackDataSchema,
   SunoMusicCallbackPayloadSchema,
   SunoMusicCallbackTypeSchema,
@@ -722,9 +1016,14 @@ export {
   SunoMusicModelSchema,
   SunoMusicPersonaModelSchema,
   SunoMusicTrackSchema,
+  SunoRecoveryRecordInfoRequestSchema,
+  SunoRecoveryRecordInfoResponseSchema,
+  SunoRecoveryRequestSchema,
   SunoReplaceSectionCallbackDataSchema,
   SunoReplaceSectionCallbackPayloadSchema,
   SunoReplaceSectionCallbackTrackSchema,
+  SunoReplaceSectionRequestSchema,
+  SunoSoundsRequestSchema,
   SunoSpeechInputSchema,
   SunoSpeechModelSchema,
   SunoSpeechRequestSchema,
@@ -736,30 +1035,114 @@ export {
   SunoUploadCoverCallbackDataSchema,
   SunoUploadCoverCallbackPayloadSchema,
   SunoUploadCoverCallbackTrackSchema,
+  SunoUploadCoverRequestSchema,
   SunoUploadExtendCallbackDataSchema,
   SunoUploadExtendCallbackPayloadSchema,
   SunoUploadExtendCallbackTrackSchema,
+  SunoUploadExtendRequestSchema,
   SunoUploadTrackSchema,
   SunoVocalRemovalCallbackInfoSchema,
   SunoVocalRemovalCallbackOriginDataItemSchema,
   SunoVocalRemovalCallbackStemPartSchema,
+  SunoVocalRemovalRecordInfoRequestSchema,
+  SunoVocalRemovalRecordInfoResponseSchema,
+  SunoVocalRemovalRequestSchema,
   SunoVocalSeparationCallbackDataSchema,
   SunoVocalSeparationCallbackPayloadSchema,
   SunoVocalSeparationInfoSchema,
+  SunoVoiceCheckVoiceRequestSchema,
+  SunoVoiceCheckVoiceResponseSchema,
   SunoVoiceGenerateCallbackDataSchema,
   SunoVoiceGenerateCallbackPayloadSchema,
+  SunoVoiceGenerateRequestSchema,
+  SunoVoiceRecordInfoRequestSchema,
+  SunoVoiceRecordInfoResponseSchema,
+  SunoVoiceRegenerateRequestSchema,
+  SunoVoiceRegenerateResponseSchema,
   SunoVoiceValidateCallbackDataSchema,
   SunoVoiceValidateCallbackPayloadSchema,
+  SunoVoiceValidateInfoRequestSchema,
+  SunoVoiceValidateInfoResponseSchema,
+  SunoVoiceValidateRequestSchema,
+  SunoVoiceValidateResponseSchema,
   SunoWavCallbackDataSchema,
   SunoWavCallbackPayloadSchema,
+  SunoWavRecordInfoRequestSchema,
+  SunoWavRecordInfoResponseSchema,
+  SunoWavRequestSchema,
   TaskResponseSchema,
+  TopazImageUpscaleRequestSchema,
+  TopazUpscaleFactorSchema,
+  TopazVideoUpscaleRequestSchema,
+  UploadMediaRequestSchema,
+  VeoDurationSchema,
+  VeoExtendRequestSchema,
+  VeoGenerateRequestSchema,
+  VeoGet1080pVideoRequestSchema,
+  VeoGet1080pVideoResponseSchema,
+  VeoGet4kVideoRequestSchema,
+  VeoGet4kVideoResponseSchema,
   VeoRecordInfoDataSchema,
   VeoRecordInfoRequestSchema,
   VeoRecordInfoResponseSchema,
   VeoRecordInfoResultSchema,
+  VeoResolutionSchema,
   VeoSuccessFlagSchema,
+  ViduQ4DurationSchema,
+  ViduQ4ImageToVideoRequestSchema,
+  ViduQ4MediaUrlSchema,
+  ViduQ4ReferenceAspectRatioSchema,
+  ViduQ4ReferenceToVideoRequestSchema,
+  ViduQ4ResolutionSchema,
+  VolcengineVideoToVideoLipSyncModeSchema,
+  VolcengineVideoToVideoLipSyncRequestSchema,
+  Wan22A14bImageToVideoTurboRequestSchema,
+  Wan22A14bSpeechToVideoTurboRequestSchema,
+  Wan22A14bTextToVideoTurboRequestSchema,
+  Wan22A14bTurboAccelerationSchema,
+  Wan22A14bTurboAspectRatioSchema,
+  Wan22A14bTurboResolutionSchema,
+  Wan22AnimateMoveRequestSchema,
+  Wan22AnimateReplaceRequestSchema,
+  Wan22ExtendedResolutionSchema,
+  Wan25AspectRatioSchema,
+  Wan25DurationSchema,
+  Wan25ImageToVideoRequestSchema,
+  Wan25ResolutionSchema,
+  Wan25TextToVideoRequestSchema,
+  Wan26DurationSchema,
+  Wan26FlashImageToVideoRequestSchema,
+  Wan26FlashVideoToVideoRequestSchema,
+  Wan26ImageToVideoRequestSchema,
+  Wan26ResolutionSchema,
+  Wan26TextToVideoRequestSchema,
+  Wan26VideoDurationSchema,
+  Wan26VideoToVideoRequestSchema,
+  Wan27AspectRatioSchema,
+  Wan27AudioSettingSchema,
+  Wan27ImageAspectRatioSchema,
+  Wan27ImageColorPaletteSchema,
+  Wan27ImageInputSchema,
+  Wan27ImageProRequestSchema,
+  Wan27ImageRequestSchema,
+  Wan27ImageResolutionSchema,
+  Wan27ImageResultSchema,
+  Wan27ImageToVideoRequestSchema,
+  Wan27RefToVideoRequestSchema,
+  Wan27ResolutionSchema,
+  Wan27TaskResultJsonSchema,
+  Wan27TextToVideoRequestSchema,
   Wan27VideoEditDurationSchema,
   Wan27VideoEditDurationValues,
+  Wan27VideoEditRequestSchema,
+  Wan27VideoResultSchema,
+  Wan30AspectRatioSchema,
+  Wan30DurationSchema,
+  Wan30ResolutionSchema,
+  Wan30VideoPrimeRequestSchema,
+  Wan30VideoRequestSchema,
+  ZImageAspectRatioSchema,
+  ZImageRequestSchema,
 } from "./zod.js";
 export type * from "./zod.js";
 export {
@@ -795,40 +1178,40 @@ export interface KieOptions extends ClientOptions {
 }
 
 /** The request of `POST anthropic.v1.messages`. */
-export type PostAnthropicV1MessagesRequest = zod.KieAnthropicMessagesRequest;
+export type PostAnthropicV1MessagesRequest = zod.SchemaTypes<typeof zod.KieAnthropicMessagesRequestSchema>["input"];
 
 /** The request of `GET anthropic.v1.models`. */
-export type GetAnthropicV1ModelsRequest = zod.KieAnthropicModelsRequest;
+export type GetAnthropicV1ModelsRequest = zod.SchemaTypes<typeof zod.KieAnthropicModelsRequestSchema>["input"];
 
 /** The request of `POST api.fileBase64Upload`. */
-export type PostApiFileBase64UploadRequest = zod.FileBase64UploadRequest;
+export type PostApiFileBase64UploadRequest = zod.SchemaTypes<typeof zod.FileBase64UploadRequestSchema>["input"];
 
 /** The request of `POST api.fileStreamUpload`. */
-export type PostApiFileStreamUploadRequest = zod.UploadMediaRequest;
+export type PostApiFileStreamUploadRequest = zod.SchemaTypes<typeof zod.UploadMediaRequestSchema>["input"];
 
 /** The request of `POST api.fileUrlUpload`. */
-export type PostApiFileUrlUploadRequest = zod.FileUrlUploadRequest;
+export type PostApiFileUrlUploadRequest = zod.SchemaTypes<typeof zod.FileUrlUploadRequestSchema>["input"];
 
 /** The request of `POST api.v1.common.downloadUrl`. */
-export type PostApiV1CommonDownloadUrlRequest = zod.DownloadUrlRequest;
+export type PostApiV1CommonDownloadUrlRequest = zod.SchemaTypes<typeof zod.DownloadUrlRequestSchema>["input"];
 
 /** The request of `POST api.v1.flux.kontext.generate`. */
-export type PostApiV1FluxKontextGenerateRequest = zod.FluxKontextGenerateRequest;
+export type PostApiV1FluxKontextGenerateRequest = zod.SchemaTypes<typeof zod.FluxKontextGenerateRequestSchema>["input"];
 
 /** The request of `GET api.v1.flux.kontext.recordInfo`. */
-export type GetApiV1FluxKontextRecordInfoRequest = zod.FluxKontextRecordInfoRequest;
+export type GetApiV1FluxKontextRecordInfoRequest = zod.SchemaTypes<typeof zod.FluxKontextRecordInfoRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate`. */
-export type SunoPostApiV1GenerateRequest = zod.SunoGenerateRequest;
+export type SunoPostApiV1GenerateRequest = zod.SchemaTypes<typeof zod.SunoGenerateRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.addInstrumental`. */
-export type SunoPostApiV1GenerateAddInstrumentalRequest = zod.SunoAddInstrumentalRequest;
+export type SunoPostApiV1GenerateAddInstrumentalRequest = zod.SchemaTypes<typeof zod.SunoAddInstrumentalRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.addVocals`. */
-export type SunoPostApiV1GenerateAddVocalsRequest = zod.SunoAddVocalsRequest;
+export type SunoPostApiV1GenerateAddVocalsRequest = zod.SchemaTypes<typeof zod.SunoAddVocalsRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.extend`. */
-export type SunoPostApiV1GenerateExtendRequest = zod.SunoExtendRequest;
+export type SunoPostApiV1GenerateExtendRequest = zod.SchemaTypes<typeof zod.SunoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.generatePersona`. */
 export type SunoPostApiV1GenerateGeneratePersonaRequest = zod.SunoGeneratePersonaRequest;
@@ -837,85 +1220,85 @@ export type SunoPostApiV1GenerateGeneratePersonaRequest = zod.SunoGeneratePerson
 export type SunoPostApiV1GenerateGetTimestampedLyricsRequest = zod.SunoGetTimestampedLyricsRequest;
 
 /** The request of `POST api.v1.generate.mashup`. */
-export type SunoPostApiV1GenerateMashupRequest = zod.SunoMashupRequest;
+export type SunoPostApiV1GenerateMashupRequest = zod.SchemaTypes<typeof zod.SunoMashupRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.replaceSection`. */
-export type SunoPostApiV1GenerateReplaceSectionRequest = zod.SunoReplaceSectionRequest;
+export type SunoPostApiV1GenerateReplaceSectionRequest = zod.SchemaTypes<typeof zod.SunoReplaceSectionRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.sounds`. */
-export type SunoPostApiV1GenerateSoundsRequest = zod.SunoSoundsRequest;
+export type SunoPostApiV1GenerateSoundsRequest = zod.SchemaTypes<typeof zod.SunoSoundsRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.uploadCover`. */
-export type SunoPostApiV1GenerateUploadCoverRequest = zod.SunoUploadCoverRequest;
+export type SunoPostApiV1GenerateUploadCoverRequest = zod.SchemaTypes<typeof zod.SunoUploadCoverRequestSchema>["input"];
 
 /** The request of `POST api.v1.generate.uploadExtend`. */
-export type SunoPostApiV1GenerateUploadExtendRequest = zod.SunoUploadExtendRequest;
+export type SunoPostApiV1GenerateUploadExtendRequest = zod.SchemaTypes<typeof zod.SunoUploadExtendRequestSchema>["input"];
 
 /** The request of `POST api.v1.gpt4oImage.downloadUrl`. */
-export type PostApiV1Gpt4oImageDownloadUrlRequest = zod.Gpt4oImageDownloadUrlRequest;
+export type PostApiV1Gpt4oImageDownloadUrlRequest = zod.SchemaTypes<typeof zod.Gpt4oImageDownloadUrlRequestSchema>["input"];
 
 /** The request of `POST api.v1.gpt4oImage.generate`. */
-export type PostApiV1Gpt4oImageGenerateRequest = zod.Gpt4oImageGenerateRequest;
+export type PostApiV1Gpt4oImageGenerateRequest = zod.SchemaTypes<typeof zod.Gpt4oImageGenerateRequestSchema>["input"];
 
 /** The request of `GET api.v1.gpt4oImage.recordInfo`. */
-export type GetApiV1Gpt4oImageRecordInfoRequest = zod.RecordInfoRequest;
+export type GetApiV1Gpt4oImageRecordInfoRequest = zod.SchemaTypes<typeof zod.RecordInfoRequestSchema>["input"];
 
 /** The request of `POST api.v1.jobs.createTask`. */
-export type PostApiV1JobsCreateTaskRequest = zod.CreateTaskRequest;
+export type PostApiV1JobsCreateTaskRequest = zod.SchemaTypes<typeof zod.CreateTaskRequestSchema>["input"];
 
 /** The request of `GET api.v1.jobs.recordInfo`. */
-export type GetApiV1JobsRecordInfoRequest = zod.RecordInfoRequest;
+export type GetApiV1JobsRecordInfoRequest = zod.SchemaTypes<typeof zod.RecordInfoRequestSchema>["input"];
 
 /** The request of `POST api.v1.lyrics`. */
-export type SunoPostApiV1LyricsRequest = zod.SunoLyricsRequest;
+export type SunoPostApiV1LyricsRequest = zod.SchemaTypes<typeof zod.SunoLyricsRequestSchema>["input"];
 
 /** The request of `GET api.v1.lyrics.recordInfo`. */
-export type SunoGetApiV1LyricsRecordInfoRequest = zod.SunoLyricsRecordInfoRequest;
+export type SunoGetApiV1LyricsRecordInfoRequest = zod.SchemaTypes<typeof zod.SunoLyricsRecordInfoRequestSchema>["input"];
 
 /** The request of `POST api.v1.midi.generate`. */
-export type SunoPostApiV1MidiGenerateRequest = zod.SunoMidiRequest;
+export type SunoPostApiV1MidiGenerateRequest = zod.SchemaTypes<typeof zod.SunoMidiRequestSchema>["input"];
 
 /** The request of `GET api.v1.midi.recordInfo`. */
-export type SunoGetApiV1MidiRecordInfoRequest = zod.SunoMidiRecordInfoRequest;
+export type SunoGetApiV1MidiRecordInfoRequest = zod.SchemaTypes<typeof zod.SunoMidiRecordInfoRequestSchema>["input"];
 
 /** The request of `GET api.v1.models`. */
-export type GetApiV1ModelsRequest = zod.KieModelsRequest;
+export type GetApiV1ModelsRequest = zod.SchemaTypes<typeof zod.KieModelsRequestSchema>["input"];
 
 /** The request of `GET api.v1.models.modelSchema`. */
-export type GetApiV1ModelsModelSchemaRequest = zod.KieModelIdRequest;
+export type GetApiV1ModelsModelSchemaRequest = zod.SchemaTypes<typeof zod.KieModelIdRequestSchema>["input"];
 
 /** The request of `GET api.v1.models.price`. */
-export type GetApiV1ModelsPriceRequest = zod.KieModelIdRequest;
+export type GetApiV1ModelsPriceRequest = zod.SchemaTypes<typeof zod.KieModelIdRequestSchema>["input"];
 
 /** The request of `GET api.v1.models.successRate`. */
-export type GetApiV1ModelsSuccessRateRequest = zod.KieModelIdRequest;
+export type GetApiV1ModelsSuccessRateRequest = zod.SchemaTypes<typeof zod.KieModelIdRequestSchema>["input"];
 
 /** The request of `POST api.v1.mp4.generate`. */
-export type SunoPostApiV1Mp4GenerateRequest = zod.SunoMp4Request;
+export type SunoPostApiV1Mp4GenerateRequest = zod.SchemaTypes<typeof zod.SunoMp4RequestSchema>["input"];
 
 /** The request of `GET api.v1.mp4.recordInfo`. */
-export type SunoGetApiV1Mp4RecordInfoRequest = zod.SunoMp4RecordInfoRequest;
+export type SunoGetApiV1Mp4RecordInfoRequest = zod.SchemaTypes<typeof zod.SunoMp4RecordInfoRequestSchema>["input"];
 
 /** The request of `POST api.v1.omni.audio.create`. */
-export type PostApiV1OmniAudioCreateRequest = zod.GeminiOmniAudioCreateRequest;
+export type PostApiV1OmniAudioCreateRequest = zod.SchemaTypes<typeof zod.GeminiOmniAudioCreateRequestSchema>["input"];
 
 /** The request of `POST api.v1.omni.character.create`. */
-export type PostApiV1OmniCharacterCreateRequest = zod.GeminiOmniCharacterCreateRequest;
+export type PostApiV1OmniCharacterCreateRequest = zod.SchemaTypes<typeof zod.GeminiOmniCharacterCreateRequestSchema>["input"];
 
 /** The request of `POST api.v1.responses`. */
-export type PostApiV1ResponsesRequest = zod.KieApiResponsesRequest;
+export type PostApiV1ResponsesRequest = zod.SchemaTypes<typeof zod.KieApiResponsesRequestSchema>["input"];
 
 /** The request of `POST api.v1.runway.extend`. */
-export type PostApiV1RunwayExtendRequest = zod.RunwayExtendRequest;
+export type PostApiV1RunwayExtendRequest = zod.SchemaTypes<typeof zod.RunwayExtendRequestSchema>["input"];
 
 /** The request of `POST api.v1.runway.generate`. */
-export type PostApiV1RunwayGenerateRequest = zod.RunwayGenerateRequest;
+export type PostApiV1RunwayGenerateRequest = zod.SchemaTypes<typeof zod.RunwayGenerateRequestSchema>["input"];
 
 /** The request of `GET api.v1.runway.recordDetail`. */
-export type GetApiV1RunwayRecordDetailRequest = zod.RecordInfoRequest;
+export type GetApiV1RunwayRecordDetailRequest = zod.SchemaTypes<typeof zod.RecordInfoRequestSchema>["input"];
 
 /** The request of `POST api.v1.style.generate`. */
-export type SunoPostApiV1StyleGenerateRequest = zod.SunoBoostStyleRequest;
+export type SunoPostApiV1StyleGenerateRequest = zod.SchemaTypes<typeof zod.SunoBoostStyleRequestSchema>["input"];
 
 /** The request of `POST api.v1.suno.cover.generate`. */
 export type SunoPostApiV1SunoCoverGenerateRequest = zod.SunoCoverGenerateRequest;
@@ -924,28 +1307,28 @@ export type SunoPostApiV1SunoCoverGenerateRequest = zod.SunoCoverGenerateRequest
 export type SunoGetApiV1SunoCoverRecordInfoRequest = zod.SunoCoverRecordInfoRequest;
 
 /** The request of `POST api.v1.suno.recovery`. */
-export type SunoPostApiV1SunoRecoveryRequest = zod.SunoRecoveryRequest;
+export type SunoPostApiV1SunoRecoveryRequest = zod.SchemaTypes<typeof zod.SunoRecoveryRequestSchema>["input"];
 
 /** The request of `GET api.v1.suno.recovery.recordInfo`. */
 export type SunoGetApiV1SunoRecoveryRecordInfoRequest = zod.SunoRecoveryRecordInfoRequest;
 
 /** The request of `POST api.v1.veo.extend`. */
-export type VeoPostApiV1VeoExtendRequest = zod.VeoExtendRequest;
+export type VeoPostApiV1VeoExtendRequest = zod.SchemaTypes<typeof zod.VeoExtendRequestSchema>["input"];
 
 /** The request of `POST api.v1.veo.generate`. */
-export type VeoPostApiV1VeoGenerateRequest = zod.VeoGenerateRequest;
+export type VeoPostApiV1VeoGenerateRequest = zod.SchemaTypes<typeof zod.VeoGenerateRequestSchema>["input"];
 
 /** The request of `GET api.v1.veo.get1080pVideo`. */
-export type VeoGetApiV1VeoGet1080pVideoRequest = zod.VeoGet1080pVideoRequest;
+export type VeoGetApiV1VeoGet1080pVideoRequest = zod.SchemaTypes<typeof zod.VeoGet1080pVideoRequestSchema>["input"];
 
 /** The request of `POST api.v1.veo.get4kVideo`. */
-export type VeoPostApiV1VeoGet4kVideoRequest = zod.VeoGet4kVideoRequest;
+export type VeoPostApiV1VeoGet4kVideoRequest = zod.SchemaTypes<typeof zod.VeoGet4kVideoRequestSchema>["input"];
 
 /** The request of `GET api.v1.veo.recordInfo`. */
-export type VeoGetApiV1VeoRecordInfoRequest = zod.VeoRecordInfoRequest;
+export type VeoGetApiV1VeoRecordInfoRequest = zod.SchemaTypes<typeof zod.VeoRecordInfoRequestSchema>["input"];
 
 /** The request of `POST api.v1.vocalRemoval.generate`. */
-export type SunoPostApiV1VocalRemovalGenerateRequest = zod.SunoVocalRemovalRequest;
+export type SunoPostApiV1VocalRemovalGenerateRequest = zod.SchemaTypes<typeof zod.SunoVocalRemovalRequestSchema>["input"];
 
 /** The request of `GET api.v1.vocalRemoval.recordInfo`. */
 export type SunoGetApiV1VocalRemovalRecordInfoRequest = zod.SunoVocalRemovalRecordInfoRequest;
@@ -969,64 +1352,64 @@ export type SunoPostApiV1VoiceRegenerateRequest = zod.SunoVoiceRegenerateRequest
 export type SunoGetApiV1VoiceValidateInfoRequest = zod.SunoVoiceValidateInfoRequest;
 
 /** The request of `POST api.v1.wav.generate`. */
-export type SunoPostApiV1WavGenerateRequest = zod.SunoWavRequest;
+export type SunoPostApiV1WavGenerateRequest = zod.SchemaTypes<typeof zod.SunoWavRequestSchema>["input"];
 
 /** The request of `GET api.v1.wav.recordInfo`. */
 export type SunoGetApiV1WavRecordInfoRequest = zod.SunoWavRecordInfoRequest;
 
 /** The request of `POST claude.v1.messages`. */
-export type ClaudePostV1MessagesRequest = zod.KieClaudeRequest;
+export type ClaudePostV1MessagesRequest = zod.SchemaTypes<typeof zod.KieClaudeRequestSchema>["input"];
 
 /** The request of `POST codex.v1.responses`. */
-export type PostCodexV1ResponsesRequest = zod.KieResponsesRequest;
+export type PostCodexV1ResponsesRequest = zod.SchemaTypes<typeof zod.KieResponsesRequestSchema>["input"];
 
 /** The request of `POST gemini31Pro.v1.chat.completions`. */
-export type Gemini31ProPostV1ChatCompletionsRequest = zod.KieGemini31ProChatCompletionsRequest;
+export type Gemini31ProPostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGemini31ProChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST gemini36FlashOpenai.v1.chat.completions`. */
-export type Gemini36FlashOpenaiPostV1ChatCompletionsRequest = zod.KieGemini36FlashOpenaiChatCompletionsRequest;
+export type Gemini36FlashOpenaiPostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGemini36FlashOpenaiChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST gemini37FlashOpenai.v1.chat.completions`. */
-export type Gemini37FlashOpenaiPostV1ChatCompletionsRequest = zod.KieGemini37FlashOpenaiChatCompletionsRequest;
+export type Gemini37FlashOpenaiPostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGemini37FlashOpenaiChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST gemini38FlashOpenai.v1.chat.completions`. */
-export type Gemini38FlashOpenaiPostV1ChatCompletionsRequest = zod.KieGemini38FlashOpenaiChatCompletionsRequest;
+export type Gemini38FlashOpenaiPostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGemini38FlashOpenaiChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST gemini4ArgonOpenai.v1.chat.completions`. */
-export type Gemini4ArgonOpenaiPostV1ChatCompletionsRequest = zod.KieGemini4ArgonOpenaiChatCompletionsRequest;
+export type Gemini4ArgonOpenaiPostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGemini4ArgonOpenaiChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST gemini4NeonOpenai.v1.chat.completions`. */
-export type Gemini4NeonOpenaiPostV1ChatCompletionsRequest = zod.KieGemini4NeonOpenaiChatCompletionsRequest;
+export type Gemini4NeonOpenaiPostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGemini4NeonOpenaiChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST gemini3Pro.v1.chat.completions`. */
-export type Gemini3ProPostV1ChatCompletionsRequest = zod.KieGemini3ProChatCompletionsRequest;
+export type Gemini3ProPostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGemini3ProChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST gemini.v1.models.gemini36Flash.streamGenerateContent`. */
-export type GeminiPostV1ModelsGemini36FlashStreamGenerateContentRequest = zod.KieGemini36FlashStreamGenerateContentRequest;
+export type GeminiPostV1ModelsGemini36FlashStreamGenerateContentRequest = zod.SchemaTypes<typeof zod.KieGemini36FlashStreamGenerateContentRequestSchema>["input"];
 
 /** The request of `POST gemini.v1.models.gemini37Flash.streamGenerateContent`. */
-export type GeminiPostV1ModelsGemini37FlashStreamGenerateContentRequest = zod.KieGemini37FlashStreamGenerateContentRequest;
+export type GeminiPostV1ModelsGemini37FlashStreamGenerateContentRequest = zod.SchemaTypes<typeof zod.KieGemini37FlashStreamGenerateContentRequestSchema>["input"];
 
 /** The request of `POST gemini.v1.models.gemini38Flash.streamGenerateContent`. */
-export type GeminiPostV1ModelsGemini38FlashStreamGenerateContentRequest = zod.KieGemini38FlashStreamGenerateContentRequest;
+export type GeminiPostV1ModelsGemini38FlashStreamGenerateContentRequest = zod.SchemaTypes<typeof zod.KieGemini38FlashStreamGenerateContentRequestSchema>["input"];
 
 /** The request of `POST gemini.v1.models.gemini4Neon.streamGenerateContent`. */
-export type GeminiPostV1ModelsGemini4NeonStreamGenerateContentRequest = zod.KieGemini4NeonStreamGenerateContentRequest;
+export type GeminiPostV1ModelsGemini4NeonStreamGenerateContentRequest = zod.SchemaTypes<typeof zod.KieGemini4NeonStreamGenerateContentRequestSchema>["input"];
 
 /** The request of `POST gpt52.v1.chat.completions`. */
-export type Gpt52PostV1ChatCompletionsRequest = zod.KieGpt52ChatCompletionsRequest;
+export type Gpt52PostV1ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieGpt52ChatCompletionsRequestSchema>["input"];
 
 /** The request of `POST grok.v1.responses`. */
-export type PostGrokV1ResponsesRequest = zod.KieGrokResponsesRequest;
+export type PostGrokV1ResponsesRequest = zod.SchemaTypes<typeof zod.KieGrokResponsesRequestSchema>["input"];
 
 /** The request of `POST openai.v1.responses`. */
-export type PostOpenaiV1ResponsesRequest = zod.KieOpenAiResponsesRequest;
+export type PostOpenaiV1ResponsesRequest = zod.SchemaTypes<typeof zod.KieOpenAiResponsesRequestSchema>["input"];
 
 /** The request of `POST xai.v1.responses`. */
-export type PostXaiV1ResponsesRequest = zod.KieXaiResponsesRequest;
+export type PostXaiV1ResponsesRequest = zod.SchemaTypes<typeof zod.KieXaiResponsesRequestSchema>["input"];
 
 /** The request of `POST chat.completions`. */
-export type ChatCompletionsRequest = zod.KieChatRequest;
+export type ChatCompletionsRequest = zod.SchemaTypes<typeof zod.KieChatRequestSchema>["input"];
 
 /** The object `createKie` returns: every endpoint at its path. */
 export type KieProvider = {
@@ -1042,7 +1425,7 @@ export type KieProvider = {
             generate: {
               (request: VeoPostApiV1VeoGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<VeoPostApiV1VeoGenerateRequest>;
+              readonly schema: typeof zod.VeoGenerateRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1053,7 +1436,7 @@ export type KieProvider = {
             extend: {
               (request: VeoPostApiV1VeoExtendRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<VeoPostApiV1VeoExtendRequest>;
+              readonly schema: typeof zod.VeoExtendRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/veo/get-4k-video`
@@ -1062,8 +1445,8 @@ export type KieProvider = {
             get4kVideo: {
               (request: VeoPostApiV1VeoGet4kVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoGet4kVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<VeoPostApiV1VeoGet4kVideoRequest>;
-              readonly responseSchema: RequestSchema<zod.VeoGet4kVideoResponse>;
+              readonly schema: typeof zod.VeoGet4kVideoRequestSchema;
+              readonly responseSchema: typeof zod.VeoGet4kVideoResponseSchema;
             };
           };
         };
@@ -1080,8 +1463,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<VeoRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<VeoGetApiV1VeoRecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.VeoRecordInfoResponse>;
+              readonly schema: typeof zod.VeoRecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.VeoRecordInfoResponseSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1092,8 +1475,8 @@ export type KieProvider = {
             get1080pVideo: {
               (request: VeoGetApiV1VeoGet1080pVideoRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<VeoGet1080pVideoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<VeoGetApiV1VeoGet1080pVideoRequest>;
-              readonly responseSchema: RequestSchema<zod.VeoGet1080pVideoResponse>;
+              readonly schema: typeof zod.VeoGet1080pVideoRequestSchema;
+              readonly responseSchema: typeof zod.VeoGet1080pVideoResponseSchema;
             };
           };
         };
@@ -1111,7 +1494,7 @@ export type KieProvider = {
           generate: {
             (request: SunoPostApiV1GenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<SunoPostApiV1GenerateRequest>;
+            readonly schema: typeof zod.SunoGenerateRequestSchema;
           } & {
             /**
              * `POST https://api.kie.ai/api/v1/generate/extend`
@@ -1119,7 +1502,7 @@ export type KieProvider = {
             extend: {
               (request: SunoPostApiV1GenerateExtendRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateExtendRequest>;
+              readonly schema: typeof zod.SunoExtendRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/upload-cover`
@@ -1127,7 +1510,7 @@ export type KieProvider = {
             uploadCover: {
               (request: SunoPostApiV1GenerateUploadCoverRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateUploadCoverRequest>;
+              readonly schema: typeof zod.SunoUploadCoverRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/upload-extend`
@@ -1135,7 +1518,7 @@ export type KieProvider = {
             uploadExtend: {
               (request: SunoPostApiV1GenerateUploadExtendRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateUploadExtendRequest>;
+              readonly schema: typeof zod.SunoUploadExtendRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/mashup`
@@ -1144,7 +1527,7 @@ export type KieProvider = {
             mashup: {
               (request: SunoPostApiV1GenerateMashupRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateMashupRequest>;
+              readonly schema: typeof zod.SunoMashupRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/replace-section`
@@ -1153,7 +1536,7 @@ export type KieProvider = {
             replaceSection: {
               (request: SunoPostApiV1GenerateReplaceSectionRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateReplaceSectionRequest>;
+              readonly schema: typeof zod.SunoReplaceSectionRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/sounds`
@@ -1162,7 +1545,7 @@ export type KieProvider = {
             sounds: {
               (request: SunoPostApiV1GenerateSoundsRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateSoundsRequest>;
+              readonly schema: typeof zod.SunoSoundsRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/add-instrumental`
@@ -1171,7 +1554,7 @@ export type KieProvider = {
             addInstrumental: {
               (request: SunoPostApiV1GenerateAddInstrumentalRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateAddInstrumentalRequest>;
+              readonly schema: typeof zod.SunoAddInstrumentalRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/add-vocals`
@@ -1180,7 +1563,7 @@ export type KieProvider = {
             addVocals: {
               (request: SunoPostApiV1GenerateAddVocalsRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateAddVocalsRequest>;
+              readonly schema: typeof zod.SunoAddVocalsRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/generate-persona`
@@ -1189,8 +1572,8 @@ export type KieProvider = {
             generatePersona: {
               (request: SunoPostApiV1GenerateGeneratePersonaRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoGeneratePersonaResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateGeneratePersonaRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoGeneratePersonaResponse>;
+              readonly schema: typeof zod.SunoGeneratePersonaRequestSchema;
+              readonly responseSchema: typeof zod.SunoGeneratePersonaResponseSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/generate/get-timestamped-lyrics`
@@ -1199,8 +1582,8 @@ export type KieProvider = {
             getTimestampedLyrics: {
               (request: SunoPostApiV1GenerateGetTimestampedLyricsRequest, signal?: AbortSignal): Promise<SunoGetTimestampedLyricsResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1GenerateGetTimestampedLyricsRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoGetTimestampedLyricsResponse>;
+              readonly schema: typeof zod.SunoGetTimestampedLyricsRequestSchema;
+              readonly responseSchema: typeof zod.SunoGetTimestampedLyricsResponseSchema;
             };
           };
           wav: {
@@ -1210,7 +1593,7 @@ export type KieProvider = {
             generate: {
               (request: SunoPostApiV1WavGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1WavGenerateRequest>;
+              readonly schema: typeof zod.SunoWavRequestSchema;
             };
           };
           vocalRemoval: {
@@ -1220,7 +1603,7 @@ export type KieProvider = {
             generate: {
               (request: SunoPostApiV1VocalRemovalGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1VocalRemovalGenerateRequest>;
+              readonly schema: typeof zod.SunoVocalRemovalRequestSchema;
             };
           };
           voice: {
@@ -1231,7 +1614,7 @@ export type KieProvider = {
             generate: {
               (request: SunoPostApiV1VoiceGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1VoiceGenerateRequest>;
+              readonly schema: typeof zod.SunoVoiceGenerateRequestSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/voice/validate`
@@ -1240,8 +1623,8 @@ export type KieProvider = {
             validate: {
               (request: SunoPostApiV1VoiceValidateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoVoiceValidateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1VoiceValidateRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoVoiceValidateResponse>;
+              readonly schema: typeof zod.SunoVoiceValidateRequestSchema;
+              readonly responseSchema: typeof zod.SunoVoiceValidateResponseSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/voice/regenerate`
@@ -1250,8 +1633,8 @@ export type KieProvider = {
             regenerate: {
               (request: SunoPostApiV1VoiceRegenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoVoiceRegenerateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1VoiceRegenerateRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoVoiceRegenerateResponse>;
+              readonly schema: typeof zod.SunoVoiceRegenerateRequestSchema;
+              readonly responseSchema: typeof zod.SunoVoiceRegenerateResponseSchema;
             };
             /**
              * `POST https://api.kie.ai/api/v1/voice/check-voice`
@@ -1260,8 +1643,8 @@ export type KieProvider = {
             checkVoice: {
               (request: SunoPostApiV1VoiceCheckVoiceRequest, signal?: AbortSignal): Promise<SunoVoiceCheckVoiceResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1VoiceCheckVoiceRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoVoiceCheckVoiceResponse>;
+              readonly schema: typeof zod.SunoVoiceCheckVoiceRequestSchema;
+              readonly responseSchema: typeof zod.SunoVoiceCheckVoiceResponseSchema;
             };
           };
           suno: {
@@ -1273,7 +1656,7 @@ export type KieProvider = {
               generate: {
                 (request: SunoPostApiV1SunoCoverGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<SunoPostApiV1SunoCoverGenerateRequest>;
+                readonly schema: typeof zod.SunoCoverGenerateRequestSchema;
               };
             };
             /**
@@ -1283,7 +1666,7 @@ export type KieProvider = {
             recovery: {
               (request: SunoPostApiV1SunoRecoveryRequest, signal?: AbortSignal): Promise<SunoRecoveryResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1SunoRecoveryRequest>;
+              readonly schema: typeof zod.SunoRecoveryRequestSchema;
             };
           };
           mp4: {
@@ -1293,7 +1676,7 @@ export type KieProvider = {
             generate: {
               (request: SunoPostApiV1Mp4GenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1Mp4GenerateRequest>;
+              readonly schema: typeof zod.SunoMp4RequestSchema;
             };
           };
           /**
@@ -1302,7 +1685,7 @@ export type KieProvider = {
           lyrics: {
             (request: SunoPostApiV1LyricsRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<SunoPostApiV1LyricsRequest>;
+            readonly schema: typeof zod.SunoLyricsRequestSchema;
           };
           style: {
             /**
@@ -1311,7 +1694,7 @@ export type KieProvider = {
             generate: {
               (request: SunoPostApiV1StyleGenerateRequest, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1StyleGenerateRequest>;
+              readonly schema: typeof zod.SunoBoostStyleRequestSchema;
             };
           };
           midi: {
@@ -1321,7 +1704,7 @@ export type KieProvider = {
             generate: {
               (request: SunoPostApiV1MidiGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<SunoSubmitResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoPostApiV1MidiGenerateRequest>;
+              readonly schema: typeof zod.SunoMidiRequestSchema;
             };
           };
         };
@@ -1346,8 +1729,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<SunoMp4RecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoGetApiV1Mp4RecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoMp4RecordInfoResponse>;
+              readonly schema: typeof zod.SunoMp4RecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.SunoMp4RecordInfoResponseSchema;
             };
           };
           lyrics: {
@@ -1358,8 +1741,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<SunoLyricsRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoGetApiV1LyricsRecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoLyricsRecordInfoResponse>;
+              readonly schema: typeof zod.SunoLyricsRecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.SunoLyricsRecordInfoResponseSchema;
             };
           };
           midi: {
@@ -1370,8 +1753,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<SunoMidiRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoGetApiV1MidiRecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoMidiRecordInfoResponse>;
+              readonly schema: typeof zod.SunoMidiRecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.SunoMidiRecordInfoResponseSchema;
             };
           };
           wav: {
@@ -1382,8 +1765,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<SunoWavRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoGetApiV1WavRecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoWavRecordInfoResponse>;
+              readonly schema: typeof zod.SunoWavRecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.SunoWavRecordInfoResponseSchema;
             };
           };
           vocalRemoval: {
@@ -1394,8 +1777,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<SunoVocalRemovalRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoGetApiV1VocalRemovalRecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoVocalRemovalRecordInfoResponse>;
+              readonly schema: typeof zod.SunoVocalRemovalRecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.SunoVocalRemovalRecordInfoResponseSchema;
             };
           };
           voice: {
@@ -1406,8 +1789,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<SunoVoiceRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoGetApiV1VoiceRecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoVoiceRecordInfoResponse>;
+              readonly schema: typeof zod.SunoVoiceRecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.SunoVoiceRecordInfoResponseSchema;
             };
             /**
              * `GET https://api.kie.ai/api/v1/voice/validate-info?taskId={taskId}`
@@ -1416,8 +1799,8 @@ export type KieProvider = {
             validateInfo: {
               (taskId: string, signal?: AbortSignal): Promise<SunoVoiceValidateInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<SunoGetApiV1VoiceValidateInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.SunoVoiceValidateInfoResponse>;
+              readonly schema: typeof zod.SunoVoiceValidateInfoRequestSchema;
+              readonly responseSchema: typeof zod.SunoVoiceValidateInfoResponseSchema;
             };
           };
           suno: {
@@ -1429,8 +1812,8 @@ export type KieProvider = {
               recordInfo: {
                 (taskId: string, signal?: AbortSignal): Promise<SunoCoverRecordInfoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<SunoGetApiV1SunoCoverRecordInfoRequest>;
-                readonly responseSchema: RequestSchema<zod.SunoCoverRecordInfoResponse>;
+                readonly schema: typeof zod.SunoCoverRecordInfoRequestSchema;
+                readonly responseSchema: typeof zod.SunoCoverRecordInfoResponseSchema;
                 /** A recorded example. */
                 readonly example: Json;
               };
@@ -1443,8 +1826,8 @@ export type KieProvider = {
               recordInfo: {
                 (taskId: string, signal?: AbortSignal): Promise<SunoRecoveryRecordInfoResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<SunoGetApiV1SunoRecoveryRecordInfoRequest>;
-                readonly responseSchema: RequestSchema<zod.SunoRecoveryRecordInfoResponse>;
+                readonly schema: typeof zod.SunoRecoveryRecordInfoRequestSchema;
+                readonly responseSchema: typeof zod.SunoRecoveryRecordInfoResponseSchema;
               };
             };
           };
@@ -1460,7 +1843,7 @@ export type KieProvider = {
     completions: {
       (request: ChatCompletionsRequest, signal?: AbortSignal): Promise<KieChatResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ChatCompletionsRequest>;
+      readonly schema: typeof zod.KieChatRequestSchema;
     };
   };
   claude: {
@@ -1473,7 +1856,7 @@ export type KieProvider = {
         messages: {
           (request: ClaudePostV1MessagesRequest, signal?: AbortSignal): Promise<KieClaudeResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ClaudePostV1MessagesRequest>;
+          readonly schema: typeof zod.KieClaudeRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1492,7 +1875,7 @@ export type KieProvider = {
             streamGenerateContent: {
               (request: GeminiPostV1ModelsGemini36FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini36FlashStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<GeminiPostV1ModelsGemini36FlashStreamGenerateContentRequest>;
+              readonly schema: typeof zod.KieGemini36FlashStreamGenerateContentRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1505,7 +1888,7 @@ export type KieProvider = {
             streamGenerateContent: {
               (request: GeminiPostV1ModelsGemini37FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini37FlashStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<GeminiPostV1ModelsGemini37FlashStreamGenerateContentRequest>;
+              readonly schema: typeof zod.KieGemini37FlashStreamGenerateContentRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1518,7 +1901,7 @@ export type KieProvider = {
             streamGenerateContent: {
               (request: GeminiPostV1ModelsGemini38FlashStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini38FlashStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<GeminiPostV1ModelsGemini38FlashStreamGenerateContentRequest>;
+              readonly schema: typeof zod.KieGemini38FlashStreamGenerateContentRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1531,7 +1914,7 @@ export type KieProvider = {
             streamGenerateContent: {
               (request: GeminiPostV1ModelsGemini4NeonStreamGenerateContentRequest, signal?: AbortSignal): Promise<KieGemini4NeonStreamGenerateContentResult>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<GeminiPostV1ModelsGemini4NeonStreamGenerateContentRequest>;
+              readonly schema: typeof zod.KieGemini4NeonStreamGenerateContentRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1551,7 +1934,7 @@ export type KieProvider = {
           completions: {
             (request: Gemini31ProPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini31ProChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gemini31ProPostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGemini31ProChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1570,7 +1953,7 @@ export type KieProvider = {
           completions: {
             (request: Gpt52PostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGpt52ChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gpt52PostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGpt52ChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1589,7 +1972,7 @@ export type KieProvider = {
           completions: {
             (request: Gemini36FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini36FlashOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gemini36FlashOpenaiPostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGemini36FlashOpenaiChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1608,7 +1991,7 @@ export type KieProvider = {
           completions: {
             (request: Gemini37FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini37FlashOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gemini37FlashOpenaiPostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGemini37FlashOpenaiChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1627,7 +2010,7 @@ export type KieProvider = {
           completions: {
             (request: Gemini38FlashOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini38FlashOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gemini38FlashOpenaiPostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGemini38FlashOpenaiChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1646,7 +2029,7 @@ export type KieProvider = {
           completions: {
             (request: Gemini4ArgonOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini4ArgonOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gemini4ArgonOpenaiPostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGemini4ArgonOpenaiChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1665,7 +2048,7 @@ export type KieProvider = {
           completions: {
             (request: Gemini4NeonOpenaiPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini4NeonOpenaiChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gemini4NeonOpenaiPostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGemini4NeonOpenaiChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1684,7 +2067,7 @@ export type KieProvider = {
           completions: {
             (request: Gemini3ProPostV1ChatCompletionsRequest, signal?: AbortSignal): Promise<KieGemini3ProChatCompletionsResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<Gemini3ProPostV1ChatCompletionsRequest>;
+            readonly schema: typeof zod.KieGemini3ProChatCompletionsRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1702,7 +2085,7 @@ export type KieProvider = {
         messages: {
           (request: PostAnthropicV1MessagesRequest, signal?: AbortSignal): Promise<KieAnthropicMessagesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostAnthropicV1MessagesRequest>;
+          readonly schema: typeof zod.KieAnthropicMessagesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1719,7 +2102,7 @@ export type KieProvider = {
           (request: PostCodexV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
           (request: PostCodexV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostCodexV1ResponsesRequest>;
+          readonly schema: typeof zod.KieResponsesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1736,7 +2119,7 @@ export type KieProvider = {
           (request: PostGrokV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
           (request: PostGrokV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostGrokV1ResponsesRequest>;
+          readonly schema: typeof zod.KieGrokResponsesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1753,7 +2136,7 @@ export type KieProvider = {
           (request: PostOpenaiV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
           (request: PostOpenaiV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostOpenaiV1ResponsesRequest>;
+          readonly schema: typeof zod.KieOpenAiResponsesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1770,7 +2153,7 @@ export type KieProvider = {
           (request: PostXaiV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
           (request: PostXaiV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostXaiV1ResponsesRequest>;
+          readonly schema: typeof zod.KieXaiResponsesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1787,7 +2170,7 @@ export type KieProvider = {
           (request: PostApiV1ResponsesRequest & { stream?: false }, signal?: AbortSignal): Promise<KieResponsesResponse>;
           (request: PostApiV1ResponsesRequest, signal?: AbortSignal): Promise<KieResponsesResponse | AsyncIterable<KieResponsesStreamEvent>>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<PostApiV1ResponsesRequest>;
+          readonly schema: typeof zod.KieApiResponsesRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -1799,7 +2182,7 @@ export type KieProvider = {
           createTask: {
             (request: PostApiV1JobsCreateTaskRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostApiV1JobsCreateTaskRequest>;
+            readonly schema: typeof zod.CreateTaskRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1812,7 +2195,7 @@ export type KieProvider = {
           downloadUrl: {
             (request: PostApiV1CommonDownloadUrlRequest, signal?: AbortSignal): Promise<DownloadUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostApiV1CommonDownloadUrlRequest>;
+            readonly schema: typeof zod.DownloadUrlRequestSchema;
           };
         };
         omni: {
@@ -1824,7 +2207,7 @@ export type KieProvider = {
             create: {
               (request: PostApiV1OmniAudioCreateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<GeminiOmniAudioCreateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostApiV1OmniAudioCreateRequest>;
+              readonly schema: typeof zod.GeminiOmniAudioCreateRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1837,8 +2220,8 @@ export type KieProvider = {
             create: {
               (request: PostApiV1OmniCharacterCreateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<GeminiOmniCharacterCreateResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostApiV1OmniCharacterCreateRequest>;
-              readonly responseSchema: RequestSchema<zod.GeminiOmniCharacterCreateResponse>;
+              readonly schema: typeof zod.GeminiOmniCharacterCreateRequestSchema;
+              readonly responseSchema: typeof zod.GeminiOmniCharacterCreateResponseSchema;
             };
           };
         };
@@ -1851,7 +2234,7 @@ export type KieProvider = {
             generate: {
               (request: PostApiV1FluxKontextGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<PostApiV1FluxKontextGenerateRequest>;
+              readonly schema: typeof zod.FluxKontextGenerateRequestSchema;
               /** A recorded example. */
               readonly example: Json;
             };
@@ -1865,7 +2248,7 @@ export type KieProvider = {
           generate: {
             (request: PostApiV1Gpt4oImageGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostApiV1Gpt4oImageGenerateRequest>;
+            readonly schema: typeof zod.Gpt4oImageGenerateRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1876,7 +2259,7 @@ export type KieProvider = {
           downloadUrl: {
             (request: PostApiV1Gpt4oImageDownloadUrlRequest, signal?: AbortSignal): Promise<Gpt4oImageDownloadUrlResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostApiV1Gpt4oImageDownloadUrlRequest>;
+            readonly schema: typeof zod.Gpt4oImageDownloadUrlRequestSchema;
           };
         };
         runway: {
@@ -1887,7 +2270,7 @@ export type KieProvider = {
           generate: {
             (request: PostApiV1RunwayGenerateRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostApiV1RunwayGenerateRequest>;
+            readonly schema: typeof zod.RunwayGenerateRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1898,7 +2281,7 @@ export type KieProvider = {
           extend: {
             (request: PostApiV1RunwayExtendRequest, approval?: PayGateApproval, signal?: AbortSignal): Promise<TaskResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<PostApiV1RunwayExtendRequest>;
+            readonly schema: typeof zod.RunwayExtendRequestSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1911,7 +2294,7 @@ export type KieProvider = {
       fileStreamUpload: {
         (request: PostApiFileStreamUploadRequest, signal?: AbortSignal): Promise<UploadMediaResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostApiFileStreamUploadRequest>;
+        readonly schema: typeof zod.UploadMediaRequestSchema;
       };
       /**
        * `POST https://kieai.redpandaai.co/api/file-url-upload`
@@ -1920,7 +2303,7 @@ export type KieProvider = {
       fileUrlUpload: {
         (request: PostApiFileUrlUploadRequest, signal?: AbortSignal): Promise<UploadMediaResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostApiFileUrlUploadRequest>;
+        readonly schema: typeof zod.FileUrlUploadRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1931,7 +2314,7 @@ export type KieProvider = {
       fileBase64Upload: {
         (request: PostApiFileBase64UploadRequest, signal?: AbortSignal): Promise<UploadMediaResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostApiFileBase64UploadRequest>;
+        readonly schema: typeof zod.FileBase64UploadRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1947,7 +2330,7 @@ export type KieProvider = {
         models: {
           (request?: GetAnthropicV1ModelsRequest, signal?: AbortSignal): Promise<KieAnthropicModelsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetAnthropicV1ModelsRequest>;
+          readonly schema: typeof zod.KieAnthropicModelsRequestSchema;
         };
       };
     };
@@ -1961,8 +2344,8 @@ export type KieProvider = {
           recordInfo: {
             (taskId: string, signal?: AbortSignal): Promise<KieTaskInfo>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetApiV1JobsRecordInfoRequest>;
-            readonly seedance2MiniResponseSchema: RequestSchema<zod.Seedance2MiniRecordInfoResponse>;
+            readonly schema: typeof zod.RecordInfoRequestSchema;
+            readonly seedance2MiniResponseSchema: typeof zod.Seedance2MiniRecordInfoResponseSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -1975,8 +2358,8 @@ export type KieProvider = {
           recordInfo: {
             (taskId: string, signal?: AbortSignal): Promise<Gpt4oImageRecordInfo>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetApiV1Gpt4oImageRecordInfoRequest>;
-            readonly responseSchema: RequestSchema<zod.Gpt4oImageRecordInfoResponse>;
+            readonly schema: typeof zod.RecordInfoRequestSchema;
+            readonly responseSchema: typeof zod.Gpt4oImageRecordInfoResponseSchema;
           };
         };
         runway: {
@@ -1987,8 +2370,8 @@ export type KieProvider = {
           recordDetail: {
             (taskId: string, signal?: AbortSignal): Promise<RunwayRecordDetail>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetApiV1RunwayRecordDetailRequest>;
-            readonly responseSchema: RequestSchema<zod.RunwayRecordDetailResponse>;
+            readonly schema: typeof zod.RecordInfoRequestSchema;
+            readonly responseSchema: typeof zod.RunwayRecordDetailResponseSchema;
             /** A recorded example. */
             readonly example: Json;
           };
@@ -2002,8 +2385,8 @@ export type KieProvider = {
             recordInfo: {
               (taskId: string, signal?: AbortSignal): Promise<FluxKontextRecordInfoResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<GetApiV1FluxKontextRecordInfoRequest>;
-              readonly responseSchema: RequestSchema<zod.FluxKontextRecordInfoResponse>;
+              readonly schema: typeof zod.FluxKontextRecordInfoRequestSchema;
+              readonly responseSchema: typeof zod.FluxKontextRecordInfoResponseSchema;
             };
           };
         };
@@ -2023,7 +2406,7 @@ export type KieProvider = {
         models: {
           (request?: GetApiV1ModelsRequest, signal?: AbortSignal): Promise<KieModelsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<GetApiV1ModelsRequest>;
+          readonly schema: typeof zod.KieModelsRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -2034,7 +2417,7 @@ export type KieProvider = {
           modelSchema: {
             (model: string, signal?: AbortSignal): Promise<KieModelSchemaResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetApiV1ModelsModelSchemaRequest>;
+            readonly schema: typeof zod.KieModelIdRequestSchema;
           };
           /**
            * `GET https://api.kie.ai/api/v1/models/{model}/price`
@@ -2043,7 +2426,7 @@ export type KieProvider = {
           price: {
             (model: string, signal?: AbortSignal): Promise<KieModelPriceResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetApiV1ModelsPriceRequest>;
+            readonly schema: typeof zod.KieModelIdRequestSchema;
           };
           /**
            * `GET https://api.kie.ai/api/v1/models/{model}/success-rate`
@@ -2052,7 +2435,7 @@ export type KieProvider = {
           successRate: {
             (model: string, signal?: AbortSignal): Promise<KieModelSuccessRateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<GetApiV1ModelsSuccessRateRequest>;
+            readonly schema: typeof zod.KieModelIdRequestSchema;
           };
         };
       };

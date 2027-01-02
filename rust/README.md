@@ -324,8 +324,10 @@ Flags:
   (such as Ubuntu 24.04 GitHub runners), the loopback jail falls back to
   `sudo unshare --net` matching `rust/suite/pure.sh`.
 - `--verify`: also runs `Spec check`, `Capture check`, and `Oracle check`.
-  Required when changing `rust/migrate/` (including `follow.mjs`), the
-  capture tool (`rust/suite/capture*`, `on-bindings.mjs`,
+  CI runs all three checks on pull requests (including four `rust-oracle`
+  jobs against both TypeScript command lines), so no lane owes `Oracle check`
+  outside CI. Use `--verify` locally when changing `rust/migrate/` (including
+  `follow.mjs`), the capture tool (`rust/suite/capture*`, `on-bindings.mjs`,
   `vitest.config.mjs`), or the CLI / pay-gate oracle harness.
 - `--all`: ignores stamps and runs every enabled stage (`--all --verify`
   runs all 16 stages cleanly and writes the same tree byte for byte as the

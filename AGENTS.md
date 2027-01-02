@@ -107,8 +107,8 @@ builds `panic=abort`), runs `Capture` and `Node oracle answers` side by side
 `CARGO_BUILD_JOBS=3`), keeps `Bindings check`, `Ledger check`, and `Node-free
 run` (`rust/suite/pure.sh`) on, and gates the three slow second-pass repeats
 (`Spec check`, `Capture check`, and `Oracle check`) behind `--verify`. CI runs
-all three checks on pull requests (`rust`, `rust-pure`, `rust-capture`,
-`rust-packed`, `rust-parity`, `rust-suite`, `rust-oracle`, and `rust-windows`).
+all three checks on pull requests (including four `rust-oracle` jobs against
+both TypeScript command lines), so no lane owes `Oracle check` outside CI.
 Pass `--stage <id[,id...]>` to run named stages only (`--list` shows stage
 IDs), `--verify` when the PR changed `rust/migrate/` (including `follow.mjs`),
 the capture tool (`rust/suite/capture*`, `on-bindings.mjs`,

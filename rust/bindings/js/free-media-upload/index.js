@@ -2,6 +2,17 @@
 import { createClient } from "../runtime/core.js";
 import { ERRORS, PROVIDER } from "./provider.js";
 export {
+  CatboxUploadRequestSchema,
+  FilebinUploadRequestSchema,
+  FreeOptionsSchema,
+  GofileUploadRequestSchema,
+  LitterboxUploadRequestSchema,
+  TempshUploadRequestSchema,
+  TflinkUploadRequestSchema,
+  TmpfilesUploadRequestSchema,
+  UguuUploadRequestSchema,
+} from "./zod.js";
+export {
   createRateLimiter,
   withFallback,
   withRateLimit,

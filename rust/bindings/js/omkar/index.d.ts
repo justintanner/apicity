@@ -68,10 +68,10 @@ export interface OmkarOptions extends ClientOptions {
 }
 
 /** The request of `GET feed.trending`. */
-export type FeedTrendingRequest = zod.OmkarFeedTrendingRequest;
+export type FeedTrendingRequest = zod.SchemaTypes<typeof zod.OmkarFeedTrendingRequestSchema>["input"];
 
 /** The request of `GET feed.explore`. */
-export type FeedExploreRequest = zod.OmkarFeedExploreRequest;
+export type FeedExploreRequest = zod.SchemaTypes<typeof zod.OmkarFeedExploreRequestSchema>["input"];
 
 /** The object `createOmkar` returns: every endpoint at its path. */
 export type OmkarProvider = {
@@ -83,7 +83,7 @@ export type OmkarProvider = {
     trending: {
       (request?: FeedTrendingRequest, signal?: AbortSignal): Promise<OmkarFeedTrendingResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FeedTrendingRequest>;
+      readonly schema: typeof zod.OmkarFeedTrendingRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     };
@@ -94,7 +94,7 @@ export type OmkarProvider = {
     explore: {
       (request?: FeedExploreRequest, signal?: AbortSignal): Promise<OmkarFeedExploreResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<FeedExploreRequest>;
+      readonly schema: typeof zod.OmkarFeedExploreRequestSchema;
       /** A recorded example. */
       readonly example: Json;
     } & {

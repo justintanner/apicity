@@ -163,8 +163,7 @@ fn call_signatures(
         .collect();
     let Some(usual) = answers.usual(endpoint) else {
         // Overloads told apart by their request parameter type.
-        let approval =
-            model::is_gated(endpoint).then(|| "approval?: PayGateApproval".to_string());
+        let approval = model::is_gated(endpoint).then(|| "approval?: PayGateApproval".to_string());
         return answers
             .ways(endpoint)
             .iter()
@@ -253,7 +252,19 @@ fn node_type(types: &Types, node: &Node, depth: usize) -> String {
         out.push_str(&format!("{pad}{signature};\n"));
     }
     if let Some(request) = request {
-        out.push_str(&format!("{pad}/** The request schema: what a call takes, and `safeParse`. */\n{pad}readonly schema: RequestSchema<{request}>;\n"));
+        let key = model::key_of(endpoint);
+        let place = types.provider.tables.endpoint(&key);
+        let schema = named_type(types.names, place)
+            .or_else(|| {
+                types
+                    .provider
+                    .schema_types
+                    .unnamed
+                    .get(&key)
+                    .map(|data| data.declaration())
+            })
+            .unwrap_or_else(|| format!("RequestSchema<{request}>"));
+        out.push_str(&format!("{pad}/** The request schema: what a call takes, and `safeParse`. */\n{pad}readonly schema: {schema};\n"));
     }
     for (name, schema) in types
         .provider
@@ -262,8 +273,9 @@ fn node_type(types: &Types, node: &Node, depth: usize) -> String {
         .into_iter()
         .flatten()
     {
-        let kind = named_type(types.names, Some(*schema)).unwrap_or_else(|| "unknown".to_string());
-        out.push_str(&format!("{pad}readonly {name}: RequestSchema<{kind}>;\n"));
+        let kind = named_type(types.names, Some(*schema))
+            .unwrap_or_else(|| "RequestSchema<unknown>".to_string());
+        out.push_str(&format!("{pad}readonly {name}: {kind};\n"));
     }
     if endpoint.example.is_some() {
         out.push_str(&format!(
@@ -305,7 +317,7 @@ fn members_of(types: &Types, node: &Node, depth: usize) -> Option<String> {
 /// The type a schema has in `zod.d.ts`, if the package exports it.
 fn named_type(names: &HashMap<usize, String>, schema: Option<SchemaId>) -> Option<String> {
     let name = names.get(&schema?.place())?;
-    Some(format!("zod.{name}"))
+    Some(format!("typeof zod.{name}"))
 }
 
 /// One exported request type per endpoint that has a schema.
@@ -323,7 +335,19 @@ fn request_types(
         };
         let name = names.unique(&request_type_name(endpoint));
         let place = provider.tables.endpoint(&model::key_of(endpoint));
-        let text = named_type(exported, place).unwrap_or_else(|| type_of(schema, 0));
+        // A separate request interface may accept more than the validator's
+        // input. A ZodType<Output> declaration can leave that input unknown.
+        let text = place
+            .and_then(|id| exported.get(&id.place()))
+            .and_then(|name| {
+                let data = &provider.schema_types.schemas[name];
+                if let Some(request) = &data.request {
+                    return Some(format!("zod.{request}"));
+                }
+                (data.input != "unknown")
+                    .then(|| format!("zod.SchemaTypes<typeof zod.{name}>[\"input\"]"))
+            })
+            .unwrap_or_else(|| type_of(schema, 0));
         out.push_str(&format!(
             "/** The request of `{} {}`. */\nexport type {name} = {text};\n\n",
             endpoint.method,
@@ -456,14 +480,8 @@ pub fn index_dts(provider: &Provider) -> String {
     if model::has_gate(spec) {
         out.push_str("export { PayGateError } from \"../runtime/core.js\";\n");
     }
-    let exports = &provider.surface.exports.index;
-    if !exports.is_empty() {
-        out.push_str(&format!(
-            "export {{\n  {},\n}} from \"./zod.js\";\n",
-            exports.join(",\n  ")
-        ));
-    }
-    let names = surface::type_names(provider);
+    out.push_str(&crate::surface::index_exports(provider));
+    let names = surface::schema_names(provider);
     if !names.is_empty() {
         out.push_str("export type * from \"./zod.js\";\n");
     }

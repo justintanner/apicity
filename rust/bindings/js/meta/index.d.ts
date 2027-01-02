@@ -35,6 +35,11 @@ export type {
   RequestSchema,
 };
 
+export {
+  MetaMediaCreateRequestSchema,
+  MetaMediaPublishRequestSchema,
+  MetaOptionsSchema,
+} from "./zod.js";
 export type * from "./zod.js";
 export declare class MetaError extends ApicityError {
   constructor(message: string, status: number, body?: unknown, code?: unknown);
@@ -47,10 +52,10 @@ export interface MetaOptions extends ClientOptions {
 }
 
 /** The request of `POST v25.media`. */
-export type PostV25MediaRequest = zod.MetaMediaCreateRequest;
+export type PostV25MediaRequest = zod.SchemaTypes<typeof zod.MetaMediaCreateRequestSchema>["input"];
 
 /** The request of `POST v25.mediaPublish`. */
-export type PostV25MediaPublishRequest = zod.MetaMediaPublishRequest;
+export type PostV25MediaPublishRequest = zod.SchemaTypes<typeof zod.MetaMediaPublishRequestSchema>["input"];
 
 /** The object `createMeta` returns: every endpoint at its path. */
 export type MetaProvider = {
@@ -63,7 +68,7 @@ export type MetaProvider = {
       media: {
         (igUserId: string, request: PostV25MediaRequest, signal?: AbortSignal): Promise<MetaMediaCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV25MediaRequest>;
+        readonly schema: typeof zod.MetaMediaCreateRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -74,7 +79,7 @@ export type MetaProvider = {
       mediaPublish: {
         (igUserId: string, request: PostV25MediaPublishRequest, signal?: AbortSignal): Promise<MetaMediaPublishResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<PostV25MediaPublishRequest>;
+        readonly schema: typeof zod.MetaMediaPublishRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };

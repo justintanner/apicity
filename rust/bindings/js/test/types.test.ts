@@ -4,6 +4,13 @@
 // every generated declaration, and this file against them. Each
 // `@ts-expect-error` line is a call the types must refuse.
 
+import type { B2Provider } from "../b2/index.js";
+import {
+  FalAlibabaHappyWanExtendVideoRequestSchema as video,
+  type FalAlibabaHappyWanExtendVideoRequestInput,
+  type FalAlibabaHappyWanExtendVideoParsedRequest,
+  type SchemaTypes,
+} from "../fal/zod.js";
 import {
   createFlow2Api,
   type Flow2ApiChatCompletion,
@@ -43,6 +50,7 @@ import {
 import {
   createOpenF1,
   type OpenF1CarData,
+  type OpenF1CarDataRequest,
   type V1CarDataRequest,
 } from "../openf1/index.js";
 import {
@@ -103,6 +111,43 @@ export function fileContent(): Promise<string> {
 
 const { schema } = openai.post.v1.chat.completions;
 export const document: JsonSchema = schema.toJSONSchema();
+
+// A method-only validator gets its own output even without a named export.
+declare const b2: B2Provider;
+export const buckets: Record<string, never> | undefined =
+  b2.buckets.list.schema.parse(undefined);
+
+// Defaults are optional on input and guaranteed on successful parsing.
+export const input: SchemaTypes<typeof video>["input"] = {
+  prompt: "Continue the shot",
+  video_url: "https://example.test/clip.mp4",
+};
+export const supplied: FalAlibabaHappyWanExtendVideoRequestInput = input;
+export const parsed: FalAlibabaHappyWanExtendVideoParsedRequest =
+  video.parse(input);
+export const output: SchemaTypes<typeof video>["output"] = parsed;
+export const audio: boolean = output.audio;
+const standard = video["~standard"];
+export const version: 1 = standard.version;
+export const vendor: "apicity" = standard.vendor;
+const checkedVideo = standard.validate(input);
+export const audioOrIssue: boolean | string = checkedVideo.issues
+  ? checkedVideo.issues[0].message
+  : checkedVideo.value.audio;
+// @ts-expect-error a caller may leave audio out
+export const missingDefault: boolean = input.audio;
+// @ts-expect-error an input still needs a video_url
+export const incomplete: SchemaTypes<typeof video>["input"] = {
+  prompt: "Next",
+};
+// @ts-expect-error this is a validator, not a builder
+video.optional();
+
+export async function audioOf(value: unknown): Promise<boolean> {
+  const result = await video.safeParseAsync(value);
+  if (!result.success) throw result.error;
+  return result.data.audio;
+}
 
 /** The request, or what is wrong with it. */
 export function checked(value: unknown): PostV1ChatCompletionsRequest | string {
@@ -166,6 +211,13 @@ export async function maybeStream(stream: boolean): Promise<string> {
 
 const kie = createKie({ apiKey: "k", paygate: { secret: "s" } });
 
+// A validator's catchall must not force callers to add an index signature.
+interface VoiceRequest {
+  task_id: string;
+}
+declare const voice: VoiceRequest;
+kie.suno.post.api.v1.voice.checkVoice(voice);
+
 /** A paid endpoint takes its approval after the request. */
 export async function paid(
   task: PostApiV1JobsCreateTaskRequest,
@@ -218,6 +270,8 @@ createXOAuth({ clientId: "c" });
 
 /** A provider that needs no credential takes no options. */
 export const openf1 = createOpenF1();
+export const dataRequest: OpenF1CarDataRequest =
+  openf1.v1.carData.schema.parse({});
 
 /** What it is asked for as CSV is text. */
 export const cars: Promise<OpenF1CarData[]> = openf1.v1.carData();

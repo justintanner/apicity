@@ -1,0 +1,7 @@
+{"schemas":{
+"FirecrawlAlexandriaCallSchema":{"input":"{\n  provider: string;\n  capability: string;\n  options?: Record<string, unknown> | undefined;\n}"},
+"FirecrawlV2ScrapeRequestSchema":{"input":"{\n  alexandria: {\n    provider: string;\n    capability: string;\n    options?: Record<string, unknown> | undefined;\n  } | {\n    provider: string;\n    capability: string;\n    options?: Record<string, unknown> | undefined;\n  }[];\n  timeout?: number | undefined;\n  origin?: string | undefined;\n  integration?: string | undefined;\n}"}
+},
+"types":{
+
+}}

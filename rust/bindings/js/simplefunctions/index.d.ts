@@ -82,19 +82,44 @@ export type {
 
 export {
   SimpleFunctionsAgentFeedRequestSchema,
+  SimpleFunctionsBillRequestSchema,
   SimpleFunctionsBodyRequestSchema,
+  SimpleFunctionsBriefingRequestSchema,
+  SimpleFunctionsCalendarRequestSchema,
+  SimpleFunctionsCalibrationPeriodSchema,
+  SimpleFunctionsCalibrationRequestSchema,
+  SimpleFunctionsCalibrationSourceSchema,
   SimpleFunctionsCandlesRequestSchema,
+  SimpleFunctionsChangesRequestSchema,
+  SimpleFunctionsCongressMemberRequestSchema,
+  SimpleFunctionsCongressMembersRequestSchema,
   SimpleFunctionsContagionRequestSchema,
+  SimpleFunctionsContextRequestSchema,
   SimpleFunctionsCrossVenueRequestSchema,
+  SimpleFunctionsDiscussRequestSchema,
+  SimpleFunctionsEconQueryRequestSchema,
+  SimpleFunctionsEdgesRequestSchema,
   SimpleFunctionsEmptyRequestSchema,
   SimpleFunctionsFeaturedMarketsRequestSchema,
   SimpleFunctionsFormatSchema,
+  SimpleFunctionsFredRequestSchema,
+  SimpleFunctionsGovQueryRequestSchema,
+  SimpleFunctionsGovSourceSchema,
   SimpleFunctionsIdRequestSchema,
+  SimpleFunctionsIdeaRequestSchema,
+  SimpleFunctionsIndexHistoryRequestSchema,
   SimpleFunctionsInspectRequestSchema,
+  SimpleFunctionsLegislationRequestSchema,
   SimpleFunctionsMarketCandlesRequestSchema,
+  SimpleFunctionsMarketDepthLevelSchema,
   SimpleFunctionsMarketDetailRequestSchema,
   SimpleFunctionsMarketDetailResponseSchema,
   SimpleFunctionsMarketHistoryResponseSchema,
+  SimpleFunctionsMarketIndicatorHistoryRowSchema,
+  SimpleFunctionsMarketIndicatorsSchema,
+  SimpleFunctionsMarketRegimeHistoryRowSchema,
+  SimpleFunctionsMarketRegimeSchema,
+  SimpleFunctionsMarketTimeframeSchema,
   SimpleFunctionsMarketsRequestSchema,
   SimpleFunctionsMicrostructureHistoryRequestSchema,
   SimpleFunctionsModeSchema,
@@ -104,26 +129,37 @@ export {
   SimpleFunctionsMoversRequestSchema,
   SimpleFunctionsNextActionsSchema,
   SimpleFunctionsNoRequestSchema,
+  SimpleFunctionsOddsBandSchema,
+  SimpleFunctionsOddsRequestSchema,
+  SimpleFunctionsOptionalBodyRequestSchema,
   SimpleFunctionsOptionalQueryRequestSchema,
   SimpleFunctionsOptionsSchema,
+  SimpleFunctionsPositionRequestSchema,
   SimpleFunctionsPublicListRequestSchema,
   SimpleFunctionsPublicSearchRequestSchema,
   SimpleFunctionsQueryRequestSchema,
   SimpleFunctionsRecordRequestSchema,
+  SimpleFunctionsRegimeScanRequestSchema,
   SimpleFunctionsScanRequestSchema,
   SimpleFunctionsScreenByTickersRequestSchema,
   SimpleFunctionsScreenRequestSchema,
   SimpleFunctionsSearchRequestSchema,
+  SimpleFunctionsSlugRequestSchema,
   SimpleFunctionsSourceSchema,
+  SimpleFunctionsStrategyRequestSchema,
   SimpleFunctionsStrictSchema,
+  SimpleFunctionsTickerPathRequestSchema,
   SimpleFunctionsTickerRequestSchema,
   SimpleFunctionsTickerSchema,
+  SimpleFunctionsTokenRequestSchema,
   SimpleFunctionsTradesRequestSchema,
+  SimpleFunctionsTransportRequestSchema,
   SimpleFunctionsVenueSchema,
   SimpleFunctionsWorldDeltaRequestSchema,
   SimpleFunctionsWorldOperationSchema,
   SimpleFunctionsWorldPathRequestSchema,
   SimpleFunctionsWorldRequestSchema,
+  SimpleFunctionsYieldCurveRequestSchema,
 } from "./zod.js";
 export type * from "./zod.js";
 export declare class SimpleFunctionsError extends ApicityError {
@@ -137,568 +173,568 @@ export interface SimpleFunctionsOptions extends ClientOptions {
 }
 
 /** The request of `GET api.agent.feed`. */
-export type ApiAgentFeedRequest = zod.SimpleFunctionsAgentFeedRequest;
+export type ApiAgentFeedRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsAgentFeedRequestSchema>["input"];
 
 /** The request of `GET api.agent.inspect`. */
-export type ApiAgentInspectRequest = zod.SimpleFunctionsInspectRequest;
+export type ApiAgentInspectRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsInspectRequestSchema>["input"];
 
 /** The request of `GET api.agent.world`. */
-export type ApiAgentWorldRequest = zod.SimpleFunctionsWorldRequest;
+export type ApiAgentWorldRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsWorldRequestSchema>["input"];
 
 /** The request of `GET api.agent.world.delta`. */
-export type ApiAgentWorldDeltaRequest = zod.SimpleFunctionsWorldDeltaRequest;
+export type ApiAgentWorldDeltaRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsWorldDeltaRequestSchema>["input"];
 
 /** The request of `GET api.agent.world.feed`. */
-export type ApiAgentWorldFeedRequest = zod.SimpleFunctionsNoRequest;
+export type ApiAgentWorldFeedRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsNoRequestSchema>["input"];
 
 /** The request of `GET api.agent.world.path`. */
-export type ApiAgentWorldPathRequest = zod.SimpleFunctionsWorldPathRequest;
+export type ApiAgentWorldPathRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsWorldPathRequestSchema>["input"];
 
 /** The request of `GET api.alertDeliveries`. */
-export type ApiAlertDeliveriesRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiAlertDeliveriesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `DELETE api.alertRules`. */
-export type ApiAlertRulesDeleteRequest = zod.SimpleFunctionsIdRequest;
+export type ApiAlertRulesDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.alertRules`. */
-export type ApiAlertRulesRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiAlertRulesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.alertRules.create`. */
-export type ApiAlertRulesCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiAlertRulesCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.alertRules.retrieve`. */
-export type ApiAlertRulesRetrieveRequest = zod.SimpleFunctionsIdRequest;
+export type ApiAlertRulesRetrieveRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.alertRules.test`. */
-export type ApiAlertRulesTestRequest = zod.SimpleFunctionsIdRequest;
+export type ApiAlertRulesTestRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.alertRules.update`. */
-export type ApiAlertRulesUpdateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiAlertRulesUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.auth.cli`. */
-export type ApiAuthCliRequest = zod.SimpleFunctionsBodyRequest;
+export type ApiAuthCliRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBodyRequestSchema>["input"];
 
 /** The request of `POST api.auth.cli.complete`. */
-export type ApiAuthCliCompleteRequest = zod.SimpleFunctionsBodyRequest;
+export type ApiAuthCliCompleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBodyRequestSchema>["input"];
 
 /** The request of `GET api.auth.cli.poll`. */
-export type ApiAuthCliPollRequest = zod.SimpleFunctionsTokenRequest;
+export type ApiAuthCliPollRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTokenRequestSchema>["input"];
 
 /** The request of `GET api.calibration`. */
-export type ApiCalibrationRequest = zod.SimpleFunctionsCalibrationRequest;
+export type ApiCalibrationRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCalibrationRequestSchema>["input"];
 
 /** The request of `GET api.changes`. */
-export type ApiChangesRequest = zod.SimpleFunctionsChangesRequest;
+export type ApiChangesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsChangesRequestSchema>["input"];
 
 /** The request of `GET api.contracts.tools`. */
-export type ApiContractsToolsRequest = zod.SimpleFunctionsEmptyRequest;
+export type ApiContractsToolsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsEmptyRequestSchema>["input"];
 
 /** The request of `GET api.dashboard.usage`. */
-export type ApiDashboardUsageRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiDashboardUsageRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `DELETE api.dashboard2.marketWatch.panels`. */
-export type ApiDashboard2MarketWatchPanelsDeleteRequest = zod.SimpleFunctionsIdRequest;
+export type ApiDashboard2MarketWatchPanelsDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.dashboard2.marketWatch.panels.run`. */
-export type ApiDashboard2MarketWatchPanelsRunRequest = zod.SimpleFunctionsIdRequest;
+export type ApiDashboard2MarketWatchPanelsRunRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.dashboard2.marketWatch.panels.create`. */
-export type ApiDashboard2MarketWatchPanelsCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiDashboard2MarketWatchPanelsCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.dashboard2.marketWatch.panels.reorder`. */
-export type ApiDashboard2MarketWatchPanelsReorderRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiDashboard2MarketWatchPanelsReorderRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `PATCH api.dashboard2.marketWatch.panels.update`. */
-export type ApiDashboard2MarketWatchPanelsUpdateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiDashboard2MarketWatchPanelsUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.dashboard2.marketWatchV2`. */
-export type ApiDashboard2MarketWatchV2Request = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiDashboard2MarketWatchV2Request = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.edges`. */
-export type ApiEdgesRequest = zod.SimpleFunctionsEdgesRequest;
+export type ApiEdgesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsEdgesRequestSchema>["input"];
 
 /** The request of `GET api.feed`. */
-export type ApiFeedRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiFeedRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `DELETE api.intents`. */
-export type ApiIntentsDeleteRequest = zod.SimpleFunctionsIdRequest;
+export type ApiIntentsDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.intents`. */
-export type ApiIntentsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiIntentsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.intents.create`. */
-export type ApiIntentsCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiIntentsCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.intents.retrieve`. */
-export type ApiIntentsRetrieveRequest = zod.SimpleFunctionsIdRequest;
+export type ApiIntentsRetrieveRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.intents.update`. */
-export type ApiIntentsUpdateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiIntentsUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `DELETE api.keys`. */
-export type ApiKeysDeleteRequest = zod.SimpleFunctionsIdRequest;
+export type ApiKeysDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.keys`. */
-export type ApiKeysRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiKeysRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.keys.create`. */
-export type ApiKeysCreateRequest = zod.SimpleFunctionsBodyRequest;
+export type ApiKeysCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBodyRequestSchema>["input"];
 
 /** The request of `GET api.mcp`. */
-export type ApiMcpRequest = zod.SimpleFunctionsTransportRequest;
+export type ApiMcpRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTransportRequestSchema>["input"];
 
 /** The request of `POST api.mcp.call`. */
-export type ApiMcpCallRequest = zod.SimpleFunctionsTransportRequest;
+export type ApiMcpCallRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTransportRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.activity`. */
-export type ApiPortfolioActivityRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioActivityRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.attribution.daily`. */
-export type ApiPortfolioAttributionDailyRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioAttributionDailyRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.attribution.grouped`. */
-export type ApiPortfolioAttributionGroupedRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioAttributionGroupedRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.config`. */
-export type ApiPortfolioConfigRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioConfigRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `PUT api.portfolio.config.update`. */
-export type ApiPortfolioConfigUpdateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioConfigUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.fills`. */
-export type ApiPortfolioFillsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioFillsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.ledger`. */
-export type ApiPortfolioLedgerRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioLedgerRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.ledger.import.kalshi`. */
-export type ApiPortfolioLedgerImportKalshiRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioLedgerImportKalshiRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.ledger.import.kalshi.pull`. */
-export type ApiPortfolioLedgerImportKalshiPullRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioLedgerImportKalshiPullRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.ledger.import.polymarket`. */
-export type ApiPortfolioLedgerImportPolymarketRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioLedgerImportPolymarketRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.positions`. */
-export type ApiPortfolioPositionsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioPositionsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.risk`. */
-export type ApiPortfolioRiskRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioRiskRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `DELETE api.portfolio.secrets`. */
-export type ApiPortfolioSecretsDeleteRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioSecretsDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.secrets.create`. */
-export type ApiPortfolioSecretsCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioSecretsCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.state`. */
-export type ApiPortfolioStateRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioStateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `PUT api.portfolio.state.update`. */
-export type ApiPortfolioStateUpdateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioStateUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `DELETE api.portfolio.strategy`. */
-export type ApiPortfolioStrategyDeleteRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioStrategyDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.strategy`. */
-export type ApiPortfolioStrategyRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioStrategyRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.strategy.create`. */
-export type ApiPortfolioStrategyCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioStrategyCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `PUT api.portfolio.strategy.update`. */
-export type ApiPortfolioStrategyUpdateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioStrategyUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.ticks`. */
-export type ApiPortfolioTicksRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioTicksRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.ticks.create`. */
-export type ApiPortfolioTicksCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioTicksCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.ticks.retrieve`. */
-export type ApiPortfolioTicksRetrieveRequest = zod.SimpleFunctionsIdRequest;
+export type ApiPortfolioTicksRetrieveRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.trades`. */
-export type ApiPortfolioTradesRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioTradesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.trades.create`. */
-export type ApiPortfolioTradesCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioTradesCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.trades.retrieve`. */
-export type ApiPortfolioTradesRetrieveRequest = zod.SimpleFunctionsIdRequest;
+export type ApiPortfolioTradesRetrieveRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.trigger`. */
-export type ApiPortfolioTriggerRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioTriggerRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `DELETE api.portfolio.views`. */
-export type ApiPortfolioViewsDeleteRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioViewsDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.portfolio.views`. */
-export type ApiPortfolioViewsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiPortfolioViewsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.portfolio.views.create`. */
-export type ApiPortfolioViewsCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioViewsCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `PUT api.portfolio.views.update`. */
-export type ApiPortfolioViewsUpdateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiPortfolioViewsUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.prompt`. */
-export type ApiPromptRequest = zod.SimpleFunctionsEmptyRequest;
+export type ApiPromptRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsEmptyRequestSchema>["input"];
 
 /** The request of `POST api.proxy.stt`. */
-export type ApiProxySttRequest = zod.SimpleFunctionsBodyRequest;
+export type ApiProxySttRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBodyRequestSchema>["input"];
 
 /** The request of `POST api.proxy.tts`. */
-export type ApiProxyTtsRequest = zod.SimpleFunctionsBodyRequest;
+export type ApiProxyTtsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBodyRequestSchema>["input"];
 
 /** The request of `GET api.public.answer`. */
-export type ApiPublicAnswerRequest = zod.SimpleFunctionsSlugRequest;
+export type ApiPublicAnswerRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSlugRequestSchema>["input"];
 
 /** The request of `GET api.public.briefing`. */
-export type ApiPublicBriefingRequest = zod.SimpleFunctionsBriefingRequest;
+export type ApiPublicBriefingRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBriefingRequestSchema>["input"];
 
 /** The request of `GET api.public.calendar`. */
-export type ApiPublicCalendarRequest = zod.SimpleFunctionsCalendarRequest;
+export type ApiPublicCalendarRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCalendarRequestSchema>["input"];
 
 /** The request of `GET api.public.calibration`. */
-export type ApiPublicCalibrationRequest = zod.SimpleFunctionsCalibrationRequest;
+export type ApiPublicCalibrationRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCalibrationRequestSchema>["input"];
 
 /** The request of `GET api.public.congress.member`. */
-export type ApiPublicCongressMemberRequest = zod.SimpleFunctionsCongressMemberRequest;
+export type ApiPublicCongressMemberRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCongressMemberRequestSchema>["input"];
 
 /** The request of `GET api.public.congress.members`. */
-export type ApiPublicCongressMembersRequest = zod.SimpleFunctionsCongressMembersRequest;
+export type ApiPublicCongressMembersRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCongressMembersRequestSchema>["input"];
 
 /** The request of `GET api.public.contagion`. */
-export type ApiPublicContagionRequest = zod.SimpleFunctionsContagionRequest;
+export type ApiPublicContagionRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsContagionRequestSchema>["input"];
 
 /** The request of `GET api.public.context`. */
-export type ApiPublicContextRequest = zod.SimpleFunctionsContextRequest;
+export type ApiPublicContextRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsContextRequestSchema>["input"];
 
 /** The request of `GET api.public.crossVenue.pairs`. */
-export type ApiPublicCrossVenuePairsRequest = zod.SimpleFunctionsCrossVenueRequest;
+export type ApiPublicCrossVenuePairsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCrossVenueRequestSchema>["input"];
 
 /** The request of `GET api.public.crossVenue.stats`. */
-export type ApiPublicCrossVenueStatsRequest = zod.SimpleFunctionsCrossVenueRequest;
+export type ApiPublicCrossVenueStatsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCrossVenueRequestSchema>["input"];
 
 /** The request of `GET api.public.databento`. */
-export type ApiPublicDatabentoRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicDatabentoRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.diff`. */
-export type ApiPublicDiffRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicDiffRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `POST api.public.discuss`. */
-export type ApiPublicDiscussRequest = zod.SimpleFunctionsDiscussRequest;
+export type ApiPublicDiscussRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsDiscussRequestSchema>["input"];
 
 /** The request of `GET api.public.fred`. */
-export type ApiPublicFredRequest = zod.SimpleFunctionsFredRequest;
+export type ApiPublicFredRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsFredRequestSchema>["input"];
 
 /** The request of `GET api.public.glossary`. */
-export type ApiPublicGlossaryRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicGlossaryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.glossary.entry`. */
-export type ApiPublicGlossaryEntryRequest = zod.SimpleFunctionsSlugRequest;
+export type ApiPublicGlossaryEntryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSlugRequestSchema>["input"];
 
 /** The request of `GET api.public.guide`. */
-export type ApiPublicGuideRequest = zod.SimpleFunctionsEmptyRequest;
+export type ApiPublicGuideRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsEmptyRequestSchema>["input"];
 
 /** The request of `GET api.public.highlights`. */
-export type ApiPublicHighlightsRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicHighlightsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.ideas`. */
-export type ApiPublicIdeasRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicIdeasRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.ideas.byId`. */
-export type ApiPublicIdeasByIdRequest = zod.SimpleFunctionsIdeaRequest;
+export type ApiPublicIdeasByIdRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdeaRequestSchema>["input"];
 
 /** The request of `GET api.public.index`. */
-export type ApiPublicIndexRequest = zod.SimpleFunctionsEmptyRequest;
+export type ApiPublicIndexRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsEmptyRequestSchema>["input"];
 
 /** The request of `GET api.public.index.history`. */
-export type ApiPublicIndexHistoryRequest = zod.SimpleFunctionsIndexHistoryRequest;
+export type ApiPublicIndexHistoryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIndexHistoryRequestSchema>["input"];
 
 /** The request of `GET api.public.legislation`. */
-export type ApiPublicLegislationRequest = zod.SimpleFunctionsLegislationRequest;
+export type ApiPublicLegislationRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsLegislationRequestSchema>["input"];
 
 /** The request of `GET api.public.legislation.byBillId`. */
-export type ApiPublicLegislationByBillIdRequest = zod.SimpleFunctionsBillRequest;
+export type ApiPublicLegislationByBillIdRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBillRequestSchema>["input"];
 
 /** The request of `GET api.public.liquidityByTheme`. */
-export type ApiPublicLiquidityByThemeRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicLiquidityByThemeRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.liveTickers`. */
-export type ApiPublicLiveTickersRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicLiveTickersRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.market`. */
-export type ApiPublicMarketRequest = zod.SimpleFunctionsMarketDetailRequest;
+export type ApiPublicMarketRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsMarketDetailRequestSchema>["input"];
 
 /** The request of `GET api.public.market.candles`. */
-export type ApiPublicMarketCandlesRequest = zod.SimpleFunctionsMarketCandlesRequest;
+export type ApiPublicMarketCandlesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsMarketCandlesRequestSchema>["input"];
 
 /** The request of `GET api.public.market.history`. */
-export type ApiPublicMarketHistoryRequest = zod.SimpleFunctionsTickerRequest;
+export type ApiPublicMarketHistoryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTickerRequestSchema>["input"];
 
 /** The request of `GET api.public.marketMicrostructureHistory`. */
-export type ApiPublicMarketMicrostructureHistoryRequest = zod.SimpleFunctionsMicrostructureHistoryRequest;
+export type ApiPublicMarketMicrostructureHistoryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsMicrostructureHistoryRequestSchema>["input"];
 
 /** The request of `GET api.public.markets`. */
-export type ApiPublicMarketsRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicMarketsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.newmarkets`. */
-export type ApiPublicNewmarketsRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicNewmarketsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.odds`. */
-export type ApiPublicOddsRequest = zod.SimpleFunctionsOddsRequest;
+export type ApiPublicOddsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOddsRequestSchema>["input"];
 
 /** The request of `GET api.public.oddsMd`. */
-export type ApiPublicOddsMdRequest = zod.SimpleFunctionsOddsRequest;
+export type ApiPublicOddsMdRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOddsRequestSchema>["input"];
 
 /** The request of `GET api.public.opinions`. */
-export type ApiPublicOpinionsRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicOpinionsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.opinions.entry`. */
-export type ApiPublicOpinionsEntryRequest = zod.SimpleFunctionsSlugRequest;
+export type ApiPublicOpinionsEntryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSlugRequestSchema>["input"];
 
 /** The request of `GET api.public.query`. */
-export type ApiPublicQueryRequest = zod.SimpleFunctionsQueryRequest;
+export type ApiPublicQueryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsQueryRequestSchema>["input"];
 
 /** The request of `GET api.public.queryEcon`. */
-export type ApiPublicQueryEconRequest = zod.SimpleFunctionsEconQueryRequest;
+export type ApiPublicQueryEconRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsEconQueryRequestSchema>["input"];
 
 /** The request of `GET api.public.queryGov`. */
-export type ApiPublicQueryGovRequest = zod.SimpleFunctionsGovQueryRequest;
+export type ApiPublicQueryGovRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsGovQueryRequestSchema>["input"];
 
 /** The request of `GET api.public.regime.scan`. */
-export type ApiPublicRegimeScanRequest = zod.SimpleFunctionsRegimeScanRequest;
+export type ApiPublicRegimeScanRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRegimeScanRequestSchema>["input"];
 
 /** The request of `GET api.public.scan`. */
-export type ApiPublicScanRequest = zod.SimpleFunctionsScanRequest;
+export type ApiPublicScanRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsScanRequestSchema>["input"];
 
 /** The request of `GET api.public.screen`. */
-export type ApiPublicScreenRequest = zod.SimpleFunctionsScreenRequest;
+export type ApiPublicScreenRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsScreenRequestSchema>["input"];
 
 /** The request of `GET api.public.screenByTickers`. */
-export type ApiPublicScreenByTickersRequest = zod.SimpleFunctionsScreenByTickersRequest;
+export type ApiPublicScreenByTickersRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsScreenByTickersRequestSchema>["input"];
 
 /** The request of `GET api.public.search`. */
-export type ApiPublicSearchRequest = zod.SimpleFunctionsPublicSearchRequest;
+export type ApiPublicSearchRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicSearchRequestSchema>["input"];
 
 /** The request of `GET api.public.skill`. */
-export type ApiPublicSkillRequest = zod.SimpleFunctionsSlugRequest;
+export type ApiPublicSkillRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSlugRequestSchema>["input"];
 
 /** The request of `GET api.public.skills`. */
-export type ApiPublicSkillsRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicSkillsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.technicals`. */
-export type ApiPublicTechnicalsRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicTechnicalsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.technicals.entry`. */
-export type ApiPublicTechnicalsEntryRequest = zod.SimpleFunctionsSlugRequest;
+export type ApiPublicTechnicalsEntryRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSlugRequestSchema>["input"];
 
 /** The request of `GET api.public.theses`. */
-export type ApiPublicThesesRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicThesesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.thesis`. */
-export type ApiPublicThesisRequest = zod.SimpleFunctionsSlugRequest;
+export type ApiPublicThesisRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSlugRequestSchema>["input"];
 
 /** The request of `GET api.public.topic`. */
-export type ApiPublicTopicRequest = zod.SimpleFunctionsSlugRequest;
+export type ApiPublicTopicRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSlugRequestSchema>["input"];
 
 /** The request of `GET api.public.tradMarkets`. */
-export type ApiPublicTradMarketsRequest = zod.SimpleFunctionsPublicListRequest;
+export type ApiPublicTradMarketsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPublicListRequestSchema>["input"];
 
 /** The request of `GET api.public.yieldCurves`. */
-export type ApiPublicYieldCurvesRequest = zod.SimpleFunctionsEmptyRequest;
+export type ApiPublicYieldCurvesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsEmptyRequestSchema>["input"];
 
 /** The request of `GET api.public.yieldCurves.event`. */
-export type ApiPublicYieldCurvesEventRequest = zod.SimpleFunctionsYieldCurveRequest;
+export type ApiPublicYieldCurvesEventRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsYieldCurveRequestSchema>["input"];
 
 /** The request of `GET api.runtime.exec`. */
-export type ApiRuntimeExecRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiRuntimeExecRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.runtime.exec.trigger`. */
-export type ApiRuntimeExecTriggerRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiRuntimeExecTriggerRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.signup`. */
-export type ApiSignupRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiSignupRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `GET api.skills`. */
-export type ApiSkillsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiSkillsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `DELETE api.thesis`. */
-export type ApiThesisDeleteRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis`. */
-export type ApiThesisRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiThesisRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.thesis.augment`. */
-export type ApiThesisAugmentRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisAugmentRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.byTicker`. */
-export type ApiThesisByTickerRequest = zod.SimpleFunctionsTickerPathRequest;
+export type ApiThesisByTickerRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTickerPathRequestSchema>["input"];
 
 /** The request of `GET api.thesis.changes`. */
-export type ApiThesisChangesRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisChangesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.context`. */
-export type ApiThesisContextRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisContextRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.thesis.create`. */
-export type ApiThesisCreateRequest = zod.SimpleFunctionsBodyRequest;
+export type ApiThesisCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsBodyRequestSchema>["input"];
 
 /** The request of `POST api.thesis.evaluate`. */
-export type ApiThesisEvaluateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisEvaluateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.evaluations`. */
-export type ApiThesisEvaluationsRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisEvaluationsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.thesis.fork`. */
-export type ApiThesisForkRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisForkRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.heartbeat`. */
-export type ApiThesisHeartbeatGetRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisHeartbeatGetRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.thesis.heartbeat.update`. */
-export type ApiThesisHeartbeatUpdateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisHeartbeatUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.thesis.nodes`. */
-export type ApiThesisNodesRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisNodesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `DELETE api.thesis.positions`. */
-export type ApiThesisPositionsDeleteRequest = zod.SimpleFunctionsPositionRequest;
+export type ApiThesisPositionsDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPositionRequestSchema>["input"];
 
 /** The request of `POST api.thesis.positions.create`. */
-export type ApiThesisPositionsCreateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisPositionsCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.positions.list`. */
-export type ApiThesisPositionsListRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisPositionsListRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.thesis.positions.update`. */
-export type ApiThesisPositionsUpdateRequest = zod.SimpleFunctionsPositionRequest;
+export type ApiThesisPositionsUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsPositionRequestSchema>["input"];
 
 /** The request of `GET api.thesis.prompt`. */
-export type ApiThesisPromptRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisPromptRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.thesis.publish`. */
-export type ApiThesisPublishRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisPublishRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.retrieve`. */
-export type ApiThesisRetrieveRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisRetrieveRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.thesis.signal`. */
-export type ApiThesisSignalRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisSignalRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `DELETE api.thesis.strategies`. */
-export type ApiThesisStrategiesDeleteRequest = zod.SimpleFunctionsStrategyRequest;
+export type ApiThesisStrategiesDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsStrategyRequestSchema>["input"];
 
 /** The request of `POST api.thesis.strategies.create`. */
-export type ApiThesisStrategiesCreateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisStrategiesCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.strategies.list`. */
-export type ApiThesisStrategiesListRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisStrategiesListRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.thesis.strategies.update`. */
-export type ApiThesisStrategiesUpdateRequest = zod.SimpleFunctionsStrategyRequest;
+export type ApiThesisStrategiesUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsStrategyRequestSchema>["input"];
 
 /** The request of `DELETE api.thesis.unpublish`. */
-export type ApiThesisUnpublishRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisUnpublishRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.thesis.update`. */
-export type ApiThesisUpdateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.videoData`. */
-export type ApiThesisVideoDataRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisVideoDataRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.thesis.videos.create`. */
-export type ApiThesisVideosCreateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisVideosCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.thesis.videos.list`. */
-export type ApiThesisVideosListRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisVideosListRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `POST api.thesis.whatif`. */
-export type ApiThesisWhatifRequest = zod.SimpleFunctionsIdRequest;
+export type ApiThesisWhatifRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.tools`. */
-export type ApiToolsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiToolsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `DELETE api.watch`. */
-export type ApiWatchDeleteRequest = zod.SimpleFunctionsIdRequest;
+export type ApiWatchDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.watch`. */
-export type ApiWatchRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiWatchRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.watch.create`. */
-export type ApiWatchCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiWatchCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.watch.identify`. */
-export type ApiWatchIdentifyRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiWatchIdentifyRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.watch.refresh`. */
-export type ApiWatchRefreshRequest = zod.SimpleFunctionsIdRequest;
+export type ApiWatchRefreshRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.watch.retrieve`. */
-export type ApiWatchRetrieveRequest = zod.SimpleFunctionsIdRequest;
+export type ApiWatchRetrieveRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.watch.update`. */
-export type ApiWatchUpdateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiWatchUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `DELETE api.webhookEndpoints`. */
-export type ApiWebhookEndpointsDeleteRequest = zod.SimpleFunctionsIdRequest;
+export type ApiWebhookEndpointsDeleteRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.webhookEndpoints`. */
-export type ApiWebhookEndpointsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiWebhookEndpointsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `POST api.webhookEndpoints.create`. */
-export type ApiWebhookEndpointsCreateRequest = zod.SimpleFunctionsRecordRequest;
+export type ApiWebhookEndpointsCreateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsRecordRequestSchema>["input"];
 
 /** The request of `POST api.webhookEndpoints.test`. */
-export type ApiWebhookEndpointsTestRequest = zod.SimpleFunctionsIdRequest;
+export type ApiWebhookEndpointsTestRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `PATCH api.webhookEndpoints.update`. */
-export type ApiWebhookEndpointsUpdateRequest = zod.SimpleFunctionsIdRequest;
+export type ApiWebhookEndpointsUpdateRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsIdRequestSchema>["input"];
 
 /** The request of `GET api.x.account`. */
-export type ApiXAccountRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiXAccountRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.x.news`. */
-export type ApiXNewsRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiXNewsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.x.search`. */
-export type ApiXSearchRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiXSearchRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET api.x.volume`. */
-export type ApiXVolumeRequest = zod.SimpleFunctionsOptionalQueryRequest;
+export type ApiXVolumeRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsOptionalQueryRequestSchema>["input"];
 
 /** The request of `GET data.v1.candles`. */
-export type DataV1CandlesRequest = zod.SimpleFunctionsCandlesRequest;
+export type DataV1CandlesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsCandlesRequestSchema>["input"];
 
 /** The request of `GET data.v1.heartbeat`. */
-export type DataV1HeartbeatRequest = zod.SimpleFunctionsNoRequest;
+export type DataV1HeartbeatRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsNoRequestSchema>["input"];
 
 /** The request of `GET data.v1.markets`. */
-export type DataV1MarketsRequest = zod.SimpleFunctionsMarketsRequest;
+export type DataV1MarketsRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsMarketsRequestSchema>["input"];
 
 /** The request of `GET data.v1.markets.featured`. */
-export type DataV1MarketsFeaturedRequest = zod.SimpleFunctionsFeaturedMarketsRequest;
+export type DataV1MarketsFeaturedRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsFeaturedMarketsRequestSchema>["input"];
 
 /** The request of `GET data.v1.markets.retrieve`. */
-export type DataV1MarketsRetrieveRequest = zod.SimpleFunctionsTicker;
+export type DataV1MarketsRetrieveRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTickerSchema>["input"];
 
 /** The request of `GET data.v1.movers`. */
-export type DataV1MoversRequest = zod.SimpleFunctionsMoversRequest;
+export type DataV1MoversRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsMoversRequestSchema>["input"];
 
 /** The request of `GET data.v1.orderbook`. */
-export type DataV1OrderbookRequest = zod.SimpleFunctionsTicker;
+export type DataV1OrderbookRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTickerSchema>["input"];
 
 /** The request of `GET data.v1.search`. */
-export type DataV1SearchRequest = zod.SimpleFunctionsSearchRequest;
+export type DataV1SearchRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsSearchRequestSchema>["input"];
 
 /** The request of `GET data.v1.snapshot`. */
-export type DataV1SnapshotRequest = zod.SimpleFunctionsNoRequest;
+export type DataV1SnapshotRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsNoRequestSchema>["input"];
 
 /** The request of `GET data.v1.trades`. */
-export type DataV1TradesRequest = zod.SimpleFunctionsTradesRequest;
+export type DataV1TradesRequest = zod.SchemaTypes<typeof zod.SimpleFunctionsTradesRequestSchema>["input"];
 
 /** The object `createSimpleFunctions` returns: every endpoint at its path. */
 export type SimpleFunctionsProvider = {
@@ -711,7 +747,7 @@ export type SimpleFunctionsProvider = {
       world: {
         (request?: ApiAgentWorldRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAgentWorldRequest>;
+        readonly schema: typeof zod.SimpleFunctionsWorldRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       } & {
@@ -722,7 +758,7 @@ export type SimpleFunctionsProvider = {
         delta: {
           (request: ApiAgentWorldDeltaRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldDeltaResult>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAgentWorldDeltaRequest>;
+          readonly schema: typeof zod.SimpleFunctionsWorldDeltaRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/agent/world/feed`
@@ -731,7 +767,7 @@ export type SimpleFunctionsProvider = {
         feed: {
           (signal?: AbortSignal): Promise<string>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAgentWorldFeedRequest>;
+          readonly schema: typeof zod.SimpleFunctionsNoRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/agent/world/{path}{query}`
@@ -740,7 +776,7 @@ export type SimpleFunctionsProvider = {
         path: {
           (request: ApiAgentWorldPathRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAgentWorldPathRequest>;
+          readonly schema: typeof zod.SimpleFunctionsWorldPathRequestSchema;
         };
       };
       /**
@@ -750,7 +786,7 @@ export type SimpleFunctionsProvider = {
       inspect: {
         (request: ApiAgentInspectRequest, signal?: AbortSignal): Promise<SimpleFunctionsInspectResult>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAgentInspectRequest>;
+        readonly schema: typeof zod.SimpleFunctionsInspectRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/agent/feed/{topic}{query}`
@@ -759,7 +795,7 @@ export type SimpleFunctionsProvider = {
       feed: {
         (request: ApiAgentFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsTopicFeedResult>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAgentFeedRequest>;
+        readonly schema: typeof zod.SimpleFunctionsAgentFeedRequestSchema;
       };
     };
     auth: {
@@ -770,7 +806,7 @@ export type SimpleFunctionsProvider = {
       cli: {
         (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAuthCliRequest>;
+        readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/auth/cli/poll{query}`
@@ -779,7 +815,7 @@ export type SimpleFunctionsProvider = {
         poll: {
           (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAuthCliPollRequest>;
+          readonly schema: typeof zod.SimpleFunctionsTokenRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/auth/cli/complete`
@@ -788,7 +824,7 @@ export type SimpleFunctionsProvider = {
         complete: {
           (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAuthCliCompleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
       };
     };
@@ -799,7 +835,7 @@ export type SimpleFunctionsProvider = {
     calibration: {
       (request?: ApiCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiCalibrationRequest>;
+      readonly schema: typeof zod.SimpleFunctionsCalibrationRequestSchema;
     };
     /**
      * `GET https://simplefunctions.dev/api/changes{query}`
@@ -808,7 +844,7 @@ export type SimpleFunctionsProvider = {
     changes: {
       (request?: ApiChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiChangesRequest>;
+      readonly schema: typeof zod.SimpleFunctionsChangesRequestSchema;
     };
     contracts: {
       /**
@@ -818,7 +854,7 @@ export type SimpleFunctionsProvider = {
       tools: {
         (request?: ApiContractsToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiContractsToolsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
       };
     };
     dashboard: {
@@ -829,7 +865,7 @@ export type SimpleFunctionsProvider = {
       usage: {
         (request?: ApiDashboardUsageRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiDashboardUsageRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
     };
     dashboard2: {
@@ -840,7 +876,7 @@ export type SimpleFunctionsProvider = {
       marketWatchV2: {
         (request?: ApiDashboard2MarketWatchV2Request, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiDashboard2MarketWatchV2Request>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       marketWatch: {
         panels: {
@@ -851,7 +887,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
           /**
            * `PATCH https://simplefunctions.dev/api/dashboard2/market-watch/panels/{id}`
@@ -860,7 +896,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `DELETE https://simplefunctions.dev/api/dashboard2/market-watch/panels/{id}`
@@ -869,7 +905,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/dashboard2/market-watch/panels/reorder`
@@ -878,7 +914,7 @@ export type SimpleFunctionsProvider = {
           reorder: {
             (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsReorderRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/dashboard2/market-watch/panels/{id}/run`
@@ -887,7 +923,7 @@ export type SimpleFunctionsProvider = {
           run: {
             (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsRunRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
         };
       };
@@ -899,7 +935,7 @@ export type SimpleFunctionsProvider = {
     edges: {
       (request?: ApiEdgesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiEdgesRequest>;
+      readonly schema: typeof zod.SimpleFunctionsEdgesRequestSchema;
     };
     /**
      * `GET https://simplefunctions.dev/api/feed{query}`
@@ -908,7 +944,7 @@ export type SimpleFunctionsProvider = {
     feed: {
       (request?: ApiFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiFeedRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     };
     /**
      * `GET https://simplefunctions.dev/api/intents{query}`
@@ -917,7 +953,7 @@ export type SimpleFunctionsProvider = {
     intents: {
       (request?: ApiIntentsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiIntentsRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     } & {
       /**
        * `POST https://simplefunctions.dev/api/intents`
@@ -926,7 +962,7 @@ export type SimpleFunctionsProvider = {
       create: {
         (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiIntentsCreateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/intents/{id}`
@@ -935,7 +971,7 @@ export type SimpleFunctionsProvider = {
       retrieve: {
         (request: ApiIntentsRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiIntentsRetrieveRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `PATCH https://simplefunctions.dev/api/intents/{id}`
@@ -944,7 +980,7 @@ export type SimpleFunctionsProvider = {
       update: {
         (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiIntentsUpdateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `DELETE https://simplefunctions.dev/api/intents/{id}`
@@ -953,7 +989,7 @@ export type SimpleFunctionsProvider = {
       delete: {
         (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiIntentsDeleteRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
     };
     /**
@@ -963,7 +999,7 @@ export type SimpleFunctionsProvider = {
     keys: {
       (request?: ApiKeysRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiKeysRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     } & {
       /**
        * `POST https://simplefunctions.dev/api/keys`
@@ -972,7 +1008,7 @@ export type SimpleFunctionsProvider = {
       create: {
         (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiKeysCreateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
       };
       /**
        * `DELETE https://simplefunctions.dev/api/keys/{id}`
@@ -981,7 +1017,7 @@ export type SimpleFunctionsProvider = {
       delete: {
         (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiKeysDeleteRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
     };
     /**
@@ -991,7 +1027,7 @@ export type SimpleFunctionsProvider = {
     mcp: {
       (request: ApiMcpRequest, signal?: AbortSignal): Promise<string>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiMcpRequest>;
+      readonly schema: typeof zod.SimpleFunctionsTransportRequestSchema;
     } & {
       /**
        * `POST https://simplefunctions.dev/api/mcp/{transport}`
@@ -1000,7 +1036,7 @@ export type SimpleFunctionsProvider = {
       call: {
         (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiMcpCallRequest>;
+        readonly schema: typeof zod.SimpleFunctionsTransportRequestSchema;
       };
     };
     portfolio: {
@@ -1011,7 +1047,7 @@ export type SimpleFunctionsProvider = {
       state: {
         (request?: ApiPortfolioStateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioStateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `PUT https://simplefunctions.dev/api/portfolio/state{query}`
@@ -1020,7 +1056,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioStateUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       /**
@@ -1030,7 +1066,7 @@ export type SimpleFunctionsProvider = {
       config: {
         (request?: ApiPortfolioConfigRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioConfigRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `PUT https://simplefunctions.dev/api/portfolio/config{query}`
@@ -1039,7 +1075,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioConfigUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       /**
@@ -1049,7 +1085,7 @@ export type SimpleFunctionsProvider = {
       ticks: {
         (request?: ApiPortfolioTicksRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioTicksRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/portfolio/ticks/{id}`
@@ -1058,7 +1094,7 @@ export type SimpleFunctionsProvider = {
         retrieve: {
           (request: ApiPortfolioTicksRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTicksRetrieveRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/portfolio/ticks{query}`
@@ -1067,7 +1103,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTicksCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       /**
@@ -1077,7 +1113,7 @@ export type SimpleFunctionsProvider = {
       trades: {
         (request?: ApiPortfolioTradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioTradesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/portfolio/trades/{id}`
@@ -1086,7 +1122,7 @@ export type SimpleFunctionsProvider = {
         retrieve: {
           (request: ApiPortfolioTradesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTradesRetrieveRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/portfolio/trades{query}`
@@ -1095,7 +1131,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTradesCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       /**
@@ -1105,7 +1141,7 @@ export type SimpleFunctionsProvider = {
       ledger: {
         (request?: ApiPortfolioLedgerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioLedgerRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         import: {
           /**
@@ -1115,7 +1151,7 @@ export type SimpleFunctionsProvider = {
           kalshi: {
             (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           } & {
             /**
              * `POST https://simplefunctions.dev/api/portfolio/ledger/import/kalshi/pull{query}`
@@ -1124,7 +1160,7 @@ export type SimpleFunctionsProvider = {
             pull: {
               (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiPullRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             };
           };
           /**
@@ -1134,7 +1170,7 @@ export type SimpleFunctionsProvider = {
           polymarket: {
             (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioLedgerImportPolymarketRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
       };
@@ -1145,7 +1181,7 @@ export type SimpleFunctionsProvider = {
       fills: {
         (request?: ApiPortfolioFillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioFillsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/portfolio/positions{query}`
@@ -1154,7 +1190,7 @@ export type SimpleFunctionsProvider = {
       positions: {
         (request?: ApiPortfolioPositionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioPositionsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/portfolio/activity{query}`
@@ -1163,7 +1199,7 @@ export type SimpleFunctionsProvider = {
       activity: {
         (request?: ApiPortfolioActivityRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioActivityRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       attribution: {
         /**
@@ -1173,7 +1209,7 @@ export type SimpleFunctionsProvider = {
         daily: {
           (request?: ApiPortfolioAttributionDailyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioAttributionDailyRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/portfolio/attribution/grouped{query}`
@@ -1182,7 +1218,7 @@ export type SimpleFunctionsProvider = {
         grouped: {
           (request?: ApiPortfolioAttributionGroupedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioAttributionGroupedRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
       };
       /**
@@ -1192,7 +1228,7 @@ export type SimpleFunctionsProvider = {
       risk: {
         (request?: ApiPortfolioRiskRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioRiskRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/portfolio/views{query}`
@@ -1201,7 +1237,7 @@ export type SimpleFunctionsProvider = {
       views: {
         (request?: ApiPortfolioViewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioViewsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/portfolio/views{query}`
@@ -1210,7 +1246,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioViewsCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `PUT https://simplefunctions.dev/api/portfolio/views{query}`
@@ -1219,7 +1255,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioViewsUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/portfolio/views{query}`
@@ -1228,7 +1264,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioViewsDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       /**
@@ -1238,7 +1274,7 @@ export type SimpleFunctionsProvider = {
       strategy: {
         (request?: ApiPortfolioStrategyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioStrategyRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/portfolio/strategy{query}`
@@ -1247,7 +1283,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioStrategyCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `PUT https://simplefunctions.dev/api/portfolio/strategy{query}`
@@ -1256,7 +1292,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioStrategyUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/portfolio/strategy{query}`
@@ -1265,7 +1301,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioStrategyDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       secrets: {
@@ -1276,7 +1312,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioSecretsCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/portfolio/secrets{query}`
@@ -1285,7 +1321,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioSecretsDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       /**
@@ -1295,7 +1331,7 @@ export type SimpleFunctionsProvider = {
       trigger: {
         (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPortfolioTriggerRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
     };
     /**
@@ -1305,7 +1341,7 @@ export type SimpleFunctionsProvider = {
     prompt: {
       (request?: ApiPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiPromptRequest>;
+      readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
     };
     proxy: {
       /**
@@ -1315,7 +1351,7 @@ export type SimpleFunctionsProvider = {
       tts: {
         (request?: ApiProxyTtsRequest, signal?: AbortSignal): Promise<Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiProxyTtsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/proxy/stt`
@@ -1324,7 +1360,7 @@ export type SimpleFunctionsProvider = {
       stt: {
         (request?: ApiProxySttRequest, signal?: AbortSignal): Promise<Response>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiProxySttRequest>;
+        readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
       };
     };
     public: {
@@ -1335,7 +1371,7 @@ export type SimpleFunctionsProvider = {
       query: {
         (request: ApiPublicQueryRequest, signal?: AbortSignal): Promise<SimpleFunctionsQueryResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicQueryRequest>;
+        readonly schema: typeof zod.SimpleFunctionsQueryRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1346,8 +1382,8 @@ export type SimpleFunctionsProvider = {
       market: {
         (request: ApiPublicMarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketDetailResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicMarketRequest>;
-        readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketDetailResponse>;
+        readonly schema: typeof zod.SimpleFunctionsMarketDetailRequestSchema;
+        readonly responseSchema: typeof zod.SimpleFunctionsMarketDetailResponseSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/market/{ticker}/history`
@@ -1356,8 +1392,8 @@ export type SimpleFunctionsProvider = {
         history: {
           (request: ApiPublicMarketHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketHistoryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicMarketHistoryRequest>;
-          readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketHistoryResponse>;
+          readonly schema: typeof zod.SimpleFunctionsTickerRequestSchema;
+          readonly responseSchema: typeof zod.SimpleFunctionsMarketHistoryResponseSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/market/{ticker}/candles{query}`
@@ -1366,7 +1402,7 @@ export type SimpleFunctionsProvider = {
         candles: {
           (request: ApiPublicMarketCandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicMarketCandlesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsMarketCandlesRequestSchema;
         };
       };
       /**
@@ -1376,7 +1412,7 @@ export type SimpleFunctionsProvider = {
       markets: {
         (request?: ApiPublicMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicMarketsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/newmarkets{query}`
@@ -1385,7 +1421,7 @@ export type SimpleFunctionsProvider = {
       newmarkets: {
         (request?: ApiPublicNewmarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicNewmarketsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/scan{query}`
@@ -1394,7 +1430,7 @@ export type SimpleFunctionsProvider = {
       scan: {
         (request?: ApiPublicScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicScanRequest>;
+        readonly schema: typeof zod.SimpleFunctionsScanRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/screen{query}`
@@ -1403,7 +1439,7 @@ export type SimpleFunctionsProvider = {
       screen: {
         (request?: ApiPublicScreenRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicScreenRequest>;
+        readonly schema: typeof zod.SimpleFunctionsScreenRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/screen-by-tickers{query}`
@@ -1412,7 +1448,7 @@ export type SimpleFunctionsProvider = {
       screenByTickers: {
         (request: ApiPublicScreenByTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicScreenByTickersRequest>;
+        readonly schema: typeof zod.SimpleFunctionsScreenByTickersRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/search{query}`
@@ -1421,7 +1457,7 @@ export type SimpleFunctionsProvider = {
       search: {
         (request: ApiPublicSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicSearchRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicSearchRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -1432,7 +1468,7 @@ export type SimpleFunctionsProvider = {
       liveTickers: {
         (request?: ApiPublicLiveTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicLiveTickersRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/market-microstructure-history{query}`
@@ -1441,7 +1477,7 @@ export type SimpleFunctionsProvider = {
       marketMicrostructureHistory: {
         (request: ApiPublicMarketMicrostructureHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicMarketMicrostructureHistoryRequest>;
+        readonly schema: typeof zod.SimpleFunctionsMicrostructureHistoryRequestSchema;
       };
       crossVenue: {
         /**
@@ -1451,7 +1487,7 @@ export type SimpleFunctionsProvider = {
         pairs: {
           (request?: ApiPublicCrossVenuePairsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicCrossVenuePairsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsCrossVenueRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/cross-venue/stats{query}`
@@ -1460,7 +1496,7 @@ export type SimpleFunctionsProvider = {
         stats: {
           (request?: ApiPublicCrossVenueStatsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicCrossVenueStatsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsCrossVenueRequestSchema;
         };
       };
       /**
@@ -1470,7 +1506,7 @@ export type SimpleFunctionsProvider = {
       index: {
         (request?: ApiPublicIndexRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicIndexRequest>;
+        readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/index/history{query}`
@@ -1479,7 +1515,7 @@ export type SimpleFunctionsProvider = {
         history: {
           (request?: ApiPublicIndexHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicIndexHistoryRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIndexHistoryRequestSchema;
         };
       };
       regime: {
@@ -1490,7 +1526,7 @@ export type SimpleFunctionsProvider = {
         scan: {
           (request?: ApiPublicRegimeScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicRegimeScanRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRegimeScanRequestSchema;
         };
       };
       /**
@@ -1500,7 +1536,7 @@ export type SimpleFunctionsProvider = {
       odds: {
         (request?: ApiPublicOddsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicOddsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOddsRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/odds.md{query}`
@@ -1509,7 +1545,7 @@ export type SimpleFunctionsProvider = {
       oddsMd: {
         (request?: ApiPublicOddsMdRequest, signal?: AbortSignal): Promise<string>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicOddsMdRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOddsRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/calendar{query}`
@@ -1518,7 +1554,7 @@ export type SimpleFunctionsProvider = {
       calendar: {
         (request?: ApiPublicCalendarRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicCalendarRequest>;
+        readonly schema: typeof zod.SimpleFunctionsCalendarRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/yield-curves`
@@ -1527,7 +1563,7 @@ export type SimpleFunctionsProvider = {
       yieldCurves: {
         (request?: ApiPublicYieldCurvesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicYieldCurvesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/yield-curves/{event}`
@@ -1536,7 +1572,7 @@ export type SimpleFunctionsProvider = {
         event: {
           (request: ApiPublicYieldCurvesEventRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicYieldCurvesEventRequest>;
+          readonly schema: typeof zod.SimpleFunctionsYieldCurveRequestSchema;
         };
       };
       /**
@@ -1546,7 +1582,7 @@ export type SimpleFunctionsProvider = {
       liquidityByTheme: {
         (request?: ApiPublicLiquidityByThemeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicLiquidityByThemeRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/contagion{query}`
@@ -1555,7 +1591,7 @@ export type SimpleFunctionsProvider = {
       contagion: {
         (request?: ApiPublicContagionRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicContagionRequest>;
+        readonly schema: typeof zod.SimpleFunctionsContagionRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/query-gov{query}`
@@ -1564,7 +1600,7 @@ export type SimpleFunctionsProvider = {
       queryGov: {
         (request: ApiPublicQueryGovRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicQueryGovRequest>;
+        readonly schema: typeof zod.SimpleFunctionsGovQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/legislation{query}`
@@ -1573,7 +1609,7 @@ export type SimpleFunctionsProvider = {
       legislation: {
         (request?: ApiPublicLegislationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicLegislationRequest>;
+        readonly schema: typeof zod.SimpleFunctionsLegislationRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/legislation/{billId}`
@@ -1582,7 +1618,7 @@ export type SimpleFunctionsProvider = {
         byBillId: {
           (request: ApiPublicLegislationByBillIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicLegislationByBillIdRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBillRequestSchema;
         };
       };
       congress: {
@@ -1593,7 +1629,7 @@ export type SimpleFunctionsProvider = {
         members: {
           (request?: ApiPublicCongressMembersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicCongressMembersRequest>;
+          readonly schema: typeof zod.SimpleFunctionsCongressMembersRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/congress/member/{id}`
@@ -1602,7 +1638,7 @@ export type SimpleFunctionsProvider = {
         member: {
           (request: ApiPublicCongressMemberRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicCongressMemberRequest>;
+          readonly schema: typeof zod.SimpleFunctionsCongressMemberRequestSchema;
         };
       };
       /**
@@ -1612,7 +1648,7 @@ export type SimpleFunctionsProvider = {
       queryEcon: {
         (request: ApiPublicQueryEconRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicQueryEconRequest>;
+        readonly schema: typeof zod.SimpleFunctionsEconQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/fred{query}`
@@ -1621,7 +1657,7 @@ export type SimpleFunctionsProvider = {
       fred: {
         (request: ApiPublicFredRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicFredRequest>;
+        readonly schema: typeof zod.SimpleFunctionsFredRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/databento{query}`
@@ -1630,7 +1666,7 @@ export type SimpleFunctionsProvider = {
       databento: {
         (request?: ApiPublicDatabentoRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicDatabentoRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/trad-markets{query}`
@@ -1639,7 +1675,7 @@ export type SimpleFunctionsProvider = {
       tradMarkets: {
         (request?: ApiPublicTradMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicTradMarketsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/context{query}`
@@ -1648,7 +1684,7 @@ export type SimpleFunctionsProvider = {
       context: {
         (request?: ApiPublicContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicContextRequest>;
+        readonly schema: typeof zod.SimpleFunctionsContextRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/briefing{query}`
@@ -1657,7 +1693,7 @@ export type SimpleFunctionsProvider = {
       briefing: {
         (request?: ApiPublicBriefingRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicBriefingRequest>;
+        readonly schema: typeof zod.SimpleFunctionsBriefingRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/topic/{slug}`
@@ -1666,7 +1702,7 @@ export type SimpleFunctionsProvider = {
       topic: {
         (request: ApiPublicTopicRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicTopicRequest>;
+        readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/answer/{slug}`
@@ -1675,7 +1711,7 @@ export type SimpleFunctionsProvider = {
       answer: {
         (request: ApiPublicAnswerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicAnswerRequest>;
+        readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/glossary{query}`
@@ -1684,7 +1720,7 @@ export type SimpleFunctionsProvider = {
       glossary: {
         (request?: ApiPublicGlossaryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicGlossaryRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/glossary/{slug}`
@@ -1693,7 +1729,7 @@ export type SimpleFunctionsProvider = {
         entry: {
           (request: ApiPublicGlossaryEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicGlossaryEntryRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
         };
       };
       /**
@@ -1703,7 +1739,7 @@ export type SimpleFunctionsProvider = {
       guide: {
         (request?: ApiPublicGuideRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicGuideRequest>;
+        readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/highlights{query}`
@@ -1712,7 +1748,7 @@ export type SimpleFunctionsProvider = {
       highlights: {
         (request?: ApiPublicHighlightsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicHighlightsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/diff{query}`
@@ -1721,7 +1757,7 @@ export type SimpleFunctionsProvider = {
       diff: {
         (request?: ApiPublicDiffRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicDiffRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/public/discuss`
@@ -1730,7 +1766,7 @@ export type SimpleFunctionsProvider = {
       discuss: {
         (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicDiscussRequest>;
+        readonly schema: typeof zod.SimpleFunctionsDiscussRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/skills{query}`
@@ -1739,7 +1775,7 @@ export type SimpleFunctionsProvider = {
       skills: {
         (request?: ApiPublicSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicSkillsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/skill/{slug}`
@@ -1748,7 +1784,7 @@ export type SimpleFunctionsProvider = {
       skill: {
         (request: ApiPublicSkillRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicSkillRequest>;
+        readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/theses{query}`
@@ -1757,7 +1793,7 @@ export type SimpleFunctionsProvider = {
       theses: {
         (request?: ApiPublicThesesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicThesesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/thesis/{slug}`
@@ -1766,7 +1802,7 @@ export type SimpleFunctionsProvider = {
       thesis: {
         (request: ApiPublicThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicThesisRequest>;
+        readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/public/opinions{query}`
@@ -1775,7 +1811,7 @@ export type SimpleFunctionsProvider = {
       opinions: {
         (request?: ApiPublicOpinionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicOpinionsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/opinions/{slug}`
@@ -1784,7 +1820,7 @@ export type SimpleFunctionsProvider = {
         entry: {
           (request: ApiPublicOpinionsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicOpinionsEntryRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
         };
       };
       /**
@@ -1794,7 +1830,7 @@ export type SimpleFunctionsProvider = {
       technicals: {
         (request?: ApiPublicTechnicalsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicTechnicalsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/technicals/{slug}`
@@ -1803,7 +1839,7 @@ export type SimpleFunctionsProvider = {
         entry: {
           (request: ApiPublicTechnicalsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicTechnicalsEntryRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
         };
       };
       /**
@@ -1813,7 +1849,7 @@ export type SimpleFunctionsProvider = {
       ideas: {
         (request?: ApiPublicIdeasRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicIdeasRequest>;
+        readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
       } & {
         /**
          * `GET https://simplefunctions.dev/api/public/ideas/{id}`
@@ -1822,7 +1858,7 @@ export type SimpleFunctionsProvider = {
         byId: {
           (request: ApiPublicIdeasByIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicIdeasByIdRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdeaRequestSchema;
         };
       };
       /**
@@ -1832,7 +1868,7 @@ export type SimpleFunctionsProvider = {
       calibration: {
         (request?: ApiPublicCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPublicCalibrationRequest>;
+        readonly schema: typeof zod.SimpleFunctionsCalibrationRequestSchema;
       };
     };
     runtime: {
@@ -1843,7 +1879,7 @@ export type SimpleFunctionsProvider = {
       exec: {
         (request?: ApiRuntimeExecRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiRuntimeExecRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/runtime/exec`
@@ -1852,7 +1888,7 @@ export type SimpleFunctionsProvider = {
         trigger: {
           (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiRuntimeExecTriggerRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
     };
@@ -1863,7 +1899,7 @@ export type SimpleFunctionsProvider = {
     signup: {
       (request?: ApiSignupRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiSignupRequest>;
+      readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
     };
     /**
      * `GET https://simplefunctions.dev/api/skills{query}`
@@ -1872,7 +1908,7 @@ export type SimpleFunctionsProvider = {
     skills: {
       (request?: ApiSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiSkillsRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     };
     /**
      * `GET https://simplefunctions.dev/api/thesis{query}`
@@ -1881,7 +1917,7 @@ export type SimpleFunctionsProvider = {
     thesis: {
       (request?: ApiThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiThesisRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     } & {
       /**
        * `POST https://simplefunctions.dev/api/thesis/create{query}`
@@ -1890,7 +1926,7 @@ export type SimpleFunctionsProvider = {
       create: {
         (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisCreateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/thesis/{id}{query}`
@@ -1899,7 +1935,7 @@ export type SimpleFunctionsProvider = {
       retrieve: {
         (request: ApiThesisRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisRetrieveRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `PATCH https://simplefunctions.dev/api/thesis/{id}`
@@ -1908,7 +1944,7 @@ export type SimpleFunctionsProvider = {
       update: {
         (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisUpdateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `DELETE https://simplefunctions.dev/api/thesis/{id}`
@@ -1917,7 +1953,7 @@ export type SimpleFunctionsProvider = {
       delete: {
         (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisDeleteRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/thesis/by-ticker/{ticker}`
@@ -1926,7 +1962,7 @@ export type SimpleFunctionsProvider = {
       byTicker: {
         (request: ApiThesisByTickerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisByTickerRequest>;
+        readonly schema: typeof zod.SimpleFunctionsTickerPathRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/thesis/{id}/signal`
@@ -1935,7 +1971,7 @@ export type SimpleFunctionsProvider = {
       signal: {
         (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisSignalRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/thesis/{id}/evaluate`
@@ -1944,7 +1980,7 @@ export type SimpleFunctionsProvider = {
       evaluate: {
         (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisEvaluateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/thesis/{id}/augment{query}`
@@ -1953,7 +1989,7 @@ export type SimpleFunctionsProvider = {
       augment: {
         (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisAugmentRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/thesis/{id}/nodes`
@@ -1962,7 +1998,7 @@ export type SimpleFunctionsProvider = {
       nodes: {
         (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisNodesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/thesis/{id}/fork`
@@ -1971,7 +2007,7 @@ export type SimpleFunctionsProvider = {
       fork: {
         (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisForkRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/thesis/{id}/whatif`
@@ -1980,7 +2016,7 @@ export type SimpleFunctionsProvider = {
       whatif: {
         (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisWhatifRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/thesis/{id}/context`
@@ -1989,7 +2025,7 @@ export type SimpleFunctionsProvider = {
       context: {
         (request: ApiThesisContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisContextRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/thesis/{id}/changes{query}`
@@ -1998,7 +2034,7 @@ export type SimpleFunctionsProvider = {
       changes: {
         (request: ApiThesisChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisChangesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/thesis/{id}/prompt`
@@ -2007,7 +2043,7 @@ export type SimpleFunctionsProvider = {
       prompt: {
         (request: ApiThesisPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisPromptRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/thesis/{id}/evaluations`
@@ -2016,7 +2052,7 @@ export type SimpleFunctionsProvider = {
       evaluations: {
         (request: ApiThesisEvaluationsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisEvaluationsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       heartbeat: {
         /**
@@ -2026,7 +2062,7 @@ export type SimpleFunctionsProvider = {
         get: {
           (request: ApiThesisHeartbeatGetRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisHeartbeatGetRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/thesis/{id}/heartbeat`
@@ -2035,7 +2071,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisHeartbeatUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       positions: {
@@ -2046,7 +2082,7 @@ export type SimpleFunctionsProvider = {
         list: {
           (request: ApiThesisPositionsListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisPositionsListRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/positions`
@@ -2055,7 +2091,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisPositionsCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/thesis/{id}/positions/{posId}`
@@ -2064,7 +2100,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisPositionsUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPositionRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/thesis/{id}/positions/{posId}`
@@ -2073,7 +2109,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisPositionsDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPositionRequestSchema;
         };
       };
       strategies: {
@@ -2084,7 +2120,7 @@ export type SimpleFunctionsProvider = {
         list: {
           (request: ApiThesisStrategiesListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisStrategiesListRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/strategies`
@@ -2093,7 +2129,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisStrategiesCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/thesis/{id}/strategies/{sid}`
@@ -2102,7 +2138,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisStrategiesUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsStrategyRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/thesis/{id}/strategies/{sid}`
@@ -2111,7 +2147,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisStrategiesDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsStrategyRequestSchema;
         };
       };
       /**
@@ -2121,7 +2157,7 @@ export type SimpleFunctionsProvider = {
       publish: {
         (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisPublishRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `DELETE https://simplefunctions.dev/api/thesis/{id}/publish`
@@ -2130,7 +2166,7 @@ export type SimpleFunctionsProvider = {
       unpublish: {
         (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisUnpublishRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       videos: {
         /**
@@ -2140,7 +2176,7 @@ export type SimpleFunctionsProvider = {
         list: {
           (request: ApiThesisVideosListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisVideosListRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/videos`
@@ -2149,7 +2185,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisVideosCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       /**
@@ -2159,7 +2195,7 @@ export type SimpleFunctionsProvider = {
       videoData: {
         (request: ApiThesisVideoDataRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisVideoDataRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
     };
     /**
@@ -2169,7 +2205,7 @@ export type SimpleFunctionsProvider = {
     tools: {
       (request?: ApiToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiToolsRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     };
     /**
      * `GET https://simplefunctions.dev/api/watch{query}`
@@ -2178,7 +2214,7 @@ export type SimpleFunctionsProvider = {
     watch: {
       (request?: ApiWatchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiWatchRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     } & {
       /**
        * `POST https://simplefunctions.dev/api/watch`
@@ -2187,7 +2223,7 @@ export type SimpleFunctionsProvider = {
       create: {
         (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWatchCreateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/watch/identify`
@@ -2196,7 +2232,7 @@ export type SimpleFunctionsProvider = {
       identify: {
         (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWatchIdentifyRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/watch/{id}`
@@ -2205,7 +2241,7 @@ export type SimpleFunctionsProvider = {
       retrieve: {
         (request: ApiWatchRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWatchRetrieveRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `PATCH https://simplefunctions.dev/api/watch/{id}`
@@ -2214,7 +2250,7 @@ export type SimpleFunctionsProvider = {
       update: {
         (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWatchUpdateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `DELETE https://simplefunctions.dev/api/watch/{id}`
@@ -2223,7 +2259,7 @@ export type SimpleFunctionsProvider = {
       delete: {
         (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWatchDeleteRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/watch/{id}/refresh`
@@ -2232,7 +2268,7 @@ export type SimpleFunctionsProvider = {
       refresh: {
         (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWatchRefreshRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
     };
     /**
@@ -2242,7 +2278,7 @@ export type SimpleFunctionsProvider = {
     alertRules: {
       (request?: ApiAlertRulesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiAlertRulesRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     } & {
       /**
        * `POST https://simplefunctions.dev/api/alert-rules`
@@ -2251,7 +2287,7 @@ export type SimpleFunctionsProvider = {
       create: {
         (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAlertRulesCreateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/alert-rules/{id}`
@@ -2260,7 +2296,7 @@ export type SimpleFunctionsProvider = {
       retrieve: {
         (request: ApiAlertRulesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAlertRulesRetrieveRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `PATCH https://simplefunctions.dev/api/alert-rules/{id}`
@@ -2269,7 +2305,7 @@ export type SimpleFunctionsProvider = {
       update: {
         (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAlertRulesUpdateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `DELETE https://simplefunctions.dev/api/alert-rules/{id}`
@@ -2278,7 +2314,7 @@ export type SimpleFunctionsProvider = {
       delete: {
         (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAlertRulesDeleteRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/alert-rules/{id}/test`
@@ -2287,7 +2323,7 @@ export type SimpleFunctionsProvider = {
       test: {
         (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAlertRulesTestRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
     };
     /**
@@ -2297,7 +2333,7 @@ export type SimpleFunctionsProvider = {
     webhookEndpoints: {
       (request?: ApiWebhookEndpointsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiWebhookEndpointsRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     } & {
       /**
        * `POST https://simplefunctions.dev/api/webhook-endpoints`
@@ -2306,7 +2342,7 @@ export type SimpleFunctionsProvider = {
       create: {
         (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWebhookEndpointsCreateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
       /**
        * `PATCH https://simplefunctions.dev/api/webhook-endpoints/{id}`
@@ -2315,7 +2351,7 @@ export type SimpleFunctionsProvider = {
       update: {
         (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWebhookEndpointsUpdateRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `DELETE https://simplefunctions.dev/api/webhook-endpoints/{id}`
@@ -2324,7 +2360,7 @@ export type SimpleFunctionsProvider = {
       delete: {
         (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWebhookEndpointsDeleteRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
       /**
        * `POST https://simplefunctions.dev/api/webhook-endpoints/{id}/test`
@@ -2333,7 +2369,7 @@ export type SimpleFunctionsProvider = {
       test: {
         (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWebhookEndpointsTestRequest>;
+        readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
       };
     };
     /**
@@ -2343,7 +2379,7 @@ export type SimpleFunctionsProvider = {
     alertDeliveries: {
       (request?: ApiAlertDeliveriesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
       /** The request schema: what a call takes, and `safeParse`. */
-      readonly schema: RequestSchema<ApiAlertDeliveriesRequest>;
+      readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
     };
     x: {
       /**
@@ -2353,7 +2389,7 @@ export type SimpleFunctionsProvider = {
       search: {
         (request?: ApiXSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiXSearchRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/x/volume{query}`
@@ -2362,7 +2398,7 @@ export type SimpleFunctionsProvider = {
       volume: {
         (request?: ApiXVolumeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiXVolumeRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/x/news{query}`
@@ -2371,7 +2407,7 @@ export type SimpleFunctionsProvider = {
       news: {
         (request?: ApiXNewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiXNewsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/x/account{query}`
@@ -2380,7 +2416,7 @@ export type SimpleFunctionsProvider = {
       account: {
         (request?: ApiXAccountRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiXAccountRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
     };
   };
@@ -2393,7 +2429,7 @@ export type SimpleFunctionsProvider = {
       heartbeat: {
         (signal?: AbortSignal): Promise<SimpleFunctionsHeartbeatResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1HeartbeatRequest>;
+        readonly schema: typeof zod.SimpleFunctionsNoRequestSchema;
       };
       /**
        * `GET https://data.simplefunctions.dev/v1/markets{query}`
@@ -2402,7 +2438,7 @@ export type SimpleFunctionsProvider = {
       markets: {
         (request?: DataV1MarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1MarketsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsMarketsRequestSchema;
       } & {
         /**
          * `GET https://data.simplefunctions.dev/v1/markets/featured{query}`
@@ -2411,7 +2447,7 @@ export type SimpleFunctionsProvider = {
         featured: {
           (request?: DataV1MarketsFeaturedRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1MarketsFeaturedRequest>;
+          readonly schema: typeof zod.SimpleFunctionsFeaturedMarketsRequestSchema;
         };
         /**
          * `GET https://data.simplefunctions.dev/v1/markets/{ticker}`
@@ -2420,7 +2456,7 @@ export type SimpleFunctionsProvider = {
         retrieve: {
           (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsDataMarket>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1MarketsRetrieveRequest>;
+          readonly schema: typeof zod.SimpleFunctionsTickerSchema;
         };
       };
       /**
@@ -2430,7 +2466,7 @@ export type SimpleFunctionsProvider = {
       search: {
         (request: DataV1SearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsSearchResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1SearchRequest>;
+        readonly schema: typeof zod.SimpleFunctionsSearchRequestSchema;
         /** A recorded example. */
         readonly example: Json;
       };
@@ -2441,7 +2477,7 @@ export type SimpleFunctionsProvider = {
       snapshot: {
         (signal?: AbortSignal): Promise<SimpleFunctionsSnapshotResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1SnapshotRequest>;
+        readonly schema: typeof zod.SimpleFunctionsNoRequestSchema;
       };
       /**
        * `GET https://data.simplefunctions.dev/v1/movers{query}`
@@ -2450,7 +2486,7 @@ export type SimpleFunctionsProvider = {
       movers: {
         (request?: DataV1MoversRequest, signal?: AbortSignal): Promise<SimpleFunctionsMoversResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1MoversRequest>;
+        readonly schema: typeof zod.SimpleFunctionsMoversRequestSchema;
       };
       /**
        * `GET https://data.simplefunctions.dev/v1/orderbook/{ticker}`
@@ -2459,7 +2495,7 @@ export type SimpleFunctionsProvider = {
       orderbook: {
         (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsOrderbookResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1OrderbookRequest>;
+        readonly schema: typeof zod.SimpleFunctionsTickerSchema;
       };
       /**
        * `GET https://data.simplefunctions.dev/v1/candles/{ticker}{query}`
@@ -2468,7 +2504,7 @@ export type SimpleFunctionsProvider = {
       candles: {
         (ticker: string, request?: DataV1CandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsCandlesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1CandlesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsCandlesRequestSchema;
       };
       /**
        * `GET https://data.simplefunctions.dev/v1/trades/{ticker}{query}`
@@ -2477,7 +2513,7 @@ export type SimpleFunctionsProvider = {
       trades: {
         (ticker: string, request?: DataV1TradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsTradesResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<DataV1TradesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsTradesRequestSchema;
       };
     };
   };
@@ -2491,7 +2527,7 @@ export type SimpleFunctionsProvider = {
         world: {
           (request?: ApiAgentWorldRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAgentWorldRequest>;
+          readonly schema: typeof zod.SimpleFunctionsWorldRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         } & {
@@ -2502,7 +2538,7 @@ export type SimpleFunctionsProvider = {
           delta: {
             (request: ApiAgentWorldDeltaRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldDeltaResult>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiAgentWorldDeltaRequest>;
+            readonly schema: typeof zod.SimpleFunctionsWorldDeltaRequestSchema;
           };
           /**
            * `GET https://simplefunctions.dev/api/agent/world/feed`
@@ -2511,7 +2547,7 @@ export type SimpleFunctionsProvider = {
           feed: {
             (signal?: AbortSignal): Promise<string>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiAgentWorldFeedRequest>;
+            readonly schema: typeof zod.SimpleFunctionsNoRequestSchema;
           };
           /**
            * `GET https://simplefunctions.dev/api/agent/world/{path}{query}`
@@ -2520,7 +2556,7 @@ export type SimpleFunctionsProvider = {
           path: {
             (request: ApiAgentWorldPathRequest, signal?: AbortSignal): Promise<SimpleFunctionsWorldResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiAgentWorldPathRequest>;
+            readonly schema: typeof zod.SimpleFunctionsWorldPathRequestSchema;
           };
         };
         /**
@@ -2530,7 +2566,7 @@ export type SimpleFunctionsProvider = {
         inspect: {
           (request: ApiAgentInspectRequest, signal?: AbortSignal): Promise<SimpleFunctionsInspectResult>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAgentInspectRequest>;
+          readonly schema: typeof zod.SimpleFunctionsInspectRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/agent/feed/{topic}{query}`
@@ -2539,7 +2575,7 @@ export type SimpleFunctionsProvider = {
         feed: {
           (request: ApiAgentFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsTopicFeedResult>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAgentFeedRequest>;
+          readonly schema: typeof zod.SimpleFunctionsAgentFeedRequestSchema;
         };
       };
       auth: {
@@ -2550,7 +2586,7 @@ export type SimpleFunctionsProvider = {
         cli: {
           (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAuthCliRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/auth/cli/poll{query}`
@@ -2559,7 +2595,7 @@ export type SimpleFunctionsProvider = {
           poll: {
             (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiAuthCliPollRequest>;
+            readonly schema: typeof zod.SimpleFunctionsTokenRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/auth/cli/complete`
@@ -2568,7 +2604,7 @@ export type SimpleFunctionsProvider = {
           complete: {
             (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiAuthCliCompleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
           };
         };
       };
@@ -2579,7 +2615,7 @@ export type SimpleFunctionsProvider = {
       calibration: {
         (request?: ApiCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiCalibrationRequest>;
+        readonly schema: typeof zod.SimpleFunctionsCalibrationRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/changes{query}`
@@ -2588,7 +2624,7 @@ export type SimpleFunctionsProvider = {
       changes: {
         (request?: ApiChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiChangesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsChangesRequestSchema;
       };
       contracts: {
         /**
@@ -2598,7 +2634,7 @@ export type SimpleFunctionsProvider = {
         tools: {
           (request?: ApiContractsToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiContractsToolsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
         };
       };
       dashboard: {
@@ -2609,7 +2645,7 @@ export type SimpleFunctionsProvider = {
         usage: {
           (request?: ApiDashboardUsageRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiDashboardUsageRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
       };
       dashboard2: {
@@ -2620,7 +2656,7 @@ export type SimpleFunctionsProvider = {
         marketWatchV2: {
           (request?: ApiDashboard2MarketWatchV2Request, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiDashboard2MarketWatchV2Request>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         marketWatch: {
           panels: {
@@ -2631,7 +2667,7 @@ export type SimpleFunctionsProvider = {
             create: {
               (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsCreateRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             };
             /**
              * `PATCH https://simplefunctions.dev/api/dashboard2/market-watch/panels/{id}`
@@ -2640,7 +2676,7 @@ export type SimpleFunctionsProvider = {
             update: {
               (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsUpdateRequest>;
+              readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
             };
             /**
              * `DELETE https://simplefunctions.dev/api/dashboard2/market-watch/panels/{id}`
@@ -2649,7 +2685,7 @@ export type SimpleFunctionsProvider = {
             delete: {
               (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsDeleteRequest>;
+              readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
             };
             /**
              * `POST https://simplefunctions.dev/api/dashboard2/market-watch/panels/reorder`
@@ -2658,7 +2694,7 @@ export type SimpleFunctionsProvider = {
             reorder: {
               (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsReorderRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             };
             /**
              * `POST https://simplefunctions.dev/api/dashboard2/market-watch/panels/{id}/run`
@@ -2667,7 +2703,7 @@ export type SimpleFunctionsProvider = {
             run: {
               (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsRunRequest>;
+              readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
             };
           };
         };
@@ -2679,7 +2715,7 @@ export type SimpleFunctionsProvider = {
       edges: {
         (request?: ApiEdgesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiEdgesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsEdgesRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/feed{query}`
@@ -2688,7 +2724,7 @@ export type SimpleFunctionsProvider = {
       feed: {
         (request?: ApiFeedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiFeedRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/intents{query}`
@@ -2697,7 +2733,7 @@ export type SimpleFunctionsProvider = {
       intents: {
         (request?: ApiIntentsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiIntentsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/intents`
@@ -2706,7 +2742,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiIntentsCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/intents/{id}`
@@ -2715,7 +2751,7 @@ export type SimpleFunctionsProvider = {
         retrieve: {
           (request: ApiIntentsRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiIntentsRetrieveRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/intents/{id}`
@@ -2724,7 +2760,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiIntentsUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/intents/{id}`
@@ -2733,7 +2769,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiIntentsDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       /**
@@ -2743,7 +2779,7 @@ export type SimpleFunctionsProvider = {
       keys: {
         (request?: ApiKeysRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiKeysRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/keys`
@@ -2752,7 +2788,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiKeysCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/keys/{id}`
@@ -2761,7 +2797,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiKeysDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       /**
@@ -2771,7 +2807,7 @@ export type SimpleFunctionsProvider = {
       mcp: {
         (request: ApiMcpRequest, signal?: AbortSignal): Promise<string>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiMcpRequest>;
+        readonly schema: typeof zod.SimpleFunctionsTransportRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/mcp/{transport}`
@@ -2780,7 +2816,7 @@ export type SimpleFunctionsProvider = {
         call: {
           (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiMcpCallRequest>;
+          readonly schema: typeof zod.SimpleFunctionsTransportRequestSchema;
         };
       };
       portfolio: {
@@ -2791,7 +2827,7 @@ export type SimpleFunctionsProvider = {
         state: {
           (request?: ApiPortfolioStateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioStateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           /**
            * `PUT https://simplefunctions.dev/api/portfolio/state{query}`
@@ -2800,7 +2836,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStateUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         /**
@@ -2810,7 +2846,7 @@ export type SimpleFunctionsProvider = {
         config: {
           (request?: ApiPortfolioConfigRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioConfigRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           /**
            * `PUT https://simplefunctions.dev/api/portfolio/config{query}`
@@ -2819,7 +2855,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioConfigUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         /**
@@ -2829,7 +2865,7 @@ export type SimpleFunctionsProvider = {
         ticks: {
           (request?: ApiPortfolioTicksRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTicksRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/portfolio/ticks/{id}`
@@ -2838,7 +2874,7 @@ export type SimpleFunctionsProvider = {
           retrieve: {
             (request: ApiPortfolioTicksRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioTicksRetrieveRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/portfolio/ticks{query}`
@@ -2847,7 +2883,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioTicksCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         /**
@@ -2857,7 +2893,7 @@ export type SimpleFunctionsProvider = {
         trades: {
           (request?: ApiPortfolioTradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTradesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/portfolio/trades/{id}`
@@ -2866,7 +2902,7 @@ export type SimpleFunctionsProvider = {
           retrieve: {
             (request: ApiPortfolioTradesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioTradesRetrieveRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/portfolio/trades{query}`
@@ -2875,7 +2911,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioTradesCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         /**
@@ -2885,7 +2921,7 @@ export type SimpleFunctionsProvider = {
         ledger: {
           (request?: ApiPortfolioLedgerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioLedgerRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           import: {
             /**
@@ -2895,7 +2931,7 @@ export type SimpleFunctionsProvider = {
             kalshi: {
               (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             } & {
               /**
                * `POST https://simplefunctions.dev/api/portfolio/ledger/import/kalshi/pull{query}`
@@ -2904,7 +2940,7 @@ export type SimpleFunctionsProvider = {
               pull: {
                 (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiPullRequest>;
+                readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
               };
             };
             /**
@@ -2914,7 +2950,7 @@ export type SimpleFunctionsProvider = {
             polymarket: {
               (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiPortfolioLedgerImportPolymarketRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             };
           };
         };
@@ -2925,7 +2961,7 @@ export type SimpleFunctionsProvider = {
         fills: {
           (request?: ApiPortfolioFillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioFillsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/portfolio/positions{query}`
@@ -2934,7 +2970,7 @@ export type SimpleFunctionsProvider = {
         positions: {
           (request?: ApiPortfolioPositionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioPositionsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/portfolio/activity{query}`
@@ -2943,7 +2979,7 @@ export type SimpleFunctionsProvider = {
         activity: {
           (request?: ApiPortfolioActivityRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioActivityRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         attribution: {
           /**
@@ -2953,7 +2989,7 @@ export type SimpleFunctionsProvider = {
           daily: {
             (request?: ApiPortfolioAttributionDailyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioAttributionDailyRequest>;
+            readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
           };
           /**
            * `GET https://simplefunctions.dev/api/portfolio/attribution/grouped{query}`
@@ -2962,7 +2998,7 @@ export type SimpleFunctionsProvider = {
           grouped: {
             (request?: ApiPortfolioAttributionGroupedRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioAttributionGroupedRequest>;
+            readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
           };
         };
         /**
@@ -2972,7 +3008,7 @@ export type SimpleFunctionsProvider = {
         risk: {
           (request?: ApiPortfolioRiskRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioRiskRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/portfolio/views{query}`
@@ -2981,7 +3017,7 @@ export type SimpleFunctionsProvider = {
         views: {
           (request?: ApiPortfolioViewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioViewsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           /**
            * `POST https://simplefunctions.dev/api/portfolio/views{query}`
@@ -2990,7 +3026,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioViewsCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
           /**
            * `PUT https://simplefunctions.dev/api/portfolio/views{query}`
@@ -2999,7 +3035,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioViewsUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
           /**
            * `DELETE https://simplefunctions.dev/api/portfolio/views{query}`
@@ -3008,7 +3044,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioViewsDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         /**
@@ -3018,7 +3054,7 @@ export type SimpleFunctionsProvider = {
         strategy: {
           (request?: ApiPortfolioStrategyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioStrategyRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           /**
            * `POST https://simplefunctions.dev/api/portfolio/strategy{query}`
@@ -3027,7 +3063,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStrategyCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
           /**
            * `PUT https://simplefunctions.dev/api/portfolio/strategy{query}`
@@ -3036,7 +3072,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStrategyUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
           /**
            * `DELETE https://simplefunctions.dev/api/portfolio/strategy{query}`
@@ -3045,7 +3081,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStrategyDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         secrets: {
@@ -3056,7 +3092,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioSecretsCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
           /**
            * `DELETE https://simplefunctions.dev/api/portfolio/secrets{query}`
@@ -3065,7 +3101,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioSecretsDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         /**
@@ -3075,7 +3111,7 @@ export type SimpleFunctionsProvider = {
         trigger: {
           (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTriggerRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       /**
@@ -3085,7 +3121,7 @@ export type SimpleFunctionsProvider = {
       prompt: {
         (request?: ApiPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiPromptRequest>;
+        readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
       };
       proxy: {
         /**
@@ -3095,7 +3131,7 @@ export type SimpleFunctionsProvider = {
         tts: {
           (request?: ApiProxyTtsRequest, signal?: AbortSignal): Promise<Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiProxyTtsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/proxy/stt`
@@ -3104,7 +3140,7 @@ export type SimpleFunctionsProvider = {
         stt: {
           (request?: ApiProxySttRequest, signal?: AbortSignal): Promise<Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiProxySttRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
       };
       public: {
@@ -3115,7 +3151,7 @@ export type SimpleFunctionsProvider = {
         query: {
           (request: ApiPublicQueryRequest, signal?: AbortSignal): Promise<SimpleFunctionsQueryResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicQueryRequest>;
+          readonly schema: typeof zod.SimpleFunctionsQueryRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3126,8 +3162,8 @@ export type SimpleFunctionsProvider = {
         market: {
           (request: ApiPublicMarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketDetailResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicMarketRequest>;
-          readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketDetailResponse>;
+          readonly schema: typeof zod.SimpleFunctionsMarketDetailRequestSchema;
+          readonly responseSchema: typeof zod.SimpleFunctionsMarketDetailResponseSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/market/{ticker}/history`
@@ -3136,8 +3172,8 @@ export type SimpleFunctionsProvider = {
           history: {
             (request: ApiPublicMarketHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketHistoryResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicMarketHistoryRequest>;
-            readonly responseSchema: RequestSchema<zod.SimpleFunctionsMarketHistoryResponse>;
+            readonly schema: typeof zod.SimpleFunctionsTickerRequestSchema;
+            readonly responseSchema: typeof zod.SimpleFunctionsMarketHistoryResponseSchema;
           };
           /**
            * `GET https://simplefunctions.dev/api/public/market/{ticker}/candles{query}`
@@ -3146,7 +3182,7 @@ export type SimpleFunctionsProvider = {
           candles: {
             (request: ApiPublicMarketCandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicMarketCandlesRequest>;
+            readonly schema: typeof zod.SimpleFunctionsMarketCandlesRequestSchema;
           };
         };
         /**
@@ -3156,7 +3192,7 @@ export type SimpleFunctionsProvider = {
         markets: {
           (request?: ApiPublicMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicMarketsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/newmarkets{query}`
@@ -3165,7 +3201,7 @@ export type SimpleFunctionsProvider = {
         newmarkets: {
           (request?: ApiPublicNewmarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicNewmarketsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/scan{query}`
@@ -3174,7 +3210,7 @@ export type SimpleFunctionsProvider = {
         scan: {
           (request?: ApiPublicScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicScanRequest>;
+          readonly schema: typeof zod.SimpleFunctionsScanRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/screen{query}`
@@ -3183,7 +3219,7 @@ export type SimpleFunctionsProvider = {
         screen: {
           (request?: ApiPublicScreenRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicScreenRequest>;
+          readonly schema: typeof zod.SimpleFunctionsScreenRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/screen-by-tickers{query}`
@@ -3192,7 +3228,7 @@ export type SimpleFunctionsProvider = {
         screenByTickers: {
           (request: ApiPublicScreenByTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicScreenByTickersRequest>;
+          readonly schema: typeof zod.SimpleFunctionsScreenByTickersRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/search{query}`
@@ -3201,7 +3237,7 @@ export type SimpleFunctionsProvider = {
         search: {
           (request: ApiPublicSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicSearchRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicSearchRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -3212,7 +3248,7 @@ export type SimpleFunctionsProvider = {
         liveTickers: {
           (request?: ApiPublicLiveTickersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicLiveTickersRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/market-microstructure-history{query}`
@@ -3221,7 +3257,7 @@ export type SimpleFunctionsProvider = {
         marketMicrostructureHistory: {
           (request: ApiPublicMarketMicrostructureHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicMarketMicrostructureHistoryRequest>;
+          readonly schema: typeof zod.SimpleFunctionsMicrostructureHistoryRequestSchema;
         };
         crossVenue: {
           /**
@@ -3231,7 +3267,7 @@ export type SimpleFunctionsProvider = {
           pairs: {
             (request?: ApiPublicCrossVenuePairsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicCrossVenuePairsRequest>;
+            readonly schema: typeof zod.SimpleFunctionsCrossVenueRequestSchema;
           };
           /**
            * `GET https://simplefunctions.dev/api/public/cross-venue/stats{query}`
@@ -3240,7 +3276,7 @@ export type SimpleFunctionsProvider = {
           stats: {
             (request?: ApiPublicCrossVenueStatsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicCrossVenueStatsRequest>;
+            readonly schema: typeof zod.SimpleFunctionsCrossVenueRequestSchema;
           };
         };
         /**
@@ -3250,7 +3286,7 @@ export type SimpleFunctionsProvider = {
         index: {
           (request?: ApiPublicIndexRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicIndexRequest>;
+          readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/index/history{query}`
@@ -3259,7 +3295,7 @@ export type SimpleFunctionsProvider = {
           history: {
             (request?: ApiPublicIndexHistoryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicIndexHistoryRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIndexHistoryRequestSchema;
           };
         };
         regime: {
@@ -3270,7 +3306,7 @@ export type SimpleFunctionsProvider = {
           scan: {
             (request?: ApiPublicRegimeScanRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicRegimeScanRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRegimeScanRequestSchema;
           };
         };
         /**
@@ -3280,7 +3316,7 @@ export type SimpleFunctionsProvider = {
         odds: {
           (request?: ApiPublicOddsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicOddsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOddsRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/odds.md{query}`
@@ -3289,7 +3325,7 @@ export type SimpleFunctionsProvider = {
         oddsMd: {
           (request?: ApiPublicOddsMdRequest, signal?: AbortSignal): Promise<string>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicOddsMdRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOddsRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/calendar{query}`
@@ -3298,7 +3334,7 @@ export type SimpleFunctionsProvider = {
         calendar: {
           (request?: ApiPublicCalendarRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicCalendarRequest>;
+          readonly schema: typeof zod.SimpleFunctionsCalendarRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/yield-curves`
@@ -3307,7 +3343,7 @@ export type SimpleFunctionsProvider = {
         yieldCurves: {
           (request?: ApiPublicYieldCurvesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicYieldCurvesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/yield-curves/{event}`
@@ -3316,7 +3352,7 @@ export type SimpleFunctionsProvider = {
           event: {
             (request: ApiPublicYieldCurvesEventRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicYieldCurvesEventRequest>;
+            readonly schema: typeof zod.SimpleFunctionsYieldCurveRequestSchema;
           };
         };
         /**
@@ -3326,7 +3362,7 @@ export type SimpleFunctionsProvider = {
         liquidityByTheme: {
           (request?: ApiPublicLiquidityByThemeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicLiquidityByThemeRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/contagion{query}`
@@ -3335,7 +3371,7 @@ export type SimpleFunctionsProvider = {
         contagion: {
           (request?: ApiPublicContagionRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicContagionRequest>;
+          readonly schema: typeof zod.SimpleFunctionsContagionRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/query-gov{query}`
@@ -3344,7 +3380,7 @@ export type SimpleFunctionsProvider = {
         queryGov: {
           (request: ApiPublicQueryGovRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicQueryGovRequest>;
+          readonly schema: typeof zod.SimpleFunctionsGovQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/legislation{query}`
@@ -3353,7 +3389,7 @@ export type SimpleFunctionsProvider = {
         legislation: {
           (request?: ApiPublicLegislationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicLegislationRequest>;
+          readonly schema: typeof zod.SimpleFunctionsLegislationRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/legislation/{billId}`
@@ -3362,7 +3398,7 @@ export type SimpleFunctionsProvider = {
           byBillId: {
             (request: ApiPublicLegislationByBillIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicLegislationByBillIdRequest>;
+            readonly schema: typeof zod.SimpleFunctionsBillRequestSchema;
           };
         };
         congress: {
@@ -3373,7 +3409,7 @@ export type SimpleFunctionsProvider = {
           members: {
             (request?: ApiPublicCongressMembersRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicCongressMembersRequest>;
+            readonly schema: typeof zod.SimpleFunctionsCongressMembersRequestSchema;
           };
           /**
            * `GET https://simplefunctions.dev/api/public/congress/member/{id}`
@@ -3382,7 +3418,7 @@ export type SimpleFunctionsProvider = {
           member: {
             (request: ApiPublicCongressMemberRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicCongressMemberRequest>;
+            readonly schema: typeof zod.SimpleFunctionsCongressMemberRequestSchema;
           };
         };
         /**
@@ -3392,7 +3428,7 @@ export type SimpleFunctionsProvider = {
         queryEcon: {
           (request: ApiPublicQueryEconRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicQueryEconRequest>;
+          readonly schema: typeof zod.SimpleFunctionsEconQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/fred{query}`
@@ -3401,7 +3437,7 @@ export type SimpleFunctionsProvider = {
         fred: {
           (request: ApiPublicFredRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicFredRequest>;
+          readonly schema: typeof zod.SimpleFunctionsFredRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/databento{query}`
@@ -3410,7 +3446,7 @@ export type SimpleFunctionsProvider = {
         databento: {
           (request?: ApiPublicDatabentoRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicDatabentoRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/trad-markets{query}`
@@ -3419,7 +3455,7 @@ export type SimpleFunctionsProvider = {
         tradMarkets: {
           (request?: ApiPublicTradMarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicTradMarketsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/context{query}`
@@ -3428,7 +3464,7 @@ export type SimpleFunctionsProvider = {
         context: {
           (request?: ApiPublicContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicContextRequest>;
+          readonly schema: typeof zod.SimpleFunctionsContextRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/briefing{query}`
@@ -3437,7 +3473,7 @@ export type SimpleFunctionsProvider = {
         briefing: {
           (request?: ApiPublicBriefingRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicBriefingRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBriefingRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/topic/{slug}`
@@ -3446,7 +3482,7 @@ export type SimpleFunctionsProvider = {
         topic: {
           (request: ApiPublicTopicRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicTopicRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/answer/{slug}`
@@ -3455,7 +3491,7 @@ export type SimpleFunctionsProvider = {
         answer: {
           (request: ApiPublicAnswerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicAnswerRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/glossary{query}`
@@ -3464,7 +3500,7 @@ export type SimpleFunctionsProvider = {
         glossary: {
           (request?: ApiPublicGlossaryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicGlossaryRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/glossary/{slug}`
@@ -3473,7 +3509,7 @@ export type SimpleFunctionsProvider = {
           entry: {
             (request: ApiPublicGlossaryEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicGlossaryEntryRequest>;
+            readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
           };
         };
         /**
@@ -3483,7 +3519,7 @@ export type SimpleFunctionsProvider = {
         guide: {
           (request?: ApiPublicGuideRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicGuideRequest>;
+          readonly schema: typeof zod.SimpleFunctionsEmptyRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/highlights{query}`
@@ -3492,7 +3528,7 @@ export type SimpleFunctionsProvider = {
         highlights: {
           (request?: ApiPublicHighlightsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicHighlightsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/diff{query}`
@@ -3501,7 +3537,7 @@ export type SimpleFunctionsProvider = {
         diff: {
           (request?: ApiPublicDiffRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicDiffRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/public/discuss`
@@ -3510,7 +3546,7 @@ export type SimpleFunctionsProvider = {
         discuss: {
           (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicDiscussRequest>;
+          readonly schema: typeof zod.SimpleFunctionsDiscussRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/skills{query}`
@@ -3519,7 +3555,7 @@ export type SimpleFunctionsProvider = {
         skills: {
           (request?: ApiPublicSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicSkillsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/skill/{slug}`
@@ -3528,7 +3564,7 @@ export type SimpleFunctionsProvider = {
         skill: {
           (request: ApiPublicSkillRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicSkillRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/theses{query}`
@@ -3537,7 +3573,7 @@ export type SimpleFunctionsProvider = {
         theses: {
           (request?: ApiPublicThesesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicThesesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/thesis/{slug}`
@@ -3546,7 +3582,7 @@ export type SimpleFunctionsProvider = {
         thesis: {
           (request: ApiPublicThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicThesisRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/public/opinions{query}`
@@ -3555,7 +3591,7 @@ export type SimpleFunctionsProvider = {
         opinions: {
           (request?: ApiPublicOpinionsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicOpinionsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/opinions/{slug}`
@@ -3564,7 +3600,7 @@ export type SimpleFunctionsProvider = {
           entry: {
             (request: ApiPublicOpinionsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicOpinionsEntryRequest>;
+            readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
           };
         };
         /**
@@ -3574,7 +3610,7 @@ export type SimpleFunctionsProvider = {
         technicals: {
           (request?: ApiPublicTechnicalsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicTechnicalsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/technicals/{slug}`
@@ -3583,7 +3619,7 @@ export type SimpleFunctionsProvider = {
           entry: {
             (request: ApiPublicTechnicalsEntryRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicTechnicalsEntryRequest>;
+            readonly schema: typeof zod.SimpleFunctionsSlugRequestSchema;
           };
         };
         /**
@@ -3593,7 +3629,7 @@ export type SimpleFunctionsProvider = {
         ideas: {
           (request?: ApiPublicIdeasRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicIdeasRequest>;
+          readonly schema: typeof zod.SimpleFunctionsPublicListRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/public/ideas/{id}`
@@ -3602,7 +3638,7 @@ export type SimpleFunctionsProvider = {
           byId: {
             (request: ApiPublicIdeasByIdRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPublicIdeasByIdRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdeaRequestSchema;
           };
         };
         /**
@@ -3612,7 +3648,7 @@ export type SimpleFunctionsProvider = {
         calibration: {
           (request?: ApiPublicCalibrationRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicCalibrationRequest>;
+          readonly schema: typeof zod.SimpleFunctionsCalibrationRequestSchema;
         };
       };
       runtime: {
@@ -3623,7 +3659,7 @@ export type SimpleFunctionsProvider = {
         exec: {
           (request?: ApiRuntimeExecRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiRuntimeExecRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         } & {
           /**
            * `POST https://simplefunctions.dev/api/runtime/exec`
@@ -3632,7 +3668,7 @@ export type SimpleFunctionsProvider = {
           trigger: {
             (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiRuntimeExecTriggerRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
       };
@@ -3643,7 +3679,7 @@ export type SimpleFunctionsProvider = {
       signup: {
         (request?: ApiSignupRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiSignupRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/skills{query}`
@@ -3652,7 +3688,7 @@ export type SimpleFunctionsProvider = {
       skills: {
         (request?: ApiSkillsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiSkillsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/thesis{query}`
@@ -3661,7 +3697,7 @@ export type SimpleFunctionsProvider = {
       thesis: {
         (request?: ApiThesisRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiThesisRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/thesis/create{query}`
@@ -3670,7 +3706,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/thesis/{id}{query}`
@@ -3679,7 +3715,7 @@ export type SimpleFunctionsProvider = {
         retrieve: {
           (request: ApiThesisRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisRetrieveRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/thesis/{id}`
@@ -3688,7 +3724,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/thesis/{id}`
@@ -3697,7 +3733,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/thesis/by-ticker/{ticker}`
@@ -3706,7 +3742,7 @@ export type SimpleFunctionsProvider = {
         byTicker: {
           (request: ApiThesisByTickerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisByTickerRequest>;
+          readonly schema: typeof zod.SimpleFunctionsTickerPathRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/signal`
@@ -3715,7 +3751,7 @@ export type SimpleFunctionsProvider = {
         signal: {
           (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisSignalRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/evaluate`
@@ -3724,7 +3760,7 @@ export type SimpleFunctionsProvider = {
         evaluate: {
           (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisEvaluateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/augment{query}`
@@ -3733,7 +3769,7 @@ export type SimpleFunctionsProvider = {
         augment: {
           (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisAugmentRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/nodes`
@@ -3742,7 +3778,7 @@ export type SimpleFunctionsProvider = {
         nodes: {
           (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisNodesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/fork`
@@ -3751,7 +3787,7 @@ export type SimpleFunctionsProvider = {
         fork: {
           (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisForkRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/whatif`
@@ -3760,7 +3796,7 @@ export type SimpleFunctionsProvider = {
         whatif: {
           (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisWhatifRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/thesis/{id}/context`
@@ -3769,7 +3805,7 @@ export type SimpleFunctionsProvider = {
         context: {
           (request: ApiThesisContextRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisContextRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/thesis/{id}/changes{query}`
@@ -3778,7 +3814,7 @@ export type SimpleFunctionsProvider = {
         changes: {
           (request: ApiThesisChangesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisChangesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/thesis/{id}/prompt`
@@ -3787,7 +3823,7 @@ export type SimpleFunctionsProvider = {
         prompt: {
           (request: ApiThesisPromptRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisPromptRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/thesis/{id}/evaluations`
@@ -3796,7 +3832,7 @@ export type SimpleFunctionsProvider = {
         evaluations: {
           (request: ApiThesisEvaluationsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisEvaluationsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         heartbeat: {
           /**
@@ -3806,7 +3842,7 @@ export type SimpleFunctionsProvider = {
           get: {
             (request: ApiThesisHeartbeatGetRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisHeartbeatGetRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `PATCH https://simplefunctions.dev/api/thesis/{id}/heartbeat`
@@ -3815,7 +3851,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisHeartbeatUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
         };
         positions: {
@@ -3826,7 +3862,7 @@ export type SimpleFunctionsProvider = {
           list: {
             (request: ApiThesisPositionsListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisPositionsListRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/thesis/{id}/positions`
@@ -3835,7 +3871,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisPositionsCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `PATCH https://simplefunctions.dev/api/thesis/{id}/positions/{posId}`
@@ -3844,7 +3880,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisPositionsUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsPositionRequestSchema;
           };
           /**
            * `DELETE https://simplefunctions.dev/api/thesis/{id}/positions/{posId}`
@@ -3853,7 +3889,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisPositionsDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsPositionRequestSchema;
           };
         };
         strategies: {
@@ -3864,7 +3900,7 @@ export type SimpleFunctionsProvider = {
           list: {
             (request: ApiThesisStrategiesListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisStrategiesListRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/thesis/{id}/strategies`
@@ -3873,7 +3909,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisStrategiesCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `PATCH https://simplefunctions.dev/api/thesis/{id}/strategies/{sid}`
@@ -3882,7 +3918,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisStrategiesUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsStrategyRequestSchema;
           };
           /**
            * `DELETE https://simplefunctions.dev/api/thesis/{id}/strategies/{sid}`
@@ -3891,7 +3927,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisStrategiesDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsStrategyRequestSchema;
           };
         };
         /**
@@ -3901,7 +3937,7 @@ export type SimpleFunctionsProvider = {
         publish: {
           (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisPublishRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/thesis/{id}/publish`
@@ -3910,7 +3946,7 @@ export type SimpleFunctionsProvider = {
         unpublish: {
           (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisUnpublishRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         videos: {
           /**
@@ -3920,7 +3956,7 @@ export type SimpleFunctionsProvider = {
           list: {
             (request: ApiThesisVideosListRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisVideosListRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/thesis/{id}/videos`
@@ -3929,7 +3965,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisVideosCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
         };
         /**
@@ -3939,7 +3975,7 @@ export type SimpleFunctionsProvider = {
         videoData: {
           (request: ApiThesisVideoDataRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisVideoDataRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       /**
@@ -3949,7 +3985,7 @@ export type SimpleFunctionsProvider = {
       tools: {
         (request?: ApiToolsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiToolsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       /**
        * `GET https://simplefunctions.dev/api/watch{query}`
@@ -3958,7 +3994,7 @@ export type SimpleFunctionsProvider = {
       watch: {
         (request?: ApiWatchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWatchRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/watch`
@@ -3967,7 +4003,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/watch/identify`
@@ -3976,7 +4012,7 @@ export type SimpleFunctionsProvider = {
         identify: {
           (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchIdentifyRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/watch/{id}`
@@ -3985,7 +4021,7 @@ export type SimpleFunctionsProvider = {
         retrieve: {
           (request: ApiWatchRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchRetrieveRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/watch/{id}`
@@ -3994,7 +4030,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/watch/{id}`
@@ -4003,7 +4039,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/watch/{id}/refresh`
@@ -4012,7 +4048,7 @@ export type SimpleFunctionsProvider = {
         refresh: {
           (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchRefreshRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       /**
@@ -4022,7 +4058,7 @@ export type SimpleFunctionsProvider = {
       alertRules: {
         (request?: ApiAlertRulesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAlertRulesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/alert-rules`
@@ -4031,7 +4067,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/alert-rules/{id}`
@@ -4040,7 +4076,7 @@ export type SimpleFunctionsProvider = {
         retrieve: {
           (request: ApiAlertRulesRetrieveRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesRetrieveRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/alert-rules/{id}`
@@ -4049,7 +4085,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/alert-rules/{id}`
@@ -4058,7 +4094,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/alert-rules/{id}/test`
@@ -4067,7 +4103,7 @@ export type SimpleFunctionsProvider = {
         test: {
           (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesTestRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       /**
@@ -4077,7 +4113,7 @@ export type SimpleFunctionsProvider = {
       webhookEndpoints: {
         (request?: ApiWebhookEndpointsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiWebhookEndpointsRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       } & {
         /**
          * `POST https://simplefunctions.dev/api/webhook-endpoints`
@@ -4086,7 +4122,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `PATCH https://simplefunctions.dev/api/webhook-endpoints/{id}`
@@ -4095,7 +4131,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/webhook-endpoints/{id}`
@@ -4104,7 +4140,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/webhook-endpoints/{id}/test`
@@ -4113,7 +4149,7 @@ export type SimpleFunctionsProvider = {
         test: {
           (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsTestRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       /**
@@ -4123,7 +4159,7 @@ export type SimpleFunctionsProvider = {
       alertDeliveries: {
         (request?: ApiAlertDeliveriesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiAlertDeliveriesRequest>;
+        readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
       };
       x: {
         /**
@@ -4133,7 +4169,7 @@ export type SimpleFunctionsProvider = {
         search: {
           (request?: ApiXSearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiXSearchRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/x/volume{query}`
@@ -4142,7 +4178,7 @@ export type SimpleFunctionsProvider = {
         volume: {
           (request?: ApiXVolumeRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiXVolumeRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/x/news{query}`
@@ -4151,7 +4187,7 @@ export type SimpleFunctionsProvider = {
         news: {
           (request?: ApiXNewsRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiXNewsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
         /**
          * `GET https://simplefunctions.dev/api/x/account{query}`
@@ -4160,7 +4196,7 @@ export type SimpleFunctionsProvider = {
         account: {
           (request?: ApiXAccountRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiXAccountRequest>;
+          readonly schema: typeof zod.SimpleFunctionsOptionalQueryRequestSchema;
         };
       };
     };
@@ -4173,7 +4209,7 @@ export type SimpleFunctionsProvider = {
         heartbeat: {
           (signal?: AbortSignal): Promise<SimpleFunctionsHeartbeatResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1HeartbeatRequest>;
+          readonly schema: typeof zod.SimpleFunctionsNoRequestSchema;
         };
         /**
          * `GET https://data.simplefunctions.dev/v1/markets{query}`
@@ -4182,7 +4218,7 @@ export type SimpleFunctionsProvider = {
         markets: {
           (request?: DataV1MarketsRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1MarketsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsMarketsRequestSchema;
         } & {
           /**
            * `GET https://data.simplefunctions.dev/v1/markets/featured{query}`
@@ -4191,7 +4227,7 @@ export type SimpleFunctionsProvider = {
           featured: {
             (request?: DataV1MarketsFeaturedRequest, signal?: AbortSignal): Promise<SimpleFunctionsMarketsResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DataV1MarketsFeaturedRequest>;
+            readonly schema: typeof zod.SimpleFunctionsFeaturedMarketsRequestSchema;
           };
           /**
            * `GET https://data.simplefunctions.dev/v1/markets/{ticker}`
@@ -4200,7 +4236,7 @@ export type SimpleFunctionsProvider = {
           retrieve: {
             (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsDataMarket>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<DataV1MarketsRetrieveRequest>;
+            readonly schema: typeof zod.SimpleFunctionsTickerSchema;
           };
         };
         /**
@@ -4210,7 +4246,7 @@ export type SimpleFunctionsProvider = {
         search: {
           (request: DataV1SearchRequest, signal?: AbortSignal): Promise<SimpleFunctionsSearchResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1SearchRequest>;
+          readonly schema: typeof zod.SimpleFunctionsSearchRequestSchema;
           /** A recorded example. */
           readonly example: Json;
         };
@@ -4221,7 +4257,7 @@ export type SimpleFunctionsProvider = {
         snapshot: {
           (signal?: AbortSignal): Promise<SimpleFunctionsSnapshotResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1SnapshotRequest>;
+          readonly schema: typeof zod.SimpleFunctionsNoRequestSchema;
         };
         /**
          * `GET https://data.simplefunctions.dev/v1/movers{query}`
@@ -4230,7 +4266,7 @@ export type SimpleFunctionsProvider = {
         movers: {
           (request?: DataV1MoversRequest, signal?: AbortSignal): Promise<SimpleFunctionsMoversResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1MoversRequest>;
+          readonly schema: typeof zod.SimpleFunctionsMoversRequestSchema;
         };
         /**
          * `GET https://data.simplefunctions.dev/v1/orderbook/{ticker}`
@@ -4239,7 +4275,7 @@ export type SimpleFunctionsProvider = {
         orderbook: {
           (ticker: string, signal?: AbortSignal): Promise<SimpleFunctionsOrderbookResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1OrderbookRequest>;
+          readonly schema: typeof zod.SimpleFunctionsTickerSchema;
         };
         /**
          * `GET https://data.simplefunctions.dev/v1/candles/{ticker}{query}`
@@ -4248,7 +4284,7 @@ export type SimpleFunctionsProvider = {
         candles: {
           (ticker: string, request?: DataV1CandlesRequest, signal?: AbortSignal): Promise<SimpleFunctionsCandlesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1CandlesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsCandlesRequestSchema;
         };
         /**
          * `GET https://data.simplefunctions.dev/v1/trades/{ticker}{query}`
@@ -4257,7 +4293,7 @@ export type SimpleFunctionsProvider = {
         trades: {
           (ticker: string, request?: DataV1TradesRequest, signal?: AbortSignal): Promise<SimpleFunctionsTradesResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<DataV1TradesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsTradesRequestSchema;
         };
       };
     };
@@ -4272,7 +4308,7 @@ export type SimpleFunctionsProvider = {
         cli: {
           (request?: ApiAuthCliRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAuthCliRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         } & {
           /**
            * `GET https://simplefunctions.dev/api/auth/cli/poll{query}`
@@ -4281,7 +4317,7 @@ export type SimpleFunctionsProvider = {
           poll: {
             (request: ApiAuthCliPollRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiAuthCliPollRequest>;
+            readonly schema: typeof zod.SimpleFunctionsTokenRequestSchema;
           };
           /**
            * `POST https://simplefunctions.dev/api/auth/cli/complete`
@@ -4290,7 +4326,7 @@ export type SimpleFunctionsProvider = {
           complete: {
             (request?: ApiAuthCliCompleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiAuthCliCompleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
           };
         };
       };
@@ -4304,7 +4340,7 @@ export type SimpleFunctionsProvider = {
             create: {
               (request?: ApiDashboard2MarketWatchPanelsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsCreateRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             };
             /**
              * `POST https://simplefunctions.dev/api/dashboard2/market-watch/panels/reorder`
@@ -4313,7 +4349,7 @@ export type SimpleFunctionsProvider = {
             reorder: {
               (request?: ApiDashboard2MarketWatchPanelsReorderRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsReorderRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             };
             /**
              * `POST https://simplefunctions.dev/api/dashboard2/market-watch/panels/{id}/run`
@@ -4322,7 +4358,7 @@ export type SimpleFunctionsProvider = {
             run: {
               (request: ApiDashboard2MarketWatchPanelsRunRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsRunRequest>;
+              readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
             };
           };
         };
@@ -4335,7 +4371,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiIntentsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiIntentsCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
       };
       keys: {
@@ -4346,7 +4382,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiKeysCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiKeysCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
       };
       mcp: {
@@ -4357,7 +4393,7 @@ export type SimpleFunctionsProvider = {
         call: {
           (request: ApiMcpCallRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiMcpCallRequest>;
+          readonly schema: typeof zod.SimpleFunctionsTransportRequestSchema;
         };
       };
       portfolio: {
@@ -4370,7 +4406,7 @@ export type SimpleFunctionsProvider = {
             kalshi: {
               (request?: ApiPortfolioLedgerImportKalshiRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             } & {
               /**
                * `POST https://simplefunctions.dev/api/portfolio/ledger/import/kalshi/pull{query}`
@@ -4379,7 +4415,7 @@ export type SimpleFunctionsProvider = {
               pull: {
                 (request?: ApiPortfolioLedgerImportKalshiPullRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
                 /** The request schema: what a call takes, and `safeParse`. */
-                readonly schema: RequestSchema<ApiPortfolioLedgerImportKalshiPullRequest>;
+                readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
               };
             };
             /**
@@ -4389,7 +4425,7 @@ export type SimpleFunctionsProvider = {
             polymarket: {
               (request?: ApiPortfolioLedgerImportPolymarketRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiPortfolioLedgerImportPolymarketRequest>;
+              readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
             };
           };
         };
@@ -4401,7 +4437,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioSecretsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioSecretsCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         strategy: {
@@ -4412,7 +4448,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioStrategyCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStrategyCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         ticks: {
@@ -4423,7 +4459,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioTicksCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioTicksCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         trades: {
@@ -4434,7 +4470,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioTradesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioTradesCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         /**
@@ -4444,7 +4480,7 @@ export type SimpleFunctionsProvider = {
         trigger: {
           (request?: ApiPortfolioTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPortfolioTriggerRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         views: {
           /**
@@ -4454,7 +4490,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request?: ApiPortfolioViewsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioViewsCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
       };
@@ -4466,7 +4502,7 @@ export type SimpleFunctionsProvider = {
         tts: {
           (request?: ApiProxyTtsRequest, signal?: AbortSignal): Promise<Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiProxyTtsRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/proxy/stt`
@@ -4475,7 +4511,7 @@ export type SimpleFunctionsProvider = {
         stt: {
           (request?: ApiProxySttRequest, signal?: AbortSignal): Promise<Response>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiProxySttRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
       };
       public: {
@@ -4486,7 +4522,7 @@ export type SimpleFunctionsProvider = {
         discuss: {
           (request?: ApiPublicDiscussRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiPublicDiscussRequest>;
+          readonly schema: typeof zod.SimpleFunctionsDiscussRequestSchema;
         };
       };
       runtime: {
@@ -4498,7 +4534,7 @@ export type SimpleFunctionsProvider = {
           trigger: {
             (request?: ApiRuntimeExecTriggerRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiRuntimeExecTriggerRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
       };
@@ -4509,7 +4545,7 @@ export type SimpleFunctionsProvider = {
       signup: {
         (request?: ApiSignupRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<ApiSignupRequest>;
+        readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
       };
       thesis: {
         /**
@@ -4519,7 +4555,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiThesisCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsBodyRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/signal`
@@ -4528,7 +4564,7 @@ export type SimpleFunctionsProvider = {
         signal: {
           (request: ApiThesisSignalRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisSignalRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/evaluate`
@@ -4537,7 +4573,7 @@ export type SimpleFunctionsProvider = {
         evaluate: {
           (request: ApiThesisEvaluateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisEvaluateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/augment{query}`
@@ -4546,7 +4582,7 @@ export type SimpleFunctionsProvider = {
         augment: {
           (request: ApiThesisAugmentRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisAugmentRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/nodes`
@@ -4555,7 +4591,7 @@ export type SimpleFunctionsProvider = {
         nodes: {
           (request: ApiThesisNodesRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisNodesRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/fork`
@@ -4564,7 +4600,7 @@ export type SimpleFunctionsProvider = {
         fork: {
           (request: ApiThesisForkRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisForkRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/thesis/{id}/whatif`
@@ -4573,7 +4609,7 @@ export type SimpleFunctionsProvider = {
         whatif: {
           (request: ApiThesisWhatifRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisWhatifRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         positions: {
           /**
@@ -4583,7 +4619,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request: ApiThesisPositionsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisPositionsCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
         };
         strategies: {
@@ -4594,7 +4630,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request: ApiThesisStrategiesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisStrategiesCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
         };
         /**
@@ -4604,7 +4640,7 @@ export type SimpleFunctionsProvider = {
         publish: {
           (request: ApiThesisPublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisPublishRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         videos: {
           /**
@@ -4614,7 +4650,7 @@ export type SimpleFunctionsProvider = {
           create: {
             (request: ApiThesisVideosCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisVideosCreateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
         };
       };
@@ -4626,7 +4662,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiWatchCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/watch/identify`
@@ -4635,7 +4671,7 @@ export type SimpleFunctionsProvider = {
         identify: {
           (request?: ApiWatchIdentifyRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchIdentifyRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/watch/{id}/refresh`
@@ -4644,7 +4680,7 @@ export type SimpleFunctionsProvider = {
         refresh: {
           (request: ApiWatchRefreshRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchRefreshRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       alertRules: {
@@ -4655,7 +4691,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiAlertRulesCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/alert-rules/{id}/test`
@@ -4664,7 +4700,7 @@ export type SimpleFunctionsProvider = {
         test: {
           (request: ApiAlertRulesTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesTestRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       webhookEndpoints: {
@@ -4675,7 +4711,7 @@ export type SimpleFunctionsProvider = {
         create: {
           (request?: ApiWebhookEndpointsCreateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsCreateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
         };
         /**
          * `POST https://simplefunctions.dev/api/webhook-endpoints/{id}/test`
@@ -4684,7 +4720,7 @@ export type SimpleFunctionsProvider = {
         test: {
           (request: ApiWebhookEndpointsTestRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsTestRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
     };
@@ -4700,7 +4736,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioConfigUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioConfigUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         state: {
@@ -4711,7 +4747,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioStateUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStateUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         strategy: {
@@ -4722,7 +4758,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioStrategyUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStrategyUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         views: {
@@ -4733,7 +4769,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request?: ApiPortfolioViewsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioViewsUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
       };
@@ -4751,7 +4787,7 @@ export type SimpleFunctionsProvider = {
             update: {
               (request: ApiDashboard2MarketWatchPanelsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsUpdateRequest>;
+              readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
             };
           };
         };
@@ -4764,7 +4800,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiIntentsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiIntentsUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       thesis: {
@@ -4775,7 +4811,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiThesisUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         heartbeat: {
           /**
@@ -4785,7 +4821,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request: ApiThesisHeartbeatUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisHeartbeatUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
           };
         };
         positions: {
@@ -4796,7 +4832,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request: ApiThesisPositionsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisPositionsUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsPositionRequestSchema;
           };
         };
         strategies: {
@@ -4807,7 +4843,7 @@ export type SimpleFunctionsProvider = {
           update: {
             (request: ApiThesisStrategiesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisStrategiesUpdateRequest>;
+            readonly schema: typeof zod.SimpleFunctionsStrategyRequestSchema;
           };
         };
       };
@@ -4819,7 +4855,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiWatchUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       alertRules: {
@@ -4830,7 +4866,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiAlertRulesUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       webhookEndpoints: {
@@ -4841,7 +4877,7 @@ export type SimpleFunctionsProvider = {
         update: {
           (request: ApiWebhookEndpointsUpdateRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsUpdateRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
     };
@@ -4858,7 +4894,7 @@ export type SimpleFunctionsProvider = {
             delete: {
               (request: ApiDashboard2MarketWatchPanelsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
               /** The request schema: what a call takes, and `safeParse`. */
-              readonly schema: RequestSchema<ApiDashboard2MarketWatchPanelsDeleteRequest>;
+              readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
             };
           };
         };
@@ -4871,7 +4907,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiIntentsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiIntentsDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       keys: {
@@ -4882,7 +4918,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiKeysDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiKeysDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       portfolio: {
@@ -4894,7 +4930,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request?: ApiPortfolioSecretsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioSecretsDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         strategy: {
@@ -4905,7 +4941,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request?: ApiPortfolioStrategyDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioStrategyDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
         views: {
@@ -4916,7 +4952,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request?: ApiPortfolioViewsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiPortfolioViewsDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsRecordRequestSchema;
           };
         };
       };
@@ -4928,7 +4964,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiThesisDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         /**
          * `DELETE https://simplefunctions.dev/api/thesis/{id}/publish`
@@ -4937,7 +4973,7 @@ export type SimpleFunctionsProvider = {
         unpublish: {
           (request: ApiThesisUnpublishRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiThesisUnpublishRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
         positions: {
           /**
@@ -4947,7 +4983,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request: ApiThesisPositionsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisPositionsDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsPositionRequestSchema;
           };
         };
         strategies: {
@@ -4958,7 +4994,7 @@ export type SimpleFunctionsProvider = {
           delete: {
             (request: ApiThesisStrategiesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiThesisStrategiesDeleteRequest>;
+            readonly schema: typeof zod.SimpleFunctionsStrategyRequestSchema;
           };
         };
       };
@@ -4970,7 +5006,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiWatchDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWatchDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       alertRules: {
@@ -4981,7 +5017,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiAlertRulesDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiAlertRulesDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
       webhookEndpoints: {
@@ -4992,7 +5028,7 @@ export type SimpleFunctionsProvider = {
         delete: {
           (request: ApiWebhookEndpointsDeleteRequest, signal?: AbortSignal): Promise<SimpleFunctionsJsonResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiWebhookEndpointsDeleteRequest>;
+          readonly schema: typeof zod.SimpleFunctionsIdRequestSchema;
         };
       };
     };

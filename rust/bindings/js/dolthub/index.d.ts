@@ -127,52 +127,52 @@ export interface DoltHubOptions extends ClientOptions {
 }
 
 /** The request of `POST api.v2.databases.create`. */
-export type ApiV2DatabasesCreateRequest = zod.DoltHubV2DatabaseCreateRequest;
+export type ApiV2DatabasesCreateRequest = zod.SchemaTypes<typeof zod.DoltHubV2DatabaseCreateRequestSchema>["input"];
 
 /** The request of `POST api.v2.databases.forks.create`. */
-export type ApiV2DatabasesForksCreateRequest = zod.DoltHubForkCreateRequest;
+export type ApiV2DatabasesForksCreateRequest = zod.SchemaTypes<typeof zod.DoltHubForkCreateRequestSchema>["input"];
 
 /** The request of `POST api.v2.databases.branches.create`. */
-export type ApiV2DatabasesBranchesCreateRequest = zod.DoltHubV2BranchCreateRequest;
+export type ApiV2DatabasesBranchesCreateRequest = zod.SchemaTypes<typeof zod.DoltHubV2BranchCreateRequestSchema>["input"];
 
 /** The request of `POST api.v2.databases.pulls.create`. */
-export type ApiV2DatabasesPullsCreateRequest = zod.DoltHubV2PullCreateRequest;
+export type ApiV2DatabasesPullsCreateRequest = zod.SchemaTypes<typeof zod.DoltHubV2PullCreateRequestSchema>["input"];
 
 /** The request of `POST api.v2.databases.pulls.merge`. */
-export type ApiV2DatabasesPullsMergeRequest = zod.DoltHubV2PullMergeRequest;
+export type ApiV2DatabasesPullsMergeRequest = zod.SchemaTypes<typeof zod.DoltHubV2PullMergeRequestSchema>["input"];
 
 /** The request of `POST api.v2.databases.sql.write`. */
-export type ApiV2DatabasesSqlWriteRequest = zod.DoltHubV2SqlWriteRequest;
+export type ApiV2DatabasesSqlWriteRequest = zod.SchemaTypes<typeof zod.DoltHubV2SqlWriteRequestSchema>["input"];
 
 /** The request of `POST v1alpha1.branches.create`. */
-export type V1alpha1BranchesCreateRequest = zod.DoltHubBranchCreateRequest;
+export type V1alpha1BranchesCreateRequest = zod.SchemaTypes<typeof zod.DoltHubBranchCreateRequestSchema>["input"];
 
 /** The request of `GET v1alpha1.branches.list`. */
-export type V1alpha1BranchesListRequest = zod.DoltHubBranchesListRequest;
+export type V1alpha1BranchesListRequest = zod.SchemaTypes<typeof zod.DoltHubBranchesListRequestSchema>["input"];
 
 /** The request of `POST v1alpha1.database.create`. */
-export type V1alpha1DatabaseCreateRequest = zod.DoltHubDatabaseCreateRequest;
+export type V1alpha1DatabaseCreateRequest = zod.SchemaTypes<typeof zod.DoltHubDatabaseCreateRequestSchema>["input"];
 
 /** The request of `GET v1alpha1.pulls`. */
-export type V1alpha1PullsGetRequest = zod.DoltHubPullGetRequest;
+export type V1alpha1PullsGetRequest = zod.SchemaTypes<typeof zod.DoltHubPullGetRequestSchema>["input"];
 
 /** The request of `POST v1alpha1.pulls.create`. */
-export type V1alpha1PullsCreateRequest = zod.DoltHubPullCreateRequest;
+export type V1alpha1PullsCreateRequest = zod.SchemaTypes<typeof zod.DoltHubPullCreateRequestSchema>["input"];
 
 /** The request of `GET v1alpha1.pulls.list`. */
-export type V1alpha1PullsListRequest = zod.DoltHubPullsListRequest;
+export type V1alpha1PullsListRequest = zod.SchemaTypes<typeof zod.DoltHubPullsListRequestSchema>["input"];
 
 /** The request of `POST v1alpha1.pulls.merge`. */
-export type V1alpha1PullsMergeRequest = zod.DoltHubPullMergeRequest;
+export type V1alpha1PullsMergeRequest = zod.SchemaTypes<typeof zod.DoltHubPullMergeRequestSchema>["input"];
 
 /** The request of `GET v1alpha1.sql.read`. */
-export type V1alpha1SqlReadRequest = zod.DoltHubSqlReadRequest;
+export type V1alpha1SqlReadRequest = zod.SchemaTypes<typeof zod.DoltHubSqlReadRequestSchema>["input"];
 
 /** The request of `POST v1alpha1.sql.write`. */
-export type V1alpha1SqlWriteRequest = zod.DoltHubSqlWriteRequest;
+export type V1alpha1SqlWriteRequest = zod.SchemaTypes<typeof zod.DoltHubSqlWriteRequestSchema>["input"];
 
 /** The request of `GET v1alpha1.sql.writePoll`. */
-export type V1alpha1SqlWritePollRequest = zod.DoltHubWritePollRequest;
+export type V1alpha1SqlWritePollRequest = zod.SchemaTypes<typeof zod.DoltHubWritePollRequestSchema>["input"];
 
 /** The object `createDoltHub` returns: every endpoint at its path. */
 export type DoltHubProvider = {
@@ -185,7 +185,7 @@ export type DoltHubProvider = {
       read: {
         (request: V1alpha1SqlReadRequest, signal?: AbortSignal): Promise<DoltHubSqlReadResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1SqlReadRequest>;
+        readonly schema: typeof zod.DoltHubSqlReadRequestSchema;
       };
       /**
        * `POST https://www.dolthub.com/api/v1alpha1/{owner}/{database}/write/{fromBranch}/{toBranch}{query}`
@@ -194,7 +194,7 @@ export type DoltHubProvider = {
       write: {
         (request: V1alpha1SqlWriteRequest, signal?: AbortSignal): Promise<DoltHubSqlWriteResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1SqlWriteRequest>;
+        readonly schema: typeof zod.DoltHubSqlWriteRequestSchema;
       };
       /**
        * `GET https://www.dolthub.com/api/v1alpha1/{owner}/{database}/write{query}`
@@ -203,7 +203,7 @@ export type DoltHubProvider = {
       writePoll: {
         (request: V1alpha1SqlWritePollRequest, signal?: AbortSignal): Promise<DoltHubWritePollResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1SqlWritePollRequest>;
+        readonly schema: typeof zod.DoltHubWritePollRequestSchema;
       };
     };
     database: {
@@ -214,7 +214,7 @@ export type DoltHubProvider = {
       create: {
         (request?: V1alpha1DatabaseCreateRequest, signal?: AbortSignal): Promise<DoltHubDatabaseCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1DatabaseCreateRequest>;
+        readonly schema: typeof zod.DoltHubDatabaseCreateRequestSchema;
       };
     };
     branches: {
@@ -225,7 +225,7 @@ export type DoltHubProvider = {
       list: {
         (request: V1alpha1BranchesListRequest, signal?: AbortSignal): Promise<DoltHubBranchesListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1BranchesListRequest>;
+        readonly schema: typeof zod.DoltHubBranchesListRequestSchema;
       };
       /**
        * `POST https://www.dolthub.com/api/v1alpha1/{owner}/{database}/branches`
@@ -234,7 +234,7 @@ export type DoltHubProvider = {
       create: {
         (request: V1alpha1BranchesCreateRequest, signal?: AbortSignal): Promise<DoltHubBranchCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1BranchesCreateRequest>;
+        readonly schema: typeof zod.DoltHubBranchCreateRequestSchema;
       };
     };
     pulls: {
@@ -245,7 +245,7 @@ export type DoltHubProvider = {
       list: {
         (request: V1alpha1PullsListRequest, signal?: AbortSignal): Promise<DoltHubPullsListResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1PullsListRequest>;
+        readonly schema: typeof zod.DoltHubPullsListRequestSchema;
       };
       /**
        * `POST https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls`
@@ -254,7 +254,7 @@ export type DoltHubProvider = {
       create: {
         (request: V1alpha1PullsCreateRequest, signal?: AbortSignal): Promise<DoltHubPullCreateResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1PullsCreateRequest>;
+        readonly schema: typeof zod.DoltHubPullCreateRequestSchema;
       };
       /**
        * `GET https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls/{pullId}`
@@ -262,7 +262,7 @@ export type DoltHubProvider = {
       get: {
         (request: V1alpha1PullsGetRequest, signal?: AbortSignal): Promise<DoltHubPullGetResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1PullsGetRequest>;
+        readonly schema: typeof zod.DoltHubPullGetRequestSchema;
       };
       /**
        * `POST https://www.dolthub.com/api/v1alpha1/{owner}/{database}/pulls/{pullId}/merge`
@@ -271,7 +271,7 @@ export type DoltHubProvider = {
       merge: {
         (request: V1alpha1PullsMergeRequest, signal?: AbortSignal): Promise<DoltHubPullMergeResponse>;
         /** The request schema: what a call takes, and `safeParse`. */
-        readonly schema: RequestSchema<V1alpha1PullsMergeRequest>;
+        readonly schema: typeof zod.DoltHubPullMergeRequestSchema;
       };
     };
     user: {
@@ -293,7 +293,7 @@ export type DoltHubProvider = {
         create: {
           (request: ApiV2DatabasesCreateRequest, signal?: AbortSignal): Promise<DoltHubV2DatabaseCreateResponse>;
           /** The request schema: what a call takes, and `safeParse`. */
-          readonly schema: RequestSchema<ApiV2DatabasesCreateRequest>;
+          readonly schema: typeof zod.DoltHubV2DatabaseCreateRequestSchema;
         };
         branches: {
           /**
@@ -310,7 +310,7 @@ export type DoltHubProvider = {
           create: {
             (request: ApiV2DatabasesBranchesCreateRequest, signal?: AbortSignal): Promise<DoltHubV2BranchCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV2DatabasesBranchesCreateRequest>;
+            readonly schema: typeof zod.DoltHubV2BranchCreateRequestSchema;
           };
         };
         pulls: {
@@ -328,7 +328,7 @@ export type DoltHubProvider = {
           create: {
             (request: ApiV2DatabasesPullsCreateRequest, signal?: AbortSignal): Promise<DoltHubV2PullCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV2DatabasesPullsCreateRequest>;
+            readonly schema: typeof zod.DoltHubV2PullCreateRequestSchema;
           };
           /**
            * `GET https://www.dolthub.com/api/v2/databases/{owner}/{database}/pulls/{pullNumber}`
@@ -344,7 +344,7 @@ export type DoltHubProvider = {
           merge: {
             (request: ApiV2DatabasesPullsMergeRequest, signal?: AbortSignal): Promise<DoltHubV2PullMergeResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV2DatabasesPullsMergeRequest>;
+            readonly schema: typeof zod.DoltHubV2PullMergeRequestSchema;
           };
         };
         forks: {
@@ -355,7 +355,7 @@ export type DoltHubProvider = {
           create: {
             (request: ApiV2DatabasesForksCreateRequest, signal?: AbortSignal): Promise<DoltHubForkCreateResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV2DatabasesForksCreateRequest>;
+            readonly schema: typeof zod.DoltHubForkCreateRequestSchema;
           };
         };
         sql: {
@@ -373,7 +373,7 @@ export type DoltHubProvider = {
           write: {
             (request: ApiV2DatabasesSqlWriteRequest, signal?: AbortSignal): Promise<DoltHubV2SqlWriteResponse>;
             /** The request schema: what a call takes, and `safeParse`. */
-            readonly schema: RequestSchema<ApiV2DatabasesSqlWriteRequest>;
+            readonly schema: typeof zod.DoltHubV2SqlWriteRequestSchema;
           };
         };
       };

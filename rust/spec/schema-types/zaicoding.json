@@ -1,0 +1,7 @@
+{"schemas":{
+"ZaiCodingChatRequestSchema":{"input":"{\n  model: string;\n  messages: {\n    role: \"user\" | \"assistant\" | \"system\";\n    content: string;\n  }[];\n  temperature?: number | undefined;\n  max_tokens?: number | undefined;\n  stream?: boolean | undefined;\n}"},
+"ZaiCodingMessageSchema":{"input":"{\n  role: \"user\" | \"assistant\" | \"system\";\n  content: string;\n}"}
+},
+"types":{
+
+}}

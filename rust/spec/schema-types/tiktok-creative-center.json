@@ -1,0 +1,8 @@
+{"schemas":{
+"TiktokCreativeCenterGetTopContentsListRequestSchema":{"input":"{\n  countryCode: string;\n  periodDimension: 1 | 2 | 3;\n  periodEndTimestamp: number;\n  orderByMetric: 1 | 2 | 3;\n  organicOnly?: boolean | undefined;\n  contentLabelIDs?: string | undefined;\n  page?: number | undefined;\n  limit?: number | undefined;\n}"},
+"TiktokCreativeCenterOrderByMetricSchema":{"input":"1 | 2 | 3"},
+"TiktokCreativeCenterPeriodDimensionSchema":{"input":"1 | 2 | 3"}
+},
+"types":{
+
+}}

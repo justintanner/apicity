@@ -171,17 +171,37 @@ fn should_use_path_style(
 }
 
 /// `checkPath(path)`: refuse a path the URL would resolve to another object,
-/// or to another bucket. To S3 a `..` is a part of the key like any other. A
-/// `.` part of a key is only dropped, and the request goes out.
+/// to another bucket, or to the bucket itself. To S3 a `..` is a part of the
+/// key like any other. A `.` part of a key is dropped (`./a.png` reaches
+/// `a.png`), unless nothing is left after dropping `.` parts.
 fn check_path(path: &str) -> Result<(), Failure> {
     let mut parts = path.split('/').skip(1);
     let is_dotted_bucket = matches!(parts.next(), Some("." | ".."));
-    if !is_dotted_bucket && !parts.any(|part| part == "..") {
-        return Ok(());
+    let mut has_dot = false;
+    let mut has_other = false;
+    for part in parts {
+        if part == ".." {
+            let message = "S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a \
+                           part of the key, would reach another object";
+            return Err(Failure::local(local_error(message, 400)));
+        }
+        if part == "." {
+            has_dot = true;
+        } else if !part.is_empty() {
+            has_other = true;
+        }
     }
-    let message = "S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a \
-                   part of the key, would reach another object";
-    Err(Failure::local(local_error(message, 400)))
+    if is_dotted_bucket {
+        let message = "S3 request was not sent: \".\" or \"..\" as the bucket, or \"..\" as a \
+                       part of the key, would reach another object";
+        return Err(Failure::local(local_error(message, 400)));
+    }
+    if has_dot && !has_other {
+        let message = "S3 request was not sent: a key with only \".\" parts would reach the \
+                       bucket itself";
+        return Err(Failure::local(local_error(message, 400)));
+    }
+    Ok(())
 }
 
 /// Move the bucket into the host name, which has room for it, and return the
@@ -523,11 +543,91 @@ mod tests {
         let name = json!("b");
         for (path, want) in [
             ("/b/./a.png", "/a.png"),
+            ("/b/a/./b", "/a/b"),
+            ("/b/a/.", "/a/"),
             ("/b/a..b/...", "/a..b/..."),
             ("/b/%2E%2E%2Fx", "/%2E%2E%2Fx"),
         ] {
             let url = format!("https://b.s3.us-east-1.amazonaws.com{want}");
             assert_eq!(href(AWS, path, Some(&name), None), url, "{path}");
+        }
+    }
+
+    #[test]
+    fn a_key_with_nothing_left_after_its_dots_is_refused() {
+        let refused = "local: S3 request was not sent: a key with only \".\" parts would reach \
+                       the bucket itself";
+        let bucket = json!("my-bucket");
+        for key in [".", "./", "./.", "././", "././.", "/.", "/./", ".//"] {
+            let path = format!("/my-bucket/{key}");
+            for forced in [None, Some(false), Some(true)] {
+                assert_eq!(
+                    href(AWS, &path, Some(&bucket), forced),
+                    refused,
+                    "s3 {path} forcePathStyle={forced:?}"
+                );
+                assert_eq!(
+                    href(
+                        "https://s3.us-west-004.backblazeb2.com",
+                        &path,
+                        Some(&bucket),
+                        forced
+                    ),
+                    refused,
+                    "b2 {path} forcePathStyle={forced:?}"
+                );
+            }
+        }
+        // Bucket calls and keys with non-dot segments still work.
+        assert_eq!(
+            href(AWS, "/my-bucket", Some(&bucket), None),
+            "https://my-bucket.s3.us-east-1.amazonaws.com/"
+        );
+        assert_eq!(
+            href(AWS, "/my-bucket/./a.png", Some(&bucket), None),
+            "https://my-bucket.s3.us-east-1.amazonaws.com/a.png"
+        );
+        assert_eq!(
+            href(AWS, "/my-bucket/./a.png", Some(&bucket), Some(true)),
+            "https://s3.us-east-1.amazonaws.com/my-bucket/a.png"
+        );
+        assert_eq!(
+            href(
+                "https://s3.us-west-004.backblazeb2.com",
+                "/my-bucket/./a.png",
+                Some(&bucket),
+                Some(true)
+            ),
+            "https://s3.us-west-004.backblazeb2.com/my-bucket/a.png"
+        );
+        // Both S3 and B2 drivers refuse dot-only keys with S3Error 400 before signing.
+        for flavor in [Flavor::S3, Flavor::B2] {
+            let ctx = Context {
+                options: json!({
+                    "accessKeyId": "AK",
+                    "secretAccessKey": "SK",
+                    "region": "us-west-004"
+                })
+                .as_object()
+                .cloned()
+                .unwrap(),
+                ..Context::default()
+            };
+            let opts = Options::read(flavor, &ctx).unwrap();
+            for key in [".", "./", "./."] {
+                let plan =
+                    RequestPlan::new("DELETE", format!("/my-bucket/{key}")).bucket(Some(&bucket));
+                let error = first_request(&opts, &plan, Some(0))
+                    .unwrap_err()
+                    .into_error();
+                assert_eq!(error.name.as_deref(), Some("S3Error"));
+                assert_eq!(error.status, Some(400));
+                assert_eq!(
+                    error.message,
+                    "S3 request was not sent: a key with only \".\" parts would reach the bucket \
+                     itself"
+                );
+            }
         }
     }
 

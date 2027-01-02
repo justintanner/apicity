@@ -163,8 +163,11 @@ It then checks that the spec and bindings reproduce before you commit them.
 Include any necessary hand-written changes in the same PR.
 
 CI checks the spec against the commit. It builds and tests the three
-WebAssembly modules on Linux. Their bytes can differ between hosts, so CI
-compares every other binding against the committed tree.
+WebAssembly modules on Linux. `migrate/wasm.mjs` uses the workspace release
+settings even when CI tunes the native build for faster tests. The bindings
+check compares the inline bytes against the committed JavaScript. Run
+`node --test rust/suite/loading.test.mjs` to check that each inline module
+matches its Workers binary.
 
 Do not edit `spec/` or `bindings/` by hand. What the scripts cannot learn by
 asking is written down in `migrate/hints.mjs`, `own-checks.mjs`,

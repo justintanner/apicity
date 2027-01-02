@@ -22,7 +22,7 @@ pub fn helpers_js(provider: &Provider, module: &str) -> String {
     helpers_in(provider, module)
         .map(|Helper { name, .. }| {
             format!(
-                "export const {name} = helper(PROVIDER, {});\n",
+                "export const {name} = /* @__PURE__ */ helper(PROVIDER, {});\n",
                 js_string(name)
             )
         })

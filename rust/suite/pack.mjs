@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { isDeepStrictEqual } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { linkDependency } from "../../scripts/lib/packed-packages.mjs";
 import { REPO } from "../migrate/trace/lib/paths.mjs";
 import {
@@ -21,9 +21,46 @@ import {
 } from "./consumer.mjs";
 
 const bindings = path.join(REPO, "rust/bindings/js");
-const { version, dependencies, engines, sideEffects } = manifest(bindings);
+const { version, dependencies, engines, sideEffects, imports } =
+  manifest(bindings);
+const { values } = parseArgs({
+  args: process.argv.slice(2).filter((arg) => arg !== "--"),
+  options: { "copy-core": { type: "boolean" } },
+});
+const local = values["copy-core"];
 const core = "@apicity/core";
 const copy = (from, to) => fs.cpSync(from, to, { recursive: true });
+
+// Keep the generator's conditions and their order. Only the directory of
+// each target changes when splitting @apicity/rust-bindings into packages.
+function importsFor(dirs) {
+  const result = {};
+  for (const [key, choices] of Object.entries(imports)) {
+    const dir = choices.default.split("/")[1];
+    if (!Object.hasOwn(dirs, dir)) continue;
+    result[key] = Object.fromEntries(
+      Object.entries(choices).map(([condition, file]) => [
+        condition,
+        file.replace(`./${dir}/`, dirs[dir]),
+      ])
+    );
+  }
+  return result;
+}
+
+function layout(name, pkg) {
+  const dirs = { [name]: "./dist/src/" };
+  if (local) dirs.runtime = "./dist/runtime/";
+  const imports = importsFor(dirs);
+  return {
+    ...pkg,
+    ...(Object.keys(imports).length && { imports }),
+    dependencies: {
+      ...pkg.dependencies,
+      ...(local ? dependencies : { [core]: version }),
+    },
+  };
+}
 
 function writeManifest(dir, fields) {
   fs.mkdirSync(dir, { recursive: true });
@@ -48,6 +85,7 @@ function stage(name, dir, reference) {
       engines,
       sideEffects,
       dependencies,
+      imports: importsFor({ runtime: "./" }),
       exports: {
         ".": { types: "./core.d.ts", import: "./core.js" },
         "./*.js": "./*.js",
@@ -64,14 +102,17 @@ function stage(name, dir, reference) {
   if (reference) {
     copy(path.join(original, "dist"), path.join(dir, "dist"));
   } else {
-    pkg.dependencies = { ...pkg.dependencies, [core]: version };
     const dist = path.join(dir, "dist/src");
     copy(path.join(bindings, name), dist);
-    for (const file of fs.globSync("**/*.{js,ts}", { cwd: dist })) {
-      const dest = path.join(dist, file);
-      const source = fs.readFileSync(dest, "utf8");
-      const linked = source.replaceAll('"../runtime/', '"' + core + "/");
-      if (linked !== source) fs.writeFileSync(dest, linked);
+    if (local) {
+      copy(path.join(bindings, "runtime"), path.join(dir, "dist/runtime"));
+    } else {
+      for (const file of fs.globSync("**/*.{js,ts}", { cwd: dist })) {
+        const dest = path.join(dist, file);
+        const source = fs.readFileSync(dest, "utf8");
+        const linked = source.replaceAll('"../runtime/', '"' + core + "/");
+        if (linked !== source) fs.writeFileSync(dest, linked);
+      }
     }
     // The paygate-bin wrapper and argument parser stay JavaScript. Give
     // them the generated library's public exports in place of its internals.
@@ -84,7 +125,7 @@ function stage(name, dir, reference) {
       );
     }
   }
-  writeManifest(dir, pkg);
+  writeManifest(dir, reference ? pkg : layout(name, pkg));
 }
 
 function pack(dir, list) {
@@ -150,7 +191,7 @@ function pack(dir, list) {
 
 fs.rmSync(work, { recursive: true, force: true });
 pack(packages, names);
-pack(generated, [...names, "core"]);
+pack(generated, local ? names : [...names, "core"]);
 const reference = await entries(packages);
 const candidate = await entries(generated);
 assert.deepEqual([...candidate.keys()], [...reference.keys()]);
@@ -158,10 +199,7 @@ const mismatches = [];
 for (const name of names) {
   const pkg = manifest(installed(packages, name));
   const other = manifest(installed(generated, name));
-  const expected = {
-    ...pkg,
-    dependencies: { ...pkg.dependencies, [core]: version },
-  };
+  const expected = layout(name, pkg);
   if (!isDeepStrictEqual(other, expected)) mismatches.push(name);
 }
 console.log(reference.size, "entry points per consumer");

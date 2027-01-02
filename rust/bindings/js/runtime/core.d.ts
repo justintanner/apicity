@@ -28,8 +28,7 @@ export declare class ZodError extends Error {
 
 /**
  * The request schema of an endpoint. It reads a value as the zod schema of
- * the TypeScript package does. Outside Node, `await init()` before the first
- * `safeParse` or `parse`.
+ * the TypeScript package does. The first judgment loads the core synchronously.
  */
 export interface RequestSchema<Request> {
   toJSONSchema(): JsonSchema;
@@ -182,10 +181,9 @@ export declare class PayGateError extends ApicityError {
 }
 
 /**
- * Load the WebAssembly core. Every call does this on first use; call it
- * yourself to pay the cost early, or to pass the module's bytes (or a
- * compiled module) when the default loader cannot reach
- * `apicity_core.wasm`.
+ * Optionally preload the bundled core or supply your own bytes or module.
+ * Await this before a synchronous judgment on browsers with a smaller
+ * main-thread compilation limit than the core.
  */
 export declare function init(
   source?: BufferSource | WebAssembly.Module

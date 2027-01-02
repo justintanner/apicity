@@ -3,9 +3,10 @@
 // The WebAssembly core that every provider client runs on.
 
 import { errorOf } from "./errors.js";
+import bundled from "#apicity-core";
 import { moduleAt } from "./module.js";
 
-const core = moduleAt(new URL("./apicity_core.wasm", import.meta.url));
+const core = /* @__PURE__ */ moduleAt("core", bundled);
 
 export const { ask, init, initNow, loadNow } = core;
 

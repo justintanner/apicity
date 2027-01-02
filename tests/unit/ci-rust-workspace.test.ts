@@ -217,7 +217,10 @@ describe("Rust workspace CI", () => {
       drift,
       "cargo build",
       "node rust/migrate/wasm.mjs",
+      "node --test suite/loading.test.mjs",
       "apicity-codegen --out",
+      'cp -f "$out/$file" "bindings/$file"',
+      'cp -f "$out/${file%/*}/inline.js" "bindings/${file%/*}/inline.js"',
       "apicity-codegen --check",
       "for suite in vectors answers cost har members sessions; do",
     ]) {
@@ -291,6 +294,10 @@ describe("Rust workspace CI", () => {
       "pnpm install --frozen-lockfile",
       "pnpm run build",
       "node rust/suite/parity.mjs --check",
+      "pnpm run check:runtimes -- --generated",
+      "node rust/suite/bundles.mjs",
+      "pnpm exec playwright install --with-deps --only-shell chromium",
+      "node rust/suite/browser.mjs",
     ]) {
       const position = script.indexOf(command, offset);
       expect(position, command).toBeGreaterThanOrEqual(offset);
@@ -301,6 +308,12 @@ describe("Rust workspace CI", () => {
     );
     expect(runStep).toMatch(
       /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/parity\.mjs --check/
+    );
+    const browser = parityCommands.find((step) =>
+      step.includes("node rust/suite/browser.mjs")
+    );
+    expect(browser).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*setpriv[\s\S]*node rust\/suite\/browser\.mjs/
     );
   });
 

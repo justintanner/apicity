@@ -3,91 +3,76 @@
 // A WebAssembly module: loading it, and asking it things. A question is JSON
 // text or raw bytes; every answer is JSON.
 
-import { ApicityError } from "./errors.js";
+export { homedir, join, webcrypto } from "#apicity-host";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
-const isNode = () =>
-  typeof process !== "undefined" && process.versions?.node !== undefined;
-
-/** A module of Node itself, for a function that cannot wait for an import. */
-export function builtin(name) {
-  return isNode() ? process.getBuiltinModule?.(`node:${name}`) : undefined;
+/** Decode only on first use. Both fast paths return a Uint8Array. */
+function decode(text) {
+  if (typeof Uint8Array.fromBase64 === "function")
+    return Uint8Array.fromBase64(text);
+  if (typeof Buffer !== "undefined") return Buffer.from(text, "base64");
+  const raw = atob(text);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
 }
-
-async function bytesAt(url) {
-  if (isNode() && url.protocol === "file:") {
-    const { readFile } = await import("node:fs/promises");
-    return readFile(url);
-  }
-  const response = await fetch(url);
-  return new Uint8Array(await response.arrayBuffer());
-}
-
-async function compiled(source, url) {
-  const given = source ?? (await bytesAt(url));
-  return given instanceof WebAssembly.Module
-    ? given
-    : WebAssembly.compile(given);
-}
-
-const readNow = (url) => builtin("fs")?.readFileSync(url);
 
 /**
- * The module at `url`, which is loaded when it is first needed; `read` gives
- * the bytes of a file to a function that cannot wait for them.
+ * Each of core, cost and har owns one instance. Workers supply a compiled
+ * module. Everywhere else the default source is the bundled base64 string.
  */
-export function moduleAt(url, read = readNow) {
-  /** What it exports, once loaded. */
+export function moduleAt(kind, bundled) {
   let own;
-  /** The promise of that, so concurrent first calls load once. */
   let loading;
 
-  async function instantiate(source) {
-    const instance = await WebAssembly.instantiate(
-      await compiled(source, url),
-      {}
-    );
-    // A call that did not wait may have loaded it.
+  function source() {
+    return typeof bundled === "string" ? decode(bundled) : bundled;
+  }
+
+  async function instantiate(given = source()) {
+    const module =
+      given instanceof WebAssembly.Module
+        ? given
+        : await WebAssembly.compile(given);
+    // A synchronous judgment may have happened while we waited.
+    if (own) return;
+    const instance = await WebAssembly.instantiate(module, {});
     own ??= instance.exports;
   }
 
-  /**
-   * Load the module. Every call does this on first use; call it yourself to
-   * pay the cost early, or to pass the module's bytes (or a compiled module)
-   * when the default loader cannot reach its file.
-   */
-  function init(source) {
-    loading ??= instantiate(source).catch((error) => {
-      // The next call may find it.
+  /** Optional preloading or a caller-supplied module. Allow retry on error. */
+  function init(given) {
+    if (own) return Promise.resolve();
+    loading ??= instantiate(given).catch((error) => {
       loading = undefined;
       throw error;
     });
     return loading;
   }
 
-  /**
-   * Load it here and now, where its file can be read that way. Whether it is
-   * loaded: a call that has to wait for it sends its first request late.
-   */
-  function loadNow() {
-    if (own !== undefined) return true;
-    const bytes = url.protocol === "file:" ? read(url) : undefined;
-    if (bytes === undefined) return false;
-    const module = new WebAssembly.Module(bytes);
+  function initNow() {
+    if (own) return;
+    const given = source();
+    const module =
+      given instanceof WebAssembly.Module
+        ? given
+        : new WebAssembly.Module(given);
     own = new WebAssembly.Instance(module, {}).exports;
-    loading ??= Promise.resolve();
-    return true;
   }
 
-  /** The same for a function that cannot wait. */
-  function initNow() {
-    if (loadNow()) return;
-    throw new ApicityError({
-      kind: "usage",
-      message: "the core is not loaded: await init() first",
-    });
+  /** A promise-returning call can wait on browsers with a UI thread limit. */
+  function loadNow() {
+    if (own) return true;
+    if (loading) return false;
+    try {
+      initNow();
+      return true;
+    } catch (error) {
+      if (error instanceof RangeError) return false;
+      throw error;
+    }
   }
 
   /** Copy `bytes` into the module's memory; returns where. */

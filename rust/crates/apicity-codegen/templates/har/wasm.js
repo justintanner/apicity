@@ -3,14 +3,10 @@
 // The Rust crate `apicity-har`, compiled to WebAssembly. Its functions are
 // called by name with one JSON object, and none of them waits.
 
-import { readFileSync } from "node:fs";
-
+import bundled from "#apicity-har";
 import { moduleAt } from "../runtime/module.js";
 
-const har = moduleAt(
-  new URL("./apicity_har.wasm", import.meta.url),
-  readFileSync
-);
+const har = /* @__PURE__ */ moduleAt("har", bundled);
 
 export const { init } = har;
 

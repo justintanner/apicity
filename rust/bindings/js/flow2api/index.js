@@ -16,7 +16,7 @@ export {
 } from "./zod.js";
 
 export const Flow2ApiError = ERRORS.Flow2ApiError;
-export const isFlow2ApiErrorBody = helper(PROVIDER, "isFlow2ApiErrorBody");
+export const isFlow2ApiErrorBody = /* @__PURE__ */ helper(PROVIDER, "isFlow2ApiErrorBody");
 
 /** The `flow2api` provider, on the Rust runtime. */
 export function createFlow2Api(options = {}) {

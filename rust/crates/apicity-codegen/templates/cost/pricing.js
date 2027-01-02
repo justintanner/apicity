@@ -36,13 +36,17 @@ function rowsOf(provider, table) {
   return Object.fromEntries(Object.entries(table).map(rowOf));
 }
 
+function pricingTable() {
+  return Object.fromEntries(
+    Object.entries(pricing.tables).map(([provider, table]) => [
+      provider,
+      rowsOf(provider, table),
+    ])
+  );
+}
+
 /**
  * Every rate, to read. Rust estimates with its own copy: a row added or
  * changed here changes no estimate.
  */
-export const PRICING = Object.fromEntries(
-  Object.entries(pricing.tables).map(([provider, table]) => [
-    provider,
-    rowsOf(provider, table),
-  ])
-);
+export const PRICING = /* @__PURE__ */ pricingTable();

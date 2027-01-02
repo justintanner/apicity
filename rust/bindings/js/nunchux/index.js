@@ -23,7 +23,7 @@ export {
 } from "./zod.js";
 
 export const NunchuxError = ERRORS.NunchuxError;
-export const isNunchuxErrorBody = helper(PROVIDER, "isNunchuxErrorBody");
+export const isNunchuxErrorBody = /* @__PURE__ */ helper(PROVIDER, "isNunchuxErrorBody");
 
 /** The `nunchux` provider, on the Rust runtime. */
 export function createNunchux(options = {}) {

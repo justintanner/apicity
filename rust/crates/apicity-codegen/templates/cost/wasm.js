@@ -3,9 +3,10 @@
 // The Rust crate `apicity-cost` as a WebAssembly module, whose functions are
 // called by name.
 
+import bundled from "#apicity-cost";
 import { moduleAt } from "../runtime/module.js";
 
-const cost = moduleAt(new URL("./apicity_cost.wasm", import.meta.url));
+const cost = /* @__PURE__ */ moduleAt("cost", bundled);
 
 export const { init } = cost;
 

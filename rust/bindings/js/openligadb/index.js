@@ -40,9 +40,9 @@ export {
 } from "./zod.js";
 
 export const OpenLigaDBError = ERRORS.OpenLigaDBError;
-export const buildOpenLigaDBPath = helper(PROVIDER, "buildOpenLigaDBPath");
-export const buildOpenLigaDBQuery = helper(PROVIDER, "buildOpenLigaDBQuery");
-export const encodeOpenLigaDBPathSegment = helper(PROVIDER, "encodeOpenLigaDBPathSegment");
+export const buildOpenLigaDBPath = /* @__PURE__ */ helper(PROVIDER, "buildOpenLigaDBPath");
+export const buildOpenLigaDBQuery = /* @__PURE__ */ helper(PROVIDER, "buildOpenLigaDBQuery");
+export const encodeOpenLigaDBPathSegment = /* @__PURE__ */ helper(PROVIDER, "encodeOpenLigaDBPathSegment");
 
 /** The `openligadb` provider, on the Rust runtime. */
 export function createOpenLigaDB(options = {}) {

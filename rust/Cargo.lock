@@ -75,6 +75,7 @@ dependencies = [
  "apicity-core",
  "apicity-cost",
  "apicity-har",
+ "base64",
  "indexmap",
  "serde",
  "serde_json",

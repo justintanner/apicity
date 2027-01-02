@@ -5,6 +5,7 @@
 // It gives no reason when it fails, so the loop just ends.
 
 import { errorOf } from "./errors.js";
+import { webcrypto } from "./module.js";
 import { ask, initNow, numberOf } from "./wasm.js";
 
 /** What has arrived, for whoever asks next. */
@@ -67,7 +68,7 @@ function controlText(control) {
 function transcriptionOf(Socket, { url }) {
   const socket = new Socket(url);
   const arrivals = new Arrivals();
-  const randomId = () => globalThis.crypto.randomUUID();
+  const randomId = () => (globalThis.crypto ?? webcrypto).randomUUID();
   const tell = (control) =>
     socket.send(controlText({ ...control, eventId: randomId() }));
   socket.addEventListener("message", ({ data }) => {

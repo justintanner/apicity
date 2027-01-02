@@ -10,7 +10,7 @@ export {
 } from "./zod.js";
 
 export const AgnesError = ERRORS.AgnesError;
-export const isAgnesErrorBody = helper(PROVIDER, "isAgnesErrorBody");
+export const isAgnesErrorBody = /* @__PURE__ */ helper(PROVIDER, "isAgnesErrorBody");
 
 /** The `agnes` provider, on the Rust runtime. */
 export function createAgnes(options = {}) {

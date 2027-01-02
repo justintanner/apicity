@@ -350,6 +350,30 @@
       "default": "./zaicoding/zod.js"
     }
   },
+  "imports": {
+    "#apicity-core": {
+      "workerd": "./runtime/worker.js",
+      "default": "./runtime/inline.js"
+    },
+    "#apicity-cost": {
+      "workerd": "./cost/worker.js",
+      "default": "./cost/inline.js"
+    },
+    "#apicity-har": {
+      "workerd": "./har/worker.js",
+      "default": "./har/inline.js"
+    },
+    "#apicity-host": {
+      "workerd": "./runtime/web.js",
+      "node": "./runtime/node.js",
+      "default": "./runtime/web.js"
+    },
+    "#apicity-capture": {
+      "workerd": "./har/web.js",
+      "node": "./har/capture.js",
+      "default": "./har/web.js"
+    }
+  },
   "dependencies": {
     "ws": "^8.23.0"
   }

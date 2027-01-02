@@ -488,17 +488,18 @@ mod tests {
     }
 
     #[cfg(unix)]
-    const ANSWERS: &str = "sed -e \"s/{{.*}}/from-op/\" \"$3\"";
+    const ANSWERS: &str = "echo >> \"${0%/*}/injected\"; sed -e \"s/{{.*}}/from-op/\" \"$3\"";
 
-    /// What a call sees of each variable after `provider` was resolved: with
-    /// `file` as its env file, and a vault and token when `vault` is set.
+    /// What a call finds set after `provider` was resolved, of its own
+    /// variables and those `file`, its env file, names. With `vault`, a vault
+    /// and a token are set too.
     #[cfg(unix)]
     fn resolved(
         dir: &str,
         provider: &str,
         file: &str,
         vault: bool,
-    ) -> (Option<String>, Vec<Option<String>>) {
+    ) -> (Option<String>, Vec<(String, String)>) {
         let env_file = format!("{dir}/keys.env");
         std::fs::write(&env_file, file).unwrap();
         let mut pairs = vec![("UNRELATED", "keep"), ("APICITY_ENV_FILE", &env_file)];
@@ -511,20 +512,37 @@ mod tests {
         let error = resolve_credentials(provider, &flags, &mut session).err();
         assert_eq!(session.env.get("UNRELATED"), Some("keep"));
         let settings = provider_info(provider).unwrap().settings_env_vars;
-        let names = provider_env_vars(provider)
+        let names: std::collections::BTreeSet<_> = provider_env_vars(provider)
             .into_iter()
-            .chain(settings.iter().copied());
-        let values = names.map(|name| session.env.get(name).map(str::to_string));
-        (error.map(|error| error.message), values.collect())
+            .chain(settings.iter().copied())
+            .chain(file.lines().filter_map(|line| line.split('=').next()))
+            .collect();
+        let set = names.into_iter().filter_map(|name| {
+            let value = session.env.get(name)?;
+            Some((name.to_string(), value.to_string()))
+        });
+        (error.map(|error| error.message), set.collect())
+    }
+
+    #[cfg(unix)]
+    fn from_op(names: &[&str]) -> Vec<(String, String)> {
+        let mut names = names.to_vec();
+        names.sort_unstable();
+        let set = names
+            .iter()
+            .map(|name| (name.to_string(), "from-op".into()));
+        set.collect()
     }
 
     /// cli-provider-settings, "does not export unresolved file references on
-    /// failure", and cli-one-password-multiline, "rejects … output without
-    /// exporting …". No command line can show a variable that stayed unset:
-    /// the call has ended. Each failure is followed by an `op` that answers.
+    /// failure" and "does not introduce a new … input", and
+    /// cli-one-password-multiline, "rejects … output without exporting …". No
+    /// command line can show a variable that stayed unset: the call has ended.
+    /// Each failure is followed by an `op` that answers.
     #[cfg(unix)]
     #[test]
     fn a_failed_resolution_exports_nothing() {
+        const FAILS: &str = "echo synthetic failure >&2; exit 1";
         with_an_op_of_our_own("a_failed_resolution_exports_nothing", |dir, op| {
             for (provider, name) in [
                 ("s3", "S3_REGION"),
@@ -534,15 +552,34 @@ mod tests {
                 ("polymarket", "POLYMARKET_SIGNATURE_TYPE"),
             ] {
                 let file = format!("{name}=op://Settings/item/field\n");
-                op("[]", "echo synthetic failure >&2; exit 1");
-                let (error, values) = resolved(dir, provider, &file, false);
+                op("[]", FAILS);
+                let (error, set) = resolved(dir, provider, &file, false);
                 assert!(error.unwrap().ends_with(": synthetic failure"));
-                assert!(values.iter().all(Option::is_none), "{name}: {values:?}");
+                assert_eq!(set, [], "a setting was exported");
                 op("[]", ANSWERS);
-                let (error, values) = resolved(dir, provider, &file, false);
-                assert_eq!(error, None);
-                let set: Vec<_> = values.iter().flatten().collect();
-                assert_eq!(set, ["from-op"], "{name}");
+                let (error, set) = resolved(dir, provider, &file, false);
+                assert_eq!((error, set), (None, from_op(&[name])));
+            }
+
+            // Two variables that are no input of their provider: `op` is not
+            // asked for them, and where it is asked for the key beside them,
+            // only the key is set.
+            for (provider, name, key) in [
+                ("fireworks", "FIREWORKS_ACCOUNT_ID", "FIREWORKS_API_KEY"),
+                ("xai", "XAI_MANAGEMENT_API_KEY", "XAI_API_KEY"),
+            ] {
+                let alone = format!("{name}=op://V/item/field\n");
+                let beside = format!("{alone}{key}=op://V/key/field\n");
+                op("[]", FAILS);
+                let (error, set) = resolved(dir, provider, &alone, false);
+                assert_eq!(error, None, "op was asked for {name}");
+                assert_eq!(set, [], "a new input was exported");
+                let (error, set) = resolved(dir, provider, &beside, false);
+                assert!(error.unwrap().ends_with(": synthetic failure"));
+                assert_eq!(set, [], "a new input was exported");
+                op("[]", ANSWERS);
+                let (error, set) = resolved(dir, provider, &beside, false);
+                assert_eq!((error, set), (None, from_op(&[key])));
             }
 
             let names = ["B2_ACCESS_KEY_ID", "B2_SECRET_ACCESS_KEY", "B2_REGION"];
@@ -553,37 +590,37 @@ mod tests {
                 for fault in [
                     // Every frame twice, the last one lost, another name, NUL.
                     format!("{ANSWERS}; {ANSWERS}"),
-                    format!("{ANSWERS} | sed -e \"\\$d\""),
-                    format!("{ANSWERS} | sed -e \"s/^B2_REGION=/OTHER_KEY=/\""),
+                    format!("{{ {ANSWERS}; }} | sed -e \"\\$d\""),
+                    format!("{{ {ANSWERS}; }} | sed -e \"s/^B2_REGION=/OTHER_KEY=/\""),
                     "tr \"{\" \"\\000\" < \"$3\"".to_string(),
                 ] {
                     op(&titles, &fault);
-                    let (error, values) = resolved(dir, "b2", &file, vault);
+                    let (error, set) = resolved(dir, "b2", &file, vault);
                     let message = "1Password op inject returned malformed batch output.";
                     assert_eq!(error.as_deref(), Some(message), "{fault}");
-                    assert!(values.iter().all(Option::is_none), "{fault}: {values:?}");
+                    assert_eq!(set, [], "a broken batch was exported");
                 }
                 op(&titles, ANSWERS);
-                let (error, values) = resolved(dir, "b2", &file, vault);
-                assert_eq!(error, None);
-                assert_eq!(values.iter().flatten().count(), names.len());
+                let (error, set) = resolved(dir, "b2", &file, vault);
+                assert_eq!((error, set), (None, from_op(&names)));
             }
         });
     }
 
     /// cli-one-password, "skips a credential-optional provider's absent
     /// items", and cli-credentials, "runs a … call when the vault lacks its
-    /// items": nothing is set, and the call goes on. Polymarket has no address
-    /// a test can answer at, so no request shows it there.
+    /// items": `op inject` is not run, nothing is set, and the call goes on.
     #[cfg(unix)]
     #[test]
     fn what_the_vault_lacks_is_not_exported() {
         with_an_op_of_our_own("what_the_vault_lacks_is_not_exported", |dir, op| {
+            let injected = || std::fs::remove_file(format!("{dir}/injected")).is_ok();
             for provider in ["polymarket", "simplefunctions", "thesportsdb", "youtube"] {
                 op("[{\"title\":\"OPENAI_API_KEY\"}]", ANSWERS);
-                let (error, values) = resolved(dir, provider, "", true);
+                let (error, set) = resolved(dir, provider, "", true);
                 assert_eq!(error, None, "{provider}");
-                assert!(values.iter().all(Option::is_none), "{provider}: {values:?}");
+                assert_eq!(set, [], "an absent item was exported");
+                assert!(!injected(), "op inject ran for {provider}");
 
                 let names = provider_env_vars(provider);
                 let titles = names
@@ -591,10 +628,34 @@ mod tests {
                     .map(|name| format!("{{\"title\":\"{name}\"}}"))
                     .collect::<Vec<_>>();
                 op(&format!("[{}]", titles.join(",")), ANSWERS);
-                let (error, values) = resolved(dir, provider, "", true);
-                assert_eq!(error, None, "{provider}");
-                assert_eq!(values.iter().flatten().count(), names.len(), "{provider}");
+                let (error, set) = resolved(dir, provider, "", true);
+                assert_eq!((error, set), (None, from_op(&names)));
+                assert!(injected(), "op inject did not run for {provider}");
             }
+        });
+    }
+
+    /// cli-one-password, "decides per provider when one fill names several".
+    /// A call names one provider, so only a test gives a list.
+    #[cfg(unix)]
+    #[test]
+    fn one_fill_decides_for_each_of_its_providers() {
+        with_an_op_of_our_own("one_fill_decides_for_each_of_its_providers", |_, op| {
+            let fill = |title: &str| {
+                op(&format!("[{{\"title\":\"{title}\"}}]"), ANSWERS);
+                let mut env = Env::from_pairs([]);
+                let filled = fill_one_password_env("V", "t", &["openai", "youtube"], &mut env);
+                let set = ["OPENAI_API_KEY", "YOUTUBE_ACCESS_TOKEN"]
+                    .map(|name| env.get(name).map(str::to_string));
+                (filled, set)
+            };
+            let (filled, set) = fill("OPENAI_API_KEY");
+            assert_eq!(filled, Ok(()));
+            assert_eq!(set, [Some("from-op".to_string()), None]);
+            let (filled, set) = fill("YOUTUBE_ACCESS_TOKEN");
+            let missing = filled.unwrap_err();
+            assert!(missing.starts_with("Missing 1Password secret for OPENAI_API_KEY."));
+            assert_eq!(set, [None, None]);
         });
     }
 }

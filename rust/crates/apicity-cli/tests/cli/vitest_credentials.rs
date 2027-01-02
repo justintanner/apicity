@@ -927,6 +927,9 @@ fn polymarket_signature_types_are_checked_and_sent() {
 fn setup_1password_keeps_to_its_own_inputs_and_file() {
     let held = |case: Case| case.file(ENV_FILE, &format!("# sentinel\n{PAIR_LINES}"));
     let args = ["setup", "1password", "--no-verify", "--op-vault"];
+    let probe = || {
+        line("setup 1password --op-vault Apicity --op-token env:T").env("T", "ops_resolved_value")
+    };
     let broken =
         |vault: &str, token: &str| held(case(&args).arg(vault).arg("--op-token").arg(token));
     ORACLE.assert_same_calls(
@@ -941,16 +944,15 @@ fn setup_1password_keeps_to_its_own_inputs_and_file() {
             held(line("setup --remove --json")),
             held(line("setup claude --remove --json")),
             held(line("setup 1password --remove --json")),
-            // The probe, by an `op` that says what it was given.
+            // The probe, by an `op` that says what it was given: its streams,
+            // and its time.
             with_failing_op(
-                line("setup 1password --op-vault Apicity --op-token env:T")
-                    .env("T", "ops_resolved_value")
-                    .stdin("typed at the program\n")
-                    .tty(),
+                probe().stdin("typed at the program\n").tty(),
                 "[]",
                 "item",
                 WATCHES_ITS_STREAMS,
             ),
+            with_failing_op(probe(), "[]", "item", &stays(8, 12)),
         ]),
     );
 }
@@ -1000,6 +1002,7 @@ fn doctor_reads_what_a_call_reads() {
     let doctor = || line("doctor --json");
     let vault = "APICITY_OP_VAULT=Apicity\nAPICITY_OP_SERVICE_TOKEN=env:OP_TEST_TOKEN\n";
     let with_token = || doctor().env("OP_TEST_TOKEN", "ops_test_value");
+    let token_alone = || with_token().env("APICITY_OP_SERVICE_TOKEN", "env:OP_TEST_TOKEN");
     let elsewhere = format!("{vault}{FIREWORKS_LINE}XAI_API_KEY=xai-literal-sentinel\n");
     let quotes = format!("echo '[ERROR] token {TOKEN} rejected' >&2; return 1");
     let literal = format!("APICITY_OP_VAULT=Apicity\nAPICITY_OP_SERVICE_TOKEN={TOKEN}\n");
@@ -1066,12 +1069,14 @@ fn doctor_reads_what_a_call_reads() {
             WATCHES_ITS_STREAMS,
         )
         .file("op/--version.sh", WATCHES_ITS_STREAMS),
+        // A token and no vault: `op --version` is all that runs.
         with_failing_op(
-            with_token().file(ENV_FILE, vault),
+            token_alone().stdin("typed at the program\n").tty(),
             "[]",
             "--version",
-            &stays(3, 7),
+            WATCHES_ITS_STREAMS,
         ),
+        with_failing_op(token_alone(), "[]", "--version", &stays(3, 7)),
         with_failing_op(
             with_token().file(ENV_FILE, vault),
             "[]",

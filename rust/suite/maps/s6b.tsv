@@ -75,7 +75,6 @@ tests/unit/cli-doctor.test.ts	apicity doctor > reports a bare host: no variables
 tests/unit/cli-doctor.test.ts	apicity doctor > reports a plugin whose version differs from the CLI's	rust/crates/apicity-cli/tests/cli/agents.rs::the_doctor_finds_the_same
 tests/unit/cli-doctor.test.ts	apicity doctor > reports a skill path whose parent is a file as not installed	rust/crates/apicity-cli/tests/cli/agents.rs::the_doctor_finds_the_same
 tests/unit/cli-doctor.test.ts	apicity doctor > reports a stale skill against the CLI version	rust/crates/apicity-cli/tests/cli/agents.rs::the_doctor_finds_the_same
-tests/unit/cli-doctor.test.ts	apicity doctor > reports a token alone as ok: references resolve with it	rust/crates/apicity-cli/tests/cli/agents.rs::the_doctor_finds_the_same
 tests/unit/cli-doctor.test.ts	apicity doctor > reports a token alone as ok: references resolve with it	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::doctor_reads_what_a_call_reads
 tests/unit/cli-doctor.test.ts	apicity doctor > reports a token reference to an unset variable without spawning	rust/crates/apicity-cli/tests/cli/agents.rs::the_doctor_finds_the_same
 tests/unit/cli-doctor.test.ts	apicity doctor > reports a vault alone as an error, because calls exit usage	rust/crates/apicity-cli/tests/cli/agents.rs::the_doctor_finds_the_same
@@ -150,7 +149,7 @@ tests/unit/cli-one-password.test.ts	1Password credential resolution > rejects un
 tests/unit/cli-one-password.test.ts	1Password credential resolution > resolves only Polymarket's secret-backed credential bundle	rust/crates/apicity-cli/tests/cli/discovery.rs::providers_reports_the_same_without_credentials
 tests/unit/cli-one-password.test.ts	1Password credential resolution > returns all required B2 env vars	rust/crates/apicity-cli/tests/cli/discovery.rs::providers_reports_the_same_without_credentials
 tests/unit/cli-one-password.test.ts	1Password credential resolution > returns env vars for requested providers	rust/crates/apicity-cli/tests/cli/discovery.rs::providers_reports_the_same_without_credentials
-tests/unit/cli-one-password.test.ts	the vault convention by provider class > decides per provider when one fill names several	rust/crates/apicity-cli/src/one_password.rs::of_several_providers_each_keeps_its_own_class
+tests/unit/cli-one-password.test.ts	the vault convention by provider class > decides per provider when one fill names several	rust/crates/apicity-cli/src/credentials.rs::one_fill_decides_for_each_of_its_providers
 tests/unit/cli-one-password.test.ts	the vault convention by provider class > does not treat infrastructure failure as an optional missing item: 1Password CLI `op` was not found in PATH.	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::credentials_that_are_optional_are_taken_when_there
 tests/unit/cli-one-password.test.ts	the vault convention by provider class > does not treat infrastructure failure as an optional missing item: network endpoint does not exist	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::credentials_that_are_optional_are_taken_when_there
 tests/unit/cli-one-password.test.ts	the vault convention by provider class > does not treat infrastructure failure as an optional missing item: vault not found	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::credentials_that_are_optional_are_taken_when_there
@@ -179,7 +178,9 @@ tests/unit/cli-provider-settings.test.ts	b2 setting B2_ENDPOINT > resolves a fil
 tests/unit/cli-provider-settings.test.ts	b2 setting B2_ENDPOINT > resolves a process reference	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::provider_settings_of_s3_and_b2_resolve_like_credentials
 tests/unit/cli-provider-settings.test.ts	batches credentials and settings once, only for the addressed provider	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::credentials_fill_the_whole_s3_bundle
 tests/unit/cli-provider-settings.test.ts	does not add settings to required credentials or vault-convention lookup	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::provider_settings_are_not_required_and_not_looked_up
+tests/unit/cli-provider-settings.test.ts	does not introduce a new fireworks input	rust/crates/apicity-cli/src/credentials.rs::a_failed_resolution_exports_nothing
 tests/unit/cli-provider-settings.test.ts	does not introduce a new fireworks input	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::provider_settings_are_not_required_and_not_looked_up
+tests/unit/cli-provider-settings.test.ts	does not introduce a new xai input	rust/crates/apicity-cli/src/credentials.rs::a_failed_resolution_exports_nothing
 tests/unit/cli-provider-settings.test.ts	does not introduce a new xai input	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::provider_settings_are_not_required_and_not_looked_up
 tests/unit/cli-provider-settings.test.ts	flow2api setting FLOW2API_BASE_URL > does not export unresolved file references on failure	rust/crates/apicity-cli/src/credentials.rs::a_failed_resolution_exports_nothing
 tests/unit/cli-provider-settings.test.ts	flow2api setting FLOW2API_BASE_URL > does not export unresolved file references on failure	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::provider_settings_of_flow2api_and_polymarket_resolve_like_credentials
@@ -220,7 +221,6 @@ tests/unit/cli-setup.test.ts	apicity setup 1password > leaves the file byte-iden
 tests/unit/cli-setup.test.ts	apicity setup 1password > merges into an existing file in place, keeping its mode	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::env_files_are_edited_line_by_line
 tests/unit/cli-setup.test.ts	apicity setup 1password > names the timeout and suggests --no-verify when the probe times out	rust/crates/apicity-cli/tests/cli/agents.rs::setup_1password_is_the_same
 tests/unit/cli-setup.test.ts	apicity setup 1password > never opens the env file for the other forms' --remove	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::setup_1password_keeps_to_its_own_inputs_and_file
-tests/unit/cli-setup.test.ts	apicity setup 1password > probes the vault once, with the token in op's environment alone	rust/crates/apicity-cli/tests/cli/agents.rs::setup_1password_is_the_same
 tests/unit/cli-setup.test.ts	apicity setup 1password > probes the vault once, with the token in op's environment alone	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::setup_1password_keeps_to_its_own_inputs_and_file
 tests/unit/cli-setup.test.ts	apicity setup 1password > reads the vault and token from the process environment, never from the file	rust/crates/apicity-cli/tests/cli/vitest_credentials.rs::setup_1password_keeps_to_its_own_inputs_and_file
 tests/unit/cli-setup.test.ts	apicity setup 1password > refuses --no-verify on any other form	rust/crates/apicity-cli/tests/cli/agents.rs::setup_reads_its_command_line_the_same

@@ -453,23 +453,14 @@ mod tests {
             .collect()
     }
 
-    /// The two rules for a list of providers. A call names one, so only these
-    /// tests give more: cli-one-password.test.ts, "rejects unknown providers"
-    /// and "decides per provider when one fill names several".
+    /// cli-one-password, "rejects unknown providers". A call names one
+    /// provider that is known, so only a test gives another list.
     #[test]
     fn a_list_with_a_name_nobody_knows_is_refused() {
         assert_eq!(
             get_provider_env_vars(&["openai", "missing"]).unwrap_err(),
             "Unknown provider in --providers: missing"
         );
-    }
-
-    #[test]
-    fn of_several_providers_each_keeps_its_own_class() {
-        let several = ["openai", "youtube"];
-        let all = get_provider_env_vars(&several).unwrap();
-        assert!(all.contains(&"OPENAI_API_KEY") && all.contains(&"YOUTUBE_ACCESS_TOKEN"));
-        assert_eq!(required_env_vars(&several).unwrap(), ["OPENAI_API_KEY"]);
     }
 
     #[test]

@@ -92,6 +92,26 @@ fn resolving(case: Case, items: &str, values: &[(&str, &str)]) -> Case {
     values.iter().fold(case, add)
 }
 
+/// An `op` that answers as usual, and logs what it sees of its own stdin and
+/// stdout: nothing of what the program was given, and no terminal.
+const WATCHES_ITS_STREAMS: &str = r#"if [ -t 1 ]; then out="a terminal"; else out="no terminal"; fi
+if IFS= read -r typed; then in="$typed"; else in="nothing"; fi
+echo "  stdin: $in, stdout: $out" >> "$root/op.log"
+echo "a warning from op" >&2
+if [ "$1" = item ]; then cat "$root/items.json"; else echo 2.31.0; fi
+"#;
+
+/// An `op` that never ends by itself, and logs how long it was left alone:
+/// the limit lies between the last line it wrote and the next one.
+fn stays(before: u32, after: u32) -> String {
+    let rest = after - before;
+    format!(
+        "sleep {before} >/dev/null 2>&1; echo \"  still there after {before} s\" >> \"$root/op.log\"\n\
+         sleep {rest} >/dev/null 2>&1; echo \"  still there after {after} s\" >> \"$root/op.log\"\n\
+         exec sleep 30"
+    )
+}
+
 fn hmac(key: &[u8], text: &str) -> Vec<u8> {
     let mut mac = Hmac::<Sha256>::new_from_slice(key).expect("a key of any length");
     mac.update(text.as_bytes());
@@ -177,12 +197,18 @@ const FIREWORKS_LINE: &str = "FIREWORKS_API_KEY=op://Apicity/FIREWORKS_AI_API_KE
 /// credentials". The reference in the environment is never resolved.
 #[test]
 fn credentials_stop_at_an_unreadable_env_file() {
-    let call = openai()
-        .file(&format!("{ENV_FILE}/a-directory"), "")
-        .env("OPENAI_API_KEY", "op://a/b/c");
+    let call = || {
+        with_op(
+            with_vault(openai()).env("OPENAI_API_KEY", "op://a/b/c"),
+            "[]",
+        )
+    };
     ORACLE.assert_same_calls(
         "a default env file that is a directory",
-        answered(vec![with_op(with_vault(call), "[]")]),
+        answered(vec![
+            call().file(&format!("{ENV_FILE}/a-directory"), ""),
+            call().file(ENV_FILE, "UNRELATED=1\n"),
+        ]),
     );
 }
 
@@ -524,8 +550,9 @@ fn credentials_that_are_optional_are_taken_when_there() {
             ),
             with_op(polymarket(), &partial),
             with_op(polymarket().env("POLYMARKET_SIGNATURE_TYPE", "0"), &partial),
-            // An item that is there and empty.
+            // An item that is there and empty, and one with a value.
             resolving(youtube(), &token, &[("YOUTUBE_ACCESS_TOKEN", "")]),
+            resolving(youtube(), &token, &[("YOUTUBE_ACCESS_TOKEN", "yt-value")]),
             // No `op`, and every way one can fail.
             sports(),
             failing("vault not found"),
@@ -552,6 +579,13 @@ fn one_password_sorts_every_provider_into_its_class() {
     let calls = first_of_each_provider(calls, 1);
     assert_eq!(calls.len(), apicity_spec::provider_names().count());
     ORACLE.assert_same_sweep("an empty vault", calls);
+    // One provider of each class whose item is there: now it is asked for.
+    let items = vault_of(&["OPENAI_API_KEY", "YOUTUBE_ACCESS_TOKEN"]);
+    let with_item = |case: Case| with_op(with_vault(case), &items);
+    ORACLE.assert_same_calls(
+        "a vault with the item",
+        answered(vec![with_item(openai()), with_item(to_server(channels()))]),
+    );
 }
 
 const MULTILINE: &[&str] = &[
@@ -728,7 +762,19 @@ fn provider_settings_are_not_required_and_not_looked_up() {
             .env("S3_SECRET_ACCESS_KEY", "secret-literal")
     };
     let other = |name: &str| format!("{name}=op://V/item/field\n");
-    let mut calls = signed(vec![with_op(with_vault(keys(s3())), "[]")], BUNDLE);
+    let with_key = |name: &str| format!("{name}=op://V/key/field\n");
+    // The vault has every setting too; only the missing credential is asked for.
+    let everything = vault_of(&["S3_SECRET_ACCESS_KEY", "S3_REGION", "S3_ENDPOINT"]);
+    let mut calls = signed(
+        vec![
+            with_op(with_vault(keys(s3())), "[]"),
+            with_op(
+                with_vault(s3().env("S3_ACCESS_KEY_ID", "the-id")),
+                &everything,
+            ),
+        ],
+        BUNDLE,
+    );
     calls.extend(answered(vec![
         keys(line("providers --json"))
             .env("B2_ACCESS_KEY_ID", "id")
@@ -745,6 +791,21 @@ fn provider_settings_are_not_required_and_not_looked_up() {
             to_server(line("xai v1.models --method GET"))
                 .env("XAI_API_KEY", "k")
                 .file(ENV_FILE, &other("XAI_MANAGEMENT_API_KEY")),
+            "[]",
+        ),
+        // The key is a reference as well: it is resolved and the other is not.
+        with_op(
+            fireworks().file(
+                ENV_FILE,
+                &(with_key("FIREWORKS_API_KEY") + &other("FIREWORKS_ACCOUNT_ID")),
+            ),
+            "[]",
+        ),
+        with_op(
+            to_server(line("xai v1.models --method GET")).file(
+                ENV_FILE,
+                &(with_key("XAI_API_KEY") + &other("XAI_MANAGEMENT_API_KEY")),
+            ),
             "[]",
         ),
     ]));
@@ -879,6 +940,17 @@ fn setup_1password_keeps_to_its_own_inputs_and_file() {
             broken("Apicity", "ops_token\r"),
             held(line("setup --remove --json")),
             held(line("setup claude --remove --json")),
+            held(line("setup 1password --remove --json")),
+            // The probe, by an `op` that says what it was given.
+            with_failing_op(
+                line("setup 1password --op-vault Apicity --op-token env:T")
+                    .env("T", "ops_resolved_value")
+                    .stdin("typed at the program\n")
+                    .tty(),
+                "[]",
+                "item",
+                WATCHES_ITS_STREAMS,
+            ),
         ]),
     );
 }
@@ -968,6 +1040,44 @@ fn doctor_reads_what_a_call_reads() {
         ),
         complete_host(doctor()),
         complete_host(line("doctor")).tty(),
+        line("doctor")
+            .file(&format!("{SKILL_DIR}/SKILL.md"), "hand authored\n")
+            .tty(),
+        // Files with secrets in them, and an `op` nothing needs.
+        with_op(
+            doctor()
+                .env("APICITY_ENV_FILE", "keys.env")
+                .env("APICITY_PAYGATE_SECRET_FILE", "paygate.secret")
+                .file(
+                    "work/keys.env",
+                    &format!("OPENAI_API_KEY={SECRET}\n{FIREWORKS_LINE}"),
+                )
+                .file("work/paygate.secret", "shared-secret\n"),
+            "[]",
+        ),
+        // What `op` is given: its streams, and its time.
+        with_failing_op(
+            with_token()
+                .file(ENV_FILE, vault)
+                .stdin("typed at the program\n")
+                .tty(),
+            "[]",
+            "item",
+            WATCHES_ITS_STREAMS,
+        )
+        .file("op/--version.sh", WATCHES_ITS_STREAMS),
+        with_failing_op(
+            with_token().file(ENV_FILE, vault),
+            "[]",
+            "--version",
+            &stays(3, 7),
+        ),
+        with_failing_op(
+            with_token().file(ENV_FILE, vault),
+            "[]",
+            "item",
+            &stays(8, 12),
+        ),
     ]);
     require_network_jail();
     let reports = check_all(&calls, doctor_difference);

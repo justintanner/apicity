@@ -452,4 +452,149 @@ mod tests {
         assert!(is_provider_configured("openai", &armed));
         assert!(!is_provider_configured("nope", &armed));
     }
+
+    /// Runs `check` with a fake `op` first on `PATH`. `PATH` belongs to the
+    /// whole test binary, so this starts the one test `name` again in a
+    /// process of its own, and `check` runs there. It gets a function that
+    /// writes what `op item list` prints and what `op inject` does.
+    #[cfg(unix)]
+    fn with_an_op_of_our_own(name: &str, check: impl FnOnce(&str, &dyn Fn(&str, &str))) {
+        use std::os::unix::fs::PermissionsExt;
+        use std::process::Command;
+        const DIR: &str = "APICITY_TEST_OP_DIR";
+        if let Ok(dir) = std::env::var(DIR) {
+            let op = |titles: &str, inject: &str| {
+                let script = format!(
+                    "#!/bin/sh\ncase \"$1\" in\n  item) echo '{titles}' ;;\n  inject) {inject} ;;\nesac\n"
+                );
+                let path = format!("{dir}/op");
+                std::fs::write(&path, script).unwrap();
+                std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+            };
+            return check(&dir, &op);
+        }
+        let dir = std::env::temp_dir().join(format!("apicity-{name}-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let output = Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", &format!("credentials::tests::{name}")])
+            .env(DIR, &dir)
+            .env("PATH", format!("{}:/usr/bin:/bin", dir.display()))
+            .output()
+            .unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+        let said = String::from_utf8_lossy(&output.stdout);
+        assert!(output.status.success(), "{said}");
+        assert!(said.contains("1 passed"), "{said}");
+    }
+
+    #[cfg(unix)]
+    const ANSWERS: &str = "sed -e \"s/{{.*}}/from-op/\" \"$3\"";
+
+    /// What a call sees of each variable after `provider` was resolved: with
+    /// `file` as its env file, and a vault and token when `vault` is set.
+    #[cfg(unix)]
+    fn resolved(
+        dir: &str,
+        provider: &str,
+        file: &str,
+        vault: bool,
+    ) -> (Option<String>, Vec<Option<String>>) {
+        let env_file = format!("{dir}/keys.env");
+        std::fs::write(&env_file, file).unwrap();
+        let mut pairs = vec![("UNRELATED", "keep"), ("APICITY_ENV_FILE", &env_file)];
+        if vault {
+            pairs.push(("APICITY_OP_VAULT", "V"));
+            pairs.push(("APICITY_OP_SERVICE_TOKEN", "t"));
+        }
+        let mut session = session(&pairs);
+        let flags = CredentialFlags::default();
+        let error = resolve_credentials(provider, &flags, &mut session).err();
+        assert_eq!(session.env.get("UNRELATED"), Some("keep"));
+        let settings = provider_info(provider).unwrap().settings_env_vars;
+        let names = provider_env_vars(provider)
+            .into_iter()
+            .chain(settings.iter().copied());
+        let values = names.map(|name| session.env.get(name).map(str::to_string));
+        (error.map(|error| error.message), values.collect())
+    }
+
+    /// cli-provider-settings, "does not export unresolved file references on
+    /// failure", and cli-one-password-multiline, "rejects … output without
+    /// exporting …". No command line can show a variable that stayed unset:
+    /// the call has ended. Each failure is followed by an `op` that answers.
+    #[cfg(unix)]
+    #[test]
+    fn a_failed_resolution_exports_nothing() {
+        with_an_op_of_our_own("a_failed_resolution_exports_nothing", |dir, op| {
+            for (provider, name) in [
+                ("s3", "S3_REGION"),
+                ("s3", "S3_ENDPOINT"),
+                ("b2", "B2_ENDPOINT"),
+                ("flow2api", "FLOW2API_BASE_URL"),
+                ("polymarket", "POLYMARKET_SIGNATURE_TYPE"),
+            ] {
+                let file = format!("{name}=op://Settings/item/field\n");
+                op("[]", "echo synthetic failure >&2; exit 1");
+                let (error, values) = resolved(dir, provider, &file, false);
+                assert!(error.unwrap().ends_with(": synthetic failure"));
+                assert!(values.iter().all(Option::is_none), "{name}: {values:?}");
+                op("[]", ANSWERS);
+                let (error, values) = resolved(dir, provider, &file, false);
+                assert_eq!(error, None);
+                let set: Vec<_> = values.iter().flatten().collect();
+                assert_eq!(set, ["from-op"], "{name}");
+            }
+
+            let names = ["B2_ACCESS_KEY_ID", "B2_SECRET_ACCESS_KEY", "B2_REGION"];
+            let titles = names.map(|name| format!("{{\"title\":\"{name}\"}}"));
+            let titles = format!("[{}]", titles.join(","));
+            let file = names.map(|name| format!("{name}=op://v/{name}/f\n"));
+            for (file, vault) in [(file.concat(), false), (String::new(), true)] {
+                for fault in [
+                    // Every frame twice, the last one lost, another name, NUL.
+                    format!("{ANSWERS}; {ANSWERS}"),
+                    format!("{ANSWERS} | sed -e \"\\$d\""),
+                    format!("{ANSWERS} | sed -e \"s/^B2_REGION=/OTHER_KEY=/\""),
+                    "tr \"{\" \"\\000\" < \"$3\"".to_string(),
+                ] {
+                    op(&titles, &fault);
+                    let (error, values) = resolved(dir, "b2", &file, vault);
+                    let message = "1Password op inject returned malformed batch output.";
+                    assert_eq!(error.as_deref(), Some(message), "{fault}");
+                    assert!(values.iter().all(Option::is_none), "{fault}: {values:?}");
+                }
+                op(&titles, ANSWERS);
+                let (error, values) = resolved(dir, "b2", &file, vault);
+                assert_eq!(error, None);
+                assert_eq!(values.iter().flatten().count(), names.len());
+            }
+        });
+    }
+
+    /// cli-one-password, "skips a credential-optional provider's absent
+    /// items", and cli-credentials, "runs a … call when the vault lacks its
+    /// items": nothing is set, and the call goes on. Polymarket has no address
+    /// a test can answer at, so no request shows it there.
+    #[cfg(unix)]
+    #[test]
+    fn what_the_vault_lacks_is_not_exported() {
+        with_an_op_of_our_own("what_the_vault_lacks_is_not_exported", |dir, op| {
+            for provider in ["polymarket", "simplefunctions", "thesportsdb", "youtube"] {
+                op("[{\"title\":\"OPENAI_API_KEY\"}]", ANSWERS);
+                let (error, values) = resolved(dir, provider, "", true);
+                assert_eq!(error, None, "{provider}");
+                assert!(values.iter().all(Option::is_none), "{provider}: {values:?}");
+
+                let names = provider_env_vars(provider);
+                let titles = names
+                    .iter()
+                    .map(|name| format!("{{\"title\":\"{name}\"}}"))
+                    .collect::<Vec<_>>();
+                op(&format!("[{}]", titles.join(",")), ANSWERS);
+                let (error, values) = resolved(dir, provider, "", true);
+                assert_eq!(error, None, "{provider}");
+                assert_eq!(values.iter().flatten().count(), names.len(), "{provider}");
+            }
+        });
+    }
 }

@@ -107,7 +107,8 @@ CI checks every branch push, including drafts. The endpoint report needs
 the push event. Open a draft early to get Rust checks. A topic branch
 without a PR gets CI alone.
 
-The Rust workflow checks pull requests that touch `rust/` or its workflow.
+The Rust workflow checks pull requests that touch `rust/`, its workflow
+or the shared inventory helper `.github/scripts/test-shards.mjs`.
 GitHub tests the whole PR diff against the path filter, so a later push
 that only changes other files still gets Rust checks. The PR run builds
 the merge with main. At delivery its tree matches the tested head because
@@ -123,13 +124,52 @@ targets and `apicity-test`. Cargo also builds the two command lines for their
 integration tests. Since PR #1331 no job tests `panic=abort` on Windows.
 Any job that ships a Windows program must build and test that profile.
 
-The three Cargo jobs restore the registry and compiled dependencies by
+The Linux, Node-free and Windows builds restore the registry and compiled dependencies by
 runner image and architecture, Rust version, release flags, lockfile,
 workspace manifest and WebAssembly build script. Only a successful push
 job on main can save a miss. It first removes workspace outputs for both
 targets so the next run always builds the checked-out sources. Other refs
 only restore. GitHub also scopes caches by ref, so main cannot read a
 branch or pull request cache. Publishing uses no cache.
+
+CI always builds and checks the TypeScript packages. It runs lint,
+type checks and drift checks alongside three Vitest replay shards.
+`inventory` rejects missing or duplicate files and prints a digest of
+every file, test position and name, including skipped and repeated names.
+The endpoint report waits for both paths.
+
+A TypeScript-only change waits for CI. A change to Rust sources also
+waits for Rust. For hand-written Rust, the jobs use the TypeScript packages
+and fixtures from the last follow. If the PR changes the spec, bindings
+or migration tools, they build the PR's TypeScript instead and
+`rust-parity` also checks spec drift. The `rust` job can rebuild and
+check the bindings in parallel with that check.
+
+Three groups of four runners share the work on Linux.
+
+- `rust-capture` records calls on the generated bindings. It retries failed
+  cases with the missing exports available from the packages. `rust-suite`
+  rejoins whole files in path order, assigns shared calls to the first
+  file to use them and checks every compressed byte against the capture.
+  A stale index fails the job and leaves the computed index in the
+  `stale-capture-replacement` artifact for one day. Regenerate the ledger
+  after refreshing the index.
+- `rust-packed` tests installed packages twice, with and without access
+  to source. `rust-suite` checks both file inventories and all gap counts
+  together with the package, public API and caller results from
+  `rust-parity`. The latter also checks the runtimes and browser bundles.
+- `rust-oracle` runs the two actual TypeScript command lines against
+  the stored answers with `APICITY_ORACLE=node` and only loopback. It
+  partitions Cargo's current list by exact test name. Live comparison catches
+  stale answers that replay from the committed files alone cannot detect.
+  The shards can restore the Node-free dependency cache and never save.
+
+In run 53258265930 the last TypeScript shard finished after 336 s. The
+capture and packed checks including the join took 607 s from the push.
+The single run and all three sharded inventories had the same 18,184
+test names. The JavaScript capture matched all 232,196 calls byte for
+byte. Checking the CLI answers took 852 s on one runner (53263133895)
+and 424 s on four (53265056757), with the same 260 tests.
 
 ### Node-free run and the ledger
 
@@ -149,6 +189,15 @@ recordings, and the captured Vitest suite (`apicity-test suite`). The command
 line and pay-gate differential tests read their committed TypeScript answers
 from `rust/spec/oracle` and start no Node unless `APICITY_ORACLE=node` or
 `APICITY_ORACLE=write` is set.
+
+A case must be able to fail. The tests refuse an answer that says "no endpoint
+at", because the command never ran, and one that says "fetch failed" without
+showing the address, because a wrong one would pass. Many endpoints go to a host
+of their own whatever `--base-url` says. Such a case needs `--verbose`, which
+prints the method and the address, or `APICITY_HAR_CAPTURE=all`, which records
+the headers and the body too; the sweeps over every endpoint add the second
+themselves. A case that is about the refusal goes into the short list in
+`crates/apicity-cli/tests/common/blank.rs`, with its reason.
 
 For a warm edit to one crate, run `bash rust/suite/pure.sh -p apicity-cost`
 from the repository root with the same prerequisites. Substitute the Cargo
@@ -241,18 +290,126 @@ From the repository root with dependencies installed, use Node 22.17.1
 to limit parallel compilation.
 
 ```bash
-pnpm run rust:follow
+CARGO_BUILD_JOBS=3 pnpm run rust:follow
 ```
 
-This builds the TypeScript packages, regenerates the spec with `--traces`,
-updates the workspace version in `Cargo.toml` and `Cargo.lock`, fetches crates,
-builds the release binaries and WebAssembly modules, generates the bindings,
-captures the Vitest suite (`rust/spec/suite`), refreshes the committed Node
-program oracle answers (`rust/spec/oracle` via `APICITY_ORACLE=write`), and
-rewrites `rust/suite/ledger.tsv`. It then verifies spec, bindings, capture,
-oracle, and ledger reproducibility and runs `rust/suite/pure.sh` with Node
-absent from `PATH`, printing the minutes of each stage. Include any necessary
-hand-written changes in the same PR.
+`rust/migrate/follow.mjs` runs 16 canonical stages:
+
+1. `ts-build` (`TypeScript build`), `migrate` (`Migration with traces`),
+   `workspace-version`, `cargo-fetch`, `release-build`, `wasm-build`,
+   `bindings`, `capture` (`rust/spec/suite`), `oracle-answers`
+   (`rust/spec/oracle` via `APICITY_ORACLE=write`), and `ledger`
+   (`rust/suite/ledger.tsv`).
+2. Checks and the pure-Rust suite: `spec-check`, `bindings-check`,
+   `capture-check`, `oracle-check`, `ledger-check`, and `pure-run`
+   (`rust/suite/pure.sh` with Node absent from `PATH`).
+
+Each stage's declared file inputs, exclusions, runtime metadata (Node,
+Rust toolchain, WebAssembly target, and honoured environment variables),
+and outputs live in one frozen `STAGES` table in `rust/migrate/follow.mjs`
+(pinned by `tests/unit/rust-follow.test.ts`). After a stage succeeds, the
+follow writes a SHA-256 stamp under ignored `rust/target/follow-stamps/<id>.json`.
+On later runs a stage is skipped — printing one line naming its stamp and
+short hashes — when both its input hash and output hash still match; when
+an upstream stage runs but writes byte-identical outputs, unchanged
+downstream stages still skip (early cutoff).
+
+Flags:
+
+- Default (`pnpm run rust:follow`): skips unchanged stages via stamps,
+  keeps `Bindings check`, `Ledger check`, and `Node-free run` (`pure.sh`)
+  on, and skips the three slow second-pass reproducibility checks
+  (`Spec check`, `Capture check`, `Oracle check`) that repeat earlier work.
+  On Linux hosts where unprivileged `unshare -rn` is blocked by AppArmor
+  (such as Ubuntu 24.04 GitHub runners), the loopback jail falls back to
+  `sudo unshare --net` matching `rust/suite/pure.sh`.
+- `--verify`: also runs `Spec check`, `Capture check`, and `Oracle check`.
+  CI runs all three checks on pull requests (including four `rust-oracle`
+  jobs against both TypeScript command lines), so no lane owes `Oracle check`
+  outside CI. Use `--verify` locally when changing `rust/migrate/` (including
+  `follow.mjs`), the capture tool (`rust/suite/capture*`, `on-bindings.mjs`,
+  `vitest.config.mjs`), or the CLI / pay-gate oracle harness.
+- `--all`: ignores stamps and runs every enabled stage (`--all --verify`
+  runs all 16 stages cleanly and writes the same tree byte for byte as the
+  pre-stamp sequential follow).
+- `--stage <id[,id...]>`: runs only the named stage(s) in canonical order
+  (repeatable; enables verify-only stages such as `--stage oracle-check`
+  standalone). `--list` prints every stage ID and flag.
+- `--vitest-workers <N>` (or `APICITY_VITEST_WORKERS=<N>`): caps Vitest
+  worker concurrency for traces and capture on a shared host.
+- `--no-parallel`: runs independent stages sequentially instead of side
+  by side.
+
+Host Cargo stages (`release-build`, `oracle-answers`, `oracle-check`, and
+`pure-run`) share `CARGO_PROFILE_RELEASE_PANIC=unwind` by default so Cargo
+compiles shared release dependencies once instead of twice; `migrate/wasm.mjs`
+strips release profile overrides to keep the workspace release settings,
+and CI's `rust` job still builds with `panic=abort`.
+
+`Capture` and `Node oracle answers` (and, under `--verify`, `Capture check`
+and `Oracle check`) run side by side while strictly keeping at most one
+Cargo command running at a time. Side-by-side concurrency is bounded by
+`CARGO_BUILD_JOBS` and available CPUs (`<= 2 * CARGO_BUILD_JOBS`, i.e.,
+widest 6 workers = 3 Vitest + 3 oracle test threads on a 10-core host when
+`CARGO_BUILD_JOBS=3`, or 4 workers = 2 Vitest + 2 oracle on a 4-vCPU
+runner).
+
+### Measured follow minutes
+
+Before numbers on the 10-core city box come from S3 (PR #1329, load
+`36.07 -> 14.24`) and A3 (PR #1328, load up to `42`). Clean side-by-side
+before/after measurements were taken on `ubuntu-24.04` 4-vCPU runners with
+`CARGO_BUILD_JOBS=3` (workflow run `53268326635` against `main` `46c18ff18`
+and SPEED-3 branch `5374ad689`; side-by-side worker split `vitest=2, oracle=2`):
+
+| Stage | Before: S3 (box, load 36.1→14.2) | Before: A3 (box, load ≤42) | Before: `main` (4 vCPU, load 1.8→3.7) | After: `--all --verify` (4 vCPU, load 1.0→2.9) | After: default cold (4 vCPU, load 1.7→3.3) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TypeScript build | 2.13 | 1.09 | 0.93 | 0.84 | 0.83 |
+| Migration with traces | 13.49 | 12.96 | 8.73 | 7.48 | 7.65 |
+| Workspace version | 0.00 | 0.01 | 0.00 | 0.00 | 0.00 |
+| Cargo fetch | 0.00 | 0.01 | 0.01 | 0.01 | 0.01 |
+| Release build | 2.24 | 2.79 | 1.29 | 1.48 | 1.47 |
+| WebAssembly build | 2.47 | 2.65 | 0.57 | 0.59 | 0.61 |
+| Bindings | 0.02 | 0.02 | 0.01 | 0.01 | 0.01 |
+| Capture | 16.11 | 17.16 | 13.25 | 17.78* | 18.09* |
+| Node oracle answers | 15.77 | 9.34 | 9.38 | 16.64* | 16.72* |
+| Ledger | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Spec check | 9.84 | 12.34 | 3.93 | 3.43 | skipped |
+| Bindings check | 0.02 | 0.02 | 0.01 | 0.01 | 0.01 |
+| Capture check | 16.29 | 12.97 | 13.31 | 18.18* | skipped |
+| Oracle check | 14.92 | 18.76 | 9.15 | 17.55* | skipped |
+| Ledger check | 0.00 | 0.01 | 0.00 | 0.00 | 0.00 |
+| Node-free run (`pure.sh`) | 4.43 | 8.81 | 3.26 | 2.81 | 2.62 |
+| **Total wall clock (min)** | **97.74** | **98.94** | **63.83** | **52.62** | **31.31** |
+
+\* Ran side by side (`Capture` || `Node oracle answers`, and under
+`--verify`, `Capture check` || `Oracle check`). Even on 4 vCPUs, running
+the two pairs side by side cut real wall clock from `22.63` to `17.78` min
+(saving `4.85 min` / `291 s`) on the write pair and `22.46` to `18.18` min
+(saving `4.28 min` / `257 s`) on the verify pair (`9.13 min` / `548 s` real
+wall-clock savings across `--all --verify`; `34.18 min` overlap vs the
+`86.78 min` stage sum, and `16.72 min` overlap on the default run).
+`Node-free run` (`rust/suite/pure.sh`) takes `2.62–2.81 min` cold (`157–169 s`)
+and `1.65–1.68 min` warm (`99 s`, of which `apicity-test all` is `15 s` and
+`ledger --check` is `0.05 s`), so it stays on by default.
+
+Incremental and targeted runs on the same 4-vCPU runner after the cold
+default follow populated `rust/target/follow-stamps/`:
+
+| Scenario | Load (start→end) | Stages run | Wall clock (min) |
+| --- | --- | --- | ---: |
+| No-change follow | 3.25 → 3.15 | none (all 13 default stages skipped with stamp lines) | **0.02** |
+| One-area: docs (`rust/README.md`) | 7.91 → 4.67 | `ledger`, `ledger-check`, `pure-run` (`1.65`) | **1.66** |
+| One-area: generator crate (`apicity-codegen`) | 3.86 → 3.32 | `release-build` (`0.13`), `bindings` (`0.01`), `ledger`, `bindings-check` (`0.01`), `ledger-check`, `pure-run` (`1.68`; early cutoff skipped `capture` & `oracle-answers`) | **1.84** |
+| Standalone `--stage oracle-check` | 3.15 → 7.91 | `oracle-check` (`6.81`) | **6.81** |
+| One-area: CLI crate (`apicity-cli`) | 3.32 → 4.10 | `release-build` (`0.27`), `oracle-answers` (`6.98`), `ledger`, `ledger-check`, `pure-run` (`1.67`) | **8.93** |
+| One-area: Vitest file (`tests/unit/rust-follow.test.ts`) | 4.67 → 3.86 | `capture` (`11.35`), `ledger`, `ledger-check`, `pure-run` (`1.67`) | **13.04** |
+
+On clean `main` (`46c18ff18`), `--all --verify` left `git status --porcelain`
+empty and matched every one of the 1,189 generated files from the original
+`follow.mjs` byte for byte (`diff -u` of SHA-256 digests exited 0).
+
+Include any necessary hand-written changes in the same PR.
 
 CI checks the spec against the commit. It builds and tests the three
 WebAssembly modules on Linux. `migrate/wasm.mjs` uses the workspace release

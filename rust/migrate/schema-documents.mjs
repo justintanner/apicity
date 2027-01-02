@@ -10,6 +10,9 @@
 // where `endpoint` and `carried` hold "METHOD dotPath", `as` the name that
 // function carries the schema by, and `named` the name the package exports
 // the schema by.
+//
+// rust/spec/kie-discovery.json.gz holds the two ordered tables that
+// accompany KIE's media schemas.
 import {
   functionOf,
   loadCatalog,
@@ -95,5 +98,17 @@ fs.writeFileSync(file, gzipText(text));
 console.error(
   `${lines.length} documents, ${text.length} bytes, ` +
     `${fs.statSync(file).size} packed`
+);
+
+// Read the built exports directly so a mistake in the client walk or the
+// constant selection in surface.mjs cannot change the expected values too.
+const { modelInputSchemas } = await loadModule(PROVIDERS.kie, "model-schemas");
+const { KIE_MEDIA_MODELS } = await loadModule(PROVIDERS.kie, "zod");
+if (!modelInputSchemas || !Array.isArray(KIE_MEDIA_MODELS)) {
+  throw new Error("Missing KIE discovery exports");
+}
+fs.writeFileSync(
+  path.join(SPEC, "kie-discovery.json.gz"),
+  gzipText(JSON.stringify({ modelInputSchemas, KIE_MEDIA_MODELS }) + "\n")
 );
 process.exit(0);

@@ -22,10 +22,10 @@ use common::server::{Answer, Pace, Seen, Server};
 use common::sweep::Swept;
 use common::tokens::{grant, grant_payload, now_seconds, SECRET};
 use common::vectors::{
-    calls_named, first_of_each_provider, loose_headers, ordinary_answer, with_credentials,
+    calls_named, first_of_each_provider, loose_headers, ordinary_answer, recorded, with_credentials,
 };
 use common::{both_forms, case, line, repo_root, run, run_in, Case, Cli, Sandbox};
-use serde_json::Value;
+use serde_json::{json, Value};
 
 static ORACLE: Oracle = Oracle::new(module_path!());
 
@@ -2894,4 +2894,142 @@ fn ids_in_addresses_dot_segments_and_fal_dir() {
         .map(|c| Call::with(c, responder.clone()))
         .collect();
     ORACLE.assert_same_calls("ids in addresses dot segments and fal dir", calls);
+}
+
+/// Differential cases for endpoints whose ids were not reached in the generic
+/// `every_endpoint` id sweep because of missing file inputs, unexpected bodies
+/// on body-less endpoints, or an invalid `full` vector body:
+/// - anthropic `POST v1.skills.versions.create` (needs a valid file array)
+/// - elevenlabs `GET v1.productions.orders.languages` and `POST v1.singleUseToken` (no body)
+/// - polymarket `GET clob.markets` and `GET gamma.{comments,events,markets,series,tags}` (no body, recorded)
+/// - google `POST v1.projects.locations.global.interactions` (valid request body)
+#[test]
+fn ids_in_addresses_unreached_endpoints() {
+    let mut calls: Vec<Call> = Vec::new();
+    let ok = Answer::json(r#"{"ok":true}"#);
+
+    // 1. anthropic POST v1.skills.versions.create with a real file and splitting/dot skillId.
+    for id in ["a/b?c#d", ".", ".."] {
+        let skill_id = format!("--skillId={id}");
+        let c = to_server(case(&[
+            "anthropic",
+            "v1.skills.versions.create",
+            "--method",
+            "POST",
+            &skill_id,
+            "--data",
+            r#"{"files":[{"path":"x/SKILL.md","data":{"$file":"SKILL.md"}}]}"#,
+        ]))
+        .env("ANTHROPIC_API_KEY", FAKE)
+        .file("work/SKILL.md", "---\nname: x\n---\n");
+        calls.push(Call::new(c, ok.clone()));
+    }
+
+    // 2. elevenlabs GET v1.productions.orders.languages and POST v1.singleUseToken without a body.
+    for (method, dot_path, flag) in [
+        ("GET", "v1.productions.orders.languages", "--orderItemKind"),
+        ("POST", "v1.singleUseToken", "--tokenType"),
+    ] {
+        for id in ["a/b?c#d", ".", ".."] {
+            let arg = format!("{flag}={id}");
+            let c = to_server(case(&["elevenlabs", dot_path, "--method", method, &arg]))
+                .env("ELEVENLABS_API_KEY", FAKE);
+            calls.push(Call::new(c, ok.clone()));
+        }
+    }
+
+    // 3. polymarket GET clob.markets and gamma.{comments,events,markets,series,tags} without a body.
+    // These have fixed upstream hosts, so each call is recorded (`APICITY_HAR_CAPTURE=all`) to
+    // compare the exact outgoing request URL (e.g. `/comments/a%2Fb%3Fc%23d`) and dot refusals.
+    for (dot_path, flag) in [
+        ("clob.markets", "--conditionId"),
+        ("gamma.comments", "--id"),
+        ("gamma.events", "--id"),
+        ("gamma.markets", "--id"),
+        ("gamma.series", "--id"),
+        ("gamma.tags", "--id"),
+    ] {
+        for id in ["a/b?c#d", ".", ".."] {
+            let arg = format!("{flag}={id}");
+            let c = recorded(with_credentials(
+                case(&["polymarket", dot_path, "--method", "GET", &arg]),
+                "polymarket",
+            ));
+            calls.push(Call::new(c, ok.clone()).loose(loose_headers("polymarket")));
+        }
+    }
+
+    // 4. google POST v1.projects.locations.global.interactions with a valid body.
+    for id in ["a/b?c#d", ".", ".."] {
+        let project = format!("--project={id}");
+        let c = to_server(case(&[
+            "google",
+            "v1.projects.locations.global.interactions",
+            "--method",
+            "POST",
+            &project,
+            "--data",
+            r#"{"model":"gemini-omni-1.2-flash","input":"hello"}"#,
+        ]))
+        .env("GOOGLE_API_KEY", FAKE);
+        calls.push(Call::new(c, ok.clone()));
+    }
+
+    ORACLE.assert_same_calls("ids in addresses unreached endpoints", calls);
+}
+
+/// Unit proof for `fal POST v1.serverless.files.uploadLocal`: the CLI cannot
+/// supply a `Blob` for its undeclared `file` field, so exercise `Call::start`
+/// directly to prove `target_path` keeps slashes while escaping `?`/`#` and
+/// refuses `.`, `..`, `a/./b`, and `a/../b` before any request is sent.
+#[test]
+fn fal_upload_local_keeps_target_path_in_place() {
+    use apicity_core::{Call as CoreCall, Context, Input};
+    use indexmap::IndexMap;
+
+    let (provider, endpoint) =
+        apicity_spec::endpoint("fal", "POST", "v1.serverless.files.uploadLocal")
+            .expect("fal uploadLocal endpoint");
+    let blob = json!({"$blob": {"base64": "eA==", "filename": "a.txt", "type": "text/plain"}});
+
+    let (_, req) = CoreCall::start(
+        provider,
+        endpoint,
+        Input::new(
+            IndexMap::new(),
+            Some(json!({"target_path": "a/b?c#d", "file": blob})),
+        ),
+        Context::with_credential(FAKE),
+    )
+    .expect("uploadLocal should accept a/b?c#d");
+    assert_eq!(req.method, "POST");
+    assert_eq!(
+        req.url,
+        "https://api.fal.ai/v1/serverless/files/file/local/a/b%3Fc%23d"
+    );
+
+    for bad in [".", "..", "a/./b", "a/../b"] {
+        let err = match CoreCall::start(
+            provider,
+            endpoint,
+            Input::new(
+                IndexMap::new(),
+                Some(json!({"target_path": bad, "file": blob})),
+            ),
+            Context::with_credential(FAKE),
+        ) {
+            Err(err) => err,
+            Ok((_, req)) => panic!(
+                "uploadLocal must refuse stepping target_path {bad:?}, sent {} {}",
+                req.method, req.url
+            ),
+        };
+        assert!(
+            err.message.contains("path segment")
+                || err.message.contains("'.'")
+                || err.message.contains(".."),
+            "unexpected refusal for {bad:?}: {}",
+            err.message
+        );
+    }
 }

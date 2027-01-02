@@ -160,6 +160,7 @@ mod tests {
             "a:1",
             "a@b",
             "a%2eb",
+            "a/b?c#d",
         ] {
             let req = json!({"requestRoute": route, "requestToken": "t"});
             let error = write_get_object_response(&east, Some(&req)).unwrap_err();

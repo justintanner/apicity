@@ -231,4 +231,361 @@ mod tests {
         let error = select_entry(&find_entries("openai", "v1.nope"), None).unwrap_err();
         assert_eq!(error.message, "no such endpoint");
     }
+
+    /// Replace every `{...}` placeholder in a URL (stripping `{query}`, query
+    /// strings, and trailing slashes) with `{}` so declarative `http.url`
+    /// templates can be compared structurally against catalog `fullUrl`s.
+    fn url_shape(url: &str) -> String {
+        let trimmed = url.replace("{query}", "");
+        let without_query = trimmed.split('?').next().unwrap_or("");
+        let without_slash = without_query.trim_end_matches('/');
+        let mut out = String::with_capacity(without_slash.len());
+        let mut rest = without_slash;
+        while let Some(open) = rest.find('{') {
+            let Some(close) = rest[open..].find('}') else {
+                break;
+            };
+            out.push_str(&rest[..open]);
+            out.push_str("{}");
+            rest = &rest[open + close + 1..];
+        }
+        out.push_str(rest);
+        out
+    }
+
+    fn url_path_only(shape: &str) -> &str {
+        match shape.find("://") {
+            Some(scheme_end) => {
+                let rest = &shape[scheme_end + 3..];
+                match rest.find('/') {
+                    Some(slash) => &rest[slash..],
+                    None => "",
+                }
+            }
+            None => shape,
+        }
+    }
+
+    #[test]
+    fn every_catalog_row_reaches_its_own_address_and_method() {
+        use std::collections::{BTreeMap, BTreeSet};
+
+        use apicity_core::{Call, Context, HttpResponse, Input, Step};
+        use indexmap::IndexMap;
+        use serde_json::json;
+
+        let endpoints = all_endpoints();
+        let mut seen_keys: BTreeSet<(&str, &str, &str)> = BTreeSet::new();
+        let mut seen_http_targets: BTreeMap<(&str, &str, &str), Vec<&str>> = BTreeMap::new();
+
+        for ep in &endpoints {
+            // 1. Every catalog row resolves uniquely through the CLI's own catalog lookup.
+            assert!(
+                seen_keys.insert((&ep.provider, &ep.method, &ep.dot_path)),
+                "duplicate catalog triple: {} {} {}",
+                ep.provider,
+                ep.method,
+                ep.dot_path
+            );
+            let found = find_entries(&ep.provider, &ep.dot_path);
+            let selected = select_entry(&found, Some(&ep.method)).unwrap_or_else(|e| {
+                panic!(
+                    "catalog row failed to resolve: {} {} {}: {}",
+                    ep.provider, ep.method, ep.dot_path, e.message
+                )
+            });
+            assert!(
+                std::ptr::eq(selected, *ep),
+                "catalog row resolved to a different entry: {} {} {}",
+                ep.provider,
+                ep.method,
+                ep.dot_path
+            );
+
+            if ep.method == "WS" {
+                continue;
+            }
+
+            // 2. Every HTTP catalog row is carried by either a declarative binding or a driver.
+            assert!(
+                crate::invoke::is_carried(ep),
+                "HTTP catalog row is not carried: {} {} {}",
+                ep.provider,
+                ep.method,
+                ep.dot_path
+            );
+
+            if let Some(http) = &ep.http {
+                // Method matches catalog row (except the two documented Fireworks wire verbs).
+                let allowed_method_diff = matches!(
+                    (
+                        ep.provider.as_str(),
+                        ep.method.as_str(),
+                        http.method.as_str(),
+                        ep.dot_path.as_str(),
+                    ),
+                    (
+                        "fireworks",
+                        "DELETE",
+                        "POST",
+                        "inference.v1.accounts.apiKeys"
+                    ) | (
+                        "fireworks",
+                        "POST",
+                        "PATCH",
+                        "inference.v1.accounts.users.update"
+                    )
+                );
+                assert!(
+                    http.method == ep.method || allowed_method_diff,
+                    "method mismatch on {} {} {}: http.method={}",
+                    ep.provider,
+                    ep.method,
+                    ep.dot_path,
+                    http.method
+                );
+
+                // Request URL template matches fullUrl (except Google regional `{host}` and
+                // Fireworks audio subdomains whose paths match verbatim).
+                let full_shape = url_shape(&ep.full_url);
+                let http_shape = url_shape(&http.url);
+                let allowed_host_shape = (ep.provider == "google"
+                    && full_shape.starts_with("https://{}-aiplatform.googleapis.com/")
+                    && http_shape.starts_with("https://{}/")
+                    && url_path_only(&full_shape) == url_path_only(&http_shape))
+                    || (ep.provider == "fireworks"
+                        && ep.dot_path.starts_with("inference.v1.audio.")
+                        && http_shape.starts_with("https://audio-")
+                        && url_path_only(&full_shape).strip_prefix("/inference")
+                            == Some(url_path_only(&http_shape)));
+                assert!(
+                    full_shape == http_shape || allowed_host_shape,
+                    "URL mismatch on {} {} {}: fullUrl={} http.url={}",
+                    ep.provider,
+                    ep.method,
+                    ep.dot_path,
+                    ep.full_url,
+                    http.url
+                );
+
+                seen_http_targets
+                    .entry((&ep.provider, &http.method, &http.url))
+                    .or_default()
+                    .push(&ep.dot_path);
+            }
+        }
+
+        // 3. No two declarative HTTP rows share (provider, method, url) except the
+        // documented Binance `public.*` ping aliases and Fireworks `users.update` POST/PATCH.
+        let mut unexpected_collisions = Vec::new();
+        for ((provider, method, url), mut dots) in seen_http_targets {
+            if dots.len() <= 1 {
+                continue;
+            }
+            dots.sort();
+            let allowed = (provider == "binance"
+                && method == "GET"
+                && dots.len() == 2
+                && dots.iter().any(|d| d.starts_with("public.")))
+                || (provider == "fireworks"
+                    && method == "PATCH"
+                    && dots == ["inference.v1.accounts.users.update"; 2]);
+            if !allowed {
+                unexpected_collisions.push(format!("{provider} {method} {url} -> {dots:?}"));
+            }
+        }
+        assert!(
+            unexpected_collisions.is_empty(),
+            "duplicate (provider, method, http.url) targets: {unexpected_collisions:#?}"
+        );
+
+        // 4. Exercise `Call::start` directly through catalog resolution on all 12 rows
+        // that have no request of their own in any CLI oracle recording, verifying each
+        // builds the exact request address of its catalog row.
+        let blob = json!({"$blob": {"base64": "eA==", "filename": "a.txt", "type": "text/plain"}});
+        let run_start = |provider: &str,
+                         method: &str,
+                         dot_path: &str,
+                         positional: &[(&str, &str)],
+                         body: Option<Value>,
+                         ctx: Context| {
+            let entries = find_entries(provider, dot_path);
+            let entry = select_entry(&entries, Some(method)).expect("catalog entry");
+            let spec = provider_of(entry).expect("provider spec");
+            let pos: IndexMap<String, String> = positional
+                .iter()
+                .map(|(k, v)| ((*k).to_string(), (*v).to_string()))
+                .collect();
+            Call::start(spec, entry, Input::new(pos, body), ctx).unwrap_or_else(|e| {
+                panic!("Call::start failed for {provider} {method} {dot_path}: {e}")
+            })
+        };
+
+        // 4a. fal v1.serverless.files.uploadLocal
+        let (_, req) = run_start(
+            "fal",
+            "POST",
+            "v1.serverless.files.uploadLocal",
+            &[],
+            Some(json!({"target_path": "dir/a.txt", "file": blob})),
+            Context::with_credential("test-key"),
+        );
+        assert_eq!(req.method, "POST");
+        assert_eq!(
+            req.url,
+            "https://api.fal.ai/v1/serverless/files/file/local/dir/a.txt"
+        );
+
+        // 4b. google regional models.generateContent
+        let (_, req) = run_start(
+            "google",
+            "POST",
+            "v1.projects.locations.publishers.google.models.generateContent",
+            &[
+                ("project", "my-proj"),
+                ("location", "us-central1"),
+                ("model", "gemini-2.5-flash"),
+            ],
+            Some(json!({"contents": [{"role": "user", "parts": [{"text": "hi"}]}]})),
+            Context::with_credential("test-key"),
+        );
+        assert_eq!(req.method, "POST");
+        assert_eq!(
+            req.url,
+            "https://us-central1-aiplatform.googleapis.com/v1/projects/my-proj/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent"
+        );
+
+        // 4c. All 7 free-media-upload upload rows (each must hit its own distinct URL).
+        let fmu_rows = [
+            ("catbox.upload", "https://catbox.moe/user/api.php"),
+            ("gofile.upload", "https://upload.gofile.io/uploadfile"),
+            (
+                "litterbox.upload",
+                "https://litterbox.catbox.moe/resources/internals/api.php",
+            ),
+            ("tempsh.upload", "https://temp.sh/upload"),
+            ("tflink.upload", "https://tmpfile.link/api/upload"),
+            (
+                "tmpfiles.api.v1.upload",
+                "https://tmpfiles.org/api/v1/upload",
+            ),
+            ("uguu.upload", "https://uguu.se/upload"),
+        ];
+        let mut fmu_urls = BTreeSet::new();
+        for (dot_path, expected_url) in fmu_rows {
+            let entries = find_entries("free-media-upload", dot_path);
+            let entry = select_entry(&entries, Some("POST")).expect("fmu entry");
+            assert_eq!(entry.full_url, expected_url, "{dot_path}");
+            let (_, req) = run_start(
+                "free-media-upload",
+                "POST",
+                dot_path,
+                &[],
+                Some(json!({"file": blob})),
+                Context::default(),
+            );
+            assert_eq!(req.method, "POST", "{dot_path}");
+            assert_eq!(req.url, entry.full_url, "{dot_path}");
+            assert!(
+                fmu_urls.insert(req.url.clone()),
+                "duplicate free-media-upload target URL: {}",
+                req.url
+            );
+        }
+
+        // 4d. xai POST v1.customVoices
+        let (_, req) = run_start(
+            "xai",
+            "POST",
+            "v1.customVoices",
+            &[],
+            Some(json!({"file": blob, "name": "demo"})),
+            Context::with_credential("test-key"),
+        );
+        assert_eq!(req.method, "POST");
+        assert_eq!(req.url, "https://api.x.ai/v1/custom-voices");
+
+        // 4e. dropbox POST oauth2.token
+        let mut dropbox_ctx = Context::default();
+        dropbox_ctx
+            .options
+            .insert("clientId".to_string(), json!("cid"));
+        dropbox_ctx
+            .options
+            .insert("clientSecret".to_string(), json!("csec"));
+        let (_, req) = run_start(
+            "dropbox",
+            "POST",
+            "oauth2.token",
+            &[],
+            Some(json!({"grant_type": "refresh_token", "refresh_token": "tok"})),
+            dropbox_ctx,
+        );
+        assert_eq!(req.method, "POST");
+        assert_eq!(req.url, "https://api.dropboxapi.com/oauth2/token");
+
+        // 4f. polymarket POST clob.placeOrder (two lookups, then POST /order).
+        let mut poly_opts = Map::new();
+        poly_opts.insert(
+            "clobApiKey".to_string(),
+            json!("00000000-0000-0000-0000-000000000001"),
+        );
+        poly_opts.insert(
+            "clobApiSecret".to_string(),
+            json!("c2VjcmV0LXNlY3JldC1zZWNyZXQ="),
+        );
+        poly_opts.insert("clobApiPassphrase".to_string(), json!("passphrase"));
+        poly_opts.insert(
+            "clobAddress".to_string(),
+            json!("0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"),
+        );
+        poly_opts.insert(
+            "clobPrivateKey".to_string(),
+            json!("0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"),
+        );
+        poly_opts.insert("clobSignatureType".to_string(), json!(0));
+        let poly_ctx = Context {
+            options: poly_opts,
+            now_ms: Some(1_767_323_045_678),
+            entropy: vec![1; 32],
+            ..Context::default()
+        };
+        let (mut call, tick_req) = run_start(
+            "polymarket",
+            "POST",
+            "clob.placeOrder",
+            &[],
+            Some(json!({"tokenID": "1234567890", "side": "BUY", "price": 0.5, "size": 10})),
+            poly_ctx,
+        );
+        assert_eq!(tick_req.method, "GET");
+        assert!(tick_req
+            .url
+            .starts_with("https://clob.polymarket.com/tick-size"));
+        let json_resp = |body: &str| {
+            HttpResponse::new(
+                200,
+                vec![("content-type".to_string(), "application/json".to_string())],
+                body.as_bytes().to_vec(),
+            )
+        };
+        let Step::Send(risk_req) = call
+            .advance(json_resp(r#"{"minimum_tick_size":0.01}"#))
+            .expect("advance to neg-risk")
+        else {
+            panic!("expected neg-risk request");
+        };
+        assert_eq!(risk_req.method, "GET");
+        assert!(risk_req
+            .url
+            .starts_with("https://clob.polymarket.com/neg-risk"));
+        let Step::Send(order_req) = call
+            .advance(json_resp(r#"{"neg_risk":false}"#))
+            .expect("advance to POST /order")
+        else {
+            panic!("expected POST /order request");
+        };
+        assert_eq!(order_req.method, "POST");
+        assert_eq!(order_req.url, "https://clob.polymarket.com/order");
+    }
 }

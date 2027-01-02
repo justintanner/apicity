@@ -36,6 +36,21 @@ Node-free run (`rust/suite/pure.sh`), must state the ledger totals and every
 reason row it added in its PR body, and may not grow the excused count without
 an explicit line in its close note.
 
+Before its last push (and after merging `main`), a follow lane runs
+`pnpm run rust:follow` from the root (with `CARGO_BUILD_JOBS=3`, Node
+`22.17.1`, and Rust `1.100.1`). By default it hashes each stage's declared
+inputs and outputs against stamps under ignored `rust/target/follow-stamps/`
+(skipping unchanged stages), runs `Capture` and `Node oracle answers` side by
+side, keeps `Bindings check`, `Ledger check`, and `Node-free run`
+(`rust/suite/pure.sh`) on, and leaves the three second-pass determinism repeats
+(`Spec check`, `Capture check`, and `Oracle check`) to CI (`rust` and
+`rust-capture`). Pass `--verify` (`pnpm run rust:follow -- --verify`) when the
+PR changed `rust/migrate/` (including `follow.mjs`), the capture tool
+(`rust/suite/capture*`, `on-bindings.mjs`, `vitest.config.mjs`), or the CLI or
+pay-gate oracle harness. Pass `--all` (`pnpm run rust:follow -- --all`) to
+ignore stamps and run every enabled stage (use `--all --verify` for a full
+clean reproducibility pass, such as after editing `rust/migrate/follow.mjs`).
+
 CI treats a change to `rust/spec/`, `rust/bindings/` or `rust/migrate/` as a
 follow and checks the generated files against the PR's TypeScript. Other Rust
 PRs still build and run the full tests, replays, and ledger check against the

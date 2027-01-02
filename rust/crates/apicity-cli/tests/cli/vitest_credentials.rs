@@ -884,6 +884,7 @@ fn setup_1password_keeps_to_its_own_inputs_and_file() {
 }
 
 const SKILL_DIR: &str = "home/.agents/skills/apicity";
+const PLUGINS: &str = "home/.claude/plugins/installed_plugins.json";
 
 /// A machine on which nothing is left to do: every provider has its
 /// variables, and both agents have the plugin and the skill of this version.
@@ -896,10 +897,7 @@ fn complete_host(case: Case) -> Case {
         .file(&format!("{SKILL_DIR}/SKILL.md"), "the skill\n")
         .file(&format!("{SKILL_DIR}/.managed-by-apicity"), "")
         .file(&format!("{SKILL_DIR}/.installed-version"), version)
-        .file(
-            "home/.claude/plugins/installed_plugins.json",
-            &record.to_string(),
-        )
+        .file(PLUGINS, &record.to_string())
         .file("home/.codex/config.toml", "")
         .arrange(|root| {
             fs::create_dir(root.join("home/.claude/skills")).expect("can be made");
@@ -923,7 +921,8 @@ fn doctor_difference(call: &Call) -> Option<String> {
 
 /// cli-doctor, and the doctor test of cli-credentials: a vault that holds
 /// everything, variables that come from elsewhere, a listing that quotes the
-/// token, the paygate file an env file names, and a host with nothing to do.
+/// token, the paygate file an env file names, a missing Codex skill, a plugin
+/// record with no version, and a host with nothing to do.
 #[test]
 fn doctor_reads_what_a_call_reads() {
     let doctor = || line("doctor --json");
@@ -961,6 +960,12 @@ fn doctor_reads_what_a_call_reads() {
         doctor()
             .env("OPENAI_API_KEY", SECRET)
             .file(&format!("{SKILL_DIR}/SKILL.md"), "hand authored\n"),
+        // Codex with no skill, and a plugin record that has no version.
+        doctor().file("home/.codex/config.toml", ""),
+        complete_host(doctor()).file(
+            PLUGINS,
+            r#"{"version":2,"plugins":{"apicity@apicity":[{"scope":"user"}]}}"#,
+        ),
         complete_host(doctor()),
         complete_host(line("doctor")).tty(),
     ]);

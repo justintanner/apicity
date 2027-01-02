@@ -1,0 +1,17 @@
+file	test	code	sentence
+tests/integration/google-veo.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-argument-binding.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-call-shapes.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-catalog-resolution.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-catalog.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-discovery.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-dispatch.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-file-input.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-grammar.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-output-downloads.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-output.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-registry.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/cli-schema.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/flow2api-cli.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/frontier-cli.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.
+tests/unit/ids-in-addresses.test.ts	*	open	S6a (ac-7o4xln): TypeScript command-line test (discovery, grammar, arguments, file input, output) awaiting Rust CLI mapping.

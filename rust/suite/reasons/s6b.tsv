@@ -1,0 +1,12 @@
+file	test	code	sentence
+tests/unit/cli-credentials.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-doctor.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-env-file.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-one-password-multiline.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-one-password.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-plugin.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-provider-settings.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-setup.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-skill-install.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-skill.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.
+tests/unit/cli-typecheck-config.test.ts	*	open	S6b (ac-v2lr51): TypeScript command-line test (credentials, 1Password, env files, setup, doctor, plugin, skill) awaiting Rust CLI mapping.

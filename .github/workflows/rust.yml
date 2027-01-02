@@ -1,7 +1,7 @@
 name: Rust
 
 # Keep CI unconditional for the release and merge gates. The merge gate
-# also waits for every check on the commit, including both jobs here.
+# also waits for every check on the commit, including every job here.
 on:
   push:
     branches: "**"
@@ -90,8 +90,6 @@ jobs:
       - name: Build the Rust workspace and WebAssembly modules
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
-          # Include the test dependencies before disconnecting the network.
-          cargo fetch --manifest-path rust/Cargo.toml --locked
           cargo build --manifest-path rust/Cargo.toml --release --workspace --locked
           node rust/migrate/wasm.mjs
 
@@ -115,19 +113,127 @@ jobs:
             node "rust/bindings/js/test/$suite.test.mjs"
           done
 
-      - name: Run the workspace tests and replays with only loopback
-        working-directory: rust
+  rust-pure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      CARGO_BUILD_JOBS: "3"
+      # Avoid fat LTO on every test binary on the shared runner.
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+    steps:
+      - *checkout
+      - *oracle
+
+      - name: Install the pinned Rust toolchain and fetch crates
         run: |
-          # Only namespace setup needs privilege. Run the tests as the runner.
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          cargo fetch --manifest-path rust/Cargo.toml --locked
+
+      - name: Build the Rust workspace and test binaries without Node
+        shell: bash
+        run: |
+          toolchain_bin="$(rustc +"$RUSTUP_TOOLCHAIN" --print sysroot)/bin"
+          clean_path="$toolchain_bin"
+          IFS=':' read -ra dirs <<< "$PATH"
+          for dir in "${dirs[@]}"; do
+            [[ -z "$dir" || "$dir" == "$toolchain_bin" ]] && continue
+            [[ -e "$dir/node" ]] && continue
+            clean_path="$clean_path:$dir"
+          done
+          export PATH="$clean_path"
+          if command -v node >/dev/null 2>&1; then
+            echo "node must not be on PATH" >&2
+            exit 1
+          fi
+          start=$(date +%s)
+          cargo build --manifest-path rust/Cargo.toml --release --workspace --locked --offline
+          cargo test --manifest-path rust/Cargo.toml --release --workspace --locked --offline --no-run
+          end=$(date +%s)
+          echo "rust-pure cold build: $((end - start)) s"
+
+      - name: Run the Node-free Rust suite with only loopback
+        shell: bash
+        run: |
+          toolchain_bin="$(rustc +"$RUSTUP_TOOLCHAIN" --print sysroot)/bin"
+          clean_path="$toolchain_bin"
+          IFS=':' read -ra dirs <<< "$PATH"
+          for dir in "${dirs[@]}"; do
+            [[ -z "$dir" || "$dir" == "$toolchain_bin" ]] && continue
+            [[ -e "$dir/node" ]] && continue
+            clean_path="$clean_path:$dir"
+          done
+          # Only namespace setup needs privilege. Run pure.sh as the runner
+          # with node absent from PATH.
           sudo unshare --net bash -euc '
             ip link set lo up
             exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
-          ' -- env "HOME=$HOME" "PATH=$PATH" "RUSTUP_TOOLCHAIN=$RUSTUP_TOOLCHAIN" \
-            "CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS" "CARGO_PROFILE_RELEASE_LTO=$CARGO_PROFILE_RELEASE_LTO" \
-            "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$CARGO_PROFILE_RELEASE_CODEGEN_UNITS" bash -euc '
-              cargo test --release --workspace --locked --offline
-              ./target/release/apicity-test all
-            '
+          ' -- env "HOME=$HOME" "PATH=$clean_path" \
+            "CARGO_BUILD_JOBS=$CARGO_BUILD_JOBS" \
+            "CARGO_PROFILE_RELEASE_LTO=$CARGO_PROFILE_RELEASE_LTO" \
+            "CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$CARGO_PROFILE_RELEASE_CODEGEN_UNITS" \
+            bash rust/suite/pure.sh
+
+  rust-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - *checkout
+      - *oracle
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Build the TypeScript packages used as the oracle
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Verify the captured Vitest suite with only loopback
+        shell: bash
+        run: |
+          # Only namespace setup needs privilege. Run capture --check as the runner.
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 \
+            node rust/suite/capture.mjs --check
+
+  rust-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - *checkout
+      - *oracle
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.17.1"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Build the TypeScript packages used as the oracle
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Check packed client parity with only loopback
+        shell: bash
+        run: |
+          # Only namespace setup needs privilege. Run parity --check as the runner.
+          sudo unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups -- "$@"
+          ' -- env -i "HOME=$HOME" "PATH=$PATH" LANG=C.UTF-8 \
+            node rust/suite/parity.mjs --check
 
   rust-windows:
     runs-on: windows-2025

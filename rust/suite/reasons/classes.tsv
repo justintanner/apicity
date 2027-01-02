@@ -1,0 +1,101 @@
+file	test	code	sentence
+tests/functional/alibaba-inference-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/alibaba-live-capture.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/alibaba-realtime-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/elevenlabs-convai-realtime-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/elevenlabs-speech-to-text-realtime-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/fal-mai-transcribe-2-streaming-realtime-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/google-bidi-generate-content-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/openai-live-sessions-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/openai-realtime-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/functional/xai-stt-live.test.ts	*	live-provider	Opt-in live WebSocket capture test that reaches a provider only when explicitly enabled.
+tests/integration/free-media-upload-recordings.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/integration/multipart-recordings.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/integration/quo-recordings-privacy.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/integration/upload-recordings.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/affected-provider-tests.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/audit-exceptions.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/audit.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/changed-files.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/check-npm-auth.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/check-npm-trust.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/check-op.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/check-pack-freshness.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/ci-rust-workspace.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/ci-workflow-concurrency.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/compare-cost-payload-guard.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/compare-cost-payload-wiring.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/compare-namespace-shapes-cli.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/coverage-overlap.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/cross-cutting-tests.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/diff-grep-convention.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/doc-gen-endpoint-notes.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/doc-gen-labels.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/endpoint-comments-cli.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/endpoint-signatures-schema.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/examples-from-failed-exchanges.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/exchange-succeeded.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/fal-catalog-visibility.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/fal-checkpoint-redaction.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/fal-request-input-types.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/fal-schema-drift.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/fast-gate-docs.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/file-url-entry-guard.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/flow2api-forwarder.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/free-media-upload-tflink-response.test.ts	*	typescript-types	Pure TypeScript type assertions checked by tsc, with no Rust runtime behaviour.
+tests/unit/frontier-fetch.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/frontier-registry.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/guard-headers.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/har-polly-identity.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/har-request-secrets.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/harness-commit-changeset.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-interrupted-recording.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-media.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-recording-dispatcher.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-replay-miss.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-report.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-request-bodies.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-scrub.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-stored-body.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/harness-telegram.test.ts	*	javascript-tool	Tests the JavaScript Polly recording harness under tests/.
+tests/unit/ignore-shadow-guard.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/kie-callbacks-veo.test.ts	*	typescript-types	Pure TypeScript type assertions checked by tsc, with no Rust runtime behaviour.
+tests/unit/kie-feed-drift.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/kie-har-response-cookies.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/kie-pricing-audit-pull.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/kie-pricing-reconciliation.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/kie-pricing-refresh-alias.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/match-har-to-endpoint.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/npm-trust-scripts.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/op-env-audit.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/openai-transcription-usage.test.ts	*	typescript-types	Pure TypeScript type assertions checked by tsc, with no Rust runtime behaviour.
+tests/unit/pack-city.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/polymarket-har-cloudflare-cookies.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/provider-export-surface.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/provider-inventory-docs.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/provider-namespace-shape.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/provider-scope.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/readme-links.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/readme-types.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/recording-credential-hosts.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-feed-drift.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-notes-composed.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-notes-formula.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-notes.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-npm.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-publish-via.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-singleton.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-tracking-bead.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/release-workflow.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/request-input-types.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/retired-input-helpers.test.ts	*	javascript-tool	Tests JavaScript recording helper utilities under tests/.
+tests/unit/retired-input-images.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/runtime-claims.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/select-green-path.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/street-scene-fixtures.test.ts	*	javascript-tool	Tests JavaScript recording helper utilities under tests/.
+tests/unit/t2i-prompt.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/test-timer-guard.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/tests-project.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/tiktok-clip-helpers.test.ts	*	javascript-tool	Tests JavaScript recording helper utilities under tests/.
+tests/unit/url-to-dotpath.test.ts	*	javascript-tool	Tests repository JavaScript tooling under scripts/.
+tests/unit/xai-responses-output-items.test.ts	*	typescript-types	Pure TypeScript type assertions checked by tsc, with no Rust runtime behaviour.

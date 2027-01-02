@@ -47,7 +47,13 @@ function workflow(file: string): Workflow {
 const ci = workflow("ci.yml");
 const workspace = workflow("rust.yml");
 const { rust } = workspace.jobs;
+const rustPure = workspace.jobs["rust-pure"];
+const rustCapture = workspace.jobs["rust-capture"];
+const rustParity = workspace.jobs["rust-parity"];
 const commands = rust.steps.flatMap((step) => step.run ?? []);
+const pureCommands = rustPure.steps.flatMap((step) => step.run ?? []);
+const captureCommands = rustCapture.steps.flatMap((step) => step.run ?? []);
+const parityCommands = rustParity.steps.flatMap((step) => step.run ?? []);
 const oracle = rust.steps.find((step) => step.id === "oracle");
 const drift = "node rust/migrate/all.mjs --check";
 
@@ -61,10 +67,13 @@ describe("Rust workspace CI", () => {
     expect(ci.jobs.test.needs).toBeUndefined();
     expect(ci.jobs["endpoint-telegram"].needs).toBe("test");
     expect(ci.jobs).not.toHaveProperty("rust");
+    expect(ci.jobs).not.toHaveProperty("rust-pure");
+    expect(ci.jobs).not.toHaveProperty("rust-capture");
+    expect(ci.jobs).not.toHaveProperty("rust-parity");
     expect(ci.jobs).not.toHaveProperty("rust-windows");
   });
 
-  it("runs both jobs for Rust or workflow changes and any manual dispatch", () => {
+  it("runs all five parallel jobs for Rust or workflow changes and any manual dispatch", () => {
     const paths = ["rust/**", ".github/workflows/rust.yml"];
     expect(workspace.name).toBe("Rust");
     expect(workspace.on).toEqual({
@@ -74,20 +83,37 @@ describe("Rust workspace CI", () => {
     });
     expect(Object.keys(workspace.jobs).sort()).toEqual([
       "rust",
+      "rust-capture",
+      "rust-parity",
+      "rust-pure",
       "rust-windows",
     ]);
-    for (const job of Object.values(workspace.jobs)) {
-      expect(job.needs).toBeUndefined();
-      expect(job.if).toBeUndefined();
-      expect(job["continue-on-error"]).toBeUndefined();
+    for (const [name, job] of Object.entries(workspace.jobs)) {
+      expect(job.needs, name).toBeUndefined();
+      expect(job.if, name).toBeUndefined();
+      expect(job["continue-on-error"], name).toBeUndefined();
       const checkout = job.steps.findIndex((step) =>
         step.uses?.startsWith("actions/checkout@")
       );
-      expect(job.steps[checkout]).toMatchObject({
+      expect(job.steps[checkout], name).toMatchObject({
         with: { "fetch-depth": 0, "persist-credentials": false },
       });
-      expect(job.steps[checkout + 1]).toBe(oracle);
-      expect(job.steps[checkout + 2].uses).toMatch(/^pnpm\/action-setup@/);
+      expect(job.steps[checkout + 1], name).toBe(oracle);
+      if (name === "rust-pure") {
+        expect(
+          job.steps.some(
+            (step) =>
+              step.uses?.startsWith("pnpm/action-setup@") ||
+              step.uses?.startsWith("actions/setup-node@") ||
+              step.uses?.startsWith("actions/cache@")
+          ),
+          "rust-pure must not set up pnpm, Node, or a cache action"
+        ).toBe(false);
+      } else {
+        expect(job.steps[checkout + 2].uses, name).toMatch(
+          /^pnpm\/action-setup@/
+        );
+      }
       for (const step of job.steps) {
         if (step.run === drift) {
           expect(step.if).toBe("steps.oracle.outputs.follow == 'true'");
@@ -199,15 +225,83 @@ describe("Rust workspace CI", () => {
       expect(position, command).toBeGreaterThanOrEqual(offset);
       offset = position + command.length;
     }
+    expect(script).not.toContain("cargo test");
   });
 
-  it("runs the workspace tests offline inside the loopback namespace", () => {
-    const tests = commands.filter((step) => step.includes("cargo test"));
-    expect(tests).toHaveLength(1);
-    expect(tests[0]).toMatch(
-      /unshare --net[\s\S]*ip link set lo up[\s\S]*cargo test .*--workspace .*--offline/
+  it("runs the Node-free Rust suite in its own job with only loopback", () => {
+    expect(rustPure["runs-on"]).toMatch(/^ubuntu-/);
+    for (const step of rustPure.steps) {
+      if (step.run) execFileSync("bash", ["-n"], { input: step.run });
+    }
+    const script = pureCommands.join("\n");
+    let offset = 0;
+    for (const command of [
+      "rustup toolchain install",
+      "cargo fetch --manifest-path rust/Cargo.toml --locked",
+      "cargo build --manifest-path rust/Cargo.toml --release --workspace --locked --offline",
+      "cargo test --manifest-path rust/Cargo.toml --release --workspace --locked --offline --no-run",
+      "bash rust/suite/pure.sh",
+    ]) {
+      const position = script.indexOf(command, offset);
+      expect(position, command).toBeGreaterThanOrEqual(offset);
+      offset = position + command.length;
+    }
+    const runStep = pureCommands.find((step) =>
+      step.includes("bash rust/suite/pure.sh")
     );
-    expect(tests[0]).toContain("apicity-test all");
+    expect(runStep).toBeDefined();
+    expect(runStep).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*bash rust\/suite\/pure\.sh/
+    );
+    expect(runStep).toContain('[[ -e "$dir/node" ]] && continue');
+  });
+
+  it("checks the captured Vitest suite in its own job with only loopback", () => {
+    expect(rustCapture["runs-on"]).toMatch(/^ubuntu-/);
+    for (const step of rustCapture.steps) {
+      if (step.run) execFileSync("bash", ["-n"], { input: step.run });
+    }
+    const script = captureCommands.join("\n");
+    let offset = 0;
+    for (const command of [
+      "pnpm install --frozen-lockfile",
+      "pnpm run build",
+      "node rust/suite/capture.mjs --check",
+    ]) {
+      const position = script.indexOf(command, offset);
+      expect(position, command).toBeGreaterThanOrEqual(offset);
+      offset = position + command.length;
+    }
+    const runStep = captureCommands.find((step) =>
+      step.includes("node rust/suite/capture.mjs --check")
+    );
+    expect(runStep).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/capture\.mjs --check/
+    );
+  });
+
+  it("checks packed client parity in its own job with only loopback", () => {
+    expect(rustParity["runs-on"]).toMatch(/^ubuntu-/);
+    for (const step of rustParity.steps) {
+      if (step.run) execFileSync("bash", ["-n"], { input: step.run });
+    }
+    const script = parityCommands.join("\n");
+    let offset = 0;
+    for (const command of [
+      "pnpm install --frozen-lockfile",
+      "pnpm run build",
+      "node rust/suite/parity.mjs --check",
+    ]) {
+      const position = script.indexOf(command, offset);
+      expect(position, command).toBeGreaterThanOrEqual(offset);
+      offset = position + command.length;
+    }
+    const runStep = parityCommands.find((step) =>
+      step.includes("node rust/suite/parity.mjs --check")
+    );
+    expect(runStep).toMatch(
+      /unshare --net[\s\S]*ip link set lo up[\s\S]*node rust\/suite\/parity\.mjs --check/
+    );
   });
 
   it("builds and tests the Rust workspace on Windows", () => {

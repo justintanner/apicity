@@ -71,14 +71,17 @@ dependencies = [
 name = "apicity-codegen"
 version = "0.34.10"
 dependencies = [
+ "apicity",
  "apicity-check",
  "apicity-core",
  "apicity-cost",
  "apicity-har",
+ "apicity-transport",
  "base64",
  "indexmap",
  "serde",
  "serde_json",
+ "ureq",
 ]
 
 [[package]]
